@@ -1,0 +1,2810 @@
+{
+  "schema": "cai-004-live-aware-review-queue-v1",
+  "publish": false,
+  "liveCount": 20370,
+  "counts": {
+    "hold": 18,
+    "proposed_004": 13,
+    "excluded": 2,
+    "already_public": 14,
+    "reviewable": 60
+  },
+  "reviewableByRegion": {
+    "sicilia": 13,
+    "abruzzo": 18,
+    "abruzzo,marche": 1,
+    "basilicata": 3,
+    "calabria": 7,
+    "lazio": 8,
+    "liguria": 1,
+    "sardegna": 3,
+    "toscana": 5,
+    "umbria": 1
+  },
+  "bothRoadReviewableByRegion": {
+    "sicilia": 1
+  },
+  "policy": "Filter public IDs and staged 004 before endpoints/geometry downloads. Not release-ready just because reviewable; distinct itineraries, public access evidence and geometry remain required.",
+  "candidates": [
+    {
+      "osmId": 9837043,
+      "regions": [
+        "abruzzo"
+      ],
+      "status": "hold",
+      "mappedRoadEnds": "both",
+      "caiId": 3460,
+      "sda": 3,
+      "ref": "P",
+      "startLabel": "Caramanico",
+      "endLabel": "Rifugio Pomilio",
+      "totalM": 17093,
+      "endpoints": [
+        {
+          "node": 4699311056,
+          "present": true,
+          "roads": [
+            {
+              "id": 476322076,
+              "version": 5,
+              "highway": "primary",
+              "name": "Strada Statale 487 di Caramanico Terme",
+              "ref": "SS487",
+              "surface": "asphalt"
+            },
+            {
+              "id": 928368432,
+              "version": 6,
+              "highway": "primary",
+              "name": "Strada Statale 487 di Caramanico Terme",
+              "ref": "SS487",
+              "foot": "yes",
+              "surface": "asphalt"
+            }
+          ]
+        },
+        {
+          "node": 4635880535,
+          "present": true,
+          "roads": [
+            {
+              "id": 842591536,
+              "version": 9,
+              "highway": "tertiary",
+              "ref": "SP220",
+              "surface": "asphalt"
+            }
+          ]
+        }
+      ],
+      "evidence": {
+        "reason": "hold: reopening order is limited to stretches; do not infer open full route",
+        "source": "https://www.parcomajella.it/file/ordinanza-ripartura-caramanico.pdf#page=2"
+      }
+    },
+    {
+      "osmId": 9864630,
+      "regions": [
+        "abruzzo"
+      ],
+      "status": "hold",
+      "mappedRoadEnds": "both",
+      "caiId": 19154,
+      "sda": 3,
+      "ref": "22D",
+      "startLabel": "Beffi",
+      "endLabel": "Roccapreturo",
+      "totalM": 1973,
+      "endpoints": [
+        {
+          "node": 3908294062,
+          "present": true,
+          "roads": [
+            {
+              "id": 239018714,
+              "version": 4,
+              "highway": "unclassified"
+            },
+            {
+              "id": 709191532,
+              "version": 2,
+              "highway": "residential",
+              "name": "Via Monte Grappa"
+            }
+          ]
+        },
+        {
+          "node": 901755747,
+          "present": true,
+          "roads": [
+            {
+              "id": 709190852,
+              "version": 2,
+              "highway": "residential",
+              "name": "Via Rene"
+            },
+            {
+              "id": 900889548,
+              "version": 1,
+              "highway": "secondary",
+              "name": "Via Beffi",
+              "ref": "SP109",
+              "surface": "asphalt"
+            }
+          ]
+        }
+      ],
+      "evidence": {
+        "reason": "hold for current evidence: park state Verifica, not Chiuso",
+        "source": "https://www.parcosirentevelino.it/sentiero.php?id_iti=4404"
+      }
+    },
+    {
+      "osmId": 11142736,
+      "regions": [
+        "abruzzo"
+      ],
+      "status": "proposed_004",
+      "mappedRoadEnds": "both",
+      "caiId": 21909,
+      "sda": 3,
+      "ref": "410",
+      "totalM": 1788,
+      "endpoints": [
+        {
+          "node": 3249671822,
+          "present": true,
+          "roads": [
+            {
+              "id": 58636194,
+              "version": 40,
+              "highway": "tertiary",
+              "name": "Strada Provinciale 53 della Montagna dei Fiori",
+              "ref": "SP53",
+              "surface": "asphalt"
+            }
+          ]
+        },
+        {
+          "node": 4178799817,
+          "present": true,
+          "roads": [
+            {
+              "id": 58636194,
+              "version": 40,
+              "highway": "tertiary",
+              "name": "Strada Provinciale 53 della Montagna dei Fiori",
+              "ref": "SP53",
+              "surface": "asphalt"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "osmId": 14973980,
+      "regions": [
+        "abruzzo"
+      ],
+      "status": "hold",
+      "mappedRoadEnds": "both",
+      "caiId": 1361,
+      "sda": 3,
+      "ref": "435",
+      "totalM": 11973,
+      "endpoints": [
+        {
+          "node": 2407617755,
+          "present": true,
+          "roads": [
+            {
+              "id": 92230749,
+              "version": 14,
+              "highway": "tertiary",
+              "name": "Strada comunale della Fornace vecchia",
+              "ref": "SP50a",
+              "surface": "asphalt"
+            },
+            {
+              "id": 232408682,
+              "version": 2,
+              "highway": "unclassified"
+            }
+          ]
+        },
+        {
+          "node": 10240364522,
+          "present": true,
+          "roads": [
+            {
+              "id": 222985775,
+              "version": 4,
+              "highway": "unclassified"
+            }
+          ]
+        }
+      ],
+      "reason": "East access SP50a and on-route Via Olivata corroborated; no safely named western endpoint. Need one source documenting complete itinerary or western locality."
+    },
+    {
+      "osmId": 15791915,
+      "regions": [
+        "abruzzo"
+      ],
+      "status": "hold",
+      "mappedRoadEnds": "both",
+      "caiId": 15980,
+      "sda": 3,
+      "ref": "651",
+      "totalM": 1933,
+      "endpoints": [
+        {
+          "node": 729805518,
+          "present": true,
+          "roads": [
+            {
+              "id": 37921781,
+              "version": 16,
+              "highway": "unclassified",
+              "name": "Via Pianacci",
+              "surface": "asphalt"
+            },
+            {
+              "id": 1167567397,
+              "version": 1,
+              "highway": "unclassified",
+              "name": "Via Pianacci",
+              "surface": "asphalt"
+            }
+          ]
+        },
+        {
+          "node": 9045302613,
+          "present": true,
+          "roads": [
+            {
+              "id": 10534120,
+              "version": 15,
+              "highway": "unclassified",
+              "name": "Via Fonte dell'Abbazia",
+              "surface": "asphalt"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "osmId": 16740205,
+      "regions": [
+        "abruzzo"
+      ],
+      "status": "proposed_004",
+      "mappedRoadEnds": "both",
+      "caiId": 12431,
+      "sda": 3,
+      "ref": "148",
+      "totalM": 2185,
+      "endpoints": [
+        {
+          "node": 1818143988,
+          "present": true,
+          "roads": [
+            {
+              "id": 170656377,
+              "version": 5,
+              "highway": "pedestrian",
+              "name": "Via Vittorio Veneto"
+            }
+          ]
+        },
+        {
+          "node": 1818143955,
+          "present": true,
+          "roads": [
+            {
+              "id": 170656362,
+              "version": 5,
+              "highway": "residential",
+              "name": "Via Padre Samuele di Diodato"
+            },
+            {
+              "id": 933892910,
+              "version": 1,
+              "highway": "residential"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "osmId": 18608596,
+      "regions": [
+        "abruzzo"
+      ],
+      "status": "hold",
+      "mappedRoadEnds": "both",
+      "caiId": 27881,
+      "sda": 3,
+      "ref": "506",
+      "totalM": 2990,
+      "endpoints": [
+        {
+          "node": 6071509412,
+          "present": true,
+          "roads": [
+            {
+              "id": 250629145,
+              "version": 8,
+              "highway": "unclassified",
+              "name": "Via Giardino"
+            }
+          ]
+        },
+        {
+          "node": 12529847454,
+          "present": true,
+          "roads": [
+            {
+              "id": 1074171920,
+              "version": 2,
+              "highway": "tertiary",
+              "surface": "asphalt"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "osmId": 18651682,
+      "regions": [
+        "abruzzo"
+      ],
+      "status": "excluded",
+      "mappedRoadEnds": "both",
+      "caiId": 27894,
+      "sda": 3,
+      "ref": "502",
+      "startLabel": "Centro Storico",
+      "endLabel": "Sentiero CAI",
+      "totalM": 5905,
+      "endpoints": [
+        {
+          "node": 6077934841,
+          "present": true,
+          "roads": [
+            {
+              "id": 250629136,
+              "version": 5,
+              "highway": "residential"
+            }
+          ]
+        },
+        {
+          "node": 4547268944,
+          "present": true,
+          "roads": [
+            {
+              "id": 646072128,
+              "version": 1,
+              "highway": "unclassified"
+            }
+          ]
+        }
+      ],
+      "evidence": {
+        "reason": "502 partial relation lies wholly on full 502 geometry. Keep as source history, never a second listing.",
+        "source": null
+      }
+    },
+    {
+      "osmId": 18651732,
+      "regions": [
+        "abruzzo"
+      ],
+      "status": "proposed_004",
+      "mappedRoadEnds": "both",
+      "caiId": 27897,
+      "sda": 3,
+      "ref": "502",
+      "startLabel": "Centro Storico di Archi",
+      "endLabel": "Bomba",
+      "totalM": 6702,
+      "endpoints": [
+        {
+          "node": 2570340822,
+          "present": true,
+          "roads": [
+            {
+              "id": 250629145,
+              "version": 8,
+              "highway": "unclassified",
+              "name": "Via Giardino"
+            },
+            {
+              "id": 646072128,
+              "version": 1,
+              "highway": "unclassified"
+            }
+          ]
+        },
+        {
+          "node": 6077934841,
+          "present": true,
+          "roads": [
+            {
+              "id": 250629136,
+              "version": 5,
+              "highway": "residential"
+            }
+          ]
+        }
+      ],
+      "evidence": {
+        "pack": "CAI_BULK_004_RESERVES_STAGED_20261208_2356.json.gz"
+      }
+    },
+    {
+      "osmId": 19170030,
+      "regions": [
+        "abruzzo"
+      ],
+      "status": "hold",
+      "mappedRoadEnds": "both",
+      "caiId": 28365,
+      "sda": 3,
+      "ref": "216",
+      "totalM": 3585,
+      "endpoints": [
+        {
+          "node": 928592649,
+          "present": true,
+          "roads": [
+            {
+              "id": 256732957,
+              "version": 8,
+              "highway": "unclassified"
+            },
+            {
+              "id": 699707547,
+              "version": 3,
+              "highway": "residential",
+              "name": "Via dei Vignali",
+              "surface": "asphalt"
+            },
+            {
+              "id": 699707976,
+              "version": 3,
+              "highway": "residential",
+              "name": "Via Pretara",
+              "surface": "asphalt"
+            }
+          ]
+        },
+        {
+          "node": 12861086886,
+          "present": true,
+          "roads": [
+            {
+              "id": 932498306,
+              "version": 5,
+              "highway": "primary",
+              "name": "Strada Statale 17 bis",
+              "ref": "SR17 bis",
+              "surface": "asphalt"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "osmId": 19170179,
+      "regions": [
+        "abruzzo"
+      ],
+      "status": "hold",
+      "mappedRoadEnds": "both",
+      "caiId": 28361,
+      "sda": 3,
+      "ref": "273",
+      "totalM": 2105,
+      "endpoints": [
+        {
+          "node": 5934655640,
+          "present": true,
+          "roads": [
+            {
+              "id": 23678100,
+              "version": 31,
+              "highway": "primary",
+              "name": "Strada Regionale 17 bis della Funivia del Gran Sasso e Campo Imperatore",
+              "ref": "SR17 bis",
+              "surface": "asphalt"
+            },
+            {
+              "id": 932498314,
+              "version": 5,
+              "highway": "primary",
+              "name": "Strada Regionale 17 bis della Funivia del Gran Sasso e Campo Imperatore",
+              "ref": "SR17 bis",
+              "surface": "asphalt"
+            }
+          ]
+        },
+        {
+          "node": 2703871629,
+          "present": true,
+          "roads": [
+            {
+              "id": 932498315,
+              "version": 3,
+              "highway": "residential",
+              "name": "Viale dei Pini",
+              "surface": "sett"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "osmId": 13384071,
+      "regions": [
+        "basilicata"
+      ],
+      "status": "hold",
+      "mappedRoadEnds": "both",
+      "caiId": 1079,
+      "sda": 4,
+      "ref": "706",
+      "totalM": 7569,
+      "endpoints": [
+        {
+          "node": 3138214695,
+          "present": true,
+          "roads": [
+            {
+              "id": 997520651,
+              "version": 2,
+              "highway": "secondary",
+              "surface": "asphalt"
+            },
+            {
+              "id": 997556152,
+              "version": 2,
+              "highway": "secondary",
+              "surface": "asphalt"
+            }
+          ]
+        },
+        {
+          "node": 3138586919,
+          "present": true,
+          "roads": [
+            {
+              "id": 997556152,
+              "version": 2,
+              "highway": "secondary",
+              "surface": "asphalt"
+            }
+          ]
+        }
+      ],
+      "evidence": {
+        "reason": "hold: official track distinct by up to 117 m and gap 124 m on CAI line, no inferred closure",
+        "source": "https://www.parcogallipolicognato.it/itinerari-dettaglio.php?id_iti=3052"
+      }
+    },
+    {
+      "osmId": 13438187,
+      "regions": [
+        "basilicata"
+      ],
+      "status": "proposed_004",
+      "mappedRoadEnds": "both",
+      "caiId": 1108,
+      "sda": 4,
+      "ref": "717",
+      "totalM": 2921,
+      "endpoints": [
+        {
+          "node": 9178741775,
+          "present": true,
+          "roads": [
+            {
+              "id": 993078880,
+              "version": 3,
+              "highway": "residential",
+              "name": "Piazza Umberto I"
+            },
+            {
+              "id": 993502625,
+              "version": 1,
+              "highway": "residential"
+            }
+          ]
+        },
+        {
+          "node": 413772875,
+          "present": true,
+          "roads": [
+            {
+              "id": 308785836,
+              "version": 12,
+              "highway": "residential",
+              "name": "Corso Garibaldi",
+              "surface": "cobblestone"
+            },
+            {
+              "id": 308787157,
+              "version": 9,
+              "highway": "residential",
+              "name": "Via Giuseppe Mazzini",
+              "surface": "cobblestone"
+            },
+            {
+              "id": 993078880,
+              "version": 3,
+              "highway": "residential",
+              "name": "Piazza Umberto I"
+            }
+          ]
+        }
+      ],
+      "evidence": {
+        "pack": "CAI_BULK_004_RESERVES_STAGED_20261208_2356.json.gz"
+      }
+    },
+    {
+      "osmId": 13438202,
+      "regions": [
+        "basilicata"
+      ],
+      "status": "hold",
+      "mappedRoadEnds": "both",
+      "caiId": 1089,
+      "sda": 4,
+      "ref": "719",
+      "totalM": 9974,
+      "endpoints": [
+        {
+          "node": 1080804059,
+          "present": true,
+          "roads": [
+            {
+              "id": 93240731,
+              "version": 24,
+              "highway": "tertiary",
+              "name": "SS277",
+              "ref": "SS277"
+            },
+            {
+              "id": 266724589,
+              "version": 4,
+              "highway": "unclassified"
+            }
+          ]
+        },
+        {
+          "node": 1695344350,
+          "present": true,
+          "roads": [
+            {
+              "id": 157328352,
+              "version": 5,
+              "highway": "unclassified"
+            },
+            {
+              "id": 1037203820,
+              "version": 1,
+              "highway": "unclassified",
+              "name": "Località San Pietro"
+            }
+          ]
+        }
+      ],
+      "evidence": {
+        "reason": "hold: park geometry distinct by up to 100 m; park same municipality is not same start/finish, CAI ends 2.1 km apart",
+        "source": "https://www.parcogallipolicognato.it/itinerari-dettaglio.php?id_iti=4610"
+      }
+    },
+    {
+      "osmId": 12618892,
+      "regions": [
+        "calabria"
+      ],
+      "status": "proposed_004",
+      "mappedRoadEnds": "both",
+      "caiId": 14099,
+      "sda": 4,
+      "ref": "726",
+      "startLabel": "SP 43 - Lacina",
+      "endLabel": "Ferdinandea (Stilo)",
+      "totalM": 14127,
+      "endpoints": [
+        {
+          "node": 1996207416,
+          "present": true,
+          "roads": [
+            {
+              "id": 1313299225,
+              "version": 4,
+              "highway": "secondary",
+              "ref": "SP43",
+              "surface": "asphalt"
+            }
+          ]
+        },
+        {
+          "node": 2312841496,
+          "present": true,
+          "roads": [
+            {
+              "id": 484283218,
+              "version": 2,
+              "highway": "secondary",
+              "ref": "SS110dir",
+              "surface": "asphalt"
+            },
+            {
+              "id": 665888517,
+              "version": 5,
+              "highway": "secondary",
+              "ref": "SS110dir",
+              "surface": "asphalt"
+            },
+            {
+              "id": 1201885778,
+              "version": 2,
+              "highway": "unclassified",
+              "foot": "yes",
+              "surface": "paved"
+            }
+          ]
+        }
+      ],
+      "evidence": {
+        "pack": "CAI_BULK_004_RESERVES_STAGED_20261208_2356.json.gz"
+      }
+    },
+    {
+      "osmId": 12722544,
+      "regions": [
+        "calabria"
+      ],
+      "status": "proposed_004",
+      "mappedRoadEnds": "both",
+      "caiId": 21234,
+      "sda": 4,
+      "ref": "806A",
+      "startLabel": "Guardia Piemontese (Cozzo Sentinella)",
+      "endLabel": "Fontanine (incrocio SI)",
+      "totalM": 5466,
+      "endpoints": [
+        {
+          "node": 2247613078,
+          "present": true,
+          "roads": [
+            {
+              "id": 111393346,
+              "version": 7,
+              "highway": "unclassified"
+            }
+          ]
+        },
+        {
+          "node": 1214791459,
+          "present": true,
+          "roads": [
+            {
+              "id": 666536924,
+              "version": 7,
+              "highway": "tertiary",
+              "name": "Strada Provinciale 270 exSS533 Cetraro-Fagnano",
+              "ref": "SP270",
+              "surface": "asphalt"
+            }
+          ]
+        }
+      ],
+      "evidence": {
+        "titleCandidate": "806A · Da Guardia Piemontese alle Fontanine",
+        "source": "https://organizzazione.cai.it/gr-calabria/wp-content/uploads/sites/34/2025/11/CATASTO-SETTORE-8.pdf#page=1",
+        "reason": "Register specifies Cozzo Sentinella and Fontanine/SP270. Register 5.2 km, ODbL line 5.466 km. Compare with Sentiero Italia U27 before staging.",
+        "compareWith": "https://sentieroitalia.cai.it/track/si-u27/"
+      }
+    },
+    {
+      "osmId": 16318010,
+      "regions": [
+        "calabria"
+      ],
+      "status": "hold",
+      "mappedRoadEnds": "both",
+      "caiId": 14537,
+      "sda": 3,
+      "ref": "805E",
+      "totalM": 2762,
+      "endpoints": [
+        {
+          "node": 3028624641,
+          "present": true,
+          "roads": [
+            {
+              "id": 144435562,
+              "version": 5,
+              "highway": "unclassified"
+            },
+            {
+              "id": 298893267,
+              "version": 1,
+              "highway": "residential"
+            },
+            {
+              "id": 1207123050,
+              "version": 1,
+              "highway": "unclassified"
+            }
+          ]
+        },
+        {
+          "node": 1029827470,
+          "present": true,
+          "roads": [
+            {
+              "id": 144435569,
+              "version": 4,
+              "highway": "unclassified"
+            },
+            {
+              "id": 487219203,
+              "version": 11,
+              "highway": "secondary",
+              "name": "Strada Provinciale 263 ex SS105 di Castrovillari",
+              "ref": "SP263",
+              "surface": "asphalt"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "osmId": 16318549,
+      "regions": [
+        "calabria"
+      ],
+      "status": "hold",
+      "mappedRoadEnds": "both",
+      "caiId": 14535,
+      "sda": 3,
+      "ref": "654",
+      "totalM": 8726,
+      "endpoints": [
+        {
+          "node": 10128725619,
+          "present": true,
+          "roads": [
+            {
+              "id": 33815093,
+              "version": 11,
+              "highway": "unclassified",
+              "name": "Via Grotta del Romito"
+            }
+          ]
+        },
+        {
+          "node": 2640288698,
+          "present": true,
+          "roads": [
+            {
+              "id": 258703007,
+              "version": 9,
+              "highway": "unclassified",
+              "name": "Via Papa Giovanni XXIII"
+            },
+            {
+              "id": 667666828,
+              "version": 6,
+              "highway": "unclassified",
+              "name": "Via Abate Mastroti"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "osmId": 7781813,
+      "regions": [
+        "liguria"
+      ],
+      "status": "proposed_004",
+      "mappedRoadEnds": "both",
+      "caiId": 25,
+      "sda": 3,
+      "ref": "102",
+      "totalM": 18985,
+      "endpoints": [
+        {
+          "node": 2376726388,
+          "present": true,
+          "roads": [
+            {
+              "id": 404050730,
+              "version": 8,
+              "highway": "primary",
+              "name": "Via Roma",
+              "ref": "SS20",
+              "surface": "asphalt"
+            }
+          ]
+        },
+        {
+          "node": 1690932155,
+          "present": true,
+          "roads": [
+            {
+              "id": 303071532,
+              "version": 31,
+              "highway": "secondary",
+              "name": "Corso Mentone",
+              "ref": "SS1",
+              "surface": "asphalt"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "osmId": 16704305,
+      "regions": [
+        "liguria"
+      ],
+      "status": "hold",
+      "mappedRoadEnds": "both",
+      "caiId": 4195,
+      "sda": 4,
+      "ref": "116",
+      "totalM": 5029,
+      "endpoints": [
+        {
+          "node": 384830240,
+          "present": true,
+          "roads": [
+            {
+              "id": 30104068,
+              "version": 20,
+              "highway": "unclassified",
+              "name": "Piazza Biancheri",
+              "surface": "asphalt"
+            },
+            {
+              "id": 1224433169,
+              "version": 3,
+              "highway": "unclassified",
+              "name": "Piazza Biancheri"
+            },
+            {
+              "id": 1363670260,
+              "version": 2,
+              "highway": "pedestrian",
+              "name": "Via Serro",
+              "surface": "asphalt"
+            }
+          ]
+        },
+        {
+          "node": 331622279,
+          "present": true,
+          "roads": [
+            {
+              "id": 503555444,
+              "version": 5,
+              "highway": "unclassified",
+              "name": "Strada Provinciale Collabassa",
+              "ref": "SP72",
+              "surface": "asphalt"
+            }
+          ]
+        }
+      ],
+      "evidence": {
+        "reason": "hold identity: local OSM2CAI line is 5.029 km; regional historical inventory presents an Anello Grammondo across the same sector under 116 (26 km). Do not label this fragment an anello; verify its exact current regional ID first.",
+        "source": "https://www.alpmed.it/MT2_REL/2_Manutenzione%20REL_IM_CSS.htm"
+      }
+    },
+    {
+      "osmId": 9298310,
+      "regions": [
+        "puglia"
+      ],
+      "status": "already_public",
+      "mappedRoadEnds": "both",
+      "caiId": 29680,
+      "sda": 4,
+      "ref": "SI",
+      "startLabel": "Alberona",
+      "endLabel": "San Marco La Catola",
+      "totalM": 22124,
+      "endpoints": [
+        {
+          "node": 1111616314,
+          "present": true,
+          "roads": [
+            {
+              "id": 95968721,
+              "version": 8,
+              "highway": "residential",
+              "name": "C.so Vitt. Emanuele",
+              "surface": "cobblestone"
+            },
+            {
+              "id": 668348789,
+              "version": 3,
+              "highway": "secondary",
+              "ref": "SP130",
+              "surface": "asphalt"
+            },
+            {
+              "id": 668348847,
+              "version": 2,
+              "highway": "secondary",
+              "ref": "SP130",
+              "surface": "asphalt"
+            },
+            {
+              "id": 1108600984,
+              "version": 1,
+              "highway": "residential",
+              "name": "Piazza Civetta",
+              "surface": "pebblestone"
+            }
+          ]
+        },
+        {
+          "node": 513791856,
+          "present": true,
+          "roads": [
+            {
+              "id": 373034781,
+              "version": 3,
+              "highway": "residential"
+            },
+            {
+              "id": 373034783,
+              "version": 2,
+              "highway": "residential"
+            },
+            {
+              "id": 1123915809,
+              "version": 3,
+              "highway": "tertiary",
+              "name": "Viale Aldo Moro",
+              "ref": "SP2",
+              "surface": "asphalt"
+            },
+            {
+              "id": 1328845679,
+              "version": 3,
+              "highway": "tertiary",
+              "name": "Viale Aldo Moro",
+              "ref": "SP2",
+              "surface": "asphalt"
+            }
+          ]
+        }
+      ],
+      "evidence": {
+        "reason": "SI R18 same official endpoints and live canonical; CAI itself states under review, no new route",
+        "source": "https://www.cimabecco.it/trekking/sentiero-italia/tappa-si-r18/"
+      }
+    },
+    {
+      "osmId": 17027968,
+      "regions": [
+        "sardegna"
+      ],
+      "status": "hold",
+      "mappedRoadEnds": "both",
+      "caiId": 1260,
+      "sda": 3,
+      "ref": "104",
+      "startLabel": "Sarcerei",
+      "endLabel": "Lanusei",
+      "totalM": 11012,
+      "endpoints": [
+        {
+          "node": 266952175,
+          "present": true,
+          "roads": [
+            {
+              "id": 1097995221,
+              "version": 3,
+              "highway": "primary",
+              "name": "Strada Statale 198 di Seui e Lanusei",
+              "ref": "SS198",
+              "access": "yes",
+              "foot": "yes",
+              "surface": "asphalt"
+            }
+          ]
+        },
+        {
+          "node": 1787910640,
+          "present": true,
+          "roads": [
+            {
+              "id": 62982012,
+              "version": 13,
+              "highway": "secondary",
+              "name": "Viale Unità d'Italia",
+              "ref": "SS390",
+              "access": "yes",
+              "foot": "yes",
+              "surface": "asphalt"
+            },
+            {
+              "id": 1239839438,
+              "version": 6,
+              "highway": "secondary",
+              "name": "Viale Unità d'Italia",
+              "ref": "SS390",
+              "access": "yes",
+              "foot": "yes",
+              "surface": "asphalt"
+            }
+          ]
+        }
+      ],
+      "evidence": {
+        "reason": "Relation stops 252.19 m short of official station arrival.",
+        "source": "https://www.sardegnasentieri.it/sentiero/c104"
+      }
+    },
+    {
+      "osmId": 8748291,
+      "regions": [
+        "sicilia"
+      ],
+      "status": "excluded",
+      "mappedRoadEnds": "both",
+      "caiId": 29714,
+      "sda": 3,
+      "ref": "SI",
+      "startLabel": "Portella dell'Obolo",
+      "endLabel": "Portella Femmina Morta",
+      "totalM": 20617,
+      "endpoints": [
+        {
+          "node": 553381086,
+          "present": true,
+          "roads": [
+            {
+              "id": 396033424,
+              "version": 22,
+              "highway": "tertiary",
+              "name": "Strada Provinciale 168",
+              "ref": "SP168",
+              "surface": "asphalt"
+            },
+            {
+              "id": 605819468,
+              "version": 6,
+              "highway": "unclassified",
+              "surface": "compacted"
+            },
+            {
+              "id": 932816045,
+              "version": 1,
+              "highway": "tertiary",
+              "name": "Strada provinciale dei Monti Nebrodi II tratto",
+              "ref": "SP168/II",
+              "surface": "asphalt"
+            }
+          ]
+        },
+        {
+          "node": 553437111,
+          "present": true,
+          "roads": [
+            {
+              "id": 442461741,
+              "version": 13,
+              "highway": "secondary",
+              "name": "Strada statale di Cesarò",
+              "ref": "SS289",
+              "surface": "asphalt"
+            },
+            {
+              "id": 478965370,
+              "version": 3,
+              "highway": "secondary",
+              "name": "Strada statale di Cesarò",
+              "ref": "SS289",
+              "surface": "asphalt"
+            }
+          ]
+        }
+      ],
+      "evidence": {
+        "reason": "Sentiero Italia SI V20 already has its own live page",
+        "source": "https://www.cimabecco.it/trekking/sentiero-italia/tappa-si-v20/"
+      }
+    },
+    {
+      "osmId": 9758906,
+      "regions": [
+        "sicilia"
+      ],
+      "status": "hold",
+      "mappedRoadEnds": "both",
+      "caiId": 21628,
+      "sda": 3,
+      "ref": "974",
+      "totalM": 8454,
+      "endpoints": [
+        {
+          "node": 443790977,
+          "present": true,
+          "roads": [
+            {
+              "id": 239785256,
+              "version": 11,
+              "highway": "residential",
+              "name": "Via Casideddra",
+              "surface": "concrete"
+            }
+          ]
+        },
+        {
+          "node": 315058951,
+          "present": true,
+          "roads": [
+            {
+              "id": 212458172,
+              "version": 4,
+              "highway": "unclassified",
+              "name": "Via delle Cave",
+              "surface": "asphalt"
+            },
+            {
+              "id": 702092695,
+              "version": 3,
+              "highway": "unclassified",
+              "name": "Via Bugéber",
+              "surface": "paved"
+            },
+            {
+              "id": 702095773,
+              "version": 4,
+              "highway": "unclassified",
+              "name": "Via Bugeber",
+              "surface": "asphalt"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "osmId": 9759918,
+      "regions": [
+        "sicilia"
+      ],
+      "status": "proposed_004",
+      "mappedRoadEnds": "both",
+      "caiId": 11381,
+      "sda": 3,
+      "ref": "978V",
+      "totalM": 7731,
+      "endpoints": [
+        {
+          "node": 5424316894,
+          "present": true,
+          "roads": [
+            {
+              "id": 702095792,
+              "version": 12,
+              "highway": "secondary",
+              "name": "Strada Perimetrale Dietro Isola",
+              "surface": "asphalt"
+            }
+          ]
+        },
+        {
+          "node": 814625126,
+          "present": true,
+          "roads": [
+            {
+              "id": 702095776,
+              "version": 12,
+              "highway": "unclassified",
+              "name": "Via Cuddia Randazzo",
+              "surface": "compacted"
+            },
+            {
+              "id": 764391007,
+              "version": 10,
+              "highway": "unclassified",
+              "name": "Via Cuddia Randazzo"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "osmId": 9759919,
+      "regions": [
+        "sicilia"
+      ],
+      "status": "proposed_004",
+      "mappedRoadEnds": "both",
+      "caiId": 21621,
+      "sda": 3,
+      "ref": "979",
+      "totalM": 8313,
+      "endpoints": [
+        {
+          "node": 2213716599,
+          "present": true,
+          "roads": [
+            {
+              "id": 389240397,
+              "version": 9,
+              "highway": "residential",
+              "name": "Via Cuddia Rekhale",
+              "surface": "asphalt"
+            },
+            {
+              "id": 389514208,
+              "version": 8,
+              "highway": "tertiary",
+              "name": "Via Rizzo",
+              "surface": "asphalt"
+            }
+          ]
+        },
+        {
+          "node": 2213732915,
+          "present": true,
+          "roads": [
+            {
+              "id": 211364816,
+              "version": 11,
+              "highway": "residential",
+              "name": "Via Coste di Ghirlanda"
+            },
+            {
+              "id": 702107959,
+              "version": 7,
+              "highway": "tertiary",
+              "name": "Via Ghirlanda",
+              "ref": "SB36",
+              "surface": "asphalt"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "osmId": 11295384,
+      "regions": [
+        "sicilia"
+      ],
+      "status": "hold",
+      "mappedRoadEnds": "both",
+      "caiId": 5255,
+      "sda": 3,
+      "ref": "862",
+      "startLabel": "Nunziata",
+      "endLabel": "Presa",
+      "totalM": 6923,
+      "endpoints": [
+        {
+          "node": 3256954501,
+          "present": true,
+          "roads": [
+            {
+              "id": 491769517,
+              "version": 3,
+              "highway": "residential",
+              "name": "Via del Santuario",
+              "surface": "asphalt"
+            },
+            {
+              "id": 825471324,
+              "version": 2,
+              "highway": "tertiary",
+              "name": "Via Vena",
+              "ref": "SP68",
+              "surface": "asphalt"
+            },
+            {
+              "id": 825471325,
+              "version": 2,
+              "highway": "tertiary",
+              "name": "Via Vena",
+              "ref": "SP68",
+              "surface": "asphalt"
+            }
+          ]
+        },
+        {
+          "node": 4816563988,
+          "present": true,
+          "roads": [
+            {
+              "id": 489422996,
+              "version": 2,
+              "highway": "residential",
+              "name": "Via Circumetnea"
+            }
+          ]
+        }
+      ],
+      "reason": "Swing gate on member node 9538497907; mapped pedestrian access unspecified. No official confirmation of the gate scope; do not infer closure or permission."
+    },
+    {
+      "osmId": 15413144,
+      "regions": [
+        "sicilia"
+      ],
+      "status": "reviewable",
+      "mappedRoadEnds": "both",
+      "caiId": 2895,
+      "sda": 4,
+      "ref": "697A",
+      "startLabel": "Carvunere",
+      "endLabel": "Grotta Genovese",
+      "totalM": 984,
+      "endpoints": [
+        {
+          "node": 1170468841,
+          "present": true,
+          "roads": [
+            {
+              "id": 101362443,
+              "version": 3,
+              "highway": "unclassified",
+              "surface": "unpaved"
+            },
+            {
+              "id": 101362446,
+              "version": 6,
+              "highway": "unclassified",
+              "surface": "unpaved"
+            },
+            {
+              "id": 1135443536,
+              "version": 1,
+              "highway": "unclassified",
+              "surface": "unpaved"
+            }
+          ]
+        },
+        {
+          "node": 1170469004,
+          "present": true,
+          "roads": [
+            {
+              "id": 101362455,
+              "version": 2,
+              "highway": "unclassified",
+              "surface": "paving_stones"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "osmId": 2461280,
+      "regions": [
+        "toscana"
+      ],
+      "status": "already_public",
+      "mappedRoadEnds": "both",
+      "caiId": 3403,
+      "sda": 4,
+      "ref": "139",
+      "startLabel": "Marina di Campo",
+      "endLabel": "Marina di Campo",
+      "totalM": 4408,
+      "endpoints": [
+        {
+          "node": 300665290,
+          "present": true,
+          "roads": [
+            {
+              "id": 125815197,
+              "version": 9,
+              "highway": "residential",
+              "name": "Piazza Sandro Pertini",
+              "surface": "asphalt"
+            },
+            {
+              "id": 125815198,
+              "version": 9,
+              "highway": "residential",
+              "name": "Via degli Albarelli",
+              "surface": "asphalt"
+            },
+            {
+              "id": 549788760,
+              "version": 2,
+              "highway": "residential",
+              "name": "Via degli Albarelli",
+              "surface": "asphalt"
+            }
+          ]
+        },
+        {
+          "node": 319279945,
+          "present": true,
+          "roads": [
+            {
+              "id": 29032644,
+              "version": 18,
+              "highway": "residential",
+              "surface": "asphalt"
+            }
+          ]
+        }
+      ],
+      "evidence": {
+        "reason": "hold: original relation endpoints 414.61 m apart; official Park loop uses a distinct connection, not inferred automatically",
+        "source": "https://www.islepark.it/percorsi/percorso-di-capo-poro/"
+      }
+    },
+    {
+      "osmId": 7857758,
+      "regions": [
+        "toscana"
+      ],
+      "status": "already_public",
+      "mappedRoadEnds": "both",
+      "caiId": 3966,
+      "sda": 4,
+      "ref": "266",
+      "startLabel": "Colle Reciso",
+      "endLabel": "Le Foci",
+      "totalM": 2166,
+      "endpoints": [
+        {
+          "node": 12526367934,
+          "present": true,
+          "roads": [
+            {
+              "id": 35472433,
+              "version": 11,
+              "highway": "tertiary",
+              "surface": "asphalt"
+            },
+            {
+              "id": 38054101,
+              "version": 7,
+              "highway": "residential",
+              "surface": "asphalt"
+            }
+          ]
+        },
+        {
+          "node": 245026490,
+          "present": true,
+          "roads": [
+            {
+              "id": 68718178,
+              "version": 6,
+              "highway": "secondary",
+              "name": "Via Valle di Lazzaro",
+              "ref": "SP24",
+              "surface": "asphalt"
+            },
+            {
+              "id": 390796116,
+              "version": 3,
+              "highway": "unclassified",
+              "name": "Via Le Foci",
+              "surface": "asphalt"
+            }
+          ]
+        }
+      ],
+      "evidence": {
+        "pack": "CAI_BULK_004_RESERVES_STAGED_20261208_2356.json.gz"
+      }
+    },
+    {
+      "osmId": 8213280,
+      "regions": [
+        "toscana"
+      ],
+      "status": "already_public",
+      "mappedRoadEnds": "both",
+      "caiId": 4016,
+      "sda": 4,
+      "ref": "217",
+      "totalM": 3089,
+      "endpoints": [
+        {
+          "node": 2719502406,
+          "present": true,
+          "roads": [
+            {
+              "id": 788291917,
+              "version": 4,
+              "highway": "secondary",
+              "name": "Via Provinciale Est",
+              "ref": "SP26b",
+              "surface": "asphalt"
+            }
+          ]
+        },
+        {
+          "node": 5516516744,
+          "present": true,
+          "roads": [
+            {
+              "id": 114538507,
+              "version": 14,
+              "highway": "residential",
+              "surface": "asphalt"
+            }
+          ]
+        }
+      ],
+      "evidence": {
+        "titleCandidate": "217 · Da Acquaviva a Monserrato per i Sassi Turchini",
+        "source": "https://www.caielba.it/percorsi/217/",
+        "reason": "CAI Elba page shows 4 km versus 3.089 km ODbL line. Compare terminals before treating them as same complete route."
+      }
+    },
+    {
+      "osmId": 8213496,
+      "regions": [
+        "toscana"
+      ],
+      "status": "already_public",
+      "mappedRoadEnds": "both",
+      "caiId": 3995,
+      "sda": 3,
+      "ref": "224",
+      "totalM": 1477,
+      "endpoints": [
+        {
+          "node": 3056191105,
+          "present": true,
+          "roads": [
+            {
+              "id": 114538507,
+              "version": 14,
+              "highway": "residential",
+              "surface": "asphalt"
+            },
+            {
+              "id": 580412017,
+              "version": 3,
+              "highway": "residential",
+              "name": "Località Monserrato",
+              "surface": "asphalt"
+            }
+          ]
+        },
+        {
+          "node": 266300126,
+          "present": true,
+          "roads": [
+            {
+              "id": 414379842,
+              "version": 2,
+              "highway": "residential",
+              "name": "Località Travaglio",
+              "foot": "yes",
+              "surface": "asphalt"
+            },
+            {
+              "id": 580458546,
+              "version": 2,
+              "highway": "residential",
+              "name": "Località Travaglio",
+              "foot": "yes",
+              "surface": "asphalt"
+            }
+          ]
+        }
+      ],
+      "evidence": {
+        "titleCandidate": "224 · Da Barbarossa alla valle di Monserrato",
+        "source": "https://www.islepark.it/percorsi/percorso-del-santuario-del-monserrato/",
+        "reason": "The park confirms this leg within a separate 9.6 km loop; match the leg geometry without borrowing whole-loop length, difficulty or track."
+      }
+    },
+    {
+      "osmId": 7560640,
+      "regions": [
+        "umbria"
+      ],
+      "status": "proposed_004",
+      "mappedRoadEnds": "both",
+      "caiId": 21098,
+      "sda": 4,
+      "ref": "374A",
+      "totalM": 1588,
+      "endpoints": [
+        {
+          "node": 1204777843,
+          "present": true,
+          "roads": [
+            {
+              "id": 521861864,
+              "version": 4,
+              "highway": "unclassified"
+            },
+            {
+              "id": 523230481,
+              "version": 2,
+              "highway": "unclassified"
+            }
+          ]
+        },
+        {
+          "node": 5094257424,
+          "present": true,
+          "roads": [
+            {
+              "id": 521631211,
+              "version": 7,
+              "highway": "secondary",
+              "name": "Strada Regionale 319 Sellanese",
+              "ref": "SR319",
+              "surface": "asphalt"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "osmId": 9837073,
+      "regions": [
+        "abruzzo"
+      ],
+      "status": "reviewable",
+      "mappedRoadEnds": "one"
+    },
+    {
+      "osmId": 11156610,
+      "regions": [
+        "abruzzo",
+        "marche"
+      ],
+      "status": "reviewable",
+      "mappedRoadEnds": "one",
+      "caiId": 3943,
+      "sda": 3,
+      "totalM": 2544
+    },
+    {
+      "osmId": 14675462,
+      "regions": [
+        "abruzzo"
+      ],
+      "status": "reviewable",
+      "mappedRoadEnds": "one"
+    },
+    {
+      "osmId": 14675494,
+      "regions": [
+        "abruzzo"
+      ],
+      "status": "reviewable",
+      "mappedRoadEnds": "one"
+    },
+    {
+      "osmId": 14675951,
+      "regions": [
+        "abruzzo"
+      ],
+      "status": "reviewable",
+      "mappedRoadEnds": "one"
+    },
+    {
+      "osmId": 14965143,
+      "regions": [
+        "abruzzo"
+      ],
+      "status": "reviewable",
+      "mappedRoadEnds": "one"
+    },
+    {
+      "osmId": 14974020,
+      "regions": [
+        "abruzzo"
+      ],
+      "status": "reviewable",
+      "mappedRoadEnds": "one"
+    },
+    {
+      "osmId": 15262454,
+      "regions": [
+        "abruzzo"
+      ],
+      "status": "reviewable",
+      "mappedRoadEnds": "one"
+    },
+    {
+      "osmId": 16757473,
+      "regions": [
+        "abruzzo"
+      ],
+      "status": "reviewable",
+      "mappedRoadEnds": "one"
+    },
+    {
+      "osmId": 16759179,
+      "regions": [
+        "abruzzo"
+      ],
+      "status": "reviewable",
+      "mappedRoadEnds": "one"
+    },
+    {
+      "osmId": 16759180,
+      "regions": [
+        "abruzzo"
+      ],
+      "status": "reviewable",
+      "mappedRoadEnds": "one"
+    },
+    {
+      "osmId": 16759182,
+      "regions": [
+        "abruzzo"
+      ],
+      "status": "reviewable",
+      "mappedRoadEnds": "one"
+    },
+    {
+      "osmId": 16759183,
+      "regions": [
+        "abruzzo"
+      ],
+      "status": "reviewable",
+      "mappedRoadEnds": "one"
+    },
+    {
+      "osmId": 17633887,
+      "regions": [
+        "abruzzo"
+      ],
+      "status": "reviewable",
+      "mappedRoadEnds": "one"
+    },
+    {
+      "osmId": 18608565,
+      "regions": [
+        "abruzzo"
+      ],
+      "status": "reviewable",
+      "mappedRoadEnds": "one"
+    },
+    {
+      "osmId": 18608572,
+      "regions": [
+        "abruzzo"
+      ],
+      "status": "reviewable",
+      "mappedRoadEnds": "one"
+    },
+    {
+      "osmId": 18651779,
+      "regions": [
+        "abruzzo"
+      ],
+      "status": "reviewable",
+      "mappedRoadEnds": "one"
+    },
+    {
+      "osmId": 19170175,
+      "regions": [
+        "abruzzo"
+      ],
+      "status": "reviewable",
+      "mappedRoadEnds": "one"
+    },
+    {
+      "osmId": 19176313,
+      "regions": [
+        "abruzzo"
+      ],
+      "status": "reviewable",
+      "mappedRoadEnds": "one"
+    },
+    {
+      "osmId": 13383652,
+      "regions": [
+        "basilicata"
+      ],
+      "status": "reviewable",
+      "mappedRoadEnds": "one",
+      "caiId": 1081,
+      "sda": 4,
+      "ref": "702",
+      "totalM": 11458
+    },
+    {
+      "osmId": 13437033,
+      "regions": [
+        "basilicata"
+      ],
+      "status": "reviewable",
+      "mappedRoadEnds": "one",
+      "caiId": 994,
+      "sda": 4,
+      "ref": "714",
+      "totalM": 3129
+    },
+    {
+      "osmId": 13482531,
+      "regions": [
+        "basilicata"
+      ],
+      "status": "reviewable",
+      "mappedRoadEnds": "one",
+      "caiId": 21041,
+      "sda": 3,
+      "ref": "950",
+      "totalM": 4763
+    },
+    {
+      "osmId": 12766715,
+      "regions": [
+        "calabria"
+      ],
+      "status": "reviewable",
+      "mappedRoadEnds": "one",
+      "caiId": 21419,
+      "sda": 4,
+      "ref": "664C",
+      "totalM": 4079
+    },
+    {
+      "osmId": 12767022,
+      "regions": [
+        "calabria"
+      ],
+      "status": "reviewable",
+      "mappedRoadEnds": "one",
+      "caiId": 21421,
+      "sda": 4,
+      "ref": "664G",
+      "totalM": 1495
+    },
+    {
+      "osmId": 16317746,
+      "regions": [
+        "calabria"
+      ],
+      "status": "reviewable",
+      "mappedRoadEnds": "one",
+      "caiId": 14545,
+      "sda": 3,
+      "ref": "614E",
+      "totalM": 1778
+    },
+    {
+      "osmId": 16317893,
+      "regions": [
+        "calabria"
+      ],
+      "status": "reviewable",
+      "mappedRoadEnds": "one",
+      "caiId": 14542,
+      "sda": 3,
+      "ref": "805A",
+      "totalM": 3941
+    },
+    {
+      "osmId": 16317928,
+      "regions": [
+        "calabria"
+      ],
+      "status": "reviewable",
+      "mappedRoadEnds": "one",
+      "caiId": 14534,
+      "sda": 3,
+      "ref": "805B",
+      "totalM": 3424
+    },
+    {
+      "osmId": 16317966,
+      "regions": [
+        "calabria"
+      ],
+      "status": "reviewable",
+      "mappedRoadEnds": "one",
+      "caiId": 14541,
+      "sda": 3,
+      "ref": "805C",
+      "totalM": 1495
+    },
+    {
+      "osmId": 16318049,
+      "regions": [
+        "calabria"
+      ],
+      "status": "reviewable",
+      "mappedRoadEnds": "one",
+      "caiId": 14540,
+      "sda": 3,
+      "ref": "805F",
+      "totalM": 4038
+    },
+    {
+      "osmId": 2068875,
+      "regions": [
+        "lazio"
+      ],
+      "status": "reviewable",
+      "mappedRoadEnds": "one",
+      "caiId": 5685,
+      "sda": 4,
+      "ref": "305",
+      "startLabel": "Roccagiovine",
+      "endLabel": "Monte Gennaro",
+      "totalM": 9853,
+      "endpoints": [
+        {
+          "node": 4866638615,
+          "present": true,
+          "roads": []
+        },
+        {
+          "node": 807080158,
+          "present": true,
+          "roads": [
+            {
+              "id": 53535327,
+              "version": 7,
+              "highway": "residential",
+              "name": "Via Core Tondo",
+              "surface": "asphalt"
+            },
+            {
+              "id": 66755033,
+              "version": 8,
+              "highway": "residential",
+              "surface": "sett"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "osmId": 10645471,
+      "regions": [
+        "lazio"
+      ],
+      "status": "reviewable",
+      "mappedRoadEnds": "one",
+      "caiId": 16489,
+      "sda": 4,
+      "ref": "401",
+      "startLabel": "Località Campoforogna Terminillo",
+      "endLabel": "Rif. A.Sebastiani Terminillo",
+      "totalM": 5455,
+      "endpoints": [
+        {
+          "node": 868348553,
+          "present": true,
+          "roads": []
+        },
+        {
+          "node": 861391436,
+          "present": true,
+          "roads": [
+            {
+              "id": 353188872,
+              "version": 8,
+              "highway": "secondary",
+              "name": "Turistica del Terminillo",
+              "ref": "SP10",
+              "surface": "asphalt"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "osmId": 11211743,
+      "regions": [
+        "lazio"
+      ],
+      "status": "reviewable",
+      "mappedRoadEnds": "one",
+      "caiId": 14161,
+      "sda": 4,
+      "ref": "420",
+      "startLabel": "Poggio Bustone convento Francescano",
+      "endLabel": "Cima D'Arme",
+      "totalM": 5394,
+      "endpoints": [
+        {
+          "node": 2528101173,
+          "present": true,
+          "roads": []
+        },
+        {
+          "node": 1625872976,
+          "present": true,
+          "roads": [
+            {
+              "id": 129776341,
+              "version": 8,
+              "highway": "residential",
+              "name": "Via San Giacomo",
+              "surface": "asphalt"
+            },
+            {
+              "id": 545474511,
+              "version": 3,
+              "highway": "residential",
+              "name": "Via San Giacomo",
+              "surface": "asphalt"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "osmId": 12410991,
+      "regions": [
+        "lazio"
+      ],
+      "status": "reviewable",
+      "mappedRoadEnds": "one",
+      "caiId": 21703,
+      "sda": 4,
+      "ref": "369B",
+      "totalM": 1239,
+      "endpoints": [
+        {
+          "node": 8481021774,
+          "present": true,
+          "roads": []
+        },
+        {
+          "node": 3787886793,
+          "present": true,
+          "roads": [
+            {
+              "id": 912957793,
+              "version": 2,
+              "highway": "unclassified"
+            },
+            {
+              "id": 912957794,
+              "version": 2,
+              "highway": "unclassified"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "osmId": 12463633,
+      "regions": [
+        "lazio"
+      ],
+      "status": "reviewable",
+      "mappedRoadEnds": "one",
+      "caiId": 11193,
+      "sda": 4,
+      "ref": "270A",
+      "startLabel": "Percorso 270",
+      "endLabel": "Parcheggio Lago di Martignano",
+      "totalM": 988,
+      "endpoints": [
+        {
+          "node": 1916142577,
+          "present": true,
+          "roads": [
+            {
+              "id": 34731216,
+              "version": 24,
+              "highway": "unclassified"
+            }
+          ]
+        },
+        {
+          "node": 412445410,
+          "present": true,
+          "roads": []
+        }
+      ]
+    },
+    {
+      "osmId": 12692456,
+      "regions": [
+        "lazio"
+      ],
+      "status": "reviewable",
+      "mappedRoadEnds": "one",
+      "caiId": 6119,
+      "sda": 4,
+      "ref": "300B",
+      "startLabel": "Fonte del Campo",
+      "endLabel": "Macera della Morte (innesto301)",
+      "totalM": 12324,
+      "endpoints": [
+        {
+          "node": 5017526134,
+          "present": true,
+          "roads": []
+        },
+        {
+          "node": 11125432223,
+          "present": true,
+          "roads": [
+            {
+              "id": 513236339,
+              "version": 4,
+              "highway": "unclassified",
+              "surface": "asphalt"
+            },
+            {
+              "id": 1226970765,
+              "version": 2,
+              "highway": "unclassified",
+              "surface": "asphalt"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "osmId": 12887106,
+      "regions": [
+        "lazio"
+      ],
+      "status": "reviewable",
+      "mappedRoadEnds": "one",
+      "caiId": 20655,
+      "sda": 4,
+      "ref": "210A",
+      "startLabel": "Magliano Romano",
+      "endLabel": "Fontanile Citerna",
+      "totalM": 2873,
+      "endpoints": [
+        {
+          "node": 1014804980,
+          "present": true,
+          "roads": []
+        },
+        {
+          "node": 4713818330,
+          "present": true,
+          "roads": [
+            {
+              "id": 478123615,
+              "version": 2,
+              "highway": "unclassified"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "osmId": 14114194,
+      "regions": [
+        "lazio"
+      ],
+      "status": "reviewable",
+      "mappedRoadEnds": "one",
+      "caiId": 10407,
+      "sda": 3,
+      "ref": "466",
+      "totalM": 9532,
+      "endpoints": [
+        {
+          "node": 2356321893,
+          "present": true,
+          "roads": [
+            {
+              "id": 438955472,
+              "version": 1,
+              "highway": "unclassified",
+              "name": "Via Forti"
+            },
+            {
+              "id": 438955487,
+              "version": 1,
+              "highway": "unclassified",
+              "name": "Via Forte Midiella"
+            }
+          ]
+        },
+        {
+          "node": 9721549116,
+          "present": true,
+          "roads": []
+        }
+      ]
+    },
+    {
+      "osmId": 1143785,
+      "regions": [
+        "liguria"
+      ],
+      "status": "reviewable",
+      "mappedRoadEnds": "one"
+    },
+    {
+      "osmId": 7331937,
+      "regions": [
+        "sardegna"
+      ],
+      "status": "reviewable",
+      "mappedRoadEnds": "one",
+      "caiId": 23511,
+      "sda": 3,
+      "ref": "102",
+      "startLabel": "Gairo Taquisara",
+      "endLabel": "Gairo Taquisara",
+      "totalM": 7039
+    },
+    {
+      "osmId": 7333604,
+      "regions": [
+        "sardegna"
+      ],
+      "status": "reviewable",
+      "mappedRoadEnds": "one",
+      "caiId": 20299,
+      "sda": 3,
+      "ref": "502",
+      "startLabel": "Ulassai",
+      "totalM": 2445
+    },
+    {
+      "osmId": 21995594,
+      "regions": [
+        "sardegna"
+      ],
+      "status": "reviewable",
+      "mappedRoadEnds": "one",
+      "caiId": 31342,
+      "sda": 3,
+      "ref": "435",
+      "totalM": 9046
+    },
+    {
+      "osmId": 7844247,
+      "regions": [
+        "sicilia"
+      ],
+      "status": "reviewable",
+      "mappedRoadEnds": "one",
+      "caiId": 1972,
+      "sda": 4,
+      "ref": "707",
+      "startLabel": "Piano Fiera",
+      "endLabel": "Rifugio della Galvarina",
+      "totalM": 5212
+    },
+    {
+      "osmId": 7857018,
+      "regions": [
+        "sicilia"
+      ],
+      "status": "reviewable",
+      "mappedRoadEnds": "one",
+      "caiId": 21901,
+      "sda": 3,
+      "ref": "721",
+      "startLabel": "Clan dei Ragazzi",
+      "endLabel": "Piano Provenzana",
+      "totalM": 2845
+    },
+    {
+      "osmId": 9758842,
+      "regions": [
+        "sicilia"
+      ],
+      "status": "proposed_004",
+      "mappedRoadEnds": "one",
+      "caiId": 16146,
+      "sda": 3,
+      "ref": "973",
+      "totalM": 6943
+    },
+    {
+      "osmId": 9758859,
+      "regions": [
+        "sicilia"
+      ],
+      "status": "proposed_004",
+      "mappedRoadEnds": "one",
+      "caiId": 21630,
+      "sda": 3,
+      "ref": "972V",
+      "totalM": 1138
+    },
+    {
+      "osmId": 9759134,
+      "regions": [
+        "sicilia"
+      ],
+      "status": "hold",
+      "mappedRoadEnds": "one",
+      "caiId": 9553,
+      "sda": 3,
+      "ref": "975",
+      "totalM": 8948
+    },
+    {
+      "osmId": 9759911,
+      "regions": [
+        "sicilia"
+      ],
+      "status": "proposed_004",
+      "mappedRoadEnds": "one",
+      "caiId": 16484,
+      "sda": 3,
+      "ref": "978",
+      "totalM": 6382
+    },
+    {
+      "osmId": 9818344,
+      "regions": [
+        "sicilia"
+      ],
+      "status": "hold",
+      "mappedRoadEnds": "one",
+      "caiId": 11391,
+      "sda": 3,
+      "ref": "976C",
+      "totalM": 1333
+    },
+    {
+      "osmId": 10599634,
+      "regions": [
+        "sicilia"
+      ],
+      "status": "hold",
+      "mappedRoadEnds": "one",
+      "caiId": 16510,
+      "sda": 3,
+      "ref": "980",
+      "totalM": 14303
+    },
+    {
+      "osmId": 13571057,
+      "regions": [
+        "sicilia"
+      ],
+      "status": "reviewable",
+      "mappedRoadEnds": "one",
+      "caiId": 20807,
+      "sda": 3,
+      "ref": "171",
+      "totalM": 2999
+    },
+    {
+      "osmId": 13573639,
+      "regions": [
+        "sicilia"
+      ],
+      "status": "reviewable",
+      "mappedRoadEnds": "one",
+      "caiId": 20271,
+      "sda": 3,
+      "ref": "137",
+      "totalM": 2307
+    },
+    {
+      "osmId": 13573641,
+      "regions": [
+        "sicilia"
+      ],
+      "status": "reviewable",
+      "mappedRoadEnds": "one",
+      "caiId": 15537,
+      "sda": 3,
+      "ref": "133",
+      "totalM": 2506
+    },
+    {
+      "osmId": 13573643,
+      "regions": [
+        "sicilia"
+      ],
+      "status": "reviewable",
+      "mappedRoadEnds": "one",
+      "caiId": 20814,
+      "sda": 3,
+      "ref": "131",
+      "totalM": 2193
+    },
+    {
+      "osmId": 13638891,
+      "regions": [
+        "sicilia"
+      ],
+      "status": "reviewable",
+      "mappedRoadEnds": "one",
+      "caiId": 18817,
+      "sda": 4,
+      "ref": "842",
+      "startLabel": "C.da S. Marco",
+      "endLabel": "Santuario di Gulfi",
+      "totalM": 5443
+    },
+    {
+      "osmId": 13658555,
+      "regions": [
+        "sicilia"
+      ],
+      "status": "reviewable",
+      "mappedRoadEnds": "one",
+      "caiId": 20850,
+      "sda": 3,
+      "ref": "163",
+      "startLabel": "via Falzone",
+      "endLabel": "Cozzo S. Rocco",
+      "totalM": 5942
+    },
+    {
+      "osmId": 13666609,
+      "regions": [
+        "sicilia"
+      ],
+      "status": "reviewable",
+      "mappedRoadEnds": "one",
+      "caiId": 20833,
+      "sda": 3,
+      "ref": "114",
+      "startLabel": "Scala Masello - sentiero 113",
+      "endLabel": "Ingresso Demanio Villaciambra",
+      "totalM": 5577
+    },
+    {
+      "osmId": 13674210,
+      "regions": [
+        "sicilia"
+      ],
+      "status": "reviewable",
+      "mappedRoadEnds": "one",
+      "caiId": 20706,
+      "sda": 3,
+      "ref": "160",
+      "startLabel": "Portella Torretta",
+      "endLabel": "Pizzo Manolfo",
+      "totalM": 6531
+    },
+    {
+      "osmId": 13680536,
+      "regions": [
+        "sicilia"
+      ],
+      "status": "reviewable",
+      "mappedRoadEnds": "one",
+      "caiId": 15532,
+      "sda": 3,
+      "ref": "125",
+      "startLabel": "Cozzo di Castro",
+      "endLabel": "Punta Moarda",
+      "totalM": 4297
+    },
+    {
+      "osmId": 17725758,
+      "regions": [
+        "sicilia"
+      ],
+      "status": "reviewable",
+      "mappedRoadEnds": "one",
+      "caiId": 6247,
+      "sda": 3,
+      "ref": "000",
+      "totalM": 1814
+    },
+    {
+      "osmId": 2463539,
+      "regions": [
+        "toscana"
+      ],
+      "status": "already_public",
+      "mappedRoadEnds": "one",
+      "caiId": 4029,
+      "sda": 4,
+      "ref": "249",
+      "startLabel": "Scaglieri",
+      "endLabel": "Viticcio",
+      "totalM": 1055
+    },
+    {
+      "osmId": 7847292,
+      "regions": [
+        "toscana"
+      ],
+      "status": "already_public",
+      "mappedRoadEnds": "one",
+      "caiId": 4019,
+      "sda": 4,
+      "ref": "111",
+      "startLabel": "SP monte Perone",
+      "totalM": 1017
+    },
+    {
+      "osmId": 7847364,
+      "regions": [
+        "toscana"
+      ],
+      "status": "already_public",
+      "mappedRoadEnds": "one",
+      "caiId": 2605,
+      "sda": 4,
+      "ref": "113",
+      "startLabel": "Zanca",
+      "endLabel": "103",
+      "totalM": 3240
+    },
+    {
+      "osmId": 7854147,
+      "regions": [
+        "toscana"
+      ],
+      "status": "already_public",
+      "mappedRoadEnds": "one",
+      "caiId": 4039,
+      "sda": 4,
+      "ref": "203",
+      "totalM": 2023
+    },
+    {
+      "osmId": 8213213,
+      "regions": [
+        "toscana"
+      ],
+      "status": "already_public",
+      "mappedRoadEnds": "one",
+      "caiId": 22249,
+      "sda": 4,
+      "ref": "225",
+      "totalM": 1441
+    },
+    {
+      "osmId": 10399544,
+      "regions": [
+        "toscana"
+      ],
+      "status": "already_public",
+      "mappedRoadEnds": "one",
+      "caiId": 3253,
+      "sda": 4,
+      "ref": "254",
+      "totalM": 2425
+    },
+    {
+      "osmId": 10410499,
+      "regions": [
+        "toscana"
+      ],
+      "status": "already_public",
+      "mappedRoadEnds": "one",
+      "caiId": 3916,
+      "sda": 4,
+      "ref": "261",
+      "totalM": 3366
+    },
+    {
+      "osmId": 10410536,
+      "regions": [
+        "toscana"
+      ],
+      "status": "already_public",
+      "mappedRoadEnds": "one",
+      "caiId": 3976,
+      "sda": 4,
+      "ref": "221",
+      "totalM": 1753
+    },
+    {
+      "osmId": 10442843,
+      "regions": [
+        "toscana"
+      ],
+      "status": "already_public",
+      "mappedRoadEnds": "one",
+      "caiId": 3424,
+      "sda": 4,
+      "ref": "258",
+      "totalM": 3517
+    },
+    {
+      "osmId": 13909151,
+      "regions": [
+        "toscana"
+      ],
+      "status": "reviewable",
+      "mappedRoadEnds": "one",
+      "caiId": 11157,
+      "sda": 4,
+      "ref": "646",
+      "totalM": 965
+    },
+    {
+      "osmId": 15057415,
+      "regions": [
+        "toscana"
+      ],
+      "status": "reviewable",
+      "mappedRoadEnds": "one",
+      "caiId": 11159,
+      "sda": 4,
+      "ref": "653",
+      "totalM": 2972
+    },
+    {
+      "osmId": 15831444,
+      "regions": [
+        "toscana"
+      ],
+      "status": "reviewable",
+      "mappedRoadEnds": "one",
+      "caiId": 4360,
+      "sda": 3,
+      "ref": "619",
+      "totalM": 6628
+    },
+    {
+      "osmId": 17064724,
+      "regions": [
+        "toscana"
+      ],
+      "status": "reviewable",
+      "mappedRoadEnds": "one",
+      "caiId": 11181,
+      "sda": 4,
+      "ref": "618",
+      "totalM": 6485
+    },
+    {
+      "osmId": 18666112,
+      "regions": [
+        "toscana"
+      ],
+      "status": "reviewable",
+      "mappedRoadEnds": "one",
+      "caiId": 27924,
+      "sda": 4,
+      "ref": "606C",
+      "totalM": 1053
+    },
+    {
+      "osmId": 19552021,
+      "regions": [
+        "umbria"
+      ],
+      "status": "reviewable",
+      "mappedRoadEnds": "one",
+      "caiId": 28787,
+      "sda": 3,
+      "ref": "643B",
+      "totalM": 1269,
+      "endpoints": [
+        {
+          "node": 1164391066,
+          "present": true,
+          "roads": [
+            {
+              "id": 597870659,
+              "version": 4,
+              "highway": "unclassified",
+              "name": "Via Monte San Pancrazio"
+            }
+          ]
+        },
+        {
+          "node": 2114098614,
+          "present": true,
+          "roads": []
+        }
+      ]
+    }
+  ]
+}
