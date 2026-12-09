@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import {readPrivateReleaseDelta} from './atlas_v2_release_delta.mjs';
 import { buildPageMetadata } from './page_metadata_v1.mjs';
 import { writeClimbingGymPages } from './climbing_gyms_v1.mjs';
 /* global process, console */
@@ -50,7 +51,9 @@ import { summarizeImportCatalog, importHistory } from './import_metrics_v1.mjs';
 import { findTrailLandmark, indexTrailLandmarks, numberedTrailTitle } from '../src/lib/trailNumberTitle.js';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = join(ROOT, 'dist');
-const DATA = join(ROOT, 'public', 'data');
+const SOURCE_DATA = join(ROOT, 'public', 'data');
+const atlasReleaseDelta=readPrivateReleaseDelta(ROOT);
+const DATA=atlasReleaseDelta?join(DIST,'data'):SOURCE_DATA;
 const SITE = (process.env.SITE_URL || process.env.VITE_SITE_URL || 'https://www.cimabecco.it').replace(/\/+$/, '');
 const TODAY = new Date().toISOString().slice(0, 10);
 const TILE = 5;
@@ -66,11 +69,12 @@ if (!existsSync(DIST)) {
 for (const dir of ['place', 'country', 'route', 'cime', 'passi', 'laghi', 'ferrate', 'falesie', 'sezioni-cai', 'palestre']) rmSync(join(DIST, dir), { recursive: true, force: true });
 
 const readJson = (path) => JSON.parse(readFileSync(path, 'utf8'));
-const caiPublic=stageCaiPublicCatalog({source:DATA,dist:DIST,
+const caiPublic=stageCaiPublicCatalog({source:SOURCE_DATA,dist:DIST,
   release:join(ROOT,'data/osm2cai/public-release-v1.json'),idsPath:join(ROOT,'data/osm2cai/confirmed-ids-v1.json')});
 const externalExcursionCount=stageExternalExcursions({root:join(DIST,'data'),release:join(ROOT,'data/escursioni/external-release-v1.json')});
 const proposedLoopCount=stageProposedLoops({root:join(DIST,'data'),release:join(ROOT,'data/escursioni/anelli-proposti/release.v1.json')});
-const routeDataPath=caiPublic||externalExcursionCount||proposedLoopCount?join(DIST,'data'):DATA;
+const routeDataPath=atlasReleaseDelta||caiPublic||externalExcursionCount||proposedLoopCount?join(DIST,'data'):DATA;
+if(atlasReleaseDelta)atlasReleaseDelta.applyDirect(DATA);
 if(externalExcursionCount)console.log('Escursioni da fonti aperte importate:',externalExcursionCount);
 if(caiPublic)console.log('Catalogo CAI:',caiPublic.visible,'visibili;',caiPublic.archive.length,'archiviati;',caiPublic.pilot);
 if(caiPublic){
@@ -239,9 +243,13 @@ function applyTrailLandmarks(rows) {
   }
   return changed;
 }
-const routesFile = readJson(join(routeDataPath, 'routes.json'));
+let routesFile = readJson(join(routeDataPath, 'routes.json'));
+const initialFeatured=Array.isArray(routesFile)?routesFile:routesFile.routes;
+const featuredLandmarksChanged=applyTrailLandmarks(initialFeatured);
+const projectedFeatured=atlasReleaseDelta?.applyRoute('routes.json',routesFile)??routesFile;
+if(featuredLandmarksChanged||projectedFeatured!==routesFile)writeFileSync(join(routeDataPath,'routes.json'),JSON.stringify(projectedFeatured)+'\n');
+routesFile=projectedFeatured;
 const featured = Array.isArray(routesFile) ? routesFile : routesFile.routes;
-if(applyTrailLandmarks(featured))writeFileSync(join(routeDataPath,'routes.json'),JSON.stringify(routesFile)+'\n');
 // Il generatore SEO legge gli shard solo in build: nessun download aggiuntivo sul telefono.
 const routeIndex = new Map(featured.map((route) => [route.slug, route]));
 const manifestPath = join(routeDataPath, 'routes-manifest.json');
@@ -253,11 +261,14 @@ if (existsSync(manifestPath)) {
       const shardPath = join(routeDataPath, file);
       if (!existsSync(shardPath)) continue;
       const shard=readJson(shardPath);
-      if(applyTrailLandmarks(shard.routes??[]))writeFileSync(shardPath,JSON.stringify(shard)+'\n');
-      for (const route of shard.routes ?? []) routeIndex.set(route.slug, route);
+      const landmarksChanged=applyTrailLandmarks(shard.routes??[]);
+      const projected=atlasReleaseDelta?.applyRoute(file,shard)??shard;
+      if(landmarksChanged||projected!==shard)writeFileSync(shardPath,JSON.stringify(projected)+'\n');
+      for (const route of projected.routes ?? []) routeIndex.set(route.slug, route);
     }
   }
 }
+if(atlasReleaseDelta)console.log('Atlas private release delta: applied files',atlasReleaseDelta.finish());
 if(caiPublic)console.log('Riferimenti geografici per titoli numerici:',trailLandmarkCount);
 const routes = [...routeIndex.values()].filter((route) => !['cycle', 'run'].includes(route.activity));
 

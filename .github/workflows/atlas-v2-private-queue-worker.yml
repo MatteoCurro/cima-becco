@@ -54,6 +54,23 @@ jobs:
           PY
       - name: Consume cumulative private publication queue, never upload candidate to GitHub
         run: node scripts/atlas_v2_private_queue_worker.mjs
+      - name: Build actual static frontend from the isolated accepted delta
+        if: github.event_name == 'push'
+        env:
+          ATLAS_V2_RELEASE_MODE: shadow
+          ATLAS_V2_RELEASE_DELTA_FILE: build/atlas-v2-shadow/approved-delta.json
+          SITE_URL: https://www.cimabecco.it
+          VITE_SITE_URL: https://www.cimabecco.it
+          VITE_BASE: /
+          VITE_EDITORIAL_ADMIN_ENABLED: 'true'
+          VITE_ATLAS_GENERIC_CMS_ENABLED: 'true'
+          VITE_ATLAS_V2_CMS_PREVIEW_ENABLED: 'true'
+          VITE_ATLAS_V2_CMS_PREVIEW_READ_ONLY: 'true'
+        run: |
+          set -euo pipefail
+          npm ci
+          npm run build
+          node scripts/atlas_v2_release_acceptance.mjs
       - name: Remove private runner files
         if: always()
-        run: rm -rf build/atlas-v2-shadow /tmp/baseline /tmp/baseline.zip /tmp/pages.tar
+        run: rm -rf build/atlas-v2-shadow dist /tmp/baseline /tmp/baseline.zip /tmp/pages.tar

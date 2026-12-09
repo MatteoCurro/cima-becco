@@ -12,7 +12,7 @@ import { mergeSheltersForSeo } from './merge_shelters_for_seo.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = join(ROOT, 'dist');
-const DATA = join(ROOT, 'public', 'data');
+const DATA = process.env.ATLAS_V2_RELEASE_MODE==='shadow'&&process.env.ATLAS_V2_RELEASE_DELTA_FILE?join(DIST,'data'):join(ROOT,'public','data');
 const read = path => existsSync(path) ? JSON.parse(readFileSync(path, 'utf8')) : null;
 const release = name => read(join(DATA, 'atlas', name + '-v1.json'));
 const publishedPath = href => /^\/[a-z0-9/%-]+$/i.test(href) &&

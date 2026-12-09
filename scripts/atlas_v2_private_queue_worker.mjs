@@ -3,6 +3,7 @@ import {join} from 'node:path';
 import {execFileSync} from 'node:child_process';
 import {isDeepStrictEqual as equal} from 'node:util';
 import {gzipSync} from 'node:zlib';
+import {semanticSha256} from './atlas_v2_release_delta.mjs';
 const root='build/atlas-v2-shadow',baseline=join(root,'baseline'),input=join(root,'published.ndjson'),output=join(root,'output');
 const mode=process.env.GITHUB_EVENT_NAME==='push'?'acceptance':'main';
 const endpoint='https://xdzqxliaodmpwnbyjntd.supabase.co/functions/v1/atlas-v2-private-queue-worker';
@@ -62,15 +63,16 @@ const paths=[];function scan(dir,prefix=''){for(const entry of fs.readdirSync(di
 scan(join(output,'data'));
 const files=[];for(const path of paths){
  const a=fs.readFileSync(join(baseline,path),'utf8'),b=fs.readFileSync(join(output,'data',path),'utf8');
- if(a===b)continue;const data=JSON.parse(b);if(!equal(JSON.parse(a),data))files.push({path,data});
+ if(a===b)continue;const data=JSON.parse(b);if(!equal(JSON.parse(a),data))files.push({path,data,base_sha256:semanticSha256(JSON.parse(a))});
 }
 if(files.length!==report.semanticChanges)throw Error('Delta mismatch');
+const pack={schema:'cimabecco.atlas-private-shadow-delta.v1',baseline:'76b6fd8f1d468e1c94fd63352e5fc26799666edd',snapshot:before,plan,files};
 if(mode==='acceptance'){
  if(plan.requests.length!==1||files.length<1||files.length>2||!files.some(f=>f.path.startsWith('routes-tiles/')))throw Error('Real route acceptance mismatch');
  for(const f of files){const old=JSON.parse(fs.readFileSync(join(baseline,f.path),'utf8'));const oldRows=Array.isArray(old)?old:old.routes,newRows=Array.isArray(f.data)?f.data:f.data.routes;const idx=oldRows.findIndex(r=>r.slug==='osm-hiking-10410325');if(idx<0)throw Error('Unexpected changed file');const expected=structuredClone(old);(Array.isArray(expected)?expected:expected.routes)[idx].operator='CMS shadow acceptance only';if(!equal(expected,f.data))throw Error('Unrelated data changed');}
+ fs.writeFileSync(join(root,'approved-delta.json'),JSON.stringify(pack),{flag:'wx',mode:0o600});
  console.log(JSON.stringify({mode:'acceptance',records:count,changedFiles:files.length,unrelatedChanges:0,privateWrites:0,published:false}));process.exit(0);
 }
-const pack={schema:'cimabecco.atlas-private-shadow-delta.v1',baseline:'76b6fd8f1d468e1c94fd63352e5fc26799666edd',snapshot:before,plan,files};
 const data=gzipSync(JSON.stringify(pack));
 const result=await call('store',data,true);
 if(result.exported!==before.queued||result.published!==false)throw Error('Private export not confirmed');
