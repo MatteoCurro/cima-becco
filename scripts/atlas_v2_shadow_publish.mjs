@@ -19,13 +19,16 @@ import {applyRuralStructureEvidence} from '../src/lib/ruralStructureEvidence.js'
 import {execFileSync} from 'node:child_process';
 import {applyRevisionFields} from '../src/lib/atlasV2Projection.mjs';
 import {pointerPath,valueAt} from './atlas_v2_record_projection.mjs';
-const [baselineArg,exportArg,outputArg]=process.argv.slice(2);
+import {attachQueuedRequests,queueReleasePlan} from './atlas_v2_queue_projection.mjs';
+const [baselineArg,exportArg,outputArg,queueArg]=process.argv.slice(2);
 if(!baselineArg||!exportArg||!outputArg)throw Error('Usage: baseline-data-directory published-records.ndjson build/atlas-v2-shadow/output');
 const baseline=resolve(baselineArg),out=resolve(outputArg);
 if(!relative(process.cwd(),out).startsWith('build/atlas-v2-shadow/')||existsSync(out))throw Error('Output must be a new private shadow directory');
 const hash=v=>createHash('sha256').update(JSON.stringify(v)).digest('hex');
-const rows=readFileSync(exportArg,'utf8').trim().split('\n').filter(Boolean).map(s=>JSON.parse(s));
+let rows=readFileSync(exportArg,'utf8').trim().split('\n').filter(Boolean).map(s=>JSON.parse(s));
 if(rows.length===0||rows.some(r=>r.publication_state!=='published'||!r.payload||!r.atlas_id||!r.kind)||new Set(rows.map(r=>r.kind+':'+r.atlas_id)).size!==rows.length)throw Error('Invalid published snapshot');
+const batch=queueArg?attachQueuedRequests(rows,JSON.parse(readFileSync(queueArg,'utf8'))):null;
+if(batch)rows=batch.rows;
 const files=new Map(),routeIndex=new Map(),stats={},failures=[],claims=new Set();
 function file(path){
  if(typeof path!=='string'||path.includes('..')||path.startsWith('/')||!path.endsWith('.json'))throw Error('Unsafe source path');
@@ -202,7 +205,9 @@ for(const [path,f] of files)if(f.dirty){
  writeFileSync(dest,JSON.stringify(f.output)+'\n');rewritten++;
  if(!equal(JSON.parse(readFileSync(dest,'utf8')),f.output))throw Error('JSON readback mismatch');
 }
-const report={schema:'cimabecco.atlas-shadow-publisher.v1',published:false,complete:failures.length===0,records:rows.length,projected:rows.length-failures.length,blocked:failures.length,rewrittenFiles:rewritten,semanticChanges,featuredVariants,stats,failures};
+const plan=batch?queueReleasePlan(batch,failures):null;
+if(plan)writeFileSync(join(out,'publication-plan.json'),JSON.stringify(plan,null,2)+'\n',{flag:'wx',mode:0o600});
+const report={queue:plan?{requested:batch.accepted.length+batch.blocked.length,projected:plan.requests.length,blocked:plan.blocked.length,legacyOverlayActions:plan.requests.filter(r=>Object.keys(r.legacy_content).length>0).length}:null,schema:'cimabecco.atlas-shadow-publisher.v1',published:false,complete:failures.length===0&&(!plan||plan.complete),records:rows.length,projected:rows.length-failures.length,blocked:failures.length,rewrittenFiles:rewritten,semanticChanges,featuredVariants,stats,failures};
 writeFileSync(join(out,'report.json'),JSON.stringify(report,null,2)+'\n');
 console.log(JSON.stringify({...report,failures:undefined}));
-if(failures.length)console.log(JSON.stringify({blockerGroups:Object.entries(failures.reduce((m,r)=>(m[r.kind+': '+r.reason]=(m[r.kind+': '+r.reason]??0)+1,m),{})).sort((a,b)=>b[1]-a[1]).slice(0,20)}));
+if(failures.length&&!batch)console.log(JSON.stringify({blockerGroups:Object.entries(failures.reduce((m,r)=>(m[r.kind+': '+r.reason]=(m[r.kind+': '+r.reason]??0)+1,m),{})).sort((a,b)=>b[1]-a[1]).slice(0,20)}));
