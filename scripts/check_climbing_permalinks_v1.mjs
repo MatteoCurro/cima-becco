@@ -6,7 +6,7 @@ import {join} from 'node:path';
 import {buildClimbingPermalinks} from '../src/lib/climbingPermalinks.mjs';
 
 const root=process.cwd();
-const src=join(root,'public/data/atlas/climbing-curated-public-v1.json');
+const src=join(root,process.env.ATLAS_V2_RELEASE_MODE==='shadow'&&process.env.ATLAS_V2_RELEASE_DELTA_FILE?'dist':'public','data/atlas/climbing-curated-public-v1.json');
 const dist=join(root,'dist');
 if(!existsSync(src))throw Error('Missing reviewed climbing G1 catalog');
 const manifest=JSON.parse(readFileSync(src,'utf8'));

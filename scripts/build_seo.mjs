@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import {readPrivateReleaseDelta} from './atlas_v2_release_delta.mjs';
 import { buildPageMetadata } from './page_metadata_v1.mjs';
 import { writeClimbingGymPages } from './climbing_gyms_v1.mjs';
 /* global process, console */
@@ -50,7 +51,9 @@ import { summarizeImportCatalog, importHistory } from './import_metrics_v1.mjs';
 import { findTrailLandmark, indexTrailLandmarks, numberedTrailTitle } from '../src/lib/trailNumberTitle.js';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = join(ROOT, 'dist');
-const DATA = join(ROOT, 'public', 'data');
+const SOURCE_DATA = join(ROOT, 'public', 'data');
+const atlasReleaseDelta=readPrivateReleaseDelta(ROOT);
+const DATA=atlasReleaseDelta?join(DIST,'data'):SOURCE_DATA;
 const SITE = (process.env.SITE_URL || process.env.VITE_SITE_URL || 'https://www.cimabecco.it').replace(/\/+$/, '');
 const TODAY = new Date().toISOString().slice(0, 10);
 const TILE = 5;
@@ -66,11 +69,12 @@ if (!existsSync(DIST)) {
 for (const dir of ['place', 'country', 'route', 'cime', 'passi', 'laghi', 'ferrate', 'falesie', 'sezioni-cai', 'palestre']) rmSync(join(DIST, dir), { recursive: true, force: true });
 
 const readJson = (path) => JSON.parse(readFileSync(path, 'utf8'));
-const caiPublic=stageCaiPublicCatalog({source:DATA,dist:DIST,
+const caiPublic=stageCaiPublicCatalog({source:SOURCE_DATA,dist:DIST,
   release:join(ROOT,'data/osm2cai/public-release-v1.json'),idsPath:join(ROOT,'data/osm2cai/confirmed-ids-v1.json')});
 const externalExcursionCount=stageExternalExcursions({root:join(DIST,'data'),release:join(ROOT,'data/escursioni/external-release-v1.json')});
 const proposedLoopCount=stageProposedLoops({root:join(DIST,'data'),release:join(ROOT,'data/escursioni/anelli-proposti/release.v1.json')});
-const routeDataPath=caiPublic||externalExcursionCount||proposedLoopCount?join(DIST,'data'):DATA;
+const routeDataPath=atlasReleaseDelta||caiPublic||externalExcursionCount||proposedLoopCount?join(DIST,'data'):DATA;
+if(atlasReleaseDelta)atlasReleaseDelta.applyDirect(DATA);
 if(externalExcursionCount)console.log('Escursioni da fonti aperte importate:',externalExcursionCount);
 if(caiPublic)console.log('Catalogo CAI:',caiPublic.visible,'visibili;',caiPublic.archive.length,'archiviati;',caiPublic.pilot);
 if(caiPublic){
@@ -239,25 +243,34 @@ function applyTrailLandmarks(rows) {
   }
   return changed;
 }
-const routesFile = readJson(join(routeDataPath, 'routes.json'));
+let routesFile = readJson(join(routeDataPath, 'routes.json'));
+const initialFeatured=Array.isArray(routesFile)?routesFile:routesFile.routes;
+const featuredLandmarksChanged=applyTrailLandmarks(initialFeatured);
+const projectedFeatured=atlasReleaseDelta?.applyRoute('routes.json',routesFile)??routesFile;
+if(featuredLandmarksChanged||projectedFeatured!==routesFile)writeFileSync(join(routeDataPath,'routes.json'),JSON.stringify(projectedFeatured)+'\n');
+routesFile=projectedFeatured;
 const featured = Array.isArray(routesFile) ? routesFile : routesFile.routes;
-if(applyTrailLandmarks(featured))writeFileSync(join(routeDataPath,'routes.json'),JSON.stringify(routesFile)+'\n');
 // Il generatore SEO legge gli shard solo in build: nessun download aggiuntivo sul telefono.
 const routeIndex = new Map(featured.map((route) => [route.slug, route]));
 const manifestPath = join(routeDataPath, 'routes-manifest.json');
 if (existsSync(manifestPath)) {
-  const manifest = readJson(manifestPath);
+  const originalManifest = readJson(manifestPath);
+  const manifest=atlasReleaseDelta?.applyRoute('routes-manifest.json',originalManifest)??originalManifest;
+  if(manifest!==originalManifest)writeFileSync(manifestPath,JSON.stringify(manifest)+'\n');
   for (const tile of manifest.tiles ?? []) {
     for (const file of tile.files ?? []) {
       if (!/^routes-tiles\/it_\d+_\d+_\d+\.json$/.test(file)) continue;
       const shardPath = join(routeDataPath, file);
       if (!existsSync(shardPath)) continue;
       const shard=readJson(shardPath);
-      if(applyTrailLandmarks(shard.routes??[]))writeFileSync(shardPath,JSON.stringify(shard)+'\n');
-      for (const route of shard.routes ?? []) routeIndex.set(route.slug, route);
+      const landmarksChanged=applyTrailLandmarks(shard.routes??[]);
+      const projected=atlasReleaseDelta?.applyRoute(file,shard)??shard;
+      if(landmarksChanged||projected!==shard)writeFileSync(shardPath,JSON.stringify(projected)+'\n');
+      for (const route of projected.routes ?? []) routeIndex.set(route.slug, route);
     }
   }
 }
+if(atlasReleaseDelta)console.log('Atlas private release delta: applied files',atlasReleaseDelta.finish());
 if(caiPublic)console.log('Riferimenti geografici per titoli numerici:',trailLandmarkCount);
 const routes = [...routeIndex.values()].filter((route) => !['cycle', 'run'].includes(route.activity));
 
@@ -474,10 +487,11 @@ function page({ path, title, description, image, jsonLd, body, noindex = false, 
   if(editorialCatalogEnabled){
     const category=editorialCatalogCategory('/'+path),name=catalogName(title,seo,jsonLd);
     if(category&&name){
-      const archive=staticOnly===true||/^\/(?:laghi\/(?:censiti|identificati)\/|ferrate\/fonti\/)/.test('/'+path);
+      const legacyFerrataArchive=atlas?.archiveReason==='legacy_ferrata_geometry'&&/^osm-ferrata-[1-9]\d*$/.test(atlas?.legacySourceId??'')&&'/'+path==='/route/'+atlas.legacySourceId+'/';
+      const archive=staticOnly===true||legacyFerrataArchive||/^\/(?:laghi\/(?:censiti|identificati)\/|ferrate\/fonti\/)/.test('/'+path);
       const identity=archive||!atlas?null:catalogIdentity(category,atlas.kind,atlas.id,atlas.aliases??[]);
       editorialCatalog.set('/'+path,{category,name:typeof atlas?.name==='string'&&atlas.name.trim()&&atlas.name.length<=280?atlas.name.trim():name,path:'/'+path,archive,
-        territory:catalogTerritory(atlas?.territory),identity});
+        territory:catalogTerritory(atlas?.territory),identity,...(legacyFerrataArchive?{archiveReason:'legacy_ferrata_geometry',legacySourceId:atlas.legacySourceId}:{})});
     }
   }
   ({title,description}=buildPageMetadata({path,title,description,jsonLd,seo}));
@@ -1204,8 +1218,11 @@ for (const route of routes) {
     ['Andamento', route.loop ? 'Anello' : 'Percorso lineare'],
     ['Difficoltà', level],
   ];
+  // Existing published route pages only: recover the source ID, never promote a new route.
+  const legacyFerrata=route.activity==='ferrata'&&/^osm-ferrata-[1-9]\d*$/.test(route.slug)&&route.sourceUrl==='https://www.openstreetmap.org/relation/'+route.slug.slice(12);
+  const existingExternalHike=route.activity==='hike'&&((/^memo-anpi-[1-9]\d*$/.test(route.slug)&&route.sourceUrl?.startsWith('https://memo.anpi.it/percorsi/'+route.slug.slice(10)+'/')&&route.licence==='MEMO – ANPI · CC BY 4.0')||(/^rpe-piemonte-[a-z0-9]{2,13}$/.test(route.slug)&&route.sourceUrl==='https://www.geoportale.piemonte.it/geonetwork/geonetwork/api/records/r_piemon:5202db04-0c5f-4417-b9af-de3949066860'&&route.licence==='Regione Piemonte · CC BY 4.0')||(route.slug==='anello-baccu-e-praidas-monte-ferru'&&route.proposalKind==='closed-loop'&&route.seoIndexable===false));
   page({
-    atlas:{kind:'trail',id:route.activity!=='ferrata'&&/^osm-hiking-[1-9]\d*$/.test(route.slug)?route.slug:null,name:title},
+    atlas:{kind:'trail',id:route.activity!=='ferrata'&&(/^osm-hiking-[1-9]\d*$/.test(route.slug)||existingExternalHike)?route.slug:null,name:title,...(legacyFerrata?{archiveReason:'legacy_ferrata_geometry',legacySourceId:route.slug}:{})},
     path: `route/${route.slug}/`,
     noindex: route.seoIndexable===false || !(route.coordinates?.length>=2 && Number.isFinite(route.distanceM) && route.distanceM>0),
     title: `${title} · GPX e informazioni | Cima Becco`,
@@ -1345,9 +1362,16 @@ for (const place of alpinePlaces) {
     label,value:refugeFact(place,key),fact:place.facts?.[key]
   })).filter(entry=>entry.value!==null):[];
   const photo=place.photo?.url?.startsWith('https://') && place.photo?.license && place.photo?.sourceUrl ? place.photo : null;
+  // Preserve the exact source identities recovered into the canonical DB. No identity by name or proximity.
+  const hutIdentity=isHut?shelterEditorialIdentity(place):null;
+  const osmDirect=/^https:\/\/www\.openstreetmap\.org\/((?:node|way|relation)\/[1-9]\d*)$/.exec(place.osmUrl??'')?.[1];
+  const releasedSettlement=!isHut&&isVerifiedSettlement&&typeof place.id==='string'&&settlementRelease?.entities?.some(e=>e.id===place.id&&e.slug===place.slug&&e.kind==='settlement'&&e.quality?.gate==='G2'&&e.quality?.seoIndexable===true);
+  const settlementId=!isHut?(releasedSettlement?place.id:osmDirect?'osm:'+osmDirect.replace('/',':'):null):null;
+  const officialHut=isHut&&!hutIdentity&&place.kind==='bivacco'&&place.sourceIds?.official&&typeof place.id==='string'&&/^official:[a-z0-9:-]+$/.test(place.id)&&place.classificationEvidence?.sourceUrl&&place.officialUrl;
+  const identityAliases=isHut?(hutIdentity?[...(hutIdentity.osm?['osm:'+hutIdentity.osm]:[]),...(hutIdentity.cai?['cai-shelter:'+hutIdentity.cai]:[])]:officialHut?['official:'+place.sourceIds.official]:[]):releasedSettlement?[...(place.sourceIds?.osm?['osm:'+place.sourceIds.osm]:[]),...(place.sourceIds?.wikidataVerifiedBy&&place.sourceIds?.wikidata?['wikidata:'+place.sourceIds.wikidata]:[])]:osmDirect?['osm:'+osmDirect]:[];
   page({
-    atlas:{kind:isHut?shelterEditorialIdentity(place)?.kind:'settlement',id:isHut?shelterEditorialIdentity(place)?.atlasId:undefined,name:place.name,
-      aliases:isHut?(()=>{const i=shelterEditorialIdentity(place);return [...(i?.osm?['osm:'+i.osm]:[]),...(i?.cai?['cai-shelter:'+i.cai]:[])];})():[],
+    atlas:{kind:isHut?(hutIdentity?.kind??(officialHut?'bivouac':null)):'settlement',id:isHut?(hutIdentity?.atlasId??(officialHut?place.id:null)):settlementId,name:place.name,
+      aliases:identityAliases,
       territory:catalogTerritory(place.administrativeHierarchy?.province,place.administrativeHierarchy?.region)},
     path:canonicalPath.replace(/^\//,''),
     noindex:Boolean(place.subtype==='rural_type_unverified' || (place.sourceIds?.official && place.quality?.gate!=='G2')) ||
@@ -1703,7 +1727,7 @@ for (const trek of trekProjects) {
   const officialStageHtml=trekStageList(trek,main,'Le tappe del trekking');
   const officialVariantsHtml=trekStageList(trek,variants,'Varianti documentate');
   page({
-    atlas:{name:trek.title,territory:trek.region},
+    atlas:{kind:'trekking',id:'trekking:'+trek.slug,name:trek.title,territory:trek.region},
     path:'trekking/'+trek.slug+'/',
     title:trek.title+' · Tappe, rifugi e guida al trekking | Cima Becco',
     description:(trek.description+' '+(parentEditor.planning||'')).slice(0,275),
@@ -1762,7 +1786,7 @@ for (const trek of trekProjects) {
       kms;
     const sourceUrl=stage.sourceUrl||source.url||parentUrl;
     page({
-      atlas:{name:stage.title,territory:trek.region},
+      atlas:{kind:'trekking',id:'trekking:'+trek.slug+':'+stage.slug,name:stage.title,territory:trek.region},
       path:currentPath,
       title:stage.title+' · '+trek.title+' | Cima Becco',
       description:(editorial.description||'').slice(0,275),

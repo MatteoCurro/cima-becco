@@ -54,6 +54,7 @@ function ClimbingSourceFact({fact,communityValue,limit,unit=''}:{
   const provider=community?'Community':
     fact.source?.sourceProvider==='osm'?'OpenStreetMap':
     fact.source?.sourceProvider==='cragguide'?'CragGuide':
+    fact.source?.sourceProvider==='cimabecco'?'Cima Becco · revisione editoriale':
     fact.source?.sourceProvider||'Fonte documentata';
   return <span className="cb-climb-fact-provenance">
     <strong>{String(value)}{unit}</strong>

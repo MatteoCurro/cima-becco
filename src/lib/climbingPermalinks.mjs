@@ -28,13 +28,14 @@ export function buildClimbingPermalinks(records) {
     }
     siteOf.set(id,null);return null;
   }
+  const manualId=id=>/^cimabecco:[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/.test(id);
   const scopeNames=new Map();
   for(const r of records){
     const sid=siteId(r.id);
-    if(!sid)continue;
+    if(!sid||manualId(r.id))continue;
     const scope=r.kind==='site'?'sites':
       (r.kind==='route'?'route:':'sector:')+sid;
-    const base=climbingSlug(r.name);
+    const base=climbingSlug(r.permalinkName??r.name);
     const key=scope+'|'+base;
     scopeNames.set(key,(scopeNames.get(key)||0)+1);
   }
@@ -42,9 +43,10 @@ export function buildClimbingPermalinks(records) {
   for(const r of records){
     const sid=siteId(r.id);
     if(!sid)continue;
+    if(manualId(r.id)){leaf.set(r.id,'scheda-'+r.id.slice('cimabecco:'.length));continue;}
     const scope=r.kind==='site'?'sites':
       (r.kind==='route'?'route:':'sector:')+sid;
-    const base=climbingSlug(r.name);
+    const base=climbingSlug(r.permalinkName??r.name);
     leaf.set(r.id,base+(scopeNames.get(scope+'|'+base)>1?'-'+suffix(r.id):''));
   }
   const rows=[];

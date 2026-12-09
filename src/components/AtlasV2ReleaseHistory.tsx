@@ -1,0 +1,12 @@
+import {useEffect,useState} from 'react';
+import {supabase} from '../lib/api';
+type Version={sha256:string|null;kind:string;activated_at:string;request_count:number|null;changed_files:number|null};
+type State={active:string|null;staged:string|null;stage_id:string|null;stage_kind:string|null;pending:number;history:Version[]};
+export function AtlasV2ReleaseHistory(){
+ const [state,setState]=useState<State|null>(null),[error,setError]=useState(''),[busy,setBusy]=useState(false);
+ const enabled=import.meta.env.VITE_ATLAS_V2_PUBLISH_ENABLED==='true';
+ async function refresh(){const {data,error}=await supabase.rpc('cima_atlas_v2_release_history');if(error)setError('Registro release non disponibile');else{setState(data as State);setError('');}}
+ useEffect(()=>{void refresh()},[]);
+ async function rollback(target:string|null){if(!state||busy||!enabled||!window.confirm('Ripristinare la pubblicazione scelta? I dati e le bozze rimarranno nel CMS.'))return;setBusy(true);try{const {data,error}=await supabase.rpc('cima_atlas_v2_request_rollback',{p_expected:state.active,p_target:target});if(error)throw Error('Richieste pendenti o versione cambiata');setState(data as State);setError('');}catch(e){setError(e instanceof Error?e.message:'Ripristino non riuscito');}finally{setBusy(false);}}
+ return <details><summary><strong>Pubblicazioni e ripristino del sito</strong></summary>{!enabled&&<p>Rilascio automatico non ancora attivato. Lo storico rimane consultabile.</p>}{error&&<p role="alert">{error}</p>}{state&&<><p>Versione attiva: {state.active?state.active.slice(0,12):'Patrimonio iniziale'} · {state.pending} richieste da elaborare.</p>{state.stage_id&&<p role="status">{state.stage_kind==='rollback'?'Ripristino':'Pubblicazione'} preparato, in attesa di rilascio confermato.</p>}<ul>{state.history.map((v,i)=><li key={v.activated_at+':'+i}>{new Date(v.activated_at).toLocaleString('it-IT')} · {v.kind==='rollback'?'Ripristino':'Pubblicazione'} · {v.request_count??0} richieste {v.sha256!==state.active&&<button className="btn btn-light" disabled={!enabled||busy||Boolean(state.stage_id)||state.pending>0} onClick={()=>void rollback(v.sha256)}>Ripristina</button>}</li>)}</ul>{state.active&&<button className="btn btn-light" disabled={!enabled||busy||Boolean(state.stage_id)||state.pending>0} onClick={()=>void rollback(null)}>Ripristina patrimonio iniziale</button>}</>}<button type="button" className="btn btn-light" disabled={busy} onClick={()=>void refresh()}>Aggiorna stato</button></details>;
+}

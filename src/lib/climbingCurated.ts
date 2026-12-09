@@ -4,7 +4,7 @@ export type CuratedClimbingFactName =
   'rockTypeReported'|'boltingTypeReported'|
   'orientationReported'|'accessReported';
 export type CuratedFactProvenance = {
-  sourceProvider:'cragguide'|'osm'|'openbeta'|'local_guide'|'falesia_it';
+  sourceProvider:'cragguide'|'osm'|'openbeta'|'local_guide'|'falesia_it'|'cimabecco';
   sourceUrl:string;
   sourceEntityId:string;
   method:string;
@@ -16,7 +16,8 @@ export type CuratedFactProvenance = {
 export type CuratedClimbingKind = 'site'|'sector'|'subsector'|'route';
 export type CuratedClimbingRow = {
   id:string;kind:CuratedClimbingKind;name:string;parentId:string|null;
-  sourceProvider:'cragguide';sourceUrl:string;sourceOnly:false;
+  sourceProvider:'cragguide'|'cimabecco';sourceUrl:string;sourceOnly:false;
+  permalinkName?:string;
   point?:{lat:number;lon:number;method:string;role:string;coordinateSourceKey?:string};
   gradeReported?:string|null;gradeSystemReported?:string|null;
   lengthReportedM?:number;boltsCountReported?:number;pitchesReported?:number;
@@ -46,15 +47,17 @@ export function parseCuratedClimbing(input:unknown):CuratedClimbingCatalog {
     'sourceOnly','point','gradeReported','gradeSystemReported',
     'lengthReportedM','boltsCountReported','pitchesReported',
     'rockTypeReported','boltingTypeReported','orientationReported','accessReported',
-    'factProvenance']);
+    'factProvenance','permalinkName']);
   const types=new Set<CuratedClimbingKind>(['site','sector','subsector','route']);
   for(const row of d.records){
+    const manual=typeof row?.id==='string'&&/^cimabecco:[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/.test(row.id);
+    const validSource=manual?row.sourceProvider==='cimabecco'&&row.sourceUrl==='https://www.cimabecco.it/fonti-e-crediti/':typeof row?.id==='string'&&row.id.startsWith('cragguide:')&&row.sourceProvider==='cragguide'&&typeof row.sourceUrl==='string'&&row.sourceUrl.startsWith('https://crag.guide/crags/');
     if(!row||typeof row!=='object'||Object.keys(row).some(k=>!allowed.has(k))||
-       typeof row.id!=='string'||!row.id.startsWith('cragguide:')||
+       !validSource||
        byId.has(row.id)||!types.has(row.kind)||
        typeof row.name!=='string'||row.name.trim().length<2||
-       row.sourceProvider!=='cragguide'||row.sourceOnly!==false||
-       typeof row.sourceUrl!=='string'||!row.sourceUrl.startsWith('https://crag.guide/crags/')){
+       row.sourceOnly!==false||
+       (row.permalinkName!==undefined&&(manual||typeof row.permalinkName!=='string'||row.permalinkName.trim().length<2||row.permalinkName.length>300))){
       throw Error('Record pubblico non verificato');
     }
     if(row.kind==='route'&&row.point!==undefined)throw Error('Punto via non verificato');
@@ -82,10 +85,11 @@ export function parseCuratedClimbing(input:unknown):CuratedClimbingCatalog {
     }
     for(const name of present){
       const ref=provenance[name];
-      if(!ref||!['cragguide','osm','openbeta','local_guide','falesia_it'].includes(ref.sourceProvider)||
+      if(!ref||!['cragguide','osm','openbeta','local_guide','falesia_it','cimabecco'].includes(ref.sourceProvider)||
          typeof ref.sourceUrl!=='string'||!ref.sourceUrl.startsWith('https://')||
          typeof ref.sourceEntityId!=='string'||!ref.sourceEntityId||
          typeof ref.method!=='string'||!ref.method||
+         (ref.sourceProvider==='cimabecco'&&(ref.sourceUrl!=='https://www.cimabecco.it/fonti-e-crediti/'||ref.sourceEntityId!==row.id||ref.method!=='editorial_admin_revision'))||
          Object.keys(ref).some(k=>!['sourceProvider','sourceUrl','sourceEntityId','method','corroboratingUrls','observedAt','sourceLicense'].includes(k))||
          (ref.observedAt!==undefined&&
            (typeof ref.observedAt!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(ref.observedAt)))||

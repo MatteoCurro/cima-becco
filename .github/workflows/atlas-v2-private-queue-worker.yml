@@ -1,0 +1,54 @@
+name: Atlas V2 private queue worker
+on:
+  push:
+    branches: [feat/atlas-v2-coverage-history]
+    paths: ['.github/workflows/atlas-v2-private-queue-worker.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+  id-token: write
+concurrency:
+  group: atlas-v2-private-queue
+  cancel-in-progress: false
+jobs:
+  shadow:
+    if: github.event_name == 'push' || github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Recover immutable baseline from pinned source
+        run: bash scripts/recover_atlas_v2_baseline.sh
+      - name: Consume cumulative private publication queue, never upload candidate to GitHub
+        run: node scripts/atlas_v2_private_queue_worker.mjs
+      - name: Build actual static frontend with new climbing identities and existing trail
+        if: hashFiles('build/atlas-v2-shadow/approved-delta.json') != ''
+        env:
+          ATLAS_V2_RELEASE_MODE: shadow
+          ATLAS_V2_RELEASE_DELTA_FILE: build/atlas-v2-shadow/approved-delta.json
+          SITE_URL: https://www.cimabecco.it
+          VITE_SITE_URL: https://www.cimabecco.it
+          VITE_BASE: /
+          VITE_EDITORIAL_ADMIN_ENABLED: 'true'
+          VITE_ATLAS_GENERIC_CMS_ENABLED: 'true'
+          VITE_ATLAS_V2_CMS_PREVIEW_ENABLED: 'true'
+          VITE_ATLAS_V2_CMS_PREVIEW_READ_ONLY: 'true'
+        run: |
+          set -euo pipefail
+          npm ci
+          npm run build
+          if [ "$GITHUB_REF" = refs/heads/main ]; then node scripts/atlas_v2_release_runner.mjs photos; fi
+          node scripts/atlas_v2_materialize_editorial.mjs
+          if [ "$GITHUB_REF" != refs/heads/main ]; then
+            node scripts/atlas_v2_release_acceptance.mjs
+            node scripts/atlas_v2_editorial_acceptance.mjs
+          else
+            node scripts/atlas_v2_release_runner.mjs stage
+          fi
+      - name: Remove private runner files
+        if: always()
+        run: rm -rf build/atlas-v2-shadow dist /tmp/baseline /tmp/baseline.zip /tmp/pages.tar
