@@ -1,0 +1,49 @@
+name: Atlas V2 private legacy geometry retention
+on:
+  push:
+    branches: [audit/atlas-v2-cutover-baseline-20261209]
+    paths: ['.github/workflows/atlas-v2-legacy-archive-transfer.yml']
+permissions:
+  actions: read
+  contents: read
+  id-token: write
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Recover immutable source bundle
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/recovery /tmp/receipts
+          gh api repos/MatteoCurro/cima-becco/actions/artifacts/16280562421/zip >/tmp/bundle.zip
+          unzip -q /tmp/bundle.zip -d /tmp/recovery
+          test "$(jq length /tmp/recovery/files.json)" = 44
+      - name: Archive exact source shards with verified round trip
+        run: |
+          set -euo pipefail
+          TOKEN=$(curl --fail --silent --show-error -H "Authorization: Bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=cimabecco-legacy-archive-20261209" | jq -er .value)
+          echo "::add-mask::$TOKEN"
+          export TOKEN
+          jq -r '.[].sha256' /tmp/recovery/files.json | xargs -P 4 -I '{}' bash -c '
+            set -euo pipefail
+            sha="$1"; file="/tmp/recovery/$sha.json"; out="/tmp/receipts/$sha.json"
+            echo "$sha  $file" | sha256sum -c -
+            for attempt in 1 2 3 4 5 6 7 8; do
+              code=$(curl --silent --show-error --max-time 60 -o "$out" -w "%{http_code}" -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/octet-stream" --data-binary @"$file" https://xdzqxliaodmpwnbyjntd.supabase.co/functions/v1/atlas-v2-legacy-archive)
+              if [ "$code" = 200 ]; then break; fi
+              if [ "$code" != 401 ] && [ "$code" != 404 ] && [ "$code" != 503 ]; then echo "Transfer refused: HTTP $code"; exit 1; fi
+              sleep 10
+            done
+            jq -e --arg sha "$sha" ".verified==true and .sha256==\$sha" "$out" >/dev/null
+            echo "LEGACY_ARCHIVE_RECEIPT=$(jq -c . "$out")"
+          ' _ '{}'
+          test "$(find /tmp/receipts -name '*.json' | wc -l)" = 44
+      - uses: actions/upload-artifact@v4
+        with:
+          name: atlas-v2-legacy-archive-receipts
+          path: /tmp/receipts/
+          if-no-files-found: error
+          retention-days: 30
