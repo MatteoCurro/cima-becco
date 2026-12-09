@@ -66,7 +66,16 @@ if (!existsSync(DIST)) {
 for (const dir of ['place', 'country', 'route', 'cime', 'passi', 'laghi', 'ferrate', 'falesie', 'sezioni-cai', 'palestre']) rmSync(join(DIST, dir), { recursive: true, force: true });
 
 const readJson = (path) => JSON.parse(readFileSync(path, 'utf8'));
-const caiPublic=stageCaiPublicCatalog({source:DATA,dist:DIST,
+const reviewedVieFerrateFile = join(DATA,'atlas','ferrata-vieferrate-reviewed-v1.json');
+const formerTrails=readJson(join(ROOT,'src/data/ferrataFormerTrailsV1.json'));
+const reviewedAliases=existsSync(reviewedVieFerrateFile)?readJson(reviewedVieFerrateFile):null;
+const reviewedAliasSlugs=new Set(reviewedAliases?.isPublished===true ?
+  reviewedAliases.entities.filter(e=>e.status==='published'&&e.qualityGate==='G2'&&e.kind==='ferrata').map(e=>e.slug) : []);
+for(const [old,target] of Object.entries(formerTrails)){
+  if(!/^osm-hiking-[1-9]\d*$/.test(old)||!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(target)||!reviewedAliasSlugs.has(target))
+    throw Error('Alias senza dossier ferrata verificato: '+old);
+}
+const caiPublic=stageCaiPublicCatalog({source:DATA,dist:DIST,formerTrails,
   release:join(ROOT,'data/osm2cai/public-release-v1.json'),idsPath:join(ROOT,'data/osm2cai/confirmed-ids-v1.json')});
 const externalExcursionCount=stageExternalExcursions({root:join(DIST,'data'),release:join(ROOT,'data/escursioni/external-release-v1.json')});
 const proposedLoopCount=stageProposedLoops({root:join(DIST,'data'),release:join(ROOT,'data/escursioni/anelli-proposti/release.v1.json')});
@@ -1258,8 +1267,22 @@ for (const route of routes) {
   });
 }
 
+// A retired ferrata permalink must still work when its original line disappears
+// from the source snapshot. Keep the canonical absolute but navigation local to
+// this build (also works on previews mounted under a path).
+for(const [old,target] of Object.entries(formerTrails)){
+  const canonical=SITE+'/ferrate/'+target+'/';
+  const relative='../../ferrate/'+target+'/';
+  const file=join(DIST,'route',old,'index.html');
+  mkdirSync(dirname(file),{recursive:true});
+  writeFileSync(file,'<!doctype html><html lang="it"><head><meta charset="utf-8">'+
+    '<meta name="robots" content="noindex,follow"><link rel="canonical" href="'+escape(canonical)+'">'+
+    '<meta http-equiv="refresh" content="0;url='+escape(relative)+'"></head><body>'+
+    '<p><a href="'+escape(relative)+'">Apri la scheda della ferrata</a></p></body></html>');
+}
 // Preserve old direct links without publishing unconfirmed network segments or a GPX here.
 for(const route of caiPublic?.archive??[]) {
+  if(Object.hasOwn(formerTrails,route.slug))continue;
   const name=route.name||'Tratto archiviato';
   page({path:'route/'+route.slug+'/',noindex:true,staticOnly:true,title:name+' · Tratto archiviato | Cima Becco',
     description:'Questo tratto non compare nel catalogo escursionistico perché non ha ancora un riscontro nel catasto CAI.',
@@ -1827,7 +1850,6 @@ if (existsSync(ferrataDossiersFile)) {
 }
 
 // Publish only source-corroborated VieFerrate G2 dossiers, never G0 review records.
-const reviewedVieFerrateFile = join(DATA,'atlas','ferrata-vieferrate-reviewed-v1.json');
 if (existsSync(reviewedVieFerrateFile)) {
   const official=existsSync(ferrataDossiersFile)?readJson(ferrataDossiersFile):{entities:[]};
   const knownSlugs=new Set(official.entities.map(e=>e.slug));
