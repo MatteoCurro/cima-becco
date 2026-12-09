@@ -47,8 +47,9 @@ export function candidateBase(candidate:Candidate|null,target:RevisionTarget):Ed
   return mergeLegacy(base,candidate.published_revision?.content);
 }
 
-export type AtlasFieldSpec={field_key:string;path:string[];label:string;value_type:'text'|'number'|'boolean';min_value:number|null;max_value:number|null;max_length:number;source_value:string|number|boolean|null;position:number};
-export type AtlasFieldBundle={specs:AtlasFieldSpec[];snapshots:Record<string,AtlasFields>};
+export type AtlasFieldSpec={field_key:string;path:string[];label:string;value_type:'text'|'number'|'boolean';min_value:number|null;max_value:number|null;max_length:number;source_value:string|number|boolean|null;position:number;group?:string;unit?:string;step?:number;source_url?:string|null};
+export type AtlasObservedField={path:string[];type:string;populated:number;mapped:boolean};
+export type AtlasFieldBundle={specs:AtlasFieldSpec[];snapshots:Record<string,AtlasFields>;inventory?:AtlasObservedField[]};
 export async function readAtlasFields(target:RevisionTarget):Promise<AtlasFieldBundle|null>{
  const {data,error}=await supabase.rpc('cima_atlas_v2_fields_read',{p_kind:target.kind,p_atlas_id:target.atlas_id});
  if(error)throw Error('Campi strutturati non disponibili.');return data as AtlasFieldBundle|null;

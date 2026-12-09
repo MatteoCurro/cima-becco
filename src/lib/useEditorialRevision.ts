@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import {atlasV2PreviewEnabled,atlasV2PreviewReadOnly,readAtlasV2Candidate,candidateBase,mergeLegacy,readAtlasFields,attachAtlasFields,saveAtlasFields,type AtlasFieldSpec,type Candidate} from './atlasV2Cms';
+import {atlasV2PreviewEnabled,atlasV2PreviewReadOnly,readAtlasV2Candidate,candidateBase,mergeLegacy,readAtlasFields,attachAtlasFields,saveAtlasFields,type AtlasFieldSpec,type AtlasObservedField,type Candidate} from './atlasV2Cms';
 import {descriptionFromEditor} from './cmsRichDescription';
 import { differences, getEntry, listRevisions, restoreRevision, saveRevision,normalizeContent,
   type EditorialContent, type Entry, type FieldKey, type Revision, type RevisionTarget } from './editorialCms';
@@ -10,6 +10,7 @@ export function useEditorialRevision(target: RevisionTarget) {
   const [entry, setEntry] = useState<Entry | null | undefined>(undefined);
   const [candidate,setCandidate]=useState<Candidate|null>(null);
   const [fieldSpecs,setFieldSpecs]=useState<AtlasFieldSpec[]>([]);
+  const [fieldInventory,setFieldInventory]=useState<AtlasObservedField[]>([]);
   const [base,setBase]=useState<EditorialContent>({});
   const [draft, setDraft] = useState<EditorialContent>({});
   const [revisions, setRevisions] = useState<Revision[]>([]);
@@ -30,6 +31,7 @@ export function useEditorialRevision(target: RevisionTarget) {
       setEntry(augmented);
       setCandidate(source);
       setFieldSpecs(fields?.specs??[]);
+      setFieldInventory(fields?.inventory??[]);
       const initial=candidateBase(source,target);
       setBase(initial);
       setDraft(mergeLegacy(initial,augmented?.content));
@@ -131,7 +133,7 @@ export function useEditorialRevision(target: RevisionTarget) {
     void acceptEntry(row, 'Proposta adottata come revisione privata.').catch(()=>setMessage('Revisione salvata: riapri la scheda per aggiornare i dati.'));
   }
 
-  return { candidate, fieldSpecs, changeAtlasField, entry, draft, revisions, dirty, pending, loadError, message, retryLoad,
+  return { candidate, fieldSpecs, fieldInventory, changeAtlasField, entry, draft, revisions, dirty, pending, loadError, message, retryLoad,
     changeField, changeRichDescription, richProblem, editorEpoch, discard, save: () => commit(), restore: (revision: Revision, confirmed: boolean) => commit(revision, confirmed),
     adopt, setExternalBusy };
 }
