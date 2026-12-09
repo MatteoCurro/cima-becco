@@ -8,12 +8,17 @@ export function atlasV2PreviewEnabled(){
  if(!atlasV2PreviewAvailable())return false;
  if(!atlasV2PreviewReadOnly())return true;
  if(typeof window==='undefined')return false;
- const mode=new URLSearchParams(window.location.search).get('anteprima');
- try{
-   if(mode==='v2')window.sessionStorage.setItem('cb-atlas-v2-preview','1');
-   if(mode==='off')window.sessionStorage.removeItem('cb-atlas-v2-preview');
-   return mode==='v2'||(mode!=='off'&&window.sessionStorage.getItem('cb-atlas-v2-preview')==='1');
- }catch{return mode==='v2';}
+ const params=new URLSearchParams(window.location.search);
+ const mode=params.get('anteprima');
+ const adminPath=window.location.pathname.replace(/\/+$/,'').endsWith('/amministrazione');
+ // The canonical CMS is the default for administrators. Keep the existing
+ // operational modules and explicit archive/recovery URLs available, without
+ // persisting a legacy choice across the rest of the session.
+ if(adminPath){
+   if(['media','moderazione','riscatti','incarichi'].includes(params.get('vista')??''))return false;
+   return mode!=='off';
+ }
+ return mode==='v2';
 }
 
 export type Candidate = {publication_state?:'draft'|'published';entity_id:string;kind:string;atlas_id:string;display_name:string;path:string;payload:Record<string,unknown>;external_fields:unknown;source:unknown;sections:{key:string;path:string;label:string;value:unknown}[];relations:{entity_id:string;kind:string;display_name:string;relation_type:string;direction:string}[];relation_count:number;assets:unknown[];published_revision:{id:string;content:EditorialContent}|null;editorial_head:{id:string;content:EditorialContent}|null};
