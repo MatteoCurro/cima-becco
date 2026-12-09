@@ -19,4 +19,5 @@ jobs:
         with:
           node-version: '22'
       - run: node --check scripts/atlas_v2_shadow_publish.mjs
-      - run: node --test scripts/atlas_v2_queue_projection.test.mjs scripts/atlas_v2_record_projection.test.mjs
+      - run: npm ci
+      - run: npx vitest run scripts/atlas_v2_queue_projection.test.mjs scripts/atlas_v2_record_projection.test.mjs

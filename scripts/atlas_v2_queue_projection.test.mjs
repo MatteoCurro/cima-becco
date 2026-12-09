@@ -1,4 +1,4 @@
-import test from 'node:test';
+import {test} from 'vitest';
 import assert from 'node:assert/strict';
 import {attachQueuedRequests,queueReleasePlan} from './atlas_v2_queue_projection.mjs';
 import {applyRevisionFields} from '../src/lib/atlasV2Projection.mjs';
