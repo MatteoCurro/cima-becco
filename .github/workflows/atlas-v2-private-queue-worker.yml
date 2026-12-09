@@ -71,6 +71,8 @@ jobs:
           npm ci
           npm run build
           node scripts/atlas_v2_release_acceptance.mjs
+          node scripts/atlas_v2_materialize_editorial.mjs
+          node scripts/atlas_v2_editorial_acceptance.mjs
       - name: Remove private runner files
         if: always()
         run: rm -rf build/atlas-v2-shadow dist /tmp/baseline /tmp/baseline.zip /tmp/pages.tar

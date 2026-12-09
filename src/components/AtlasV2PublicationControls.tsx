@@ -38,12 +38,12 @@ export function AtlasV2PublicationControls({candidate,entry,dirty,busy,onBusyCha
  const ready=status?.state==='ready_for_shadow',stale=status?.state==='stale';
  return <section aria-label="Preparazione pubblicazione">
  <h3>Pubblicazione</h3>
- <p>Prepara una versione privata per il publisher. Il sito pubblico non viene aggiornato da questa azione.</p>
+ <p>Prepara una versione privata con testi, informazioni, fotografie, topo e collegamenti. Il sito pubblico non viene aggiornato da questa azione.</p>
  {status===undefined&&!error?<p role="status">Lettura della coda…</p>:null}
  {ready?<p role="status">Versione pronta per la generazione shadow.</p>:stale?<p role="status">La scheda è cambiata: prepara la revisione aggiornata.</p>:status?.state==='cancelled'?<p>Richiesta annullata.</p>:status?.state==='exported'?<p>Versione esportata in shadow.</p>:null}
  {dirty&&<p>Salva o scarta le modifiche prima di preparare la pubblicazione.</p>}
  <div className="cb-editorial-workspace__bar">
- <button className="btn btn-accent" type="button" disabled={busy||dirty||ready||status===undefined||!md5||(!revision&&candidate.publication_state!=='draft')} onClick={()=>void act()}>Prepara pubblicazione</button>
+ <button className="btn btn-accent" type="button" disabled={busy||dirty||status===undefined||!md5} onClick={()=>void act()}>{ready?'Aggiorna richiesta':'Prepara pubblicazione'}</button>
  {ready&&<button type="button" className="btn btn-light" disabled={busy||dirty} onClick={()=>void exportRequest()}>Scarica richiesta privata</button>}
  {(ready||stale)&&<button className="btn btn-light" type="button" disabled={busy||dirty} onClick={()=>void act(true)}>Annulla richiesta</button>}
  </div>

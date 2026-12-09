@@ -2,6 +2,7 @@ import { AtlasIcon } from '../components/AtlasIcon';
 import type { ReactNode } from 'react';
 import type { ExploreKind } from '../lib/exploreNavigation';
 import { AtlasShell } from './AtlasShell';
+import {AtlasEditorialPublished} from '../components/AtlasEditorialPublished';
 import {CanonicalPublishedNote} from '../components/CanonicalPublishedNote';
 import {CanonicalFavoriteButton} from '../components/CanonicalFavorite';
 import {canonicalFavoritesEnabled} from '../lib/canonicalFavorites';
@@ -39,5 +40,5 @@ export function DossierPageShell({
     stage={stage}
     stageLabel={stageLabel ?? 'Foto, topo o posizione verificata'}
     railLabel={railLabel ?? 'Dossier e informazioni'}
-  >{canonicalFavoritesEnabled()&&<CanonicalFavoriteButton/>}{children}<CanonicalPublishedNote/></AtlasShell>;
+  >{canonicalFavoritesEnabled()&&<CanonicalFavoriteButton/>}{children}<CanonicalPublishedNote/><AtlasEditorialPublished/></AtlasShell>;
 }

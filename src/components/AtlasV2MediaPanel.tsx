@@ -8,7 +8,7 @@ import {atlasV2PrivateWriteEnabled,type Candidate} from '../lib/atlasV2Cms';
 import {ClimbingTopoEditorV2,type TopoPersistence} from './ClimbingTopoEditorV2';
 import {AtlasV2SourceMedia} from './AtlasV2SourceMedia';
 const bucket='atlas-media-private';
-type Photo={asset_id:string;storage_key:string;sha256:string;role:string;metadata:{original_name:string;author:string;license:string;caption:string}};
+type Photo={asset_id:string;storage_key:string;sha256:string;role:string;metadata:{original_name:string;author:string;license:string;caption:string;publication_state?:string}};
 type Item=Photo&{url:string};
 const extensions:Record<string,string>={'image/jpeg':'jpg','image/png':'png','image/webp':'webp'};
 function persistence(assetId:string):TopoPersistence{
@@ -26,6 +26,10 @@ export function AtlasV2MediaPanel({candidate,routes=[]}:{candidate:Candidate;rou
  useEffect(()=>{let active=true;void (async()=>{try{const {data,error}=await supabase.rpc('cima_atlas_v2_photo_list',{p_entity:candidate.entity_id});if(error)throw error;
  const next=await Promise.all(((data??[]) as Photo[]).map(async p=>{const {data}=await supabase.storage.from(bucket).createSignedUrl(p.storage_key,3600);return {...p,url:data?.signedUrl??''};}));if(active)setItems(next);
  }catch{if(active)setError('Archivio foto non disponibile.');}})();return()=>{active=false;};},[candidate.entity_id,refresh]);
+ async function withdraw(p:Photo){
+ if(busy||!atlasV2PrivateWriteEnabled(candidate)||!window.confirm('Ritira questa foto dalla prossima pubblicazione? L’originale resta archiviato.'))return;
+ setBusy(true);setError('');try{const {data,error}=await supabase.rpc('cima_atlas_v2_withdraw_photo',{p_entity:candidate.entity_id,p_asset:p.asset_id,p_role:p.role});if(error||!data)throw Error('Foto non ritirata');setMessage('Foto ritirata dalla prossima versione.');setRefresh(n=>n+1);}catch{setError('Ritiro non riuscito.');}finally{setBusy(false);}
+ }
  async function upload(){if(!atlasV2PrivateWriteEnabled(candidate)||!file||busy)return;setBusy(true);setError('');setMessage('');try{
  const ext=extensions[file.type];if(!ext||file.size<1||file.size>8388608)throw Error('Seleziona JPEG, PNG o WebP fino a 8 MiB.');
  const bytes=await file.arrayBuffer();const head=new Uint8Array(bytes.slice(0,12));
@@ -43,7 +47,7 @@ export function AtlasV2MediaPanel({candidate,routes=[]}:{candidate:Candidate;rou
  <AtlasV2SourceMedia payload={candidate.payload}/>
  <h3>Foto e immagini proprie</h3><p>Originali nell’archivio privato; associazioni nel database. Nessuna pubblicazione prima della verifica di diritti, metadati e integrità.</p>
  {error&&<p role="alert">{error}</p>}{message&&<p role="status">{message}</p>}
- {items===null?<p role="status">Caricamento…</p>:<div className="cb-photo-topo-photo-picker">{items.map(p=><article key={p.asset_id+':'+p.role}>{p.url?<img src={p.url} alt={p.metadata.caption||p.metadata.original_name} loading="lazy"/>:<p>Anteprima non disponibile</p>}<strong>{p.metadata.original_name}</strong><small>{p.role} · {p.metadata.author} · {p.metadata.license}</small>{p.role==='topo'&&routes.length>0&&p.url&&<button type="button" className="btn btn-light" disabled={!atlasV2PrivateWriteEnabled(candidate)} onClick={()=>setEditing(p)}>Disegna vie sulla foto</button>}</article>)}</div>}
+ {items===null?<p role="status">Caricamento…</p>:<div className="cb-photo-topo-photo-picker">{items.map(p=><article key={p.asset_id+':'+p.role}>{p.url?<img src={p.url} alt={p.metadata.caption||p.metadata.original_name} loading="lazy"/>:<p>Anteprima non disponibile</p>}<strong>{p.metadata.original_name}</strong><small>{p.role} · {p.metadata.author} · {p.metadata.license}</small>{p.metadata.publication_state==='withdrawn'?<small>Ritirata</small>:<button type="button" className="btn btn-light" disabled={busy||!atlasV2PrivateWriteEnabled(candidate)} onClick={()=>void withdraw(p)}>Ritira foto</button>}{p.metadata.publication_state!=='withdrawn'&&p.role==='topo'&&routes.length>0&&p.url&&<button type="button" className="btn btn-light" disabled={!atlasV2PrivateWriteEnabled(candidate)} onClick={()=>setEditing(p)}>Disegna vie sulla foto</button>}</article>)}</div>}
  {!!atlasV2PrivateWriteEnabled(candidate)&&<form className="cb-editorial-catalog__filters" onSubmit={e=>{e.preventDefault();void upload();}}> 
  <label>Immagine originale<input type="file" accept="image/jpeg,image/png,image/webp" disabled={busy} onChange={e=>setFile(e.target.files?.[0]??null)}/></label>
  <label>Autore<input value={author} maxLength={200} required onChange={e=>setAuthor(e.target.value)}/></label>

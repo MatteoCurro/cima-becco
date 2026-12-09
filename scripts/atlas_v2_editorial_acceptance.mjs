@@ -1,0 +1,13 @@
+import {readFileSync,existsSync} from 'node:fs';
+import assert from 'node:assert/strict';
+import {editorialShard} from '../src/lib/atlasEditorialShard.mjs';
+const pack=JSON.parse(readFileSync('build/atlas-v2-shadow/approved-delta.json','utf8'));
+const q=pack.plan.requests.find(q=>q.kind==='climbing_crag');
+const load=path=>JSON.parse(readFileSync('dist/data/atlas/editorial-v2/'+editorialShard(path)+'.json','utf8')).rows[path];
+const a=load(q.public_path),b=load('/route/osm-hiking-10410325/');
+assert.equal(a.description,'Synthetic acceptance note');assert.equal(a.photos.length,1);assert.equal(a.photos[0].routes.length,1);
+assert(existsSync('dist'+a.photos[0].url));assert(a.relations.some(r=>r.path==='/route/osm-hiking-10410325/'));
+assert(b.relations.some(r=>r.path===q.public_path));
+assert(!JSON.stringify(a).includes('editorialEvidence'));
+assert(!JSON.stringify(a).includes('author_id'));
+console.log(JSON.stringify({photo:true,topo:true,richNote:true,bidirectionalRelation:true,privateEvidence:false,published:false}));

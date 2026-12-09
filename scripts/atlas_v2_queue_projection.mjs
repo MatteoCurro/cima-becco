@@ -23,16 +23,16 @@ export function attachQueuedRequests(rows,input){
   if(q.publication_state!=='published'){
    if(!isManualClimbingRequest(q)||byEntity.has(q.entity_id)||byIdentity.has(identity(q))){fail('new_identity_adapter_required');continue;}
    drafts.push(q);
-   accepted.push({request_id:q.request_id,entity_id:q.entity_id,kind:q.kind,atlas_id:q.atlas_id,revision_id:q.revision_id,base_content_md5:q.base_content_md5,queue_state:q.queue_state??'ready_for_shadow',legacy_content:q.queued_content,new_identity:true});
+   accepted.push({request_id:q.request_id,entity_id:q.entity_id,kind:q.kind,atlas_id:q.atlas_id,revision_id:q.revision_id,base_content_md5:q.base_content_md5,queue_state:q.queue_state??'ready_for_shadow',legacy_content:q.queued_content,editorial_snapshot:q.editorial_snapshot??{relations:[],photos:[]},requested_at:q.requested_at??'',path:q.path??null,new_identity:true});
    continue;
   }
   const row=byEntity.get(q.entity_id);
-  if(!row||byIdentity.get(identity(q))!==row||q.revision_id===null){fail('identity_or_revision_missing');continue;}
+  if(!row||byIdentity.get(identity(q))!==row||(q.revision_id===null&&!q.editorial_snapshot)){fail('identity_or_revision_missing');continue;}
   if(!equal(row.payload,q.payload)||!equal(row.external_fields??{},q.external_fields)||['source_path','source_pointer','source_blob_sha'].some(k=>(row[k]??null)!==(q[k]??null))||(row.content_md5!==undefined&&row.content_md5!==q.content_md5)){fail('stale_canonical_snapshot');continue;}
   const target=nextByEntity.get(q.entity_id);
   target.approved_fields=q.queued_fields;
   target.specs=q.specs;
-  accepted.push({request_id:q.request_id,entity_id:q.entity_id,kind:q.kind,atlas_id:q.atlas_id,revision_id:q.revision_id,base_content_md5:q.base_content_md5,queue_state:q.queue_state??'ready_for_shadow',legacy_content:q.queued_content});
+  accepted.push({request_id:q.request_id,entity_id:q.entity_id,kind:q.kind,atlas_id:q.atlas_id,revision_id:q.revision_id,base_content_md5:q.base_content_md5,queue_state:q.queue_state??'ready_for_shadow',legacy_content:q.queued_content,editorial_snapshot:q.editorial_snapshot??{relations:[],photos:[]},requested_at:q.requested_at??'',path:q.path??null});
  }
  return {rows:next,accepted,blocked,drafts};
 }

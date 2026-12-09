@@ -4,6 +4,7 @@ import {execFileSync} from 'node:child_process';
 import {isDeepStrictEqual as equal} from 'node:util';
 import {gzipSync} from 'node:zlib';
 import {semanticSha256} from './atlas_v2_release_delta.mjs';
+const rootPathForFixture=()=> 'build/atlas-v2-shadow';
 const root='build/atlas-v2-shadow',baseline=join(root,'baseline'),input=join(root,'published.ndjson'),output=join(root,'output');
 const mode=process.env.GITHUB_EVENT_NAME==='push'?'acceptance':'main';
 const endpoint='https://xdzqxliaodmpwnbyjntd.supabase.co/functions/v1/atlas-v2-private-queue-worker';
@@ -47,6 +48,13 @@ if(mode==='acceptance'){
  const sector=mk(2,'climbing_sector','Settore collaudo',root.atlas_id,null);
  const route=mk(3,'climbing_route','Via collaudo',sector.atlas_id,null);
  requests.push(route,sector,root);
+ const fixture=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a0yQAAAAASUVORK5CYII=','base64');
+ const {createHash}=await import('node:crypto');
+ const hash=createHash('sha256').update(fixture).digest('hex');
+ const asset='12345678-0000-4000-8000-000000000099';
+ root.editorial_snapshot={relations:[{from:root.entity_id,to:requests[0].entity_id,type:'related_to',active:true}],photos:[{asset_id:asset,sha256:hash,mime:'image/png',bytes:fixture.length,role:'topo',author:'Acceptance fixture',license:'CC0-1.0',caption:'Synthetic acceptance image',topos:[{route_entity_id:route.entity_id,revision:1,document:{schema:'cimabecco.climbing-photo-topo-draft.v2',routeId:route.atlas_id,commonsFile:'atlas-'+asset,assetVersion:hash,crop:{x:0,y:0,width:1,height:1},displayOrder:0,points:[{x:0.1,y:0.9,marker:null,dottedNext:false},{x:0.8,y:0.1,marker:'A',dottedNext:false}]}}]}]};
+ root.queued_content={description:'Synthetic acceptance note'};
+ fs.writeFileSync(join(rootPathForFixture(),'fixture-photo.json'),JSON.stringify({[hash]:fixture.toString('base64')}),{mode:0o600});
 }
 else {
  if(before.invalid)throw Error('Stale prepared/exported revision: revalidate before publishing');
@@ -76,7 +84,20 @@ const files=[];for(const path of paths){
  if(a===b)continue;const data=JSON.parse(b);if(!equal(JSON.parse(a),data))files.push({path,data,base_sha256:semanticSha256(JSON.parse(a))});
 }
 if(files.length!==report.semanticChanges)throw Error('Delta mismatch');
-const pack={schema:'cimabecco.atlas-private-shadow-delta.v1',baseline:'76b6fd8f1d468e1c94fd63352e5fc26799666edd',snapshot:before,plan,files};
+const media=mode==='acceptance'?JSON.parse(fs.readFileSync(join(root,'fixture-photo.json'),'utf8')):{};
+if(mode==='main'){
+ let total=0;
+ for(const q of plan.requests)for(const p of q.editorial_snapshot?.photos??[]){
+  if(Object.hasOwn(media,p.sha256))continue;
+  if(!token)await getToken();
+  let r=await fetch(endpoint+'?action=photo',{method:'POST',headers:{authorization:'Bearer '+token,'content-type':'application/json'},body:JSON.stringify({sha256:p.sha256})});
+  if(r.status===401){await getToken();r=await fetch(endpoint+'?action=photo',{method:'POST',headers:{authorization:'Bearer '+token,'content-type':'application/json'},body:JSON.stringify({sha256:p.sha256})});}
+  if(!r.ok)throw Error('Approved photo not available');
+  const b=Buffer.from(await r.arrayBuffer());total+=b.length;if(total>16*1024*1024)throw Error('Photo batch exceeds current private archive budget');
+  media[p.sha256]=b.toString('base64');
+ }
+}
+const pack={media,schema:'cimabecco.atlas-private-shadow-delta.v1',baseline:'76b6fd8f1d468e1c94fd63352e5fc26799666edd',snapshot:before,plan,files};
 if(mode==='acceptance'){
  if(plan.requests.length!==4||files.length!==2||!files.some(f=>f.path.startsWith('routes-tiles/'))||!files.some(f=>f.path==='atlas/climbing-curated-public-v1.json'))throw Error('Real route/new identity acceptance mismatch');
  for(const f of files){const old=JSON.parse(fs.readFileSync(join(baseline,f.path),'utf8'));

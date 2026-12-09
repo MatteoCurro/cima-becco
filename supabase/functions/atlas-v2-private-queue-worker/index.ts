@@ -28,10 +28,10 @@ async function authorize(req:Request){
 }
 async function fingerprint(tx:any){
  const [p]=await tx.unsafe("select count(*)::int as count,md5(coalesce(string_agg(e.entity_id::text||':'||e.kind||':'||e.atlas_id||':'||d.content_md5||':'||md5(d.external_fields::text)||':'||coalesce(d.source_path,'')||':'||coalesce(d.source_pointer,'')||':'||coalesce(d.source_blob_sha,''),',' order by e.entity_id),'')) as digest from public.cima_atlas_entities e join cima_atlas_v2_private.entity_data d using(entity_id) where e.publication_state='published'");
- const [q]=await tx.unsafe("select count(*)::int as count,count(*) filter(where queue_state='ready_for_shadow')::int as pending,count(*) filter(where not snapshot_valid)::int as invalid,md5(coalesce(string_agg(request_id::text||':'||coalesce(revision_id::text,'')||':'||base_content_md5||':'||queue_state||':'||md5(queued_content::text)||':'||md5(queued_fields::text)||':'||coalesce(md5(specs::text),'missing')||':'||snapshot_valid::text,',' order by request_id),'')) as digest from cima_atlas_v2_private.publication_queue_effective_v1");
+ const [q]=await tx.unsafe("select count(*)::int as count,count(*) filter(where queue_state='ready_for_shadow')::int as pending,count(*) filter(where not snapshot_valid)::int as invalid,md5(coalesce(string_agg(request_id::text||':'||coalesce(revision_id::text,'')||':'||base_content_md5||':'||queue_state||':'||md5(queued_content::text)||':'||md5(queued_fields::text)||':'||coalesce(md5(specs::text),'missing')||':'||coalesce(md5(editorial_snapshot::text),'missing')||':'||snapshot_valid::text,',' order by request_id),'')) as digest from cima_atlas_v2_private.publication_queue_effective_v1");
  return {count:p.count,digest:p.digest,queued:q.pending,effective:q.count,invalid:q.invalid,queueDigest:q.digest};
 }
-const selectRequests="select jsonb_build_object('schema','cimabecco.atlas-publication-request.v1','request_id',q.request_id,'entity_id',q.entity_id,'revision_id',q.revision_id,'base_content_md5',q.base_content_md5,'queue_state',q.queue_state,'kind',q.kind,'atlas_id',q.atlas_id,'path',q.path,'publication_state',q.publication_state,'payload',q.payload,'external_fields',q.external_fields,'content_md5',q.content_md5,'source_path',q.source_path,'source_pointer',q.source_pointer,'source_blob_sha',q.source_blob_sha,'queued_content',q.queued_content,'queued_fields',q.queued_fields,'specs',q.specs) as bundle from cima_atlas_v2_private.publication_queue_effective_v1 q where q.request_id>$1::uuid order by q.request_id limit 100";
+const selectRequests="select jsonb_build_object('schema','cimabecco.atlas-publication-request.v1','request_id',q.request_id,'entity_id',q.entity_id,'revision_id',q.revision_id,'base_content_md5',q.base_content_md5,'queue_state',q.queue_state,'kind',q.kind,'atlas_id',q.atlas_id,'path',q.path,'publication_state',q.publication_state,'payload',q.payload,'external_fields',q.external_fields,'content_md5',q.content_md5,'source_path',q.source_path,'source_pointer',q.source_pointer,'source_blob_sha',q.source_blob_sha,'queued_content',q.queued_content,'queued_fields',q.queued_fields,'specs',q.specs,'editorial_snapshot',q.editorial_snapshot,'requested_at',q.requested_at) as bundle from cima_atlas_v2_private.publication_queue_effective_v1 q where q.request_id>$1::uuid order by q.request_id limit 100";
 const selectIdentities="select request_id,entity_id,revision_id,base_content_md5,queue_state,kind,atlas_id,queued_content from cima_atlas_v2_private.publication_queue_effective_v1 order by request_id";
 Deno.serve(async req=>{
  if(req.method!=='POST')return json({error:'method'},405);
@@ -41,7 +41,7 @@ Deno.serve(async req=>{
  if(action==='fingerprint')return json(await fingerprint(sql));
  if(action==='page'){
   const {cursor}=await req.json();if(typeof cursor!=='string'||!uuid.test(cursor))return json({error:'cursor'},400);
-  const rows=await sql.unsafe("select e.entity_id,e.kind,e.atlas_id,e.publication_state,d.payload,d.external_fields,d.content_md5,d.source_path,d.source_pointer,d.source_blob_sha from public.cima_atlas_entities e join cima_atlas_v2_private.entity_data d using(entity_id) where e.publication_state='published' and e.entity_id>$1::uuid order by e.entity_id limit 500",[cursor]);
+  const rows=await sql.unsafe("select e.entity_id,e.kind,e.atlas_id,e.path,e.publication_state,d.payload,d.external_fields,d.content_md5,d.source_path,d.source_pointer,d.source_blob_sha from public.cima_atlas_entities e join cima_atlas_v2_private.entity_data d using(entity_id) where e.publication_state='published' and e.entity_id>$1::uuid order by e.entity_id limit 500",[cursor]);
   return json({rows});
  }
  if(action==='requests'&&mode==='main'){
@@ -53,6 +53,15 @@ Deno.serve(async req=>{
   const [r]=await sql.unsafe("select e.entity_id,e.kind,e.atlas_id,e.path,e.publication_state,d.payload,d.external_fields,d.content_md5,d.source_path,d.source_pointer,d.source_blob_sha,md5(d.content_md5||':'||d.external_fields::text) as base_content_md5,(select jsonb_agg(to_jsonb(s) order by s.field_key) from cima_cms_private.atlas_v2_field_specs(e.kind,e.atlas_id) s) as specs from public.cima_atlas_entities e join cima_atlas_v2_private.entity_data d using(entity_id) where e.kind='trail' and e.atlas_id='osm-hiking-10410325' and e.publication_state='published'");
   if(!r)return json({error:'acceptance record unavailable'},409);
   return json({request:{...r,schema:'cimabecco.atlas-publication-request.v1',request_id:'12345678-0000-4000-8000-000000000001',revision_id:'12345678-0000-4000-8000-000000000002',queued_content:{},queued_fields:{'fact:operator':'CMS shadow acceptance only'}}});
+ }
+ if(action==='photo'&&mode==='main'){
+  const {sha256}=await req.json();if(typeof sha256!=='string'||!/^[a-f0-9]{64}$/.test(sha256))return json({error:'hash'},400);
+  const [p]=await sql.unsafe("select x->>'key' as key,x->>'mime' as mime,(x->>'bytes')::int as bytes from cima_atlas_v2_private.publication_queue_effective_v1 q cross join lateral jsonb_array_elements(q.editorial_snapshot->'photos') x where q.snapshot_valid and x->>'sha256'=$1 limit 1",[sha256]);
+  if(!p||!/^photos\/sha256\/[a-f0-9]{64}\.(jpg|png|webp)$/.test(p.key)||!p.key.includes(sha256)||p.bytes>8388608)return json({error:'photo unavailable'},404);
+  const bucketInfo=await storage.getBucket('atlas-media-private');if(bucketInfo.error||bucketInfo.data?.public!==false)return json({error:'archive unavailable'},500);
+  const f=await storage.from('atlas-media-private').download(p.key);if(f.error||!f.data)return json({error:'photo unavailable'},404);
+  const bytes=new Uint8Array(await f.data.arrayBuffer());if(bytes.length!==p.bytes||await digest(bytes)!==sha256)return json({error:'photo integrity'},409);
+  return new Response(bytes,{headers:{'Content-Type':p.mime,'Cache-Control':'no-store'}});
  }
  if(action==='store'&&mode==='main'){
   const n=Number(req.headers.get('content-length'));if(!Number.isFinite(n)||n<1||n>24*1024*1024)return json({error:'size'},413);
