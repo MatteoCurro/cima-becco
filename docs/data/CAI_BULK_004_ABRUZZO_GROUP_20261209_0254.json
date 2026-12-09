@@ -1,0 +1,475 @@
+{
+  "meta": {
+    "publicCount": 20370,
+    "liveManifestSHA": "aed24cddaaae5b08ee42e8808729a6d25f58c3d692cb75f3933a9af1162cd7b3",
+    "shards": [
+      "routes-tiles/it_41_14_000.json",
+      "routes-tiles/it_41_14_001.json",
+      "routes-tiles/it_41_14_900.json",
+      "routes-tiles/it_42_13_850.json",
+      "routes-tiles/it_42_13_900.json",
+      "routes-tiles/it_42_13_901.json",
+      "routes-tiles/it_42_13_902.json",
+      "routes-tiles/it_42_14_900.json"
+    ],
+    "comparedPublicRows": 487
+  },
+  "routes": {
+    "11142736": {
+      "oid": 11142736,
+      "version": 4,
+      "endNodes": [
+        3249671822,
+        4178799817
+      ],
+      "tags": {
+        "cai_scale": "E",
+        "name": "Zona Casali",
+        "network": "lwn",
+        "osmc:symbol": "red:red:white_stripe:410:black",
+        "ref": "410",
+        "route": "hiking",
+        "source": "survey:CAI",
+        "type": "route"
+      },
+      "bbox": [
+        13.6244225,
+        42.7580445,
+        13.6349515,
+        42.768711
+      ],
+      "osmSHA": "0981b4ab808e6a1ef00b793e26ea14e358232879eca0266129ada6feefdd5775",
+      "caiId": 21909,
+      "ref": "410",
+      "sda": 3,
+      "grade": "E",
+      "reported": {
+        "distanceKm": 1.8,
+        "forwardMinutes": 30,
+        "backwardMinutes": 60,
+        "gainM": 13,
+        "lossM": 220,
+        "startAltitudeM": 887,
+        "finishAltitudeM": 680
+      },
+      "exactUndirectedEdges": true,
+      "restrictiveWays": [],
+      "barriers": [],
+      "endCoords": [
+        [
+          13.6349515,
+          42.7580445
+        ],
+        [
+          13.624659,
+          42.768711
+        ]
+      ],
+      "lengthM": 1794,
+      "overlap": [],
+      "liveHit": false,
+      "decision": "stage",
+      "reason": "Staged: named survey, both public mapped endpoints, CAI published report cites #410 as part of a larger loop; no claim that #410 itself is a loop. Province SP53 works do not establish opening/closure of this whole trail.",
+      "documentarySources": [
+        "https://www.caiancona.org/images/archivio/E23/230916GS.pdf#page=1",
+        "https://trasparenza.provincia.teramo.it/download/2696766.html"
+      ],
+      "vertexCount": 65
+    },
+    "14973980": {
+      "oid": 14973980,
+      "version": 3,
+      "endNodes": [
+        2407617755,
+        10240364522
+      ],
+      "tags": {
+        "cai_scale": "E",
+        "network": "lwn",
+        "osmc:symbol": "red:red:white_stripe:435:black",
+        "ref": "435",
+        "route": "hiking",
+        "source": "survey:CAI",
+        "type": "route"
+      },
+      "bbox": [
+        13.566138,
+        42.655103,
+        13.6553951,
+        42.6848765
+      ],
+      "osmSHA": "1efab09308fd49276c3a72dc93e2b31ee33b235971d20407c84faff3c2453b14",
+      "caiId": 1361,
+      "ref": "435",
+      "sda": 3,
+      "grade": "E",
+      "reported": {
+        "distanceKm": 12,
+        "forwardMinutes": 255,
+        "backwardMinutes": 210,
+        "gainM": 878,
+        "lossM": 442,
+        "startAltitudeM": 412,
+        "finishAltitudeM": 848
+      },
+      "exactUndirectedEdges": true,
+      "restrictiveWays": [],
+      "barriers": [],
+      "endCoords": [
+        [
+          13.6553951,
+          42.6588447
+        ],
+        [
+          13.566138,
+          42.6748439
+        ]
+      ],
+      "lengthM": 12023,
+      "overlap": [],
+      "liveHit": false,
+      "decision": "hold",
+      "reason": "Hold: end point names not verified; identity of the unnamed western road and coherent route title to confirm.",
+      "documentarySources": [],
+      "vertexCount": 752
+    },
+    "15791915": {
+      "oid": 15791915,
+      "version": 2,
+      "endNodes": [
+        729805518,
+        9045302613
+      ],
+      "tags": {
+        "ascent": "178",
+        "cai_scale": "T",
+        "descent": "68",
+        "distance": "1.93",
+        "duration:forward": "0:30",
+        "network": "lwn",
+        "operator": "CAI Pescara",
+        "osmc:symbol": "red:red:white_stripe:651:black",
+        "ref": "651",
+        "ref:REI": "PPET6510",
+        "route": "hiking",
+        "source": "survey:CAI",
+        "source:ref": "9234005",
+        "survey:date": "2023-04-17",
+        "symbol": "651 on white red flags",
+        "symbol:it": "651 su bandierina bianca e rossa",
+        "type": "route"
+      },
+      "bbox": [
+        14.1497362,
+        42.493104,
+        14.1544169,
+        42.5049416
+      ],
+      "osmSHA": "b00741f499d0df4f0f4435112097f687a3f3beafe55a9fac162b4a8c3644ab61",
+      "caiId": 15980,
+      "ref": "651",
+      "sda": 3,
+      "grade": "T",
+      "reported": {
+        "distanceKm": 1.9,
+        "forwardMinutes": 45,
+        "backwardMinutes": 30,
+        "gainM": 147,
+        "lossM": 18,
+        "startAltitudeM": 29,
+        "finishAltitudeM": 158
+      },
+      "exactUndirectedEdges": true,
+      "restrictiveWays": [
+        {
+          "id": 1167560265,
+          "tags": {
+            "access": "private",
+            "highway": "track"
+          }
+        },
+        {
+          "id": 977543272,
+          "tags": {
+            "access": "private",
+            "highway": "service",
+            "name": "Via Fonte Avellana",
+            "service": "driveway",
+            "source:name": "corner sign"
+          }
+        }
+      ],
+      "barriers": [],
+      "endCoords": [
+        [
+          14.1497916,
+          42.493104
+        ],
+        [
+          14.1510226,
+          42.5049416
+        ]
+      ],
+      "lengthM": 1936,
+      "overlap": [],
+      "liveHit": false,
+      "decision": "hold",
+      "reason": "Hold: two member ways tagged private without explicit permission on foot.",
+      "documentarySources": [],
+      "vertexCount": 219
+    },
+    "16740205": {
+      "oid": 16740205,
+      "version": 3,
+      "endNodes": [
+        1818143988,
+        1818143955
+      ],
+      "tags": {
+        "cai_scale": "E",
+        "network": "lwn",
+        "osmc:symbol": "red:red:white_stripe:148:black",
+        "ref": "148",
+        "route": "hiking",
+        "source": "survey:CAI",
+        "type": "route"
+      },
+      "bbox": [
+        13.5435029,
+        42.5200967,
+        13.5517115,
+        42.5335559
+      ],
+      "osmSHA": "cef95d7cb5ffe246cdb81825359ba62c06e1826942b51ea3791e8e2e530d4404",
+      "caiId": 12431,
+      "ref": "148",
+      "sda": 3,
+      "grade": "E",
+      "reported": {
+        "distanceKm": 2.2,
+        "forwardMinutes": 45,
+        "backwardMinutes": 60,
+        "gainM": 63,
+        "lossM": 284,
+        "startAltitudeM": 1020,
+        "finishAltitudeM": 800
+      },
+      "exactUndirectedEdges": true,
+      "restrictiveWays": [],
+      "barriers": [],
+      "endCoords": [
+        [
+          13.5514697,
+          42.5228234
+        ],
+        [
+          13.5435361,
+          42.5335559
+        ]
+      ],
+      "lengthM": 2188,
+      "overlap": [],
+      "liveHit": false,
+      "decision": "stage",
+      "reason": "Staged: municipal visitor sheet identifies the hiking connection from Porta Fontana to Intermesoli; both exact road nodes, park numbered dossier and OSM/INFOMONT match. Historic landslide report noted; municipal/park sources describe the connection, not a current guarantee of passage.",
+      "documentarySources": [
+        "https://www.comune.pietracamela.te.it/vivere-il-comune-luoghi/pietracamela/18-19.html",
+        "https://www.gransassolagapark.it/albOnline/2015/PNGSLdocumento30809-allegato9.pdf#page=4",
+        "https://www.planetmountain.com/it/notizie/ambiente/frana-a-pietracamela-chiusura-della-valle-del-rio-arno.html"
+      ],
+      "vertexCount": 56
+    },
+    "18608596": {
+      "oid": 18608596,
+      "version": 1,
+      "endNodes": [
+        6071509412,
+        12529847454
+      ],
+      "tags": {
+        "cai_scale": "E",
+        "maintenance:it": "Percorribile",
+        "name": "Sentiero 506",
+        "network": "lwn",
+        "note:it": "Segnaletica: PARZIALE",
+        "old_ref": "506",
+        "operator": "CAI - Sezione di ATESSA",
+        "osmc:symbol": "red:red:white_stripe:506:black",
+        "ref": "506",
+        "ref:REI": "PCHC5060",
+        "route": "hiking",
+        "source": "survey:CAI",
+        "symbol": "506 on white red flags",
+        "symbol:it": "506 su bandierina bianca e rossa",
+        "type": "route"
+      },
+      "bbox": [
+        14.3683017,
+        42.0248081,
+        14.3862853,
+        42.0364208
+      ],
+      "osmSHA": "2d6a95dab67a89df19e265a76ad4b3d3bc7e5ab508fde5a32498e9933453bce9",
+      "caiId": 27881,
+      "ref": "506",
+      "sda": 3,
+      "grade": "E",
+      "reported": {
+        "distanceKm": 3,
+        "forwardMinutes": 45,
+        "backwardMinutes": 90,
+        "gainM": 59,
+        "lossM": 335,
+        "startAltitudeM": 748,
+        "finishAltitudeM": 472
+      },
+      "exactUndirectedEdges": true,
+      "restrictiveWays": [],
+      "barriers": [],
+      "endCoords": [
+        [
+          14.3683017,
+          42.0358024
+        ],
+        [
+          14.3862853,
+          42.0290975
+        ]
+      ],
+      "lengthM": 2985,
+      "overlap": [],
+      "liveHit": false,
+      "decision": "hold",
+      "reason": "Hold briefly: verified CAI Atessa identity/reported path, but works to secure the access street in Bomba were awarded in autumn 2026; verify affected leg, termination and no overlap with recently added 502 before including.",
+      "documentarySources": [],
+      "vertexCount": 254
+    },
+    "19170030": {
+      "oid": 19170030,
+      "version": 2,
+      "endNodes": [
+        928592649,
+        12861086886
+      ],
+      "tags": {
+        "cai_scale": "E",
+        "network": "lwn",
+        "osmc:symbol": "red:red:white_stripe:216:black",
+        "ref": "216",
+        "route": "hiking",
+        "source": "survey:CAI",
+        "source:ref": "9234002",
+        "type": "route"
+      },
+      "bbox": [
+        13.5131645,
+        42.4147925,
+        13.5470684,
+        42.4220142
+      ],
+      "osmSHA": "137252885d56f6e4a5a7f8f42c51f6558d08be27b0159fb8ae862c18df95ee22",
+      "caiId": 28365,
+      "ref": "216",
+      "sda": 3,
+      "grade": "E",
+      "reported": {
+        "distanceKm": 3.6,
+        "forwardMinutes": 90,
+        "backwardMinutes": 45,
+        "gainM": 276,
+        "lossM": 5,
+        "startAltitudeM": 908,
+        "finishAltitudeM": 1180
+      },
+      "exactUndirectedEdges": true,
+      "restrictiveWays": [],
+      "barriers": [],
+      "endCoords": [
+        [
+          13.5131645,
+          42.4147999
+        ],
+        [
+          13.5455916,
+          42.4220142
+        ]
+      ],
+      "lengthM": 3593,
+      "overlap": [],
+      "liveHit": false,
+      "decision": "hold",
+      "reason": "Hold: the Park describes a route towards Monte Cristo, but exact CAI line ends on SR17bis at reported 1180 m, not on the summit or the whole documented path.",
+      "documentarySources": [
+        "https://www.gransassolagapark.it/albOnline/2015/PNGSLdocumento30809-allegato4.pdf#page=6"
+      ],
+      "vertexCount": 161
+    },
+    "19170179": {
+      "oid": 19170179,
+      "version": 1,
+      "endNodes": [
+        5934655640,
+        2703871629
+      ],
+      "tags": {
+        "cai_scale": "E",
+        "network": "lwn",
+        "osmc:symbol": "red:red:white_stripe:273:black",
+        "ref": "273",
+        "route": "hiking",
+        "source": "survey:CAI",
+        "type": "route"
+      },
+      "bbox": [
+        13.7306663,
+        42.3660737,
+        13.7442613,
+        42.3744613
+      ],
+      "osmSHA": "873b813107724faa1697a1e446e56a0791e835a5527bb63d006ce62dbca54ef5",
+      "caiId": 28361,
+      "ref": "273",
+      "sda": 3,
+      "grade": "E",
+      "reported": {
+        "distanceKm": 2.1,
+        "forwardMinutes": 30,
+        "backwardMinutes": 60,
+        "gainM": 19,
+        "lossM": 215,
+        "startAltitudeM": 1571,
+        "finishAltitudeM": 1375
+      },
+      "exactUndirectedEdges": true,
+      "restrictiveWays": [],
+      "barriers": [],
+      "endCoords": [
+        [
+          13.7442613,
+          42.3744613
+        ],
+        [
+          13.7306663,
+          42.3660737
+        ]
+      ],
+      "lengthM": 2108,
+      "overlap": [],
+      "liveHit": false,
+      "decision": "hold",
+      "reason": "Hold: only 2.1 km to SR17bis; the Park uses the same ref from Castel del Monte to Rifugio Ricotta. Do not label the mapped road endpoint the refuge.",
+      "documentarySources": [
+        "https://www.gransassolagapark.it/albOnline/2015/PNGSLdocumento30809-allegato4.pdf#page=7",
+        "https://comunecasteldelmonte.it/escursioni/"
+      ],
+      "vertexCount": 86
+    }
+  },
+  "counts": {
+    "stageCount": 417,
+    "publicExactOverlap": 76,
+    "newCandidateCount": 341,
+    "reservePackSHA": "bd8aaeaa9e278fe049bd40b9c3d97ff914db0696418867310afd95b7e4be5bcf"
+  },
+  "scope": "Draft only, no current opening asserted. Member ways and surrounding live shards checked separately."
+}
