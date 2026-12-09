@@ -13,7 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: df837a2e1cdaed70b12a41ab2d608b5899569ddc
+          ref: 76b6fd8f1d468e1c94fd63352e5fc26799666edd
           fetch-depth: 1
           persist-credentials: false
       - name: Recover actual deployed geometry and delta
@@ -73,7 +73,7 @@ jobs:
               const pointer=(Array.isArray(parsed)?'':'/routes')+'/'+i, fields={};
               for(const k of keys)if(Object.hasOwn(r,k))fields['/'+k]={source_path:path,source_blob_sha:blob,source_pointer:pointer+'/'+k,field_sha256:sha(JSON.stringify(r[k])),point_count:k==='coordinates'?r[k].length:null,...(encoding?{source_encoding:encoding}:{})};
               const payload={...d};for(const k of keys)delete payload[k];
-              const record={id:r.slug,source_path:path,source_blob_sha:blob,source_pointer:pointer,asset_sha256:sha(raw),payload,external_fields:fields};
+              const record={id:r.slug,source_path:path,source_blob_sha:blob,source_pointer:pointer,asset_sha256:sha(bytes),payload,external_fields:fields};
               const list=candidates.get(r.slug)??[];list.push(record);candidates.set(r.slug,list);
             }
           }
@@ -84,6 +84,6 @@ jobs:
           JS
       - uses: actions/upload-artifact@v4
         with:
-          name: atlas-v2-trail-recovery-evidence
+          name: atlas-v2-trail-recovery-evidence-current
           path: /tmp/trail-recovery-evidence.json
           retention-days: 30
