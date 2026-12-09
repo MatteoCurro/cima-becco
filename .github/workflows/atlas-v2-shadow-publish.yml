@@ -13,6 +13,8 @@ jobs:
     timeout-minutes: 18
     steps:
       - uses: actions/checkout@v4
+      - name: Fetch pinned deployed source for existing adapters
+        run: git fetch --no-tags --depth=1 origin 76b6fd8f1d468e1c94fd63352e5fc26799666edd
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
