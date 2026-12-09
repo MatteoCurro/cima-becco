@@ -3,27 +3,25 @@
   "publish": false,
   "liveCount": 20370,
   "counts": {
-    "hold": 18,
+    "hold": 21,
     "proposed_004": 13,
     "excluded": 2,
     "already_public": 14,
-    "reviewable": 60
+    "reviewable": 57
   },
   "reviewableByRegion": {
-    "sicilia": 13,
     "abruzzo": 18,
     "abruzzo,marche": 1,
     "basilicata": 3,
     "calabria": 7,
-    "lazio": 8,
+    "lazio": 7,
     "liguria": 1,
     "sardegna": 3,
-    "toscana": 5,
+    "sicilia": 12,
+    "toscana": 4,
     "umbria": 1
   },
-  "bothRoadReviewableByRegion": {
-    "sicilia": 1
-  },
+  "bothRoadReviewableByRegion": {},
   "policy": "Filter public IDs and staged 004 before endpoints/geometry downloads. Not release-ready just because reviewable; distinct itineraries, public access evidence and geometry remain required.",
   "candidates": [
     {
@@ -1445,7 +1443,7 @@
       "regions": [
         "sicilia"
       ],
-      "status": "reviewable",
+      "status": "hold",
       "mappedRoadEnds": "both",
       "caiId": 2895,
       "sda": 4,
@@ -1490,7 +1488,8 @@
             }
           ]
         }
-      ]
+      ],
+      "reason": "Measured mapped geometry below current catalogue threshold of 1km; do not extend or round up."
     },
     {
       "osmId": 2461280,
@@ -2190,7 +2189,7 @@
       "regions": [
         "lazio"
       ],
-      "status": "reviewable",
+      "status": "hold",
       "mappedRoadEnds": "one",
       "caiId": 11193,
       "sda": 4,
@@ -2215,7 +2214,8 @@
           "present": true,
           "roads": []
         }
-      ]
+      ],
+      "reason": "Measured mapped geometry below current catalogue threshold of 1km; do not extend or round up."
     },
     {
       "osmId": 12692456,
@@ -2720,12 +2720,13 @@
       "regions": [
         "toscana"
       ],
-      "status": "reviewable",
+      "status": "hold",
       "mappedRoadEnds": "one",
       "caiId": 11157,
       "sda": 4,
       "ref": "646",
-      "totalM": 965
+      "totalM": 965,
+      "reason": "Measured mapped geometry below current catalogue threshold of 1km; do not extend or round up."
     },
     {
       "osmId": 15057415,
