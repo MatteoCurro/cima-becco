@@ -1,0 +1,254 @@
+{
+  "checkedDate": "2026-12-08",
+  "comparisonOnly": true,
+  "satZipSha256": "71e54633590419e5a4bb6abdf3bb529379d4d3a04160f38140bdb1f7f7e9fcd6",
+  "statusFromColorAllowed": false,
+  "records": [
+    {
+      "code": "E490",
+      "pointsPat": 92,
+      "patMeters": 853,
+      "satMatches": 1,
+      "satTitle": "VIA FERRATA DEL RIO SECCO",
+      "satColor": "ff0000ff",
+      "satLineCount": 1,
+      "pointsSat": 92,
+      "satMeters": 853,
+      "endpointsM": [
+        0,
+        0
+      ],
+      "patToSat": [
+        0,
+        0
+      ],
+      "satToPat": [
+        0,
+        0
+      ],
+      "satDeclaredPlanar": "850"
+    },
+    {
+      "code": "P03",
+      "pointsPat": 61,
+      "patMeters": 1969,
+      "satMatches": 0
+    },
+    {
+      "code": "O358",
+      "pointsPat": 280,
+      "patMeters": 4084,
+      "satMatches": 1,
+      "satTitle": "VIA FERRATA ALPINISTICA \"LIVIO BRENTARI\"",
+      "satColor": "ff0000ff",
+      "satLineCount": 1,
+      "pointsSat": 302,
+      "satMeters": 4073,
+      "endpointsM": [
+        0,
+        0
+      ],
+      "patToSat": [
+        5.08,
+        25.52
+      ],
+      "satToPat": [
+        5.38,
+        22.99
+      ],
+      "satDeclaredPlanar": "4080"
+    },
+    {
+      "code": "O321",
+      "pointsPat": 322,
+      "patMeters": 2796,
+      "satMatches": 1,
+      "satTitle": "VIA FERRATA \"ETTORE CASTIGLIONI\"",
+      "satColor": "ff0000ff",
+      "satLineCount": 1,
+      "pointsSat": 322,
+      "satMeters": 2796,
+      "endpointsM": [
+        0,
+        0
+      ],
+      "patToSat": [
+        0,
+        0
+      ],
+      "satToPat": [
+        0,
+        0
+      ],
+      "satDeclaredPlanar": "2800"
+    },
+    {
+      "code": "O305A",
+      "pointsPat": 394,
+      "patMeters": 3042,
+      "satMatches": 1,
+      "satTitle": "VIA FERRATA DELLE BOCCHETTE ALTE",
+      "satColor": "ff0000ff",
+      "satLineCount": 1,
+      "pointsSat": 399,
+      "satMeters": 2981,
+      "endpointsM": [
+        0,
+        0
+      ],
+      "patToSat": [
+        2.06,
+        41.3
+      ],
+      "satToPat": [
+        1.75,
+        5.68
+      ],
+      "satDeclaredPlanar": "2980"
+    },
+    {
+      "code": "O305B",
+      "pointsPat": 339,
+      "patMeters": 3718,
+      "satMatches": 1,
+      "satTitle": "VIA FERRATA SOSAT",
+      "satColor": "ff0000ff",
+      "satLineCount": 1,
+      "pointsSat": 339,
+      "satMeters": 3718,
+      "endpointsM": [
+        0,
+        0
+      ],
+      "patToSat": [
+        0,
+        0
+      ],
+      "satToPat": [
+        0,
+        0
+      ],
+      "satDeclaredPlanar": "3720"
+    },
+    {
+      "code": "O305",
+      "pointsPat": 471,
+      "patMeters": 4781,
+      "satMatches": 1,
+      "satTitle": "VIA FERRATA DELLE BOCCHETTE \"ALFREDO e RODOLFO BENINI\"",
+      "satColor": "ff0000ff",
+      "satLineCount": 1,
+      "pointsSat": 471,
+      "satMeters": 4781,
+      "endpointsM": [
+        0,
+        0
+      ],
+      "patToSat": [
+        0,
+        0
+      ],
+      "satToPat": [
+        0,
+        0
+      ],
+      "satDeclaredPlanar": "4780"
+    },
+    {
+      "code": "E742",
+      "pointsPat": 347,
+      "patMeters": 3108,
+      "satMatches": 1,
+      "satTitle": "VIA FERRATA DEL CACCIATORE",
+      "satColor": "ff0000ff",
+      "satLineCount": 1,
+      "pointsSat": 277,
+      "satMeters": 2876,
+      "endpointsM": [
+        522.61,
+        0
+      ],
+      "patToSat": [
+        483.23,
+        496.02
+      ],
+      "satToPat": [
+        155.52,
+        323.45
+      ],
+      "satDeclaredPlanar": "2880"
+    },
+    {
+      "code": "E616A",
+      "pointsPat": 974,
+      "patMeters": 5524,
+      "satMatches": 1,
+      "satTitle": "VIA FERRATA \"BRUNO FEDERSPIEL\"",
+      "satColor": "ff0000ff",
+      "satLineCount": 1,
+      "pointsSat": 974,
+      "satMeters": 5524,
+      "endpointsM": [
+        0,
+        0
+      ],
+      "patToSat": [
+        0,
+        0
+      ],
+      "satToPat": [
+        0,
+        0
+      ],
+      "satDeclaredPlanar": "5530"
+    },
+    {
+      "code": "E714",
+      "pointsPat": 230,
+      "patMeters": 1687,
+      "satMatches": 1,
+      "satTitle": "VIA FERRATA \"NICO GUSELLA\"",
+      "satColor": "ff0000ff",
+      "satLineCount": 1,
+      "pointsSat": 230,
+      "satMeters": 1687,
+      "endpointsM": [
+        0,
+        0
+      ],
+      "patToSat": [
+        0,
+        0
+      ],
+      "satToPat": [
+        0,
+        0
+      ],
+      "satDeclaredPlanar": "1690"
+    },
+    {
+      "code": "E637",
+      "pointsPat": 748,
+      "patMeters": 5712,
+      "satMatches": 1,
+      "satTitle": "VIA FERRATA \"BEPI ZAC\"",
+      "satColor": "ff0000ff",
+      "satLineCount": 1,
+      "pointsSat": 748,
+      "satMeters": 5712,
+      "endpointsM": [
+        0,
+        0
+      ],
+      "patToSat": [
+        0,
+        0
+      ],
+      "satToPat": [
+        0,
+        0
+      ],
+      "satDeclaredPlanar": "5720"
+    }
+  ]
+}
