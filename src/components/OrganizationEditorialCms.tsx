@@ -108,11 +108,11 @@ export function OrganizationEditorialCms({workspaceNav=false,catalogKind,onSelec
 export function Editor({ target, close, titleInShell }: { target: RevisionTarget; close: () => void; titleInShell: boolean }) {
   const controller = useEditorialRevision(target);
   const { entry, draft, revisions, dirty, pending, message } = controller;
-  const readOnly=atlasV2PreviewEnabled()&&atlasV2PreviewReadOnly();
+  const readOnly=atlasV2PreviewEnabled()&&atlasV2PreviewReadOnly()&&!controller.candidate;
   const [confirmLeave, setConfirmLeave] = useState(false);
   const legacy=target.kind==='gym'||target.kind==='cai'||isShelterEditorialKind(target.kind);
   const adapter=legacy?adapters[target.kind as EditorialKind]:{fields:['description'] as const,panels:[{id:'scheda' as const,label:'Contenuto'},{id:'cronologia' as const,label:'Cronologia'}]};
-  const publicHref = legacy?editorialDossierHref(target as Target):target.path?import.meta.env.BASE_URL+target.path.slice(1):null;
+  const publicHref = (controller.candidate?.publication_state==='draft'||target.publication_state==='draft')?null:legacy?editorialDossierHref(target as Target):target.path?import.meta.env.BASE_URL+target.path.slice(1):null;
   // Stable identity: child review components use this target as an effect dependency.
   const organization = useMemo(() => target.kind === 'gym' || target.kind === 'cai'
     ? { ...target, kind: target.kind } : null, [target]);
@@ -127,7 +127,7 @@ export function Editor({ target, close, titleInShell }: { target: RevisionTarget
   const details = entry === undefined ? unavailable : <>
     <p>{isAtlasShelter
       ? 'La bozza è privata. Pubblica la descrizione e il sito ufficiale dopo aver verificato la fonte.'
-      : 'Il salvataggio crea una versione privata. Da qui puoi poi pubblicare la descrizione.'}</p>
+      : controller.candidate?'Il salvataggio crea una versione privata. La pubblicazione è separata.':'Il salvataggio crea una versione privata. Da qui puoi poi pubblicare la descrizione.'}</p>
     <EditorialRevisionForm fields={adapter.fields} draft={draft}
       onChange={controller.changeField} onRichChange={controller.changeRichDescription}
       richProblem={controller.richProblem} editorEpoch={controller.editorEpoch} onSave={() => { void controller.save().then(saved => { if (saved) setConfirmLeave(false); }); }}
@@ -167,6 +167,7 @@ export function Editor({ target, close, titleInShell }: { target: RevisionTarget
   }
   return <div className="cb-editorial-workspace__panel">
     {!titleInShell && <h3>{target.display_name}</h3>}
+    {controller.candidate&&<p role="status">{controller.candidate.publication_state==='draft'?'Nuova scheda privata · non visibile sul sito.':'Revisione privata · nessun aggiornamento automatico della scheda pubblica.'}</p>}
     {readOnly&&<p role="status">Anteprima CMS v2 · sola consultazione. Nessuna modifica ai dati pubblicati.{entry!==undefined&&!controller.candidate?' Scheda non ancora riconciliata nel database candidato.':''}</p>}
     <div className="cb-editorial-workspace__bar">
       <button className="btn btn-light" type="button" disabled={pending}
