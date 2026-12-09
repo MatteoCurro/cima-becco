@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 const atlas = JSON.parse(readFileSync(new URL('../src/data/ferrataPatMappedGpxV1.json', import.meta.url), 'utf8')) as {
   entries: { slug: string; filename: string; number: string; sha256: string; pointCount: number; channel?: string }[];
 };
-const testedNew = new Set(['via-ferrata-rio-secco-cadino','via-ferrata-sosat-dolomiti-brenta','sentiero-attrezzato-nico-gusella','via-ferrata-ettore-castiglioni']);
+const testedNew = new Set(['via-ferrata-rio-secco-cadino','via-ferrata-sosat-dolomiti-brenta','sentiero-attrezzato-nico-gusella','via-ferrata-ettore-castiglioni','via-ferrata-bruno-federspiel']);
 
 async function routePixels(page: Page, canvas: Locator) {
   const shot = await canvas.screenshot({ scale: 'css' });
@@ -129,4 +129,12 @@ test('G2 senza allineamento e sorgente G0 non ereditano nessun GPX', async ({ pa
   const held = await page.request.get('/data/ferrata-gpx/pat-trentino-v1/bocchette-centrali-o305c.gpx');
   // A static preview server may fall back to its HTML shell instead of a 404.
   expect((await held.text()).trim()).not.toMatch(/^<\?xml[^>]+>\s*<gpx\b/);
+});
+
+test('Il vecchio link Federspiel apre la sola ferrata', async ({ page }) => {
+  await page.goto('/route/osm-hiking-7263593/');
+  await expect(page).toHaveURL(/\/ferrate\/via-ferrata-bruno-federspiel\//);
+  await expect(page.getByRole('heading', { name: 'Via ferrata Bruno Federspiel', exact:true })).toBeVisible();
+  await page.goto('/#route/osm-hiking-7263593');
+  await expect(page).toHaveURL(/\/ferrate\/via-ferrata-bruno-federspiel\//);
 });

@@ -1248,18 +1248,22 @@ for (const route of routes) {
   });
 }
 
+// A retired ferrata permalink must still work when its original line disappears
+// from the source snapshot. Keep the canonical absolute but navigation local to
+// this build (also works on previews mounted under a path).
+for(const [old,target] of Object.entries(formerTrails)){
+  const canonical=SITE+'/ferrate/'+target+'/';
+  const relative='../../ferrate/'+target+'/';
+  const file=join(DIST,'route',old,'index.html');
+  mkdirSync(dirname(file),{recursive:true});
+  writeFileSync(file,'<!doctype html><html lang="it"><head><meta charset="utf-8">'+
+    '<meta name="robots" content="noindex,follow"><link rel="canonical" href="'+escape(canonical)+'">'+
+    '<meta http-equiv="refresh" content="0;url='+escape(relative)+'"></head><body>'+
+    '<p><a href="'+escape(relative)+'">Apri la scheda della ferrata</a></p></body></html>');
+}
 // Preserve old direct links without publishing unconfirmed network segments or a GPX here.
 for(const route of caiPublic?.archive??[]) {
-  if(Object.hasOwn(formerTrails,route.slug)){
-    const href=SITE+'/ferrate/'+formerTrails[route.slug]+'/';
-    const file=join(DIST,'route',route.slug,'index.html');
-    mkdirSync(dirname(file),{recursive:true});
-    writeFileSync(file,'<!doctype html><html lang="it"><head><meta charset="utf-8">'+
-      '<meta name="robots" content="noindex,follow"><link rel="canonical" href="'+escape(href)+'">'+
-      '<meta http-equiv="refresh" content="0;url='+escape(href)+'"></head><body>'+
-      '<p><a href="'+escape(href)+'">Apri la scheda della ferrata</a></p></body></html>');
-    continue;
-  }
+  if(Object.hasOwn(formerTrails,route.slug))continue;
   const name=route.name||'Tratto archiviato';
   page({path:'route/'+route.slug+'/',noindex:true,staticOnly:true,title:name+' · Tratto archiviato | Cima Becco',
     description:'Questo tratto non compare nel catalogo escursionistico perché non ha ancora un riscontro nel catasto CAI.',

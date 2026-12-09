@@ -112,6 +112,16 @@
       "sha256": "b5eb908a0c61643963af7f6bb8f4d0e162519bf1866d2def230899b8b093cfcb",
       "pointCount": 322,
       "channel": "reviewed-vieferrate"
+    },
+    {
+      "id": "cb-ferrata-vf-bruno-federspiel",
+      "slug": "via-ferrata-bruno-federspiel",
+      "number": "E616A",
+      "objectId": 39736,
+      "filename": "bruno-federspiel-e616a.gpx",
+      "sha256": "ca972d6ec8f9bc4c432086215d1dc214b371cc615ebe89b6366d7d510ecff7e4",
+      "pointCount": 974,
+      "channel": "reviewed-vieferrate"
     }
   ]
 }
