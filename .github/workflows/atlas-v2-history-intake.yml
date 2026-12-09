@@ -1,0 +1,39 @@
+name: Atlas V2 historical archive and private candidates
+on:
+  push:
+    branches: [feat/atlas-v2-coverage-history]
+    paths:
+      - '.github/workflows/atlas-v2-history-intake.yml'
+      - 'supabase/functions/atlas-v2-history-intake/index.ts'
+permissions:
+  contents: read
+  actions: read
+  id-token: write
+concurrency:
+  group: atlas-v2-historical-intake
+  cancel-in-progress: false
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Fetch exact existing registry archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p build/history
+          gh api repos/MatteoCurro/cima-becco/actions/artifacts/16192143480/zip > build/history/registry.zip
+          echo '72a0ae9895383a76737deb86c2eaff9d9220855195e3ddca1332fc244d5edcd7  build/history/registry.zip' | sha256sum -c -
+      - name: Archive and reconcile private candidates
+        run: |
+          TOKEN=$(curl --fail --silent --show-error -H "Authorization: Bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=cimabecco-history-v9-20261209" | jq -er .value)
+          echo "::add-mask::$TOKEN"
+          curl --fail-with-body --silent --show-error --max-time 180 -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/zip" --data-binary @build/history/registry.zip https://xdzqxliaodmpwnbyjntd.supabase.co/functions/v1/atlas-v2-history-intake > build/history/report.json
+          jq -e '.archive_verified==true and .people==213 and .events==60 and .publicationAllowed==false' build/history/report.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: atlas-v2-history-private-report
+          path: build/history/report.json
+          if-no-files-found: warn
+          retention-days: 7
