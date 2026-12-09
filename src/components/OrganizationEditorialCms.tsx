@@ -1,6 +1,7 @@
 import {atlasV2PreviewEnabled,atlasV2PreviewReadOnly} from '../lib/atlasV2Cms';
 import {AtlasV2FieldsPanel} from './AtlasV2FieldsPanel';
 import {AtlasV2JsonPreview} from './AtlasV2JsonPreview';
+import {AtlasV2PublicationControls} from './AtlasV2PublicationControls';
 import {AtlasV2SourcePanels} from './AtlasV2CandidatePanels';
 import {AtlasV2MediaPanel} from './AtlasV2MediaPanel';
 import {AtlasV2RelationsEditor} from './AtlasV2RelationsEditor';
@@ -134,7 +135,7 @@ export function Editor({ target, close, titleInShell }: { target: RevisionTarget
       richProblem={controller.richProblem} editorEpoch={controller.editorEpoch} onSave={() => { void controller.save().then(saved => { if (saved) setConfirmLeave(false); }); }}
       onDiscard={() => { controller.discard(); setConfirmLeave(false); }} dirty={dirty} pending={pending} readOnly={readOnly}
       saveLabel={isAtlasShelter ? 'Salva bozza' : 'Salva nuova revisione'} />
-    {(readOnly||controller.candidate)?<p>Anteprima candidata: pubblicazione disabilitata fino al collaudo.</p>:<DescriptionPublicationControls target={target} entry={entry} dirty={dirty}
+    {controller.candidate?<AtlasV2PublicationControls candidate={controller.candidate} entry={entry} dirty={dirty} busy={pending} onBusyChange={controller.setExternalBusy}/>:readOnly?<p>Anteprima di sola consultazione.</p>:<DescriptionPublicationControls target={target} entry={entry} dirty={dirty}
       busy={pending} onBusyChange={controller.setExternalBusy} />}
   </>;
   const history = entry === undefined ? unavailable : <EditorialRevisionHistory
