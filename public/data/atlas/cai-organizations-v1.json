@@ -28633,6 +28633,14 @@
           "checkedAt": "2026-12-09T00:20:19+00:00",
           "type": "official_section_board",
           "itemsImported": false
+        },
+        {
+          "kind": "courses",
+          "name": "Corsi e formazione della sezione",
+          "url": "https://caicampobasso.it/category/corsi/",
+          "checkedAt": "2026-12-09T00:50:27+00:00",
+          "type": "official_section_board",
+          "itemsImported": false
         }
       ],
       "aliases": [],
