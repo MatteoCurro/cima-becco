@@ -75,3 +75,28 @@ export function candidateSourceImages(payload:Record<string,unknown>):SourceImag
  }
  return out;
 }
+
+export const TRAIL_REVIEW_CLASSES = {
+ named_closed:'Anello riconoscibile e chiuso',
+ named_long:'Cammino, alta via o traversata',
+ named_not_closed:'Anello dichiarato, chiusura da verificare',
+ other_closed:'Altra geometria chiusa',
+ documented_endpoints:'Partenza e arrivo nel testo fonte',
+ near_poi:'Punti di interesse vicini',
+ network_review:'Rete da classificare',
+} as const;
+export type TrailReviewClass=keyof typeof TRAIL_REVIEW_CLASSES;
+export type TrailReviewFilter=TrailReviewClass|'all'|'priority';
+export type TrailReviewRow=CatalogRecord&{
+ review_class:TrailReviewClass;editorial_status:string;distance_m:number;gain_m:number|null;
+ elevation_status:'missing'|'zero_needs_review'|'reported'|'unknown';
+ source_url:string|null;origin_url:string|null;trail_ref:string|null;source_loop:boolean;poi_count:number;endpoint_hint:boolean;
+};
+export function readTrailReviewFilter(value:string|null):TrailReviewFilter{
+ return value==='all'||value==='priority'||(value!==null&&Object.prototype.hasOwnProperty.call(TRAIL_REVIEW_CLASSES,value))?value as TrailReviewFilter:'priority';
+}
+export async function readTrailReview(filter:TrailReviewFilter,term:string,page:number,signal:AbortSignal){
+ const {data,error}=await supabase.rpc('cima_atlas_v2_trail_review',{p_class:filter,p_term:term,p_offset:page*30}).abortSignal(signal);
+ if(error||!data)throw Error('Classificazione sentieri non disponibile');
+ return data as {total:number;counts:Partial<Record<TrailReviewClass,number>>;rows:TrailReviewRow[]};
+}

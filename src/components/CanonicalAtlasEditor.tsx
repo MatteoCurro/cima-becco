@@ -12,7 +12,7 @@ export function CanonicalAtlasEditor({scope,onSelectedName}:{scope:GenericScope;
   return()=>c.abort();
  },[scope.kind,scope.id]);
  useEffect(()=>{onSelectedName(target?.display_name??null);return()=>onSelectedName(null);},[target,onSelectedName]);
- const close=()=>{const q=readPublicCatalogQuery(window.location.search);window.location.assign(publicCatalogHref(genericKindCategory(scope.kind)!,q.term,q.page,q.status));};
+ const close=()=>{const q=readPublicCatalogQuery(window.location.search);const classe=new URLSearchParams(window.location.search).get('classe');window.location.assign(publicCatalogHref(genericKindCategory(scope.kind)!,q.term,q.page,q.status)+(classe?'&anteprima=v2&classe='+encodeURIComponent(classe):''));};
  return target?<Editor key={scope.kind+':'+scope.id} target={target} close={close} titleInShell/>:target===undefined?
    <p role="status">Apertura della scheda…</p>:<p role="alert">Scheda non abilitata alla gestione. <button className="btn btn-light" onClick={close}>Torna all’elenco</button></p>;
 }
