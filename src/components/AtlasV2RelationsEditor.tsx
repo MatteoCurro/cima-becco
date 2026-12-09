@@ -1,5 +1,6 @@
 import {useEffect,useState} from 'react';
 import {supabase} from '../lib/api';
+import {itineraryHref} from '../lib/atlasV2ItineraryIntake';
 import {draftHref,kindLabel,relationOptions} from '../lib/atlasV2Drafts';
 import {AtlasIcon} from './AtlasIcon';
 import {genericEditorialHref} from '../lib/canonicalAtlasCms';
@@ -9,6 +10,7 @@ type Target={entity_id:string;kind:string;atlas_id:string;display_name:string;pa
 type Relation=Target&{relation_type:string;direction:'in'|'out';evidence:unknown};
 const labels:Record<string,string>={related_to:'Collegamento',access_via:'Accesso tramite',located_in:'Situato in',serves:'Serve',part_of:'Appartenenza',born_in:'Nato a',participant_in:'Ha partecipato a',ascension_of:'Ascensione della cima',ascension_via:'Ascensione lungo la via',first_ascended_by:'Prima ascensione di',opened_by:'Aperta da'};
 function href(target:Target){try{
+ if(target.kind==='itinerary')return itineraryHref(target.entity_id);
  if(target.atlas_id.startsWith('cimabecco:'))return draftHref(target.entity_id);
  if(target.kind==='gym'||target.kind==='cai'||target.kind==='refuge'||target.kind==='bivouac')return editorialAdminHref({kind:target.kind,atlasId:target.atlas_id});
  return genericEditorialHref({kind:target.kind,id:target.atlas_id});
@@ -37,7 +39,7 @@ export function AtlasV2RelationsEditor({candidate}:{candidate:Candidate}){
  <details><summary>Provenienza</summary><pre>{JSON.stringify(r.evidence,null,2)}</pre></details></li>)}</ul>
  <nav className="cb-editorial-workspace__bar" aria-label="Paginazione relazioni"><button className="btn btn-light" disabled={page===0} onClick={()=>setPage(p=>p-1)}>Precedenti</button><span>Pagina {page+1} di {Math.max(1,Math.ceil(total/50))}</span><button className="btn btn-light" disabled={(page+1)*50>=total} onClick={()=>setPage(p=>p+1)}>Successive</button></nav></>}
  <h3>Aggiungi collegamento</h3><form className="cb-editorial-catalog__filters" onSubmit={e=>{e.preventDefault();void search();}}><label>Nome o ID<input value={term} maxLength={100} onChange={e=>setTerm(e.target.value)}/></label>
- <label>Tipo di destinazione<select value={kind} onChange={e=>setKind(e.target.value)}><option value="">Tutti</option>{['trail','summit','ferrata','refuge','bivouac','municipality','settlement','climbing_crag','climbing_sector','climbing_route','gym','cai','lake','pass','trekking','person','first_ascent'].map(k=><option key={k} value={k}>{kindLabel(k)}</option>)}</select></label>
+ <label>Tipo di destinazione<select value={kind} onChange={e=>setKind(e.target.value)}><option value="">Tutti</option>{['itinerary','trail','summit','ferrata','refuge','bivouac','municipality','settlement','climbing_crag','climbing_sector','climbing_route','gym','cai','lake','pass','trekking','person','first_ascent'].map(k=><option key={k} value={k}>{kindLabel(k)}</option>)}</select></label>
  <button className="btn btn-light" disabled={busy||term.trim().length<2}>Cerca</button></form>
  {results&&<ul className="cb-editorial-catalog__list">{results.map(r=><li key={r.entity_id}><button className="btn btn-light" disabled={busy} onClick={()=>{setSelected(r);setType('related_to');}} aria-pressed={selected?.entity_id===r.entity_id}><AtlasIcon name={r.kind==='person'?'target':r.kind==='first_ascent'?'mountain':'map-pin'} size={18}/> {r.display_name} · {kindLabel(r.kind)}</button></li>)}{!results.length&&<li>Nessun risultato.</li>}</ul>}
  {selected&&<><p>Destinazione selezionata: <strong>{selected.display_name}</strong></p><label>Relazione<select value={type} onChange={e=>setType(e.target.value)}>{Object.entries(labels).filter(([k])=>relationOptions(direction==='out'?candidate.kind:selected.kind,direction==='out'?selected.kind:candidate.kind).includes(k)).map(([k,v])=><option key={k} value={k}>{v}</option>)}</select></label>

@@ -1,7 +1,8 @@
 import {supabase} from './api';
+export const itineraryHref=(entityId:string)=>import.meta.env.BASE_URL+'amministrazione/?'+new URLSearchParams({vista:'itinerari',anteprima:'v2',itinerario:entityId});
 export type IntakeRow={source_id:string;external_id:string;display_name:string;activities:string[];facts:Record<string,unknown>;review_state:string;source_url:string;rights_status:string;point_count:number};
 export type IntakePatch=Partial<Record<'title'|'description'|'approach'|'descent'|'editorial_note',string>>;
-export type IntakeDetail=Omit<IntakeRow,'point_count'>&{match_evidence:Record<string,unknown>;rights:Record<string,unknown>;source_sha256:string;stored_sha256:string;storage_key:string;head:number;patch:IntakePatch;history:{revision_no:number;created_at:string}[]};
+export type IntakeDetail=Omit<IntakeRow,'point_count'>&{entity_id:string;atlas_id:string;match_evidence:Record<string,unknown>;rights:Record<string,unknown>;source_sha256:string;stored_sha256:string;storage_key:string;head:number;patch:IntakePatch;history:{revision_no:number;created_at:string}[]};
 export type IntakeSource={parts:number[][][];sections:{key:string;label:string;value:string}[];language:string;title:string};
 const obj=(x:unknown):Record<string,unknown>=>x!==null&&typeof x==='object'&&!Array.isArray(x)?x as Record<string,unknown>:{};
 const sha=async(b:ArrayBuffer)=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b)),v=>v.toString(16).padStart(2,'0')).join('');

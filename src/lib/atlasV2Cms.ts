@@ -18,7 +18,7 @@ export function atlasV2PreviewEnabled(){
 
 export type Candidate = {publication_state?:'draft'|'published';entity_id:string;kind:string;atlas_id:string;display_name:string;path:string;payload:Record<string,unknown>;external_fields:unknown;source:unknown;sections:{key:string;path:string;label:string;value:unknown}[];relations:{entity_id:string;kind:string;display_name:string;relation_type:string;direction:string}[];relation_count:number;assets:unknown[];published_revision:{id:string;content:EditorialContent}|null;editorial_head:{id:string;content:EditorialContent}|null};
 export type CandidateSummary={categories:{kind:string;registered:number;seeded:number;with_description:number;with_assets:number}[];relations:number;assets:number;archive_bytes:number;database_bytes:number};
-export async function readAtlasV2Candidate(target:RevisionTarget):Promise<Candidate|null>{
+export async function readAtlasV2Candidate(target:Pick<RevisionTarget,'kind'|'atlas_id'>):Promise<Candidate|null>{
   const {data,error}=await supabase.rpc('cima_atlas_v2_read_candidate',{p_kind:target.kind,p_atlas_id:target.atlas_id});
   if(error)throw new Error('Dati candidato non disponibili.');
   return data as Candidate|null;
