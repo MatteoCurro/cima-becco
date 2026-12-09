@@ -284,26 +284,8 @@ begin
  select coalesce((select numeric_step from cima_atlas_v2_private.editable_field_registry f where f.kind=p_kind and 'fact:'||f.field_key=v_key and f.field_path=v_spec.path),1) into v_step;
  if v_spec.value_type='text' then
  if jsonb_typeof(v_value)<>'string' or length(btrim(v_value#>>'{}')) not between 1 and v_spec.max_length then raise exception 'invalid text field: %',v_key;end if;
- if v_key in ('fact:email') and (v_value#>>'{}') !~ '^[^@[:space:]]+@[^@[:space:]]+
- elsif v_spec.value_type='number' then
- if jsonb_typeof(v_value)<>'number' or (v_value::text)::numeric not between v_spec.min_value and v_spec.max_value or mod((v_value::text)::numeric,v_step)<>0 then raise exception 'invalid number field: %',v_key;end if;
- elsif jsonb_typeof(v_value)<>'boolean' then raise exception 'invalid boolean field: %',v_key;end if;
- end loop;
- select * into v_result from cima_cms_private.write_revision(p_kind,p_atlas_id,p_expected,p_content,null);
- insert into cima_atlas_v2_private.revision_fields(revision_id,fields) values(v_result.revision_id,p_fields);
- return query select v_result.kind,v_result.atlas_id,v_result.revision_id,v_result.revision_no,v_result.content,v_result.updated_at;
-end;$$;
- then raise exception 'invalid email';end if;
- if v_key in ('fact:sitoUfficiale','fact:officialFacebookCandidate','fact:officialInstagramCandidate') and (v_value#>>'{}') !~ '^https://[^[:space:]@]+
- elsif v_spec.value_type='number' then
- if jsonb_typeof(v_value)<>'number' or (v_value::text)::numeric not between v_spec.min_value and v_spec.max_value or mod((v_value::text)::numeric,v_step)<>0 then raise exception 'invalid number field: %',v_key;end if;
- elsif jsonb_typeof(v_value)<>'boolean' then raise exception 'invalid boolean field: %',v_key;end if;
- end loop;
- select * into v_result from cima_cms_private.write_revision(p_kind,p_atlas_id,p_expected,p_content,null);
- insert into cima_atlas_v2_private.revision_fields(revision_id,fields) values(v_result.revision_id,p_fields);
- return query select v_result.kind,v_result.atlas_id,v_result.revision_id,v_result.revision_no,v_result.content,v_result.updated_at;
-end;$$;
- then raise exception 'invalid URL';end if;
+ if v_key='fact:email' and (v_value#>>'{}') !~ '^[^@[:space:]]+@[^@[:space:]]+$' then raise exception 'invalid email';end if;
+ if v_key in ('fact:sitoUfficiale','fact:officialFacebookCandidate','fact:officialInstagramCandidate') and (v_value#>>'{}') !~ '^https://[^[:space:]@]+$' then raise exception 'invalid URL';end if;
  elsif v_spec.value_type='number' then
  if jsonb_typeof(v_value)<>'number' or (v_value::text)::numeric not between v_spec.min_value and v_spec.max_value or mod((v_value::text)::numeric,v_step)<>0 then raise exception 'invalid number field: %',v_key;end if;
  elsif jsonb_typeof(v_value)<>'boolean' then raise exception 'invalid boolean field: %',v_key;end if;
