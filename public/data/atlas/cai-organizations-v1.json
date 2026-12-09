@@ -1,6 +1,6 @@
 {
   "schemaVersion": "cai-organizations-g1-g2-v1",
-  "generatedAt": "2026-12-08T18:52:41+00:00",
+  "generatedAt": "2026-12-09T21:28:06+00:00",
   "releaseChannel": "CAI_ORGANIZATIONS_G1_G2",
   "isPublished": true,
   "releaseAudit": {
@@ -16,8 +16,8 @@
     "unverifiedFacilityRelationsExcluded": true,
     "nationalDirectoryIsNotFullyPublished": true,
     "sourceVerifiedFeedsIncluded": 28,
-    "newOfficialFeedArticlesAdded": 1,
-    "officialFeedArticlesEverAdded": 9,
+    "newOfficialFeedArticlesAdded": 3,
+    "officialFeedArticlesEverAdded": 12,
     "feedItemsRemainAnnouncementsNotCalendarEvents": true
   },
   "entities": [
@@ -2394,6 +2394,23 @@
           "startsAt": null,
           "endsAt": null,
           "checkedAt": "2026-12-07T19:56:11+00:00",
+          "status": "source_reported_unverified_current",
+          "shortSummary": null,
+          "heroMedia": null,
+          "sourceMethod": "official_feed_metadata"
+        },
+        {
+          "id": "board:org:cai:sezione:9212052:26a78e999af9a73e8ff91844",
+          "organizerOrganizationId": "org:cai:sezione:9212052",
+          "category": "news",
+          "title": "12 dicembre 2026 – Seminario su Sicurezza in Ambiente Innevato",
+          "sourceUrl": "https://www.caibardonecchia.it/12-dicembre-2026-seminario-su-sicurezza-in-ambiente-innevato/?utm_source=rss&utm_medium=rss&utm_campaign=12-dicembre-2026-seminario-su-sicurezza-in-ambiente-innevato",
+          "publishedAt": "2026-12-07T06:45:00+00:00",
+          "publishedOn": null,
+          "datePrecision": "datetime",
+          "startsAt": null,
+          "endsAt": null,
+          "checkedAt": "2026-12-09T21:24:28+00:00",
           "status": "source_reported_unverified_current",
           "shortSummary": null,
           "heroMedia": null,
@@ -12230,6 +12247,23 @@
       ],
       "boardItems": [
         {
+          "id": "board:org:cai:sezione:9220004:96c1ef4ab5308037193c14c4",
+          "organizerOrganizationId": "org:cai:sezione:9220004",
+          "category": "news",
+          "title": "Falesia di Lumignano Classica: COMUNICATO della Sezione di Vicenza del CAI",
+          "sourceUrl": "https://organizzazione.cai.it/sez-vicenza/2026/12/falesia-di-lumignano-classica-comunicato-della-sezione-di-vicenza-del-cai/",
+          "publishedAt": "2026-12-09T19:13:00+00:00",
+          "publishedOn": null,
+          "datePrecision": "datetime",
+          "startsAt": null,
+          "endsAt": null,
+          "checkedAt": "2026-12-09T21:24:53+00:00",
+          "status": "source_reported_unverified_current",
+          "shortSummary": null,
+          "heroMedia": null,
+          "sourceMethod": "official_feed_metadata"
+        },
+        {
           "id": "board:org:cai:sezione:9220004:e0120df6d57087d871049eef",
           "organizerOrganizationId": "org:cai:sezione:9220004",
           "category": "news",
@@ -20589,6 +20623,23 @@
         }
       ],
       "boardItems": [
+        {
+          "id": "board:org:cai:sezione:9226019:1e96e9910ab5a46f4f19cc2c",
+          "organizerOrganizationId": "org:cai:sezione:9226019",
+          "category": "news",
+          "title": "26, 27, 28 Febbraio 2027: 𝗖𝗜𝗔𝗦𝗣𝗢𝗟𝗔𝗧𝗘 𝗔 𝗦𝗔𝗜𝗡𝗧 𝗕𝗔𝗥𝗧𝗛𝗘́𝗟𝗘𝗠𝗬!",
+          "sourceUrl": "https://www.caifivizzano.it/26-27-28-febbraio-2027-%f0%9d%97%96%f0%9d%97%9c%f0%9d%97%94%f0%9d%97%a6%f0%9d%97%a3%f0%9d%97%a2%f0%9d%97%9f%f0%9d%97%94%f0%9d%97%a7%f0%9d%97%98-%f0%9d%97%94-%f0%9d%97%a6%f0%9d%97%94%f0%9d%97%9c/",
+          "publishedAt": "2026-12-09T00:00:19+00:00",
+          "publishedOn": null,
+          "datePrecision": "datetime",
+          "startsAt": null,
+          "endsAt": null,
+          "checkedAt": "2026-12-09T21:24:57+00:00",
+          "status": "source_reported_unverified_current",
+          "shortSummary": null,
+          "heroMedia": null,
+          "sourceMethod": "official_feed_metadata"
+        },
         {
           "id": "board:org:cai:sezione:9226019:c3c6d08543974cf6dd96032e",
           "organizerOrganizationId": "org:cai:sezione:9226019",
