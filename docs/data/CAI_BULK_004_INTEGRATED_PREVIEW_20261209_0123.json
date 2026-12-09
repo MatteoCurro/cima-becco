@@ -1,0 +1,121 @@
+{
+  "scope": "private build with manifest restored; no publication, no live test of GPX, no opening claim",
+  "publish": false,
+  "repoBase": "e0e3ae06c8101f80c4c75befec8af742be70b53b",
+  "liveRows": 20270,
+  "previewRows": 20614,
+  "netNew": 344,
+  "previousPreviewNew": 334,
+  "previousLiveIDsPreserved": 20270,
+  "previousOverlapTitlesAndGeometryPreserved": 66,
+  "matchingNamesAndGeometry": 344,
+  "sitemapEntries": 344,
+  "newReserveCanonicalPages": 10,
+  "reserveSlugs": [
+    "osm-hiking-12618892",
+    "osm-hiking-12722544",
+    "osm-hiking-13438187",
+    "osm-hiking-14745265",
+    "osm-hiking-17913385",
+    "osm-hiking-18651732",
+    "osm-hiking-7857758",
+    "osm-hiking-8213280",
+    "osm-hiking-8213496",
+    "osm-hiking-9857528"
+  ],
+  "releaseThreshold": 400,
+  "missingToThreshold": 56,
+  "buildSeconds": 27.127,
+  "pantelleria": {
+    "scope": "documentary/geometry preflight only; no route staged before duplicates and variants checked",
+    "sources": {
+      "974": "https://www.parconazionalepantelleria.it/itinerari-dettaglio.php?id_iti=4670",
+      "979": "https://www.parconazionalepantelleria.it/itinerari-dettaglio.php?id_iti=4678",
+      "978V": "https://www.parconazionalepantelleria.it/itinerari-dettaglio.php?id_iti=4679"
+    },
+    "comparisons": {
+      "974": {
+        "id": 9758906,
+        "version": 17,
+        "points": 515,
+        "endNodes": [
+          443790977,
+          315058951
+        ],
+        "relationToPark": {
+          "lengthM": 8456,
+          "within35Pct": 100,
+          "endM": [
+            2.31,
+            0.11
+          ]
+        },
+        "parkToRelation": {
+          "lengthM": 8439,
+          "within35Pct": 100,
+          "endM": [
+            0.74,
+            0.14
+          ]
+        },
+        "publicIdPresent": false,
+        "parkSHA": "def09ffd3d02476314a5c6d1f33ca4c8ebbd2469aef66873c717fae1ad5fee77"
+      },
+      "979": {
+        "id": 9759919,
+        "version": 7,
+        "points": 330,
+        "endNodes": [
+          2213716599,
+          2213732915
+        ],
+        "relationToPark": {
+          "lengthM": 8313,
+          "within35Pct": 100,
+          "endM": [
+            0.15,
+            0.18
+          ]
+        },
+        "parkToRelation": {
+          "lengthM": 8330,
+          "within35Pct": 100,
+          "endM": [
+            1,
+            1.16
+          ]
+        },
+        "publicIdPresent": false,
+        "parkSHA": "3f8d0cc248d7dc03ad5820c0503c6a4fb18f987cd8ec1a1728000902b3a94195"
+      },
+      "978V": {
+        "id": 9759918,
+        "version": 9,
+        "points": 457,
+        "endNodes": [
+          5424316894,
+          814625126
+        ],
+        "relationToPark": {
+          "lengthM": 7732,
+          "within35Pct": 98.98,
+          "endM": [
+            1.84,
+            0.26
+          ]
+        },
+        "parkToRelation": {
+          "lengthM": 7709,
+          "within35Pct": 100,
+          "endM": [
+            1.16,
+            8.99
+          ]
+        },
+        "publicIdPresent": false,
+        "parkSHA": "ae3db45fa6595e4b3e4194cdd71d1a2ba89103f427cc31bf7dc405f082ff6d9b"
+      }
+    }
+  },
+  "next": "Compare Pantelleria with all intersecting public shards and original 978 variant, then batch results. No public activation under 400."
+}
