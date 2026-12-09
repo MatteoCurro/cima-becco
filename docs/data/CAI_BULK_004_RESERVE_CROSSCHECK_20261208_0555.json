@@ -1,0 +1,795 @@
+{
+  "scope": "Technical reserve evidence only; no pack, no publication and no claims about openings. Original CAI geometry only.",
+  "checkedAt": "2026-12-08T05:55:00+01:00",
+  "acceptedForFixturePool": [
+    12481840,
+    12404393
+  ],
+  "ceilingIfAll15Resolve": 397,
+  "ceilingIfAll15Held": 382,
+  "preflight": {
+    "scope": "proof-only, never output route data, deploy or approve",
+    "fixturePassed": 2,
+    "total": 5,
+    "rows": [
+      {
+        "osmId": 12481840,
+        "startNode": 1721801749,
+        "title": "Mandanici–Sella Fanni (Dorsale dei Peloritani)",
+        "disposition": "fixture_pass",
+        "caiId": 2200,
+        "sda": 4,
+        "grade": "T",
+        "rawRef": "148",
+        "points": 752,
+        "distanceM": 4113,
+        "reportedKm": 4.1,
+        "maxGapM": 34.4,
+        "first": [
+          15.3041988,
+          38.0158452
+        ],
+        "last": [
+          15.2931986,
+          38.0335518
+        ],
+        "originalUndirectedEdgesSha256": "1f53c6fdd3f4ea958152e57b469594bcbdb416a1cc19c2d243aee55abbda3d05",
+        "elevationPublished": false
+      },
+      {
+        "osmId": 15066284,
+        "startNode": 879522035,
+        "title": "Capriglio: San Lorenzo–Serra",
+        "disposition": "fail",
+        "caiId": 4614,
+        "sda": 4,
+        "grade": "E",
+        "rawRef": "111A",
+        "points": 151,
+        "distanceM": 3292,
+        "reportedKm": null,
+        "maxGapM": 95.4,
+        "first": [
+          8.0138532,
+          44.9992568
+        ],
+        "last": [
+          7.9972857,
+          45.0107315
+        ],
+        "originalUndirectedEdgesSha256": "42539cfd3e1c32a2ae5924b21e980145df17ae428e5822a83cc67280603c079e",
+        "reason": "geometry/distance gate"
+      },
+      {
+        "osmId": 12822601,
+        "coordinate": [
+          8.044258,
+          44.6139796
+        ],
+        "title": "Montelupo Albese–Fontana Garombo",
+        "disposition": "fail",
+        "caiId": 8072,
+        "sda": 4,
+        "grade": "T",
+        "rawRef": "306A",
+        "points": 44,
+        "distanceM": 1140,
+        "reportedKm": null,
+        "maxGapM": 74.7,
+        "first": [
+          8.044258,
+          44.6139796
+        ],
+        "last": [
+          8.0534587,
+          44.6183959
+        ],
+        "originalUndirectedEdgesSha256": "51bfb7edbd41278089b65a5a3028ab4e5d8e8b6e5e5117480e92c03602fa4013",
+        "reason": "geometry/distance gate"
+      },
+      {
+        "osmId": 7608275,
+        "startNode": 1563003994,
+        "title": "Favella–Roccasella",
+        "disposition": "fail",
+        "caiId": 15460,
+        "sda": 4,
+        "grade": "E",
+        "rawRef": null,
+        "points": 308,
+        "distanceM": 3969,
+        "reportedKm": null,
+        "maxGapM": 57.2,
+        "first": [
+          7.3507576,
+          45.1427576
+        ],
+        "last": [
+          7.3701693,
+          45.1565992
+        ],
+        "originalUndirectedEdgesSha256": "bad9e31f98be606979d1e43d05ba51cbc0eeb31d49aa77406cc7876780071cf3",
+        "reason": "geometry/distance gate"
+      },
+      {
+        "osmId": 12404393,
+        "startNode": 1147214338,
+        "title": "Stazione di Linguaglossa–Contrada Zacchino Pietre (Trainara, variante A)",
+        "disposition": "fixture_pass",
+        "caiId": 15614,
+        "sda": 4,
+        "grade": "T",
+        "rawRef": "733A",
+        "points": 143,
+        "distanceM": 2953,
+        "reportedKm": 3,
+        "maxGapM": 122.3,
+        "first": [
+          15.1367903,
+          37.841905
+        ],
+        "last": [
+          15.1174185,
+          37.8317797
+        ],
+        "originalUndirectedEdgesSha256": "5196f0910f1a764489c8ee69dc969a0dc76320fa9c7b921d5c3de59980493bee",
+        "elevationPublished": false
+      }
+    ]
+  },
+  "regionalUse": "Cross-check only, no WFS geometry stored in catalog or this artifact.",
+  "regionalMetadata": "https://www.geoportale.piemonte.it/geonetwork/serv/api/records/r_piemon:77e9d108-c291-4fcf-ba5b-12c1b3251558",
+  "regionalService": "https://geoservices.csi.it/ms/wfs/rpe/rp-01/rpewfs/wfs_percorsi",
+  "regionalControl": {
+    "exactCodeReturned": "EATN207A",
+    "emptyVariantsForCapriglio": [
+      "EATN111A",
+      "ATN111A",
+      "EATN111000A"
+    ],
+    "localBbox": [
+      "EATN1100",
+      "EATN1110",
+      "EATN3130"
+    ],
+    "notProvenByMissingWFSRecord": "closure or declassification"
+  },
+  "regionalCrosschecks": {
+    "12822601": {
+      "caiId": 8072,
+      "code": "ECNC306A",
+      "start": "Montelupo Albese, bivio CNC306, CNC306A",
+      "end": "Montelupo Albese, presso fontana Garombo, bivio CNC302, CNC306A",
+      "lengthM": 1140.36,
+      "endUTM": [
+        [
+          424168.7836652725,
+          4940514.099575654
+        ],
+        [
+          424904.4862436917,
+          4940996.150445063
+        ]
+      ],
+      "traces": {
+        "ECNC306A": {
+          "parts": 1,
+          "lengthM": 1119.53,
+          "sha256": "4ab8da3c4a35f659360208ddac17c2a593851847f70440edf50f67cd95be9701",
+          "snapshotEndsToWfsM": [
+            9.89,
+            0.05
+          ],
+          "wfsEndsToSnapshotM": [
+            0.93,
+            1.94
+          ],
+          "snapshotToWfsM": {
+            "n": 46,
+            "median": 0.83,
+            "p95": 4.39,
+            "max": 12.96
+          },
+          "wfsToSnapshotM": {
+            "n": 52,
+            "median": 0.97,
+            "p95": 3.19,
+            "max": 7.46
+          }
+        }
+      }
+    },
+    "15066284": {
+      "caiId": 4614,
+      "code": "EATN111A",
+      "start": "Capriglio, frazione San Lorenzo, bivio ATN110-ATN111A",
+      "end": "Capriglio, frazione Serra, bivio ATN111-ATN111A",
+      "lengthM": 3294.37,
+      "endUTM": [
+        [
+          420985.5240469089,
+          4984631.547375564
+        ],
+        [
+          422275.5365299598,
+          4983340.825399133
+        ]
+      ],
+      "traces": {
+        "EATN1100": {
+          "parts": 1,
+          "lengthM": 11251.63,
+          "sha256": "77651b541a429dc913605bd4bb2bf795a8fe961e28062cf1f52e19b558b51534",
+          "snapshotEndsToWfsM": [
+            735.15,
+            0.35
+          ]
+        },
+        "EATN1110": {
+          "parts": 1,
+          "lengthM": 3132.56,
+          "sha256": "b2799481aa6fde63c112c72c9ae9932885167e06594a614a8178c2cbb4edbeb8",
+          "snapshotEndsToWfsM": [
+            0.26,
+            4.51
+          ]
+        }
+      }
+    }
+  },
+  "officialFootOverlap": {
+    "scope": "Named access and junction only, not the same route; no external geometry reused.",
+    "v26": "https://sentieroitalia.cai.it/track/si-v26/",
+    "v27": "https://sentieroitalia.cai.it/track/si-v27/",
+    "v26b": "https://sentieroitalia.cai.it/track/si-c-v26-b/",
+    "endpointsAgainstOfficial": {
+      "v26": {
+        "n": 2459,
+        "geom_sha256": "9bb792b028b3998fb1121bfcda9975d1ca01db4e5e49adf3faaa416823233859",
+        "roadNodeToOfficialM": 2155.8,
+        "sellaNodeToOfficialM": 0
+      },
+      "v26b": {
+        "n": 3148,
+        "geom_sha256": "76489bbe5d5c2d25248457d0faec2202fb6ec338d1785c22a3f0d77be8dd5e8c",
+        "roadNodeToOfficialM": 0,
+        "sellaNodeToOfficialM": 2188.3
+      },
+      "v27": {
+        "n": 2430,
+        "geom_sha256": "f78d18392a6d0f1c4b8de9c32f8b31a8ea95c4c8bdccc5de43cab423aa972f75",
+        "roadNodeToOfficialM": 2231.1,
+        "sellaNodeToOfficialM": 334.7
+      }
+    }
+  },
+  "endpointScreens": [
+    {
+      "osmId": 7608275,
+      "ref": null,
+      "start": "Bivio 570A, Favella",
+      "end": "Bivio 575, Roccasella",
+      "distanceM": 3969,
+      "evidence": {
+        "startNode": 1563003994,
+        "endNode": 828554385
+      },
+      "nearbyLive": 2104,
+      "comparedDraft": 400,
+      "exactLiveId": false,
+      "nearDuplicates": [],
+      "sharedNodeWays": {
+        "start": [
+          {
+            "id": 590949740,
+            "highway": "path",
+            "name": null,
+            "foot": null,
+            "access": null,
+            "accessConditional": null,
+            "footConditional": null
+          },
+          {
+            "id": 667718895,
+            "highway": "path",
+            "name": null,
+            "foot": null,
+            "access": null,
+            "accessConditional": null,
+            "footConditional": null
+          },
+          {
+            "id": 1458298967,
+            "highway": "path",
+            "name": "Stella Polare",
+            "foot": null,
+            "access": null,
+            "accessConditional": null,
+            "footConditional": null
+          }
+        ],
+        "end": [
+          {
+            "id": 69036577,
+            "highway": "unclassified",
+            "name": null,
+            "foot": null,
+            "access": null,
+            "accessConditional": null,
+            "footConditional": null
+          },
+          {
+            "id": 265076920,
+            "highway": "unclassified",
+            "name": null,
+            "foot": null,
+            "access": null,
+            "accessConditional": null,
+            "footConditional": null
+          }
+        ]
+      }
+    },
+    {
+      "osmId": 12404393,
+      "ref": "733A",
+      "start": "Stazione FCE Linguaglossa",
+      "end": "Contrada Zacchino Pietre",
+      "distanceM": 2953,
+      "evidence": {
+        "startNode": 1147214338,
+        "endNode": 3743892882
+      },
+      "nearbyLive": 30,
+      "comparedDraft": 400,
+      "exactLiveId": false,
+      "nearDuplicates": [],
+      "sharedNodeWays": {
+        "start": [
+          {
+            "id": 99177755,
+            "highway": "residential",
+            "name": "Via Dante Alighieri",
+            "foot": null,
+            "access": null,
+            "accessConditional": null,
+            "footConditional": null
+          },
+          {
+            "id": 180937012,
+            "highway": "tertiary",
+            "name": "Via Balilla",
+            "foot": null,
+            "access": null,
+            "accessConditional": null,
+            "footConditional": null
+          },
+          {
+            "id": 180937024,
+            "highway": "tertiary",
+            "name": null,
+            "foot": null,
+            "access": null,
+            "accessConditional": null,
+            "footConditional": null
+          }
+        ],
+        "end": [
+          {
+            "id": 370696529,
+            "highway": "path",
+            "name": null,
+            "foot": null,
+            "access": null,
+            "accessConditional": null,
+            "footConditional": null
+          },
+          {
+            "id": 913882017,
+            "highway": "path",
+            "name": null,
+            "foot": null,
+            "access": null,
+            "accessConditional": null,
+            "footConditional": null
+          },
+          {
+            "id": 913882018,
+            "highway": "path",
+            "name": null,
+            "foot": null,
+            "access": null,
+            "accessConditional": null,
+            "footConditional": null
+          }
+        ]
+      }
+    },
+    {
+      "osmId": 12481840,
+      "ref": "148",
+      "start": "Mandanici",
+      "end": null,
+      "distanceM": 4113,
+      "evidence": {
+        "startNode": 1721801749,
+        "endNode": 2954476645
+      },
+      "nearbyLive": 113,
+      "comparedDraft": 400,
+      "exactLiveId": false,
+      "nearDuplicates": [],
+      "sharedNodeWays": {
+        "start": [
+          {
+            "id": 293200444,
+            "highway": "tertiary",
+            "name": "Strada Provinciale 25 di Mandanici",
+            "foot": null,
+            "access": null,
+            "accessConditional": null,
+            "footConditional": null
+          },
+          {
+            "id": 963684492,
+            "highway": "track",
+            "name": null,
+            "foot": null,
+            "access": null,
+            "accessConditional": null,
+            "footConditional": null
+          },
+          {
+            "id": 963684493,
+            "highway": "tertiary",
+            "name": "Strada Provinciale 25 di Mandanici",
+            "foot": null,
+            "access": null,
+            "accessConditional": null,
+            "footConditional": null
+          }
+        ],
+        "end": [
+          {
+            "id": 224954576,
+            "highway": "track",
+            "name": "Dorsale dei Peloritani",
+            "foot": null,
+            "access": null,
+            "accessConditional": null,
+            "footConditional": null
+          },
+          {
+            "id": 292185297,
+            "highway": "track",
+            "name": null,
+            "foot": "yes",
+            "access": null,
+            "accessConditional": null,
+            "footConditional": null
+          }
+        ]
+      }
+    },
+    {
+      "osmId": 15066284,
+      "ref": "111A",
+      "start": "Capriglio, frazione San Lorenzo, bivio ATN110-ATN111A",
+      "end": "Capriglio, frazione Serra, bivio ATN111-ATN111A",
+      "distanceM": 3292,
+      "evidence": {
+        "startNode": 879522035,
+        "endNode": 1579945571
+      },
+      "nearbyLive": 4325,
+      "comparedDraft": 400,
+      "exactLiveId": false,
+      "nearDuplicates": [],
+      "sharedNodeWays": {
+        "start": [
+          {
+            "id": 140307217,
+            "highway": "residential",
+            "name": "Via Boschignolo",
+            "foot": null,
+            "access": null,
+            "accessConditional": null,
+            "footConditional": null
+          },
+          {
+            "id": 662033368,
+            "highway": "residential",
+            "name": "Via Nosenzo",
+            "foot": null,
+            "access": null,
+            "accessConditional": null,
+            "footConditional": null
+          },
+          {
+            "id": 782052746,
+            "highway": "residential",
+            "name": "Via Boschignolo",
+            "foot": null,
+            "access": null,
+            "accessConditional": null,
+            "footConditional": null
+          },
+          {
+            "id": 849329617,
+            "highway": "track",
+            "name": "Via Nosenzo",
+            "foot": null,
+            "access": null,
+            "accessConditional": null,
+            "footConditional": null
+          }
+        ],
+        "end": [
+          {
+            "id": 392158231,
+            "highway": "track",
+            "name": null,
+            "foot": null,
+            "access": null,
+            "accessConditional": null,
+            "footConditional": null
+          },
+          {
+            "id": 482057813,
+            "highway": "track",
+            "name": null,
+            "foot": null,
+            "access": null,
+            "accessConditional": null,
+            "footConditional": null
+          },
+          {
+            "id": 733246450,
+            "highway": "track",
+            "name": null,
+            "foot": null,
+            "access": null,
+            "accessConditional": null,
+            "footConditional": null
+          }
+        ]
+      }
+    }
+  ],
+  "topologyAudit": [
+    {
+      "osmId": 7608275,
+      "caiId": 15460,
+      "osmSha256": "6016c47bd102d713ddf20312f8d8a0c808abd66428110888fe76d9c60e7fd494",
+      "sda": 4,
+      "ref": null,
+      "start": "Bivio 570A, Favella",
+      "end": "Bivio 575, Roccasella",
+      "grade": "E",
+      "availability": null,
+      "distinctMembers": true,
+      "otherMembers": [],
+      "roles": [
+        ""
+      ],
+      "simpleConnectedChain": true,
+      "sameEnds": true,
+      "subdivision": null,
+      "osmEndNodes": [
+        1563003994,
+        828554385
+      ],
+      "firstPartStartMatchesEnd": true,
+      "sharedEdges": 307,
+      "caiEdges": 307,
+      "osmEdges": 307,
+      "distanceM": 3969,
+      "maxGapM": 57.2,
+      "explicitFootOrAccessRestriction": [],
+      "manifestIdCollision": false
+    },
+    {
+      "osmId": 8881063,
+      "caiId": 9956,
+      "osmSha256": "894a486c1a134a5843443fb5034cc7ed2d75f9ee9643e1291d42d07c9c6eefd0",
+      "sda": 4,
+      "ref": "T00",
+      "start": "Gravellona Toce - Dogana",
+      "end": "Pella bivio T36",
+      "grade": "E",
+      "availability": null,
+      "distinctMembers": true,
+      "otherMembers": [
+        "node",
+        "node",
+        "node",
+        "node",
+        "node",
+        "node",
+        "node",
+        "node",
+        "node",
+        "node"
+      ],
+      "roles": [
+        ""
+      ],
+      "simpleConnectedChain": true,
+      "sameEnds": true,
+      "subdivision": null,
+      "osmEndNodes": [
+        1996857595,
+        5663127068
+      ],
+      "firstPartStartMatchesEnd": true,
+      "sharedEdges": 1357,
+      "caiEdges": 1379,
+      "osmEdges": 1379,
+      "distanceM": 21199,
+      "maxGapM": 119.6,
+      "explicitFootOrAccessRestriction": [],
+      "manifestIdCollision": false
+    },
+    {
+      "osmId": 12404393,
+      "caiId": 15614,
+      "osmSha256": "1a025a81e37724d02726ab33ebbc7036a025b64140259c5c5b7afd12925484d7",
+      "sda": 4,
+      "ref": "733A",
+      "start": "Stazione FCE Linguaglossa",
+      "end": "Contrada Zacchino Pietre",
+      "grade": "T",
+      "availability": null,
+      "distinctMembers": true,
+      "otherMembers": [],
+      "roles": [
+        ""
+      ],
+      "simpleConnectedChain": true,
+      "sameEnds": true,
+      "subdivision": null,
+      "osmEndNodes": [
+        1147214338,
+        3743892882
+      ],
+      "firstPartStartMatchesEnd": true,
+      "sharedEdges": 139,
+      "caiEdges": 142,
+      "osmEdges": 143,
+      "distanceM": 2953,
+      "maxGapM": 124.1,
+      "explicitFootOrAccessRestriction": [],
+      "manifestIdCollision": false
+    },
+    {
+      "osmId": 12481840,
+      "caiId": 2200,
+      "osmSha256": "40cc5aca2eba06251aef3c9fbe749c660f1ae68b9a877c6d142cb3e2e1e7889e",
+      "sda": 4,
+      "ref": "148",
+      "start": "Mandanici",
+      "end": null,
+      "grade": "T",
+      "availability": null,
+      "distinctMembers": true,
+      "otherMembers": [],
+      "roles": [
+        ""
+      ],
+      "simpleConnectedChain": true,
+      "sameEnds": true,
+      "subdivision": null,
+      "osmEndNodes": [
+        1721801749,
+        2954476645
+      ],
+      "firstPartStartMatchesEnd": true,
+      "sharedEdges": 751,
+      "caiEdges": 751,
+      "osmEdges": 751,
+      "distanceM": 4113,
+      "maxGapM": 34.4,
+      "explicitFootOrAccessRestriction": [],
+      "manifestIdCollision": false
+    },
+    {
+      "osmId": 12822601,
+      "caiId": 8072,
+      "osmSha256": "91396114c92e2fe2e1b8579b98b385e801559be716fa3afe548516b7595bb078",
+      "sda": 4,
+      "ref": "306A",
+      "start": "Montelupo Albese, bivio CNC306, CNC306A",
+      "end": "Montelupo Albese, presso fontana Garombo, bivio CNC302, CNC306A",
+      "grade": "T",
+      "availability": null,
+      "distinctMembers": true,
+      "otherMembers": [
+        "node"
+      ],
+      "roles": [
+        ""
+      ],
+      "simpleConnectedChain": true,
+      "sameEnds": false,
+      "subdivision": null,
+      "osmEndNodes": [
+        8726302053,
+        929452916
+      ],
+      "firstPartStartMatchesEnd": true,
+      "sharedEdges": 27,
+      "caiEdges": 43,
+      "osmEdges": 27,
+      "distanceM": 757,
+      "maxGapM": 74.7,
+      "explicitFootOrAccessRestriction": [],
+      "manifestIdCollision": false
+    },
+    {
+      "osmId": 15066284,
+      "caiId": 4614,
+      "osmSha256": "d645ce0c52fc0a24774e85d30bec1e82740ae34c18e7e1827188b0df04b06226",
+      "sda": 4,
+      "ref": "111A",
+      "start": "Capriglio, frazione San Lorenzo, bivio ATN110-ATN111A",
+      "end": "Capriglio, frazione Serra, bivio ATN111-ATN111A",
+      "grade": "E",
+      "availability": null,
+      "distinctMembers": true,
+      "otherMembers": [],
+      "roles": [
+        ""
+      ],
+      "simpleConnectedChain": true,
+      "sameEnds": true,
+      "subdivision": null,
+      "osmEndNodes": [
+        879522035,
+        1579945571
+      ],
+      "firstPartStartMatchesEnd": false,
+      "sharedEdges": 150,
+      "caiEdges": 150,
+      "osmEdges": 150,
+      "distanceM": 3292,
+      "maxGapM": 95.4,
+      "explicitFootOrAccessRestriction": [],
+      "manifestIdCollision": false
+    }
+  ],
+  "sourceConflicts": [],
+  "causes": {
+    "7608275": "Current CAI distance missing and named start at path junction only (no public-road edge at the declared start); published CAI event is a different loop; do not extend/reverse or relabel by inference.",
+    "8881063": "22 CAI edges out of 1379 differ from current OSM; exact regional WFS filter returned no feature. No acceptance or claim of current closure.",
+    "12404393": {
+      "currentCatasto": "https://osm2cai.cai.it/api/v2/hiking-route/15614",
+      "geometryMatchesCurrentCatastoExactly": true,
+      "currentIssuesStatus": "sconosciuto",
+      "maxLocalChangedCornerOffsetM": 1.85,
+      "secondLocalOffsetM": 1.26,
+      "stationEvidence": "https://www.circumetnea.it/download/orario-autolinee-in-vigore-dal-16-marzo-2026/?refresh=69b2609575f691773297813&wpdmdl=17849#page=12",
+      "method": "Do not relabel as exact OSM or alter the CAI shape. The current CAI geometry is authoritative; two cartographic bends differ less than two metres and access and termini are identical."
+    },
+    "12481840": "751 exact edges. Provincial-road node verified from Mandanici; terminal named Sella Fanni coincides with Sentiero Italia V26 on the Dorsale. SI-C V26-B has the same access node but is a separate MTB itinerary. Not an open-status proof.",
+    "12822601": {
+      "lastOSMEdit": "https://www.openstreetmap.org/changeset/177414738",
+      "lastEditSurveyReason": "avoid interruption",
+      "removedWay": 55288245,
+      "currentOSMRelationLengthM": 757,
+      "municipalTrafficNoticeScope": "Nov 24 2026 temporary pruning only, not proof either way for trail interruption",
+      "reason": "Regional geometry confirms historic alignment, but a January 2026 survey removed a way to avoid an interruption. Do not ignore or claim a reopening."
+    },
+    "15066284": {
+      "historicOfficial": "https://www.regione.piemonte.it/governo/bollettino/abbonati/2011/44/attach/dgr_02728_370_12102011.pdf#page=9",
+      "historicLengthM": 2659,
+      "currentCAIStatedDistance": null,
+      "reason": "Termini independently corroborated by the regional WFS route junctions, but no current WFS feature for the variant and historic distance substantially shorter. Hold."
+    }
+  },
+  "candidatePool": {
+    "previousRows": 109,
+    "uniqueIdsWithSignedIndexAndWithoutRawOrStagedDuplicates": 108,
+    "preScreenWithNamedEndsAndCompatibleStatedLength": 23,
+    "note": "This is preselection, not complete trails available for inclusion. Mandanici demonstrates how a missing destination label can be recovered with endpoint evidence."
+  }
+}

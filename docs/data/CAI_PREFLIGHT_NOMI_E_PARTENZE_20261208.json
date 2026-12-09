@@ -1,0 +1,119 @@
+{
+  "scope": "isolated draft, not publishable",
+  "geometryCandidates": 451,
+  "namedOnly": 395,
+  "sourceRoadEndpointRescues": 6,
+  "draftMetadataTotal": 401,
+  "roadCandidatesChecked": 8,
+  "corridorOrientationChangesSuggested": 2,
+  "unreconciledCodedRoadStarts": [
+    9857528,
+    14745265
+  ],
+  "rescues": [
+    {
+      "osmId": 11156460,
+      "caiId": 20205,
+      "sda": 3,
+      "regionalSourceId": 25,
+      "startLabel": "SP52",
+      "endLabel": "Monte Capitone",
+      "title": "SP52 - Monte Capitone · 451",
+      "titleSource": "original",
+      "reason": "startLabelMissingOrGeneric",
+      "nodeId": 1459237426,
+      "matchedRoadWayIds": [
+        1138411299
+      ],
+      "requiresReverseOfArchivedLine": false,
+      "geometryProof": "same endpoint node as named mapped road; not an opening/access guarantee"
+    },
+    {
+      "osmId": 15009924,
+      "caiId": 2784,
+      "sda": 3,
+      "regionalSourceId": 25,
+      "startLabel": "SR5",
+      "endLabel": "Fonte Molanova",
+      "title": "SR5 - Fonte Molanova · 517D",
+      "titleSource": "original",
+      "reason": "startLabelMissingOrGeneric",
+      "nodeId": 2317268109,
+      "matchedRoadWayIds": [
+        1316468240,
+        1316468241
+      ],
+      "requiresReverseOfArchivedLine": true,
+      "geometryProof": "same endpoint node as named mapped road; not an opening/access guarantee"
+    },
+    {
+      "osmId": 17271273,
+      "caiId": 23506,
+      "sda": 3,
+      "regionalSourceId": 25,
+      "startLabel": "S.P. 226",
+      "endLabel": "Gamberale",
+      "title": "S.P. 226 - Gamberale · M4",
+      "titleSource": "original",
+      "reason": "startLabelMissingOrGeneric",
+      "nodeId": 11665287804,
+      "matchedRoadWayIds": [
+        1254895958
+      ],
+      "requiresReverseOfArchivedLine": true,
+      "geometryProof": "same endpoint node as named mapped road; not an opening/access guarantee"
+    },
+    {
+      "osmId": 18165953,
+      "caiId": 3830,
+      "sda": 3,
+      "regionalSourceId": 7,
+      "startLabel": "SP50",
+      "endLabel": "Su Semper Viu (incrocio 201-210)",
+      "title": "SP50 - Su Semper Viu (incrocio 201-210)",
+      "titleSource": "original",
+      "reason": "startLabelMissingOrGeneric",
+      "nodeId": 1640749836,
+      "matchedRoadWayIds": [
+        1061735008,
+        1444533922
+      ],
+      "requiresReverseOfArchivedLine": false,
+      "geometryProof": "same endpoint node as named mapped road; not an opening/access guarantee"
+    },
+    {
+      "osmId": 19337712,
+      "caiId": 28566,
+      "sda": 3,
+      "regionalSourceId": 25,
+      "startLabel": "SP53",
+      "endLabel": "Laghetto dei Tritoni",
+      "title": "SP53 - Laghetto dei Tritoni · 407",
+      "titleSource": "original",
+      "reason": "startLabelMissingOrGeneric",
+      "nodeId": 11163206493,
+      "matchedRoadWayIds": [
+        1419389869
+      ],
+      "requiresReverseOfArchivedLine": false,
+      "geometryProof": "same endpoint node as named mapped road; not an opening/access guarantee"
+    },
+    {
+      "osmId": 21811719,
+      "caiId": 31308,
+      "sda": 3,
+      "regionalSourceId": 25,
+      "startLabel": "km 1.8 SR82",
+      "endLabel": "Valico Monte Salviano",
+      "title": "Valico Monte Salviano · 453",
+      "titleSource": "oneNamedEndpoint",
+      "reason": "startLabelMissingOrGeneric",
+      "nodeId": 14332800149,
+      "matchedRoadWayIds": [
+        95365689
+      ],
+      "requiresReverseOfArchivedLine": false,
+      "geometryProof": "same endpoint node as named mapped road; not an opening/access guarantee"
+    }
+  ]
+}

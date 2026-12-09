@@ -1,0 +1,1074 @@
+{
+  "scope": "Batch 004 QA only; no payload, no accessibility warranty or change to published routes.",
+  "checkedAt": "2026-12-08T06:26:00+01:00",
+  "sourceParkLegend": "https://www.parcosirentevelino.it/rete-sentieristica.php",
+  "operatorOverlapHoldIds": [
+    8066092,
+    9856980,
+    9856990,
+    9856995,
+    9857793,
+    9870060,
+    10479824,
+    10482821
+  ],
+  "documentedReserves": [
+    12207735,
+    7587722,
+    7363757,
+    7545357,
+    12296368,
+    11098360,
+    13847508,
+    9812312,
+    12481840,
+    12404393,
+    12681679
+  ],
+  "operatorInterpretation": "All eight GPX tracks were compared in both directions. Each has substantial confirmed overlap with the segment for which the Park says Verifica means temporarily closed. Do not equate exact trail identities or extrapolate that nonoverlapping parts are individually closed. Hold the full proposal because it traverses a restricted segment.",
+  "parkComparisons": [
+    {
+      "osmId": 10479824,
+      "ref": "7",
+      "source": "https://www.parcosirentevelino.it/sentiero.php?id_iti=4331",
+      "status": "Verifica",
+      "parkGpxSha": "a7cc3c4d6c7a3b94f8f8dd766531ee6789597ef82b51ed52d04a4a200332cc3d",
+      "titleEnds": [
+        "Costa Cafornia",
+        "Monte Cafornia"
+      ],
+      "parkLengthM": 6440,
+      "caiLengthM": 3051,
+      "parkToCAI": {
+        "samples": 541,
+        "p95": 1502.7,
+        "maximum": 1670.6,
+        "within25m": 0.505,
+        "within50m": 0.518
+      },
+      "caiToPark": {
+        "samples": 377,
+        "p95": 18.2,
+        "maximum": 35.5,
+        "within25m": 0.984,
+        "within50m": 1
+      },
+      "endpointDistancesM": [
+        [
+          1659,
+          2608
+        ],
+        [
+          1680,
+          415
+        ]
+      ]
+    },
+    {
+      "osmId": 8066092,
+      "ref": "7A",
+      "source": "https://www.parcosirentevelino.it/sentiero.php?id_iti=4332",
+      "status": "Verifica",
+      "parkGpxSha": "e97b702aa71099580206cf49892038cdc669ab53ab7addd2060be1689ee9db07",
+      "titleEnds": [
+        "Fonte Canale",
+        "Monte Cafornia"
+      ],
+      "parkLengthM": 2104,
+      "caiLengthM": 5035,
+      "parkToCAI": {
+        "samples": 225,
+        "p95": 14.5,
+        "maximum": 26.6,
+        "within25m": 0.996,
+        "within50m": 1
+      },
+      "caiToPark": {
+        "samples": 638,
+        "p95": 1452.7,
+        "maximum": 1656.1,
+        "within25m": 0.462,
+        "within50m": 0.486
+      },
+      "endpointDistancesM": [
+        [
+          1660,
+          1763
+        ],
+        [
+          2250,
+          161
+        ]
+      ]
+    },
+    {
+      "osmId": 10482821,
+      "ref": "10",
+      "source": "https://www.parcosirentevelino.it/sentiero.php?id_iti=4337",
+      "status": "Verifica",
+      "parkGpxSha": "2e8e9e8acaba2b7f985fb94291ef76b13d01bafe469030209eb93fc1b086deab",
+      "titleEnds": [
+        "Vado del Ceraso",
+        "Monte Magnola"
+      ],
+      "parkLengthM": 6877,
+      "caiLengthM": 5964,
+      "parkToCAI": {
+        "samples": 908,
+        "p95": 263.9,
+        "maximum": 506.8,
+        "within25m": 0.913,
+        "within50m": 0.916
+      },
+      "caiToPark": {
+        "samples": 438,
+        "p95": 8.5,
+        "maximum": 18.2,
+        "within25m": 1,
+        "within50m": 1
+      },
+      "endpointDistancesM": [
+        [
+          752,
+          2915
+        ],
+        [
+          3425,
+          14
+        ]
+      ]
+    },
+    {
+      "osmId": 9870060,
+      "ref": "11A",
+      "source": "https://www.parcosirentevelino.it/sentiero.php?id_iti=4345",
+      "status": "Verifica",
+      "parkGpxSha": "41034df3da6cc9ad01934539249a20b812e331595c51c63ba72fbc94e790aae6",
+      "titleEnds": [
+        "Bivio Santa Iona",
+        "Serra di Celano"
+      ],
+      "parkLengthM": 3816,
+      "caiLengthM": 3633,
+      "parkToCAI": {
+        "samples": 320,
+        "p95": 24.2,
+        "maximum": 56,
+        "within25m": 0.956,
+        "within50m": 0.988
+      },
+      "caiToPark": {
+        "samples": 245,
+        "p95": 24.7,
+        "maximum": 55.6,
+        "within25m": 0.947,
+        "within50m": 0.996
+      },
+      "endpointDistancesM": [
+        [
+          24,
+          3004
+        ],
+        [
+          2975,
+          26
+        ]
+      ]
+    },
+    {
+      "osmId": 9857793,
+      "ref": "15",
+      "source": "https://www.parcosirentevelino.it/sentiero.php?id_iti=4362",
+      "status": "Verifica",
+      "parkGpxSha": "4568f6e7fbf72cd0ab0dd037061a9308faeceebac6b7f3c54717f84b037a7c6c",
+      "titleEnds": [
+        "Fonte all'Acqua",
+        "Monte Sirente"
+      ],
+      "parkLengthM": 5119,
+      "caiLengthM": 4762,
+      "parkToCAI": {
+        "samples": 886,
+        "p95": 14.3,
+        "maximum": 52.9,
+        "within25m": 0.963,
+        "within50m": 0.999
+      },
+      "caiToPark": {
+        "samples": 333,
+        "p95": 12.2,
+        "maximum": 33.2,
+        "within25m": 0.97,
+        "within50m": 1
+      },
+      "endpointDistancesM": [
+        [
+          56,
+          2749
+        ],
+        [
+          2694,
+          11
+        ]
+      ]
+    },
+    {
+      "osmId": 9856990,
+      "ref": "25",
+      "source": "https://www.parcosirentevelino.it/sentiero.php?id_iti=4380",
+      "status": "Verifica",
+      "parkGpxSha": "a3d6b94b0b8a7efb0c0fe0a7c28220a73aa319315c83c0eee70e84c02f2dc6ab",
+      "titleEnds": [
+        "Fontanile del Vallone",
+        "Monte Ventrino"
+      ],
+      "parkLengthM": 4734,
+      "caiLengthM": 5500,
+      "parkToCAI": {
+        "samples": 513,
+        "p95": 335,
+        "maximum": 416.8,
+        "within25m": 0.665,
+        "within50m": 0.696
+      },
+      "caiToPark": {
+        "samples": 343,
+        "p95": 436.6,
+        "maximum": 465.6,
+        "within25m": 0.627,
+        "within50m": 0.653
+      },
+      "endpointDistancesM": [
+        [
+          13,
+          3759
+        ],
+        [
+          3750,
+          7
+        ]
+      ]
+    },
+    {
+      "osmId": 9856980,
+      "ref": "23",
+      "source": "https://www.parcosirentevelino.it/sentiero.php?id_iti=4405",
+      "status": "Verifica",
+      "parkGpxSha": "825b6495ad836117ff341c71c412a43084e51e15793be97c8a8929497712f71e",
+      "titleEnds": [
+        "Fontanile del Vallone",
+        "Capo La Piaia"
+      ],
+      "parkLengthM": 6313,
+      "caiLengthM": 6399,
+      "parkToCAI": {
+        "samples": 621,
+        "p95": 30.2,
+        "maximum": 42.8,
+        "within25m": 0.937,
+        "within50m": 1
+      },
+      "caiToPark": {
+        "samples": 502,
+        "p95": 25,
+        "maximum": 46.4,
+        "within25m": 0.946,
+        "within50m": 1
+      },
+      "endpointDistancesM": [
+        [
+          23,
+          5148
+        ],
+        [
+          5114,
+          12
+        ]
+      ]
+    },
+    {
+      "osmId": 9856995,
+      "ref": "2L",
+      "source": "https://www.parcosirentevelino.it/sentiero.php?id_iti=4325",
+      "status": "Verifica",
+      "parkGpxSha": "0a5e6ac0b8168ef7a8cfd064a99bc2ab352f3e3d8a8656e0a7da3a157b9f5cf7",
+      "titleEnds": [
+        "Capo di Teve",
+        "Capanna di Sevice"
+      ],
+      "parkLengthM": 1891,
+      "caiLengthM": 1675,
+      "parkToCAI": {
+        "samples": 324,
+        "p95": 27,
+        "maximum": 209.8,
+        "within25m": 0.938,
+        "within50m": 0.957
+      },
+      "caiToPark": {
+        "samples": 155,
+        "p95": 22.1,
+        "maximum": 27.4,
+        "within25m": 0.974,
+        "within50m": 1
+      },
+      "endpointDistancesM": [
+        [
+          1382,
+          218
+        ],
+        [
+          23,
+          1242
+        ]
+      ]
+    }
+  ],
+  "externalTrackRedistribution": false,
+  "catalog": {
+    "draftTotal": 400,
+    "inRaw": [
+      "osm-hiking-5863917",
+      "osm-hiking-17337082",
+      "osm-hiking-17341678"
+    ],
+    "inLive": [
+      "osm-hiking-5863917",
+      "osm-hiking-17337082",
+      "osm-hiking-17341678"
+    ],
+    "reserves": {
+      "7363757": {
+        "raw": false,
+        "live": false
+      },
+      "7545357": {
+        "raw": false,
+        "live": false
+      },
+      "7587722": {
+        "raw": false,
+        "live": false
+      },
+      "9812312": {
+        "raw": false,
+        "live": false
+      },
+      "11098360": {
+        "raw": false,
+        "live": false
+      },
+      "12207735": {
+        "raw": false,
+        "live": false
+      },
+      "12296368": {
+        "raw": false,
+        "live": false
+      },
+      "12404393": {
+        "raw": false,
+        "live": false
+      },
+      "12481840": {
+        "raw": false,
+        "live": false
+      },
+      "13847508": {
+        "raw": false,
+        "live": false
+      }
+    },
+    "rawTotal": 42039,
+    "liveTotal": 19778,
+    "liveCAISlugs": 19537,
+    "liveSHA": "bb6cada9ae98c635f6d5efcc3a50274dbe7bc636d0fa1cc1c6ef50f0d8225b14"
+  },
+  "fixtures": {
+    "scope": "proof-only, never output route data, deploy or approve",
+    "fixturePassed": 3,
+    "total": 3,
+    "rows": [
+      {
+        "osmId": 12681679,
+        "startNode": 6035536884,
+        "title": "Mareri–Ara Pacilli",
+        "disposition": "fixture_pass",
+        "caiId": 16521,
+        "sda": 4,
+        "grade": "E",
+        "rawRef": "497A",
+        "points": 102,
+        "distanceM": 2124,
+        "reportedKm": 2.1,
+        "maxGapM": 73.5,
+        "first": [
+          13.0853924,
+          42.2722195
+        ],
+        "last": [
+          13.079125,
+          42.2706537
+        ],
+        "originalUndirectedEdgesSha256": "cce0c4c07f0d18fe9ca5ec3c3c426c4d6b63b6a9f5cb65e5348e0dd10fc711ed",
+        "elevationPublished": false
+      },
+      {
+        "osmId": 15526844,
+        "startNode": 2519849160,
+        "title": "Milianni–Area attrezzata San Felice",
+        "disposition": "fixture_pass",
+        "caiId": 16047,
+        "sda": 4,
+        "grade": "T",
+        "rawRef": "630",
+        "points": 105,
+        "distanceM": 2694,
+        "reportedKm": 2.7,
+        "maxGapM": 88.6,
+        "first": [
+          14.1980387,
+          38.0136077
+        ],
+        "last": [
+          14.2006838,
+          38.0015639
+        ],
+        "originalUndirectedEdgesSha256": "a808cff29c4605686abf5a99a06310ad6f05f23bdc117d904883846be6e272f5",
+        "elevationPublished": false
+      },
+      {
+        "osmId": 15527011,
+        "startNode": 2519849160,
+        "title": "Milianni–Area attrezzata San Felice, variante 630A",
+        "disposition": "fixture_pass",
+        "caiId": 16048,
+        "sda": 4,
+        "grade": "T",
+        "rawRef": "630A",
+        "points": 257,
+        "distanceM": 3958,
+        "reportedKm": 4,
+        "maxGapM": 165.1,
+        "first": [
+          14.1980387,
+          38.0136077
+        ],
+        "last": [
+          14.2006838,
+          38.0015639
+        ],
+        "originalUndirectedEdgesSha256": "cb656700d9242193286bb8a0a406dd12dfb04d89eb95df3b92c8395b0deac785",
+        "elevationPublished": false
+      }
+    ]
+  },
+  "duplicateEndpointCheck": {
+    "scope": "reserve metadata and topology; no approval/opening",
+    "rows": [
+      {
+        "osmId": 12681679,
+        "ref": "497A",
+        "start": "Ara Pacilli",
+        "end": "Mareri",
+        "distanceM": 2124,
+        "evidence": {
+          "startNode": 6035536884,
+          "endNode": 8420651056
+        },
+        "nearbyLive": 226,
+        "comparedDraft": 400,
+        "exactLiveId": false,
+        "nearDuplicates": [],
+        "sharedNodeWays": {
+          "start": [
+            {
+              "id": 684650580,
+              "highway": "path",
+              "name": null,
+              "foot": null,
+              "access": null,
+              "accessConditional": null,
+              "footConditional": null
+            },
+            {
+              "id": 906831191,
+              "highway": "secondary",
+              "name": "Strada provinciale Cittaducale-Fiamignano",
+              "foot": null,
+              "access": null,
+              "accessConditional": null,
+              "footConditional": null
+            },
+            {
+              "id": 906831192,
+              "highway": "secondary",
+              "name": "Strada provinciale Cittaducale-Fiamignano",
+              "foot": null,
+              "access": null,
+              "accessConditional": null,
+              "footConditional": null
+            }
+          ],
+          "end": [
+            {
+              "id": 684650574,
+              "highway": "path",
+              "name": null,
+              "foot": null,
+              "access": null,
+              "accessConditional": null,
+              "footConditional": null
+            },
+            {
+              "id": 1147961798,
+              "highway": "path",
+              "name": null,
+              "foot": null,
+              "access": null,
+              "accessConditional": null,
+              "footConditional": null
+            },
+            {
+              "id": 1147961801,
+              "highway": "path",
+              "name": null,
+              "foot": null,
+              "access": null,
+              "accessConditional": null,
+              "footConditional": null
+            }
+          ]
+        }
+      },
+      {
+        "osmId": 15526844,
+        "ref": "630",
+        "start": "Milianni",
+        "end": "Area Attrezzata San Felice",
+        "distanceM": 2694,
+        "evidence": {
+          "startNode": 2519849160,
+          "endNode": 3564196843
+        },
+        "nearbyLive": 53,
+        "comparedDraft": 400,
+        "exactLiveId": false,
+        "nearDuplicates": [],
+        "sharedNodeWays": {
+          "start": [
+            {
+              "id": 244696209,
+              "highway": "unclassified",
+              "name": null,
+              "foot": null,
+              "access": null,
+              "accessConditional": null,
+              "footConditional": null
+            },
+            {
+              "id": 244696284,
+              "highway": "unclassified",
+              "name": null,
+              "foot": null,
+              "access": null,
+              "accessConditional": null,
+              "footConditional": null
+            },
+            {
+              "id": 1149162774,
+              "highway": "unclassified",
+              "name": null,
+              "foot": null,
+              "access": null,
+              "accessConditional": null,
+              "footConditional": null
+            }
+          ],
+          "end": [
+            {
+              "id": 350658739,
+              "highway": "track",
+              "name": null,
+              "foot": "yes",
+              "access": null,
+              "accessConditional": null,
+              "footConditional": null
+            },
+            {
+              "id": 1149162775,
+              "highway": "track",
+              "name": null,
+              "foot": "yes",
+              "access": null,
+              "accessConditional": null,
+              "footConditional": null
+            },
+            {
+              "id": 1149162776,
+              "highway": "path",
+              "name": null,
+              "foot": null,
+              "access": null,
+              "accessConditional": null,
+              "footConditional": null
+            }
+          ]
+        }
+      },
+      {
+        "osmId": 15527011,
+        "ref": "630A",
+        "start": "Milianni",
+        "end": "Area Attrezzata San Felice",
+        "distanceM": 3958,
+        "evidence": {
+          "startNode": 2519849160,
+          "endNode": 3564196843
+        },
+        "nearbyLive": 53,
+        "comparedDraft": 400,
+        "exactLiveId": false,
+        "nearDuplicates": [],
+        "sharedNodeWays": {
+          "start": [
+            {
+              "id": 244696209,
+              "highway": "unclassified",
+              "name": null,
+              "foot": null,
+              "access": null,
+              "accessConditional": null,
+              "footConditional": null
+            },
+            {
+              "id": 244696284,
+              "highway": "unclassified",
+              "name": null,
+              "foot": null,
+              "access": null,
+              "accessConditional": null,
+              "footConditional": null
+            },
+            {
+              "id": 1149162774,
+              "highway": "unclassified",
+              "name": null,
+              "foot": null,
+              "access": null,
+              "accessConditional": null,
+              "footConditional": null
+            }
+          ],
+          "end": [
+            {
+              "id": 350658739,
+              "highway": "track",
+              "name": null,
+              "foot": "yes",
+              "access": null,
+              "accessConditional": null,
+              "footConditional": null
+            },
+            {
+              "id": 1149162775,
+              "highway": "track",
+              "name": null,
+              "foot": "yes",
+              "access": null,
+              "accessConditional": null,
+              "footConditional": null
+            },
+            {
+              "id": 1149162776,
+              "highway": "path",
+              "name": null,
+              "foot": null,
+              "access": null,
+              "accessConditional": null,
+              "footConditional": null
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "newReserve": {
+    "osmId": 12681679,
+    "ref": "497A",
+    "name": "Mareri–Ara Pacilli",
+    "currentCAI": "https://osm2cai.cai.it/api/v2/hiking-route/16521",
+    "regCAI": "https://cailazio.org/wp-content/uploads/2019/06/Riepilogo-generale-pubblicazione-AREE.pdf#page=10",
+    "sourceDistancesKm": [
+      2,
+      2.1
+    ],
+    "localOsmBendDiffMaximumM": 1.07,
+    "startReason": "Use the Mareri end on mapped SP22 as the access, not the reverse footpath junction. Preserve the exact current CAI geometry; any asymmetric source metrics remain separate until transformed."
+  },
+  "heldCandidates": [
+    {
+      "ids": [
+        15526844,
+        15527011
+      ],
+      "reason": "Both pass technical tests as separate trails. 2025 forest ordinance regulates vehicles only. The distinct coastal order bans all access on parcel 484, kilometre 168.2, until restoration; no authoritative spatial exclusion is proven for the trail access. The 2026 works payment is not a revocation. No inferred loop.",
+      "sources": [
+        "https://municipium-images-production.s3-eu-west-1.amazonaws.com/s3/7507/allegati/ord-a-v-n-19-del-06-06-2025.pdf",
+        "https://cloud.municipiumapp.it/s3/7507/allegati/ord-sind-n-04-del-10-02-2026.pdf"
+      ]
+    },
+    {
+      "ids": [
+        15345354
+      ],
+      "reason": "Official chapter confirms route and Via della Fontana access side, but the road-side CAI endpoint and current OSM road junction differ (exact endpoint check); keep separate without inferring an exact connection."
+    }
+  ],
+  "nextTargetTopology": {
+    "scope": "isolated source comparison, not approval/opening",
+    "liveTotal": 19778,
+    "sourceConflicts": [],
+    "missingSnapshots": [],
+    "rows": [
+      {
+        "osmId": 8126182,
+        "caiId": 20972,
+        "osmSha256": "f6fdc47835f722a80d67882888e6878f92d1893e5e2b56e0c6bc9bcc3ad81f31",
+        "sda": 4,
+        "ref": "113",
+        "start": "Ghorio di Roghudi, prossimità cimitero di Ghorio di Roghudi",
+        "end": "Comune di Samo, località Previtaria",
+        "grade": "E",
+        "availability": null,
+        "distinctMembers": true,
+        "otherMembers": [],
+        "roles": [
+          ""
+        ],
+        "simpleConnectedChain": true,
+        "sameEnds": true,
+        "subdivision": null,
+        "osmEndNodes": [
+          408448906,
+          408470821
+        ],
+        "firstPartStartMatchesEnd": false,
+        "sharedEdges": 797,
+        "caiEdges": 800,
+        "osmEdges": 801,
+        "distanceM": 18152,
+        "maxGapM": 179.9,
+        "explicitFootOrAccessRestriction": [],
+        "manifestIdCollision": false
+      },
+      {
+        "osmId": 12596304,
+        "caiId": 15035,
+        "osmSha256": "311e73f50cf574444d1cc1b0b4b68de1047bc63363dbf757d0c53c50ec1705e7",
+        "sda": 4,
+        "ref": "360",
+        "start": "Bivio per Casperia SP 48 di Finocchieto (Allaccio con 355)",
+        "end": "Valle Ferrara (Allaccio con 359)",
+        "grade": "E",
+        "availability": null,
+        "distinctMembers": true,
+        "otherMembers": [],
+        "roles": [
+          ""
+        ],
+        "simpleConnectedChain": true,
+        "sameEnds": true,
+        "subdivision": null,
+        "osmEndNodes": [
+          441103090,
+          441102889
+        ],
+        "firstPartStartMatchesEnd": false,
+        "sharedEdges": 631,
+        "caiEdges": 675,
+        "osmEdges": 704,
+        "distanceM": 10610,
+        "maxGapM": 100.1,
+        "explicitFootOrAccessRestriction": [],
+        "manifestIdCollision": false
+      },
+      {
+        "osmId": 12697441,
+        "caiId": 21536,
+        "osmSha256": "11b85fceb00ebb571e230b88540b75a682dd6e46b496b824891a89fa67067d8e",
+        "sda": 4,
+        "ref": "411",
+        "start": "Serra Ripollata",
+        "end": "alle Picate (SP 207)",
+        "grade": "E",
+        "availability": null,
+        "distinctMembers": true,
+        "otherMembers": [],
+        "roles": [
+          ""
+        ],
+        "simpleConnectedChain": true,
+        "sameEnds": true,
+        "subdivision": null,
+        "osmEndNodes": [
+          1806176106,
+          3215556853
+        ],
+        "firstPartStartMatchesEnd": true,
+        "sharedEdges": 476,
+        "caiEdges": 497,
+        "osmEdges": 490,
+        "distanceM": 5310,
+        "maxGapM": 95.7,
+        "explicitFootOrAccessRestriction": [],
+        "manifestIdCollision": false
+      },
+      {
+        "osmId": 13123919,
+        "caiId": 9201,
+        "osmSha256": "67dfd923cc631be18d109f2949364d15b7563943cf91df401b7eaba9c06367a0",
+        "sda": 4,
+        "ref": "176",
+        "start": "Taormina Stazione FF.SS.",
+        "end": "Gallodoro",
+        "grade": "T",
+        "availability": null,
+        "distinctMembers": true,
+        "otherMembers": [],
+        "roles": [
+          ""
+        ],
+        "simpleConnectedChain": true,
+        "sameEnds": true,
+        "subdivision": null,
+        "osmEndNodes": [
+          7039268141,
+          1237367078
+        ],
+        "firstPartStartMatchesEnd": false,
+        "sharedEdges": 1212,
+        "caiEdges": 1257,
+        "osmEdges": 1281,
+        "distanceM": 14147,
+        "maxGapM": 78.3,
+        "explicitFootOrAccessRestriction": [],
+        "manifestIdCollision": false
+      },
+      {
+        "osmId": 15053823,
+        "caiId": 14819,
+        "osmSha256": "a32db13ffa3962777a874ae023704a6b4e448948b3b782e2523ad83c1a3fd048",
+        "sda": 4,
+        "ref": "514",
+        "start": "SR5 Roccacerro",
+        "end": "Innesto sent. 517 (Marsia)",
+        "grade": "EE",
+        "availability": "percorribile",
+        "distinctMembers": true,
+        "otherMembers": [],
+        "roles": [
+          ""
+        ],
+        "simpleConnectedChain": true,
+        "sameEnds": false,
+        "subdivision": null,
+        "osmEndNodes": [
+          9856076800,
+          13482295012
+        ],
+        "firstPartStartMatchesEnd": false,
+        "sharedEdges": 223,
+        "caiEdges": 235,
+        "osmEdges": 239,
+        "distanceM": 4384,
+        "maxGapM": 112.3,
+        "explicitFootOrAccessRestriction": [],
+        "manifestIdCollision": false
+      }
+    ]
+  },
+  "nextSourcePrescreen": [
+    [
+      2,
+      12675318,
+      17303,
+      "13",
+      "339",
+      "Bivio SP 22",
+      "Calaro",
+      6378
+    ],
+    [
+      2,
+      12373157,
+      20217,
+      "14",
+      "176H",
+      "Strada di Fonte Chiappino",
+      "Stracciacappello",
+      990
+    ],
+    [
+      2,
+      12596304,
+      15035,
+      "14",
+      "360",
+      "Bivio per Casperia SP 48 di Finocchieto (Allaccio con 355)",
+      "Valle Ferrara (Allaccio con 359)",
+      10600
+    ],
+    [
+      2,
+      13847508,
+      20642,
+      "14",
+      "383",
+      "PONTICELLI incrocio Via S. Maria del Colle - Via della Chiesa",
+      "MONTELIBRETTI incrocio Via Roma - Via Vignacce",
+      12147
+    ],
+    [
+      2,
+      13123919,
+      9201,
+      "24",
+      "176",
+      "Taormina Stazione FF.SS.",
+      "Gallodoro",
+      14135
+    ],
+    [
+      2,
+      15053823,
+      14819,
+      "25",
+      "514",
+      "SR5 Roccacerro",
+      "Innesto sent. 517 (Marsia)",
+      4404
+    ],
+    [
+      1,
+      8126182,
+      20972,
+      "13",
+      "113",
+      "Ghorio di Roghudi, prossimità cimitero di Ghorio di Roghudi",
+      "Comune di Samo, località Previtaria",
+      18152
+    ],
+    [
+      1,
+      12613540,
+      21614,
+      "13",
+      "734C",
+      "Piano della Salute",
+      "Fontana Speranza",
+      3883
+    ],
+    [
+      1,
+      12697441,
+      21536,
+      "13",
+      "411",
+      "Serra Ripollata",
+      "alle Picate (SP 207)",
+      5319
+    ],
+    [
+      1,
+      12463633,
+      11193,
+      "14",
+      "270A",
+      "Percorso 270",
+      "Parcheggio Lago di Martignano",
+      988
+    ],
+    [
+      1,
+      7363757,
+      17544,
+      "26",
+      "670",
+      "Area archeologica di Carsulae",
+      "Fontana della Mandola",
+      17056
+    ]
+  ],
+  "independentCmsCheck": {
+    "pull": 399,
+    "mergeable": true,
+    "liveCurrent": "https://www.cimabecco.it/rifugi/margherita-bedin-osm-w-199054410/",
+    "currentHttp": 200,
+    "liveIntended": "https://www.cimabecco.it/bivacchi/margherita-bedin-osm-w-199054410/",
+    "intendedHttp": 404,
+    "control": "https://www.cimabecco.it/bivacchi/bivacco-marco-dal-bianco-cai-920000115/",
+    "controlHttp": 200
+  },
+  "releaseBound": {
+    "scope": "Optimistic ceiling only, never a release authorization or open-status assessment",
+    "original": 400,
+    "exactHolds": [
+      9800357,
+      9804158,
+      9804328,
+      9804369,
+      9856832,
+      9857790,
+      9864674,
+      9865082,
+      9870034,
+      13680280,
+      13917117,
+      17279923,
+      17813366
+    ],
+    "operatorOverlapHolds": [
+      8066092,
+      9856980,
+      9856990,
+      9856995,
+      9857793,
+      9870060,
+      10479824,
+      10482821
+    ],
+    "currentCatalogCollisions": [
+      5863917,
+      17337082,
+      17341678
+    ],
+    "missingSignedIdentities": [],
+    "pendingNotOtherwiseExcluded": [
+      9678457,
+      9804202,
+      9804436,
+      9814452,
+      9818830,
+      9842818,
+      17271273
+    ],
+    "reservesNotNowInCatalog": [
+      7363757,
+      7545357,
+      7587722,
+      9812312,
+      11098360,
+      12207735,
+      12296368,
+      12404393,
+      12481840,
+      12681679,
+      13847508
+    ],
+    "maxIfAllPendingResolved": 387,
+    "maxIfPendingAllHeld": 380,
+    "shortfallTo400AtBest": 13,
+    "shortfallTo400IfAllPendingHeld": 20
+  }
+}

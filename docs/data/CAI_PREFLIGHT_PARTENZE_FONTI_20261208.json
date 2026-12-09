@@ -1,0 +1,500 @@
+{
+  "scope": "isolated source comparison, not approval/opening",
+  "liveTotal": 19738,
+  "rows": [
+    {
+      "osmId": 5863888,
+      "caiId": 2413,
+      "osmSha256": "62323c1578cc5d7684ab61b07a57ef2b263b6dfd865741c1d65eb681fb9be009",
+      "sda": 4,
+      "ref": "520",
+      "start": "Via dei laghi",
+      "end": "Maschio d’Ariano",
+      "grade": "E",
+      "availability": "percorribile",
+      "distinctMembers": true,
+      "otherMembers": [],
+      "roles": [
+        ""
+      ],
+      "simpleConnectedChain": true,
+      "sameEnds": true,
+      "osmEndNodes": [
+        1028191200,
+        899336659
+      ],
+      "firstPartStartMatchesEnd": false,
+      "sharedEdges": 293,
+      "caiEdges": 293,
+      "osmEdges": 293,
+      "distanceM": 6684,
+      "maxGapM": 185.6,
+      "explicitFootOrAccessRestriction": [],
+      "manifestIdCollision": false,
+      "editorialDisposition": "holdGap",
+      "proposedTitle": null,
+      "proposedStartNode": null,
+      "corroboratingSource": "https://www.parcocastelliromani.it/s/content/92003020580/1691053376.2463",
+      "reviewNote": "Parco corroborates names and number, but sample has 185.6 m gap vs 180 m screen. Compare official geometry before inclusion."
+    },
+    {
+      "osmId": 8126182,
+      "caiId": 20972,
+      "osmSha256": "0d018b8dfc0e769ea357bfc999e212e1f8566e7deeaadd4dec2ed7d937756791",
+      "sda": 4,
+      "ref": "113",
+      "start": "Ghorio di Roghudi, prossimità cimitero di Ghorio di Roghudi",
+      "end": "Comune di Samo, località Previtaria",
+      "grade": "E",
+      "availability": null,
+      "distinctMembers": true,
+      "otherMembers": [],
+      "roles": [
+        ""
+      ],
+      "simpleConnectedChain": true,
+      "sameEnds": true,
+      "osmEndNodes": [
+        408448906,
+        408470821
+      ],
+      "firstPartStartMatchesEnd": false,
+      "sharedEdges": 797,
+      "caiEdges": 800,
+      "osmEdges": 801,
+      "distanceM": 18152,
+      "maxGapM": 179.9,
+      "explicitFootOrAccessRestriction": [],
+      "manifestIdCollision": false
+    },
+    {
+      "osmId": 9804426,
+      "caiId": 3530,
+      "osmSha256": "9fa3f8a0384a4e88ac38b59d3b7270958436f22abbf11d683f54beb5cad1dce3",
+      "sda": 3,
+      "ref": "F4",
+      "start": "Sentiero E1",
+      "end": "Strada delle Majelletta",
+      "grade": "E",
+      "availability": null,
+      "distinctMembers": true,
+      "otherMembers": [],
+      "roles": [
+        ""
+      ],
+      "simpleConnectedChain": true,
+      "sameEnds": true,
+      "osmEndNodes": [
+        3363561325,
+        6622298046
+      ],
+      "firstPartStartMatchesEnd": true,
+      "sharedEdges": 208,
+      "caiEdges": 208,
+      "osmEdges": 208,
+      "distanceM": 3450,
+      "maxGapM": 116.7,
+      "explicitFootOrAccessRestriction": [],
+      "manifestIdCollision": false,
+      "editorialDisposition": "holdApproach",
+      "proposedTitle": null,
+      "proposedStartNode": null,
+      "corroboratingSource": "https://www.parcomajella.it/Sentieri-Chiusi.htm",
+      "reviewNote": "The declared start depends on E1, in the Parco's closed list. A road at the other end does not justify reversing or presenting this as a route with normal entry."
+    },
+    {
+      "osmId": 9812312,
+      "caiId": 2432,
+      "osmSha256": "402eba2ced810ba7fa0acd51a54871f5ca55d37aa2ba548de068e622ce8bba48",
+      "sda": 4,
+      "ref": "H1",
+      "start": "Fara San Martino",
+      "end": "Monte Amaro",
+      "grade": "EE",
+      "availability": null,
+      "distinctMembers": true,
+      "otherMembers": [
+        "node"
+      ],
+      "roles": [
+        ""
+      ],
+      "simpleConnectedChain": true,
+      "sameEnds": true,
+      "osmEndNodes": [
+        533597806,
+        1868610090
+      ],
+      "firstPartStartMatchesEnd": false,
+      "sharedEdges": 902,
+      "caiEdges": 934,
+      "osmEdges": 963,
+      "distanceM": 12714,
+      "maxGapM": 54.3,
+      "explicitFootOrAccessRestriction": [],
+      "manifestIdCollision": false,
+      "editorialDisposition": "holdDirectionOfSourceMetrics",
+      "proposedTitle": "Fara San Martino – Monte Amaro · H1",
+      "proposedStartNode": 533597806,
+      "corroboratingSource": "https://www.parcomajella.it/h1-dalle-sorgenti-del-fiume-verde-a-monte-amaro.htm",
+      "reviewNote": "Parco confirms identity, endpoints and named path; interpret source advisories separately. Same ends, preserve authoritative source line, reconcile register and near duplicates before inclusion."
+    },
+    {
+      "osmId": 9857015,
+      "caiId": 20119,
+      "osmSha256": "968a7124503fe65ede5e0f61e4c44661e94e401aec7e70a1a6ea0112c40f64bf",
+      "sda": 3,
+      "ref": "9C",
+      "start": "Piazzale Magnola",
+      "end": "Rifugio Fonte Tavoloni",
+      "grade": "E",
+      "availability": null,
+      "distinctMembers": true,
+      "otherMembers": [],
+      "roles": [
+        ""
+      ],
+      "simpleConnectedChain": true,
+      "sameEnds": true,
+      "osmEndNodes": [
+        3264036194,
+        2137962241
+      ],
+      "firstPartStartMatchesEnd": false,
+      "sharedEdges": 243,
+      "caiEdges": 246,
+      "osmEdges": 249,
+      "distanceM": 5089,
+      "maxGapM": 166.9,
+      "explicitFootOrAccessRestriction": [],
+      "manifestIdCollision": false,
+      "editorialDisposition": "metadataReadyAfterFocusedDedup",
+      "proposedTitle": "Piazzale Magnola – Rifugio Tavoloni · 9C",
+      "proposedStartNode": 2137962241,
+      "corroboratingSource": "https://www.parcosirentevelino.it/rete-sentieristica.php",
+      "reviewNote": "The Parco identifies both endpoints and lists 9C as open at check date. Exact starting node is on Via Monte Magnola; geometry respaced in OSM; preserve CAI coordinates, dedup and check length of the reassembled CAI chain before inclusion."
+    },
+    {
+      "osmId": 11628667,
+      "caiId": 10611,
+      "osmSha256": "f6bea4ef06de1216bde5c14bfc4260b60e2199cf52a3955e79d36ff4cc63e2ed",
+      "sda": 4,
+      "ref": "715",
+      "start": "Valle Sanguinetti (prossimità via Ninfina)",
+      "end": "Valle della Fota, intersezione con il sentiero 714",
+      "grade": "E",
+      "availability": "percorribile",
+      "distinctMembers": true,
+      "otherMembers": [],
+      "roles": [
+        ""
+      ],
+      "simpleConnectedChain": true,
+      "sameEnds": true,
+      "osmEndNodes": [
+        1438486751,
+        8393392098
+      ],
+      "firstPartStartMatchesEnd": true,
+      "sharedEdges": 356,
+      "caiEdges": 356,
+      "osmEdges": 356,
+      "distanceM": 5481,
+      "maxGapM": 65.3,
+      "explicitFootOrAccessRestriction": [],
+      "manifestIdCollision": false,
+      "editorialDisposition": "metadataReady",
+      "proposedTitle": "Valle Sanguinetti – Valle della Fota · 715",
+      "proposedStartNode": 1438486751,
+      "corroboratingSource": "https://cailazio.org/wp-content/uploads/2019/06/Riepilogo-generale-pubblicazione-AREE.pdf#page=38",
+      "reviewNote": "CAI Lazio identifies Sanguinetti (Bassiano) as start and Valle della Fota as end. CAI snapshot geometry starts at exact node shared with Via delle Cornette and Via Carpinetana; do not rename either road to Via Ninfina. No access or opening certification."
+    },
+    {
+      "osmId": 12373157,
+      "caiId": 20217,
+      "osmSha256": "efcdb6713e1feb9d5c0655588f94df408e3cd844a1187b4d8227f94c6d7cbf5c",
+      "sda": 4,
+      "ref": "176H",
+      "start": "Strada di Fonte Chiappino",
+      "end": "Stracciacappello",
+      "grade": "E",
+      "availability": "percorribile",
+      "distinctMembers": true,
+      "otherMembers": [],
+      "roles": [
+        ""
+      ],
+      "simpleConnectedChain": true,
+      "sameEnds": true,
+      "osmEndNodes": [
+        1883752981,
+        3755917560
+      ],
+      "firstPartStartMatchesEnd": false,
+      "sharedEdges": 50,
+      "caiEdges": 50,
+      "osmEdges": 50,
+      "distanceM": 990,
+      "maxGapM": 87.3,
+      "explicitFootOrAccessRestriction": [],
+      "manifestIdCollision": false
+    },
+    {
+      "osmId": 12931192,
+      "caiId": 1883,
+      "osmSha256": "93885087467fe492e41c78e9e30f456470558bd7fec9da419a7f0607bb9364f5",
+      "sda": 4,
+      "ref": "525",
+      "start": "Lariano, via Vittoria Colonna",
+      "end": "Passo del Lupo",
+      "grade": "E",
+      "availability": "percorribile",
+      "distinctMembers": true,
+      "otherMembers": [],
+      "roles": [
+        ""
+      ],
+      "simpleConnectedChain": true,
+      "sameEnds": true,
+      "osmEndNodes": [
+        8606856574,
+        899331174
+      ],
+      "firstPartStartMatchesEnd": false,
+      "sharedEdges": 573,
+      "caiEdges": 579,
+      "osmEdges": 578,
+      "distanceM": 12609,
+      "maxGapM": 314.5,
+      "explicitFootOrAccessRestriction": [
+        54380842,
+        54378382
+      ],
+      "manifestIdCollision": false,
+      "editorialDisposition": "holdRestrictions",
+      "proposedTitle": null,
+      "proposedStartNode": null,
+      "corroboratingSource": "https://cailazio.org/wp-content/uploads/2019/06/Riepilogo-generale-pubblicazione-AREE.pdf#page=47",
+      "reviewNote": "Parco/CAI identity is not permission. Two OSM ways flagged by restriction filter; 314.5 m max gap."
+    },
+    {
+      "osmId": 13123919,
+      "caiId": 9201,
+      "osmSha256": "47763660064bbb6cfdb81046902c3900ebd2c9e6ff2feb76f7f9c0ae7baca7ff",
+      "sda": 4,
+      "ref": "176",
+      "start": "Taormina Stazione FF.SS.",
+      "end": "Gallodoro",
+      "grade": "T",
+      "availability": null,
+      "distinctMembers": true,
+      "otherMembers": [],
+      "roles": [
+        ""
+      ],
+      "simpleConnectedChain": true,
+      "sameEnds": true,
+      "osmEndNodes": [
+        7039268141,
+        1237367078
+      ],
+      "firstPartStartMatchesEnd": false,
+      "sharedEdges": 1212,
+      "caiEdges": 1257,
+      "osmEdges": 1281,
+      "distanceM": 14147,
+      "maxGapM": 78.3,
+      "explicitFootOrAccessRestriction": [],
+      "manifestIdCollision": false
+    },
+    {
+      "osmId": 14753221,
+      "caiId": 1351,
+      "osmSha256": "35a60b613362ebf52dc7b9914bfee915bc47988cd520ab17f76329db10e24266",
+      "sda": 3,
+      "ref": "802",
+      "start": "Bivio 800 Italia, Rudere Su Cunventu",
+      "end": "Bruncu Poni Fogu",
+      "grade": "E",
+      "availability": null,
+      "distinctMembers": true,
+      "otherMembers": [
+        "node",
+        "node",
+        "node",
+        "node",
+        "node",
+        "node"
+      ],
+      "roles": [
+        ""
+      ],
+      "simpleConnectedChain": true,
+      "sameEnds": true,
+      "osmEndNodes": [
+        1899032361,
+        10046780786
+      ],
+      "firstPartStartMatchesEnd": true,
+      "sharedEdges": 98,
+      "caiEdges": 98,
+      "osmEdges": 98,
+      "distanceM": 1728,
+      "maxGapM": 58.8,
+      "explicitFootOrAccessRestriction": [],
+      "manifestIdCollision": false,
+      "editorialDisposition": "metadataReady",
+      "proposedTitle": "Ruderi Su Cunventu – Bruncu Poni Fogu · 802",
+      "proposedStartNode": 1899032361,
+      "corroboratingSource": "https://www.sardegnasentieri.it/sentiero/ruderi-su-cunventu-bruncu-poni-fogu-c-802",
+      "reviewNote": "FoReSTAS documents C-802 starts at the named ruins; its separate site entry documents pedestrian approach at Guventu. Keep upstream CAI SDA3, do not transplant FoReSTAS SDA4/opening or its GPX."
+    },
+    {
+      "osmId": 15350910,
+      "caiId": 16712,
+      "osmSha256": "f9a24dad1af6a15495f7ea828ac95724e4dec26e8dde9bc64716744086f18a0a",
+      "sda": 4,
+      "ref": "132B",
+      "start": "132A",
+      "end": "SP12d",
+      "grade": "E",
+      "availability": "percorribile",
+      "distinctMembers": true,
+      "otherMembers": [
+        "node"
+      ],
+      "roles": [
+        ""
+      ],
+      "simpleConnectedChain": true,
+      "sameEnds": true,
+      "osmEndNodes": [
+        12912454355,
+        10576275005
+      ],
+      "firstPartStartMatchesEnd": true,
+      "sharedEdges": 51,
+      "caiEdges": 51,
+      "osmEdges": 51,
+      "distanceM": 1749,
+      "maxGapM": 88.3,
+      "explicitFootOrAccessRestriction": [],
+      "manifestIdCollision": false,
+      "editorialDisposition": "holdConflictingRoad",
+      "proposedTitle": null,
+      "proposedStartNode": null,
+      "corroboratingSource": null,
+      "reviewNote": "Endpoint road currently tagged SP3c, not SP12d; other end a path junction. No inferred correction."
+    },
+    {
+      "osmId": 19164172,
+      "caiId": 28350,
+      "osmSha256": "b25cbbe7c373bf23c27412133437232e43fd8ffec798632f5ef4c2705a8aae33",
+      "sda": 3,
+      "ref": "578A",
+      "start": "Bivio 578/578A Castello della Ceria",
+      "end": "Fontanella della Signora e Punto informazione",
+      "grade": "E",
+      "availability": null,
+      "distinctMembers": true,
+      "otherMembers": [],
+      "roles": [
+        ""
+      ],
+      "simpleConnectedChain": true,
+      "sameEnds": true,
+      "osmEndNodes": [
+        3023998359,
+        1300622118
+      ],
+      "firstPartStartMatchesEnd": true,
+      "sharedEdges": 330,
+      "caiEdges": 330,
+      "osmEdges": 330,
+      "distanceM": 5977,
+      "maxGapM": 127,
+      "explicitFootOrAccessRestriction": [],
+      "manifestIdCollision": false,
+      "editorialDisposition": "holdUncorroboratedAccess",
+      "proposedTitle": null,
+      "proposedStartNode": null,
+      "corroboratingSource": null,
+      "reviewNote": "Topology matches; declared start is a path junction with no distinct approach found. No label extracted solely by removing junction text."
+    },
+    {
+      "osmId": 19707180,
+      "caiId": 29021,
+      "osmSha256": "65d0845244a412ef50e8aedd0010d58487793038368c1affb87410242ca3fe4a",
+      "sda": 4,
+      "ref": "SI",
+      "start": "Laterza",
+      "end": "Ginosa",
+      "grade": "T",
+      "availability": null,
+      "distinctMembers": true,
+      "otherMembers": [],
+      "roles": [
+        ""
+      ],
+      "simpleConnectedChain": true,
+      "sameEnds": true,
+      "osmEndNodes": [
+        2066692256,
+        2056798858
+      ],
+      "firstPartStartMatchesEnd": false,
+      "sharedEdges": 1061,
+      "caiEdges": 1061,
+      "osmEdges": 1061,
+      "distanceM": 21174,
+      "maxGapM": 234.8,
+      "explicitFootOrAccessRestriction": [],
+      "manifestIdCollision": false
+    }
+  ],
+  "checkedOn": "2026-12-08",
+  "verifiedExactIdAbsenceCount": 13,
+  "metadataRecovered": [
+    11628667,
+    14753221
+  ],
+  "alreadyInNamedDraft": 397,
+  "nextNamedDraftCandidateCount": 399,
+  "finalCandidateCount": 400,
+  "dedupSupplement": {
+    "liveFiles": [
+      "routes-tiles/it_41_14_900.json",
+      "routes-tiles/it_42_13_850.json",
+      "routes-tiles/it_42_13_900.json",
+      "routes-tiles/it_42_13_901.json",
+      "routes-tiles/it_42_13_902.json",
+      "routes-tiles/it_42_14_900.json"
+    ],
+    "liveRoutes": 272,
+    "previousCandidates": 451,
+    "rows": [
+      {
+        "id": 9857015,
+        "coordCount": 247,
+        "distance": 5089,
+        "maxGapM": 166.9,
+        "sourceDistance": 5.1,
+        "sourceStartAlt": 1386,
+        "sourceEndAlt": 1467,
+        "sourceParts": 3,
+        "endpointPairs": []
+      },
+      {
+        "id": 9812312,
+        "coordCount": 935,
+        "distance": 12715,
+        "maxGapM": 54.3,
+        "sourceDistance": 12.7,
+        "sourceStartAlt": 2741,
+        "sourceEndAlt": 473,
+        "sourceParts": 6,
+        "endpointPairs": []
+      }
+    ]
+  }
+}

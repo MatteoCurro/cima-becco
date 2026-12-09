@@ -1,0 +1,432 @@
+{
+  "scope": "isolated source comparison, not approval/opening",
+  "liveTotal": 19738,
+  "rows": [
+    {
+      "osmId": 3989896,
+      "caiId": 1651,
+      "osmSha256": "95f09d96e3089e6d8d27450b774e1c5efd578bfadc9a0e586ac1d9db4844116e",
+      "sda": 4,
+      "ref": "801",
+      "start": "Idice",
+      "end": "Passo della Raticosa",
+      "grade": "E",
+      "availability": "percorribile",
+      "distinctMembers": true,
+      "otherMembers": [
+        "node",
+        "node",
+        "node",
+        "node",
+        "node",
+        "node",
+        "node",
+        "node",
+        "node",
+        "node",
+        "node",
+        "node"
+      ],
+      "roles": [
+        ""
+      ],
+      "simpleConnectedChain": true,
+      "sameEnds": true,
+      "osmEndNodes": [
+        13447911520,
+        12127342436
+      ],
+      "firstPartStartMatchesEnd": false,
+      "sharedEdges": 2365,
+      "caiEdges": 2368,
+      "osmEdges": 2370,
+      "distanceM": 52734,
+      "maxGapM": 224.8,
+      "explicitFootOrAccessRestriction": [
+        149965194,
+        149965196,
+        1089547431,
+        1089547432,
+        460316692,
+        1089547434,
+        1089547433,
+        460316694
+      ],
+      "manifestIdCollision": false
+    },
+    {
+      "osmId": 7334057,
+      "caiId": 22737,
+      "osmSha256": "19c2b6a9d37f3694370adf812664433c107aeff1bd96fc6d4404f3a5255a265b",
+      "sda": 4,
+      "ref": "263",
+      "start": "Sa Nebriazza",
+      "end": "Genna 'e Teula",
+      "grade": "E",
+      "availability": null,
+      "distinctMembers": true,
+      "otherMembers": [],
+      "roles": [
+        ""
+      ],
+      "simpleConnectedChain": true,
+      "sameEnds": true,
+      "osmEndNodes": [
+        4745240977,
+        4916810972
+      ],
+      "firstPartStartMatchesEnd": false,
+      "sharedEdges": 202,
+      "caiEdges": 202,
+      "osmEdges": 202,
+      "distanceM": 7726,
+      "maxGapM": 256.4,
+      "explicitFootOrAccessRestriction": [],
+      "manifestIdCollision": false
+    },
+    {
+      "osmId": 7363757,
+      "caiId": 17544,
+      "osmSha256": "99105e28c184b422e3e35f20c102e03f9249a5411d58f206bc30da5ca4c9ebd5",
+      "sda": 4,
+      "ref": "670",
+      "start": "Area archeologica di Carsulae",
+      "end": "Fontana della Mandola",
+      "grade": "E",
+      "availability": null,
+      "distinctMembers": true,
+      "otherMembers": [],
+      "roles": [
+        ""
+      ],
+      "simpleConnectedChain": true,
+      "sameEnds": true,
+      "osmEndNodes": [
+        906889961,
+        937161625
+      ],
+      "firstPartStartMatchesEnd": false,
+      "sharedEdges": 979,
+      "caiEdges": 1009,
+      "osmEdges": 1015,
+      "distanceM": 17062,
+      "maxGapM": 118.9,
+      "explicitFootOrAccessRestriction": [],
+      "manifestIdCollision": false
+    },
+    {
+      "osmId": 7587722,
+      "caiId": 9569,
+      "osmSha256": "96b7c637214c8afc97fb6ac1aeffacf758c99499f620de035abf9e121a8ec04f",
+      "sda": 4,
+      "ref": "111",
+      "start": "Airole",
+      "end": "Fanghetto",
+      "grade": "T",
+      "availability": "percorribile",
+      "distinctMembers": true,
+      "otherMembers": [],
+      "roles": [
+        ""
+      ],
+      "simpleConnectedChain": true,
+      "sameEnds": true,
+      "osmEndNodes": [
+        8423724316,
+        2104845145
+      ],
+      "firstPartStartMatchesEnd": false,
+      "sharedEdges": 293,
+      "caiEdges": 300,
+      "osmEdges": 303,
+      "distanceM": 3822,
+      "maxGapM": 74.3,
+      "explicitFootOrAccessRestriction": [],
+      "manifestIdCollision": false
+    },
+    {
+      "osmId": 9334886,
+      "caiId": 11816,
+      "osmSha256": "6c2a5acbf3a531392fe1e7abab6d4cf26114486753ef041ab3fad4b4e3266eeb",
+      "sda": 4,
+      "ref": "A001",
+      "start": "Crevoladossola Chiesa",
+      "end": "Vogogna Chiesa",
+      "grade": "E",
+      "availability": "percorribile",
+      "distinctMembers": true,
+      "otherMembers": [
+        "node",
+        "node"
+      ],
+      "roles": [
+        ""
+      ],
+      "simpleConnectedChain": true,
+      "sameEnds": true,
+      "osmEndNodes": [
+        1124186113,
+        2517605713
+      ],
+      "firstPartStartMatchesEnd": false,
+      "sharedEdges": 1889,
+      "caiEdges": 1943,
+      "osmEdges": 1949,
+      "distanceM": 24246,
+      "maxGapM": 214.9,
+      "explicitFootOrAccessRestriction": [
+        914932187,
+        1189795257,
+        849499820
+      ],
+      "manifestIdCollision": false
+    },
+    {
+      "osmId": 11997967,
+      "caiId": 6177,
+      "osmSha256": "620b148f2b665fcff8999a9b0a8d55b5e120a17032a9b28877a8621951c8e846",
+      "sda": 4,
+      "ref": "802",
+      "start": "Ragusa Ibla",
+      "end": "Chiaramonte Gulfi",
+      "grade": "E",
+      "availability": null,
+      "distinctMembers": true,
+      "otherMembers": [],
+      "roles": [
+        ""
+      ],
+      "simpleConnectedChain": true,
+      "sameEnds": true,
+      "osmEndNodes": [
+        854326375,
+        4691425831
+      ],
+      "firstPartStartMatchesEnd": false,
+      "sharedEdges": 1092,
+      "caiEdges": 1115,
+      "osmEdges": 1119,
+      "distanceM": 24148,
+      "maxGapM": 211.4,
+      "explicitFootOrAccessRestriction": [],
+      "manifestIdCollision": false
+    },
+    {
+      "osmId": 12207735,
+      "caiId": 9608,
+      "osmSha256": "f8a0c5608ad57546fd0ed2d7fd4cbaaffcc37bcff389ebd9defa256a6f77004b",
+      "sda": 4,
+      "ref": "307",
+      "start": "Percile",
+      "end": "Laghetti di Percile",
+      "grade": "T",
+      "availability": "percorribile",
+      "distinctMembers": true,
+      "otherMembers": [],
+      "roles": [
+        ""
+      ],
+      "simpleConnectedChain": true,
+      "sameEnds": true,
+      "osmEndNodes": [
+        1133891763,
+        795824805
+      ],
+      "firstPartStartMatchesEnd": false,
+      "sharedEdges": 412,
+      "caiEdges": 414,
+      "osmEdges": 413,
+      "distanceM": 5406,
+      "maxGapM": 45.1,
+      "explicitFootOrAccessRestriction": [],
+      "manifestIdCollision": false
+    },
+    {
+      "osmId": 12221512,
+      "caiId": 4821,
+      "osmSha256": "368220808835ac061a1211a1afa4ca632be7597b03d133d28815fab3d35acd32",
+      "sda": 4,
+      "ref": "SSP1",
+      "start": "Reggio Emilia",
+      "end": "Scandiano (Ventoso)",
+      "grade": "E",
+      "availability": "percorribile",
+      "distinctMembers": true,
+      "otherMembers": [],
+      "roles": [
+        ""
+      ],
+      "simpleConnectedChain": true,
+      "sameEnds": true,
+      "osmEndNodes": [
+        12180680717,
+        476362232
+      ],
+      "firstPartStartMatchesEnd": false,
+      "sharedEdges": 935,
+      "caiEdges": 1051,
+      "osmEdges": 1063,
+      "distanceM": 22278,
+      "maxGapM": 252.9,
+      "explicitFootOrAccessRestriction": [
+        696439479,
+        696439478
+      ],
+      "manifestIdCollision": false
+    },
+    {
+      "osmId": 12454228,
+      "caiId": 21659,
+      "osmSha256": "571f50f6fe6e3fe428905db242297edf068d5b25c85347d90cc63b1be48d4913",
+      "sda": 4,
+      "ref": "134B",
+      "start": "Bassano in Teverina",
+      "end": "percorso n.103",
+      "grade": "E",
+      "availability": "percorribile",
+      "distinctMembers": true,
+      "otherMembers": [],
+      "roles": [
+        ""
+      ],
+      "simpleConnectedChain": true,
+      "sameEnds": true,
+      "osmEndNodes": [
+        955173563,
+        957283217
+      ],
+      "firstPartStartMatchesEnd": false,
+      "sharedEdges": 84,
+      "caiEdges": 86,
+      "osmEdges": 86,
+      "distanceM": 5532,
+      "maxGapM": 368.1,
+      "explicitFootOrAccessRestriction": [],
+      "manifestIdCollision": false
+    },
+    {
+      "osmId": 14737023,
+      "caiId": 11388,
+      "osmSha256": "f8476c719c12dc0ca2ad268f85c5e8e5965396be4db8995bdaf2e65db2f82a85",
+      "sda": 4,
+      "ref": "685D",
+      "start": "Contrada Cisternola",
+      "end": "Portella Anzini",
+      "grade": "T",
+      "availability": null,
+      "distinctMembers": true,
+      "otherMembers": [],
+      "roles": [
+        ""
+      ],
+      "simpleConnectedChain": true,
+      "sameEnds": true,
+      "osmEndNodes": [
+        3993614921,
+        309142207
+      ],
+      "firstPartStartMatchesEnd": false,
+      "sharedEdges": 146,
+      "caiEdges": 159,
+      "osmEdges": 155,
+      "distanceM": 1805,
+      "maxGapM": 49.4,
+      "explicitFootOrAccessRestriction": [],
+      "manifestIdCollision": false
+    },
+    {
+      "osmId": 17913385,
+      "caiId": 4133,
+      "osmSha256": "3a09f81202139c0a3cedae00f012eff50b81a9eb68c1ab26635bd41d233649ba",
+      "sda": 4,
+      "ref": "664",
+      "start": "Fardella",
+      "end": "Chiaromonte",
+      "grade": "E",
+      "availability": null,
+      "distinctMembers": true,
+      "otherMembers": [],
+      "roles": [
+        ""
+      ],
+      "simpleConnectedChain": true,
+      "sameEnds": true,
+      "osmEndNodes": [
+        9452149775,
+        3902661027
+      ],
+      "firstPartStartMatchesEnd": false,
+      "sharedEdges": 204,
+      "caiEdges": 211,
+      "osmEdges": 210,
+      "distanceM": 4267,
+      "maxGapM": 164.2,
+      "explicitFootOrAccessRestriction": [],
+      "manifestIdCollision": false
+    },
+    {
+      "osmId": 21167134,
+      "caiId": 31101,
+      "osmSha256": "63bf22ac83faa4522c5d8bb782033f66e5e1fcb93843b83fd9dc08c15fef60a3",
+      "sda": 4,
+      "ref": "823",
+      "start": "La Sbarra",
+      "end": "Pozzacone",
+      "grade": "E",
+      "availability": null,
+      "distinctMembers": true,
+      "otherMembers": [],
+      "roles": [
+        ""
+      ],
+      "simpleConnectedChain": true,
+      "sameEnds": true,
+      "osmEndNodes": [
+        1360575606,
+        5943395926
+      ],
+      "firstPartStartMatchesEnd": true,
+      "sharedEdges": 255,
+      "caiEdges": 255,
+      "osmEdges": 255,
+      "distanceM": 3346,
+      "maxGapM": 60.1,
+      "explicitFootOrAccessRestriction": [],
+      "manifestIdCollision": false
+    }
+  ],
+  "shortlistGeometryOnly": [
+    7363757,
+    7587722,
+    12207735,
+    14737023,
+    17913385,
+    21167134
+  ],
+  "strongReserve": {
+    "id": 12207735,
+    "ref": "307",
+    "sourceGrade": "T",
+    "parkGrade": "T",
+    "caiId": 9608,
+    "sourceLength": 5.4,
+    "startDiffM": 9.7,
+    "endDiffM": 0.0,
+    "parkToCAIVertex95M": 4.2,
+    "caiToParkVertex95M": 7.8,
+    "parkPointCount": 376,
+    "caiPointCount": 424,
+    "parkUrl": "https://www.parchilazio.it/montilucretili-schede-17907-307_percile_laghetti_di_percile",
+    "comparedLive": 334,
+    "comparedDraft": 400,
+    "sourceFiles": [
+      "routes-tiles/it_42_12_850.json",
+      "routes-tiles/it_42_12_900.json",
+      "routes-tiles/it_42_12_901.json",
+      "routes-tiles/it_42_12_902.json",
+      "routes-tiles/it_42_12_903.json"
+    ],
+    "strictNearDuplicateCandidates": [],
+    "status": "Documented start, same code and grade, closely aligned official KML, no near-duplicate flagged. Verify again against the eventual subset; not added or certified open."
+  }
+}

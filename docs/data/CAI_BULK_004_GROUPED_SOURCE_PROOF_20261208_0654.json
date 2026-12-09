@@ -1,0 +1,826 @@
+{
+  "scope": "Review evidence only; not a release manifest, opening declaration, or new route payload. Retains CAI source geometry without inferred metrics.",
+  "main": "44cd60f7754f26c6007546329f94e8d7a6b0ef7c",
+  "draft": "99b077075b8ead1e70ffa602be441d9adcb022ef",
+  "publicManifestEntries": 19778,
+  "preflight": {
+    "scope": "proof-only, never output route data, deploy or approve",
+    "fixturePassed": 4,
+    "total": 5,
+    "rows": [
+      {
+        "osmId": 12596304,
+        "title": "Sentiero CAI 360 · Casperia–Valle Ferrara",
+        "startNode": 441103090,
+        "disposition": "fixture_pass",
+        "caiId": 15035,
+        "sda": 4,
+        "grade": "E",
+        "rawRef": "360",
+        "points": 676,
+        "distanceM": 10600,
+        "reportedKm": 10.6,
+        "maxGapM": 100.1,
+        "first": [
+          12.6772291,
+          42.341583
+        ],
+        "last": [
+          12.7279515,
+          42.3652052
+        ],
+        "originalUndirectedEdgesSha256": "8884db594cc4bc8a49b962e56135eea1724a32343ebf567c20844f1de027f6d4",
+        "elevationPublished": false
+      },
+      {
+        "osmId": 12697441,
+        "title": "Sentiero CAI 411 · Dalle Picate per Arnocampo alla Serra Ripollata",
+        "startNode": 1806176106,
+        "disposition": "fixture_pass",
+        "caiId": 21536,
+        "sda": 4,
+        "grade": "E",
+        "rawRef": "411",
+        "points": 498,
+        "distanceM": 5319,
+        "reportedKm": 5.3,
+        "maxGapM": 95.7,
+        "first": [
+          16.6228806,
+          39.332525
+        ],
+        "last": [
+          16.5892092,
+          39.361877
+        ],
+        "originalUndirectedEdgesSha256": "2e6933faae1c2e53e26f00f7d363e50d4422695183aac82cfc67d2433adb235c",
+        "elevationPublished": false
+      },
+      {
+        "osmId": 8126182,
+        "title": "Sentiero CAI 113 · Ghorio di Roghudi–Samo (Previtaria)",
+        "startNode": 408448906,
+        "disposition": "fixture_pass",
+        "caiId": 20972,
+        "sda": 4,
+        "grade": "E",
+        "rawRef": "113",
+        "points": 801,
+        "distanceM": 18152,
+        "reportedKm": 18.2,
+        "maxGapM": 179.9,
+        "first": [
+          15.9221681,
+          38.0535811
+        ],
+        "last": [
+          16.0072143,
+          38.090127
+        ],
+        "originalUndirectedEdgesSha256": "ca3f878a03c08fcec6558f47ab0f0cbd88ae83dea1ca18b544bc4f801b4cc2a3",
+        "elevationPublished": false
+      },
+      {
+        "osmId": 13123919,
+        "title": "Sentiero CAI 176 · Stazione di Taormina-Giardini–Gallodoro",
+        "startNode": 7039268141,
+        "disposition": "fixture_pass",
+        "caiId": 9201,
+        "sda": 4,
+        "grade": "T",
+        "rawRef": "176",
+        "points": 1258,
+        "distanceM": 14135,
+        "reportedKm": 14.1,
+        "maxGapM": 78.3,
+        "first": [
+          15.2824532,
+          37.8456657
+        ],
+        "last": [
+          15.292874,
+          37.9007304
+        ],
+        "originalUndirectedEdgesSha256": "54f0176380c5fa456593d07057d0c9d67ee10a1f96cd8e6d8feba3af01e2f0a8",
+        "elevationPublished": false
+      },
+      {
+        "osmId": 15053823,
+        "title": "Sentiero CAI 514 · Roccacerro–Innesto per Marsia",
+        "startNode": 13482295012,
+        "disposition": "fail",
+        "caiId": 14819,
+        "sda": 4,
+        "grade": "EE",
+        "rawRef": "514",
+        "reason": "not a simple chain"
+      }
+    ]
+  },
+  "rows": {
+    "15035": {
+      "osmId": 12596304,
+      "sha256": "bf6f1f23ef442a5e717516593b8d534e3bf4c21e90c774df909b087e720a7bc8",
+      "sda": 4,
+      "ref": "360",
+      "lengthKm": 10.6,
+      "from": "Bivio per Casperia SP 48 di Finocchieto (Allaccio con 355)",
+      "to": "Valle Ferrara (Allaccio con 359)",
+      "status": "sconosciuto",
+      "reportedAltitudes": [
+        983,
+        377
+      ],
+      "sourceAndSnapshotEdgeCounts": [
+        675,
+        675
+      ],
+      "currentExactEdges": 675,
+      "sourceShapeIdentical": true,
+      "snapshotEnds": [
+        [
+          12.6772291,
+          42.341583
+        ],
+        [
+          12.7279515,
+          42.3652052
+        ]
+      ],
+      "ends": [
+        {
+          "node": 441103090,
+          "xy": [
+            12.6772291,
+            42.341583
+          ],
+          "distanceToEachChainEndM": [
+            0.0,
+            4926.66
+          ],
+          "nodeTags": {},
+          "ways": [
+            {
+              "id": 37629154,
+              "highway": "secondary",
+              "name": "S.P. di Finocchieto",
+              "ref": "SP48"
+            },
+            {
+              "id": 901580512,
+              "highway": "track"
+            },
+            {
+              "id": 903192689,
+              "highway": "secondary",
+              "name": "S.P. di Finocchieto",
+              "ref": "SP48"
+            },
+            {
+              "id": 931922537,
+              "highway": "track"
+            }
+          ]
+        },
+        {
+          "node": 441102889,
+          "xy": [
+            12.7279515,
+            42.3652052
+          ],
+          "distanceToEachChainEndM": [
+            4926.66,
+            0.0
+          ],
+          "nodeTags": {},
+          "ways": [
+            {
+              "id": 37629153,
+              "highway": "track"
+            },
+            {
+              "id": 922299624,
+              "highway": "track"
+            },
+            {
+              "id": 924543463,
+              "highway": "track"
+            },
+            {
+              "id": 1367387583
+            }
+          ]
+        }
+      ],
+      "osmCurrentShape": {
+        "sha256": "dd5a49be47e948be0e9c5e737dce956a72b08a80060a7d416ee821444a192c72",
+        "toCai": {
+          "p95M": 2.52,
+          "maxM": 10.37
+        },
+        "caiToOsm": {
+          "p95M": 0.77,
+          "maxM": 6.82
+        },
+        "distanceM": 10610,
+        "wayNames": []
+      },
+      "idAlreadyVisible": false,
+      "duplicateScreen": {
+        "liveCompared": 334,
+        "draftCompared": 400,
+        "hits": []
+      },
+      "caiUrl": "https://osm2cai.cai.it/api/v2/hiking-route/15035",
+      "additionalSourceUrl": "https://cailazio.org/wp-content/uploads/2019/06/Riepilogo-generale-pubblicazione-AREE.pdf#page=27",
+      "editorialDisposition": "reserve",
+      "finding": "CAI Lazio identifies SP48 to Valle Ferrara and 10.5 km. Exact public-road endpoint. Geometry kept as CAI, using verified direction and excluding reversed historic altimetry and timing."
+    },
+    "21536": {
+      "osmId": 12697441,
+      "sha256": "8a6fe15e2f75087f1c72a43e272d9e6f21d4ee098ddc4ad5588a04a6ab18e092",
+      "sda": 4,
+      "ref": "411",
+      "lengthKm": 5.3,
+      "from": "Serra Ripollata",
+      "to": "alle Picate (SP 207)",
+      "status": "sconosciuto",
+      "reportedAltitudes": [
+        1670,
+        1255
+      ],
+      "sourceAndSnapshotEdgeCounts": [
+        497,
+        497
+      ],
+      "currentExactEdges": 497,
+      "sourceShapeIdentical": true,
+      "snapshotEnds": [
+        [
+          16.5892092,
+          39.361877
+        ],
+        [
+          16.6228806,
+          39.332525
+        ]
+      ],
+      "ends": [
+        {
+          "node": 1806176106,
+          "xy": [
+            16.6228806,
+            39.332525
+          ],
+          "distanceToEachChainEndM": [
+            4362.98,
+            0.0
+          ],
+          "nodeTags": {},
+          "ways": [
+            {
+              "id": 834252731,
+              "highway": "tertiary",
+              "name": "Strada Provinciale 207 Germano-Croce di Magara",
+              "ref": "SP207"
+            },
+            {
+              "id": 941607912,
+              "highway": "path"
+            }
+          ]
+        },
+        {
+          "node": 3215556853,
+          "xy": [
+            16.5892092,
+            39.361877
+          ],
+          "distanceToEachChainEndM": [
+            0.0,
+            4362.98
+          ],
+          "nodeTags": {},
+          "ways": [
+            {
+              "id": 169393630,
+              "highway": "track"
+            },
+            {
+              "id": 941607911,
+              "highway": "track"
+            }
+          ]
+        }
+      ],
+      "osmCurrentShape": {
+        "sha256": "5c24a912d6eea87ccf822aefb6c45a58488242df3aaf694d616845683d77292e",
+        "toCai": {
+          "p95M": 0.0,
+          "maxM": 13.45
+        },
+        "caiToOsm": {
+          "p95M": 0.0,
+          "maxM": 15.2
+        },
+        "distanceM": 5310,
+        "wayNames": []
+      },
+      "idAlreadyVisible": false,
+      "duplicateScreen": {
+        "liveCompared": 118,
+        "draftCompared": 400,
+        "hits": [
+          {
+            "slug": "osm-hiking-12721676",
+            "distanceM": 0.0,
+            "scope": "live"
+          }
+        ]
+      },
+      "parkGpx": {
+        "archiveSha256": "e1d0adb11331773a09d655cb009c0f85b6c1d2d7cde682598a0a2297ca89e3f7",
+        "vertices": 311,
+        "distanceM": 5324.8,
+        "parkVsCai": {
+          "p95M": 20.56,
+          "maxM": 32.43
+        },
+        "caiVsPark": {
+          "p95M": 23.82,
+          "maxM": 34.67
+        },
+        "parkEndpointToCaiM": [
+          [
+            18.76,
+            4372.57
+          ],
+          [
+            4362.83,
+            2.36
+          ]
+        ]
+      },
+      "publicGeometryDuplicate": {
+        "slug": "osm-hiking-12721676",
+        "name": "Sentiero di Arnocampo · 411",
+        "distanceM": 5319,
+        "sameEdges": true,
+        "stageVsLive": {
+          "p95M": 0.0,
+          "maxM": 0.0
+        },
+        "liveVsStage": {
+          "p95M": 0.0,
+          "maxM": 0.0
+        }
+      },
+      "parkGpxUrl": "https://archivio.parcosila.it/images/sentieri/gpx/411.zip",
+      "caiUrl": "https://osm2cai.cai.it/api/v2/hiking-route/21536",
+      "additionalSourceUrl": "https://parcosila.it/wp-content/uploads/sentieri/pdf/27_411.pdf#page=1",
+      "editorialDisposition": "already_live_other_id",
+      "finding": "Equal undirected XY edges to public Arnocampo 411. Use only as identity reconciliation; no new entry. Park GPS for comparison only."
+    },
+    "20972": {
+      "osmId": 8126182,
+      "sha256": "f3ceded1397d81445bfb38f64c7c7b3817c83088035829146207f34a0e51a03e",
+      "sda": 4,
+      "ref": "113",
+      "lengthKm": 18.2,
+      "from": "Ghorio di Roghudi,   prossimità cimitero di Ghorio di Roghudi",
+      "to": "Comune di Samo, località Previtaria",
+      "status": "sconosciuto",
+      "reportedAltitudes": [
+        701,
+        970
+      ],
+      "sourceAndSnapshotEdgeCounts": [
+        800,
+        800
+      ],
+      "currentExactEdges": 800,
+      "sourceShapeIdentical": true,
+      "snapshotEnds": [
+        [
+          15.9221681,
+          38.0535811
+        ],
+        [
+          16.0072143,
+          38.090127
+        ]
+      ],
+      "ends": [
+        {
+          "node": 408448906,
+          "xy": [
+            15.9221681,
+            38.0535811
+          ],
+          "distanceToEachChainEndM": [
+            0.0,
+            8481.58
+          ],
+          "nodeTags": {},
+          "ways": [
+            {
+              "id": 570790240,
+              "highway": "residential"
+            },
+            {
+              "id": 932522354,
+              "highway": "tertiary"
+            }
+          ]
+        },
+        {
+          "node": 408470821,
+          "xy": [
+            16.0072143,
+            38.090127
+          ],
+          "distanceToEachChainEndM": [
+            8481.58,
+            0.0
+          ],
+          "nodeTags": {},
+          "ways": [
+            {
+              "id": 164898680,
+              "highway": "track"
+            },
+            {
+              "id": 570920357,
+              "highway": "unclassified"
+            }
+          ]
+        }
+      ],
+      "osmCurrentShape": {
+        "sha256": "82e0d7985362ffcc402c0475810ff0f9e15a44372cb2ccf8006e4ab5fbb964ff",
+        "toCai": {
+          "p95M": 0.0,
+          "maxM": 0.01
+        },
+        "caiToOsm": {
+          "p95M": 0.0,
+          "maxM": 0.38
+        },
+        "distanceM": 18152,
+        "wayNames": []
+      },
+      "idAlreadyVisible": false,
+      "duplicateScreen": {
+        "liveCompared": 113,
+        "draftCompared": 400,
+        "hits": []
+      },
+      "parkMiddleOnly": "https://www.parconazionaleaspromonte.it/pagina.php?id=115",
+      "caiUrl": "https://osm2cai.cai.it/api/v2/hiking-route/20972",
+      "additionalSourceUrl": "https://www.caicatanzaro.it/wordpress/wp-content/uploads/2022/12/Catasto-Sentiero-Settore-1.pdf#page=1",
+      "editorialDisposition": "reserve",
+      "finding": "Road connection at Ghorio, 18.140 km in earlier CAI inventory vs 18.152 km calculated. Historic end label Casello di Varì not assumed synonymous with Previtaria: use current validated CAI title. Parco identifies 113 in Africo but not whole current line or access status."
+    },
+    "9201": {
+      "osmId": 13123919,
+      "sha256": "1a88a9edeb99dbb6038f07895f003dc57c73479f70262f10cc0c16014edc1998",
+      "sda": 4,
+      "ref": "176",
+      "lengthKm": 14.1,
+      "from": "Taormina Stazione FF.SS.",
+      "to": "Gallodoro",
+      "status": "sconosciuto",
+      "reportedAltitudes": [
+        400,
+        38
+      ],
+      "sourceAndSnapshotEdgeCounts": [
+        1257,
+        1257
+      ],
+      "currentExactEdges": 1257,
+      "sourceShapeIdentical": true,
+      "snapshotEnds": [
+        [
+          15.2824532,
+          37.8456657
+        ],
+        [
+          15.292874,
+          37.9007304
+        ]
+      ],
+      "ends": [
+        {
+          "node": 7039268141,
+          "xy": [
+            15.2824532,
+            37.8456657
+          ],
+          "distanceToEachChainEndM": [
+            0.0,
+            6190.86
+          ],
+          "nodeTags": {},
+          "ways": [
+            {
+              "id": 753390805,
+              "highway": "footway"
+            },
+            {
+              "id": 917545949,
+              "highway": "primary",
+              "name": "Via Nazionale",
+              "ref": "SS114"
+            },
+            {
+              "id": 917545950,
+              "highway": "primary",
+              "name": "Via Nazionale",
+              "ref": "SS114",
+              "sidewalk": "both"
+            }
+          ]
+        },
+        {
+          "node": 1237367078,
+          "xy": [
+            15.292874,
+            37.9007304
+          ],
+          "distanceToEachChainEndM": [
+            6190.86,
+            0.0
+          ],
+          "nodeTags": {},
+          "ways": [
+            {
+              "id": 107710966,
+              "highway": "residential"
+            },
+            {
+              "id": 472237500,
+              "highway": "tertiary",
+              "name": "Viale Europa",
+              "ref": "SP13"
+            },
+            {
+              "id": 520614908,
+              "highway": "tertiary",
+              "name": "Via San Nicola"
+            }
+          ]
+        }
+      ],
+      "osmCurrentShape": {
+        "sha256": "f6e3cf49c5efd451af213b61a9bc2727101edc8bca345c0d4ac7964f902c3728",
+        "toCai": {
+          "p95M": 0.0,
+          "maxM": 5.87
+        },
+        "caiToOsm": {
+          "p95M": 0.0,
+          "maxM": 6.08
+        },
+        "distanceM": 14147,
+        "wayNames": [
+          {
+            "id": 39629826,
+            "name": "Via Porta di Mola"
+          },
+          {
+            "id": 42201500,
+            "name": "Via Diodoro Siculo"
+          },
+          {
+            "id": 42221751,
+            "name": "Melia-Castelmola"
+          },
+          {
+            "id": 42403649,
+            "name": "Via Roma"
+          },
+          {
+            "id": 42945201,
+            "name": "Via Annunziata"
+          },
+          {
+            "id": 160681864,
+            "name": "Via Pietro Rizzo"
+          },
+          {
+            "id": 404951278,
+            "name": "Via Apollo Arcageta"
+          },
+          {
+            "id": 406926850,
+            "name": "Via Paternò di Biscari"
+          },
+          {
+            "id": 485318605,
+            "name": "Via Porta di Mola"
+          },
+          {
+            "id": 485363729,
+            "name": "Via Alcide De Gasperi"
+          },
+          {
+            "id": 917525881,
+            "name": "Via Alcide De Gasperi"
+          },
+          {
+            "id": 917525882,
+            "name": "Via Circonvallazione Sud"
+          },
+          {
+            "id": 917525885,
+            "name": "Via dei Saraceni"
+          },
+          {
+            "id": 917525886,
+            "name": "Piazza Johann Wolfgang Goethe"
+          },
+          {
+            "id": 917525888,
+            "name": "Via Wilhelm von Glöden"
+          },
+          {
+            "id": 917525889,
+            "name": "Via Paternò di Biscari"
+          },
+          {
+            "id": 917545950,
+            "name": "Via Nazionale"
+          },
+          {
+            "id": 917545959,
+            "name": "Piazza Sant'Antonio"
+          },
+          {
+            "id": 917545962,
+            "name": "Via Roma"
+          },
+          {
+            "id": 926270564,
+            "name": "Strada Provinciale 11 di Mongiuffi"
+          },
+          {
+            "id": 965135239,
+            "name": "Via Porta di Mola"
+          },
+          {
+            "id": 967667692,
+            "name": "Strada Provinciale 11 di Mongiuffi"
+          },
+          {
+            "id": 1508238800,
+            "name": "Via Porta di Mola"
+          }
+        ]
+      },
+      "idAlreadyVisible": false,
+      "duplicateScreen": {
+        "liveCompared": 30,
+        "draftCompared": 400,
+        "hits": []
+      },
+      "hazardEvidence": {
+        "osmWay": 917545954,
+        "tag": "landslide",
+        "pathName": "Sentiero Madonna delle Grazie",
+        "version": 13,
+        "updatedAt": "2026-10-12T13:13:36Z",
+        "historyUrl": "https://www.openstreetmap.org/way/917545954/history",
+        "supportingReport": "https://messina.lasicilia.it/news/cronaca/3076245/via-madonna-delle-grazie-si-punta-alla-riapertura.html",
+        "openingConfirmed": false
+      },
+      "caiUrl": "https://osm2cai.cai.it/api/v2/hiking-route/9201",
+      "additionalSourceUrl": "https://www.rfi.it/it/stazioni/taormina-giardini.html",
+      "editorialDisposition": "held_specific_hazard",
+      "finding": "RFI and CAI identify departure and endpoint but the exact current OSM relation uses stairs on Sentiero Madonna delle Grazie with landslide damage, so do not treat as passable start-to-end. Not inferred from separate Via Garipoli notices."
+    },
+    "14819": {
+      "osmId": 15053823,
+      "sha256": "f40f4671ed715727263637c6b20fa4d0dbdd5a5dabd8b838da4b3e8d708333d1",
+      "sda": 4,
+      "ref": "514",
+      "lengthKm": 4.4,
+      "from": "SR5 Roccacerro",
+      "to": "Innesto sent. 517 (Marsia)",
+      "status": "percorribile",
+      "reportedAltitudes": [
+        1107,
+        1534
+      ],
+      "sourceAndSnapshotEdgeCounts": [
+        235,
+        235
+      ],
+      "currentExactEdges": 235,
+      "sourceShapeIdentical": true,
+      "snapshotEnds": [
+        [
+          13.195661,
+          42.0482878
+        ],
+        [
+          13.2122419,
+          42.0596117
+        ]
+      ],
+      "ends": [
+        {
+          "node": 13482295012,
+          "xy": [
+            13.2118652,
+            42.0596935
+          ],
+          "distanceToEachChainEndM": [
+            1843.48,
+            32.4
+          ],
+          "nodeTags": {},
+          "ways": [
+            {
+              "id": 1125247344,
+              "highway": "path"
+            },
+            {
+              "id": 1219340832,
+              "highway": "primary",
+              "name": "Strada Regionale 5 Via Tiburtina Valeria",
+              "ref": "SR5"
+            }
+          ]
+        },
+        {
+          "node": 9856076800,
+          "xy": [
+            13.195661,
+            42.0482878
+          ],
+          "distanceToEachChainEndM": [
+            0.0,
+            1860.0
+          ],
+          "nodeTags": {},
+          "ways": [
+            {
+              "id": 1125247342,
+              "highway": "path"
+            },
+            {
+              "id": 1203510283,
+              "highway": "path"
+            },
+            {
+              "id": 1203510284,
+              "highway": "path"
+            },
+            {
+              "id": 1535219701,
+              "highway": "path"
+            }
+          ]
+        }
+      ],
+      "osmCurrentShape": {
+        "sha256": "44b80e6723382d70afc2c1eb17ee3840c31a5b77a299c097b0eb46c946e307bc",
+        "toCai": {
+          "p95M": 1.92,
+          "maxM": 16.53
+        },
+        "caiToOsm": {
+          "p95M": 0.0,
+          "maxM": 28.85
+        },
+        "distanceM": 4384,
+        "wayNames": [
+          {
+            "id": 1125247339,
+            "name": "Via Farenoidi"
+          }
+        ]
+      },
+      "idAlreadyVisible": false,
+      "duplicateScreen": {
+        "liveCompared": 226,
+        "draftCompared": 400,
+        "hits": []
+      },
+      "caiUrl": "https://osm2cai.cai.it/api/v2/hiking-route/14819",
+      "additionalSourceUrl": "https://abruzzoturismo.it/sites/default/files/documenti-brochure/Montagna_Estate_Rifugi_Bivacchi.pdf#page=41",
+      "editorialDisposition": "held_inexact_access",
+      "finding": "Closest recent on-road node is 32.4 m from the CAI chain end. Historical regional listing corroborates character but not geometry. Do not invent a connecting segment."
+    }
+  },
+  "reserveIds": [
+    12596304,
+    8126182
+  ],
+  "documentedReservesOverall": 13,
+  "upperBounds": {
+    "all7AmbiguitiesClear": 389,
+    "keepAll7Aside": 382
+  }
+}

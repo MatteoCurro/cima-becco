@@ -1,0 +1,675 @@
+{
+  "scope": "isolated source comparison, not approval/opening",
+  "liveTotal": 19738,
+  "rows": [
+    {
+      "osmId": 7297522,
+      "caiId": 3808,
+      "osmSha256": "8a066cb0ffca53d1074fef303eb35c04e9adb95ad4053941d57feeec2a9f45e1",
+      "sda": 4,
+      "ref": "781",
+      "start": "Chiesa Santa Maria",
+      "end": "Leustra",
+      "grade": "E",
+      "availability": null,
+      "distinctMembers": true,
+      "otherMembers": [],
+      "roles": [
+        ""
+      ],
+      "simpleConnectedChain": true,
+      "sameEnds": true,
+      "osmEndNodes": [
+        1722158342,
+        1776441113
+      ],
+      "firstPartStartMatchesEnd": false,
+      "sharedEdges": 485,
+      "caiEdges": 485,
+      "osmEdges": 485,
+      "distanceM": 15654,
+      "maxGapM": 263.2,
+      "explicitFootOrAccessRestriction": [],
+      "manifestIdCollision": false
+    },
+    {
+      "osmId": 11098360,
+      "caiId": 4156,
+      "osmSha256": "7a7a54151d33a124a90b65d3b9881665e030b16c4fc17007abc8db60209b3ce1",
+      "sda": 4,
+      "ref": "344",
+      "start": "Collegiove",
+      "end": "M.te Cervia",
+      "grade": "E",
+      "availability": null,
+      "distinctMembers": true,
+      "otherMembers": [],
+      "roles": [
+        ""
+      ],
+      "simpleConnectedChain": true,
+      "sameEnds": false,
+      "osmEndNodes": [
+        2129800285,
+        4865955679
+      ],
+      "firstPartStartMatchesEnd": false,
+      "sharedEdges": 280,
+      "caiEdges": 418,
+      "osmEdges": 370,
+      "distanceM": 4480,
+      "maxGapM": 64.6,
+      "explicitFootOrAccessRestriction": [],
+      "manifestIdCollision": false
+    },
+    {
+      "osmId": 12207851,
+      "caiId": 14547,
+      "osmSha256": "959996049d8619c0b826cee5cbd93868cf3d4b9499023c0e5a2fd34c31124829",
+      "sda": 4,
+      "ref": "506",
+      "start": "Castelmonte",
+      "end": "Monteleone di Spoleto",
+      "grade": "E",
+      "availability": "percorribile",
+      "distinctMembers": true,
+      "otherMembers": [],
+      "roles": [
+        ""
+      ],
+      "simpleConnectedChain": true,
+      "sameEnds": true,
+      "osmEndNodes": [
+        1963229634,
+        257054303
+      ],
+      "firstPartStartMatchesEnd": false,
+      "sharedEdges": 856,
+      "caiEdges": 876,
+      "osmEdges": 891,
+      "distanceM": 24509,
+      "maxGapM": 265.3,
+      "explicitFootOrAccessRestriction": [],
+      "manifestIdCollision": false
+    },
+    {
+      "osmId": 12362639,
+      "caiId": 2173,
+      "osmSha256": "678e95a7e10ee43763ad540e41f3a84387a9b71ba1a3b0071f50ca9e23cacfa3",
+      "sda": 4,
+      "ref": "611",
+      "start": "Custonaci",
+      "end": "Buseto Palizzolo",
+      "grade": "T",
+      "availability": null,
+      "distinctMembers": true,
+      "otherMembers": [],
+      "roles": [
+        ""
+      ],
+      "simpleConnectedChain": true,
+      "sameEnds": true,
+      "osmEndNodes": [
+        1291667474,
+        417596405
+      ],
+      "firstPartStartMatchesEnd": false,
+      "sharedEdges": 373,
+      "caiEdges": 405,
+      "osmEdges": 397,
+      "distanceM": 10626,
+      "maxGapM": 226.7,
+      "explicitFootOrAccessRestriction": [],
+      "manifestIdCollision": false
+    },
+    {
+      "osmId": 12451013,
+      "caiId": 20164,
+      "osmSha256": "d7dd298b4e036c64818898d7084fe0ad9ef82c61c4114a742b2c101b3f929042",
+      "sda": 4,
+      "ref": "358B",
+      "start": "Piè di Macchia",
+      "end": "Cima Monte",
+      "grade": "E",
+      "availability": "percorribile",
+      "distinctMembers": true,
+      "otherMembers": [],
+      "roles": [
+        ""
+      ],
+      "simpleConnectedChain": true,
+      "sameEnds": true,
+      "osmEndNodes": [
+        3228462208,
+        8373760797
+      ],
+      "firstPartStartMatchesEnd": false,
+      "sharedEdges": 62,
+      "caiEdges": 62,
+      "osmEdges": 62,
+      "distanceM": 957,
+      "maxGapM": 88.6,
+      "explicitFootOrAccessRestriction": [],
+      "manifestIdCollision": false
+    },
+    {
+      "osmId": 12675318,
+      "caiId": 17303,
+      "osmSha256": "c5dd3101c2fe829c6b275d894de9feed75e578af8bb4a6e3b40b4aca3255992a",
+      "sda": 4,
+      "ref": "339",
+      "start": "Bivio SP 22",
+      "end": "Calaro",
+      "grade": "E",
+      "availability": null,
+      "distinctMembers": true,
+      "otherMembers": [],
+      "roles": [
+        ""
+      ],
+      "simpleConnectedChain": true,
+      "sameEnds": true,
+      "osmEndNodes": [
+        892488657,
+        4790565499
+      ],
+      "firstPartStartMatchesEnd": false,
+      "sharedEdges": 175,
+      "caiEdges": 179,
+      "osmEdges": 181,
+      "distanceM": 6379,
+      "maxGapM": 169.1,
+      "explicitFootOrAccessRestriction": [],
+      "manifestIdCollision": false
+    },
+    {
+      "osmId": 12680078,
+      "caiId": 4146,
+      "osmSha256": "dac73601ab7f42b1ca9012112681248af6081492704d912582c410e00172f79e",
+      "sda": 4,
+      "ref": "304",
+      "start": "Villaggio Buturo",
+      "end": "Caporosa",
+      "grade": "EE",
+      "availability": null,
+      "distinctMembers": true,
+      "otherMembers": [],
+      "roles": [
+        ""
+      ],
+      "simpleConnectedChain": true,
+      "sameEnds": true,
+      "osmEndNodes": [
+        892488440,
+        1821735867
+      ],
+      "firstPartStartMatchesEnd": false,
+      "sharedEdges": 1074,
+      "caiEdges": 1148,
+      "osmEdges": 1162,
+      "distanceM": 28104,
+      "maxGapM": 124.5,
+      "explicitFootOrAccessRestriction": [],
+      "manifestIdCollision": false
+    },
+    {
+      "osmId": 12768433,
+      "caiId": 5307,
+      "osmSha256": "dac80257b2214fa478f04a862dcba5ed7a1781f109bbb183d953f55a80096a24",
+      "sda": 4,
+      "ref": "601E",
+      "start": "Piano di Novacco",
+      "end": "Morano Calabro (Piazza Croce)",
+      "grade": "E",
+      "availability": null,
+      "distinctMembers": true,
+      "otherMembers": [],
+      "roles": [
+        ""
+      ],
+      "simpleConnectedChain": true,
+      "sameEnds": false,
+      "osmEndNodes": [
+        863989295,
+        3899537889
+      ],
+      "firstPartStartMatchesEnd": false,
+      "sharedEdges": 525,
+      "caiEdges": 552,
+      "osmEdges": 577,
+      "distanceM": 13439,
+      "maxGapM": 222.1,
+      "explicitFootOrAccessRestriction": [],
+      "manifestIdCollision": false
+    },
+    {
+      "osmId": 13128804,
+      "caiId": 21017,
+      "osmSha256": "882a46b5a57971f6f47b69e8f1d3be138f3d88e06b4e729e5173dac782dfa1be",
+      "sda": 4,
+      "ref": "209B",
+      "start": "Strada Prima Porta",
+      "end": "Monte Quadraro",
+      "grade": "T",
+      "availability": null,
+      "distinctMembers": true,
+      "otherMembers": [],
+      "roles": [
+        ""
+      ],
+      "simpleConnectedChain": true,
+      "sameEnds": true,
+      "osmEndNodes": [
+        676618805,
+        4057992197
+      ],
+      "firstPartStartMatchesEnd": false,
+      "sharedEdges": 193,
+      "caiEdges": 193,
+      "osmEdges": 193,
+      "distanceM": 4871,
+      "maxGapM": 210.1,
+      "explicitFootOrAccessRestriction": [],
+      "manifestIdCollision": false
+    },
+    {
+      "osmId": 13310918,
+      "caiId": 16628,
+      "osmSha256": "8a8538db35d16ae6f9c4c85d9f9ca6dc4e30f17280fcdaf47cecd6858d78ac73",
+      "sda": 4,
+      "ref": "901B",
+      "start": "Laghetto Pisano",
+      "end": "Cancello Bosco Pisano",
+      "grade": "T",
+      "availability": null,
+      "distinctMembers": true,
+      "otherMembers": [],
+      "roles": [
+        ""
+      ],
+      "simpleConnectedChain": true,
+      "sameEnds": true,
+      "osmEndNodes": [
+        1984223106,
+        9162834825
+      ],
+      "firstPartStartMatchesEnd": true,
+      "sharedEdges": 49,
+      "caiEdges": 123,
+      "osmEdges": 141,
+      "distanceM": 5060,
+      "maxGapM": 182.5,
+      "explicitFootOrAccessRestriction": [],
+      "manifestIdCollision": false
+    },
+    {
+      "osmId": 13318102,
+      "caiId": 20821,
+      "osmSha256": "fba6361158dfbc65d0a8dda9d2604b4c79e2ad6f03df1d9feb17a8334070feb5",
+      "sda": 4,
+      "ref": "900B",
+      "start": "Bosco Santa Maria",
+      "end": "Posteggio Santa Maria",
+      "grade": "T",
+      "availability": null,
+      "distinctMembers": true,
+      "otherMembers": [],
+      "roles": [
+        ""
+      ],
+      "simpleConnectedChain": true,
+      "sameEnds": true,
+      "osmEndNodes": [
+        2985917342,
+        2985917076
+      ],
+      "firstPartStartMatchesEnd": true,
+      "sharedEdges": 60,
+      "caiEdges": 60,
+      "osmEdges": 60,
+      "distanceM": 978,
+      "maxGapM": 41.9,
+      "explicitFootOrAccessRestriction": [],
+      "manifestIdCollision": false
+    },
+    {
+      "osmId": 14190748,
+      "caiId": 3393,
+      "osmSha256": "78b46ef0c56d584ea742aa51647544a14f56cf542a02db678265e8857bbe984d",
+      "sda": 4,
+      "ref": "350",
+      "start": "Collelungo (La Rota)",
+      "end": "Fonte Colombo",
+      "grade": "E",
+      "availability": "percorribile",
+      "distinctMembers": true,
+      "otherMembers": [],
+      "roles": [
+        ""
+      ],
+      "simpleConnectedChain": true,
+      "sameEnds": true,
+      "osmEndNodes": [
+        9443210170,
+        1837979780
+      ],
+      "firstPartStartMatchesEnd": true,
+      "sharedEdges": 2082,
+      "caiEdges": 2083,
+      "osmEdges": 2084,
+      "distanceM": 21117,
+      "maxGapM": 110.7,
+      "explicitFootOrAccessRestriction": [],
+      "manifestIdCollision": false
+    },
+    {
+      "osmId": 14235218,
+      "caiId": 15635,
+      "osmSha256": "f9081e1dff99477890060c46e072fee609a9dab7401d98326f044aeeae07ec79",
+      "sda": 4,
+      "ref": "562",
+      "start": "Sanbuci",
+      "end": "Saracinesco",
+      "grade": "E",
+      "availability": null,
+      "distinctMembers": true,
+      "otherMembers": [],
+      "roles": [
+        ""
+      ],
+      "simpleConnectedChain": true,
+      "sameEnds": false,
+      "osmEndNodes": [
+        4678390552,
+        519403704
+      ],
+      "firstPartStartMatchesEnd": false,
+      "sharedEdges": 179,
+      "caiEdges": 189,
+      "osmEdges": 200,
+      "distanceM": 3542,
+      "maxGapM": 114.8,
+      "explicitFootOrAccessRestriction": [],
+      "manifestIdCollision": false
+    },
+    {
+      "osmId": 14861321,
+      "caiId": 18707,
+      "osmSha256": "39df9361c6cbea7018dbbde40ad6586cd923b5f02ff1d66dd547204a02557a5d",
+      "sda": 4,
+      "ref": "191A",
+      "start": "Gallese",
+      "end": "Corchiano",
+      "grade": "E",
+      "availability": "percorribile",
+      "distinctMembers": true,
+      "otherMembers": [],
+      "roles": [
+        ""
+      ],
+      "simpleConnectedChain": true,
+      "sameEnds": true,
+      "osmEndNodes": [
+        354007340,
+        749924925
+      ],
+      "firstPartStartMatchesEnd": false,
+      "sharedEdges": 233,
+      "caiEdges": 236,
+      "osmEdges": 237,
+      "distanceM": 8826,
+      "maxGapM": 296.9,
+      "explicitFootOrAccessRestriction": [],
+      "manifestIdCollision": false
+    },
+    {
+      "osmId": 15927578,
+      "caiId": 14553,
+      "osmSha256": "f02ebe806cecdff67311fd0d975778abb55016a375d48e8f1f29206e81241800",
+      "sda": 4,
+      "ref": "262",
+      "start": "Parco Archeologico Santa Maria La Vetere",
+      "end": "Bivio Case Linziti",
+      "grade": "T",
+      "availability": "percorribile",
+      "distinctMembers": true,
+      "otherMembers": [],
+      "roles": [
+        ""
+      ],
+      "simpleConnectedChain": true,
+      "sameEnds": false,
+      "osmEndNodes": [
+        2372556551,
+        945014563
+      ],
+      "firstPartStartMatchesEnd": false,
+      "sharedEdges": 227,
+      "caiEdges": 230,
+      "osmEdges": 230,
+      "distanceM": 6005,
+      "maxGapM": 234.8,
+      "explicitFootOrAccessRestriction": [],
+      "manifestIdCollision": false
+    },
+    {
+      "osmId": 17913586,
+      "caiId": 4139,
+      "osmSha256": "f1e871ba0dae211cc5041d32400ba2ec52ec822e02290b025bfad5d4f3a5ecab",
+      "sda": 4,
+      "ref": "665",
+      "start": "Chiaromonte",
+      "end": "Senise",
+      "grade": "E",
+      "availability": null,
+      "distinctMembers": true,
+      "otherMembers": [],
+      "roles": [
+        ""
+      ],
+      "simpleConnectedChain": true,
+      "sameEnds": false,
+      "osmEndNodes": [
+        3902661027,
+        1216452961
+      ],
+      "firstPartStartMatchesEnd": false,
+      "sharedEdges": 465,
+      "caiEdges": 485,
+      "osmEdges": 488,
+      "distanceM": 9501,
+      "maxGapM": 182.2,
+      "explicitFootOrAccessRestriction": [],
+      "manifestIdCollision": false
+    },
+    {
+      "osmId": 17915820,
+      "caiId": 4137,
+      "osmSha256": "f298588d7c23f32148618b03241c48c588e3288ada80793f91a6a9a887938166",
+      "sda": 4,
+      "ref": "666",
+      "start": "Senise",
+      "end": "Noepoli",
+      "grade": "E",
+      "availability": null,
+      "distinctMembers": true,
+      "otherMembers": [],
+      "roles": [
+        ""
+      ],
+      "simpleConnectedChain": true,
+      "sameEnds": false,
+      "osmEndNodes": [
+        3832927825,
+        1274007789
+      ],
+      "firstPartStartMatchesEnd": false,
+      "sharedEdges": 648,
+      "caiEdges": 706,
+      "osmEdges": 760,
+      "distanceM": 20213,
+      "maxGapM": 188.4,
+      "explicitFootOrAccessRestriction": [],
+      "manifestIdCollision": false
+    }
+  ],
+  "checkpoint": "2026-12-08T02:54:00Z",
+  "sourceSnapshot": "OSM2CAI snapshot nazionale già acquisito; confronto OSM full relation per ID",
+  "findings": {
+    "strictGeometryAndDistancePass": [],
+    "exactAndUnder180mButUnder1km": [
+      12451013,
+      13318102
+    ],
+    "nearExactInvestigateRegionalSource": [
+      14190748,
+      12675318
+    ],
+    "addedReserves": 0,
+    "important": "Non trattare Castelmonte 506 in Umbria come Castelmonte FVG; 601E non coincide esattamente con il candidato di fonte CAI; nessuna vista dello stato di apertura.",
+    "documentedUnstaged": [
+      14190748
+    ],
+    "equivalence": {
+      "osmId": 14190748,
+      "replacedEdges": 1,
+      "newEdges": 2,
+      "maxDeviationM": 0.003,
+      "lengthBeforeM": 41.7,
+      "lengthAfterM": 41.7,
+      "otherEdgesIdentical": 2082,
+      "sameEndpoints": true,
+      "existingSourceGeometryRetained": true,
+      "reason": "Il nodo OSM aggiunto cade sulla semiretta interna, non cambia l’allineamento del segmento né collega tratti distinti. Ente civico identifica codice e località; accesso riscontrato su viabilità esistente, non una conferma di apertura o del punto di parcheggio."
+    },
+    "holds": {
+      "11098360": "Identità del 344 confermata dall’ente, ma la geometria attuale diverge anche sugli estremi: confrontare KML del Parco.",
+      "12207851": "Non usare fonti relative a Castelmonte in FVG per questa relazione umbra.",
+      "12675318": "Servono corrispondenza con la scheda CAI locale e audit dei quattro archi variati; non si deduce l’identità dalla sola mappa della Sila.",
+      "12680078": "Cambio rilevante di allineamento; serve fonte attuale."
+    }
+  },
+  "accessCheck": {
+    "scope": "reserve metadata and topology; no approval/opening",
+    "rows": [
+      {
+        "osmId": 12675318,
+        "ref": "339",
+        "start": "Bivio SP 22",
+        "end": "Calaro",
+        "distanceM": 6379,
+        "evidence": {
+          "startNode": 892488657,
+          "endNode": 4790565499,
+          "url": "https://www.caicatanzaro.it/wordpress/wp-content/uploads/2023/01/mappadescrizionesila.pdf",
+          "finding": "Identità da verificare sulle singole righe della mappa CAI, non dedotta da nome dell'area."
+        },
+        "nearbyLive": 118,
+        "comparedDraft": 400,
+        "exactLiveId": false,
+        "nearDuplicates": [],
+        "sharedNodeWays": {
+          "start": [
+            {
+              "id": 105299622,
+              "highway": "tertiary",
+              "name": null,
+              "foot": null,
+              "access": null,
+              "accessConditional": null,
+              "footConditional": null
+            },
+            {
+              "id": 939798359,
+              "highway": "track",
+              "name": null,
+              "foot": null,
+              "access": null,
+              "accessConditional": null,
+              "footConditional": null
+            }
+          ],
+          "end": [
+            {
+              "id": 486440529,
+              "highway": "track",
+              "name": null,
+              "foot": null,
+              "access": null,
+              "accessConditional": null,
+              "footConditional": null
+            },
+            {
+              "id": 939798360,
+              "highway": "path",
+              "name": null,
+              "foot": null,
+              "access": null,
+              "accessConditional": null,
+              "footConditional": null
+            }
+          ]
+        }
+      },
+      {
+        "osmId": 14190748,
+        "ref": "350",
+        "start": "Collelungo (La Rota)",
+        "end": "Fonte Colombo",
+        "distanceM": 21117,
+        "evidence": {
+          "startNode": 1837979780,
+          "endNode": 9443210170,
+          "url": "https://www.uacollelungosabino.it/itinerari/itinerario-rurale/la-strada-romana-strada-di-transumanza",
+          "finding": "Ente locale conferma codice e piazza La Rota; posizione precisa vs nodo da misurare."
+        },
+        "nearbyLive": 334,
+        "comparedDraft": 400,
+        "exactLiveId": false,
+        "nearDuplicates": [],
+        "sharedNodeWays": {
+          "start": [
+            {
+              "id": 81539942,
+              "highway": "tertiary",
+              "name": "Strada provinciale 44 di Casaprota",
+              "foot": null,
+              "access": null,
+              "accessConditional": null,
+              "footConditional": null
+            },
+            {
+              "id": 1213733230,
+              "highway": "unclassified",
+              "name": null,
+              "foot": null,
+              "access": null,
+              "accessConditional": null,
+              "footConditional": null
+            }
+          ],
+          "end": [
+            {
+              "id": 1024052507,
+              "highway": "tertiary",
+              "name": "Via Vena",
+              "foot": null,
+              "access": null,
+              "accessConditional": null,
+              "footConditional": null
+            },
+            {
+              "id": 1064447050,
+              "highway": "tertiary",
+              "name": "Via Vena",
+              "foot": null,
+              "access": null,
+              "accessConditional": null,
+              "footConditional": null
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

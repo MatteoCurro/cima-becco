@@ -1,0 +1,1185 @@
+{
+  "next.json": {
+    "scope": "isolated source comparison, not approval/opening",
+    "liveTotal": 19738,
+    "rows": [
+      {
+        "osmId": 8816052,
+        "caiId": 3731,
+        "osmSha256": "209c529a604954bc05cf4d262c8a536eab7d03457dba52ec818721f3a2a3a5ff",
+        "sda": 4,
+        "ref": "206",
+        "start": "Dispensa Gambarussa",
+        "end": "Medau Monte Nieddu",
+        "grade": "E",
+        "availability": null,
+        "distinctMembers": true,
+        "otherMembers": [],
+        "roles": [
+          ""
+        ],
+        "simpleConnectedChain": true,
+        "sameEnds": true,
+        "subdivision": null,
+        "osmEndNodes": [
+          291516140,
+          5214400938
+        ],
+        "firstPartStartMatchesEnd": false,
+        "sharedEdges": 267,
+        "caiEdges": 267,
+        "osmEdges": 267,
+        "distanceM": 10987,
+        "maxGapM": 307.8,
+        "explicitFootOrAccessRestriction": [],
+        "manifestIdCollision": false
+      },
+      {
+        "osmId": 9014631,
+        "caiId": 1289,
+        "osmSha256": "8883a2f83222340b701feb80d8d65d1dc1f19b019bf532c63e47d60c798d8aea",
+        "sda": 4,
+        "ref": "401",
+        "start": "Monte Raci",
+        "end": "Comiso",
+        "grade": "E",
+        "availability": null,
+        "distinctMembers": true,
+        "otherMembers": [],
+        "roles": [
+          ""
+        ],
+        "simpleConnectedChain": true,
+        "sameEnds": false,
+        "subdivision": null,
+        "osmEndNodes": [
+          5565760988,
+          431080307
+        ],
+        "firstPartStartMatchesEnd": false,
+        "sharedEdges": 257,
+        "caiEdges": 263,
+        "osmEdges": 265,
+        "distanceM": 8698,
+        "maxGapM": 196.3,
+        "explicitFootOrAccessRestriction": [],
+        "manifestIdCollision": false
+      },
+      {
+        "osmId": 9818791,
+        "caiId": 22274,
+        "osmSha256": "f18fbbd657236f43dbbd07914829a58b95567766dfb47c69f2d1250dc865939b",
+        "sda": 4,
+        "ref": "Q5",
+        "start": "Volta degli Asini",
+        "end": "Sentiero Q6",
+        "grade": "EE",
+        "availability": null,
+        "distinctMembers": true,
+        "otherMembers": [],
+        "roles": [
+          ""
+        ],
+        "simpleConnectedChain": true,
+        "sameEnds": true,
+        "subdivision": null,
+        "osmEndNodes": [
+          2149647086,
+          3834536427
+        ],
+        "firstPartStartMatchesEnd": false,
+        "sharedEdges": 323,
+        "caiEdges": 328,
+        "osmEdges": 331,
+        "distanceM": 4336,
+        "maxGapM": 52.3,
+        "explicitFootOrAccessRestriction": [],
+        "manifestIdCollision": false
+      },
+      {
+        "osmId": 10411985,
+        "caiId": 4011,
+        "osmSha256": "93b0ea66e118798c0f13caa0be0a02e9108dc3d08c6410eebf15af9375d9acf4",
+        "sda": 4,
+        "ref": "133",
+        "start": "195",
+        "end": "108",
+        "grade": "E",
+        "availability": "percorribile",
+        "distinctMembers": true,
+        "otherMembers": [],
+        "roles": [
+          ""
+        ],
+        "simpleConnectedChain": true,
+        "sameEnds": false,
+        "subdivision": null,
+        "osmEndNodes": [
+          2270244883,
+          13433291898
+        ],
+        "firstPartStartMatchesEnd": false,
+        "sharedEdges": 170,
+        "caiEdges": 179,
+        "osmEdges": 182,
+        "distanceM": 2900,
+        "maxGapM": 62.2,
+        "explicitFootOrAccessRestriction": [],
+        "manifestIdCollision": false
+      },
+      {
+        "osmId": 10799734,
+        "caiId": 8918,
+        "osmSha256": "e950139358a5a66b9422c3d5636be15a08fcd99392eb69dea0379673c9f4a1e4",
+        "sda": 4,
+        "ref": "244",
+        "start": "Casaletto Grascette",
+        "end": "Forcella Bassete",
+        "grade": "E",
+        "availability": null,
+        "distinctMembers": true,
+        "otherMembers": [],
+        "roles": [
+          ""
+        ],
+        "simpleConnectedChain": true,
+        "sameEnds": true,
+        "subdivision": null,
+        "osmEndNodes": [
+          2165284864,
+          1371561669
+        ],
+        "firstPartStartMatchesEnd": false,
+        "sharedEdges": 54,
+        "caiEdges": 54,
+        "osmEdges": 54,
+        "distanceM": 3497,
+        "maxGapM": 265.8,
+        "explicitFootOrAccessRestriction": [],
+        "manifestIdCollision": false
+      },
+      {
+        "osmId": 12613540,
+        "caiId": 21614,
+        "osmSha256": "ceb98b05be8167d676d13545c63d400ef8835bbdebcfac5217c836bc7e12925e",
+        "sda": 4,
+        "ref": "734C",
+        "start": "Piano della Salute",
+        "end": "Fontana Speranza",
+        "grade": "E",
+        "availability": null,
+        "distinctMembers": true,
+        "otherMembers": [],
+        "roles": [
+          ""
+        ],
+        "simpleConnectedChain": true,
+        "sameEnds": true,
+        "subdivision": null,
+        "osmEndNodes": [
+          2012819027,
+          7740103772
+        ],
+        "firstPartStartMatchesEnd": false,
+        "sharedEdges": 283,
+        "caiEdges": 285,
+        "osmEdges": 285,
+        "distanceM": 3880,
+        "maxGapM": 83.5,
+        "explicitFootOrAccessRestriction": [],
+        "manifestIdCollision": false
+      },
+      {
+        "osmId": 12614950,
+        "caiId": 21610,
+        "osmSha256": "fd4f2ee63d295b1a1ca27727da421b8e4267e34b66d9f023824a4cb98ddced16",
+        "sda": 4,
+        "ref": "735",
+        "start": "Caserma del Faggio del Re",
+        "end": "Passo dell'Abate",
+        "grade": "E",
+        "availability": null,
+        "distinctMembers": true,
+        "otherMembers": [],
+        "roles": [
+          ""
+        ],
+        "simpleConnectedChain": true,
+        "sameEnds": true,
+        "subdivision": null,
+        "osmEndNodes": [
+          4820682366,
+          2375253130
+        ],
+        "firstPartStartMatchesEnd": false,
+        "sharedEdges": 286,
+        "caiEdges": 292,
+        "osmEdges": 292,
+        "distanceM": 5221,
+        "maxGapM": 229.3,
+        "explicitFootOrAccessRestriction": [],
+        "manifestIdCollision": false
+      },
+      {
+        "osmId": 12615055,
+        "caiId": 10511,
+        "osmSha256": "e962dd3d3d5485f0bcbaaed131798d4c0b9125b1a79e0187be360ba39d94bb47",
+        "sda": 4,
+        "ref": "974",
+        "start": "Località Piedi di Serra",
+        "end": "Località Colle Vallicella",
+        "grade": "T",
+        "availability": null,
+        "distinctMembers": true,
+        "otherMembers": [],
+        "roles": [
+          ""
+        ],
+        "simpleConnectedChain": true,
+        "sameEnds": true,
+        "subdivision": null,
+        "osmEndNodes": [
+          864904704,
+          8654886886
+        ],
+        "firstPartStartMatchesEnd": true,
+        "sharedEdges": 99,
+        "caiEdges": 99,
+        "osmEdges": 99,
+        "distanceM": 978,
+        "maxGapM": 29.9,
+        "explicitFootOrAccessRestriction": [],
+        "manifestIdCollision": false
+      },
+      {
+        "osmId": 12675345,
+        "caiId": 21527,
+        "osmSha256": "3284a54bee244e68385ecbc9cbcf11787b4481a8b1be6ae5aacff095a4247d70",
+        "sda": 4,
+        "ref": "315",
+        "start": "Scutello",
+        "end": "Maru",
+        "grade": "E",
+        "availability": null,
+        "distinctMembers": true,
+        "otherMembers": [],
+        "roles": [
+          ""
+        ],
+        "simpleConnectedChain": true,
+        "sameEnds": true,
+        "subdivision": null,
+        "osmEndNodes": [
+          8705139699,
+          8705139698
+        ],
+        "firstPartStartMatchesEnd": false,
+        "sharedEdges": 178,
+        "caiEdges": 201,
+        "osmEdges": 199,
+        "distanceM": 4094,
+        "maxGapM": 80.9,
+        "explicitFootOrAccessRestriction": [],
+        "manifestIdCollision": false
+      },
+      {
+        "osmId": 12721480,
+        "caiId": 21514,
+        "osmSha256": "00b95363c08e18a879a811bac6659d86733a4ac09c82a00eb2291bdbb6396541",
+        "sda": 4,
+        "ref": "423",
+        "start": "Sella Cavaliere",
+        "end": "Marinella di Coppo",
+        "grade": "E",
+        "availability": null,
+        "distinctMembers": true,
+        "otherMembers": [],
+        "roles": [
+          ""
+        ],
+        "simpleConnectedChain": true,
+        "sameEnds": false,
+        "subdivision": null,
+        "osmEndNodes": [
+          1805954595,
+          1847243622
+        ],
+        "firstPartStartMatchesEnd": false,
+        "sharedEdges": 73,
+        "caiEdges": 75,
+        "osmEdges": 76,
+        "distanceM": 3566,
+        "maxGapM": 204.7,
+        "explicitFootOrAccessRestriction": [],
+        "manifestIdCollision": false
+      },
+      {
+        "osmId": 12898816,
+        "caiId": 4617,
+        "osmSha256": "2d0b8276630bcf0b89dedf663513e6ea1b069e9d34f60106d7b61f49db43dc34",
+        "sda": 4,
+        "ref": "508A",
+        "start": "Percorso 508",
+        "end": "Percorso 503",
+        "grade": "E",
+        "availability": null,
+        "distinctMembers": true,
+        "otherMembers": [],
+        "roles": [
+          ""
+        ],
+        "simpleConnectedChain": true,
+        "sameEnds": true,
+        "subdivision": null,
+        "osmEndNodes": [
+          676778149,
+          6349897987
+        ],
+        "firstPartStartMatchesEnd": true,
+        "sharedEdges": 94,
+        "caiEdges": 94,
+        "osmEdges": 94,
+        "distanceM": 2149,
+        "maxGapM": 222.7,
+        "explicitFootOrAccessRestriction": [],
+        "manifestIdCollision": false
+      },
+      {
+        "osmId": 13487585,
+        "caiId": 1315,
+        "osmSha256": "ed314cf1dabec48c2edf7a592210a9fc7dd5de62d9ef94dc8e2139e53bbcbf5e",
+        "sda": 4,
+        "ref": "814",
+        "start": "Sa Coa de Is Mastinaxus",
+        "end": "Maidopis (Mai Topis)",
+        "grade": "E",
+        "availability": null,
+        "distinctMembers": true,
+        "otherMembers": [
+          "node",
+          "node",
+          "node",
+          "node",
+          "node",
+          "node",
+          "node",
+          "node",
+          "node",
+          "node"
+        ],
+        "roles": [
+          ""
+        ],
+        "simpleConnectedChain": true,
+        "sameEnds": true,
+        "subdivision": null,
+        "osmEndNodes": [
+          2320800166,
+          288151734
+        ],
+        "firstPartStartMatchesEnd": false,
+        "sharedEdges": 416,
+        "caiEdges": 435,
+        "osmEdges": 444,
+        "distanceM": 5671,
+        "maxGapM": 119.1,
+        "explicitFootOrAccessRestriction": [],
+        "manifestIdCollision": false
+      },
+      {
+        "osmId": 13959205,
+        "caiId": 10488,
+        "osmSha256": "3a2a17aae33fbd5e55e8c98e12cf8960cb5c477cb3feab8be6bdbea4b8cb909d",
+        "sda": 4,
+        "ref": "975",
+        "start": "Valle Maio",
+        "end": "Coreno Ausonio",
+        "grade": "E",
+        "availability": null,
+        "distinctMembers": true,
+        "otherMembers": [],
+        "roles": [
+          ""
+        ],
+        "simpleConnectedChain": true,
+        "sameEnds": true,
+        "subdivision": null,
+        "osmEndNodes": [
+          8652103467,
+          1670825575
+        ],
+        "firstPartStartMatchesEnd": false,
+        "sharedEdges": 614,
+        "caiEdges": 628,
+        "osmEdges": 627,
+        "distanceM": 10737,
+        "maxGapM": 100.2,
+        "explicitFootOrAccessRestriction": [],
+        "manifestIdCollision": false
+      },
+      {
+        "osmId": 15081979,
+        "caiId": 17038,
+        "osmSha256": "21f2c5dfcc193b4922444d61efd6fe0520ca8cad4f05a4b034e792ef8d283fbb",
+        "sda": 4,
+        "ref": "387",
+        "start": "Croce di Roccafranca",
+        "end": "Rasenna",
+        "grade": "E",
+        "availability": null,
+        "distinctMembers": true,
+        "otherMembers": [],
+        "roles": [
+          ""
+        ],
+        "simpleConnectedChain": true,
+        "sameEnds": true,
+        "subdivision": null,
+        "osmEndNodes": [
+          1762493728,
+          82601365
+        ],
+        "firstPartStartMatchesEnd": false,
+        "sharedEdges": 347,
+        "caiEdges": 353,
+        "osmEdges": 353,
+        "distanceM": 12236,
+        "maxGapM": 126.3,
+        "explicitFootOrAccessRestriction": [],
+        "manifestIdCollision": false
+      },
+      {
+        "osmId": 15413144,
+        "caiId": 2895,
+        "osmSha256": "b0f572376df8f1d68b87442eb09f802564c4771dbfecaa9e1e9cab8170888a19",
+        "sda": 4,
+        "ref": "697A",
+        "start": "Carvunere",
+        "end": "Grotta Genovese",
+        "grade": "T",
+        "availability": null,
+        "distinctMembers": true,
+        "otherMembers": [],
+        "roles": [
+          ""
+        ],
+        "simpleConnectedChain": true,
+        "sameEnds": true,
+        "subdivision": null,
+        "osmEndNodes": [
+          1170468841,
+          1170469004
+        ],
+        "firstPartStartMatchesEnd": true,
+        "sharedEdges": 69,
+        "caiEdges": 69,
+        "osmEdges": 69,
+        "distanceM": 984,
+        "maxGapM": 66.1,
+        "explicitFootOrAccessRestriction": [],
+        "manifestIdCollision": false
+      }
+    ]
+  },
+  "target.json": {
+    "scope": "isolated source comparison, not approval/opening",
+    "liveTotal": 19738,
+    "rows": [
+      {
+        "osmId": 9804202,
+        "caiId": 693,
+        "osmSha256": "31f6dcc160309d834ed7d75318e3804f302af7e773e6e9eafee47f366ce30ad5",
+        "sda": 3,
+        "ref": "E2",
+        "start": "Pretoro",
+        "end": "Sent. E3",
+        "grade": "E",
+        "availability": null,
+        "distinctMembers": true,
+        "otherMembers": [],
+        "roles": [
+          ""
+        ],
+        "simpleConnectedChain": true,
+        "sameEnds": true,
+        "subdivision": null,
+        "osmEndNodes": [
+          8089577937,
+          3667707672
+        ],
+        "firstPartStartMatchesEnd": true,
+        "sharedEdges": 167,
+        "caiEdges": 167,
+        "osmEdges": 167,
+        "distanceM": 4405,
+        "maxGapM": 112.9,
+        "explicitFootOrAccessRestriction": [],
+        "manifestIdCollision": false
+      },
+      {
+        "osmId": 9812312,
+        "caiId": 2432,
+        "osmSha256": "e024f41d1d91a0a002bedc2ba6922374c7369b6e50b28524d7cb9b930e0d5ec9",
+        "sda": 4,
+        "ref": "H1",
+        "start": "Fara San Martino",
+        "end": "Monte Amaro",
+        "grade": "EE",
+        "availability": null,
+        "distinctMembers": true,
+        "otherMembers": [
+          "node"
+        ],
+        "roles": [
+          ""
+        ],
+        "simpleConnectedChain": true,
+        "sameEnds": true,
+        "subdivision": null,
+        "osmEndNodes": [
+          533597806,
+          1868610090
+        ],
+        "firstPartStartMatchesEnd": false,
+        "sharedEdges": 902,
+        "caiEdges": 934,
+        "osmEdges": 963,
+        "distanceM": 12714,
+        "maxGapM": 54.3,
+        "explicitFootOrAccessRestriction": [],
+        "manifestIdCollision": false
+      },
+      {
+        "osmId": 9814452,
+        "caiId": 3538,
+        "osmSha256": "d5a7cb10e8e7b1524aaa857b324d04f62fd4a1cfcb4013863a1cf05a3298fd50",
+        "sda": 3,
+        "ref": "I2",
+        "start": "Palena",
+        "end": "Bivio Madonna dell'Altare",
+        "grade": "E",
+        "availability": null,
+        "distinctMembers": true,
+        "otherMembers": [],
+        "roles": [
+          ""
+        ],
+        "simpleConnectedChain": true,
+        "sameEnds": true,
+        "subdivision": null,
+        "osmEndNodes": [
+          1410240665,
+          2401814381
+        ],
+        "firstPartStartMatchesEnd": false,
+        "sharedEdges": 341,
+        "caiEdges": 341,
+        "osmEdges": 341,
+        "distanceM": 4777,
+        "maxGapM": 72.4,
+        "explicitFootOrAccessRestriction": [],
+        "manifestIdCollision": false
+      },
+      {
+        "osmId": 9818830,
+        "caiId": 23499,
+        "osmSha256": "f8c4a15819ffa550f187f858ad8da54557cffde5dd566f5c84ebb8ad11718d4f",
+        "sda": 3,
+        "ref": "Q9",
+        "start": "Barbusciana di Salle",
+        "end": "Rifugio Jaccio Grande",
+        "grade": "E",
+        "availability": null,
+        "distinctMembers": true,
+        "otherMembers": [],
+        "roles": [
+          ""
+        ],
+        "simpleConnectedChain": true,
+        "sameEnds": true,
+        "subdivision": null,
+        "osmEndNodes": [
+          2405450961,
+          2147106674
+        ],
+        "firstPartStartMatchesEnd": true,
+        "sharedEdges": 193,
+        "caiEdges": 193,
+        "osmEdges": 193,
+        "distanceM": 2894,
+        "maxGapM": 56.1,
+        "explicitFootOrAccessRestriction": [],
+        "manifestIdCollision": false
+      },
+      {
+        "osmId": 9857528,
+        "caiId": 21115,
+        "osmSha256": "8e37fc3625384aba4e3f9de2c4ec21c060fc4c8822caf8672be518e4e657d6df",
+        "sda": 3,
+        "ref": "R9B",
+        "start": "SS 5",
+        "end": "Monte Ocre",
+        "grade": "E",
+        "availability": null,
+        "distinctMembers": true,
+        "otherMembers": [],
+        "roles": [
+          ""
+        ],
+        "simpleConnectedChain": true,
+        "sameEnds": true,
+        "subdivision": null,
+        "osmEndNodes": [
+          256387748,
+          2676817268
+        ],
+        "firstPartStartMatchesEnd": true,
+        "sharedEdges": 1000,
+        "caiEdges": 1000,
+        "osmEdges": 1000,
+        "distanceM": 6408,
+        "maxGapM": 37.6,
+        "explicitFootOrAccessRestriction": [],
+        "manifestIdCollision": false
+      },
+      {
+        "osmId": 13847508,
+        "caiId": 20642,
+        "osmSha256": "829244c927567c60ad8a22b42314bf889caf3132a1d9ebc74604742fccb0c7d1",
+        "sda": 4,
+        "ref": "383",
+        "start": "PONTICELLI incrocio Via S. Maria del Colle - Via della Chiesa",
+        "end": "MONTELIBRETTI incrocio Via Roma - Via Vignacce",
+        "grade": "T",
+        "availability": "percorribile",
+        "distinctMembers": true,
+        "otherMembers": [],
+        "roles": [
+          ""
+        ],
+        "simpleConnectedChain": true,
+        "sameEnds": true,
+        "subdivision": null,
+        "osmEndNodes": [
+          1741802361,
+          3847354597
+        ],
+        "firstPartStartMatchesEnd": false,
+        "sharedEdges": 588,
+        "caiEdges": 609,
+        "osmEdges": 614,
+        "distanceM": 12148,
+        "maxGapM": 141.6,
+        "explicitFootOrAccessRestriction": [],
+        "manifestIdCollision": false
+      },
+      {
+        "osmId": 14745265,
+        "caiId": 10998,
+        "osmSha256": "4ba6ab4b306c8e845f623fdf0d8e035ab21d84dd693eb41bbd85d8f981e2ad6b",
+        "sda": 3,
+        "ref": "341",
+        "start": "SP47",
+        "end": "Monte Gorzano",
+        "grade": "E",
+        "availability": null,
+        "distinctMembers": true,
+        "otherMembers": [],
+        "roles": [
+          ""
+        ],
+        "simpleConnectedChain": true,
+        "sameEnds": true,
+        "subdivision": null,
+        "osmEndNodes": [
+          1711480391,
+          10137726749
+        ],
+        "firstPartStartMatchesEnd": true,
+        "sharedEdges": 1190,
+        "caiEdges": 1190,
+        "osmEdges": 1190,
+        "distanceM": 9004,
+        "maxGapM": 54,
+        "explicitFootOrAccessRestriction": [],
+        "manifestIdCollision": false
+      },
+      {
+        "osmId": 15350910,
+        "caiId": 16712,
+        "osmSha256": "bf826b9853c5bc46e019be38084ef996c961c2989c981b2b22b8a4856505aaaf",
+        "sda": 4,
+        "ref": "132B",
+        "start": "132A",
+        "end": "SP12d",
+        "grade": "E",
+        "availability": "percorribile",
+        "distinctMembers": true,
+        "otherMembers": [
+          "node"
+        ],
+        "roles": [
+          ""
+        ],
+        "simpleConnectedChain": true,
+        "sameEnds": true,
+        "subdivision": null,
+        "osmEndNodes": [
+          12912454355,
+          10576275005
+        ],
+        "firstPartStartMatchesEnd": true,
+        "sharedEdges": 51,
+        "caiEdges": 51,
+        "osmEdges": 51,
+        "distanceM": 1749,
+        "maxGapM": 88.3,
+        "explicitFootOrAccessRestriction": [],
+        "manifestIdCollision": false
+      },
+      {
+        "osmId": 17271273,
+        "caiId": 23506,
+        "osmSha256": "ab3fc01dd09e31b77cad5513de274c4138c59d81f5422f925870c20c1f9aba10",
+        "sda": 3,
+        "ref": "M4",
+        "start": "S.P. 226",
+        "end": "Gamberale",
+        "grade": "E",
+        "availability": null,
+        "distinctMembers": true,
+        "otherMembers": [],
+        "roles": [
+          ""
+        ],
+        "simpleConnectedChain": true,
+        "sameEnds": true,
+        "subdivision": null,
+        "osmEndNodes": [
+          4370223400,
+          11665287804
+        ],
+        "firstPartStartMatchesEnd": false,
+        "sharedEdges": 222,
+        "caiEdges": 222,
+        "osmEdges": 222,
+        "distanceM": 6249,
+        "maxGapM": 120.4,
+        "explicitFootOrAccessRestriction": [],
+        "manifestIdCollision": false
+      }
+    ]
+  },
+  "reserve.json": {
+    "scope": "reserve metadata and topology; no approval/opening",
+    "rows": [
+      {
+        "osmId": 9812312,
+        "ref": "H1",
+        "start": "Fara San Martino",
+        "end": "Monte Amaro",
+        "distanceM": 12714,
+        "evidence": {
+          "startNode": 533597806,
+          "endNode": 1868610090,
+          "url": "https://www.parcomajella.it/h1-dalle-sorgenti-del-fiume-verde-a-monte-amaro.htm",
+          "finding": "Fara in valle verso Monte Amaro, gli archi del catasto non vengono sostituiti."
+        },
+        "nearbyLive": 46,
+        "comparedDraft": 400,
+        "exactLiveId": false,
+        "nearDuplicates": [],
+        "sharedNodeWays": {
+          "start": [
+            {
+              "id": 705491854,
+              "highway": "track",
+              "name": null,
+              "foot": null,
+              "access": null,
+              "accessConditional": null,
+              "footConditional": null
+            },
+            {
+              "id": 1414984486,
+              "highway": "service",
+              "name": null,
+              "foot": null,
+              "access": null,
+              "accessConditional": null,
+              "footConditional": null
+            }
+          ],
+          "end": [
+            {
+              "id": 180733245,
+              "highway": "path",
+              "name": null,
+              "foot": null,
+              "access": null,
+              "accessConditional": null,
+              "footConditional": null
+            },
+            {
+              "id": 705491848,
+              "highway": "path",
+              "name": null,
+              "foot": null,
+              "access": null,
+              "accessConditional": null,
+              "footConditional": null
+            },
+            {
+              "id": 705491853,
+              "highway": "path",
+              "name": null,
+              "foot": null,
+              "access": null,
+              "accessConditional": null,
+              "footConditional": null
+            }
+          ]
+        }
+      },
+      {
+        "osmId": 9857528,
+        "ref": "R9B",
+        "start": "SS 5",
+        "end": "Monte Ocre",
+        "distanceM": 6408,
+        "evidence": {
+          "startNode": 256387748,
+          "endNode": 2676817268,
+          "url": "https://www.parcosirentevelino.it/sentiero.php?id_iti=4387",
+          "finding": "SR5 bis presso Rocca di Cambio, non SS5; confermare il raccordo con dato del Parco."
+        },
+        "nearbyLive": 226,
+        "comparedDraft": 400,
+        "exactLiveId": false,
+        "nearDuplicates": [],
+        "sharedNodeWays": {
+          "start": [
+            {
+              "id": 708873462,
+              "highway": "path",
+              "name": null,
+              "foot": null,
+              "access": null,
+              "accessConditional": null,
+              "footConditional": null
+            },
+            {
+              "id": 1423621782,
+              "highway": "secondary",
+              "name": "Strada Regionale 5 bis Vestina Sarentina",
+              "foot": null,
+              "access": null,
+              "accessConditional": null,
+              "footConditional": null
+            }
+          ],
+          "end": [
+            {
+              "id": 379766400,
+              "highway": "path",
+              "name": null,
+              "foot": null,
+              "access": null,
+              "accessConditional": null,
+              "footConditional": null
+            },
+            {
+              "id": 708501836,
+              "highway": "path",
+              "name": null,
+              "foot": null,
+              "access": null,
+              "accessConditional": null,
+              "footConditional": null
+            }
+          ]
+        }
+      },
+      {
+        "osmId": 13847508,
+        "ref": "383",
+        "start": "PONTICELLI incrocio Via S. Maria del Colle - Via della Chiesa",
+        "end": "MONTELIBRETTI incrocio Via Roma - Via Vignacce",
+        "distanceM": 12148,
+        "evidence": {
+          "startNode": 1741802361,
+          "endNode": 3847354597,
+          "url": "https://organizzazione.cai.it/sez-monterotondo/il-territorio/i-sentieri/via-francigena-di-s-francesco/",
+          "finding": "Codice 383 e due centri abitati; la tappa lunga è distinta."
+        },
+        "nearbyLive": 334,
+        "comparedDraft": 400,
+        "exactLiveId": false,
+        "nearDuplicates": [],
+        "sharedNodeWays": {
+          "start": [
+            {
+              "id": 162261043,
+              "highway": "service",
+              "name": null,
+              "foot": null,
+              "access": null,
+              "accessConditional": null,
+              "footConditional": null
+            },
+            {
+              "id": 544338858,
+              "highway": "tertiary",
+              "name": null,
+              "foot": null,
+              "access": null,
+              "accessConditional": null,
+              "footConditional": null
+            },
+            {
+              "id": 544338859,
+              "highway": "tertiary",
+              "name": null,
+              "foot": null,
+              "access": null,
+              "accessConditional": null,
+              "footConditional": null
+            }
+          ],
+          "end": [
+            {
+              "id": 381532231,
+              "highway": "unclassified",
+              "name": null,
+              "foot": null,
+              "access": null,
+              "accessConditional": null,
+              "footConditional": null
+            },
+            {
+              "id": 381543797,
+              "highway": "unclassified",
+              "name": null,
+              "foot": null,
+              "access": null,
+              "accessConditional": null,
+              "footConditional": null
+            },
+            {
+              "id": 381543803,
+              "highway": "unclassified",
+              "name": "Via delle Terre Sabine",
+              "foot": null,
+              "access": null,
+              "accessConditional": null,
+              "footConditional": null
+            }
+          ]
+        }
+      },
+      {
+        "osmId": 14745265,
+        "ref": "341",
+        "start": "SP47",
+        "end": "Monte Gorzano",
+        "distanceM": 9004,
+        "evidence": {
+          "startNode": 1711480391,
+          "endNode": 10137726749,
+          "url": "https://www.cairoma.it/?p=25648",
+          "finding": "CAI Roma identifica 341 sul versante orientale, non esattamente il punto SP47."
+        },
+        "nearbyLive": 226,
+        "comparedDraft": 400,
+        "exactLiveId": false,
+        "nearDuplicates": [],
+        "sharedNodeWays": {
+          "start": [
+            {
+              "id": 932426462,
+              "highway": "secondary",
+              "name": "Strada Provinciale 47",
+              "foot": null,
+              "access": null,
+              "accessConditional": null,
+              "footConditional": null
+            },
+            {
+              "id": 1111529977,
+              "highway": "path",
+              "name": null,
+              "foot": null,
+              "access": null,
+              "accessConditional": null,
+              "footConditional": null
+            }
+          ],
+          "end": [
+            {
+              "id": 971719279,
+              "highway": "path",
+              "name": null,
+              "foot": null,
+              "access": null,
+              "accessConditional": null,
+              "footConditional": null
+            },
+            {
+              "id": 1107962231,
+              "highway": "path",
+              "name": null,
+              "foot": null,
+              "access": null,
+              "accessConditional": null,
+              "footConditional": null
+            },
+            {
+              "id": 1183933199,
+              "highway": "path",
+              "name": null,
+              "foot": null,
+              "access": null,
+              "accessConditional": null,
+              "footConditional": null
+            }
+          ]
+        }
+      },
+      {
+        "osmId": 15350910,
+        "ref": "132B",
+        "start": "132A",
+        "end": "SP12d",
+        "distanceM": 1749,
+        "evidence": {
+          "startNode": 10576275005,
+          "endNode": 12912454355,
+          "finding": "Lato strada pubblica con identificativo diverso dal catasto; da chiarire."
+        },
+        "nearbyLive": 334,
+        "comparedDraft": 400,
+        "exactLiveId": false,
+        "nearDuplicates": [],
+        "sharedNodeWays": {
+          "start": [
+            {
+              "id": 179623984,
+              "highway": "secondary",
+              "name": "Strada Provinciale Trevignano - Sutri",
+              "foot": null,
+              "access": null,
+              "accessConditional": null,
+              "footConditional": null
+            },
+            {
+              "id": 1134461143,
+              "highway": "path",
+              "name": null,
+              "foot": null,
+              "access": null,
+              "accessConditional": null,
+              "footConditional": null
+            }
+          ],
+          "end": [
+            {
+              "id": 698242622,
+              "highway": "path",
+              "name": null,
+              "foot": null,
+              "access": null,
+              "accessConditional": null,
+              "footConditional": null
+            },
+            {
+              "id": 698242676,
+              "highway": "path",
+              "name": null,
+              "foot": null,
+              "access": null,
+              "accessConditional": null,
+              "footConditional": null
+            },
+            {
+              "id": 698242677,
+              "highway": "path",
+              "name": null,
+              "foot": null,
+              "access": null,
+              "accessConditional": null,
+              "footConditional": null
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "r9b.json": {
+    "sha256": "43a1cd61a79744b9f2e918ead6311ecf204e09503cf70d94d631f6ec600d7ac1",
+    "parkToCai": {
+      "vertices": 789,
+      "p50": 1.5,
+      "p95": 6.4,
+      "max": 15.8
+    },
+    "caiToPark": {
+      "vertices": 1006,
+      "p50": 1.5,
+      "p95": 9.6,
+      "max": 201.3
+    },
+    "parkEnds": [
+      [
+        13.483066,
+        42.258536
+      ],
+      [
+        13.443141,
+        42.25647
+      ]
+    ],
+    "caiPartCount": 6,
+    "parkPartCount": 1,
+    "parkLengthM": 6144,
+    "parkEndsDistanceToOsmR9B": [
+      9.4,
+      201.3
+    ]
+  },
+  "targetsInDraft": [],
+  "outcome": {
+    "newCompared": 15,
+    "oldTargetsReconciled": 9,
+    "providerTimeout": 5,
+    "sourcePolicy": "Keep the CAI/INFOMONT geometry and do not infer currently open. Park tracks used as comparisons only, never copied into product.",
+    "documentedUnstaged": [
+      {
+        "osmId": 13847508,
+        "ref": "383",
+        "source": "https://organizzazione.cai.it/sez-monterotondo/il-territorio/i-sentieri/via-francigena-di-s-francesco/",
+        "finding": "Identità e due estremi abitati confermati; il CAI riporta 13 km contro 12.148. La tappa lunga Ponticelli–Monterotondo ha altro arrivo: relazione di appartenenza, non equivalenza. Nessuna corrispondenza vicina in 334 live e 400 bozze."
+      },
+      {
+        "osmId": 9812312,
+        "ref": "H1",
+        "source": "https://www.parcomajella.it/h1-dalle-sorgenti-del-fiume-verde-a-monte-amaro.htm",
+        "reopened": "https://www.parcomajella.it/file/riparteua_gole_fara-1.pdf",
+        "finding": "Parco conferma codice, partenza dalle sorgenti a Fara, arrivo Monte Amaro, EE e circa 13 km (CAI 12.714). Il nodo lato valle tocca una via di servizio; nessuna corrispondenza vicina in 46 live e 400 bozze. Verifica del verso, non sostituzione di sorgente. L’ordinanza 2020 ha revocato i due divieti del 2019; non dimostra lo stato attuale. Preservare indicazioni specifiche del Parco sulle gole e non pubblicare le metriche invertite."
+      }
+    ],
+    "stillHold": [
+      {
+        "osmId": 9857528,
+        "reason": "Il GPX del Parco dimostra ordinariamente lo stesso corridoio e quasi la stessa partenza, ma il terminale alto differisce di 201 m: non estendere lo stato del Parco al tratto non coincidente."
+      },
+      {
+        "osmId": 14745265,
+        "reason": "Nodo esatto SP47 e 341 sul versante orientale confermato da CAI Roma; verificare se lo stesso itinerario ufficiale raggiunge proprio quel nodo e non un diverso punto di partenza."
+      },
+      {
+        "osmId": 15350910,
+        "reason": "Raccordo dalla strada: catasto dice SP12d, nodo è su SP3c Trevignano–Sutri, richiede fonte."
+      }
+    ]
+  }
+}

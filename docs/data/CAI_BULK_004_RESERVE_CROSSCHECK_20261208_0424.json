@@ -1,0 +1,1411 @@
+{
+  "scope": "isolated source comparison, not approval/opening",
+  "liveTotal": 19738,
+  "rows": [
+    {
+      "osmId": 5863888,
+      "caiId": 2413,
+      "osmSha256": "1cbe013b41a8c2ba8a068d8a935bc14ae669d2f7af0360811ba8f804148f860b",
+      "sda": 4,
+      "ref": "520",
+      "start": "Via dei laghi",
+      "end": "Maschio d’Ariano",
+      "grade": "E",
+      "availability": "percorribile",
+      "distinctMembers": true,
+      "otherMembers": [],
+      "roles": [
+        ""
+      ],
+      "simpleConnectedChain": true,
+      "sameEnds": true,
+      "subdivision": null,
+      "osmEndNodes": [
+        1028191200,
+        899336659
+      ],
+      "firstPartStartMatchesEnd": false,
+      "sharedEdges": 293,
+      "caiEdges": 293,
+      "osmEdges": 293,
+      "distanceM": 6684,
+      "maxGapM": 185.6,
+      "explicitFootOrAccessRestriction": [],
+      "manifestIdCollision": false
+    },
+    {
+      "osmId": 7587737,
+      "caiId": 12458,
+      "osmSha256": "3e3a706712185ed9a99f75919cf6e7fdb758bc35b0c54a004265037616383afa",
+      "sda": 4,
+      "ref": "153C",
+      "start": "Camporosso",
+      "end": "Madonna della Neve",
+      "grade": "T",
+      "availability": "percorribile",
+      "distinctMembers": true,
+      "otherMembers": [],
+      "roles": [
+        ""
+      ],
+      "simpleConnectedChain": true,
+      "sameEnds": true,
+      "subdivision": null,
+      "osmEndNodes": [
+        2359052828,
+        1308202651
+      ],
+      "firstPartStartMatchesEnd": false,
+      "sharedEdges": 171,
+      "caiEdges": 171,
+      "osmEdges": 171,
+      "distanceM": 2492,
+      "maxGapM": 82.3,
+      "explicitFootOrAccessRestriction": [],
+      "manifestIdCollision": false
+    },
+    {
+      "osmId": 12289246,
+      "caiId": 10856,
+      "osmSha256": "fc452545c71df4cde8e3e720e54e613847857fbc639a37f86fa9e50a1a3a8d70",
+      "sda": 4,
+      "ref": "601",
+      "start": "Trapani",
+      "end": "Erice",
+      "grade": "T",
+      "availability": null,
+      "distinctMembers": true,
+      "otherMembers": [
+        "node"
+      ],
+      "roles": [
+        ""
+      ],
+      "simpleConnectedChain": true,
+      "sameEnds": true,
+      "subdivision": null,
+      "osmEndNodes": [
+        1073287302,
+        301872819
+      ],
+      "firstPartStartMatchesEnd": false,
+      "sharedEdges": 657,
+      "caiEdges": 665,
+      "osmEdges": 666,
+      "distanceM": 10109,
+      "maxGapM": 184.4,
+      "explicitFootOrAccessRestriction": [],
+      "manifestIdCollision": false
+    },
+    {
+      "osmId": 12373157,
+      "caiId": 20217,
+      "osmSha256": "ad2628d8b0c69ab693b4cc4d3c2a3664012dfd216be15d4308c0586e29993c85",
+      "sda": 4,
+      "ref": "176H",
+      "start": "Strada di Fonte Chiappino",
+      "end": "Stracciacappello",
+      "grade": "E",
+      "availability": "percorribile",
+      "distinctMembers": true,
+      "otherMembers": [],
+      "roles": [
+        ""
+      ],
+      "simpleConnectedChain": true,
+      "sameEnds": true,
+      "subdivision": null,
+      "osmEndNodes": [
+        1883752981,
+        3755917560
+      ],
+      "firstPartStartMatchesEnd": false,
+      "sharedEdges": 50,
+      "caiEdges": 50,
+      "osmEdges": 50,
+      "distanceM": 990,
+      "maxGapM": 87.3,
+      "explicitFootOrAccessRestriction": [],
+      "manifestIdCollision": false
+    },
+    {
+      "osmId": 12469349,
+      "caiId": 5336,
+      "osmSha256": "5789555a6efcdeebfafd23fa54a5b30a00290d8edfea567c2e91ca4b269390cb",
+      "sda": 4,
+      "ref": "200",
+      "start": "Stazzano",
+      "end": "Arquata Scrivia",
+      "grade": "E",
+      "availability": null,
+      "distinctMembers": true,
+      "otherMembers": [],
+      "roles": [
+        ""
+      ],
+      "simpleConnectedChain": true,
+      "sameEnds": true,
+      "subdivision": null,
+      "osmEndNodes": [
+        4260120868,
+        1861393651
+      ],
+      "firstPartStartMatchesEnd": false,
+      "sharedEdges": 4920,
+      "caiEdges": 4997,
+      "osmEdges": 5007,
+      "distanceM": 97670,
+      "maxGapM": 276.1,
+      "explicitFootOrAccessRestriction": [],
+      "manifestIdCollision": false
+    },
+    {
+      "osmId": 12596304,
+      "caiId": 15035,
+      "osmSha256": "dc38bafe1c888080cefc07808d2000771f45f5549f6f3399d3f21d9e32d62e80",
+      "sda": 4,
+      "ref": "360",
+      "start": "Bivio per Casperia SP 48 di Finocchieto (Allaccio con 355)",
+      "end": "Valle Ferrara (Allaccio con 359)",
+      "grade": "E",
+      "availability": null,
+      "distinctMembers": true,
+      "otherMembers": [],
+      "roles": [
+        ""
+      ],
+      "simpleConnectedChain": true,
+      "sameEnds": true,
+      "subdivision": null,
+      "osmEndNodes": [
+        441103090,
+        441102889
+      ],
+      "firstPartStartMatchesEnd": false,
+      "sharedEdges": 631,
+      "caiEdges": 675,
+      "osmEdges": 704,
+      "distanceM": 10610,
+      "maxGapM": 100.1,
+      "explicitFootOrAccessRestriction": [],
+      "manifestIdCollision": false
+    },
+    {
+      "osmId": 12675318,
+      "caiId": 17303,
+      "osmSha256": "7f8a2df34111b84998635a2b6964debd779960468fa34df118228b0f13c77081",
+      "sda": 4,
+      "ref": "339",
+      "start": "Bivio SP 22",
+      "end": "Calaro",
+      "grade": "E",
+      "availability": null,
+      "distinctMembers": true,
+      "otherMembers": [],
+      "roles": [
+        ""
+      ],
+      "simpleConnectedChain": true,
+      "sameEnds": true,
+      "subdivision": null,
+      "osmEndNodes": [
+        892488657,
+        4790565499
+      ],
+      "firstPartStartMatchesEnd": false,
+      "sharedEdges": 175,
+      "caiEdges": 179,
+      "osmEdges": 181,
+      "distanceM": 6379,
+      "maxGapM": 169.1,
+      "explicitFootOrAccessRestriction": [],
+      "manifestIdCollision": false
+    },
+    {
+      "osmId": 12931192,
+      "caiId": 1883,
+      "osmSha256": "47f39e0092933a2f1c85fe839bcda8be2c1e0f1bb324acf36ab6e2247786f0fa",
+      "sda": 4,
+      "ref": "525",
+      "start": "Lariano, via Vittoria Colonna",
+      "end": "Passo del Lupo",
+      "grade": "E",
+      "availability": "percorribile",
+      "distinctMembers": true,
+      "otherMembers": [],
+      "roles": [
+        ""
+      ],
+      "simpleConnectedChain": true,
+      "sameEnds": true,
+      "subdivision": null,
+      "osmEndNodes": [
+        8606856574,
+        899331174
+      ],
+      "firstPartStartMatchesEnd": false,
+      "sharedEdges": 573,
+      "caiEdges": 579,
+      "osmEdges": 578,
+      "distanceM": 12609,
+      "maxGapM": 314.5,
+      "explicitFootOrAccessRestriction": [
+        54380842,
+        54378382
+      ],
+      "manifestIdCollision": false
+    },
+    {
+      "osmId": 13123919,
+      "caiId": 9201,
+      "osmSha256": "d778a7416b0786e522b80ee49d5e02956ba0034fab5fb6b04ba4311b025ffe94",
+      "sda": 4,
+      "ref": "176",
+      "start": "Taormina Stazione FF.SS.",
+      "end": "Gallodoro",
+      "grade": "T",
+      "availability": null,
+      "distinctMembers": true,
+      "otherMembers": [],
+      "roles": [
+        ""
+      ],
+      "simpleConnectedChain": true,
+      "sameEnds": true,
+      "subdivision": null,
+      "osmEndNodes": [
+        7039268141,
+        1237367078
+      ],
+      "firstPartStartMatchesEnd": false,
+      "sharedEdges": 1212,
+      "caiEdges": 1257,
+      "osmEdges": 1281,
+      "distanceM": 14147,
+      "maxGapM": 78.3,
+      "explicitFootOrAccessRestriction": [],
+      "manifestIdCollision": false
+    },
+    {
+      "osmId": 13454255,
+      "caiId": 907,
+      "osmSha256": "f4721ffdf6a8b4b4033427fe2abe87a861e3bcaa04eb4dd42887bed1d32653b5",
+      "sda": 4,
+      "ref": "304A",
+      "start": "Cantiere forestale Portixeddu",
+      "end": "Arcu su Ludragu",
+      "grade": "E",
+      "availability": null,
+      "distinctMembers": true,
+      "otherMembers": [],
+      "roles": [
+        ""
+      ],
+      "simpleConnectedChain": true,
+      "sameEnds": true,
+      "subdivision": null,
+      "osmEndNodes": [
+        9790544613,
+        4130434588
+      ],
+      "firstPartStartMatchesEnd": false,
+      "sharedEdges": 103,
+      "caiEdges": 103,
+      "osmEdges": 103,
+      "distanceM": 3552,
+      "maxGapM": 208.1,
+      "explicitFootOrAccessRestriction": [],
+      "manifestIdCollision": false
+    },
+    {
+      "osmId": 14099643,
+      "caiId": 837,
+      "osmSha256": "5782a6e94f084962fd799186096c9ed47c53d2bc75b792652b6d3d49a54d5e02",
+      "sda": 4,
+      "ref": "103",
+      "start": "Lago di Vico sentiero 120D",
+      "end": "La Botte - Vetralla",
+      "grade": "E",
+      "availability": "percorribile",
+      "distinctMembers": true,
+      "otherMembers": [
+        "node",
+        "node"
+      ],
+      "roles": [
+        ""
+      ],
+      "simpleConnectedChain": true,
+      "sameEnds": false,
+      "subdivision": null,
+      "osmEndNodes": [
+        12238649261,
+        3693073871
+      ],
+      "firstPartStartMatchesEnd": false,
+      "sharedEdges": 311,
+      "caiEdges": 381,
+      "osmEdges": 343,
+      "distanceM": 10740,
+      "maxGapM": 153.1,
+      "explicitFootOrAccessRestriction": [],
+      "manifestIdCollision": false
+    },
+    {
+      "osmId": 14190748,
+      "caiId": 3393,
+      "osmSha256": "a6a51114afc999bb41835e0516db1f8238fe92338980d9745f4d8b41370eaa57",
+      "sda": 4,
+      "ref": "350",
+      "start": "Collelungo (La Rota)",
+      "end": "Fonte Colombo",
+      "grade": "E",
+      "availability": "percorribile",
+      "distinctMembers": true,
+      "otherMembers": [],
+      "roles": [
+        ""
+      ],
+      "simpleConnectedChain": true,
+      "sameEnds": true,
+      "subdivision": {
+        "onlySubdivision": true,
+        "blocks": 1,
+        "caiExtraVertices": 0,
+        "osmExtraVertices": 1,
+        "maxOffsetM": 0.0021
+      },
+      "osmEndNodes": [
+        9443210170,
+        1837979780
+      ],
+      "firstPartStartMatchesEnd": true,
+      "sharedEdges": 2082,
+      "caiEdges": 2083,
+      "osmEdges": 2084,
+      "distanceM": 21117,
+      "maxGapM": 110.7,
+      "explicitFootOrAccessRestriction": [],
+      "manifestIdCollision": false
+    },
+    {
+      "osmId": 14217111,
+      "caiId": 3744,
+      "osmSha256": "5c2dbb4cc2f7f52366f66007a94d260fd08587201e07cb7c0088f24768ddf179",
+      "sda": 4,
+      "ref": "304B",
+      "start": "Cantiere forestale Portixeddu",
+      "end": "S'arroga de is Barraccas",
+      "grade": "E",
+      "availability": null,
+      "distinctMembers": true,
+      "otherMembers": [],
+      "roles": [
+        ""
+      ],
+      "simpleConnectedChain": true,
+      "sameEnds": true,
+      "subdivision": null,
+      "osmEndNodes": [
+        9790544616,
+        1944528495
+      ],
+      "firstPartStartMatchesEnd": false,
+      "sharedEdges": 146,
+      "caiEdges": 146,
+      "osmEdges": 146,
+      "distanceM": 2759,
+      "maxGapM": 293.5,
+      "explicitFootOrAccessRestriction": [],
+      "manifestIdCollision": false
+    },
+    {
+      "osmId": 15053823,
+      "caiId": 14819,
+      "osmSha256": "89d184e7e2d6b32bd1d8bc6f89924500044d529ae7d55959ecd1095d5fc1fcbf",
+      "sda": 4,
+      "ref": "514",
+      "start": "SR5 Roccacerro",
+      "end": "Innesto sent. 517 (Marsia)",
+      "grade": "EE",
+      "availability": "percorribile",
+      "distinctMembers": true,
+      "otherMembers": [],
+      "roles": [
+        ""
+      ],
+      "simpleConnectedChain": true,
+      "sameEnds": false,
+      "subdivision": null,
+      "osmEndNodes": [
+        9856076800,
+        13482295012
+      ],
+      "firstPartStartMatchesEnd": false,
+      "sharedEdges": 223,
+      "caiEdges": 235,
+      "osmEdges": 239,
+      "distanceM": 4384,
+      "maxGapM": 112.3,
+      "explicitFootOrAccessRestriction": [],
+      "manifestIdCollision": false
+    },
+    {
+      "osmId": 15956028,
+      "caiId": 12281,
+      "osmSha256": "184ac3cf6a82303043ea3ac017b95189218a5ff8a162535fcb793ad0e5864aac",
+      "sda": 4,
+      "ref": "131",
+      "start": "Buggio",
+      "end": "Pigna",
+      "grade": "E",
+      "availability": "percorribile",
+      "distinctMembers": true,
+      "otherMembers": [],
+      "roles": [
+        ""
+      ],
+      "simpleConnectedChain": true,
+      "sameEnds": true,
+      "subdivision": null,
+      "osmEndNodes": [
+        4107788013,
+        8364340991
+      ],
+      "firstPartStartMatchesEnd": false,
+      "sharedEdges": 764,
+      "caiEdges": 764,
+      "osmEdges": 764,
+      "distanceM": 8264,
+      "maxGapM": 53.8,
+      "explicitFootOrAccessRestriction": [],
+      "manifestIdCollision": false
+    },
+    {
+      "osmId": 15958535,
+      "caiId": 12448,
+      "osmSha256": "02aac19484b677545ed3cf17c6a9e868c925fdcc1b7d51e0ae2e1547ae7abfd5",
+      "sda": 4,
+      "ref": "134C",
+      "start": "Ponte Bausson",
+      "end": "Volgiera",
+      "grade": "E",
+      "availability": "percorribile",
+      "distinctMembers": true,
+      "otherMembers": [],
+      "roles": [
+        ""
+      ],
+      "simpleConnectedChain": true,
+      "sameEnds": true,
+      "subdivision": null,
+      "osmEndNodes": [
+        3367820100,
+        354972057
+      ],
+      "firstPartStartMatchesEnd": false,
+      "sharedEdges": 288,
+      "caiEdges": 288,
+      "osmEdges": 288,
+      "distanceM": 2333,
+      "maxGapM": 25.7,
+      "explicitFootOrAccessRestriction": [],
+      "manifestIdCollision": false
+    },
+    {
+      "osmId": 16618632,
+      "caiId": 13652,
+      "osmSha256": "671adae1da856ea64047288e721a4760699526464e9aad0aac08e4f35223c5a9",
+      "sda": 4,
+      "ref": "516A",
+      "start": "Marsia",
+      "end": "Cippo Giovanni Nazzaro",
+      "grade": "E",
+      "availability": "percorribile",
+      "distinctMembers": true,
+      "otherMembers": [],
+      "roles": [
+        ""
+      ],
+      "simpleConnectedChain": true,
+      "sameEnds": false,
+      "subdivision": null,
+      "osmEndNodes": [
+        11298194283,
+        6069243699
+      ],
+      "firstPartStartMatchesEnd": false,
+      "sharedEdges": 148,
+      "caiEdges": 152,
+      "osmEdges": 149,
+      "distanceM": 2149,
+      "maxGapM": 55.8,
+      "explicitFootOrAccessRestriction": [],
+      "manifestIdCollision": false
+    },
+    {
+      "osmId": 19707351,
+      "caiId": 29018,
+      "osmSha256": "56c5b86cba4616053441bd6bd58f415a16a2f218bb9ddba2db31a4b3fb82cd4f",
+      "sda": 4,
+      "ref": "SI",
+      "start": "Ginosa",
+      "end": "Matera",
+      "grade": "T",
+      "availability": null,
+      "distinctMembers": true,
+      "otherMembers": [],
+      "roles": [
+        ""
+      ],
+      "simpleConnectedChain": true,
+      "sameEnds": true,
+      "subdivision": null,
+      "osmEndNodes": [
+        2056798858,
+        7214385730
+      ],
+      "firstPartStartMatchesEnd": true,
+      "sharedEdges": 1130,
+      "caiEdges": 1130,
+      "osmEdges": 1130,
+      "distanceM": 24481,
+      "maxGapM": 316.9,
+      "explicitFootOrAccessRestriction": [],
+      "manifestIdCollision": false
+    },
+    {
+      "osmId": 19713838,
+      "caiId": 29019,
+      "osmSha256": "a2344deee36f344885755767b85f7950858392e5c26861a41a2a6dd01d8e18c3",
+      "sda": 4,
+      "ref": "SI",
+      "start": "Grottaglie",
+      "end": "Montemesola",
+      "grade": "T",
+      "availability": null,
+      "distinctMembers": true,
+      "otherMembers": [],
+      "roles": [
+        ""
+      ],
+      "simpleConnectedChain": true,
+      "sameEnds": true,
+      "subdivision": null,
+      "osmEndNodes": [
+        6859764807,
+        1724604242
+      ],
+      "firstPartStartMatchesEnd": false,
+      "sharedEdges": 638,
+      "caiEdges": 638,
+      "osmEdges": 638,
+      "distanceM": 17932,
+      "maxGapM": 351.3,
+      "explicitFootOrAccessRestriction": [],
+      "manifestIdCollision": false
+    },
+    {
+      "osmId": 19723459,
+      "caiId": 29052,
+      "osmSha256": "053ab49b9625e8b4d38defae7d85031f5379a691753b4ffd4ff62c1b92595021",
+      "sda": 4,
+      "ref": null,
+      "start": "Sentiero dei Briganti",
+      "end": "Latera",
+      "grade": "T",
+      "availability": null,
+      "distinctMembers": true,
+      "otherMembers": [],
+      "roles": [
+        ""
+      ],
+      "simpleConnectedChain": true,
+      "sameEnds": true,
+      "subdivision": {
+        "onlySubdivision": true,
+        "blocks": 1,
+        "caiExtraVertices": 0,
+        "osmExtraVertices": 1,
+        "maxOffsetM": 0.001
+      },
+      "osmEndNodes": [
+        3474655825,
+        11746883450
+      ],
+      "firstPartStartMatchesEnd": true,
+      "sharedEdges": 168,
+      "caiEdges": 169,
+      "osmEdges": 170,
+      "distanceM": 4789,
+      "maxGapM": 143.2,
+      "explicitFootOrAccessRestriction": [],
+      "manifestIdCollision": false
+    }
+  ],
+  "accessCheck": {
+    "scope": "reserve metadata and topology; no approval/opening",
+    "rows": [
+      {
+        "osmId": 7587737,
+        "ref": "153C",
+        "start": "Camporosso",
+        "end": "Madonna della Neve",
+        "distanceM": 2492,
+        "evidence": {
+          "startNode": 2359052828,
+          "endNode": 1308202651,
+          "url": "https://www.regione.liguria.it/components/com_publiccompetitions/includes/download.php?id=44772%3Aall-a-elenco-percorsi-dgr-1153-2014.pdf",
+          "finding": "REL riconosce Camporosso–Madonna della Neve."
+        },
+        "nearbyLive": 19,
+        "comparedDraft": 400,
+        "exactLiveId": false,
+        "nearDuplicates": [
+          {
+            "group": "draft",
+            "slug": "osm-hiking-7587737",
+            "deltaM": 0
+          }
+        ],
+        "sharedNodeWays": {
+          "start": [
+            {
+              "id": 60045218,
+              "highway": "secondary",
+              "name": "Corso Italia",
+              "foot": null,
+              "access": null,
+              "accessConditional": null,
+              "footConditional": null
+            },
+            {
+              "id": 502864598,
+              "highway": "residential",
+              "name": "Strada Ciaixe",
+              "foot": null,
+              "access": null,
+              "accessConditional": null,
+              "footConditional": null
+            }
+          ],
+          "end": [
+            {
+              "id": 115907867,
+              "highway": "track",
+              "name": null,
+              "foot": null,
+              "access": null,
+              "accessConditional": null,
+              "footConditional": null
+            },
+            {
+              "id": 402587392,
+              "highway": "track",
+              "name": null,
+              "foot": null,
+              "access": null,
+              "accessConditional": null,
+              "footConditional": null
+            },
+            {
+              "id": 402587393,
+              "highway": "residential",
+              "name": null,
+              "foot": null,
+              "access": null,
+              "accessConditional": null,
+              "footConditional": null
+            }
+          ]
+        }
+      },
+      {
+        "osmId": 15956028,
+        "ref": "131",
+        "start": "Buggio",
+        "end": "Pigna",
+        "distanceM": 8264,
+        "evidence": {
+          "startNode": 4107788013,
+          "endNode": 8364340991,
+          "url": "https://parconaturalealpiliguri.it/trekking/",
+          "finding": "Corridoio Buggio–Pigna via Prearba menzionato; verificare se l’ordinanza distinta interessa il 131."
+        },
+        "nearbyLive": 19,
+        "comparedDraft": 400,
+        "exactLiveId": false,
+        "nearDuplicates": [
+          {
+            "group": "draft",
+            "slug": "osm-hiking-15956028",
+            "deltaM": 0
+          }
+        ],
+        "sharedNodeWays": {
+          "start": [
+            {
+              "id": 408870092,
+              "highway": "pedestrian",
+              "name": "Via Parrocchia",
+              "foot": null,
+              "access": null,
+              "accessConditional": null,
+              "footConditional": null
+            },
+            {
+              "id": 903146792,
+              "highway": "pedestrian",
+              "name": "Via Piana",
+              "foot": null,
+              "access": null,
+              "accessConditional": null,
+              "footConditional": null
+            },
+            {
+              "id": 1359350279,
+              "highway": "pedestrian",
+              "name": "Via Parrochia",
+              "foot": null,
+              "access": null,
+              "accessConditional": null,
+              "footConditional": null
+            }
+          ],
+          "end": [
+            {
+              "id": 900382261,
+              "highway": "pedestrian",
+              "name": null,
+              "foot": null,
+              "access": null,
+              "accessConditional": null,
+              "footConditional": null
+            },
+            {
+              "id": 1227973635,
+              "highway": "pedestrian",
+              "name": "Via Piazza",
+              "foot": null,
+              "access": null,
+              "accessConditional": null,
+              "footConditional": null
+            }
+          ]
+        }
+      },
+      {
+        "osmId": 15958535,
+        "ref": "134C",
+        "start": "Ponte Bausson",
+        "end": "Volgiera",
+        "distanceM": 2333,
+        "evidence": {
+          "startNode": 3367820100,
+          "endNode": 354972057,
+          "finding": "Estremi su rete di percorsi: non promuovere a partenza comoda senza accesso."
+        },
+        "nearbyLive": 19,
+        "comparedDraft": 400,
+        "exactLiveId": false,
+        "nearDuplicates": [
+          {
+            "group": "draft",
+            "slug": "osm-hiking-15958535",
+            "deltaM": 0
+          }
+        ],
+        "sharedNodeWays": {
+          "start": [
+            {
+              "id": 238926755,
+              "highway": "path",
+              "name": null,
+              "foot": null,
+              "access": null,
+              "accessConditional": null,
+              "footConditional": null
+            },
+            {
+              "id": 329834554,
+              "highway": "path",
+              "name": "Orvegno- AV",
+              "foot": null,
+              "access": null,
+              "accessConditional": null,
+              "footConditional": null
+            }
+          ],
+          "end": [
+            {
+              "id": 60117394,
+              "highway": "path",
+              "name": null,
+              "foot": null,
+              "access": null,
+              "accessConditional": null,
+              "footConditional": null
+            },
+            {
+              "id": 228964718,
+              "highway": "track",
+              "name": null,
+              "foot": null,
+              "access": null,
+              "accessConditional": null,
+              "footConditional": null
+            }
+          ]
+        }
+      },
+      {
+        "osmId": 19723459,
+        "ref": null,
+        "start": "Sentiero dei Briganti",
+        "end": "Latera",
+        "distanceM": 4789,
+        "evidence": {
+          "startNode": 3474655825,
+          "endNode": 11746883450,
+          "url": "https://caiviterbo.it/index.php/sentiericai/track/155-dal-sentiero-dei-briganti-a-latera",
+          "finding": "CAI Viterbo conferma identità, nome e percorso. Per l’indice si documenta accesso da Latera o dalla tappa, senza inventare parcheggi."
+        },
+        "nearbyLive": 27,
+        "comparedDraft": 400,
+        "exactLiveId": false,
+        "nearDuplicates": [],
+        "sharedNodeWays": {
+          "start": [
+            {
+              "id": 340250914,
+              "highway": "track",
+              "name": null,
+              "foot": null,
+              "access": null,
+              "accessConditional": null,
+              "footConditional": null
+            },
+            {
+              "id": 340251231,
+              "highway": "track",
+              "name": null,
+              "foot": null,
+              "access": null,
+              "accessConditional": null,
+              "footConditional": null
+            },
+            {
+              "id": 1010540909,
+              "highway": "track",
+              "name": null,
+              "foot": null,
+              "access": null,
+              "accessConditional": null,
+              "footConditional": null
+            }
+          ],
+          "end": [
+            {
+              "id": 669090467,
+              "highway": "residential",
+              "name": null,
+              "foot": null,
+              "access": null,
+              "accessConditional": null,
+              "footConditional": null
+            },
+            {
+              "id": 1010535325,
+              "highway": "secondary",
+              "name": "Strada provinciale Laterense",
+              "foot": null,
+              "access": null,
+              "accessConditional": null,
+              "footConditional": null
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "checkpoint": "2026-12-08T03:24Z",
+  "findings": {
+    "geometryProofs": {
+      "subdivisionOnly": [
+        14190748,
+        19723459
+      ],
+      "real350OffsetM": 0.0021,
+      "new155OffsetM": 0.001,
+      "totalCompared": 20,
+      "newCompared": 18,
+      "isolatedTestCases": 10,
+      "toolCommit": "4741c6747131eec71816861a9c9ed829b91967fb"
+    },
+    "draftAlreadyContains": [
+      7587737,
+      15956028,
+      15958535
+    ],
+    "documentedUnstagedReserve": {
+      "osmId": 19723459,
+      "officialRef": "155",
+      "source": "https://caiviterbo.it/index.php/sentiericai/track/155-dal-sentiero-dei-briganti-a-latera",
+      "officialDistanceKm": 4.78,
+      "catalogueGeometryKm": 4.789,
+      "notes": "La scheda ufficiale distingue questo tracciato dal vecchio Sentiero dei Briganti sconsigliato; non confondere col giro intero né usare la traccia originale. È collegato alla viabilità di Latera; prima del pack concordare il verso e non riusare i dislivelli a ritroso."
+    },
+    "holdCollegiove": {
+      "osmId": 11098360,
+      "source": "https://www.parchilazio.it/montinavegnacervia-schede-17991-344_collegiove_vena_maggiore_m_te_cervia_cai",
+      "kmlSha256": "9000d6b00d22253299d21bc603213cec3e9cb92ffbe4e97c25fb1bfa0ff081c7",
+      "lineVertexCount": 419,
+      "caiVertices": 422,
+      "maxOffsetMAt1Decimal": 0,
+      "comparedLive": 560,
+      "nearLiveDuplicates": [],
+      "notes": "KML ufficiale usato solo per confronto; coincide con l’allineamento CAI, non con OSM attuale. Quote/direzione dello snapshot sono invertite rispetto alla partenza Collegiove; non conteggiato né repubblicato prima della normalizzazione e del controllo duplicati contro la bozza."
+    },
+    "publication": "no",
+    "collegioveDirectionProof": {
+      "draftCompared": 400,
+      "nearDuplicates": [],
+      "distanceToParcoStartM": 2.31,
+      "distanceToCaiParkingM": 5.93,
+      "start": [
+        13.0354871,
+        42.1752861
+      ],
+      "end": [
+        13.0227333,
+        42.1772692
+      ],
+      "officialStartPage": "https://www.parchilazio.it/montinavegnacervia-schede-17991-344_collegiove_vena_maggiore_m_te_cervia_cai",
+      "CAIRomaParkingSource": "https://www.cairoma.it/?p=22147",
+      "scope": "L’orientamento è determinato dagli accessi dell’ente, non dal verso del file KML; usare la stessa sequenza di archi CAI in verso inverso. Quote e durate originali restano come fonte; non pubblicare etichette contraddittorie prima che l’adapter le allinei. Ottava riserva documentata, non integrata."
+    }
+  },
+  "draftPreFilter": {
+    "total": 747,
+    "stagedOverlap": 400,
+    "remaining": 347,
+    "SDA4remaining": 111,
+    "exactGeometryPoolOutsideDraft": 52,
+    "exactGeometrySDA4OutsideDraft": 11,
+    "roadTermsOutsideDraft": 13
+  },
+  "secondRound": {
+    "scope": "isolated source comparison, not approval/opening",
+    "liveTotal": 19738,
+    "rows": [
+      {
+        "osmId": 2461274,
+        "caiId": 4002,
+        "osmSha256": "a54b1175fe0802268745928a52b382812d56558201326855aa4c9ba2f10acd59",
+        "sda": 4,
+        "ref": "124",
+        "start": "119",
+        "end": "107",
+        "grade": "E",
+        "availability": "percorribile",
+        "distinctMembers": true,
+        "otherMembers": [],
+        "roles": [
+          ""
+        ],
+        "simpleConnectedChain": true,
+        "sameEnds": true,
+        "subdivision": null,
+        "osmEndNodes": [
+          772444054,
+          300662682
+        ],
+        "firstPartStartMatchesEnd": false,
+        "sharedEdges": 359,
+        "caiEdges": 359,
+        "osmEdges": 359,
+        "distanceM": 2961,
+        "maxGapM": 60.5,
+        "explicitFootOrAccessRestriction": [],
+        "manifestIdCollision": false
+      },
+      {
+        "osmId": 6286432,
+        "caiId": 16535,
+        "osmSha256": "5b49bc94a42394edf46f599991fb0bdf75e8b80ea7ebf9b7816756e82df6d354",
+        "sda": 4,
+        "ref": "512A",
+        "start": "CAI 512",
+        "end": "CAI 516",
+        "grade": "T",
+        "availability": "percorribile",
+        "distinctMembers": true,
+        "otherMembers": [],
+        "roles": [
+          ""
+        ],
+        "simpleConnectedChain": true,
+        "sameEnds": true,
+        "subdivision": null,
+        "osmEndNodes": [
+          3120255187,
+          603198429
+        ],
+        "firstPartStartMatchesEnd": true,
+        "sharedEdges": 55,
+        "caiEdges": 55,
+        "osmEdges": 55,
+        "distanceM": 1153,
+        "maxGapM": 53.2,
+        "explicitFootOrAccessRestriction": [],
+        "manifestIdCollision": false
+      },
+      {
+        "osmId": 6286462,
+        "caiId": 16536,
+        "osmSha256": "8f783f90302a0c9139706d67b10ae4522ba2266cb26f1230d670136bd1af62ca",
+        "sda": 4,
+        "ref": "516A",
+        "start": "CAI 517",
+        "end": "CAI 516",
+        "grade": "E",
+        "availability": "percorribile",
+        "distinctMembers": true,
+        "otherMembers": [],
+        "roles": [
+          ""
+        ],
+        "simpleConnectedChain": true,
+        "sameEnds": true,
+        "subdivision": null,
+        "osmEndNodes": [
+          4528163950,
+          409571314
+        ],
+        "firstPartStartMatchesEnd": true,
+        "sharedEdges": 110,
+        "caiEdges": 110,
+        "osmEdges": 110,
+        "distanceM": 1987,
+        "maxGapM": 52.5,
+        "explicitFootOrAccessRestriction": [],
+        "manifestIdCollision": false
+      },
+      {
+        "osmId": 7857367,
+        "caiId": 3980,
+        "osmSha256": "6d99fb3aecbb6ba11010f6793f73ea27392fa02415513a032a8882e6c3a19568",
+        "sda": 4,
+        "ref": "232",
+        "start": "231",
+        "end": "230",
+        "grade": "T",
+        "availability": "percorribile",
+        "distinctMembers": true,
+        "otherMembers": [],
+        "roles": [
+          ""
+        ],
+        "simpleConnectedChain": true,
+        "sameEnds": true,
+        "subdivision": null,
+        "osmEndNodes": [
+          299305072,
+          300331839
+        ],
+        "firstPartStartMatchesEnd": true,
+        "sharedEdges": 70,
+        "caiEdges": 70,
+        "osmEdges": 70,
+        "distanceM": 1200,
+        "maxGapM": 144.3,
+        "explicitFootOrAccessRestriction": [],
+        "manifestIdCollision": false
+      },
+      {
+        "osmId": 9857528,
+        "caiId": 21115,
+        "osmSha256": "078fbcefedaf0d3d9449c864026408adba0692ac05cc826f472a5a0006ee4ee1",
+        "sda": 3,
+        "ref": "R9B",
+        "start": "SS 5",
+        "end": "Monte Ocre",
+        "grade": "E",
+        "availability": null,
+        "distinctMembers": true,
+        "otherMembers": [],
+        "roles": [
+          ""
+        ],
+        "simpleConnectedChain": true,
+        "sameEnds": true,
+        "subdivision": null,
+        "osmEndNodes": [
+          256387748,
+          2676817268
+        ],
+        "firstPartStartMatchesEnd": true,
+        "sharedEdges": 1000,
+        "caiEdges": 1000,
+        "osmEdges": 1000,
+        "distanceM": 6408,
+        "maxGapM": 37.6,
+        "explicitFootOrAccessRestriction": [],
+        "manifestIdCollision": false
+      },
+      {
+        "osmId": 11783934,
+        "caiId": 21683,
+        "osmSha256": "cee8b94c078d46ce088337999caa092ef7edcc2db1848fb91a5a16bb2c1776e7",
+        "sda": 4,
+        "ref": "134A",
+        "start": "percorso 134",
+        "end": "percorso 195",
+        "grade": "E",
+        "availability": null,
+        "distinctMembers": true,
+        "otherMembers": [],
+        "roles": [
+          ""
+        ],
+        "simpleConnectedChain": true,
+        "sameEnds": true,
+        "subdivision": null,
+        "osmEndNodes": [
+          5995342421,
+          2824540781
+        ],
+        "firstPartStartMatchesEnd": true,
+        "sharedEdges": 104,
+        "caiEdges": 104,
+        "osmEdges": 104,
+        "distanceM": 1970,
+        "maxGapM": 142.4,
+        "explicitFootOrAccessRestriction": [],
+        "manifestIdCollision": false
+      },
+      {
+        "osmId": 12226505,
+        "caiId": 15000,
+        "osmSha256": "46b57c0a16c9a0c7011314583394997e69ce4ba5e021f2f9f6d930e1a9f164d7",
+        "sda": 4,
+        "ref": "176B",
+        "start": "176",
+        "end": "176C",
+        "grade": "E",
+        "availability": "percorribile",
+        "distinctMembers": true,
+        "otherMembers": [],
+        "roles": [
+          ""
+        ],
+        "simpleConnectedChain": true,
+        "sameEnds": true,
+        "subdivision": null,
+        "osmEndNodes": [
+          796377410,
+          389972174
+        ],
+        "firstPartStartMatchesEnd": true,
+        "sharedEdges": 145,
+        "caiEdges": 145,
+        "osmEdges": 145,
+        "distanceM": 5633,
+        "maxGapM": 179.4,
+        "explicitFootOrAccessRestriction": [],
+        "manifestIdCollision": false
+      },
+      {
+        "osmId": 12883927,
+        "caiId": 10612,
+        "osmSha256": "d520b71c2db99d48c65ee6101c331c4fef5d83a99af456df8edd79b0ec18cf60",
+        "sda": 4,
+        "ref": "210E",
+        "start": "Percorso 210C",
+        "end": "Percorso 210",
+        "grade": "E",
+        "availability": "percorribile",
+        "distinctMembers": true,
+        "otherMembers": [],
+        "roles": [
+          ""
+        ],
+        "simpleConnectedChain": true,
+        "sameEnds": true,
+        "subdivision": null,
+        "osmEndNodes": [
+          8863030038,
+          9060632377
+        ],
+        "firstPartStartMatchesEnd": false,
+        "sharedEdges": 55,
+        "caiEdges": 55,
+        "osmEdges": 55,
+        "distanceM": 1170,
+        "maxGapM": 107.1,
+        "explicitFootOrAccessRestriction": [],
+        "manifestIdCollision": false
+      },
+      {
+        "osmId": 14745265,
+        "caiId": 10998,
+        "osmSha256": "b94228fcbb9918c3379db47a4c8938fc4675c9de89e8d40a1c0e2854183731eb",
+        "sda": 3,
+        "ref": "341",
+        "start": "SP47",
+        "end": "Monte Gorzano",
+        "grade": "E",
+        "availability": null,
+        "distinctMembers": true,
+        "otherMembers": [],
+        "roles": [
+          ""
+        ],
+        "simpleConnectedChain": true,
+        "sameEnds": true,
+        "subdivision": null,
+        "osmEndNodes": [
+          1711480391,
+          10137726749
+        ],
+        "firstPartStartMatchesEnd": true,
+        "sharedEdges": 1190,
+        "caiEdges": 1190,
+        "osmEdges": 1190,
+        "distanceM": 9004,
+        "maxGapM": 54,
+        "explicitFootOrAccessRestriction": [],
+        "manifestIdCollision": false
+      },
+      {
+        "osmId": 14864625,
+        "caiId": 18700,
+        "osmSha256": "12fbec1396e7b470ebf40ae1bf4bda6b093b0e0cf94521925f89763bd8e4f41f",
+        "sda": 4,
+        "ref": "191C",
+        "start": "PERCORSO 191A",
+        "end": "PERCORSO 191B",
+        "grade": "E",
+        "availability": "percorribile",
+        "distinctMembers": true,
+        "otherMembers": [],
+        "roles": [
+          ""
+        ],
+        "simpleConnectedChain": true,
+        "sameEnds": true,
+        "subdivision": null,
+        "osmEndNodes": [
+          5486791654,
+          2398762885
+        ],
+        "firstPartStartMatchesEnd": true,
+        "sharedEdges": 83,
+        "caiEdges": 83,
+        "osmEdges": 83,
+        "distanceM": 2012,
+        "maxGapM": 112.6,
+        "explicitFootOrAccessRestriction": [
+          1111727873
+        ],
+        "manifestIdCollision": false
+      },
+      {
+        "osmId": 14864778,
+        "caiId": 18698,
+        "osmSha256": "d6913a51a9e2f6a002419251c09a4abaf20cd658977d794cee13b07606398a71",
+        "sda": 4,
+        "ref": "191D",
+        "start": "PERCORSO 191B",
+        "end": "PERCORSO 191",
+        "grade": "T",
+        "availability": "percorribile",
+        "distinctMembers": true,
+        "otherMembers": [],
+        "roles": [
+          ""
+        ],
+        "simpleConnectedChain": true,
+        "sameEnds": true,
+        "subdivision": null,
+        "osmEndNodes": [
+          354007325,
+          842323453
+        ],
+        "firstPartStartMatchesEnd": false,
+        "sharedEdges": 79,
+        "caiEdges": 79,
+        "osmEdges": 79,
+        "distanceM": 2382,
+        "maxGapM": 114.8,
+        "explicitFootOrAccessRestriction": [],
+        "manifestIdCollision": false
+      },
+      {
+        "osmId": 15350910,
+        "caiId": 16712,
+        "osmSha256": "6ce5d73f0415223336c42a11ece4c885ee44db92b05503c951acf8ac63f184e8",
+        "sda": 4,
+        "ref": "132B",
+        "start": "132A",
+        "end": "SP12d",
+        "grade": "E",
+        "availability": "percorribile",
+        "distinctMembers": true,
+        "otherMembers": [
+          "node"
+        ],
+        "roles": [
+          ""
+        ],
+        "simpleConnectedChain": true,
+        "sameEnds": true,
+        "subdivision": null,
+        "osmEndNodes": [
+          12912454355,
+          10576275005
+        ],
+        "firstPartStartMatchesEnd": true,
+        "sharedEdges": 51,
+        "caiEdges": 51,
+        "osmEdges": 51,
+        "distanceM": 1749,
+        "maxGapM": 88.3,
+        "explicitFootOrAccessRestriction": [],
+        "manifestIdCollision": false
+      },
+      {
+        "osmId": 19258981,
+        "caiId": 28430,
+        "osmSha256": "f02ba120d2f19bbc5e3329e5c8bf800fc259c6ce1465d94d8bdf442ac89cf265",
+        "sda": 4,
+        "ref": "504C",
+        "start": "504",
+        "end": "511",
+        "grade": "E",
+        "availability": null,
+        "distinctMembers": true,
+        "otherMembers": [],
+        "roles": [
+          ""
+        ],
+        "simpleConnectedChain": true,
+        "sameEnds": true,
+        "subdivision": null,
+        "osmEndNodes": [
+          775286628,
+          1246596424
+        ],
+        "firstPartStartMatchesEnd": true,
+        "sharedEdges": 106,
+        "caiEdges": 106,
+        "osmEdges": 106,
+        "distanceM": 3998,
+        "maxGapM": 96.7,
+        "explicitFootOrAccessRestriction": [],
+        "manifestIdCollision": false
+      }
+    ],
+    "finding": "13 tracce già con geometria verificata, selezionate fra quelle non presenti nella bozza. Molti sono raccordi numerati senza partenza utile, uno con restrizione. Per R9B l’ente elenca lo stesso codice e arrivo, ma un estremo diversamente denominato (Rocca di Cambio vs SS5): non trasferire lo stato senza verifica territoriale. Restano da verificare gli accessi del 341 e il 132B eventualmente invertito."
+  }
+}

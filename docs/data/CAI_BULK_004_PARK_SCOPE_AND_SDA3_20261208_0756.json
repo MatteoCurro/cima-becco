@@ -1,0 +1,1660 @@
+{
+  "scope": "Read-only release evidence; not a publish manifest or field opening certificate.",
+  "operatorKmlAttempts": {
+    "scope": "Comparative measurements; not a legal status inference or redistribution of operator traces.",
+    "verifiedDraftParts": 8,
+    "rows": [
+      {
+        "id": 9678457,
+        "file": "e1.kml",
+        "ref": "E1",
+        "draftDistanceM": 2856,
+        "draftName": "La Madonnina - Spinella · E1",
+        "sourceAvailable": false
+      },
+      {
+        "id": 9804202,
+        "file": "e2.kml",
+        "ref": "E2",
+        "draftDistanceM": 4405,
+        "draftName": "Pretoro - Sent. E3 · E2",
+        "sourceAvailable": false
+      },
+      {
+        "id": 9804436,
+        "file": "f5.kml",
+        "ref": "F5",
+        "draftDistanceM": 1399,
+        "draftName": "Cascata San Giovanni - Sentiero F1 · F5",
+        "sourceAvailable": false
+      },
+      {
+        "id": 9814452,
+        "file": "i2.kml",
+        "ref": "I2",
+        "draftDistanceM": 4777,
+        "draftName": "Palena - Bivio Madonna dell'Altare · I2",
+        "sourceAvailable": false
+      },
+      {
+        "id": 9818830,
+        "file": "q9.kml",
+        "ref": "Q9",
+        "draftDistanceM": 2894,
+        "draftName": "Barbusciana di Salle - Rifugio Jaccio Grande · Q9",
+        "sourceAvailable": false
+      },
+      {
+        "id": 17271273,
+        "file": "m4.kml",
+        "ref": "M4",
+        "draftDistanceM": 6249,
+        "draftName": "S.P. 226 - Gamberale · M4",
+        "sourceAvailable": false
+      },
+      {
+        "id": 17271273,
+        "file": "m1.kml",
+        "ref": "comparison M1",
+        "draftDistanceM": 6249,
+        "draftName": "S.P. 226 - Gamberale · M4",
+        "sourceAvailable": false
+      },
+      {
+        "id": 9804158,
+        "file": "e1.kml",
+        "ref": "E1 known-hold control",
+        "draftDistanceM": 6920,
+        "draftName": "Colle Sant'Andrea - Piana delle Mele · E1",
+        "sourceAvailable": false
+      },
+      {
+        "id": 9678457,
+        "file": "e1-pnalm.kml",
+        "ref": "E1 official PNALM control",
+        "draftDistanceM": 2856,
+        "draftName": "La Madonnina - Spinella · E1",
+        "sourceAvailable": true,
+        "sourceSha256": "0f46fc408cac8ca213c6b64dbd3f83bd36e4de85cbad8259812d3efde4c094c4",
+        "kmlVertices": 471,
+        "operatorDistanceM": 2933.7,
+        "draftVsPark": {
+          "lengthM": 2855.8,
+          "matchedWithin25m": 1,
+          "matchedWithin50m": 1,
+          "nonMatchingMAt50m": 0,
+          "p95M": 1.86
+        },
+        "parkVsDraft": [
+          {
+            "lengthM": 2933.7,
+            "matchedWithin25m": 1,
+            "matchedWithin50m": 1,
+            "nonMatchingMAt50m": 0,
+            "p95M": 1.95
+          }
+        ]
+      }
+    ]
+  },
+  "operatorResolutions": [
+    {
+      "id": 9804436,
+      "ref": "F5",
+      "disposition": "exclude overlap with F5 specifically kept closed, not F2",
+      "authority": "https://www.parcomajella.it/riapertura-sentiero-f2.htm",
+      "basis": "Draft traverses San Giovanni–F1; park dossier identifies F5 as exactly this connector. Regional file length differs, so do not equate exact shapes.",
+      "osmResponseSha256": "321b8a25a1c9f193ec08df5d1a12516c441edcd7e9a99a4717b05429ae50ef3c"
+    },
+    {
+      "id": 9814452,
+      "ref": "I2",
+      "disposition": "exclude part of route affected by targeted restriction",
+      "authority": "https://www.comune.palena.ch.it/it/news/revoca-ordinanza-n-10-del-03-04-2026-ed-interdizione-al-traffico-sentiero-i2",
+      "basis": "Same Palena–Madonna dell’Altare route group, abbreviated end at junction. Order 13 replaced municipal-wide closure with the named I2 section; July order concerns separate intersecting path and is not a revocation.",
+      "osmResponseSha256": "65a103daad59467a2682dafc14bc14f8ab99a9345ae29c0e27ad3e62b7ff15a4"
+    },
+    {
+      "id": 9818830,
+      "ref": "Q9",
+      "disposition": "exclude same named route inside municipal restriction",
+      "authority": "https://www.parcomajella.it/chiusura-dei-sentieri-ricadenti-nel-territorio-del-comune-di-salle.htm",
+      "basis": "Same code and both place endpoints (Jaccio/Iaccio variants); dossier explicitly links municipal order. No revocation found in operator check.",
+      "osmResponseSha256": "0cdaebb06e850f0ee3e1a1183fb863438a1259380acc893c1c64c39ffc9a6403"
+    }
+  ],
+  "wrongParkCleared": {
+    "id": 9678457,
+    "authority": "https://parcoabruzzo.it/sentiero.php?id_iti=4187",
+    "localChapter": "https://caisulmona.it/download-tracce-gps-sentieri/tracce-gps-parco-nazionale-abruzzo-lazio-molise/",
+    "basis": "CAI Sulmona KML compares with complete draft alignment within 25m both directions. Maiella E1 is the distinct 9804158 and remains excluded. No claim of current opening."
+  },
+  "stillAmbiguous": [
+    {
+      "id": 9804202,
+      "ref": "E2",
+      "reason": "Official interdiction in Valle del Foro and similar length; labeled terminals differ. Keep suspended unless authoritative geographic match is available."
+    },
+    {
+      "id": 17271273,
+      "ref": "M4",
+      "reason": "Need exact scope of M1 junction/closed part vs Gamberale–SP226 line; no KML available and park has contradictory breadcrumb."
+    }
+  ],
+  "evidence": {
+    "10057704": {
+      "osmId": 10057704,
+      "caiId": 13088,
+      "originalExact": true,
+      "ends": [
+        [
+          9.8353349,
+          44.5937683
+        ],
+        [
+          9.8353356,
+          44.5937719
+        ]
+      ],
+      "fromLabel": "Piano Dell'Arato",
+      "toLabel": "Piano Dell'Arato",
+      "lengthKm": 4.3,
+      "updatedAt": "2025-10-27 13:49:49",
+      "sourceHash": "5c96f292bbc0d60c1f8c398fa232072d77bbe14c5ab5e9e3743d7dcef848d9f9",
+      "osmHash": "48070028278edd70e908da7637f1ad8d701369c0bc782ec9b273e82e75a7ef58",
+      "osmReportedLengthKm": "4.3",
+      "maxLateralM": [
+        1139.157,
+        0.413
+      ],
+      "sourceFlags": [],
+      "maxGapM": 57.16,
+      "lengthM": 4297,
+      "endsAccess": [
+        {
+          "node": 2448583597,
+          "coordinate": [
+            9.8213646,
+            44.5953118
+          ],
+          "matchCaiEnd": false
+        },
+        {
+          "node": 1458677106,
+          "coordinate": [
+            9.8240299,
+            44.5989791
+          ],
+          "matchCaiEnd": false
+        }
+      ]
+    },
+    "11098448": {
+      "osmId": 11098448,
+      "caiId": 10613,
+      "originalExact": true,
+      "ends": [
+        [
+          13.0134516,
+          42.198127
+        ],
+        [
+          13.0341059,
+          42.2035368
+        ]
+      ],
+      "fromLabel": "Li Coppi (Incrocio percorso 342)",
+      "toLabel": "Valle dell'Obito",
+      "lengthKm": 2.2,
+      "updatedAt": "2025-10-27 13:44:36",
+      "sourceHash": "8e1a02e4bd1815d62a18e1632c1d6d0b89e0d4c7c8f00db76ab59fd21cce7a50",
+      "osmHash": "799a37f5d84de3c2f55ce2f60efdf3f65304b9e31db457d451ac2fb4837ef2b5",
+      "osmReportedLengthKm": "2.3",
+      "maxLateralM": [
+        88.827,
+        21.219
+      ],
+      "sourceFlags": [],
+      "maxGapM": 72.02,
+      "lengthM": 2218,
+      "endsAccess": [
+        {
+          "node": 7519086560,
+          "coordinate": [
+            13.0145272,
+            42.1981836
+          ],
+          "matchCaiEnd": false
+        },
+        {
+          "node": 7524320259,
+          "coordinate": [
+            13.0341059,
+            42.2035368
+          ],
+          "matchCaiEnd": true
+        }
+      ],
+      "disposition": "reserve",
+      "publicRowsCompared": 560,
+      "draftRowsCompared": 400,
+      "nearDuplicates": 0,
+      "startNode": 7524320259,
+      "accessRoad": "SP 29",
+      "authority": "https://www.parchilazio.it/montinavegnacervia-schede-18441-339_ascrea_valle_dell_obito_cai",
+      "kmlSha256": "dc5458441ce64046d0bf86530afa4cbee427c3a7c55a0dbd7ef42e47085358b5",
+      "kmlVertices": 110,
+      "caiVertices": 113,
+      "exactCommonVertices": 110,
+      "allExtraVerticesOnSameLine": true,
+      "notes": "Both ends coincide with the Park track; 88.8 m difference to current OSM is not evidence that the official CAI route was declared closed. Describe the SP29 start at Li Coppi, not Ascrea centre. Current opening not verified."
+    },
+    "12591237": {
+      "osmId": 12591237,
+      "caiId": 9548,
+      "originalExact": true,
+      "ends": [
+        [
+          15.9031652,
+          38.1557884
+        ],
+        [
+          16.0006768,
+          38.2134112
+        ]
+      ],
+      "fromLabel": "Serro Schiavo",
+      "toLabel": "San Luca",
+      "lengthKm": 39.1,
+      "updatedAt": "2025-10-27 13:42:49",
+      "sourceHash": "b002c2c1a43f9ef2c68d9afeecc719c6e0b1caafafa7cabdb9c092b640bcad1f",
+      "osmHash": "e2e9a8fda22bfb66ed06fdd94817216b23ff24338704c32be7ac5fe53e529951",
+      "osmReportedLengthKm": null,
+      "maxLateralM": [
+        56.788,
+        57.95
+      ],
+      "sourceFlags": [],
+      "maxGapM": 86.44,
+      "lengthM": 38995,
+      "endsAccess": [
+        {
+          "node": 1771848891,
+          "coordinate": [
+            15.9031652,
+            38.1557884
+          ],
+          "matchCaiEnd": true
+        },
+        {
+          "node": 1773351205,
+          "coordinate": [
+            16.0006768,
+            38.2134112
+          ],
+          "matchCaiEnd": true
+        }
+      ]
+    },
+    "13487585": {
+      "osmId": 13487585,
+      "caiId": 1315,
+      "originalExact": true,
+      "ends": [
+        [
+          9.3953707,
+          39.3034834
+        ],
+        [
+          9.4161812,
+          39.2735873
+        ]
+      ],
+      "fromLabel": "Sa Coa de Is Mastinaxus",
+      "toLabel": "Maidopis (Mai Topis)",
+      "lengthKm": 5.7,
+      "updatedAt": "2025-10-27 13:45:34",
+      "sourceHash": "59504187a84eaee542ec9c3f8db0a3f7670cde8d48e4a8f5b2f0a5913c5cb7e4",
+      "osmHash": "34c0008d3151ff6d7a3d172f154d1dd43e31717a5b3c4a6e90054dc19b71a270",
+      "osmReportedLengthKm": "5.670",
+      "maxLateralM": [
+        7.433,
+        7.174
+      ],
+      "sourceFlags": [],
+      "maxGapM": 119.05,
+      "lengthM": 5672,
+      "endsAccess": [
+        {
+          "node": 288151734,
+          "coordinate": [
+            9.3953707,
+            39.3034834
+          ],
+          "matchCaiEnd": true
+        },
+        {
+          "node": 2320800166,
+          "coordinate": [
+            9.4161812,
+            39.2735873
+          ],
+          "matchCaiEnd": true
+        }
+      ],
+      "disposition": "held access road",
+      "authority": "https://www.sardegnaforeste.it/notizie?page=5",
+      "noticeDate": "2026-04-29",
+      "notes": "FoReSTAS announced vehicular and pedestrian closure of the Maidopis approach. A confirmed opening or verified alternate access has not been found. Do not equate access restriction with the entire alignment being closed."
+    },
+    "14190748": {
+      "osmId": 14190748,
+      "caiId": 3393,
+      "originalExact": true,
+      "ends": [
+        [
+          12.8126603,
+          42.2461853
+        ],
+        [
+          12.8273186,
+          42.378763
+        ]
+      ],
+      "fromLabel": "Collelungo (La Rota)",
+      "toLabel": "Fonte Colombo",
+      "lengthKm": 17.1,
+      "updatedAt": "2025-10-27 13:42:39",
+      "sourceHash": "565cab9d81fef73890173488bf18d6efaa473656c09fb37abe1f753e304ac009",
+      "osmHash": "804bfa6cbb24c44184444a4445d36c467e5e4a54ee8a49c85df4b3aa59936263",
+      "osmReportedLengthKm": "21.2",
+      "maxLateralM": [
+        0,
+        0.002
+      ],
+      "sourceFlags": [
+        [
+          3974938444,
+          {
+            "barrier": "swing_gate"
+          }
+        ],
+        [
+          3974939482,
+          {
+            "barrier": "hampshire_gate"
+          }
+        ],
+        [
+          9442930256,
+          {
+            "barrier": "swing_gate"
+          }
+        ],
+        [
+          9443153159,
+          {
+            "barrier": "hampshire_gate"
+          }
+        ],
+        [
+          9443386336,
+          {
+            "barrier": "swing_gate"
+          }
+        ]
+      ],
+      "maxGapM": 110.74,
+      "lengthM": 21117,
+      "endsAccess": [
+        {
+          "node": 1837979780,
+          "coordinate": [
+            12.8126603,
+            42.2461853
+          ],
+          "matchCaiEnd": true
+        },
+        {
+          "node": 9443210170,
+          "coordinate": [
+            12.8273186,
+            42.378763
+          ],
+          "matchCaiEnd": true
+        }
+      ],
+      "disposition": "held distance source mismatch; candidate for strict provenance reconciliation, no bypass"
+    },
+    "16618632": {
+      "osmId": 16618632,
+      "caiId": 13652,
+      "originalExact": true,
+      "ends": [
+        [
+          13.162408,
+          42.075865
+        ],
+        [
+          13.1809463,
+          42.0720466
+        ]
+      ],
+      "fromLabel": "Marsia",
+      "toLabel": "Cippo Giovanni Nazzaro",
+      "lengthKm": 2.2,
+      "updatedAt": "2025-10-27 13:41:44",
+      "sourceHash": "ecb465966f0e24ce73291be119ea6db6000a2608f8b6db18212c8b364232c3a7",
+      "osmHash": "dacadf9b5026a6bbc664a4573adf587f30a807db823a3ae7c59568f9e6da3b49",
+      "osmReportedLengthKm": "02.65",
+      "maxLateralM": [
+        8.084,
+        1.525
+      ],
+      "sourceFlags": [],
+      "maxGapM": 55.81,
+      "lengthM": 2157,
+      "endsAccess": [
+        {
+          "node": 11298194283,
+          "coordinate": [
+            13.1625006,
+            42.0758413
+          ],
+          "matchCaiEnd": false
+        },
+        {
+          "node": 6069243699,
+          "coordinate": [
+            13.1809463,
+            42.0720466
+          ],
+          "matchCaiEnd": true
+        }
+      ],
+      "disposition": "reserve",
+      "publicRowsCompared": 226,
+      "draftRowsCompared": 400,
+      "nearDuplicates": 0,
+      "startNode": 6069243699,
+      "accessWays": [
+        645736413,
+        1535204114
+      ],
+      "authority": "https://abruzzoturismo.it/sites/default/files/documenti-brochure/Montagna_Estate_Rifugi_Bivacchi.pdf#page=41",
+      "notes": "Start ties exactly to roads in Marsia parking. Historic regional length 2.65 km kept separate from current 2.2 km CAI and measured 2.157 km; same named endpoints, no private access inferred."
+    },
+    "19723459": {
+      "osmId": 19723459,
+      "caiId": 29052,
+      "originalExact": true,
+      "ends": [
+        [
+          11.7941336,
+          42.6191261
+        ],
+        [
+          11.831759,
+          42.6337679
+        ]
+      ],
+      "fromLabel": "Sentiero dei Briganti",
+      "toLabel": "Latera",
+      "lengthKm": 3.9,
+      "updatedAt": "2026-02-28 09:58:22",
+      "sourceHash": "bf56cacd70b7ff8c1363ef2418004ef6d855b619ca662d512799e920e4f54e2a",
+      "osmHash": "b292ccd3c5f0b47b44669974bc3d7bb4cdb89e69a56ff667f699d6037e9d5bf9",
+      "osmReportedLengthKm": "4.8",
+      "maxLateralM": [
+        0,
+        0.001
+      ],
+      "sourceFlags": [],
+      "maxGapM": 143.19,
+      "lengthM": 4789,
+      "endsAccess": [
+        {
+          "node": 3474655825,
+          "coordinate": [
+            11.7941336,
+            42.6191261
+          ],
+          "matchCaiEnd": true
+        },
+        {
+          "node": 11746883450,
+          "coordinate": [
+            11.831759,
+            42.6337679
+          ],
+          "matchCaiEnd": true
+        }
+      ],
+      "disposition": "held distance source mismatch; candidate for strict provenance reconciliation, no bypass"
+    },
+    "19995944": {
+      "osmId": 19995944,
+      "caiId": 30578,
+      "originalExact": true,
+      "ends": [
+        [
+          9.2111081,
+          46.0621357
+        ],
+        [
+          9.2183564,
+          46.0603888
+        ]
+      ],
+      "fromLabel": "Rifugio Menaggio",
+      "toLabel": "Monte Grona",
+      "lengthKm": 1.5,
+      "updatedAt": "2026-02-13 17:51:56",
+      "sourceHash": "f8a80eae9481731c1bb39677e52542fcad6cdffa82acebe9041e027c3b6e4b7b",
+      "osmHash": "4090f4d60dfd75526e61f7a40540ffef77e1f44708dd58d962a9cdbc731c2d02",
+      "osmReportedLengthKm": "1.600",
+      "maxLateralM": [
+        8.268,
+        3.464
+      ],
+      "sourceFlags": [],
+      "maxGapM": 23.79,
+      "lengthM": 1468,
+      "endsAccess": [
+        {
+          "node": 2340513759,
+          "coordinate": [
+            9.2110915,
+            46.0621345
+          ],
+          "matchCaiEnd": false
+        },
+        {
+          "node": 890818375,
+          "coordinate": [
+            9.2183564,
+            46.0603888
+          ],
+          "matchCaiEnd": true
+        }
+      ]
+    }
+  },
+  "sda3Screen": {
+    "scope": "lead screen only: no route payload, availability inference or publication",
+    "sdaFilter": [
+      3
+    ],
+    "signedInputIds": 3329,
+    "publicTotal": 19778,
+    "shardsFetched": 54,
+    "counts": {
+      "passingMetadataGeometry": 73,
+      "possibleDuplicates": 3,
+      "publicExactDuplicates": 1
+    },
+    "rows": [
+      {
+        "osmId": 7794320,
+        "caiId": 11685,
+        "sda": 3,
+        "ref": "VdF",
+        "from": "Poggio San Lorenzo",
+        "to": "Ponticelli di Scandriglia",
+        "lengthM": 20429,
+        "publicRowsCompared": 334,
+        "draftRowsCompared": 400,
+        "matches": [
+          {
+            "scope": "held-draft",
+            "slug": "osm-hiking-7778933",
+            "sameEdges": false
+          }
+        ],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": true
+      },
+      {
+        "osmId": 7841573,
+        "caiId": 22201,
+        "sda": 3,
+        "ref": "737",
+        "from": "Cresta Serra del Salifizio 704",
+        "to": "La Montagnola",
+        "lengthM": 2434,
+        "publicRowsCompared": 80,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      },
+      {
+        "osmId": 7849045,
+        "caiId": 14844,
+        "sda": 3,
+        "ref": "724",
+        "from": "Piano dell'Acqua",
+        "to": "Grotta dei Lamponi",
+        "lengthM": 27005,
+        "publicRowsCompared": 80,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      },
+      {
+        "osmId": 7849169,
+        "caiId": 22196,
+        "sda": 3,
+        "ref": "741",
+        "from": "Caserma Pitarrone",
+        "to": "Sentiero Monte Pomiciaro 720",
+        "lengthM": 3665,
+        "publicRowsCompared": 80,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      },
+      {
+        "osmId": 8368334,
+        "caiId": 20999,
+        "sda": 3,
+        "ref": "688",
+        "from": "Battiferro",
+        "to": "Strada Statale Flaminia",
+        "lengthM": 8120,
+        "publicRowsCompared": 334,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      },
+      {
+        "osmId": 8374052,
+        "caiId": 19934,
+        "sda": 3,
+        "ref": "555",
+        "from": "Bivio Sentiero N552",
+        "to": "Sentiero N558",
+        "lengthM": 1797,
+        "publicRowsCompared": 226,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      },
+      {
+        "osmId": 9251373,
+        "caiId": 22157,
+        "sda": 3,
+        "ref": "812",
+        "from": "Pontelatone",
+        "to": "Treglia - Trebula Baliensis",
+        "lengthM": 5722,
+        "publicRowsCompared": 34,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      },
+      {
+        "osmId": 9573302,
+        "caiId": 16995,
+        "sda": 3,
+        "ref": "5",
+        "from": "Pettorano Sul Gizio",
+        "to": "Monte Genzana",
+        "lengthM": 7590,
+        "publicRowsCompared": 242,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      },
+      {
+        "osmId": 9574438,
+        "caiId": 16991,
+        "sda": 3,
+        "ref": "7",
+        "from": "Pettorano sul Gizio",
+        "to": "Rifugio La Fascia",
+        "lengthM": 7612,
+        "publicRowsCompared": 242,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      },
+      {
+        "osmId": 9574533,
+        "caiId": 16990,
+        "sda": 3,
+        "ref": "10",
+        "from": "Valle Gentile",
+        "to": "Fonte della Spina",
+        "lengthM": 4478,
+        "publicRowsCompared": 242,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      },
+      {
+        "osmId": 9758811,
+        "caiId": 9552,
+        "sda": 3,
+        "ref": "971",
+        "from": "Zighidi",
+        "to": "Monte Gibéle",
+        "lengthM": 8149,
+        "publicRowsCompared": 0,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      },
+      {
+        "osmId": 9804261,
+        "caiId": 3521,
+        "sda": 3,
+        "ref": "E4",
+        "from": "Piana del Calvario",
+        "to": "Madonna della Mazza",
+        "lengthM": 3349,
+        "publicRowsCompared": 12,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      },
+      {
+        "osmId": 9804426,
+        "caiId": 3530,
+        "sda": 3,
+        "ref": "F4",
+        "from": "Sentiero E1",
+        "to": "Strada delle Majelletta",
+        "lengthM": 3450,
+        "publicRowsCompared": 12,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      },
+      {
+        "osmId": 9804455,
+        "caiId": 3549,
+        "sda": 3,
+        "ref": "F6",
+        "from": "Sentiero F2",
+        "to": "Sentiero G1",
+        "lengthM": 1481,
+        "publicRowsCompared": 12,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      },
+      {
+        "osmId": 9814730,
+        "caiId": 3461,
+        "sda": 3,
+        "ref": "N3",
+        "from": "Sentiero N1",
+        "to": "Sentiero N2",
+        "lengthM": 2682,
+        "publicRowsCompared": 34,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      },
+      {
+        "osmId": 9814770,
+        "caiId": 2043,
+        "sda": 3,
+        "ref": "O1",
+        "from": "Pescocostanzo",
+        "to": "Piano Cerreto",
+        "lengthM": 14558,
+        "publicRowsCompared": 34,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      },
+      {
+        "osmId": 9814812,
+        "caiId": 2040,
+        "sda": 3,
+        "ref": "O4",
+        "from": "Coppo del Diavolo",
+        "to": "Sentiero O3",
+        "lengthM": 5830,
+        "publicRowsCompared": 34,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      },
+      {
+        "osmId": 9814823,
+        "caiId": 3468,
+        "sda": 3,
+        "ref": "O5",
+        "from": "Sentiero O1",
+        "to": "Sentiero O3",
+        "lengthM": 1680,
+        "publicRowsCompared": 34,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      },
+      {
+        "osmId": 9822966,
+        "caiId": 3503,
+        "sda": 3,
+        "ref": "R7",
+        "from": "Sentiero R4",
+        "to": "Colle della Croce",
+        "lengthM": 3238,
+        "publicRowsCompared": 226,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      },
+      {
+        "osmId": 9856853,
+        "caiId": 23554,
+        "sda": 3,
+        "ref": "17",
+        "from": "Rocca di Mezzo",
+        "to": "Pagliare di Tione",
+        "lengthM": 11798,
+        "publicRowsCompared": 226,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      },
+      {
+        "osmId": 9856950,
+        "caiId": 702,
+        "sda": 3,
+        "ref": "21",
+        "from": "Fontecchio",
+        "to": "Bominaco",
+        "lengthM": 6492,
+        "publicRowsCompared": 226,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      },
+      {
+        "osmId": 9857528,
+        "caiId": 21115,
+        "sda": 3,
+        "ref": "R9B",
+        "from": "SS 5",
+        "to": "Monte Ocre",
+        "lengthM": 6408,
+        "publicRowsCompared": 226,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      },
+      {
+        "osmId": 9857764,
+        "caiId": 21132,
+        "sda": 3,
+        "ref": "14A",
+        "from": "Rovere",
+        "to": "Prati del Sirente",
+        "lengthM": 8690,
+        "publicRowsCompared": 226,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      },
+      {
+        "osmId": 9864584,
+        "caiId": 19149,
+        "sda": 3,
+        "ref": "20B",
+        "from": "Campana",
+        "to": "Terranera",
+        "lengthM": 4557,
+        "publicRowsCompared": 226,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      },
+      {
+        "osmId": 9864591,
+        "caiId": 19164,
+        "sda": 3,
+        "ref": "20C",
+        "from": "Campana",
+        "to": "Pagliare di Fagnano",
+        "lengthM": 4595,
+        "publicRowsCompared": 226,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      },
+      {
+        "osmId": 9864626,
+        "caiId": 20136,
+        "sda": 3,
+        "ref": "22B",
+        "from": "Roccapreturo",
+        "to": "Colle della Difensa",
+        "lengthM": 3456,
+        "publicRowsCompared": 226,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      },
+      {
+        "osmId": 9864864,
+        "caiId": 14731,
+        "sda": 3,
+        "ref": "8",
+        "from": "Peschio Rovicino",
+        "to": "Monte Bicchero",
+        "lengthM": 6655,
+        "publicRowsCompared": 226,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      },
+      {
+        "osmId": 10478815,
+        "caiId": 3507,
+        "sda": 3,
+        "ref": "A11",
+        "from": "Sentiero A8",
+        "to": "Fonte Fredda",
+        "lengthM": 2777,
+        "publicRowsCompared": 226,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      },
+      {
+        "osmId": 10479714,
+        "caiId": 777,
+        "sda": 3,
+        "ref": "2",
+        "from": "Bocca di Teve",
+        "to": "Colle del Bicchero",
+        "lengthM": 7802,
+        "publicRowsCompared": 226,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      },
+      {
+        "osmId": 10482736,
+        "caiId": 21124,
+        "sda": 3,
+        "ref": "9A",
+        "from": "Fonte Capo La Maina",
+        "to": "Monte Magnola",
+        "lengthM": 9268,
+        "publicRowsCompared": 226,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      },
+      {
+        "osmId": 10799738,
+        "caiId": 8904,
+        "sda": 3,
+        "ref": "226",
+        "from": "Sentiero N228",
+        "to": "Bivio Sentiero N227-N224",
+        "lengthM": 4444,
+        "publicRowsCompared": 226,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      },
+      {
+        "osmId": 11053105,
+        "caiId": 16907,
+        "sda": 3,
+        "ref": "M11",
+        "from": "Buttogno",
+        "to": "Monte Mater",
+        "lengthM": 4349,
+        "publicRowsCompared": 634,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      },
+      {
+        "osmId": 11142730,
+        "caiId": 20200,
+        "sda": 3,
+        "ref": "452",
+        "from": "SP52",
+        "to": "Settecerri",
+        "lengthM": 5417,
+        "publicRowsCompared": 226,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      },
+      {
+        "osmId": 11162023,
+        "caiId": 5914,
+        "sda": 3,
+        "ref": "313",
+        "from": "Sentiero N311",
+        "to": "Forcella del Fargno",
+        "lengthM": 4191,
+        "publicRowsCompared": 226,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      },
+      {
+        "osmId": 11178264,
+        "caiId": 21674,
+        "sda": 3,
+        "ref": "333a",
+        "from": "Cima La Rocchetta",
+        "to": "Cima Lepri",
+        "lengthM": 1577,
+        "publicRowsCompared": 226,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      },
+      {
+        "osmId": 11826979,
+        "caiId": 21668,
+        "sda": 3,
+        "ref": "318",
+        "from": "Sentiero N317",
+        "to": "Sentiero N323",
+        "lengthM": 2747,
+        "publicRowsCompared": 226,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      },
+      {
+        "osmId": 11987192,
+        "caiId": 8902,
+        "sda": 3,
+        "ref": "243",
+        "from": "Sentiero N226",
+        "to": "Ara del Re",
+        "lengthM": 1364,
+        "publicRowsCompared": 226,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      },
+      {
+        "osmId": 12311531,
+        "caiId": 11115,
+        "sda": 3,
+        "ref": "301",
+        "from": "Piana degli Albanesi",
+        "to": "Ponte Arcera - SS118",
+        "lengthM": 16446,
+        "publicRowsCompared": 13,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      },
+      {
+        "osmId": 12694655,
+        "caiId": 2123,
+        "sda": 3,
+        "ref": "124",
+        "from": "Ponte Tarantonio",
+        "to": "Salice",
+        "lengthM": 5247,
+        "publicRowsCompared": 83,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      },
+      {
+        "osmId": 12754821,
+        "caiId": 19309,
+        "sda": 3,
+        "ref": "3C",
+        "from": "Col de Nannaz",
+        "to": "Becca Trecare",
+        "lengthM": 2227,
+        "publicRowsCompared": 2104,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      },
+      {
+        "osmId": 12873578,
+        "caiId": 872,
+        "sda": 3,
+        "ref": "202",
+        "from": "Tossicia",
+        "to": "Colle Cennone",
+        "lengthM": 6390,
+        "publicRowsCompared": 226,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      },
+      {
+        "osmId": 12989804,
+        "caiId": 1422,
+        "sda": 3,
+        "ref": "541A",
+        "from": "Bv. sentiero 541",
+        "to": "Mura Megalitiche di Montenerodomo",
+        "lengthM": 1426,
+        "publicRowsCompared": 34,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      },
+      {
+        "osmId": 13034230,
+        "caiId": 2783,
+        "sda": 3,
+        "ref": "542",
+        "from": "Bivio sentiero 541",
+        "to": "Colledimacine",
+        "lengthM": 4366,
+        "publicRowsCompared": 46,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      },
+      {
+        "osmId": 13314253,
+        "caiId": 23503,
+        "sda": 3,
+        "ref": "S",
+        "from": "Sentiero S",
+        "to": "Eremo S. Onofrio",
+        "lengthM": 1369,
+        "publicRowsCompared": 226,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      },
+      {
+        "osmId": 13374122,
+        "caiId": 27908,
+        "sda": 3,
+        "ref": "CSB",
+        "from": "Subiaco",
+        "to": "Trevi nel Lazio",
+        "lengthM": 16848,
+        "publicRowsCompared": 242,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      },
+      {
+        "osmId": 13389836,
+        "caiId": 15777,
+        "sda": 3,
+        "ref": "922",
+        "from": "Ferla",
+        "to": "Sella Filipporto",
+        "lengthM": 12396,
+        "publicRowsCompared": 80,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      },
+      {
+        "osmId": 13439745,
+        "caiId": 18853,
+        "sda": 3,
+        "ref": "520",
+        "from": "Scala Greca",
+        "to": "Casino Grande",
+        "lengthM": 7800,
+        "publicRowsCompared": 30,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      },
+      {
+        "osmId": 13699080,
+        "caiId": 20710,
+        "sda": 3,
+        "ref": "162B",
+        "from": "Bivio Sentiero 162 e 162A",
+        "to": "Cozzo di Paola",
+        "lengthM": 1394,
+        "publicRowsCompared": 2,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      },
+      {
+        "osmId": 14158272,
+        "caiId": 3775,
+        "sda": 3,
+        "ref": "700A",
+        "from": "Bivio Percorso 700",
+        "to": "Ingresso Is Arenas",
+        "lengthM": 1544,
+        "publicRowsCompared": 35,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      },
+      {
+        "osmId": 14187439,
+        "caiId": 12297,
+        "sda": 3,
+        "ref": "457",
+        "from": "Sella di corno",
+        "to": "Monte Calvo",
+        "lengthM": 5191,
+        "publicRowsCompared": 226,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      },
+      {
+        "osmId": 14189390,
+        "caiId": 15899,
+        "sda": 3,
+        "ref": "481",
+        "from": "Casali d'Aschi",
+        "to": "Fonte di Vico",
+        "lengthM": 3312,
+        "publicRowsCompared": 242,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      },
+      {
+        "osmId": 14259893,
+        "caiId": 1711,
+        "sda": 3,
+        "ref": "651",
+        "from": "Cervara di Roma",
+        "to": "Fonte del Pozzotello",
+        "lengthM": 46454,
+        "publicRowsCompared": 242,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      },
+      {
+        "osmId": 14598627,
+        "caiId": 23680,
+        "sda": 3,
+        "ref": "920_2",
+        "from": "Bonacina",
+        "to": "Versasio",
+        "lengthM": 1156,
+        "publicRowsCompared": 822,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      },
+      {
+        "osmId": 14630834,
+        "caiId": 19453,
+        "sda": 3,
+        "ref": "5B",
+        "from": "Veulla",
+        "to": "Ruderi Alto Forno",
+        "lengthM": 3008,
+        "publicRowsCompared": 2104,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      },
+      {
+        "osmId": 14745265,
+        "caiId": 10998,
+        "sda": 3,
+        "ref": "341",
+        "from": "SP47",
+        "to": "Monte Gorzano",
+        "lengthM": 9004,
+        "publicRowsCompared": 226,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      },
+      {
+        "osmId": 14965129,
+        "caiId": 17924,
+        "sda": 3,
+        "ref": "17A",
+        "from": "Rocca di Mezzo",
+        "to": "Valle Cordora",
+        "lengthM": 2827,
+        "publicRowsCompared": 226,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      },
+      {
+        "osmId": 15885822,
+        "caiId": 1414,
+        "sda": 3,
+        "ref": "313",
+        "from": "Monteponi (Iglesias)",
+        "to": "Nebida",
+        "lengthM": 10092,
+        "publicRowsCompared": 47,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      },
+      {
+        "osmId": 15887322,
+        "caiId": 930,
+        "sda": 3,
+        "ref": "315",
+        "from": "Monte Scorra",
+        "to": "Funtana Coperta",
+        "lengthM": 3166,
+        "publicRowsCompared": 47,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      },
+      {
+        "osmId": 15900183,
+        "caiId": 901,
+        "sda": 3,
+        "ref": "512",
+        "from": "Villaggio Normann",
+        "to": "Gonnesa",
+        "lengthM": 12843,
+        "publicRowsCompared": 47,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      },
+      {
+        "osmId": 16055819,
+        "caiId": 11389,
+        "sda": 3,
+        "ref": "508B",
+        "from": "Bv. Sentiero 507",
+        "to": "Bv. Sentiero 508",
+        "lengthM": 1387,
+        "publicRowsCompared": 46,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      },
+      {
+        "osmId": 16057914,
+        "caiId": 15381,
+        "sda": 3,
+        "ref": "502A",
+        "from": "Pereto o Villa Romana",
+        "to": "Sent. 501 o 502",
+        "lengthM": 1178,
+        "publicRowsCompared": 226,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      },
+      {
+        "osmId": 16119066,
+        "caiId": 13321,
+        "sda": 3,
+        "ref": "729A",
+        "from": "Piazzale Giarrita",
+        "to": "Serra Buffa",
+        "lengthM": 1678,
+        "publicRowsCompared": 30,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      },
+      {
+        "osmId": 16184029,
+        "caiId": 11810,
+        "sda": 3,
+        "ref": "Q9",
+        "from": "Pescosolido",
+        "to": "Fonte Astuni",
+        "lengthM": 13820,
+        "publicRowsCompared": 242,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      },
+      {
+        "osmId": 17445928,
+        "caiId": 4845,
+        "sda": 3,
+        "ref": "514",
+        "from": "Santa Maria di Acquasanta",
+        "to": "Vallesaggia di Acquasanta",
+        "lengthM": 1797,
+        "publicRowsCompared": 226,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      },
+      {
+        "osmId": 17921485,
+        "caiId": 3711,
+        "sda": 3,
+        "ref": "105A",
+        "from": "Bivio sentiero 105",
+        "to": "Conca de sa Rutta",
+        "lengthM": 1955,
+        "publicRowsCompared": 47,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      },
+      {
+        "osmId": 18593549,
+        "caiId": 27848,
+        "sda": 3,
+        "ref": "503",
+        "from": "Area Sportiva Tornareccio",
+        "to": "Mura Megalitiche",
+        "lengthM": 8088,
+        "publicRowsCompared": 46,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      },
+      {
+        "osmId": 18642708,
+        "caiId": 27890,
+        "sda": 3,
+        "ref": "815",
+        "from": "Villa Santa Croce",
+        "to": "Vallata",
+        "lengthM": 3791,
+        "publicRowsCompared": 34,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      },
+      {
+        "osmId": 18737046,
+        "caiId": 27997,
+        "sda": 3,
+        "ref": "400",
+        "from": "Su Niu 'e S'Achili (San Nicolo' Gerrei)",
+        "to": "Burcei",
+        "lengthM": 27192,
+        "publicRowsCompared": 35,
+        "draftRowsCompared": 400,
+        "matches": [
+          {
+            "scope": "live",
+            "slug": "osm-hiking-11594426",
+            "sameEdges": true
+          }
+        ],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": true
+      },
+      {
+        "osmId": 19118747,
+        "caiId": 28321,
+        "sda": 3,
+        "ref": "513",
+        "from": "Verrecchie",
+        "to": "Passo del taglietto",
+        "lengthM": 4919,
+        "publicRowsCompared": 226,
+        "draftRowsCompared": 400,
+        "matches": [
+          {
+            "scope": "live",
+            "slug": "osm-hiking-15061606",
+            "sameEdges": false
+          }
+        ],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": true
+      },
+      {
+        "osmId": 19120296,
+        "caiId": 28325,
+        "sda": 3,
+        "ref": "503",
+        "from": "Pereto",
+        "to": "Cima di Vallevona",
+        "lengthM": 10875,
+        "publicRowsCompared": 226,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      },
+      {
+        "osmId": 19164172,
+        "caiId": 28350,
+        "sda": 3,
+        "ref": "578A",
+        "from": "Bivio 578/578A Castello della Ceria",
+        "to": "Fontanella della Signora e Punto informazione",
+        "lengthM": 5977,
+        "publicRowsCompared": 242,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      },
+      {
+        "osmId": 19449391,
+        "caiId": 28692,
+        "sda": 3,
+        "ref": "340",
+        "from": "Tempio di Antas",
+        "to": "Sa Corona Arrubia",
+        "lengthM": 3764,
+        "publicRowsCompared": 47,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      },
+      {
+        "osmId": 19626473,
+        "caiId": 28841,
+        "sda": 3,
+        "ref": "539",
+        "from": "Piccola Svizzera - Tagliacozzo",
+        "to": "Via della Legna passando per Monte la Difesa",
+        "lengthM": 3981,
+        "publicRowsCompared": 226,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      }
+    ]
+  },
+  "reservesAdded": [
+    11098448,
+    16618632
+  ],
+  "documentedReserveTotal": 18,
+  "upper": {
+    "possibleIfTwoOpenCasesResolved": 390,
+    "ifBothKeptOut": 388,
+    "shortfallsTo400": [
+      10,
+      12
+    ]
+  },
+  "independentThumbs": {
+    "main": "44cd60f7754f26c6007546329f94e8d7a6b0ef7c",
+    "head": "159f09fc3d7fd9c7c24c278139d6a4b912ef946b",
+    "localMergeTree": "452d6e05a9e8210099748a591602321066e0591b",
+    "conflicts": 0,
+    "off": true,
+    "publicManifestHttp": 404
+  }
+}
