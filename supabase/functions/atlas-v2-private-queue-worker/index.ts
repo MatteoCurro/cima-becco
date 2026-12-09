@@ -1,0 +1,83 @@
+// Private shadow worker. No public deploy, no unrestricted database API.
+// Candidate acceptance uses an exact expiring commit; after integration only
+// owner-controlled main/manual workflow can export queued private revisions.
+import {createRemoteJWKSet,jwtVerify} from 'npm:jose@5.9.6';
+import postgres from 'npm:postgres@3.4.5';
+import {createClient} from 'npm:@supabase/supabase-js@2.49.4';
+const repo='MatteoCurro/cima-becco',repoId='1474210281',branch='refs/heads/feat/atlas-v2-coverage-history';
+const pin='__PINNED_COMMIT__',expiry=Date.parse('2026-12-09T15:30:00Z');
+const issuer='https://token.actions.githubusercontent.com',audience='cimabecco-atlas-private-queue-v1';
+const workflow=repo+'/.github/workflows/atlas-v2-private-queue-worker.yml@';
+const baseline='76b6fd8f1d468e1c94fd63352e5fc26799666edd';
+const jwks=createRemoteJWKSet(new URL(issuer+'/.well-known/jwks'));
+const sql=postgres(Deno.env.get('SUPABASE_DB_URL')!,{prepare:false,max:1,idle_timeout:15,connect_timeout:10});
+const storage=createClient(Deno.env.get('SUPABASE_URL')!,Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!,{auth:{persistSession:false,autoRefreshToken:false}}).storage;
+const bucket='atlas-tracks-private',uuid=/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i;
+const digest=async(b:Uint8Array)=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b)),v=>v.toString(16).padStart(2,'0')).join('');
+const json=(v:unknown,status=200)=>Response.json(v,{status,headers:{'Cache-Control':'no-store'}});
+async function authorize(req:Request){
+ const h=req.headers.get('authorization')??'';
+ if(!h.startsWith('Bearer ')||h.length>16000)return null;
+ try{
+  const {payload:p}=await jwtVerify(h.slice(7),jwks,{issuer,audience,algorithms:['RS256'],requiredClaims:['exp','iat','sub','repository_id','ref','sha','workflow_ref','workflow_sha','event_name']});
+  if(p.repository!==repo||p.repository_id!==repoId||p.workflow_sha!==p.sha||p.workflow_ref!==workflow+p.ref)return null;
+  if(p.ref===branch&&p.sha===pin&&/^[a-f0-9]{40}$/.test(pin)&&p.event_name==='push'&&Date.now()<expiry)return 'acceptance';
+  if(p.ref==='refs/heads/main'&&p.event_name==='workflow_dispatch'&&p.sub==='repo:'+repo+':ref:refs/heads/main')return 'main';
+  return null;
+ }catch{return null;}
+}
+async function fingerprint(tx:any){
+ const [p]=await tx.unsafe("select count(*)::int as count,md5(coalesce(string_agg(e.entity_id::text||':'||e.kind||':'||e.atlas_id||':'||d.content_md5||':'||md5(d.external_fields::text)||':'||coalesce(d.source_path,'')||':'||coalesce(d.source_pointer,'')||':'||coalesce(d.source_blob_sha,''),',' order by e.entity_id),'')) as digest from public.cima_atlas_entities e join cima_atlas_v2_private.entity_data d using(entity_id) where e.publication_state='published'");
+ const [q]=await tx.unsafe("select count(*)::int as count,md5(coalesce(string_agg(request_id::text||':'||coalesce(revision_id::text,'')||':'||base_content_md5||':'||md5(queued_content::text)||':'||md5(queued_fields::text),',' order by request_id),'')) as digest from cima_atlas_v2_private.publication_queue_ready_v1");
+ return {count:p.count,digest:p.digest,queued:q.count,queueDigest:q.digest};
+}
+const selectRequests="select jsonb_build_object('schema','cimabecco.atlas-publication-request.v1','request_id',q.request_id,'entity_id',q.entity_id,'revision_id',q.revision_id,'base_content_md5',q.base_content_md5,'kind',q.kind,'atlas_id',q.atlas_id,'path',q.path,'publication_state',q.publication_state,'payload',q.payload,'external_fields',q.external_fields,'content_md5',d.content_md5,'source_path',d.source_path,'source_pointer',d.source_pointer,'source_blob_sha',d.source_blob_sha,'queued_content',q.queued_content,'queued_fields',q.queued_fields,'specs',coalesce((select jsonb_agg(to_jsonb(s) order by s.field_key) from cima_cms_private.atlas_v2_field_specs(q.kind,q.atlas_id) s),'[]'::jsonb)) as bundle from cima_atlas_v2_private.publication_queue_ready_v1 q join cima_atlas_v2_private.entity_data d using(entity_id) order by q.request_id limit 501";
+Deno.serve(async req=>{
+ if(req.method!=='POST')return json({error:'method'},405);
+ const mode=await authorize(req);if(!mode)return json({error:'unauthorized'},401);
+ try{
+ const action=new URL(req.url).searchParams.get('action')??'';
+ if(action==='fingerprint')return json(await fingerprint(sql));
+ if(action==='page'){
+  const {cursor}=await req.json();if(typeof cursor!=='string'||!uuid.test(cursor))return json({error:'cursor'},400);
+  const rows=await sql.unsafe("select e.entity_id,e.kind,e.atlas_id,e.publication_state,d.payload,d.external_fields,d.content_md5,d.source_path,d.source_pointer,d.source_blob_sha from public.cima_atlas_entities e join cima_atlas_v2_private.entity_data d using(entity_id) where e.publication_state='published' and e.entity_id>$1::uuid order by e.entity_id limit 500",[cursor]);
+  return json({rows});
+ }
+ if(action==='requests'){
+  const rows=await sql.unsafe(selectRequests);
+  if(rows.length>500)return json({error:'bounded batch exceeded'},409);
+  return json({requests:rows.map((r:any)=>r.bundle)});
+ }
+ if(action==='acceptance'&&mode==='acceptance'){
+  const [r]=await sql.unsafe("select e.entity_id,e.kind,e.atlas_id,e.path,e.publication_state,d.payload,d.external_fields,d.content_md5,d.source_path,d.source_pointer,d.source_blob_sha,md5(d.content_md5||':'||d.external_fields::text) as base_content_md5,(select jsonb_agg(to_jsonb(s) order by s.field_key) from cima_cms_private.atlas_v2_field_specs(e.kind,e.atlas_id) s) as specs from public.cima_atlas_entities e join cima_atlas_v2_private.entity_data d using(entity_id) where e.kind='trail' and e.atlas_id='osm-hiking-10410325' and e.publication_state='published'");
+  if(!r)return json({error:'acceptance record unavailable'},409);
+  return json({request:{...r,schema:'cimabecco.atlas-publication-request.v1',request_id:'12345678-0000-4000-8000-000000000001',revision_id:'12345678-0000-4000-8000-000000000002',queued_content:{},queued_fields:{'fact:operator':'CMS shadow acceptance only'}}});
+ }
+ if(action==='store'&&mode==='main'){
+  const n=Number(req.headers.get('content-length'));if(!Number.isFinite(n)||n<1||n>24*1024*1024)return json({error:'size'},413);
+  const raw=new Uint8Array(await req.arrayBuffer());if(raw.length!==n)return json({error:'size'},400);
+  const stream=new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip')).getReader();
+  const chunks:Uint8Array[]=[];let total=0;while(true){const {done,value}=await stream.read();if(done)break;total+=value.length;if(total>80*1024*1024){await stream.cancel();return json({error:'size'},413);}chunks.push(value);}
+  const unpacked=new Uint8Array(total);let offset=0;for(const c of chunks){unpacked.set(c,offset);offset+=c.length;}
+  const pack=JSON.parse(new TextDecoder().decode(unpacked)),plan=pack.plan;
+  if(pack.schema!=='cimabecco.atlas-private-shadow-delta.v1'||pack.baseline!==baseline||!plan||plan.complete!==true||plan.published!==false||!Array.isArray(plan.requests)||!plan.requests.length||plan.requests.length>500||!Array.isArray(pack.files)||pack.files.some((f:any)=>typeof f.path!=='string'||f.path.includes('..')||f.path.startsWith('/')||!f.path.endsWith('.json')||!f.data))return json({error:'invalid candidate'},400);
+  const before=await fingerprint(sql);if(before.digest!==pack.snapshot?.digest||before.queueDigest!==pack.snapshot?.queueDigest||before.queued!==plan.requests.length)return json({error:'stale snapshot'},409);
+  const ready=(await sql.unsafe(selectRequests)).map((r:any)=>r.bundle);
+  if(ready.length!==plan.requests.length||plan.requests.some((q:any)=>!ready.some((r:any)=>r.request_id===q.request_id&&r.entity_id===q.entity_id&&r.revision_id===q.revision_id&&r.base_content_md5===q.base_content_md5)))return json({error:'stale queue'},409);
+  const sha=await digest(raw),key='atlas/publisher/sha256/'+sha.slice(0,2)+'/'+sha+'.json.gz';
+  const b=await storage.getBucket(bucket);if(b.error||b.data?.public!==false)return json({error:'private archive unavailable'},500);
+  const store=storage.from(bucket);await store.upload(key,raw,{contentType:'application/gzip',upsert:false,cacheControl:'3600'});
+  const check=await store.download(key);if(check.error||!check.data||await digest(new Uint8Array(await check.data.arrayBuffer()))!==sha)return json({error:'archive integrity'},500);
+  const result=await sql.begin(async(tx:any)=>{
+   for(const q of [...ready].sort((a:any,b:any)=>(a.kind+':'+a.atlas_id).localeCompare(b.kind+':'+b.atlas_id)))await tx.unsafe("select pg_advisory_xact_lock(hashtextextended($1,5491))",[q.kind+':'+q.atlas_id]);
+   const again=await fingerprint(tx);if(again.digest!==before.digest||again.queueDigest!==before.queueDigest||again.queued!==before.queued)throw Error('stale');
+   await tx.unsafe("insert into cima_atlas_v2_private.publication_exports(sha256,storage_key,baseline_commit,snapshot_digest,request_count,changed_files,stored_bytes) values($1,$2,$3,$4,$5,$6,$7) on conflict(sha256) do nothing",[sha,key,baseline,before.digest,ready.length,pack.files.length,raw.length]);
+   const ids=ready.map((q:any)=>q.request_id);
+   const updated=await tx.unsafe("update cima_atlas_v2_private.publication_queue set state='exported',finished_at=now(),export_sha256=$1 where request_id=any($2::uuid[]) and state='ready_for_shadow' returning request_id",[sha,ids]);
+   if(updated.length!==ids.length)throw Error('stale');
+   return {exported:updated.length,changedFiles:pack.files.length,sha256:sha,published:false};
+  });return json(result);
+ }
+ return json({error:'action unavailable'},400);
+ }catch(e){console.error('atlas private queue worker failed');return json({error:'worker failed'},500);}
+});

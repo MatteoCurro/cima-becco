@@ -1,0 +1,59 @@
+name: Atlas V2 private queue worker
+on:
+  push:
+    branches: [feat/atlas-v2-coverage-history]
+    paths: ['.github/workflows/atlas-v2-private-queue-worker.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+  id-token: write
+concurrency:
+  group: atlas-v2-private-queue
+  cancel-in-progress: false
+jobs:
+  shadow:
+    if: github.event_name == 'push' || github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch pinned deployed source for existing adapters
+        run: git fetch --no-tags --depth=1 origin 76b6fd8f1d468e1c94fd63352e5fc26799666edd
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Recover immutable deployed data
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p build/atlas-v2-shadow/baseline /tmp/baseline
+          gh api repos/MatteoCurro/cima-becco/actions/artifacts/16278855399/zip >/tmp/baseline.zip
+          unzip -q /tmp/baseline.zip -d /tmp/baseline
+          python3 - <<'PY'
+          import json,hashlib,zipfile,tarfile,shutil,pathlib
+          root=pathlib.Path('/tmp/baseline')
+          manifest=json.loads((root/'manifest.json').read_text())
+          p=root/'original-pages.zip'
+          if hashlib.sha256(p.read_bytes()).hexdigest()!=manifest['zip_sha256']:raise RuntimeError('Baseline checksum')
+          with zipfile.ZipFile(p) as z:
+              members=[m for m in z.infolist() if m.filename.endswith(('.tar','.tar.gz','.tgz'))]
+              if len(members)!=1:raise RuntimeError('Tar mismatch')
+              with z.open(members[0]) as src,open('/tmp/pages.tar','wb') as dst:shutil.copyfileobj(src,dst)
+          out=pathlib.Path('build/atlas-v2-shadow/baseline')
+          with tarfile.open('/tmp/pages.tar','r:*') as tar:
+              for m in tar:
+                  name=m.name.removeprefix('./')
+                  if not m.isfile() or not name.startswith('data/'):continue
+                  target=pathlib.PurePosixPath(name)
+                  if '..' in target.parts or target.is_absolute():raise RuntimeError('Unsafe archive path')
+                  dest=out.joinpath(*target.parts[1:]);dest.parent.mkdir(parents=True,exist_ok=True)
+                  with tar.extractfile(m) as src,dest.open('wb') as dst:shutil.copyfileobj(src,dst)
+          if not (out/'routes-tiles').is_dir() or not (out/'atlas'/'editorial-catalog-v1.json').exists():raise RuntimeError('Missing actual frontend data')
+          PY
+      - name: Consume private publication queue, never upload candidate to GitHub
+        run: node scripts/atlas_v2_private_queue_worker.mjs
+      - name: Remove private runner files
+        if: always()
+        run: rm -rf build/atlas-v2-shadow /tmp/baseline /tmp/baseline.zip /tmp/pages.tar

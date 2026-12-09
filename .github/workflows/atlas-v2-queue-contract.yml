@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - 'scripts/atlas_v2_queue_projection*'
+      - 'vitest.atlas-publisher.config.mjs'
       - 'scripts/atlas_v2_shadow_publish.mjs'
       - 'scripts/atlas_v2_record_projection*'
       - 'src/lib/atlasV2Projection.mjs'
@@ -20,4 +21,4 @@ jobs:
           node-version: '22'
       - run: node --check scripts/atlas_v2_shadow_publish.mjs
       - run: npm ci
-      - run: npx vitest run scripts/atlas_v2_queue_projection.test.mjs scripts/atlas_v2_record_projection.test.mjs
+      - run: npx vitest run --config vitest.atlas-publisher.config.mjs

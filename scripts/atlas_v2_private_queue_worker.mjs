@@ -1,0 +1,62 @@
+import fs from 'node:fs';
+import {join} from 'node:path';
+import {execFileSync} from 'node:child_process';
+import {isDeepStrictEqual as equal} from 'node:util';
+import {gzipSync} from 'node:zlib';
+const root='build/atlas-v2-shadow',baseline=join(root,'baseline'),input=join(root,'published.ndjson'),output=join(root,'output');
+const mode=process.env.GITHUB_EVENT_NAME==='push'?'acceptance':'main';
+const endpoint='https://xdzqxliaodmpwnbyjntd.supabase.co/functions/v1/atlas-v2-private-queue-worker';
+let token='';
+async function getToken(){
+ const r=await fetch(process.env.ACTIONS_ID_TOKEN_REQUEST_URL+'&audience=cimabecco-atlas-private-queue-v1',{headers:{authorization:'Bearer '+process.env.ACTIONS_ID_TOKEN_REQUEST_TOKEN}});
+ if(!r.ok)throw Error('OIDC unavailable');token=(await r.json()).value;if(!token)throw Error('OIDC token missing');
+ console.log('::add-mask::'+token);
+}
+async function call(action,body={},binary=false){
+ for(let attempt=0;attempt<24;attempt++){
+  if(!token)await getToken();
+  const r=await fetch(endpoint+'?action='+action,{method:'POST',headers:{authorization:'Bearer '+token,'content-type':binary?'application/gzip':'application/json'},body:binary?body:JSON.stringify(body)});
+  if(r.ok)return r.json();
+  if(![401,404,429,503].includes(r.status))throw Error('Private worker '+action+' failed: '+r.status);
+  if(r.status===401)token='';
+  await new Promise(resolve=>setTimeout(resolve,3000));
+ }
+ throw Error('Private worker unavailable');
+}
+const before=await call('fingerprint');
+if(!Number.isInteger(before.count)||before.count<40000||!/^[a-f0-9]{32}$/.test(before.digest))throw Error('Unexpected published snapshot');
+fs.writeFileSync(input,'',{flag:'wx',mode:0o600});
+let cursor='00000000-0000-0000-0000-000000000000',count=0;
+for(let page=0;page<200;page++){
+ const {rows}=await call('page',{cursor});
+ if(!Array.isArray(rows)||rows.length>500)throw Error('Invalid page');
+ if(!rows.length)break;
+ for(const r of rows)if(r.publication_state!=='published'||r.entity_id<=cursor)throw Error('Invalid published record');
+ cursor=rows.at(-1).entity_id;
+ fs.appendFileSync(input,rows.map(r=>JSON.stringify(r)).join('\n')+'\n');count+=rows.length;
+}
+const requests=mode==='acceptance'?[(await call('acceptance')).request]:(await call('requests')).requests;
+const after=await call('fingerprint');
+if(count!==before.count||!equal(after,before))throw Error('Concurrent snapshot changes');
+if(!requests.length){console.log('No prepared requests; no export.');process.exit(0);}
+const queue=join(root,'requests.json');fs.writeFileSync(queue,JSON.stringify(requests),{flag:'wx',mode:0o600});
+execFileSync('node',['scripts/atlas_v2_shadow_publish.mjs',baseline,input,output,queue],{stdio:['ignore','pipe','pipe']});
+const report=JSON.parse(fs.readFileSync(join(output,'report.json'),'utf8')),plan=JSON.parse(fs.readFileSync(join(output,'publication-plan.json'),'utf8'));
+if(!report.complete||!plan.complete||plan.requests.length!==requests.length)throw Error('Candidate blocked: '+JSON.stringify({projection:report.blocked,queue:plan.blocked.length}));
+const paths=[];function scan(dir,prefix=''){for(const entry of fs.readdirSync(dir,{withFileTypes:true})){const path=prefix+entry.name;if(entry.isDirectory())scan(join(dir,entry.name),path+'/');else if(entry.isFile()&&path.endsWith('.json'))paths.push(path);}}
+scan(join(output,'data'));
+const files=[];for(const path of paths){
+ const a=fs.readFileSync(join(baseline,path),'utf8'),b=fs.readFileSync(join(output,'data',path),'utf8');
+ if(a===b)continue;const data=JSON.parse(b);if(!equal(JSON.parse(a),data))files.push({path,data});
+}
+if(files.length!==report.semanticChanges)throw Error('Delta mismatch');
+if(mode==='acceptance'){
+ if(plan.requests.length!==1||files.length<1||files.length>2||!files.some(f=>f.path.startsWith('routes-tiles/')))throw Error('Real route acceptance mismatch');
+ for(const f of files){const old=JSON.parse(fs.readFileSync(join(baseline,f.path),'utf8'));const oldRows=Array.isArray(old)?old:old.routes,newRows=Array.isArray(f.data)?f.data:f.data.routes;const idx=oldRows.findIndex(r=>r.slug==='osm-hiking-10410325');if(idx<0)throw Error('Unexpected changed file');const expected=structuredClone(old);(Array.isArray(expected)?expected:expected.routes)[idx].operator='CMS shadow acceptance only';if(!equal(expected,f.data))throw Error('Unrelated data changed');}
+ console.log(JSON.stringify({mode:'acceptance',records:count,changedFiles:files.length,unrelatedChanges:0,privateWrites:0,published:false}));process.exit(0);
+}
+const pack={schema:'cimabecco.atlas-private-shadow-delta.v1',baseline:'76b6fd8f1d468e1c94fd63352e5fc26799666edd',snapshot:before,plan,files};
+const data=gzipSync(JSON.stringify(pack));
+const result=await call('store',data,true);
+if(result.exported!==requests.length||result.published!==false)throw Error('Private export not confirmed');
+console.log(JSON.stringify({exported:result.exported,changedFiles:result.changedFiles,published:false}));
