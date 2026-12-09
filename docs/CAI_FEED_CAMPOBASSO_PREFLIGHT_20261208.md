@@ -16,3 +16,9 @@ Decisione: non assegnare in massa `organizerOrganizationId` in base all'host RSS
 - **Caso di collaudo utile:** la [scheda Monte Coccovello](https://cailagonegro.com/2026/11/11/domenica-15-novembre-2026-monte-coccovello/) è HTTP 200 e indica nel titolo il 22 novembre 2026; il permalink contiene il 15, mentre la pubblicazione RSS è l'11. Non dedurre date di attività da slug o date RSS. È un'escursione, non un corso. Il [corso di primo soccorso del giugno 2025](https://cailagonegro.com/) è storico, non un prossimo corso.
 - **Castrovillari (`org:cai:sezione:9244005`):** [programma ufficiale HTML](https://www.caicastrovillari.it/prog.php) disponibile, nessun feed verificato. Il calendario è un link separato; nessun nuovo estrattore HTML per questo pilota.
 - **Utilizzo:** usare lo stesso componente bacheca, mantenere distinti notizie e corsi, deduplicare per URL canonico dell'editore e conservare l'organizzatore separato dall'editore. Nessun aggiornamento automatico attivato o feed collegato in questo commit.
+
+## 9 dicembre, 01:53 CET · Campobasso, feed dedicato ai corsi
+
+[Archivio corsi](https://caicampobasso.it/category/corsi/) collegato nella bacheca della bozza, senza togliere il calendario. L'[RSS della categoria](https://caicampobasso.it/category/corsi/feed/) risponde HTTP 200: 5 voci, dal 22 gennaio 2025 al 13 maggio 2026, SHA-256 `cc6429b7008f8d5c767b26f50a043418b5859239e1d147a2323620a9c8afb6c8`. Nessun corso futuro confermato nel campione.
+
+[Il bando ONC 2026](https://caicampobasso.it/bando-2026-corso-di-formazione-per-operatore-naturalistico-culturale-onc-di-1-livello/) separa quattro fatti: pubblicazione 13 maggio, scadenza candidature 25 maggio, test di ammissione 30 maggio e prima lezione 3 giugno. Il feed è della sezione ma l'organizzatore è il Comitato Scientifico Interregionale Campania-Molise. Utile come test per non sbagliare data od organizzatore. Nessun corso aggiunto al catalogo e nessun nuovo job o rilascio.
