@@ -1,5 +1,7 @@
 # Lotto CAI 004 · Bracciano: accessi e avvisi prima dell’ammissione
 
+> Per il pacco corrente vedere [riconciliazione Liguria](CAI_BULK_004_LIGURIA_VERSIONI_20261209.md), che mantiene l’esclusione del 266C.
+
 **Bozza al 9 dicembre, ore 06:52 CET: 354 nuovi netti su 400.** Una riserva rimossa, una nuova ammessa, nessun aumento aritmetico. Il pacco `CAI_BULK_004_RESERVES_STAGED_20261209_0652.json.gz` sostituisce per le prossime prove quello delle 05:24; non usare il vecchio pacco per rimettere nel lotto il 266C. L’archivio CAI/OSM e il manifest di produzione non cambiano. [Prova di build](data/CAI_BULK_004_INTEGRATED_PREVIEW_20261209_0652.json).
 
 - **266C, OSM 12459682:** l’[indice ufficiale del Parco di Bracciano–Martignano](https://www.parcobracciano.it/vivere-il-parco/percorsi-e-sentieri/) segnala il percorso non transitabile nell’aggiornamento datato 29 maggio 2026. La scheda con percorso e dati storici non è una riapertura. Non trovata revoca specifica. Rimosso dalla riserva; non pubblicato. Il criterio non trasferisce il divieto alle altre strade.
