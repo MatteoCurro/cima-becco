@@ -1345,9 +1345,16 @@ for (const place of alpinePlaces) {
     label,value:refugeFact(place,key),fact:place.facts?.[key]
   })).filter(entry=>entry.value!==null):[];
   const photo=place.photo?.url?.startsWith('https://') && place.photo?.license && place.photo?.sourceUrl ? place.photo : null;
+  // Preserve the exact source identities recovered into the canonical DB. No identity by name or proximity.
+  const hutIdentity=isHut?shelterEditorialIdentity(place):null;
+  const osmDirect=/^https:\/\/www\.openstreetmap\.org\/((?:node|way|relation)\/[1-9]\d*)$/.exec(place.osmUrl??'')?.[1];
+  const releasedSettlement=!isHut&&isVerifiedSettlement&&typeof place.id==='string'&&settlementRelease?.entities?.some(e=>e.id===place.id&&e.slug===place.slug&&e.kind==='settlement'&&e.quality?.gate==='G2'&&e.quality?.seoIndexable===true);
+  const settlementId=!isHut?(releasedSettlement?place.id:osmDirect?'osm:'+osmDirect.replace('/',':'):null):null;
+  const officialHut=isHut&&!hutIdentity&&place.kind==='bivacco'&&place.sourceIds?.official&&typeof place.id==='string'&&/^official:[a-z0-9:-]+$/.test(place.id)&&place.classificationEvidence?.sourceUrl&&place.officialUrl;
+  const identityAliases=isHut?(hutIdentity?[...(hutIdentity.osm?['osm:'+hutIdentity.osm]:[]),...(hutIdentity.cai?['cai-shelter:'+hutIdentity.cai]:[])]:officialHut?['official:'+place.sourceIds.official]:[]):releasedSettlement?[...(place.sourceIds?.osm?['osm:'+place.sourceIds.osm]:[]),...(place.sourceIds?.wikidataVerifiedBy&&place.sourceIds?.wikidata?['wikidata:'+place.sourceIds.wikidata]:[])]:osmDirect?['osm:'+osmDirect]:[];
   page({
-    atlas:{kind:isHut?shelterEditorialIdentity(place)?.kind:'settlement',id:isHut?shelterEditorialIdentity(place)?.atlasId:undefined,name:place.name,
-      aliases:isHut?(()=>{const i=shelterEditorialIdentity(place);return [...(i?.osm?['osm:'+i.osm]:[]),...(i?.cai?['cai-shelter:'+i.cai]:[])];})():[],
+    atlas:{kind:isHut?(hutIdentity?.kind??(officialHut?'bivouac':null)):'settlement',id:isHut?(hutIdentity?.atlasId??(officialHut?place.id:null)):settlementId,name:place.name,
+      aliases:identityAliases,
       territory:catalogTerritory(place.administrativeHierarchy?.province,place.administrativeHierarchy?.region)},
     path:canonicalPath.replace(/^\//,''),
     noindex:Boolean(place.subtype==='rural_type_unverified' || (place.sourceIds?.official && place.quality?.gate!=='G2')) ||
