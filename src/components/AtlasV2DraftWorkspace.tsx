@@ -4,7 +4,7 @@ import {draftPage,draftTarget,draftHref,kindLabel,type DraftKind,type DraftRow} 
 import type {RevisionTarget} from '../lib/editorialCms';
 import {Editor} from './OrganizationEditorialCms';
 import {AtlasIcon} from './AtlasIcon';
-const roots:DraftKind[]=['climbing_crag','person','first_ascent','summit','lake','pass','settlement','municipality'];
+const roots:DraftKind[]=['climbing_crag','person','first_ascent','summit','lake','pass','settlement','municipality','refuge','bivouac','trail','ferrata','trekking'];
 import {DraftCreateForm} from './AtlasV2DraftCreateForm';
 export function AtlasV2DraftWorkspace(){
  const selected=new URLSearchParams(window.location.search).get('bozza');

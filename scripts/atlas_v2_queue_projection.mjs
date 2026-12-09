@@ -20,6 +20,7 @@ export function attachQueuedRequests(rows,input){
   if(seen.has(q.entity_id)||requestIds.has(q.request_id))throw Error('Duplicate queued entity/request');
   seen.add(q.entity_id);requestIds.add(q.request_id);
   const fail=reason=>blocked.push({request_id:q.request_id,entity_id:q.entity_id,kind:q.kind,atlas_id:q.atlas_id,reason});
+  if(q.editorial_snapshot?.track?.sha256){fail('verified_gpx_projection_required');continue;}
   if(q.publication_state!=='published'){
    if(!isManualClimbingRequest(q)||byEntity.has(q.entity_id)||byIdentity.has(identity(q))){fail('new_identity_adapter_required');continue;}
    drafts.push(q);

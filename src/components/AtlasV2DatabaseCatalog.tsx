@@ -22,7 +22,7 @@ export function AtlasV2DatabaseCatalog({category}:{category:EditorialCatalogCate
  const [filter,setFilter]=useState<TrailReviewFilter>(()=>readTrailReviewFilter(new URLSearchParams(window.location.search).get('classe')));
  const [counts,setCounts]=useState<Partial<Record<TrailReviewClass,number>>>({});
  const trail=category==='trail';
- const createKinds:DraftKind[]=category==='climbing'?['climbing_crag']:category==='summit'?['summit']:category==='lake'?['lake']:category==='pass'?['pass']:category==='village'?['settlement','municipality']:[];
+ const createKinds:DraftKind[]=category==='climbing'?['climbing_crag']:category==='summit'?['summit']:category==='lake'?['lake']:category==='pass'?['pass']:category==='village'?['settlement','municipality']:category==='refuge'?['refuge']:category==='bivouac'?['bivouac']:category==='trail'?['trail']:category==='ferrata'?['ferrata']:category==='trek'?['trekking']:[];
  useEffect(()=>{const abort=new AbortController();setResult(null);setError(false);
  const timer=window.setTimeout(()=>void (trail?readTrailReview(filter,term,page,abort.signal):readDatabaseCatalog(category,term,page,abort.signal)).then(data=>{if(!abort.signal.aborted){setResult(data);if(trail&&'counts' in data)setCounts(data.counts as Partial<Record<TrailReviewClass,number>>);}}).catch(()=>{if(!abort.signal.aborted)setError(true)}),150);
  return()=>{window.clearTimeout(timer);abort.abort()};

@@ -109,7 +109,7 @@ export type TrailReviewRow=CatalogRecord&{
  source_url:string|null;origin_url:string|null;trail_ref:string|null;source_loop:boolean;poi_count:number;endpoint_hint:boolean;
 };
 export function readTrailReviewFilter(value:string|null):TrailReviewFilter{
- return value==='all'||value==='priority'||(value!==null&&Object.prototype.hasOwnProperty.call(TRAIL_REVIEW_CLASSES,value))?value as TrailReviewFilter:'priority';
+ return value==='all'||value==='priority'||(value!==null&&Object.prototype.hasOwnProperty.call(TRAIL_REVIEW_CLASSES,value))?value as TrailReviewFilter:'all';
 }
 export async function readTrailReview(filter:TrailReviewFilter,term:string,page:number,signal:AbortSignal){
  const {data,error}=await supabase.rpc('cima_atlas_v2_trail_review',{p_class:filter,p_term:term,p_offset:page*30}).abortSignal(signal);
