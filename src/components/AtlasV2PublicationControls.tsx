@@ -24,6 +24,17 @@ export function AtlasV2PublicationControls({candidate,entry,dirty,busy,onBusyCha
    setStatus(result.data as Status);
   }catch(e){setError(e instanceof Error?e.message:'Operazione non riuscita.');}finally{onBusyChange(false);}
  }
+ async function exportRequest(){
+  if(!status||status.state!=='ready_for_shadow'||busy||dirty)return;
+  onBusyChange(true);setError('');
+  try{
+   const {data,error}=await supabase.rpc('cima_atlas_v2_publication_bundle',{p_entity:candidate.entity_id,p_request:status.request_id});
+   if(error||!data)throw Error(error?.code==='PT409'?'Revisione non più attuale: riapri la scheda.':'Export privato non disponibile.');
+   const blob=new Blob([JSON.stringify(data,null,2)+'\n'],{type:'application/json'});
+   const url=URL.createObjectURL(blob),a=document.createElement('a');
+   a.href=url;a.download='atlas-request-'+status.request_id+'.json';a.click();window.setTimeout(()=>URL.revokeObjectURL(url),1000);
+  }catch(e){setError(e instanceof Error?e.message:'Export non riuscito.');}finally{onBusyChange(false);}
+ }
  const ready=status?.state==='ready_for_shadow',stale=status?.state==='stale';
  return <section aria-label="Preparazione pubblicazione">
  <h3>Pubblicazione</h3>
@@ -33,6 +44,7 @@ export function AtlasV2PublicationControls({candidate,entry,dirty,busy,onBusyCha
  {dirty&&<p>Salva o scarta le modifiche prima di preparare la pubblicazione.</p>}
  <div className="cb-editorial-workspace__bar">
  <button className="btn btn-accent" type="button" disabled={busy||dirty||ready||status===undefined||!md5||(!revision&&candidate.publication_state!=='draft')} onClick={()=>void act()}>Prepara pubblicazione</button>
+ {ready&&<button type="button" className="btn btn-light" disabled={busy||dirty} onClick={()=>void exportRequest()}>Scarica richiesta privata</button>}
  {(ready||stale)&&<button className="btn btn-light" type="button" disabled={busy||dirty} onClick={()=>void act(true)}>Annulla richiesta</button>}
  </div>
  {error&&<p role="alert">{error}</p>}
