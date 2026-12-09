@@ -3,7 +3,7 @@
   "releaseChannel": "FERRATA_VIEFERRATE_REVIEWED_G2_V1",
   "isPublished": true,
   "counts": {
-    "informativeG2Published": 89,
+    "informativeG2Published": 90,
     "totalVieFerrateSources": 249
   },
   "entities": [
@@ -3562,6 +3562,91 @@
         "sourceUrl": "https://www.vieferrate.it/pag-relazioni/relazioni-regione-veneto/61-tofane/42-ettore-bovero.html",
         "licenceNote": "Rielaborazione editoriale originale su dati VieFerrate.it; permesso di riuso dichiarato dal titolare del progetto, variante di licenza del singolo contributo da controllare; nessun media o GPX di terzi copiato.",
         "author": "VieFerrate.it / autore come indicato alla fonte"
+      },
+      "qualityGate": "G2",
+      "seoIndexable": true,
+      "routingAllowed": false,
+      "safetyVerified": false,
+      "technicalRouteGeometryVerified": false,
+      "operationalStatusVerified": false
+    },
+    {
+      "sourceId": "vieferrate:article:af30155e5f3bf03615b2",
+      "status": "published",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/trentino-alto-adige/58-brenta/60-castiglioni.html",
+      "checkedAt": "2026-12-09",
+      "canonicalId": "cb-ferrata-vf-ettore-castiglioni",
+      "kind": "ferrata",
+      "slug": "via-ferrata-ettore-castiglioni",
+      "name": "Via ferrata Ettore Castiglioni",
+      "identityEvidence": [
+        {
+          "url": "https://www.vieferrate.it/pag-relazioni/trentino-alto-adige/58-brenta/60-castiglioni.html",
+          "note": "Identità della relazione storica, non stato operativo."
+        },
+        {
+          "url": "https://www.sat.tn.it/wp-content/uploads/2026/03/7.-Catasto-SAT-al-30.11.2025.pdf#page=9",
+          "note": "Catasto SAT: O321, EEA-D, collegamento fra i rifugi Agostini e XII Apostoli."
+        },
+        {
+          "url": "https://www.visittrentino.info/it/guida/tour/via-ferrata-ettore-castiglioni-dolomiti-di-brenta_tour_28189534",
+          "note": "Bocchetta dei Due Denti ed esposizione; accesso alla Val d’Ambiez regolamentato."
+        },
+        {
+          "url": "https://www.sat.tn.it/sentieri/mappa-sentieri/",
+          "note": "Allineamento O321 coincidente con tutti i 322 vertici PAT."
+        },
+        {
+          "url": "https://geodati.gov.it/geoportale/visualizzazione-metadati/scheda-metadati?metadataid=p_TN%3Af3547bc8-bf1e-4731-85d2-2084d1f4ba07",
+          "note": "Fonte del vettoriale CC0, accuratezza dichiarata 50 m."
+        },
+        {
+          "url": "https://www.sat.tn.it/chiusura-temporanea-via-ferrata-dellideale-o304-luglio-2026/",
+          "note": "Avviso solo per O304 e limitato al luglio 2026; non trasferito all’O321."
+        }
+      ],
+      "geo": {
+        "lat": 46.1426009,
+        "lng": 10.869523,
+        "role": "ferrata_reference",
+        "method": "crosschecked",
+        "sourceUrl": "https://geodati.gov.it/geoportale/visualizzazione-metadati/scheda-metadati?metadataid=p_TN%3Af3547bc8-bf1e-4731-85d2-2084d1f4ba07",
+        "precisionNote": "Vertice della linea PAT, non attacco, parcheggio o accesso."
+      },
+      "editorial": {
+        "summary": "Nelle Dolomiti di Brenta, l’O321 collega i rifugi Silvio Agostini e XII Apostoli passando per la Bocchetta dei Due Denti.",
+        "ferrata": "Nei pressi della bocchetta il percorso affronta la parete di Cima Susat, con passaggi verticali ed esposti. La linea cartografica comprende l’intero collegamento fra i rifugi, non solo il tratto attrezzato.",
+        "approach": "Gli estremi della traccia sono i due rifugi. La salita dalla valle non è compresa; gli accessi alla Val d’Ambiez e verso il Rifugio Cacciatore sono regolamentati.",
+        "return": "Il GPX non chiude un anello. La Via ferrata dell’Ideale O304 è un itinerario distinto, da valutare separatamente.",
+        "planning": "Stato di percorribilità non confermato. Verificare con i gestori le condizioni della ferrata e degli accessi."
+      },
+      "facts": {
+        "originalGrade": "EEA-D",
+        "gradeScale": "CAI · catasto SAT",
+        "trailRef": "O321",
+        "provenance": {
+          "grade": {
+            "sourceUrl": "https://www.sat.tn.it/wp-content/uploads/2026/03/7.-Catasto-SAT-al-30.11.2025.pdf#page=9",
+            "method": "reported"
+          }
+        },
+        "reviewGeometry": {
+          "status": "pat_alignment_in_preview",
+          "pullRequest": "https://github.com/MatteoCurro/cima-becco/pull/421",
+          "asset": "ettore-castiglioni-o321.gpx",
+          "sha256": "b5eb908a0c61643963af7f6bb8f4d0e162519bf1866d2def230899b8b093cfcb",
+          "scope": "provincial_named_ferrata_alignment"
+        },
+        "operationalStatus": {
+          "state": "not_confirmed",
+          "checkedAt": "2026-12-09",
+          "sourceUrl": "https://www.sat.tn.it/chiusura-temporanea-via-ferrata-dellideale-o304-luglio-2026/"
+        }
+      },
+      "attribution": {
+        "sourceUrl": "https://www.vieferrate.it/pag-relazioni/trentino-alto-adige/58-brenta/60-castiglioni.html",
+        "licenceNote": "Sintesi originale di fatti SAT, PAT e Visit Trentino. Geometria PAT CC0; nessun testo o tracciato SAT copiato.",
+        "author": "Cima Becco"
       },
       "qualityGate": "G2",
       "seoIndexable": true,

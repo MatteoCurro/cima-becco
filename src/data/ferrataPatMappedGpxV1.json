@@ -102,6 +102,16 @@
       "sha256": "b59a71fb9215ddb36a516588a3f5ed664a8fdbf0727d2be8f7c143ca0c629bbb",
       "pointCount": 230,
       "channel": "reviewed-vieferrate"
+    },
+    {
+      "id": "cb-ferrata-vf-ettore-castiglioni",
+      "slug": "via-ferrata-ettore-castiglioni",
+      "number": "O321",
+      "objectId": 39489,
+      "filename": "ettore-castiglioni-o321.gpx",
+      "sha256": "b5eb908a0c61643963af7f6bb8f4d0e162519bf1866d2def230899b8b093cfcb",
+      "pointCount": 322,
+      "channel": "reviewed-vieferrate"
     }
   ]
 }

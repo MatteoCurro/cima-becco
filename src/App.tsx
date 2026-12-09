@@ -1,3 +1,4 @@
+import ferrataFormerTrails from './data/ferrataFormerTrailsV1.json';
 import { homeHref, routeHref, routeDetailHref, initialMapMode, lastMapMode } from './lib/navigation';
 import { loadAlpineWater, type AlpineWaterPoint } from './lib/alpineWater';
 import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -769,7 +770,13 @@ function MapApp() {
     return () => window.removeEventListener('hashchange', onHash);
   }, []);
   useEffect(() => {
-    if (!linkedRoute || !dataset || !routesReady) return;
+    if (!linkedRoute) return;
+    if (Object.hasOwn(ferrataFormerTrails, linkedRoute)) {
+      const target = ferrataFormerTrails[linkedRoute as keyof typeof ferrataFormerTrails];
+      window.location.replace(import.meta.env.BASE_URL + 'ferrate/' + target + '/');
+      return;
+    }
+    if (!dataset || !routesReady) return;
     setLinkedRoute(null);
     setMode('routes');
     const known = allRoutes.find(route => route.slug === linkedRoute);
