@@ -1,0 +1,148 @@
+{
+  "regional": {
+    "vda.json": {
+      "datasetSHA256": "bd6616a5962a7eecfed1c99998f13fabcfcef7bba54836b232909de341913e54",
+      "regionId": 16,
+      "features": 1099,
+      "candidateCount": 41,
+      "assembledLineCount": 1068,
+      "matches": [
+        {
+          "osmId": 5505656,
+          "caiId": 5570,
+          "sda": 3,
+          "caiRef": "105",
+          "rei": null,
+          "regionalCode": "ITV105_S1",
+          "within35": [
+            0.9755,
+            0.9864
+          ],
+          "endpointM": 5.1,
+          "projectedLengthsM": [
+            89279.12,
+            88294.47
+          ],
+          "regionalFrom": "Porossan",
+          "regionalTo": "Rifugio Ospizio Sottile"
+        },
+        {
+          "osmId": 12754821,
+          "caiId": 19309,
+          "sda": 3,
+          "caiRef": "3C",
+          "rei": null,
+          "regionalCode": "07_S14",
+          "within35": [
+            1,
+            1
+          ],
+          "endpointM": 17.73,
+          "projectedLengthsM": [
+            2236.98,
+            2283.24
+          ],
+          "regionalFrom": "Rifugio Grand Tournalin",
+          "regionalTo": "Bec de Nannaz"
+        },
+        {
+          "osmId": 14630834,
+          "caiId": 19453,
+          "sda": 3,
+          "caiRef": "5B",
+          "rei": null,
+          "regionalCode": "17_S8",
+          "within35": [
+            1,
+            1
+          ],
+          "endpointM": 5.37,
+          "projectedLengthsM": [
+            3019.2,
+            2953.2
+          ],
+          "regionalFrom": "Veulla",
+          "regionalTo": "Ruderi Alto Forno"
+        },
+        {
+          "osmId": 6108822,
+          "caiId": 11645,
+          "sda": 3,
+          "caiRef": "102",
+          "rei": null,
+          "regionalCode": "ITV102_S1",
+          "within35": [
+            0.9861,
+            0.9843
+          ],
+          "endpointM": 40.04,
+          "projectedLengthsM": [
+            53756.6,
+            53415.98
+          ],
+          "regionalFrom": "Pont-Suaz",
+          "regionalTo": "Capoluogo"
+        }
+      ]
+    },
+    "fvg.json": {
+      "datasetSHA256": "37dca4da705c34449dca884d7df0467faf306b606c33b037ef3d00a4bc5aff57",
+      "regionId": 5,
+      "features": 440,
+      "candidateCount": 30,
+      "assembledLineCount": 223,
+      "matches": []
+    }
+  },
+  "exactNamedShortRoutes": [
+    {
+      "osmId": 12754821,
+      "version": 6,
+      "caiId": 19309,
+      "regionalCode": null,
+      "exactEndpoints": [
+        1290231890,
+        1290254021
+      ],
+      "barriers": [],
+      "restrictedWays": [],
+      "branchCount": 0,
+      "repeatedCount": 0,
+      "sourceHashes": {
+        "osm": "6a120c3dce3ec9cca0edcf2062d470c1107400324ccc09764415d1968326666a",
+        "osm2cai": "40b4e760245b85039a40339fe0d5789f5ffeb41608bd648fc31d2320eba33c51"
+      },
+      "connected": true,
+      "maxCAI_m": [
+        492.866,
+        1157.905
+      ],
+      "exactEdgeMultiset": false
+    },
+    {
+      "osmId": 14630834,
+      "version": 4,
+      "caiId": 19453,
+      "regionalCode": null,
+      "exactEndpoints": [
+        1277047404,
+        2302314500
+      ],
+      "barriers": [],
+      "restrictedWays": [],
+      "branchCount": 0,
+      "repeatedCount": 0,
+      "sourceHashes": {
+        "osm": "bde06de1b5de94026613329cdc4c517d17e80a3d7d7034b72a57c1594888d372",
+        "osm2cai": "d1d8ecf849f6681cbd03cfb565be0508768e7a66d41998bbf7af62c34770f479"
+      },
+      "connected": true,
+      "maxCAI_m": [
+        0,
+        2264.356
+      ],
+      "exactEdgeMultiset": false
+    }
+  ],
+  "publish": false
+}
