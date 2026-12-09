@@ -37,7 +37,17 @@ for(let page=0;page<200;page++){
  fs.appendFileSync(input,rows.map(r=>JSON.stringify(r)).join('\n')+'\n');count+=rows.length;
 }
 const requests=[];
-if(mode==='acceptance')requests.push((await call('acceptance')).request);
+if(mode==='acceptance'){
+ requests.push((await call('acceptance')).request);
+ const catalog=JSON.parse(fs.readFileSync(join(baseline,'atlas/climbing-curated-public-v1.json'),'utf8'));
+ const site=catalog.records.find(r=>r.kind==='site');
+ const mk=(n,kind,name,parent,point)=>{const entity_id='12345678-0000-4000-8000-00000000001'+n,atlas_id='cimabecco:'+entity_id;
+ return {schema:'cimabecco.atlas-publication-request.v1',request_id:'12345678-0000-4000-8000-00000000002'+n,entity_id,revision_id:null,base_content_md5:'a'.repeat(32),kind,atlas_id,publication_state:'draft',payload:{id:atlas_id,name,kind:kind==='climbing_sector'?'sector':kind==='climbing_crag'?'site':'route',source:'manual',editorialEvidence:'Synthetic private acceptance fixture, never deploy',...(parent?{parentId:parent}:{}),...(point?{point}:{}),...(kind==='climbing_route'?{gradeReported:'6a'}:{})},external_fields:{},queued_content:{},queued_fields:{},specs:[]};};
+ const root=mk(1,'climbing_crag',site.name,null,{lat:45.1,lon:11.2});
+ const sector=mk(2,'climbing_sector','Settore collaudo',root.atlas_id,null);
+ const route=mk(3,'climbing_route','Via collaudo',sector.atlas_id,null);
+ requests.push(route,sector,root);
+}
 else {
  if(before.invalid)throw Error('Stale prepared/exported revision: revalidate before publishing');
  if(before.queued>500)throw Error('Pending batch exceeds 500');
@@ -68,10 +78,15 @@ const files=[];for(const path of paths){
 if(files.length!==report.semanticChanges)throw Error('Delta mismatch');
 const pack={schema:'cimabecco.atlas-private-shadow-delta.v1',baseline:'76b6fd8f1d468e1c94fd63352e5fc26799666edd',snapshot:before,plan,files};
 if(mode==='acceptance'){
- if(plan.requests.length!==1||files.length<1||files.length>2||!files.some(f=>f.path.startsWith('routes-tiles/')))throw Error('Real route acceptance mismatch');
- for(const f of files){const old=JSON.parse(fs.readFileSync(join(baseline,f.path),'utf8'));const oldRows=Array.isArray(old)?old:old.routes,newRows=Array.isArray(f.data)?f.data:f.data.routes;const idx=oldRows.findIndex(r=>r.slug==='osm-hiking-10410325');if(idx<0)throw Error('Unexpected changed file');const expected=structuredClone(old);(Array.isArray(expected)?expected:expected.routes)[idx].operator='CMS shadow acceptance only';if(!equal(expected,f.data))throw Error('Unrelated data changed');}
+ if(plan.requests.length!==4||files.length!==2||!files.some(f=>f.path.startsWith('routes-tiles/'))||!files.some(f=>f.path==='atlas/climbing-curated-public-v1.json'))throw Error('Real route/new identity acceptance mismatch');
+ for(const f of files){const old=JSON.parse(fs.readFileSync(join(baseline,f.path),'utf8'));
+ if(f.path==='atlas/climbing-curated-public-v1.json'){
+  if(f.data.records.length!==old.records.length+3||!equal(f.data.records.slice(0,old.records.length),old.records)||JSON.stringify(f.data).includes('Synthetic private acceptance fixture'))throw Error('Climbing append parity mismatch');
+  continue;
+ }
+ const oldRows=Array.isArray(old)?old:old.routes,newRows=Array.isArray(f.data)?f.data:f.data.routes;const idx=oldRows.findIndex(r=>r.slug==='osm-hiking-10410325');if(idx<0)throw Error('Unexpected changed file');const expected=structuredClone(old);(Array.isArray(expected)?expected:expected.routes)[idx].operator='CMS shadow acceptance only';if(!equal(expected,f.data))throw Error('Unrelated data changed');}
  fs.writeFileSync(join(root,'approved-delta.json'),JSON.stringify(pack),{flag:'wx',mode:0o600});
- console.log(JSON.stringify({mode:'acceptance',records:count,changedFiles:files.length,unrelatedChanges:0,privateWrites:0,published:false}));process.exit(0);
+ console.log(JSON.stringify({mode:'acceptance',records:count,changedFiles:files.length,unrelatedChanges:0,newClimbingRecords:3,privateWrites:0,published:false}));process.exit(0);
 }
 const data=gzipSync(JSON.stringify(pack));
 const result=await call('store',data,true);

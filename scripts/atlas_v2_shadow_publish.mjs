@@ -19,6 +19,7 @@ import {applyRuralStructureEvidence} from '../src/lib/ruralStructureEvidence.js'
 import {execFileSync} from 'node:child_process';
 import {applyRevisionFields} from '../src/lib/atlasV2Projection.mjs';
 import {pointerPath,valueAt} from './atlas_v2_record_projection.mjs';
+import {insertManualClimbing,projectClimbingRevision} from './atlas_v2_new_climbing.mjs';
 import {attachQueuedRequests,queueReleasePlan} from './atlas_v2_queue_projection.mjs';
 const [baselineArg,exportArg,outputArg,queueArg]=process.argv.slice(2);
 if(!baselineArg||!exportArg||!outputArg)throw Error('Usage: baseline-data-directory published-records.ndjson build/atlas-v2-shadow/output');
@@ -148,7 +149,7 @@ function projectDirect(row){
   if(!Object.hasOwn(original,'classificationEvidence')&&restored.classificationEvidence?.sourceUrl===restored.classificationSource)delete restored.classificationEvidence;
  }
  assertSame(restored,original);
- claim(row,loc,overlay(row,restored));
+ claim(row,loc,row.kind.startsWith('climbing_')?projectClimbingRevision(restored,row.specs??[],row.approved_fields??{}):overlay(row,restored));
 }
 function projectTrekChild(row){
  const loc=sourceLocation(row),f=file(loc.path),original=getAt(f.original,loc.pointer);
@@ -193,6 +194,16 @@ function run(row,fn){
 for(const row of rows.filter(r=>r.kind!=='trekking'))run(row,row.kind==='trail'?projectRoute:projectDirect);
 for(const row of rows.filter(r=>r.kind==='trekking'&&r.payload.recordType!=='project'))run(row,projectTrekChild);
 for(const row of rows.filter(r=>r.kind==='trekking'&&r.payload.recordType==='project'))run(row,projectTrekRoot);
+// Project new manual identities only through their typed family adapter.
+if(batch?.drafts.length){
+ const f=file('atlas/climbing-curated-public-v1.json');
+ try{
+  const result=insertManualClimbing(f.output,batch.drafts);
+  f.output=result.catalog;f.dirty=true;
+  const byRequest=new Map(result.inserted.map(x=>[x.request_id,x]));
+  for(const a of batch.accepted)if(a.new_identity)a.public_path=byRequest.get(a.request_id).path;
+ }catch(e){for(const row of batch.drafts)failures.push({kind:row.kind,atlas_id:row.atlas_id,reason:e instanceof Error?e.message:'New climbing projection failed'});}
+}
 // Complete data tree: passthrough source-only records, assets, indices and
 // manifests are intentionally unchanged; only successful canonical records
 // have been replaced. A blocked record never disappears from the shadow.
