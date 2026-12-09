@@ -1,0 +1,60 @@
+name: Atlas V2 settlement recovery evidence
+on:
+  push:
+    branches: [audit/atlas-v2-cutover-baseline-20261209]
+    paths: ['.github/workflows/atlas-v2-settlement-evidence.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Fetch exact baseline and source adapter
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api repos/MatteoCurro/cima-becco/actions/artifacts/16278986964/zip > delta.zip
+          unzip -q delta.zip -d delta
+          ref=76b6fd8f1d468e1c94fd63352e5fc26799666edd
+          for p in public/data/alpine-places.json public/data/atlas/settlements-v1.json scripts/merge_settlements_for_seo.mjs; do
+            mkdir -p "$(dirname "$p")"
+            gh api "repos/MatteoCurro/cima-becco/contents/$p?ref=$ref" --jq .content | base64 -d > "$p"
+          done
+          test "$(git hash-object public/data/alpine-places.json)" = cfb856fc008d6bd182e38471b285e26b7de29c35
+          test "$(git hash-object public/data/atlas/settlements-v1.json)" = 79316c22a402c527ab64ece9fd09e33a3bf3e622
+      - name: Verify every settlement path against actual deployment
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import {createHash} from 'node:crypto';
+          import {mergeSettlementsForSeo} from './scripts/merge_settlements_for_seo.mjs';
+          const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
+          const places=read('public/data/alpine-places.json').places,release=read('public/data/atlas/settlements-v1.json');
+          const projected=mergeSettlementsForSeo(places,release).filter(p=>p.kind==='borgo');
+          const baseline=read('delta/unresolved.json').filter(r=>r.category==='village');
+          const bypath=new Map(baseline.map(r=>[r.path,r]));
+          const output=projected.map(p=>{
+            const path='/borghi/'+encodeURIComponent(p.slug)+'/';
+            const osm=/^https:\/\/www\.openstreetmap\.org\/((?:node|way|relation)\/[1-9]\d*)$/.exec(p.osmUrl??'')?.[1];
+            const raw=p.id?release.entities.find(e=>e.id===p.id&&e.slug===p.slug):null;
+            const source=raw?'public/data/atlas/settlements-v1.json':'public/data/alpine-places.json';
+            const row=raw??places.find(x=>x.slug===p.slug&&x.kind==='borgo');
+            const id=raw?.id??(osm?'osm:'+osm.replace('/',':'):null);
+            const aliases=raw?[...(raw.sourceIds?.osm?['osm:'+raw.sourceIds.osm]:[]),...(raw.sourceIds?.wikidataVerifiedBy&&raw.sourceIds?.wikidata?['wikidata:'+raw.sourceIds.wikidata]:[])]:osm?['osm:'+osm]:[];
+            if(!row||!id||!bypath.has(path)||bypath.get(path).name!==p.name)throw Error('Source/path/name mismatch '+path);
+            return {id,path,name:p.name,source,pointer:raw?'/entities/'+release.entities.indexOf(raw):'/places/'+places.indexOf(row),aliases};
+          });
+          const ids=new Set(output.map(r=>r.id)),paths=new Set(output.map(r=>r.path)),aliases=output.flatMap(r=>r.aliases);
+          if(output.length!==1857||baseline.length!==1857||ids.size!==1857||paths.size!==1857||new Set(aliases).size!==aliases.length)throw Error('Nonunique or incomplete settlement sources');
+          const digest=createHash('sha256').update(output.map(r=>r.id+'\t'+r.path).sort().join('\n')).digest('hex');
+          fs.writeFileSync('settlements-evidence.json',JSON.stringify(output));
+          console.log('SETTLEMENT_RESULT='+JSON.stringify({matched:output.length,legacy:output.filter(r=>r.source.endsWith('alpine-places.json')).length,enriched:output.filter(r=>r.source.endsWith('settlements-v1.json')).length,digest,aliases:aliases.length}));
+          JS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: atlas-v2-settlement-evidence
+          path: settlements-evidence.json
+          retention-days: 30
