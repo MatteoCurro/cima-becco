@@ -19,7 +19,7 @@ export function AtlasV2PublicationControls({candidate,entry,dirty,busy,onBusyCha
   onBusyChange(true);setError('');
   try{
    const result=cancel&&status?await supabase.rpc('cima_atlas_v2_cancel_publication',{p_entity:candidate.entity_id,p_request:status.request_id}):
-    await supabase.rpc('cima_atlas_v2_prepare_publication',{p_entity:candidate.entity_id,p_expected:revision,p_source_md5:md5});
+    await supabase.rpc('cima_atlas_v2_prepare_publication',{p_entity:candidate.entity_id,p_expected:revision,p_source_md5:md5,p_external_fields:candidate.external_fields??{}});
    if(result.error)throw Error(result.error.code==='PT409'?'La scheda è cambiata. Riaprila prima di preparare la pubblicazione.':'Operazione sulla coda non riuscita.');
    setStatus(result.data as Status);
   }catch(e){setError(e instanceof Error?e.message:'Operazione non riuscita.');}finally{onBusyChange(false);}
