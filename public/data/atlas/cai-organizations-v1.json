@@ -28769,7 +28769,16 @@
       "description": null,
       "media": [],
       "relations": [],
-      "boardLinks": [],
+      "boardLinks": [
+        {
+          "kind": "news",
+          "name": "Notizie e iniziative della sezione",
+          "url": "https://cailagonegro.com/",
+          "checkedAt": "2026-12-09T02:52:07+00:00",
+          "type": "official_section_board",
+          "itemsImported": false
+        }
+      ],
       "aliases": [],
       "slugAliases": [],
       "physicalOffices": [],
