@@ -1,0 +1,1074 @@
+{
+  "publish": false,
+  "comparedCohort": "Twelve named prior exact records without qualifying road endpoints",
+  "inputAlreadyLive": 0,
+  "liveCatalog": 20370,
+  "comparedDedupShards": [
+    "routes-tiles/it_37_15_900.json",
+    "routes-tiles/it_38_12_900.json",
+    "routes-tiles/it_39_15_900.json",
+    "routes-tiles/it_39_8_900.json",
+    "routes-tiles/it_42_13_850.json",
+    "routes-tiles/it_42_13_900.json",
+    "routes-tiles/it_42_13_901.json",
+    "routes-tiles/it_42_13_902.json"
+  ],
+  "D131ForestasComparison": {
+    "within35": [
+      100,
+      100
+    ],
+    "maxM": [
+      30.78,
+      33.59
+    ],
+    "endsM": [
+      75.3,
+      1.81
+    ],
+    "officialGeoSHA": "c49c6123b6b84a1852caf10abfde327e38de463210f10a05e86314a8f9f2a8f0",
+    "officialStartsAndEnds": [
+      [
+        8.679669343059203,
+        39.39121571138881
+      ],
+      [
+        8.694382,
+        39.381773
+      ]
+    ],
+    "osmEnds": [
+      [
+        8.6936609,
+        39.3821577
+      ],
+      [
+        8.679667,
+        39.3912319
+      ]
+    ]
+  },
+  "rows": {
+    "7542460": {
+      "geom": {
+        "osmId": 7542460,
+        "caiId": 17067,
+        "ref": "372A",
+        "region": 26,
+        "sda": 4,
+        "caigrade": "E",
+        "labels": [
+          "Fonte Morigo",
+          "Sella Martorello"
+        ],
+        "reported": {
+          "distanceKm": 1,
+          "forwardMinutes": 30,
+          "backwardMinutes": 15,
+          "gainM": 75,
+          "lossM": 29,
+          "startAltitudeM": 1284,
+          "finishAltitudeM": 1330
+        },
+        "sourceUrl": "https://osm2cai.cai.it/api/v2/hiking-route/17067",
+        "version": 4,
+        "osmSHA": "58b83975a1b8af0d99f65236dcf816f1d27bb30702d4013b492878db7dcdab52",
+        "ends": [
+          5081959303,
+          5079785483
+        ],
+        "endCoords": [
+          [
+            12.8037956,
+            42.8782894
+          ],
+          [
+            12.7938039,
+            42.8760051
+          ]
+        ],
+        "endTags": [
+          {},
+          {}
+        ],
+        "vertexCount": 62,
+        "lengthM": 969,
+        "box": [
+          12.7938021,
+          42.8755051,
+          12.8037956,
+          42.8783385
+        ],
+        "edgesExact": true,
+        "blocked": [],
+        "barriers": [],
+        "memberWayNames": {},
+        "liveMatches": []
+      },
+      "grid": {
+        "localCount": 0,
+        "gridOverlaps": []
+      },
+      "endsWays": [
+        null,
+        null
+      ],
+      "decision": "hold_under_1000m"
+    },
+    "11954140": {
+      "geom": {
+        "osmId": 11954140,
+        "caiId": 11358,
+        "ref": "601A",
+        "region": 24,
+        "sda": 4,
+        "caigrade": "T",
+        "labels": [
+          "Area Demaniale Martogna",
+          "Rocce del Calderaro"
+        ],
+        "reported": {
+          "distanceKm": 2.7,
+          "forwardMinutes": 75,
+          "backwardMinutes": 45,
+          "gainM": 269,
+          "lossM": 87,
+          "startAltitudeM": 244,
+          "finishAltitudeM": 426
+        },
+        "sourceUrl": "https://osm2cai.cai.it/api/v2/hiking-route/11358",
+        "version": 9,
+        "osmSHA": "830df989d646b3ac623ac704067cb2f45558bd5375705fabb3eb27deff4f6dab",
+        "ends": [
+          4066978731,
+          6765325521
+        ],
+        "endCoords": [
+          [
+            12.5612746,
+            38.0270579
+          ],
+          [
+            12.567324,
+            38.0293522
+          ]
+        ],
+        "endTags": [
+          {},
+          {}
+        ],
+        "vertexCount": 134,
+        "lengthM": 2736,
+        "box": [
+          12.5598794,
+          38.0268281,
+          12.567324,
+          38.0339801
+        ],
+        "edgesExact": true,
+        "blocked": [],
+        "barriers": [],
+        "memberWayNames": {},
+        "liveMatches": []
+      },
+      "grid": {
+        "localCount": 1,
+        "gridOverlaps": []
+      },
+      "endsWays": [
+        [
+          [
+            404421827,
+            {
+              "highway": "track"
+            }
+          ],
+          [
+            419912830,
+            {
+              "highway": "track"
+            }
+          ]
+        ],
+        [
+          [
+            878363299,
+            {
+              "highway": "path"
+            }
+          ],
+          [
+            929713249,
+            {
+              "highway": "track"
+            }
+          ],
+          [
+            929713252,
+            {
+              "highway": "track"
+            }
+          ]
+        ]
+      ],
+      "decision": "continue_confirm_route_specific_access_and_forest_status"
+    },
+    "12399726": {
+      "geom": {
+        "osmId": 12399726,
+        "caiId": 21092,
+        "ref": "365A",
+        "region": 26,
+        "sda": 4,
+        "caigrade": "E",
+        "labels": [
+          "Mojecce",
+          "Rio Capo dell'Acqua"
+        ],
+        "reported": {
+          "distanceKm": 1,
+          "forwardMinutes": 15,
+          "backwardMinutes": 30,
+          "gainM": 2,
+          "lossM": 41,
+          "startAltitudeM": 864,
+          "finishAltitudeM": 825
+        },
+        "sourceUrl": "https://osm2cai.cai.it/api/v2/hiking-route/21092",
+        "version": 2,
+        "osmSHA": "d24f76f2ccefce47ec2e2027a4fe69355f3d5c2345ca1f994e7627c85fe8c7bf",
+        "ends": [
+          1731924581,
+          2308728682
+        ],
+        "endCoords": [
+          [
+            12.7048,
+            42.4552517
+          ],
+          [
+            12.6967729,
+            42.4554473
+          ]
+        ],
+        "endTags": [
+          {},
+          {}
+        ],
+        "vertexCount": 73,
+        "lengthM": 961,
+        "box": [
+          12.6967729,
+          42.4552031,
+          12.7048,
+          42.4571291
+        ],
+        "edgesExact": true,
+        "blocked": [],
+        "barriers": [],
+        "memberWayNames": {},
+        "liveMatches": []
+      },
+      "grid": {
+        "localCount": 0,
+        "gridOverlaps": []
+      },
+      "endsWays": [
+        null,
+        null
+      ],
+      "decision": "hold_under_1000m"
+    },
+    "12451013": {
+      "geom": {
+        "osmId": 12451013,
+        "caiId": 20164,
+        "ref": "358B",
+        "region": 14,
+        "sda": 4,
+        "caigrade": "E",
+        "labels": [
+          "Piè di Macchia",
+          "Cima Monte"
+        ],
+        "reported": {
+          "distanceKm": 1,
+          "forwardMinutes": 15,
+          "backwardMinutes": 30,
+          "gainM": 1,
+          "lossM": 95,
+          "startAltitudeM": 1141,
+          "finishAltitudeM": 1048
+        },
+        "sourceUrl": "https://osm2cai.cai.it/api/v2/hiking-route/20164",
+        "version": 5,
+        "osmSHA": "51c18f731ca3ffd486544e6845f3e05095082d4d3bca3d27b2753d4d69960ab8",
+        "ends": [
+          3228462208,
+          8373760797
+        ],
+        "endCoords": [
+          [
+            12.7392118,
+            42.346165
+          ],
+          [
+            12.7295119,
+            42.3474536
+          ]
+        ],
+        "endTags": [
+          {},
+          {
+            "ele": "1140",
+            "name": "Cima Monte",
+            "natural": "saddle"
+          }
+        ],
+        "vertexCount": 63,
+        "lengthM": 957,
+        "box": [
+          12.7295119,
+          42.346165,
+          12.7392118,
+          42.3486502
+        ],
+        "edgesExact": true,
+        "blocked": [],
+        "barriers": [],
+        "memberWayNames": {
+          "901420857": "Comunale Cima Monte",
+          "917631934": "Comunale Cima Monte",
+          "917631935": "Comunale Cima Monte",
+          "917631936": "Comunale Cima Monte",
+          "917631937": "Comunale Cima Monte"
+        },
+        "liveMatches": []
+      },
+      "grid": {
+        "localCount": 0,
+        "gridOverlaps": []
+      },
+      "endsWays": [
+        null,
+        null
+      ],
+      "decision": "hold_under_1000m"
+    },
+    "12480052": {
+      "geom": {
+        "osmId": 12480052,
+        "caiId": 15937,
+        "ref": "182A",
+        "region": 24,
+        "sda": 3,
+        "caigrade": "T",
+        "labels": [
+          "Variante per Roccafiorita",
+          "Monte Kalfa"
+        ],
+        "reported": {
+          "distanceKm": 6.1,
+          "forwardMinutes": 150,
+          "backwardMinutes": 105,
+          "gainM": 541,
+          "lossM": 172,
+          "startAltitudeM": 601,
+          "finishAltitudeM": 970
+        },
+        "sourceUrl": "https://osm2cai.cai.it/api/v2/hiking-route/15937",
+        "version": 4,
+        "osmSHA": "5f1cae3381dd1aef78eab0811cc82c4e123871332be306ff0897654435ac406d",
+        "ends": [
+          3253945953,
+          5394712856
+        ],
+        "endCoords": [
+          [
+            15.2529555,
+            37.9185693
+          ],
+          [
+            15.2628805,
+            37.9273469
+          ]
+        ],
+        "endTags": [
+          {},
+          {}
+        ],
+        "vertexCount": 466,
+        "lengthM": 6130,
+        "box": [
+          15.2524991,
+          37.9185693,
+          15.2741004,
+          37.9327024
+        ],
+        "edgesExact": true,
+        "blocked": [],
+        "barriers": [],
+        "memberWayNames": {
+          "114513879": "Via Monte Kalfa",
+          "114513888": "Strada Provinciale 12 di Roccafiorita",
+          "520496957": "Via Ingegnere Gioacchino Chillemi",
+          "520497026": "Strada Provinciale 12 di Roccafiorita",
+          "921095096": "Strada Provinciale 12 di Roccafiorita",
+          "921095098": "Via Francesco Bonanno"
+        },
+        "liveMatches": []
+      },
+      "grid": {
+        "localCount": 0,
+        "gridOverlaps": []
+      },
+      "endsWays": [
+        [
+          [
+            232746543,
+            {
+              "highway": "track"
+            }
+          ],
+          [
+            318987595,
+            {
+              "highway": "track"
+            }
+          ],
+          [
+            918944382,
+            {
+              "highway": "track"
+            }
+          ]
+        ],
+        [
+          [
+            559288588,
+            {
+              "highway": "service"
+            }
+          ],
+          [
+            918947523,
+            {
+              "highway": "service"
+            }
+          ]
+        ]
+      ],
+      "decision": "continue_confirm_start_and_official_182A_extent"
+    },
+    "12767017": {
+      "geom": {
+        "osmId": 12767017,
+        "caiId": 21411,
+        "ref": "664F",
+        "region": 13,
+        "sda": 4,
+        "caigrade": "E",
+        "labels": [
+          "Case Monaco",
+          "Vallone di Cardìa"
+        ],
+        "reported": {
+          "distanceKm": 1.6,
+          "forwardMinutes": 45,
+          "backwardMinutes": 45,
+          "gainM": 104,
+          "lossM": 99,
+          "startAltitudeM": 582,
+          "finishAltitudeM": 587
+        },
+        "sourceUrl": "https://osm2cai.cai.it/api/v2/hiking-route/21411",
+        "version": 2,
+        "osmSHA": "eef580d01b397d89e6f21b21e596ba8b29b201b879d869f48954397ed6d63afb",
+        "ends": [
+          8775743725,
+          8775682030
+        ],
+        "endCoords": [
+          [
+            15.8592716,
+            39.9643365
+          ],
+          [
+            15.8689091,
+            39.9606693
+          ]
+        ],
+        "endTags": [
+          {},
+          {}
+        ],
+        "vertexCount": 39,
+        "lengthM": 1596,
+        "box": [
+          15.8588505,
+          39.9598327,
+          15.8689091,
+          39.9643365
+        ],
+        "edgesExact": true,
+        "blocked": [],
+        "barriers": [],
+        "memberWayNames": {},
+        "liveMatches": []
+      },
+      "grid": {
+        "localCount": 3,
+        "gridOverlaps": []
+      },
+      "endsWays": [
+        [
+          [
+            948068868,
+            {
+              "highway": "path"
+            }
+          ],
+          [
+            948068869,
+            {
+              "highway": "path"
+            }
+          ],
+          [
+            952703736,
+            {
+              "highway": "path"
+            }
+          ]
+        ],
+        [
+          [
+            948062073,
+            {
+              "highway": "track"
+            }
+          ],
+          [
+            948062074,
+            {
+              "highway": "track"
+            }
+          ],
+          [
+            948062079,
+            {
+              "highway": "path"
+            }
+          ]
+        ]
+      ],
+      "decision": "continue_exact_access_to_named_ends"
+    },
+    "13318102": {
+      "geom": {
+        "osmId": 13318102,
+        "caiId": 20821,
+        "ref": "900B",
+        "region": 24,
+        "sda": 4,
+        "caigrade": "T",
+        "labels": [
+          "Bosco Santa Maria",
+          "Posteggio Santa Maria"
+        ],
+        "reported": {
+          "distanceKm": 1,
+          "forwardMinutes": 15,
+          "backwardMinutes": 30,
+          "gainM": 25,
+          "lossM": 102,
+          "startAltitudeM": 922,
+          "finishAltitudeM": 845
+        },
+        "sourceUrl": "https://osm2cai.cai.it/api/v2/hiking-route/20821",
+        "version": 5,
+        "osmSHA": "1b7fd3c742dcbc1434a34ee0d248c1cdb9e77d8c84122784d5455eaac1631096",
+        "ends": [
+          2985917342,
+          2985917076
+        ],
+        "endCoords": [
+          [
+            14.8278424,
+            37.1181301
+          ],
+          [
+            14.8330254,
+            37.1208336
+          ]
+        ],
+        "endTags": [
+          {},
+          {}
+        ],
+        "vertexCount": 61,
+        "lengthM": 978,
+        "box": [
+          14.8275099,
+          37.1181301,
+          14.8330254,
+          37.1208336
+        ],
+        "edgesExact": true,
+        "blocked": [],
+        "barriers": [],
+        "memberWayNames": {},
+        "liveMatches": []
+      },
+      "grid": {
+        "localCount": 0,
+        "gridOverlaps": []
+      },
+      "endsWays": [
+        null,
+        null
+      ],
+      "decision": "hold_under_1000m"
+    },
+    "14191495": {
+      "geom": {
+        "osmId": 14191495,
+        "caiId": 585,
+        "ref": "115",
+        "region": 7,
+        "sda": 3,
+        "caigrade": "E",
+        "labels": [
+          "Genna Muru Mannu",
+          "Ovile Linas"
+        ],
+        "reported": {
+          "distanceKm": 4,
+          "forwardMinutes": 75,
+          "backwardMinutes": 75,
+          "gainM": 157,
+          "lossM": 139,
+          "startAltitudeM": 724,
+          "finishAltitudeM": 742
+        },
+        "sourceUrl": "https://osm2cai.cai.it/api/v2/hiking-route/585",
+        "version": 2,
+        "osmSHA": "5c9602f412ae790f44782230c232743739e0c34b2d3a3916d7399a2f385193a2",
+        "ends": [
+          4096900752,
+          3561747247
+        ],
+        "endCoords": [
+          [
+            8.6090675,
+            39.4238625
+          ],
+          [
+            8.6118154,
+            39.4353491
+          ]
+        ],
+        "endTags": [
+          {},
+          {}
+        ],
+        "vertexCount": 120,
+        "lengthM": 4018,
+        "box": [
+          8.6006678,
+          39.4238508,
+          8.6118154,
+          39.4403191
+        ],
+        "edgesExact": true,
+        "blocked": [],
+        "barriers": [
+          [
+            4096964753,
+            {
+              "barrier": "lift_gate",
+              "locked": "yes"
+            }
+          ]
+        ],
+        "memberWayNames": {},
+        "liveMatches": []
+      },
+      "grid": {
+        "localCount": 0,
+        "gridOverlaps": []
+      },
+      "endsWays": [
+        null,
+        null
+      ],
+      "decision": "hold_locked_gate_unknown_pedestrian_access"
+    },
+    "19448732": {
+      "geom": {
+        "osmId": 19448732,
+        "caiId": 28690,
+        "ref": "131",
+        "region": 7,
+        "sda": 3,
+        "caigrade": "E",
+        "labels": [
+          "Sorgente S'Ega Bogas",
+          "Cuccurdoni Mannu-Rifugio Muntoni"
+        ],
+        "reported": {
+          "distanceKm": 5.1,
+          "forwardMinutes": 193,
+          "backwardMinutes": 95,
+          "gainM": 621,
+          "lossM": 48,
+          "startAltitudeM": 321,
+          "finishAltitudeM": 894
+        },
+        "sourceUrl": "https://osm2cai.cai.it/api/v2/hiking-route/28690",
+        "version": 7,
+        "osmSHA": "1934fa344c8ceb6af6f902b964b323ab863c5d676f4faed4a0f564e58af65fe4",
+        "ends": [
+          13580671212,
+          1862713777
+        ],
+        "endCoords": [
+          [
+            8.6936609,
+            39.3821577
+          ],
+          [
+            8.679667,
+            39.3912319
+          ]
+        ],
+        "endTags": [
+          {},
+          {}
+        ],
+        "vertexCount": 166,
+        "lengthM": 5077,
+        "box": [
+          8.6782459,
+          39.3794301,
+          8.7018002,
+          39.3912319
+        ],
+        "edgesExact": true,
+        "blocked": [],
+        "barriers": [],
+        "memberWayNames": {},
+        "liveMatches": []
+      },
+      "grid": {
+        "localCount": 0,
+        "gridOverlaps": []
+      },
+      "endsWays": [
+        [
+          [
+            257153564,
+            {
+              "highway": "track"
+            }
+          ]
+        ],
+        [
+          [
+            860633081,
+            {
+              "highway": "track"
+            }
+          ],
+          [
+            878671472,
+            {
+              "highway": "path"
+            }
+          ],
+          [
+            1421531935,
+            {
+              "highway": "path"
+            }
+          ]
+        ]
+      ],
+      "decision": "hold_Forestas_published_GPX_alignment_warning_and_75m_start_discrepancy"
+    },
+    "19734957": {
+      "geom": {
+        "osmId": 19734957,
+        "caiId": 29054,
+        "ref": "451",
+        "region": 25,
+        "sda": 3,
+        "caigrade": "E",
+        "labels": [
+          "Km 1+ 800 SR82",
+          "Pratoni Santuario"
+        ],
+        "reported": {
+          "distanceKm": 3.3,
+          "forwardMinutes": 75,
+          "backwardMinutes": 60,
+          "gainM": 248,
+          "lossM": 107,
+          "startAltitudeM": 798,
+          "finishAltitudeM": 939
+        },
+        "sourceUrl": "https://osm2cai.cai.it/api/v2/hiking-route/29054",
+        "version": 4,
+        "osmSHA": "41985052ca4a1271d87a181c944b658bc02515c7082b0a3e67459a55ee9706ef",
+        "ends": [
+          783426527,
+          13175527759
+        ],
+        "endCoords": [
+          [
+            13.4061846,
+            42.0382773
+          ],
+          [
+            13.3994057,
+            42.0237448
+          ]
+        ],
+        "endTags": [
+          {},
+          {}
+        ],
+        "vertexCount": 326,
+        "lengthM": 3287,
+        "box": [
+          13.3994057,
+          42.0237103,
+          13.4087145,
+          42.038278
+        ],
+        "edgesExact": true,
+        "blocked": [],
+        "barriers": [],
+        "memberWayNames": {},
+        "liveMatches": []
+      },
+      "grid": {
+        "localCount": 0,
+        "gridOverlaps": []
+      },
+      "endsWays": [
+        [
+          [
+            63703938,
+            {
+              "foot": "yes",
+              "highway": "path"
+            }
+          ],
+          [
+            1573558838,
+            {
+              "foot": "yes",
+              "highway": "path"
+            }
+          ]
+        ],
+        [
+          [
+            1433594429,
+            {
+              "highway": "path"
+            }
+          ],
+          [
+            1443467155,
+            {
+              "foot": "yes",
+              "highway": "path"
+            }
+          ]
+        ]
+      ],
+      "decision": "continue_confirm_SR82_start_and_sanctuary_endpoint"
+    },
+    "20994140": {
+      "geom": {
+        "osmId": 20994140,
+        "caiId": 30984,
+        "ref": "501",
+        "region": 25,
+        "sda": 3,
+        "caigrade": "E",
+        "labels": [
+          "Dal SI di Villaromana",
+          "al sentiero 516 passando per Monte Fontecellese"
+        ],
+        "reported": {
+          "distanceKm": 5.4,
+          "forwardMinutes": 213,
+          "backwardMinutes": 98,
+          "gainM": 699,
+          "lossM": 30,
+          "startAltitudeM": 912,
+          "finishAltitudeM": 1580
+        },
+        "sourceUrl": "https://osm2cai.cai.it/api/v2/hiking-route/30984",
+        "version": 2,
+        "osmSHA": "aa178a984d457c9d97ca2474beb6e80ff0328d9168208a835a96b64ede3af64a",
+        "ends": [
+          5988474954,
+          12770010894
+        ],
+        "endCoords": [
+          [
+            13.1045437,
+            42.076519
+          ],
+          [
+            13.1537076,
+            42.0692596
+          ]
+        ],
+        "endTags": [
+          {},
+          {}
+        ],
+        "vertexCount": 797,
+        "lengthM": 5425,
+        "box": [
+          13.1045437,
+          42.0692596,
+          13.1537076,
+          42.0821804
+        ],
+        "edgesExact": true,
+        "blocked": [],
+        "barriers": [],
+        "memberWayNames": {},
+        "liveMatches": []
+      },
+      "grid": {
+        "localCount": 2,
+        "gridOverlaps": []
+      },
+      "endsWays": [
+        [
+          [
+            638520950,
+            {
+              "highway": "track"
+            }
+          ],
+          [
+            638520951,
+            {
+              "highway": "path"
+            }
+          ],
+          [
+            638976691,
+            {
+              "highway": "track"
+            }
+          ]
+        ],
+        [
+          [
+            1187623660,
+            {
+              "highway": "path"
+            }
+          ],
+          [
+            1219340834,
+            {
+              "highway": "path"
+            }
+          ],
+          [
+            1535204109,
+            {
+              "highway": "path"
+            }
+          ]
+        ]
+      ],
+      "decision": "continue_exact_joins_with_Sentiero_Italia_and_516"
+    },
+    "21414390": {
+      "geom": {
+        "osmId": 21414390,
+        "caiId": 31226,
+        "ref": "451A",
+        "region": 7,
+        "sda": 3,
+        "caigrade": "E",
+        "labels": [
+          "CEEA",
+          "Pranu 'e Murtas"
+        ],
+        "reported": {
+          "distanceKm": 1,
+          "forwardMinutes": 42,
+          "backwardMinutes": 17,
+          "gainM": 147,
+          "lossM": 0,
+          "startAltitudeM": 446,
+          "finishAltitudeM": 594
+        },
+        "sourceUrl": "https://osm2cai.cai.it/api/v2/hiking-route/31226",
+        "version": 7,
+        "osmSHA": "44730d565a302ed48234857b9c2d9001f2b27e1218bb91722552f36578040b8c",
+        "ends": [
+          2039755464,
+          3058002117
+        ],
+        "endCoords": [
+          [
+            9.2183916,
+            39.3532061
+          ],
+          [
+            9.2276877,
+            39.3556393
+          ]
+        ],
+        "endTags": [
+          {
+            "barrier": "gate"
+          },
+          {}
+        ],
+        "vertexCount": 109,
+        "lengthM": 992,
+        "box": [
+          9.2183916,
+          39.3532061,
+          9.2276877,
+          39.3556393
+        ],
+        "edgesExact": true,
+        "blocked": [],
+        "barriers": [
+          [
+            2039755464,
+            {
+              "barrier": "gate"
+            }
+          ]
+        ],
+        "memberWayNames": {},
+        "liveMatches": []
+      },
+      "grid": {
+        "localCount": 0,
+        "gridOverlaps": []
+      },
+      "endsWays": [
+        null,
+        null
+      ],
+      "decision": "hold_under_1000m_and_gate"
+    }
+  }
+}
