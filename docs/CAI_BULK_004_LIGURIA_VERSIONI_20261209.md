@@ -1,5 +1,7 @@
 # Lotto CAI 004 · tre anelli liguri riconciliati per versione
 
+> Per la riserva corrente vedere [accessi in Abruzzo e Umbria](CAI_BULK_004_ACCESSI_ABRUZZO_UMBRIA_20261209.md).
+
 **Anteprima locale, 9 dicembre 2026 ore 07:27 CET: +3 netti, 357/400, ne mancano 43.** Usare [il nuovo pacco di riserva](data/CAI_BULK_004_RESERVES_STAGED_20261209_0727.json.gz), non quello precedente. Produzione 20.370 ID invariata; il 266C resta escluso.
 
 ## Prova ripetibile, senza ridurre l’esattezza
