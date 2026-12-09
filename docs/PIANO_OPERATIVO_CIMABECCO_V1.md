@@ -1,6 +1,19 @@
 # Cima Becco — Piano operativo e registro delle lavorazioni
 **Baseline: 6 dicembre 2026.** Questo file ordina il lavoro; [AGENTS.md](../AGENTS.md), la [Bibbia Atlante](MODELLO_METADATI_E_LAYOUT.md) e la [Bibbia Community](COMMUNITY_PROFILI_E_SOCIAL.md) restano i contratti di prodotto. Il piano descrive ciò che è verificato e il lavoro ancora da fare, non rilasci futuri già promessi.
 
+## Riallineamento operativo · 9 dicembre, dopo il CMS v2
+
+Questa sezione prevale sulla priorità numerica storica. **Misura utile:** itinerari con traccia reale, verificabili online, non sentieri aggiunti per completare un lotto.
+
+| Corsia | Stato verificato / limiti | Prossima decisione |
+|---|---|---|
+| Itinerari, rete e Camptocamp | [Audit](https://github.com/MatteoCurro/cima-becco/actions/runs/48266264814) completato, non import. Nel report discusso col titolare: 1.164 candidati cartografici, 11 possibili equivalenze; confronto con 43.879 geometrie di archivio, non con i 20.029 sentieri canonici CMS. 368 ID con versioni geometriche divergenti; nessuna fusione per sola sovrapposizione. [#447](https://github.com/MatteoCurro/cima-becco/pull/447) resta in HOLD. | Usare il canonico per il prossimo confronto e verificare casi rappresentativi di equivalenza, uso parziale e nuovo itinerario. Traccia lineare reale e continua obbligatoria all'inserimento, oltre a identità, provenienza, accessi e diritti. Se non c’è traccia, non si inserisce l’itinerario. Campione prima del volume: verificare una scheda, mappa e tracciato nel flusso online; non replicare il crosswalk o il CMS se l’altra sessione ne è già responsabile. |
+| CMS v2 | [#460](https://github.com/MatteoCurro/cima-becco/pull/460) integrata e [build e deploy riusciti](https://github.com/MatteoCurro/cima-becco/actions/runs/48268214974). [Vista amministrativa](https://www.cimabecco.it/amministrazione/?vista=panoramica&anteprima=v2) in sola consultazione; questo controllo non ha verificato una sessione admin autenticata. Salvataggio, creazione, publisher e dati pubblici non sono consegnati da #460. | Un solo CMS, collaudo online, niente richieste di test locale a Matteo. Separare lettura, editing e pubblicazione. |
+| Nuova mappa | [Mountain Engine v14](https://chatgpt.com/c/6b181456-fb08-83eb-b243-9e284857facb) come candidata nella chat dedicata, non live. Base ibrida, topo con palette Cima Becco, 3D su richiesta, neve simulata e ombra solare combinabili, play dell’ombra diurna; schema sole/ombra nelle schede come integrazione. NASA non è la vista di lancio. | Congelare varianti, collaudare la v14 e non duplicare il motore nel monitoraggio. |
+| Cataloghi secondari | [#443](https://github.com/MatteoCurro/cima-becco/pull/443) 362 netti in anteprima, non online; audit forme/raccordi conservato come materiale. Sezioni, recapiti e bacheche restano in bozza o in coda, non cancellati. | Stop al conteggio verso 400 come obiettivo di questa corsia. Riprendere un intervento secondario solo se sblocca un risultato prioritario o come rilascio indipendente concordato, senza gareggiare contro il CMS. |
+
+Il resoconto dei 30 minuti resta. Prima di lavorare si confrontano le ultime decisioni nelle sessioni CMS, Camptocamp e Map Lab con PR/Actions; una build, un audit, un import a DB e una release online non sono intercambiabili. Nessuna autorizzazione nuova a merge, deploy, SQL, ruoli, costi, DNS o outreach dagli aggiornamenti programmati.
+
 ## Chiusura V1 · revisione incrociata delle Bibbie, 7 dicembre
 
 Questa sezione aggiorna la fotografia del 6 dicembre, non allarga il perimetro del lancio. La regola comune è: **una scheda, una mappa, un editor**. Tenere separati fatti ufficiali dell'Atlante, contenuti che il gestore pubblica direttamente e contributi esterni moderati.
