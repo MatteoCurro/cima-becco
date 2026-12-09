@@ -1,5 +1,7 @@
 # Lotto CAI 004 · confronto con la rete Liguria REL · 9 dicembre 2026
 
+> Per la riserva corrente vedere [correzione Bracciano](CAI_BULK_004_BRACCIANO_ACCESSI_20261209.md): il pacco delle 05:24 è storico e contiene un percorso ritirato.
+
 **Solo bozza: +3, 354 nuovi netti, mancano 46.** Nessun cambio al manifest attivo. L'anteprima privata contiene 20.724 ID contro 20.370 nel manifest di produzione. La build SEO statica con shell locale e dati reali ha verificato titoli, geometrie, flag anello e sitemap per tutti i 354 nuovi; non è una prova interattiva o di agibilità.
 
 ## Metodo ripetibile
