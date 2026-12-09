@@ -3,7 +3,7 @@
   "releaseChannel": "FERRATA_VIEFERRATE_REVIEWED_G2_V1",
   "isPublished": true,
   "counts": {
-    "informativeG2Published": 90,
+    "informativeG2Published": 91,
     "totalVieFerrateSources": 249
   },
   "entities": [
@@ -1993,6 +1993,91 @@
       "operationalStatusVerified": false,
       "technicalRouteGeometryVerified": false,
       "safetyVerified": false
+    },
+    {
+      "sourceId": "vieferrate:article:e4bc58bc3cf507b8f487",
+      "status": "published",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/trentino-alto-adige/65-marmolada/99-federspiel.html",
+      "checkedAt": "2026-12-09",
+      "canonicalId": "cb-ferrata-vf-bruno-federspiel",
+      "kind": "ferrata",
+      "slug": "via-ferrata-bruno-federspiel",
+      "name": "Via ferrata Bruno Federspiel",
+      "identityEvidence": [
+        {
+          "url": "https://www.vieferrate.it/pag-relazioni/trentino-alto-adige/65-marmolada/99-federspiel.html",
+          "note": "Identità della relazione storica, non stato operativo."
+        },
+        {
+          "url": "https://www.sat.tn.it/wp-content/uploads/2025/03/Elenco-sentieri-SAT-agg.-31.12.2024.pdf#page=6",
+          "note": "SAT E616A, classe EEA-PD, da Passo delle Selle a La Costela."
+        },
+        {
+          "url": "https://www.sattrento.it/PROGRAMMA%20ATTIVITA%27%20SAT%20TRENTO%202026_aggiornato%2005_01_2026.pdf#page=23",
+          "note": "La sezione SAT documenta il Rifugio Passo delle Selle, lo Spiz de Alochèt e l’incrocio 616B."
+        },
+        {
+          "url": "https://www.sat.tn.it/sentieri/mappa-sentieri/",
+          "note": "Allineamento SAT E616A coincidente con tutti i 974 punti PAT."
+        },
+        {
+          "url": "https://geodati.gov.it/geoportale/visualizzazione-metadati/scheda-metadati?metadataid=p_TN%3Af3547bc8-bf1e-4731-85d2-2084d1f4ba07",
+          "note": "Fonte del vettoriale CC0, accuratezza dichiarata 50 m."
+        },
+        {
+          "url": "https://www.fassa.com/02-file-documenti-APT/PIANIFICA/PRUDENZA%20IN%20MONTAGNA/bollettino-accessibilita-sentieri.pdf#page=1",
+          "note": "Il bollettino distingue numeri e tratti; non è una conferma di apertura E616A."
+        }
+      ],
+      "geo": {
+        "lat": 46.3970239,
+        "lng": 11.7626566,
+        "role": "ferrata_reference",
+        "method": "crosschecked",
+        "sourceUrl": "https://geodati.gov.it/geoportale/visualizzazione-metadati/scheda-metadati?metadataid=p_TN%3Af3547bc8-bf1e-4731-85d2-2084d1f4ba07",
+        "precisionNote": "Estremo orientale della linea PAT presso il passo, non punto di attacco dei cavi o parcheggio."
+      },
+      "editorial": {
+        "summary": "La Bruno Federspiel segue la cresta dei Monzoni dal Passo delle Selle a La Costela. Il SAT la classifica EEA-PD.",
+        "ferrata": "La traversata alterna tratti attrezzati, saliscendi e pendii esposti senza cavi. Passa dallo Spiz de Alochèt e dalla Forcella Ricoletta: la linea rappresenta l’intero collegamento di cresta, non solo i passaggi assicurati.",
+        "approach": "L’estremo orientale è al Passo delle Selle, presso l’omonimo rifugio. La salita dal Passo San Pellegrino al rifugio non fa parte di questo GPX.",
+        "return": "La traccia termina a La Costela, al bivio 616–624, e non comprende la discesa in valle. Il raccordo 616B presso la Forcella Ricoletta è un percorso distinto.",
+        "planning": "Stato di percorribilità non confermato. Verificare le condizioni attuali della cresta e degli accessi con il SAT."
+      },
+      "facts": {
+        "originalGrade": "EEA-PD",
+        "gradeScale": "CAI · catasto SAT",
+        "trailRef": "E616A",
+        "provenance": {
+          "grade": {
+            "sourceUrl": "https://www.sat.tn.it/wp-content/uploads/2025/03/Elenco-sentieri-SAT-agg.-31.12.2024.pdf#page=6",
+            "method": "reported"
+          }
+        },
+        "reviewGeometry": {
+          "status": "pat_alignment_in_preview",
+          "pullRequest": "https://github.com/MatteoCurro/cima-becco/pull/421",
+          "asset": "bruno-federspiel-e616a.gpx",
+          "sha256": "ca972d6ec8f9bc4c432086215d1dc214b371cc615ebe89b6366d7d510ecff7e4",
+          "scope": "provincial_named_ferrata_alignment"
+        },
+        "operationalStatus": {
+          "state": "not_confirmed",
+          "checkedAt": "2026-12-09",
+          "sourceUrl": "https://www.fassa.com/02-file-documenti-APT/PIANIFICA/PRUDENZA%20IN%20MONTAGNA/bollettino-accessibilita-sentieri.pdf#page=1"
+        }
+      },
+      "attribution": {
+        "sourceUrl": "https://www.vieferrate.it/pag-relazioni/trentino-alto-adige/65-marmolada/99-federspiel.html",
+        "licenceNote": "Sintesi originale di fatti SAT e PAT; geometria PAT CC0. Nessun testo o tracciato SAT copiato.",
+        "author": "Cima Becco"
+      },
+      "qualityGate": "G2",
+      "seoIndexable": true,
+      "routingAllowed": false,
+      "safetyVerified": false,
+      "technicalRouteGeometryVerified": false,
+      "operationalStatusVerified": false
     },
     {
       "sourceId": "vieferrate:article:3ba927eef85683b22a94",
