@@ -1,0 +1,7 @@
+# CAI Teramo · bacheca, archivio corsi e controllo feed (9 dicembre)
+
+Il link «Corsi e formazione» puntava a [CAI Scuola](https://www.caiteramo.it/caiscuola/), pagina sui progetti con gli istituti scolastici. Il menu della sezione distingue invece [Formazione e Corsi](https://www.caiteramo.it/category/formazione-e-corsi/). In bozza si cambia solo quel link per `org:cai:sezione:9234003`; nessuna modifica a notizie, id, gate G2, dati anagrafici o calendari. La pagina ordinaria rimane indicizzata.
+
+Preflight in sola lettura col parser #458: 10 risultati per ognuno dei tre RSS (generale, comunicati, formazione), **zero date d’inizio strutturate**; i risultati dei tre feed non rappresentano necessariamente 30 articoli univoci. La rubrica formazione contiene sia corsi storici sia consuntivi e serate: non può diventare automaticamente un elenco di corsi aperti. Il [corso di orientamento del 2024](https://www.caiteramo.it/corso_orecadi_202404/) mostra un caso con programma e prima lezione dichiarati, utile per il futuro importatore centrale ma non attuale. Nessun contenuto di terzi (testo o immagini) ripubblicato, nessun job aggiunto.
+
+Con i renderer di `16babfe0`, build statica isolata: il nuovo link appare una sola volta nella scheda Teramo, quello etichettato erroneamente non compare, nessuna data è stata aggiunta, la scheda resta in sitemap. Preservate 166 identità nel candidato precedente e le 10 notizie di Reggio. Nessun rilascio del ramo.

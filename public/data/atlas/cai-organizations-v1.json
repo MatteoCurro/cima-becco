@@ -24295,9 +24295,9 @@
         },
         {
           "kind": "courses",
-          "name": "Corsi e formazione",
-          "url": "https://www.caiteramo.it/caiscuola/",
-          "checkedAt": "2026-11-29T10:57:45+00:00",
+          "name": "Formazione e corsi CAI Teramo",
+          "url": "https://www.caiteramo.it/category/formazione-e-corsi/",
+          "checkedAt": "2026-12-09T07:22:00+00:00",
           "type": "official_section_board",
           "itemsImported": false
         },
