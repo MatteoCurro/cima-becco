@@ -25,6 +25,7 @@ const editorEnabled = import.meta.env.VITE_EDITORIAL_ADMIN_ENABLED === 'true';
 
 const unifiedWorkspace = import.meta.env.VITE_EDITORIAL_ADMIN_WORKSPACE_ENABLED === 'true';
 
+const LazyDrafts=lazy(()=>import('./AtlasV2DraftWorkspace').then(module=>({default:module.AtlasV2DraftWorkspace})));
 const LazyItineraries=lazy(()=>import('./AtlasV2ItineraryIntake').then(module=>({default:module.AtlasV2ItineraryIntake})));
 const LazyUsers=lazy(()=>import('./EditorialAdminUsers').then(module=>({default:module.EditorialAdminUsers})));
 const LazyOverview=lazy(()=>import('./EditorialAdminOverview').then(module=>({default:module.EditorialAdminOverview})));
@@ -78,6 +79,8 @@ function AdminSession({accountId}:{accountId:string}) {
   const usersHref=editorialAdminHref()+'?vista=utenti';
   const itineraries=atlasV2PreviewAvailable()&&new URLSearchParams(search).get('vista')==='itinerari';
   const itinerariesHref=editorialAdminHref()+'?vista=itinerari&anteprima=v2';
+  const drafts=atlasV2PreviewAvailable()&&new URLSearchParams(search).get('vista')==='bozze';
+  const draftsHref=editorialAdminHref()+'?vista=bozze&anteprima=v2';
   const destination=readAtlasEditorialDestination(search);
   const requestedCategory=readCatalogCategory(search);
   const generic=readGenericEditorialScope(search);
@@ -87,8 +90,8 @@ function AdminSession({accountId}:{accountId:string}) {
   const categories=Object.keys(EDITORIAL_CATALOG_CATEGORIES) as EditorialCatalogCategory[];
   const mediaView=LazyMedia?readEditorialMediaView(search):null;
   const media=mediaView!==null;
-  const overview=itineraries||users||media||moderation?null:readAdminOverviewView(search)??(destination.mode==='catalog'&&!requestedCategory&&!search?'overview':null);
-  const content = itineraries?<Suspense fallback={<p role="status">Apertura itinerari…</p>}><LazyItineraries/></Suspense>:users?<Suspense fallback={<p role="status">Apertura utenti…</p>}><LazyUsers/></Suspense>:preview&&(media||moderation||overview==='claims'||overview==='assignments')?<p>Questa funzione operativa resta nel CMS attuale. Esci dall’anteprima per utilizzarla.</p>:media && LazyMedia ? <Suspense fallback={<p role="status">Apertura libreria media…</p>}>
+  const overview=drafts||itineraries||users||media||moderation?null:readAdminOverviewView(search)??(destination.mode==='catalog'&&!requestedCategory&&!search?'overview':null);
+  const content = drafts?<Suspense fallback={<p role="status">Apertura bozze…</p>}><LazyDrafts/></Suspense>:itineraries?<Suspense fallback={<p role="status">Apertura itinerari…</p>}><LazyItineraries/></Suspense>:users?<Suspense fallback={<p role="status">Apertura utenti…</p>}><LazyUsers/></Suspense>:preview&&(media||moderation||overview==='claims'||overview==='assignments')?<p>Questa funzione operativa resta nel CMS attuale. Esci dall’anteprima per utilizzarla.</p>:media && LazyMedia ? <Suspense fallback={<p role="status">Apertura libreria media…</p>}>
     <LazyMedia workspaceNav={unifiedWorkspace} gymId={mediaView?.gymId}/>
   </Suspense> : overview ? <Suspense fallback={<p role="status">Apertura della console…</p>}>
     <LazyOverview key={overview} view={overview} accountId={accountId}/>
@@ -98,9 +101,9 @@ function AdminSession({accountId}:{accountId:string}) {
       atlasV2PreviewEnabled()?<AtlasV2DatabaseCatalog key={requestedCategory} category={requestedCategory}/>:<PublicEditorialCatalog key={requestedCategory} category={requestedCategory}/>:
       <OrganizationEditorialCms workspaceNav onSelectedName={setSelectedName}/>;
   // The console and private components stay behind the existing account check.
-  const title=itineraries?'Itinerari · revisione privata':users?'Utenti':media?'Libreria Media':moderation?'Moderazione falesie':overview?pages[overview].title:selectedName??EDITORIAL_CATALOG_CATEGORIES[catalogKind].label;
+  const title=drafts?'Bozze dell’atlante':itineraries?'Itinerari · revisione privata':users?'Utenti':media?'Libreria Media':moderation?'Moderazione falesie':overview?pages[overview].title:selectedName??EDITORIAL_CATALOG_CATEGORIES[catalogKind].label;
   return <EditorialAdminConsole home={homeHref()} title={title}
-    sectionTitle={!itineraries&&!users&&!media&&!overview&&!moderation&&selectedName?EDITORIAL_CATALOG_CATEGORIES[catalogKind].label:undefined}
+    sectionTitle={!drafts&&!itineraries&&!users&&!media&&!overview&&!moderation&&selectedName?EDITORIAL_CATALOG_CATEGORIES[catalogKind].label:undefined}
     description={overview?pages[overview].description:undefined}
     returnLink={mediaView?.gymId?{href:editorialAdminHref({kind:'gym',atlasId:mediaView.gymId}),label:'Torna alla gestione della scheda'}:undefined}
     navigation={[
@@ -108,12 +111,13 @@ function AdminSession({accountId}:{accountId:string}) {
       {id:'claims',href:adminOverviewHref('claims'),label:'Riscatti',current:overview==='claims'},
       {id:'assignments',href:adminOverviewHref('assignments'),label:'Incarichi',current:overview==='assignments'},
       ...(atlasV2PreviewAvailable()?[{id:'users' as const,href:usersHref,label:'Utenti',current:users}]:[]),
+      ...(atlasV2PreviewAvailable()?[{id:'drafts' as const,href:draftsHref,label:'Bozze e alpinisti',current:drafts}]:[]),
       ...(atlasV2PreviewAvailable()?[{id:'itineraries' as const,href:itinerariesHref,label:'Itinerari',current:itineraries}]:[]),
-      ...categories.map(kind=>({id:kind,href:publicCatalogHref(kind),label:EDITORIAL_CATALOG_CATEGORIES[kind].label,current:!itineraries&&!users&&!media&&!overview&&!moderation&&catalogKind===kind})),
+      ...categories.map(kind=>({id:kind,href:publicCatalogHref(kind),label:EDITORIAL_CATALOG_CATEGORIES[kind].label,current:!drafts&&!itineraries&&!users&&!media&&!overview&&!moderation&&catalogKind===kind})),
       {id:'moderation',href:moderationHref,label:'Moderazione',current:moderation},
       ...(LazyMedia?[{id:'media' as const,href:editorialMediaHref(),label:'Libreria Media',current:media}]:[]),
     ]}>
-    {atlasV2PreviewAvailable()&&atlasV2PreviewReadOnly()&&<p className="cb-editorial-workspace__bar">{atlasV2PreviewEnabled()?<><strong>{itineraries?'Revisione privata itinerari · pubblicazione disabilitata':'Anteprima CMS v2 · sola consultazione'}</strong><a className="btn btn-light" href={adminOverviewHref('overview')+'&anteprima=off'}>Torna al CMS attuale</a></>:<a className="btn btn-accent" href={adminOverviewHref('overview')+'&anteprima=v2'}>Apri anteprima CMS v2</a>}</p>}
+    {atlasV2PreviewAvailable()&&atlasV2PreviewReadOnly()&&<p className="cb-editorial-workspace__bar">{atlasV2PreviewEnabled()?<><strong>{itineraries?'Revisione privata itinerari · pubblicazione disabilitata':'CMS v2 · salvataggi privati, pubblicazione separata'}</strong><a className="btn btn-light" href={adminOverviewHref('overview')+'&anteprima=off'}>Torna al CMS attuale</a></>:<a className="btn btn-accent" href={adminOverviewHref('overview')+'&anteprima=v2'}>Apri anteprima CMS v2</a>}</p>}
     {content}
   </EditorialAdminConsole>;
 }

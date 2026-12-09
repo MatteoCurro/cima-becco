@@ -8,9 +8,11 @@ import {AlpineAtlasMap} from './AlpineAtlasMap';
 import type {CuratedClimbingRow} from '../lib/climbingCurated';
 import {readClimbingScope,readDatabaseTopos} from '../lib/atlasV2Workspace';
 import {AtlasIcon} from './AtlasIcon';
+import {DraftCreateForm} from './AtlasV2DraftCreateForm';
+import {draftHref,uuidFromAtlasId} from '../lib/atlasV2Drafts';
 import type {ApprovedTopoCatalog} from '../lib/climbingPhotoTopos';
 import {useAuthUser} from '../lib/auth';
-import {atlasV2PreviewReadOnly,type Candidate} from '../lib/atlasV2Cms';
+import {atlasV2PreviewReadOnly,atlasV2PrivateWriteEnabled,type Candidate} from '../lib/atlasV2Cms';
 export function AtlasV2ClimbingEditor({candidate}:{candidate:Candidate}){
  const user=useAuthUser();
  const [catalog,setCatalog]=useState<CuratedClimbingRow[]|null>(null),[topos,setTopos]=useState<ApprovedTopoCatalog|null>(null);
@@ -32,7 +34,7 @@ export function AtlasV2ClimbingEditor({candidate}:{candidate:Candidate}){
  },[catalog,candidate.atlas_id]);
  if(error)return <p role="alert">{error}</p>;if(!catalog)return <p role="status">Caricamento catalogo falesie…</p>;if(!scope)return <p>Identità non trovata nella gerarchia canonica del database.</p>;
  const {selected,site,routes,byId,children}=scope;const sitePoint=site.point?{lat:site.point.lat,lng:site.point.lon}:null;
- const href=(row:CuratedClimbingRow)=>genericEditorialHref({kind:row.kind==='site'?'climbing_crag':row.kind==='route'?'climbing_route':'climbing_sector',id:row.id})+'&anteprima=v2#falesia';
+ const href=(row:CuratedClimbingRow)=>uuidFromAtlasId(row.id)?draftHref(uuidFromAtlasId(row.id)!):genericEditorialHref({kind:row.kind==='site'?'climbing_crag':row.kind==='route'?'climbing_route':'climbing_sector',id:row.id})+'&anteprima=v2#falesia';
  const parent=selected.kind==='route'?(byId.get(selected.parentId??'')??site):selected;
  const direct=children.get(parent.id)??[];
  const visible=direct.filter(r=>(r.name+' '+(r.gradeReported??'')).toLocaleLowerCase('it-IT').includes(filter.toLocaleLowerCase('it-IT')));
@@ -40,6 +42,7 @@ export function AtlasV2ClimbingEditor({candidate}:{candidate:Candidate}){
  <p>Gerarchia caricata dal database. Seleziona un settore per consultare le sue vie, senza scorrere tutte le vie della falesia.</p>
  <nav aria-label="Gerarchia falesia"><a href={href(site)}>{site.name}</a>{selected.parentId&&byId.get(selected.parentId)&&selected.parentId!==site.id&&<> / <a href={href(byId.get(selected.parentId)!)}>{byId.get(selected.parentId)!.name}</a></>}{selected.id!==site.id&&<> / {selected.name}</>}</nav>
  <h3>{parent.name} · {direct.filter(r=>r.kind!=='route').length} settori · {direct.filter(r=>r.kind==='route').length} vie dirette</h3>
+ {atlasV2PrivateWriteEnabled(candidate)&&selected.kind!=='route'&&<DraftCreateForm parent={candidate.entity_id} kinds={['climbing_sector','climbing_route']} onCreated={r=>window.location.assign(draftHref(r.entity_id))}/>}
  <label>Cerca settore o via per nome / grado<input value={filter} onChange={e=>{setFilter(e.target.value);setPage(0);}}/></label>
  <ul className="cb-editorial-catalog__list">{visible.slice(page*30,page*30+30).map(row=><li key={row.id}><AtlasIcon name={row.kind==='route'?'route':'mountain'} size={18}/> <a href={href(row)}>{row.name}</a> <small>{row.kind==='route'?row.gradeReported??'Grado non disponibile':'Settore'}{row.parentId&&byId.get(row.parentId)?' · '+byId.get(row.parentId)!.name:''}</small></li>)}</ul>
  {visible.length>30&&<nav className="cb-editorial-workspace__bar" aria-label="Paginazione settori e vie"><button className="btn btn-light" disabled={page===0} onClick={()=>setPage(n=>n-1)}>Precedenti</button><span>{page+1} / {Math.ceil(visible.length/30)}</span><button className="btn btn-light" disabled={(page+1)*30>=visible.length} onClick={()=>setPage(n=>n+1)}>Successive</button></nav>}

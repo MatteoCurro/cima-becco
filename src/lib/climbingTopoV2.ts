@@ -26,7 +26,7 @@ export type PhotoTopoHistory={
 };
 const valid=(n:number)=>Number.isFinite(n)&&n>=0&&n<=1;
 const clamp=(n:number)=>Math.max(0,Math.min(1,n));
-const routeIdPattern=/^cragguide:\S{3,190}$/;
+const routeIdPattern=/^(?:cragguide:\S{3,190}|cimabecco:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$/;
 const anchorsPattern=/^[a-zA-Z0-9:_-]{1,120}$/;
 const markers=new Set<TopoMarker>([null,'A','B','P','S','U']);
 export function isValidTopoCrop(crop:TopoCrop):boolean{

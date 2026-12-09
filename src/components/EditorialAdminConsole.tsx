@@ -5,8 +5,8 @@ import {Wordmark} from './SiteChrome';
 import type {EditorialWorkspaceNav} from './EditorialWorkspaceShell';
 import {EDITORIAL_CATALOG_CATEGORIES,type EditorialCatalogCategory} from '../lib/editorialCatalogRegistry.mjs';
 
-export type ConsoleLink=EditorialWorkspaceNav&{id:'overview'|'claims'|'assignments'|'content'|'media'|'moderation'|'users'|'itineraries'|EditorialCatalogCategory};
-const icons={overview:'target',claims:'anchor',assignments:'quickdraw',content:'mountain',media:'camera',moderation:'anchor',users:'target',itineraries:'route'} as const;
+export type ConsoleLink=EditorialWorkspaceNav&{id:'overview'|'claims'|'assignments'|'content'|'media'|'moderation'|'users'|'itineraries'|'drafts'|EditorialCatalogCategory};
+const icons={overview:'target',claims:'anchor',assignments:'quickdraw',content:'mountain',media:'camera',moderation:'anchor',users:'target',itineraries:'route',drafts:'target'} as const;
 function isCategory(id:string):id is EditorialCatalogCategory {
   return Object.prototype.hasOwnProperty.call(EDITORIAL_CATALOG_CATEGORIES,id);
 }
@@ -23,7 +23,7 @@ export function EditorialAdminConsole({title,sectionTitle,description,home,retur
     </a>);
   const nav=<>
     <div>{links(navigation.filter(item=>item.id==='overview'))}</div>
-    <div><p>ATLANTE</p>{links(navigation.filter(item=>item.id==='content'||item.id==='itineraries'||isCategory(item.id)))}</div>
+    <div><p>ATLANTE</p>{links(navigation.filter(item=>item.id==='content'||item.id==='itineraries'||item.id==='drafts'||isCategory(item.id)))}</div>
     <div><p>GESTIONE</p>{links(navigation.filter(item=>['claims','assignments','moderation','media','users'].includes(item.id)))}</div>
   </>;
   return <div className="cb-admin-console">
