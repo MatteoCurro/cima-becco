@@ -8,8 +8,9 @@ import {editorialAdminHref} from '../lib/editorialNavigation';
 import {atlasV2PrivateWriteEnabled,type Candidate} from '../lib/atlasV2Cms';
 type Target={entity_id:string;kind:string;atlas_id:string;display_name:string;path:string};
 type Relation=Target&{relation_type:string;direction:'in'|'out';evidence:unknown};
-const labels:Record<string,string>={related_to:'Collegamento',access_via:'Accesso tramite',located_in:'Situato in',serves:'Serve',part_of:'Appartenenza',born_in:'Nato a',participant_in:'Ha partecipato a',ascension_of:'Ascensione della cima',ascension_via:'Ascensione lungo la via',first_ascended_by:'Prima ascensione di',opened_by:'Aperta da'};
+const labels:Record<string,string>={related_to:'Collegamento',access_via:'Accesso tramite',located_in:'Situato in',serves:'Serve',part_of:'Appartenenza',next_stage:'Tappa successiva',alternative_to:'Variante di',born_in:'Nato a',participant_in:'Ha partecipato a',ascension_of:'Ascensione della cima',ascension_via:'Ascensione lungo la via',first_ascended_by:'Prima ascensione di',opened_by:'Aperta da'};
 function href(target:Target){try{
+ if(target.kind==='person'||target.kind==='first_ascent')return draftHref(target.entity_id);
  if(target.kind==='itinerary')return itineraryHref(target.entity_id);
  if(target.atlas_id.startsWith('cimabecco:'))return draftHref(target.entity_id);
  if(target.kind==='gym'||target.kind==='cai'||target.kind==='refuge'||target.kind==='bivouac')return editorialAdminHref({kind:target.kind,atlasId:target.atlas_id});

@@ -1703,7 +1703,7 @@ for (const trek of trekProjects) {
   const officialStageHtml=trekStageList(trek,main,'Le tappe del trekking');
   const officialVariantsHtml=trekStageList(trek,variants,'Varianti documentate');
   page({
-    atlas:{name:trek.title,territory:trek.region},
+    atlas:{kind:'trekking',id:'trekking:'+trek.slug,name:trek.title,territory:trek.region},
     path:'trekking/'+trek.slug+'/',
     title:trek.title+' · Tappe, rifugi e guida al trekking | Cima Becco',
     description:(trek.description+' '+(parentEditor.planning||'')).slice(0,275),
@@ -1762,7 +1762,7 @@ for (const trek of trekProjects) {
       kms;
     const sourceUrl=stage.sourceUrl||source.url||parentUrl;
     page({
-      atlas:{name:stage.title,territory:trek.region},
+      atlas:{kind:'trekking',id:'trekking:'+trek.slug+':'+stage.slug,name:stage.title,territory:trek.region},
       path:currentPath,
       title:stage.title+' · '+trek.title+' | Cima Becco',
       description:(editorial.description||'').slice(0,275),
