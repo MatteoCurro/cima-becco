@@ -1,0 +1,102 @@
+name: Atlas V2 exact coverage delta
+on:
+  push:
+    branches: [audit/atlas-v2-cutover-baseline-20261209]
+    paths: ['.github/workflows/atlas-v2-exact-coverage-delta.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Fetch retained actual release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api repos/MatteoCurro/cima-becco/actions/artifacts/16278855399/zip > baseline.zip
+          unzip -q baseline.zip -d baseline
+      - name: Compare release to published registry and inspect exact source rows
+        env:
+          PUBLIC_KEY: ${{ vars.VITE_SUPABASE_KEY || secrets.VITE_SUPABASE_KEY }}
+        run: |
+          python3 - <<'PY'
+          import base64, hashlib, json, os, pathlib, re, shutil, tarfile, urllib.request, urllib.parse, zipfile, collections
+          root=pathlib.Path('baseline')
+          manifest=json.loads((root/'manifest.json').read_text())
+          catalog=(root/'editorial-catalog-v1.json').read_bytes()
+          if hashlib.sha256(catalog).hexdigest()!=manifest['catalog_sha256']: raise RuntimeError('Catalog hash mismatch')
+          baseline=json.loads(catalog)['rows']
+          if len(baseline)!=73498: raise RuntimeError('Unexpected release')
+          with zipfile.ZipFile(root/'original-pages.zip') as z:
+              members=[m for m in z.infolist() if m.filename.endswith(('.tar','.tar.gz','.tgz'))]
+              if len(members)!=1: raise RuntimeError('Unexpected tar layout')
+              with z.open(members[0]) as src, open('pages.tar','wb') as dst: shutil.copyfileobj(src,dst)
+          def anon(k):
+              if k.startswith('sb_publishable_'): return True
+              try:
+                  p=k.split('.')[1]; d=json.loads(base64.urlsafe_b64decode(p+'='*(-len(p)%4)))
+                  return d.get('role')=='anon' and d.get('ref')=='xdzqxliaodmpwnbyjntd'
+              except Exception: return False
+          with tarfile.open('pages.tar','r:*') as tar:
+              index={m.name.removeprefix('./'):m for m in tar if m.isfile()}
+              def read(p): return tar.extractfile(index[p]).read()
+              key=os.getenv('PUBLIC_KEY','')
+              if not anon(key):
+                  key=''
+                  for path in index:
+                      if path.startswith('assets/') and path.endswith('.js'):
+                          for hit in re.findall(rb'eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+|sb_publishable_[A-Za-z0-9_-]+',read(path)):
+                              if anon(hit.decode()): key=hit.decode();break
+                          if key:break
+              if not anon(key):raise RuntimeError('No valid browser publishable key')
+              db=[]
+              for offset in range(0,100000,1000):
+                  q=urllib.parse.urlencode({'select':'kind,atlas_id,path,publication_state','publication_state':'eq.published','order':'path.asc','offset':offset,'limit':1000})
+                  headers={'apikey':key,'Accept':'application/json'}
+                  if key.startswith('eyJ'):headers['Authorization']='Bearer '+key
+                  with urllib.request.urlopen(urllib.request.Request('https://xdzqxliaodmpwnbyjntd.supabase.co/rest/v1/cima_atlas_entities?'+q,headers=headers),timeout=30) as resp: page=json.load(resp)
+                  db.extend(page)
+                  if len(page)<1000:break
+              if len(db)<46000 or len({r['path'] for r in db})!=len(db) or any(r['publication_state']!='published' for r in db):raise RuntimeError('Incomplete or unexpected public registry')
+              byid={(r['kind'],r['atlas_id']):r for r in db}; bypath={r['path']:r for r in db}
+              missing=[]; conflicts=[]; unresolved=[]; archives=[]; seen=set()
+              for r in baseline:
+                  if r.get('archive'):archives.append(r);continue
+                  i=r.get('identity')
+                  if not i:
+                      if r['category']=='trek' and bypath.get(r['path'],{}).get('kind')=='trekking':seen.add(('trekking',bypath[r['path']]['atlas_id']));continue
+                      unresolved.append(r);continue
+                  k=(i['kind'],i['id']);seen.add(k)
+                  d=byid.get(k)
+                  if not d:
+                      (conflicts if r['path'] in bypath else missing).append(r)
+                  elif d['path']!=r['path']:conflicts.append(r)
+              extras=[r for k,r in byid.items() if k not in seen]
+              trail_targets={r['identity']['id']:r for r in missing if r['identity']['kind']=='trail'}
+              route_sources={}
+              for path in index:
+                  if path=='data/routes.json' or re.fullmatch(r'data/routes-tiles/it_\d+_\d+_\d+\.json',path):
+                      raw=read(path); doc=json.loads(raw)
+                      rows=doc if isinstance(doc,list) else doc.get('routes',[])
+                      for n,row in enumerate(rows):
+                          if row.get('slug') in trail_targets:
+                              xy=row.get('coordinates',[])
+                              valid=isinstance(xy,list) and len(xy)>=2 and all(isinstance(p,list) and len(p)>=2 and all(isinstance(v,(float,int)) and not isinstance(v,bool) and abs(v)<=100000 for v in p) and abs(p[0])<=180 and abs(p[1])<=90 for p in xy)
+                              record={'path':path,'pointer':'/'+str(n) if isinstance(doc,list) else '/routes/'+str(n),'file_sha256':hashlib.sha256(raw).hexdigest(),'coordinates_sha256':hashlib.sha256(json.dumps(xy,separators=(',',':'),ensure_ascii=False).encode()).hexdigest(),'points':len(xy),'valid':valid,'source':row.get('source'),'licence':row.get('licence',doc.get('licence') if isinstance(doc,dict) else None)}
+                              route_sources.setdefault(row['slug'],[]).append(record)
+              report={'baseline':len(baseline),'published_registry':len(db),'missing_by_kind':dict(collections.Counter(r['identity']['kind'] for r in missing)),'conflicts_by_category':dict(collections.Counter(r['category'] for r in conflicts)),'unresolved_by_category':dict(collections.Counter(r['category'] for r in unresolved)),'extras_by_kind':dict(collections.Counter(r['kind'] for r in extras)),'archive_by_category':dict(collections.Counter(r['category'] for r in archives)),'missing_trail_with_source':len(route_sources),'missing_trail_with_valid_source':sum(any(x['valid'] for x in v) for v in route_sources.values()),'missing_trail_multiple_sources':sum(len(v)>1 for v in route_sources.values())}
+              pathlib.Path('delta').mkdir()
+              for name,data in [('report',report),('missing',missing),('conflicts',conflicts),('unresolved',unresolved),('extras',extras),('trail-sources',route_sources)]:
+                  pathlib.Path('delta',name+'.json').write_text(json.dumps(data,ensure_ascii=False,indent=2))
+              print('COVERAGE_RESULT='+json.dumps(report,ensure_ascii=False))
+              print('MISSING_TRAIL_IDS='+json.dumps(sorted(trail_targets)))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: atlas-v2-exact-coverage-delta
+          path: delta/
+          if-no-files-found: error
+          retention-days: 30
