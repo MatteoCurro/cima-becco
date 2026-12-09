@@ -1,0 +1,76 @@
+name: Atlas V2 final legacy recovery evidence
+on:
+  push:
+    branches: [audit/atlas-v2-cutover-baseline-20261209]
+    paths: ['.github/workflows/atlas-v2-final-legacy-evidence.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Recover immutable release and unresolved catalog
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/baseline /tmp/delta /tmp/evidence
+          gh api repos/MatteoCurro/cima-becco/actions/artifacts/16278855399/zip >/tmp/baseline.zip
+          unzip -q /tmp/baseline.zip -d /tmp/baseline
+          gh api repos/MatteoCurro/cima-becco/actions/artifacts/16278986964/zip >/tmp/delta.zip
+          unzip -q /tmp/delta.zip -d /tmp/delta
+          python3 - <<'PY'
+          import json,hashlib,zipfile,tarfile,shutil,pathlib,collections,re
+          root=pathlib.Path('/tmp/baseline')
+          manifest=json.loads((root/'manifest.json').read_text())
+          p=root/'original-pages.zip'
+          if hashlib.sha256(p.read_bytes()).hexdigest()!=manifest['zip_sha256']:raise RuntimeError('Baseline checksum')
+          with zipfile.ZipFile(p) as z:
+              members=[m for m in z.infolist() if m.filename.endswith(('.tar','.tar.gz','.tgz'))]
+              if len(members)!=1:raise RuntimeError('Tar mismatch')
+              with z.open(members[0]) as src,open('/tmp/pages.tar','wb') as dst:shutil.copyfileobj(src,dst)
+          unresolved=json.loads(pathlib.Path('/tmp/delta/unresolved.json').read_text())
+          trails={r['path'].strip('/').split('/')[-1]:r for r in unresolved if r['category']=='trail'}
+          huts=[r for r in unresolved if r['category']=='bivouac']
+          if len(trails)!=241 or len(huts)!=1:raise RuntimeError('Unexpected unresolved set')
+          with tarfile.open('/tmp/pages.tar','r:*') as tar:
+              idx={m.name.removeprefix('./'):m for m in tar if m.isfile()}
+              def read(p):return tar.extractfile(idx[p]).read()
+              found=collections.defaultdict(list)
+              geometries=[]
+              for p in idx:
+                  if p=='data/routes.json' or re.fullmatch(r'data/routes-tiles/it_\d+_\d+_\d+\.json',p):
+                      raw=read(p);d=json.loads(raw);rows=d if isinstance(d,list) else d.get('routes',[])
+                      for n,r in enumerate(rows):
+                          if r.get('slug') not in trails:continue
+                          xy=r.get('coordinates',[])
+                          valid=isinstance(xy,list) and len(xy)>=2 and all(isinstance(v,list) and len(v)>=2 and isinstance(v[0],(int,float)) and isinstance(v[1],(int,float)) and abs(v[0])<=180 and abs(v[1])<=90 for v in xy)
+                          found[r['slug']].append({'path':p,'pointer':('/' if isinstance(d,list) else '/routes/')+str(n),'source':r.get('source'),'activity':r.get('activity'),'sourceUrl':r.get('sourceUrl'),'licence':r.get('licence'),'valid':valid,'points':len(xy),'record':{k:v for k,v in r.items() if k not in ('coordinates','segments','geometry','track','gpx','elevationProfile')}})
+                  if p.startswith('data/') and 'trek' in p.lower() and p.endswith('.json') and p!='data/trekking-projects.json':
+                      try:d=json.loads(read(p))
+                      except Exception:continue
+                      if not isinstance(d,dict) or not d.get('sourceStageId'):continue
+                      candidates=[(k,d[k]) for k in ('coordinates','points','segments') if isinstance(d.get(k),list)]
+                      if not candidates:continue
+                      geometries.append({'path':p,'sourceStageId':d['sourceStageId'],'keys':list(d),'originalPointCount':d.get('originalPointCount'),'lengths':{k:len(v) for k,v in candidates},'sha256':hashlib.sha256(read(p)).hexdigest()})
+              rows=[{'slug':slug,'catalog':r,'sources':found.get(slug,[])} for slug,r in trails.items()]
+              classes=collections.Counter()
+              for r in rows:
+                  prefix=re.sub(r'[-_][0-9].*$','',r['slug'])
+                  x=r['sources']
+                  classes[(prefix,','.join(sorted({str(y['activity']) for y in x})),bool(x),any(y['valid'] for y in x))]+=1
+              out=pathlib.Path('/tmp/evidence')
+              (out/'legacy-trails.json').write_text(json.dumps(rows,ensure_ascii=False))
+              (out/'trekking-geometry-inventory.json').write_text(json.dumps(geometries,ensure_ascii=False))
+              (out/'unresolved-bivouac.json').write_text(json.dumps(huts,ensure_ascii=False))
+              summary={'legacy':len(rows),'classes':[{'prefix':k[0],'activity':k[1],'hasSource':k[2],'hasValidGeometry':k[3],'count':v} for k,v in classes.items()],'bivouac':huts,'trekkingGeometryFiles':len(geometries),'geometryExample':geometries[:1]}
+              (out/'report.json').write_text(json.dumps(summary,ensure_ascii=False))
+              print('LEGACY_SUMMARY='+json.dumps(summary,ensure_ascii=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: atlas-v2-final-legacy-evidence
+          path: /tmp/evidence/
+          retention-days: 30
