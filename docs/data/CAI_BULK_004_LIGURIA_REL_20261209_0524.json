@@ -1,0 +1,1457 @@
+{
+  "checkedAt": "2026-12-09",
+  "publish": false,
+  "source": "https://geoservizi.regione.liguria.it/geoserver/M1630/wfs",
+  "partitionSHA256": {
+    "L4295_page1": "2ca97a987dfd05c269d9d4d49a6a48fb46d004b034dbf93d959167088e43235b",
+    "L4295_page2": "9f287240a0493830bd086cf6e4da258be36784df8236dd820278d0d09fbf3547",
+    "L4295_page3": "4b439f257bc7a96758d6b1e5aeeffcbfcd6d86fac557983303f768bd8f44e7d6",
+    "L4909": "6071d8ae2cbe5f4fe43d40461a694f5fccd191f2f5c1101d3fc04136bd1856d7",
+    "L9513": "7cb212fdc48e01aca8e84649f22f7bc46cc99cc47d72676bbcc48800acc8c8c3",
+    "L9514": "d6a26076615a7ab37ed60fcf1126997da0e43ceb985056d544dc48a7f2b2a69e"
+  },
+  "comparison": {
+    "regionalSegmentCount": 10211,
+    "regionalCodes": 822,
+    "singleContinuousAtLeast1km": 590,
+    "localCandidates": 153,
+    "matches": [
+      {
+        "osmId": 15968469,
+        "caiId": 12311,
+        "sda": 4,
+        "ref": "103V",
+        "sourceFrom": "",
+        "sourceTo": "",
+        "role": "lwn",
+        "reported": "percorribile",
+        "regionalCode": "GIMA103D9VE",
+        "name": "Arcagna",
+        "regionRisk": [],
+        "ratio35": [
+          1,
+          1
+        ],
+        "maxEndpointM": 0.85,
+        "lengthsM": [
+          10145.98,
+          10266.91
+        ]
+      },
+      {
+        "osmId": 7587722,
+        "caiId": 9569,
+        "sda": 4,
+        "ref": "111",
+        "sourceFrom": "Airole",
+        "sourceTo": "Fanghetto",
+        "role": "lwn",
+        "reported": "percorribile",
+        "regionalCode": "GIMA11111PF",
+        "name": "Airole - Fanghetto",
+        "regionRisk": [],
+        "ratio35": [
+          1,
+          1
+        ],
+        "maxEndpointM": 1.05,
+        "lengthsM": [
+          3829.86,
+          3858.29
+        ]
+      },
+      {
+        "osmId": 7781174,
+        "caiId": 9568,
+        "sda": 4,
+        "ref": "114",
+        "sourceFrom": "",
+        "sourceTo": "",
+        "role": "lwn",
+        "reported": "percorribile",
+        "regionalCode": "GIMA11411PE",
+        "name": "Anello del Colombin",
+        "regionRisk": [],
+        "ratio35": [
+          1,
+          1
+        ],
+        "maxEndpointM": 1.05,
+        "lengthsM": [
+          6412.18,
+          6424.77
+        ]
+      },
+      {
+        "osmId": 15959428,
+        "caiId": 10252,
+        "sda": 3,
+        "ref": "230",
+        "sourceFrom": "",
+        "sourceTo": "",
+        "role": "lwn",
+        "reported": "percorribile",
+        "regionalCode": "GIMA230A9PE",
+        "name": "Anello delle borgate e del sito Natura 2000 di Pompeiana",
+        "regionRisk": [],
+        "ratio35": [
+          1,
+          1
+        ],
+        "maxEndpointM": 1.29,
+        "lengthsM": [
+          9202.53,
+          9236.65
+        ]
+      },
+      {
+        "osmId": 16704305,
+        "caiId": 4195,
+        "sda": 4,
+        "ref": "116",
+        "sourceFrom": "",
+        "sourceTo": "",
+        "role": "lwn",
+        "reported": "percorribile",
+        "regionalCode": "GIMA11630PE",
+        "name": "Anello del Gramondo",
+        "regionRisk": [],
+        "ratio35": [
+          1,
+          1
+        ],
+        "maxEndpointM": 3.81,
+        "lengthsM": [
+          5049.89,
+          5107.27
+        ]
+      },
+      {
+        "osmId": 7781326,
+        "caiId": 24,
+        "sda": 4,
+        "ref": "116",
+        "sourceFrom": "",
+        "sourceTo": "",
+        "role": "lwn",
+        "reported": "percorribile",
+        "regionalCode": "GIMA11602PE",
+        "name": "Anello del Gramondo",
+        "regionRisk": [],
+        "ratio35": [
+          1,
+          1
+        ],
+        "maxEndpointM": 3.81,
+        "lengthsM": [
+          21450.6,
+          21652.58
+        ]
+      },
+      {
+        "osmId": 15965824,
+        "caiId": 12276,
+        "sda": 4,
+        "ref": "128V",
+        "sourceFrom": "Desteglio",
+        "sourceTo": "Costa dei Campi",
+        "role": "lwn",
+        "reported": "percorribile",
+        "regionalCode": "GIMA12834VE",
+        "name": "Desteglio - San Bernardo - Costa dei Campi",
+        "regionRisk": [],
+        "ratio35": [
+          1,
+          1
+        ],
+        "maxEndpointM": 4.88,
+        "lengthsM": [
+          4776.46,
+          4930.49
+        ]
+      },
+      {
+        "osmId": 7781813,
+        "caiId": 25,
+        "sda": 3,
+        "ref": "102",
+        "sourceFrom": "",
+        "sourceTo": "",
+        "role": "lwn",
+        "reported": "sconosciuto",
+        "regionalCode": "GIMA10202PE",
+        "name": "AM0 - ALPI MARE 0",
+        "regionRisk": [],
+        "ratio35": [
+          1,
+          1
+        ],
+        "maxEndpointM": 4.91,
+        "lengthsM": [
+          19033.4,
+          19197.88
+        ]
+      },
+      {
+        "osmId": 15958535,
+        "caiId": 12448,
+        "sda": 4,
+        "ref": "134C",
+        "sourceFrom": "Ponte Bausson",
+        "sourceTo": "Volgiera",
+        "role": "lwn",
+        "reported": "percorribile",
+        "regionalCode": "GIMA13482CE",
+        "name": "Ponte Bausson - Orvegno - Volgiera",
+        "regionRisk": [],
+        "ratio35": [
+          1,
+          1
+        ],
+        "maxEndpointM": 5.02,
+        "lengthsM": [
+          2344.7,
+          2515.14
+        ]
+      },
+      {
+        "osmId": 15961185,
+        "caiId": 12133,
+        "sda": 4,
+        "ref": "221V",
+        "sourceFrom": "",
+        "sourceTo": "Santa Brigida",
+        "role": "lwn",
+        "reported": "percorribile",
+        "regionalCode": "GIMA22138VF",
+        "name": "Anello di S. Brigida",
+        "regionRisk": [],
+        "ratio35": [
+          1,
+          1
+        ],
+        "maxEndpointM": 5.12,
+        "lengthsM": [
+          6004.74,
+          6000.87
+        ]
+      },
+      {
+        "osmId": 15961220,
+        "caiId": 4502,
+        "sda": 4,
+        "ref": "221",
+        "sourceFrom": "",
+        "sourceTo": "",
+        "role": "lwn",
+        "reported": "percorribile",
+        "regionalCode": "GIMA22139PE",
+        "name": "Anello dell'Alta Val Prino",
+        "regionRisk": [],
+        "ratio35": [
+          1,
+          1
+        ],
+        "maxEndpointM": 5.86,
+        "lengthsM": [
+          12950.18,
+          13062.14
+        ]
+      },
+      {
+        "osmId": 7591603,
+        "caiId": 12214,
+        "sda": 4,
+        "ref": "212",
+        "sourceFrom": "Monte Grande",
+        "sourceTo": "Guardiabella",
+        "role": "lwn",
+        "reported": "percorribile",
+        "regionalCode": "GIMA21202PE",
+        "name": "Monte Grande - Guardiabella",
+        "regionRisk": [],
+        "ratio35": [
+          1,
+          1
+        ],
+        "maxEndpointM": 6.21,
+        "lengthsM": [
+          12557.23,
+          12560.87
+        ]
+      },
+      {
+        "osmId": 15949475,
+        "caiId": 12274,
+        "sda": 3,
+        "ref": "128",
+        "sourceFrom": "Montalto Ligure",
+        "sourceTo": "Monte Pallarea",
+        "role": "lwn",
+        "reported": "sconosciuto",
+        "regionalCode": "GIMA12834PE",
+        "name": "Montalto Ligure - Desteglio - I Campi - Monte Pallarea",
+        "regionRisk": [],
+        "ratio35": [
+          1,
+          1
+        ],
+        "maxEndpointM": 6.89,
+        "lengthsM": [
+          4239.25,
+          4318.41
+        ]
+      },
+      {
+        "osmId": 15961323,
+        "caiId": 12169,
+        "sda": 4,
+        "ref": "222",
+        "sourceFrom": "",
+        "sourceTo": "",
+        "role": "lwn",
+        "reported": "percorribile",
+        "regionalCode": "GIMA22240PE",
+        "name": "Anello di Vasia e delle sue frazioni",
+        "regionRisk": [],
+        "ratio35": [
+          1,
+          1
+        ],
+        "maxEndpointM": 7.08,
+        "lengthsM": [
+          16174.05,
+          16432.53
+        ]
+      },
+      {
+        "osmId": 7587737,
+        "caiId": 12458,
+        "sda": 4,
+        "ref": "153C",
+        "sourceFrom": "Camporosso",
+        "sourceTo": "Madonna della Neve",
+        "role": "lwn",
+        "reported": "percorribile",
+        "regionalCode": "GIMA15303CF",
+        "name": "Camporosso-Madonna della Neve",
+        "regionRisk": [],
+        "ratio35": [
+          1,
+          1
+        ],
+        "maxEndpointM": 7.43,
+        "lengthsM": [
+          2498.92,
+          2480.2
+        ]
+      },
+      {
+        "osmId": 7587506,
+        "caiId": 12283,
+        "sda": 3,
+        "ref": "103",
+        "sourceFrom": "",
+        "sourceTo": "",
+        "role": "lwn",
+        "reported": "sconosciuto",
+        "regionalCode": "GIMA10302PE",
+        "name": "AM1 - ALPI MARE 1",
+        "regionRisk": [],
+        "ratio35": [
+          1,
+          1
+        ],
+        "maxEndpointM": 8.2,
+        "lengthsM": [
+          20646.15,
+          20846.38
+        ]
+      },
+      {
+        "osmId": 15956028,
+        "caiId": 12281,
+        "sda": 4,
+        "ref": "131",
+        "sourceFrom": "Buggio",
+        "sourceTo": "Pigna",
+        "role": "lwn",
+        "reported": "percorribile",
+        "regionalCode": "GIMA13182PE",
+        "name": "Buggio - Prearba - Pigna",
+        "regionRisk": [],
+        "ratio35": [
+          1,
+          1
+        ],
+        "maxEndpointM": 8.44,
+        "lengthsM": [
+          8289.16,
+          8638.23
+        ]
+      },
+      {
+        "osmId": 15968700,
+        "caiId": 12373,
+        "sda": 3,
+        "ref": "127V",
+        "sourceFrom": "Ceriana",
+        "sourceTo": "Rifugio della Valle del Lago",
+        "role": "lwn",
+        "reported": "sconosciuto",
+        "regionalCode": "GIMA12755VE",
+        "name": "Ceriana - Case Prudente - Rifugio della Valle del Lago",
+        "regionRisk": [],
+        "ratio35": [
+          0.9957,
+          0.9957
+        ],
+        "maxEndpointM": 4.27,
+        "lengthsM": [
+          6861.74,
+          6942.34
+        ]
+      },
+      {
+        "osmId": 15959328,
+        "caiId": 10324,
+        "sda": 4,
+        "ref": "252",
+        "sourceFrom": "",
+        "sourceTo": "",
+        "role": "lwn",
+        "reported": "percorribile",
+        "regionalCode": "GIMA252B5PE",
+        "name": "Anello del Rio Caravello",
+        "regionRisk": [],
+        "ratio35": [
+          0.9964,
+          0.9614
+        ],
+        "maxEndpointM": 31.16,
+        "lengthsM": [
+          8188.32,
+          8511.91
+        ]
+      },
+      {
+        "osmId": 7587774,
+        "caiId": 11463,
+        "sda": 4,
+        "ref": "157C",
+        "sourceFrom": "Pigna",
+        "sourceTo": "Passo Muratone",
+        "role": "lwn",
+        "reported": "non percorribile",
+        "regionalCode": "GIMA15703CE",
+        "name": "Pigna - Passo Muratone",
+        "regionRisk": [
+          "L9513",
+          "L9514"
+        ],
+        "ratio35": [
+          1,
+          1
+        ],
+        "maxEndpointM": 9.37,
+        "lengthsM": [
+          6965.16,
+          7095.78
+        ]
+      }
+    ]
+  },
+  "exactChecks": [
+    {
+      "osmId": 15968469,
+      "caiId": 12311,
+      "sda": 4,
+      "ref": "103V",
+      "sourceFrom": "",
+      "sourceTo": "",
+      "role": "lwn",
+      "reported": "percorribile",
+      "regionalCode": "GIMA103D9VE",
+      "name": "Arcagna",
+      "regionRisk": [],
+      "ratio35": [
+        1,
+        1
+      ],
+      "maxEndpointM": 0.85,
+      "lengthsM": [
+        10145.98,
+        10266.91
+      ],
+      "version": 7,
+      "tags": {
+        "cai_scale": "E",
+        "name": "Arcagna",
+        "network": "lwn",
+        "operator": "Comune di Dolceacqua",
+        "ref": "103V",
+        "reg_ref": "GIMA103D9VE",
+        "route": "hiking"
+      },
+      "nWays": 51,
+      "loop": true,
+      "exactGeometryMaxMismatchM": [
+        4.524717,
+        10.145364
+      ],
+      "accessWays": [],
+      "barriers": [
+        [
+          7512057051,
+          "gate",
+          null,
+          null,
+          null
+        ]
+      ],
+      "endNodes": [
+        [
+          758615188,
+          7.6232592,
+          43.8499858,
+          null
+        ],
+        [
+          758615188,
+          7.6232592,
+          43.8499858,
+          null
+        ]
+      ],
+      "check": "mapped_constraint"
+    },
+    {
+      "osmId": 7587722,
+      "caiId": 9569,
+      "sda": 4,
+      "ref": "111",
+      "sourceFrom": "Airole",
+      "sourceTo": "Fanghetto",
+      "role": "lwn",
+      "reported": "percorribile",
+      "regionalCode": "GIMA11111PF",
+      "name": "Airole - Fanghetto",
+      "regionRisk": [],
+      "ratio35": [
+        1,
+        1
+      ],
+      "maxEndpointM": 1.05,
+      "lengthsM": [
+        3829.86,
+        3858.29
+      ],
+      "check": "already_in_draft"
+    },
+    {
+      "osmId": 7781174,
+      "caiId": 9568,
+      "sda": 4,
+      "ref": "114",
+      "sourceFrom": "",
+      "sourceTo": "",
+      "role": "lwn",
+      "reported": "percorribile",
+      "regionalCode": "GIMA11411PE",
+      "name": "Anello del Colombin",
+      "regionRisk": [],
+      "ratio35": [
+        1,
+        1
+      ],
+      "maxEndpointM": 1.05,
+      "lengthsM": [
+        6412.18,
+        6424.77
+      ],
+      "version": 13,
+      "tags": {
+        "cai_scale": "E",
+        "name": "Anello del Colombin",
+        "network": "lwn",
+        "operator": "Comune di Airole",
+        "ref": "114",
+        "reg_ref": "GIMA11411PE",
+        "route": "hiking"
+      },
+      "nWays": 22,
+      "loop": false,
+      "exactGeometryMaxMismatchM": [
+        0.268257,
+        3.025805
+      ],
+      "accessWays": [],
+      "barriers": [],
+      "endNodes": [
+        [
+          8423724316,
+          7.5542628,
+          43.8717957,
+          null
+        ],
+        [
+          913538523,
+          7.5620135,
+          43.8863215,
+          null
+        ]
+      ],
+      "check": "geometry_and_access_due"
+    },
+    {
+      "osmId": 15959428,
+      "caiId": 10252,
+      "sda": 3,
+      "ref": "230",
+      "sourceFrom": "",
+      "sourceTo": "",
+      "role": "lwn",
+      "reported": "percorribile",
+      "regionalCode": "GIMA230A9PE",
+      "name": "Anello delle borgate e del sito Natura 2000 di Pompeiana",
+      "regionRisk": [],
+      "ratio35": [
+        1,
+        1
+      ],
+      "maxEndpointM": 1.29,
+      "lengthsM": [
+        9202.53,
+        9236.65
+      ],
+      "version": 13,
+      "tags": {
+        "cai_scale": "E",
+        "name": "Anello delle borgate e del sito Natura 2000 di Pompeiana",
+        "network": "lwn",
+        "operator": "Comune di Pompeiana",
+        "ref": "230",
+        "reg_ref": "GIMA230A9PE",
+        "route": "hiking"
+      },
+      "nWays": 59,
+      "loop": true,
+      "exactGeometryMaxMismatchM": [
+        0,
+        0
+      ],
+      "accessWays": [],
+      "barriers": [],
+      "endNodes": [
+        [
+          9669670267,
+          7.8882239,
+          43.8501689,
+          null
+        ],
+        [
+          9669670267,
+          7.8882239,
+          43.8501689,
+          null
+        ]
+      ],
+      "check": "access_due"
+    },
+    {
+      "osmId": 16704305,
+      "caiId": 4195,
+      "sda": 4,
+      "ref": "116",
+      "sourceFrom": "",
+      "sourceTo": "",
+      "role": "lwn",
+      "reported": "percorribile",
+      "regionalCode": "GIMA11630PE",
+      "name": "Anello del Gramondo",
+      "regionRisk": [],
+      "ratio35": [
+        1,
+        1
+      ],
+      "maxEndpointM": 3.81,
+      "lengthsM": [
+        5049.89,
+        5107.27
+      ],
+      "version": 4,
+      "tags": {
+        "cai_scale": "E",
+        "name": "Anello del Gramondo",
+        "network": "lwn",
+        "operator": "Comune di Olivetta San Michele",
+        "ref": "116",
+        "reg_ref": "GIMA11630PE",
+        "route": "hiking"
+      },
+      "nWays": 9,
+      "loop": false,
+      "exactGeometryMaxMismatchM": [
+        0,
+        0
+      ],
+      "accessWays": [],
+      "barriers": [],
+      "endNodes": [
+        [
+          384830240,
+          7.5165386,
+          43.8796171,
+          null
+        ],
+        [
+          331622279,
+          7.5613111,
+          43.8616916,
+          null
+        ]
+      ],
+      "check": "access_due"
+    },
+    {
+      "osmId": 7781326,
+      "caiId": 24,
+      "sda": 4,
+      "ref": "116",
+      "sourceFrom": "",
+      "sourceTo": "",
+      "role": "lwn",
+      "reported": "percorribile",
+      "regionalCode": "GIMA11602PE",
+      "name": "Anello del Gramondo",
+      "regionRisk": [],
+      "ratio35": [
+        1,
+        1
+      ],
+      "maxEndpointM": 3.81,
+      "lengthsM": [
+        21450.6,
+        21652.58
+      ],
+      "version": 37,
+      "tags": {
+        "cai_scale": "E",
+        "name": "Anello del Gramondo",
+        "network": "lwn",
+        "operator": "Provincia di Imperia",
+        "ref": "116",
+        "reg_ref": "GIMA11602PE",
+        "route": "hiking"
+      },
+      "nWays": 87,
+      "loop": false,
+      "exactGeometryMaxMismatchM": [
+        3.068578,
+        3.386287
+      ],
+      "accessWays": [],
+      "barriers": [],
+      "endNodes": [
+        [
+          331622279,
+          7.5613111,
+          43.8616916,
+          null
+        ],
+        [
+          384830240,
+          7.5165386,
+          43.8796171,
+          null
+        ]
+      ],
+      "check": "geometry_and_access_due"
+    },
+    {
+      "osmId": 15965824,
+      "caiId": 12276,
+      "sda": 4,
+      "ref": "128V",
+      "sourceFrom": "Desteglio",
+      "sourceTo": "Costa dei Campi",
+      "role": "lwn",
+      "reported": "percorribile",
+      "regionalCode": "GIMA12834VE",
+      "name": "Desteglio - San Bernardo - Costa dei Campi",
+      "regionRisk": [],
+      "ratio35": [
+        1,
+        1
+      ],
+      "maxEndpointM": 4.88,
+      "lengthsM": [
+        4776.46,
+        4930.49
+      ],
+      "check": "already_in_draft"
+    },
+    {
+      "osmId": 7781813,
+      "caiId": 25,
+      "sda": 3,
+      "ref": "102",
+      "sourceFrom": "",
+      "sourceTo": "",
+      "role": "lwn",
+      "reported": "sconosciuto",
+      "regionalCode": "GIMA10202PE",
+      "name": "AM0 - ALPI MARE 0",
+      "regionRisk": [],
+      "ratio35": [
+        1,
+        1
+      ],
+      "maxEndpointM": 4.91,
+      "lengthsM": [
+        19033.4,
+        19197.88
+      ],
+      "check": "already_in_draft"
+    },
+    {
+      "osmId": 15958535,
+      "caiId": 12448,
+      "sda": 4,
+      "ref": "134C",
+      "sourceFrom": "Ponte Bausson",
+      "sourceTo": "Volgiera",
+      "role": "lwn",
+      "reported": "percorribile",
+      "regionalCode": "GIMA13482CE",
+      "name": "Ponte Bausson - Orvegno - Volgiera",
+      "regionRisk": [],
+      "ratio35": [
+        1,
+        1
+      ],
+      "maxEndpointM": 5.02,
+      "lengthsM": [
+        2344.7,
+        2515.14
+      ],
+      "check": "already_in_draft"
+    },
+    {
+      "osmId": 15961185,
+      "caiId": 12133,
+      "sda": 4,
+      "ref": "221V",
+      "sourceFrom": "",
+      "sourceTo": "Santa Brigida",
+      "role": "lwn",
+      "reported": "percorribile",
+      "regionalCode": "GIMA22138VF",
+      "name": "Anello di S. Brigida",
+      "regionRisk": [],
+      "ratio35": [
+        1,
+        1
+      ],
+      "maxEndpointM": 5.12,
+      "lengthsM": [
+        6004.74,
+        6000.87
+      ],
+      "version": 7,
+      "tags": {
+        "cai_scale": "T",
+        "name": "Anello di S. Brigida",
+        "network": "lwn",
+        "operator": "Comune di Dolcedo",
+        "ref": "221V",
+        "reg_ref": "GIMA22138VF",
+        "route": "hiking"
+      },
+      "nWays": 7,
+      "loop": true,
+      "exactGeometryMaxMismatchM": [
+        4.720785,
+        5.064997
+      ],
+      "accessWays": [],
+      "barriers": [],
+      "endNodes": [
+        [
+          760605834,
+          7.9280274,
+          43.8992622,
+          null
+        ],
+        [
+          760605834,
+          7.9280274,
+          43.8992622,
+          null
+        ]
+      ],
+      "check": "geometry_and_access_due"
+    },
+    {
+      "osmId": 15961220,
+      "caiId": 4502,
+      "sda": 4,
+      "ref": "221",
+      "sourceFrom": "",
+      "sourceTo": "",
+      "role": "lwn",
+      "reported": "percorribile",
+      "regionalCode": "GIMA22139PE",
+      "name": "Anello dell'Alta Val Prino",
+      "regionRisk": [],
+      "ratio35": [
+        1,
+        1
+      ],
+      "maxEndpointM": 5.86,
+      "lengthsM": [
+        12950.18,
+        13062.14
+      ],
+      "version": 11,
+      "tags": {
+        "cai_scale": "E",
+        "name": "Anello dell'Alta Val Prino",
+        "network": "lwn",
+        "operator": "Comune di Prelà",
+        "ref": "221",
+        "reg_ref": "GIMA22139PE",
+        "route": "hiking"
+      },
+      "nWays": 92,
+      "loop": true,
+      "exactGeometryMaxMismatchM": [
+        13.917728,
+        13.917336
+      ],
+      "accessWays": [],
+      "barriers": [],
+      "endNodes": [
+        [
+          1871588780,
+          7.9224483,
+          43.9270389,
+          null
+        ],
+        [
+          1871588780,
+          7.9224483,
+          43.9270389,
+          null
+        ]
+      ],
+      "check": "geometry_and_access_due"
+    },
+    {
+      "osmId": 7591603,
+      "caiId": 12214,
+      "sda": 4,
+      "ref": "212",
+      "sourceFrom": "Monte Grande",
+      "sourceTo": "Guardiabella",
+      "role": "lwn",
+      "reported": "percorribile",
+      "regionalCode": "GIMA21202PE",
+      "name": "Monte Grande - Guardiabella",
+      "regionRisk": [],
+      "ratio35": [
+        1,
+        1
+      ],
+      "maxEndpointM": 6.21,
+      "lengthsM": [
+        12557.23,
+        12560.87
+      ],
+      "check": "already_in_draft"
+    },
+    {
+      "osmId": 15949475,
+      "caiId": 12274,
+      "sda": 3,
+      "ref": "128",
+      "sourceFrom": "Montalto Ligure",
+      "sourceTo": "Monte Pallarea",
+      "role": "lwn",
+      "reported": "sconosciuto",
+      "regionalCode": "GIMA12834PE",
+      "name": "Montalto Ligure - Desteglio - I Campi - Monte Pallarea",
+      "regionRisk": [],
+      "ratio35": [
+        1,
+        1
+      ],
+      "maxEndpointM": 6.89,
+      "lengthsM": [
+        4239.25,
+        4318.41
+      ],
+      "check": "already_in_draft"
+    },
+    {
+      "osmId": 15961323,
+      "caiId": 12169,
+      "sda": 4,
+      "ref": "222",
+      "sourceFrom": "",
+      "sourceTo": "",
+      "role": "lwn",
+      "reported": "percorribile",
+      "regionalCode": "GIMA22240PE",
+      "name": "Anello di Vasia e delle sue frazioni",
+      "regionRisk": [],
+      "ratio35": [
+        1,
+        1
+      ],
+      "maxEndpointM": 7.08,
+      "lengthsM": [
+        16174.05,
+        16432.53
+      ],
+      "version": 5,
+      "tags": {
+        "cai_scale": "E",
+        "name": "Anello di Vasia e delle sue frazioni",
+        "network": "lwn",
+        "operator": "Comune di Vasia",
+        "ref": "222",
+        "reg_ref": "GIMA22240PE",
+        "route": "hiking"
+      },
+      "nWays": 75,
+      "loop": true,
+      "exactGeometryMaxMismatchM": [
+        2.020484,
+        2.055
+      ],
+      "accessWays": [],
+      "barriers": [],
+      "endNodes": [
+        [
+          3565095419,
+          7.9498137,
+          43.9420949,
+          null
+        ],
+        [
+          3565095419,
+          7.9498137,
+          43.9420949,
+          null
+        ]
+      ],
+      "check": "geometry_and_access_due"
+    },
+    {
+      "osmId": 7587737,
+      "caiId": 12458,
+      "sda": 4,
+      "ref": "153C",
+      "sourceFrom": "Camporosso",
+      "sourceTo": "Madonna della Neve",
+      "role": "lwn",
+      "reported": "percorribile",
+      "regionalCode": "GIMA15303CF",
+      "name": "Camporosso-Madonna della Neve",
+      "regionRisk": [],
+      "ratio35": [
+        1,
+        1
+      ],
+      "maxEndpointM": 7.43,
+      "lengthsM": [
+        2498.92,
+        2480.2
+      ],
+      "check": "already_in_draft"
+    },
+    {
+      "osmId": 7587506,
+      "caiId": 12283,
+      "sda": 3,
+      "ref": "103",
+      "sourceFrom": "",
+      "sourceTo": "",
+      "role": "lwn",
+      "reported": "sconosciuto",
+      "regionalCode": "GIMA10302PE",
+      "name": "AM1 - ALPI MARE 1",
+      "regionRisk": [],
+      "ratio35": [
+        1,
+        1
+      ],
+      "maxEndpointM": 8.2,
+      "lengthsM": [
+        20646.15,
+        20846.38
+      ],
+      "version": 42,
+      "tags": {
+        "cai_scale": "E",
+        "name": "Alpi Mare 1",
+        "network": "lwn",
+        "operator": "Provincia di Imperia",
+        "ref": "103",
+        "reg_ref": "GIMA10302PE",
+        "route": "hiking"
+      },
+      "nWays": 112,
+      "loop": false,
+      "exactGeometryMaxMismatchM": [
+        0,
+        0
+      ],
+      "accessWays": [],
+      "barriers": [],
+      "endNodes": [
+        [
+          8364340994,
+          7.6631769,
+          43.9331358,
+          null
+        ],
+        [
+          501866107,
+          7.7585259,
+          43.8350867,
+          null
+        ]
+      ],
+      "check": "access_due"
+    },
+    {
+      "osmId": 15956028,
+      "caiId": 12281,
+      "sda": 4,
+      "ref": "131",
+      "sourceFrom": "Buggio",
+      "sourceTo": "Pigna",
+      "role": "lwn",
+      "reported": "percorribile",
+      "regionalCode": "GIMA13182PE",
+      "name": "Buggio - Prearba - Pigna",
+      "regionRisk": [],
+      "ratio35": [
+        1,
+        1
+      ],
+      "maxEndpointM": 8.44,
+      "lengthsM": [
+        8289.16,
+        8638.23
+      ],
+      "check": "already_in_draft"
+    },
+    {
+      "osmId": 15968700,
+      "caiId": 12373,
+      "sda": 3,
+      "ref": "127V",
+      "sourceFrom": "Ceriana",
+      "sourceTo": "Rifugio della Valle del Lago",
+      "role": "lwn",
+      "reported": "sconosciuto",
+      "regionalCode": "GIMA12755VE",
+      "name": "Ceriana - Case Prudente - Rifugio della Valle del Lago",
+      "regionRisk": [],
+      "ratio35": [
+        0.9957,
+        0.9957
+      ],
+      "maxEndpointM": 4.27,
+      "lengthsM": [
+        6861.74,
+        6942.34
+      ],
+      "check": "already_in_draft"
+    },
+    {
+      "osmId": 15959328,
+      "caiId": 10324,
+      "sda": 4,
+      "ref": "252",
+      "sourceFrom": "",
+      "sourceTo": "",
+      "role": "lwn",
+      "reported": "percorribile",
+      "regionalCode": "GIMA252B5PE",
+      "name": "Anello del Rio Caravello",
+      "regionRisk": [],
+      "ratio35": [
+        0.9964,
+        0.9614
+      ],
+      "maxEndpointM": 31.16,
+      "lengthsM": [
+        8188.32,
+        8511.91
+      ],
+      "version": 11,
+      "tags": {
+        "cai_scale": "E",
+        "name": "Anello del Rio Caravello",
+        "network": "lwn",
+        "operator": "Comune di Castellaro",
+        "ref": "252",
+        "reg_ref": "GIMA252B5PE",
+        "route": "hiking"
+      },
+      "nWays": 66,
+      "loop": true,
+      "exactGeometryMaxMismatchM": [
+        2.797241,
+        2.851135
+      ],
+      "accessWays": [],
+      "barriers": [],
+      "endNodes": [
+        [
+          3721005074,
+          7.8768623,
+          43.8556949,
+          null
+        ],
+        [
+          3721005074,
+          7.8768623,
+          43.8556949,
+          null
+        ]
+      ],
+      "check": "geometry_and_access_due"
+    },
+    {
+      "osmId": 7587774,
+      "caiId": 11463,
+      "sda": 4,
+      "ref": "157C",
+      "sourceFrom": "Pigna",
+      "sourceTo": "Passo Muratone",
+      "role": "lwn",
+      "reported": "non percorribile",
+      "regionalCode": "GIMA15703CE",
+      "name": "Pigna - Passo Muratone",
+      "regionRisk": [
+        "L9513",
+        "L9514"
+      ],
+      "ratio35": [
+        1,
+        1
+      ],
+      "maxEndpointM": 9.37,
+      "lengthsM": [
+        6965.16,
+        7095.78
+      ],
+      "check": "regional_issue"
+    }
+  ],
+  "staged": [
+    {
+      "osmId": 15959428,
+      "caiId": 10252,
+      "sda": 3,
+      "ref": "230",
+      "sourceFrom": "",
+      "sourceTo": "",
+      "role": "lwn",
+      "reported": "percorribile",
+      "regionalCode": "GIMA230A9PE",
+      "name": "Anello delle borgate e del sito Natura 2000 di Pompeiana",
+      "regionRisk": [],
+      "ratio35": [
+        1,
+        1
+      ],
+      "maxEndpointM": 1.29,
+      "lengthsM": [
+        9202.53,
+        9236.65
+      ],
+      "version": 13,
+      "tags": {
+        "cai_scale": "E",
+        "name": "Anello delle borgate e del sito Natura 2000 di Pompeiana",
+        "network": "lwn",
+        "operator": "Comune di Pompeiana",
+        "ref": "230",
+        "reg_ref": "GIMA230A9PE",
+        "route": "hiking"
+      },
+      "nWays": 59,
+      "loop": true,
+      "exactGeometryMaxMismatchM": [
+        0,
+        0
+      ],
+      "accessWays": [],
+      "barriers": [],
+      "endNodes": [
+        [
+          9669670267,
+          7.8882239,
+          43.8501689,
+          null
+        ],
+        [
+          9669670267,
+          7.8882239,
+          43.8501689,
+          null
+        ]
+      ],
+      "check": "approved_for_private_build",
+      "mappedRegionalIssuesWithin30M": [],
+      "publicTileFiles": [
+        "routes-tiles/it_43_7_900.json"
+      ],
+      "publicUniqueCount": 19,
+      "substantialOverlaps": [],
+      "geodesicLengthM": 9181,
+      "vertexCount": 675,
+      "exactEdgeMultiset": true,
+      "accessEvidence": "Exact shared mapped road node; no affirmative opening claim.",
+      "caiSourceReportedGrade": "E"
+    },
+    {
+      "osmId": 16704305,
+      "caiId": 4195,
+      "sda": 4,
+      "ref": "116",
+      "sourceFrom": "",
+      "sourceTo": "",
+      "role": "lwn",
+      "reported": "percorribile",
+      "regionalCode": "GIMA11630PE",
+      "name": "Anello del Gramondo",
+      "regionRisk": [],
+      "ratio35": [
+        1,
+        1
+      ],
+      "maxEndpointM": 3.81,
+      "lengthsM": [
+        5049.89,
+        5107.27
+      ],
+      "version": 4,
+      "tags": {
+        "cai_scale": "E",
+        "name": "Anello del Gramondo",
+        "network": "lwn",
+        "operator": "Comune di Olivetta San Michele",
+        "ref": "116",
+        "reg_ref": "GIMA11630PE",
+        "route": "hiking"
+      },
+      "nWays": 9,
+      "loop": false,
+      "exactGeometryMaxMismatchM": [
+        0,
+        0
+      ],
+      "accessWays": [],
+      "barriers": [],
+      "endNodes": [
+        [
+          384830240,
+          7.5165386,
+          43.8796171,
+          null
+        ],
+        [
+          331622279,
+          7.5613111,
+          43.8616916,
+          null
+        ]
+      ],
+      "check": "approved_for_private_build",
+      "mappedRegionalIssuesWithin30M": [],
+      "publicTileFiles": [
+        "routes-tiles/it_43_7_900.json"
+      ],
+      "publicUniqueCount": 19,
+      "substantialOverlaps": [],
+      "geodesicLengthM": 5029,
+      "vertexCount": 337,
+      "exactEdgeMultiset": true,
+      "accessEvidence": "Exact shared mapped road node; no affirmative opening claim.",
+      "caiSourceReportedGrade": "E"
+    },
+    {
+      "osmId": 7587506,
+      "caiId": 12283,
+      "sda": 3,
+      "ref": "103",
+      "sourceFrom": "",
+      "sourceTo": "",
+      "role": "lwn",
+      "reported": "sconosciuto",
+      "regionalCode": "GIMA10302PE",
+      "name": "AM1 - ALPI MARE 1",
+      "regionRisk": [],
+      "ratio35": [
+        1,
+        1
+      ],
+      "maxEndpointM": 8.2,
+      "lengthsM": [
+        20646.15,
+        20846.38
+      ],
+      "version": 42,
+      "tags": {
+        "cai_scale": "E",
+        "name": "Alpi Mare 1",
+        "network": "lwn",
+        "operator": "Provincia di Imperia",
+        "ref": "103",
+        "reg_ref": "GIMA10302PE",
+        "route": "hiking"
+      },
+      "nWays": 112,
+      "loop": false,
+      "exactGeometryMaxMismatchM": [
+        0,
+        0
+      ],
+      "accessWays": [],
+      "barriers": [],
+      "endNodes": [
+        [
+          8364340994,
+          7.6631769,
+          43.9331358,
+          null
+        ],
+        [
+          501866107,
+          7.7585259,
+          43.8350867,
+          null
+        ]
+      ],
+      "check": "approved_for_private_build",
+      "mappedRegionalIssuesWithin30M": [],
+      "publicTileFiles": [
+        "routes-tiles/it_43_7_900.json"
+      ],
+      "publicUniqueCount": 19,
+      "substantialOverlaps": [],
+      "geodesicLengthM": 20582,
+      "vertexCount": 1578,
+      "exactEdgeMultiset": true,
+      "accessEvidence": "Exact shared mapped road node; no affirmative opening claim.",
+      "caiSourceReportedGrade": "E"
+    }
+  ]
+}
