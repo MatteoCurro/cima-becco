@@ -27,3 +27,14 @@ test('reject duplicate requests, invalid request shape and immutable projection 
  const b=attachQueuedRequests([row],{...bundle,queued_fields:{slug:'wrong'},specs:[{field_key:'slug',path:['slug'],value_type:'text'}]});
  assert.throws(()=>applyRevisionFields(b.rows[0].payload,b.rows[0].specs,b.rows[0].approved_fields),/Immutable/);
 });
+
+test('successive publications retain earlier exports on other records',()=>{
+ const row2={...row,entity_id:'12345678-0000-4000-8000-000000000004',atlas_id:'osm-hiking-other'};
+ const previous={...bundle,queue_state:'exported'};
+ const next={...bundle,...row2,request_id:'12345678-0000-4000-8000-000000000005',revision_id:'12345678-0000-4000-8000-000000000006',queue_state:'ready_for_shadow',queued_fields:{'fact:operator':'other'}};
+ const b=attachQueuedRequests([row,row2],[previous,next]);
+ assert.equal(b.blocked.length,0);
+ assert.equal(b.rows[0].approved_fields['fact:operator'],'new');
+ assert.equal(b.rows[1].approved_fields['fact:operator'],'other');
+ assert.deepEqual(queueReleasePlan(b,[]).requests.map(q=>q.queue_state),['exported','ready_for_shadow']);
+});

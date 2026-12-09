@@ -28,10 +28,11 @@ async function authorize(req:Request){
 }
 async function fingerprint(tx:any){
  const [p]=await tx.unsafe("select count(*)::int as count,md5(coalesce(string_agg(e.entity_id::text||':'||e.kind||':'||e.atlas_id||':'||d.content_md5||':'||md5(d.external_fields::text)||':'||coalesce(d.source_path,'')||':'||coalesce(d.source_pointer,'')||':'||coalesce(d.source_blob_sha,''),',' order by e.entity_id),'')) as digest from public.cima_atlas_entities e join cima_atlas_v2_private.entity_data d using(entity_id) where e.publication_state='published'");
- const [q]=await tx.unsafe("select count(*)::int as count,md5(coalesce(string_agg(request_id::text||':'||coalesce(revision_id::text,'')||':'||base_content_md5||':'||md5(queued_content::text)||':'||md5(queued_fields::text),',' order by request_id),'')) as digest from cima_atlas_v2_private.publication_queue_ready_v1");
- return {count:p.count,digest:p.digest,queued:q.count,queueDigest:q.digest};
+ const [q]=await tx.unsafe("select count(*)::int as count,count(*) filter(where queue_state='ready_for_shadow')::int as pending,count(*) filter(where not snapshot_valid)::int as invalid,md5(coalesce(string_agg(request_id::text||':'||coalesce(revision_id::text,'')||':'||base_content_md5||':'||queue_state||':'||md5(queued_content::text)||':'||md5(queued_fields::text)||':'||coalesce(md5(specs::text),'missing')||':'||snapshot_valid::text,',' order by request_id),'')) as digest from cima_atlas_v2_private.publication_queue_effective_v1");
+ return {count:p.count,digest:p.digest,queued:q.pending,effective:q.count,invalid:q.invalid,queueDigest:q.digest};
 }
-const selectRequests="select jsonb_build_object('schema','cimabecco.atlas-publication-request.v1','request_id',q.request_id,'entity_id',q.entity_id,'revision_id',q.revision_id,'base_content_md5',q.base_content_md5,'kind',q.kind,'atlas_id',q.atlas_id,'path',q.path,'publication_state',q.publication_state,'payload',q.payload,'external_fields',q.external_fields,'content_md5',d.content_md5,'source_path',d.source_path,'source_pointer',d.source_pointer,'source_blob_sha',d.source_blob_sha,'queued_content',q.queued_content,'queued_fields',q.queued_fields,'specs',coalesce((select jsonb_agg(to_jsonb(s) order by s.field_key) from cima_cms_private.atlas_v2_field_specs(q.kind,q.atlas_id) s),'[]'::jsonb)) as bundle from cima_atlas_v2_private.publication_queue_ready_v1 q join cima_atlas_v2_private.entity_data d using(entity_id) order by q.request_id limit 501";
+const selectRequests="select jsonb_build_object('schema','cimabecco.atlas-publication-request.v1','request_id',q.request_id,'entity_id',q.entity_id,'revision_id',q.revision_id,'base_content_md5',q.base_content_md5,'queue_state',q.queue_state,'kind',q.kind,'atlas_id',q.atlas_id,'path',q.path,'publication_state',q.publication_state,'payload',q.payload,'external_fields',q.external_fields,'content_md5',q.content_md5,'source_path',q.source_path,'source_pointer',q.source_pointer,'source_blob_sha',q.source_blob_sha,'queued_content',q.queued_content,'queued_fields',q.queued_fields,'specs',q.specs) as bundle from cima_atlas_v2_private.publication_queue_effective_v1 q where q.request_id>$1::uuid order by q.request_id limit 100";
+const selectIdentities="select request_id,entity_id,revision_id,base_content_md5,queue_state,kind,atlas_id,queued_content from cima_atlas_v2_private.publication_queue_effective_v1 order by request_id";
 Deno.serve(async req=>{
  if(req.method!=='POST')return json({error:'method'},405);
  const mode=await authorize(req);if(!mode)return json({error:'unauthorized'},401);
@@ -43,9 +44,9 @@ Deno.serve(async req=>{
   const rows=await sql.unsafe("select e.entity_id,e.kind,e.atlas_id,e.publication_state,d.payload,d.external_fields,d.content_md5,d.source_path,d.source_pointer,d.source_blob_sha from public.cima_atlas_entities e join cima_atlas_v2_private.entity_data d using(entity_id) where e.publication_state='published' and e.entity_id>$1::uuid order by e.entity_id limit 500",[cursor]);
   return json({rows});
  }
- if(action==='requests'){
-  const rows=await sql.unsafe(selectRequests);
-  if(rows.length>500)return json({error:'bounded batch exceeded'},409);
+ if(action==='requests'&&mode==='main'){
+  const {cursor}=await req.json();if(typeof cursor!=='string'||!uuid.test(cursor))return json({error:'cursor'},400);
+  const rows=await sql.unsafe(selectRequests,[cursor]);
   return json({requests:rows.map((r:any)=>r.bundle)});
  }
  if(action==='acceptance'&&mode==='acceptance'){
@@ -60,18 +61,21 @@ Deno.serve(async req=>{
   const chunks:Uint8Array[]=[];let total=0;while(true){const {done,value}=await stream.read();if(done)break;total+=value.length;if(total>80*1024*1024){await stream.cancel();return json({error:'size'},413);}chunks.push(value);}
   const unpacked=new Uint8Array(total);let offset=0;for(const c of chunks){unpacked.set(c,offset);offset+=c.length;}
   const pack=JSON.parse(new TextDecoder().decode(unpacked)),plan=pack.plan;
-  if(pack.schema!=='cimabecco.atlas-private-shadow-delta.v1'||pack.baseline!==baseline||!plan||plan.complete!==true||plan.published!==false||!Array.isArray(plan.requests)||!plan.requests.length||plan.requests.length>500||!Array.isArray(pack.files)||pack.files.some((f:any)=>typeof f.path!=='string'||f.path.includes('..')||f.path.startsWith('/')||!f.path.endsWith('.json')||!f.data))return json({error:'invalid candidate'},400);
-  const before=await fingerprint(sql);if(before.digest!==pack.snapshot?.digest||before.queueDigest!==pack.snapshot?.queueDigest||before.queued!==plan.requests.length)return json({error:'stale snapshot'},409);
-  const ready=(await sql.unsafe(selectRequests)).map((r:any)=>r.bundle);
-  if(ready.length!==plan.requests.length||plan.requests.some((q:any)=>!ready.some((r:any)=>r.request_id===q.request_id&&r.entity_id===q.entity_id&&r.revision_id===q.revision_id&&r.base_content_md5===q.base_content_md5)))return json({error:'stale queue'},409);
+  if(pack.schema!=='cimabecco.atlas-private-shadow-delta.v1'||pack.baseline!==baseline||!plan||plan.complete!==true||plan.published!==false||!Array.isArray(plan.requests)||!plan.requests.length||plan.requests.length>50000||!Array.isArray(pack.files)||pack.files.some((f:any)=>typeof f.path!=='string'||f.path.includes('..')||f.path.startsWith('/')||!f.path.endsWith('.json')||!f.data))return json({error:'invalid candidate'},400);
+  const before=await fingerprint(sql);if(before.invalid||!before.queued||before.queued>500||before.digest!==pack.snapshot?.digest||before.queueDigest!==pack.snapshot?.queueDigest||before.effective!==plan.requests.length)return json({error:'stale snapshot'},409);
+  const effective=await sql.unsafe(selectIdentities);
+  const byId=new Map(effective.map((r:any)=>[r.request_id,r]));
+  if(effective.length!==plan.requests.length||new Set(plan.requests.map((q:any)=>q.request_id)).size!==effective.length||plan.requests.some((q:any)=>{const r:any=byId.get(q.request_id);return !r||r.entity_id!==q.entity_id||r.revision_id!==q.revision_id||r.base_content_md5!==q.base_content_md5||r.queue_state!==q.queue_state;}))return json({error:'stale queue'},409);
+  const ready=effective.filter((r:any)=>r.queue_state==='ready_for_shadow');
   const sha=await digest(raw),key='atlas/publisher/sha256/'+sha.slice(0,2)+'/'+sha+'.json.gz';
   const b=await storage.getBucket(bucket);if(b.error||b.data?.public!==false)return json({error:'private archive unavailable'},500);
   const store=storage.from(bucket);await store.upload(key,raw,{contentType:'application/gzip',upsert:false,cacheControl:'3600'});
   const check=await store.download(key);if(check.error||!check.data||await digest(new Uint8Array(await check.data.arrayBuffer()))!==sha)return json({error:'archive integrity'},500);
   const result=await sql.begin(async(tx:any)=>{
-   for(const q of [...ready].sort((a:any,b:any)=>(a.kind+':'+a.atlas_id).localeCompare(b.kind+':'+b.atlas_id)))await tx.unsafe("select pg_advisory_xact_lock(hashtextextended($1,5491))",[q.kind+':'+q.atlas_id]);
-   const again=await fingerprint(tx);if(again.digest!==before.digest||again.queueDigest!==before.queueDigest||again.queued!==before.queued)throw Error('stale');
-   await tx.unsafe("insert into cima_atlas_v2_private.publication_exports(sha256,storage_key,baseline_commit,snapshot_digest,request_count,changed_files,stored_bytes) values($1,$2,$3,$4,$5,$6,$7) on conflict(sha256) do nothing",[sha,key,baseline,before.digest,ready.length,pack.files.length,raw.length]);
+   await tx.unsafe('select pg_advisory_xact_lock(45320261211)');
+   for(const q of [...effective].sort((a:any,b:any)=>(a.kind+':'+a.atlas_id).localeCompare(b.kind+':'+b.atlas_id)))await tx.unsafe("select pg_advisory_xact_lock(hashtextextended($1,5491))",[q.kind+':'+q.atlas_id]);
+   const again=await fingerprint(tx);if(again.digest!==before.digest||again.queueDigest!==before.queueDigest||again.queued!==before.queued||again.effective!==before.effective||again.invalid)throw Error('stale');
+   await tx.unsafe("insert into cima_atlas_v2_private.publication_exports(sha256,storage_key,baseline_commit,snapshot_digest,request_count,changed_files,stored_bytes) values($1,$2,$3,$4,$5,$6,$7) on conflict(sha256) do nothing",[sha,key,baseline,before.digest,effective.length,pack.files.length,raw.length]);
    const ids=ready.map((q:any)=>q.request_id);
    const updated=await tx.unsafe("update cima_atlas_v2_private.publication_queue set state='exported',finished_at=now(),export_sha256=$1 where request_id=any($2::uuid[]) and state='ready_for_shadow' returning request_id",[sha,ids]);
    if(updated.length!==ids.length)throw Error('stale');

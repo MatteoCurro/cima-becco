@@ -52,7 +52,7 @@ jobs:
                   with tar.extractfile(m) as src,dest.open('wb') as dst:shutil.copyfileobj(src,dst)
           if not (out/'routes-tiles').is_dir() or not (out/'atlas'/'editorial-catalog-v1.json').exists():raise RuntimeError('Missing actual frontend data')
           PY
-      - name: Consume private publication queue, never upload candidate to GitHub
+      - name: Consume cumulative private publication queue, never upload candidate to GitHub
         run: node scripts/atlas_v2_private_queue_worker.mjs
       - name: Remove private runner files
         if: always()

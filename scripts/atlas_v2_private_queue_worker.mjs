@@ -35,7 +35,22 @@ for(let page=0;page<200;page++){
  cursor=rows.at(-1).entity_id;
  fs.appendFileSync(input,rows.map(r=>JSON.stringify(r)).join('\n')+'\n');count+=rows.length;
 }
-const requests=mode==='acceptance'?[(await call('acceptance')).request]:(await call('requests')).requests;
+const requests=[];
+if(mode==='acceptance')requests.push((await call('acceptance')).request);
+else {
+ if(before.invalid)throw Error('Stale prepared/exported revision: revalidate before publishing');
+ if(before.queued>500)throw Error('Pending batch exceeds 500');
+ if(!before.queued){console.log('No prepared requests; no export.');process.exit(0);}
+ let cursor='00000000-0000-0000-0000-000000000000';
+ for(let i=0;i<501;i++){
+  const page=(await call('requests',{cursor})).requests;
+  if(!Array.isArray(page)||page.length>100)throw Error('Invalid queue page');
+  if(!page.length)break;
+  if(page.some(q=>q.request_id<=cursor))throw Error('Invalid queue cursor');
+  requests.push(...page);cursor=page.at(-1).request_id;
+ }
+ if(requests.length!==before.effective||requests.filter(q=>q.queue_state==='ready_for_shadow').length!==before.queued)throw Error('Incomplete cumulative snapshot');
+}
 const after=await call('fingerprint');
 if(count!==before.count||!equal(after,before))throw Error('Concurrent snapshot changes');
 if(!requests.length){console.log('No prepared requests; no export.');process.exit(0);}
@@ -58,5 +73,5 @@ if(mode==='acceptance'){
 const pack={schema:'cimabecco.atlas-private-shadow-delta.v1',baseline:'76b6fd8f1d468e1c94fd63352e5fc26799666edd',snapshot:before,plan,files};
 const data=gzipSync(JSON.stringify(pack));
 const result=await call('store',data,true);
-if(result.exported!==requests.length||result.published!==false)throw Error('Private export not confirmed');
+if(result.exported!==before.queued||result.published!==false)throw Error('Private export not confirmed');
 console.log(JSON.stringify({exported:result.exported,changedFiles:result.changedFiles,published:false}));

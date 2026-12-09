@@ -26,7 +26,7 @@ export function attachQueuedRequests(rows,input){
   const target=nextByEntity.get(q.entity_id);
   target.approved_fields=q.queued_fields;
   target.specs=q.specs;
-  accepted.push({request_id:q.request_id,entity_id:q.entity_id,kind:q.kind,atlas_id:q.atlas_id,revision_id:q.revision_id,base_content_md5:q.base_content_md5,legacy_content:q.queued_content});
+  accepted.push({request_id:q.request_id,entity_id:q.entity_id,kind:q.kind,atlas_id:q.atlas_id,revision_id:q.revision_id,base_content_md5:q.base_content_md5,queue_state:q.queue_state??'ready_for_shadow',legacy_content:q.queued_content});
  }
  return {rows:next,accepted,blocked};
 }

@@ -11,3 +11,11 @@ entities are explicitly blocked until their frontend insertion adapters exist.
 The current baseline is the immutable migration release; advancing that
 baseline and consuming the private export in the production build belong to
 the final cutover, not this shadow worker.
+
+## Cumulative projection
+Each new private export rebuilds from the immutable baseline plus the latest
+effective request of every previously exported entity, with a prepared revision
+taking priority only for that same entity. Request-time registry specs are frozen.
+A stale source or revision blocks the export explicitly. Only newly prepared
+requests move to exported; older exports remain immutable for rollback and audit.
+The main deployment and new entity insertion remain separate gates.
