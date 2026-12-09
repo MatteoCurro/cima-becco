@@ -7,6 +7,7 @@ import { isEditorialAdmin } from '../lib/editorialCms';
 import {EDITORIAL_CATALOG_CATEGORIES,type EditorialCatalogCategory} from '../lib/editorialCatalogRegistry.mjs';
 import {readCatalogCategory,publicCatalogHref} from '../lib/editorialPublicCatalog';
 import {PublicEditorialCatalog} from './PublicEditorialCatalog';
+import {AtlasV2DatabaseCatalog} from './AtlasV2DatabaseCatalog';
 import {readGenericEditorialScope} from '../lib/canonicalAtlasCms';
 import {CanonicalAtlasEditor} from './CanonicalAtlasEditor';
 import {ClimbingModerationPanel} from './ClimbingModerationPanel';
@@ -24,6 +25,7 @@ const editorEnabled = import.meta.env.VITE_EDITORIAL_ADMIN_ENABLED === 'true';
 
 const unifiedWorkspace = import.meta.env.VITE_EDITORIAL_ADMIN_WORKSPACE_ENABLED === 'true';
 
+const LazyUsers=lazy(()=>import('./EditorialAdminUsers').then(module=>({default:module.EditorialAdminUsers})));
 const LazyOverview=lazy(()=>import('./EditorialAdminOverview').then(module=>({default:module.EditorialAdminOverview})));
 const pages={
   overview:{title:'Panoramica',description:'Rivedi le richieste in attesa e lo stato delle schede che gestisci.'},
@@ -71,6 +73,8 @@ function AdminSession({accountId}:{accountId:string}) {
 
   const search=window.location.search;
   const preview=atlasV2PreviewReadOnly()&&atlasV2PreviewEnabled();
+  const users=atlasV2PreviewAvailable()&&new URLSearchParams(search).get('vista')==='utenti';
+  const usersHref=editorialAdminHref()+'?vista=utenti';
   const destination=readAtlasEditorialDestination(search);
   const requestedCategory=readCatalogCategory(search);
   const generic=readGenericEditorialScope(search);
@@ -80,27 +84,28 @@ function AdminSession({accountId}:{accountId:string}) {
   const categories=Object.keys(EDITORIAL_CATALOG_CATEGORIES) as EditorialCatalogCategory[];
   const mediaView=LazyMedia?readEditorialMediaView(search):null;
   const media=mediaView!==null;
-  const overview=media||moderation?null:readAdminOverviewView(search)??(destination.mode==='catalog'&&!requestedCategory&&!search?'overview':null);
-  const content = preview&&(media||moderation||overview==='claims'||overview==='assignments')?<p>Questa funzione operativa resta nel CMS attuale. Esci dall’anteprima per utilizzarla.</p>:media && LazyMedia ? <Suspense fallback={<p role="status">Apertura libreria media…</p>}>
+  const overview=users||media||moderation?null:readAdminOverviewView(search)??(destination.mode==='catalog'&&!requestedCategory&&!search?'overview':null);
+  const content = users?<Suspense fallback={<p role="status">Apertura utenti…</p>}><LazyUsers/></Suspense>:preview&&(media||moderation||overview==='claims'||overview==='assignments')?<p>Questa funzione operativa resta nel CMS attuale. Esci dall’anteprima per utilizzarla.</p>:media && LazyMedia ? <Suspense fallback={<p role="status">Apertura libreria media…</p>}>
     <LazyMedia workspaceNav={unifiedWorkspace} gymId={mediaView?.gymId}/>
   </Suspense> : overview ? <Suspense fallback={<p role="status">Apertura della console…</p>}>
     <LazyOverview key={overview} view={overview} accountId={accountId}/>
   </Suspense> : moderation?<ClimbingModerationPanel enabled={true}/>:
     generic?<CanonicalAtlasEditor key={generic.kind+':'+generic.id} scope={generic} onSelectedName={setSelectedName}/>:
     destination.mode==='catalog'&&requestedCategory?
-      <PublicEditorialCatalog key={requestedCategory} category={requestedCategory}/>:
+      atlasV2PreviewEnabled()?<AtlasV2DatabaseCatalog key={requestedCategory} category={requestedCategory}/>:<PublicEditorialCatalog key={requestedCategory} category={requestedCategory}/>:
       <OrganizationEditorialCms workspaceNav onSelectedName={setSelectedName}/>;
   // The console and private components stay behind the existing account check.
-  const title=media?'Libreria Media':moderation?'Moderazione falesie':overview?pages[overview].title:selectedName??EDITORIAL_CATALOG_CATEGORIES[catalogKind].label;
+  const title=users?'Utenti':media?'Libreria Media':moderation?'Moderazione falesie':overview?pages[overview].title:selectedName??EDITORIAL_CATALOG_CATEGORIES[catalogKind].label;
   return <EditorialAdminConsole home={homeHref()} title={title}
-    sectionTitle={!media&&!overview&&!moderation&&selectedName?EDITORIAL_CATALOG_CATEGORIES[catalogKind].label:undefined}
+    sectionTitle={!users&&!media&&!overview&&!moderation&&selectedName?EDITORIAL_CATALOG_CATEGORIES[catalogKind].label:undefined}
     description={overview?pages[overview].description:undefined}
     returnLink={mediaView?.gymId?{href:editorialAdminHref({kind:'gym',atlasId:mediaView.gymId}),label:'Torna alla gestione della scheda'}:undefined}
     navigation={[
       {id:'overview',href:adminOverviewHref('overview'),label:'Panoramica',current:overview==='overview'},
       {id:'claims',href:adminOverviewHref('claims'),label:'Riscatti',current:overview==='claims'},
       {id:'assignments',href:adminOverviewHref('assignments'),label:'Incarichi',current:overview==='assignments'},
-      ...categories.map(kind=>({id:kind,href:publicCatalogHref(kind),label:EDITORIAL_CATALOG_CATEGORIES[kind].label,current:!media&&!overview&&!moderation&&catalogKind===kind})),
+      ...(atlasV2PreviewAvailable()?[{id:'users' as const,href:usersHref,label:'Utenti',current:users}]:[]),
+      ...categories.map(kind=>({id:kind,href:publicCatalogHref(kind),label:EDITORIAL_CATALOG_CATEGORIES[kind].label,current:!users&&!media&&!overview&&!moderation&&catalogKind===kind})),
       {id:'moderation',href:moderationHref,label:'Moderazione',current:moderation},
       ...(LazyMedia?[{id:'media' as const,href:editorialMediaHref(),label:'Libreria Media',current:media}]:[]),
     ]}>
