@@ -1,0 +1,2000 @@
+{
+  "688": {
+    "scope": "public route shards with bounding boxes intersecting trail area; cross-category check only within matching trekking slugs",
+    "pbfCandidate": 8368334,
+    "publicTileSha256": {
+      "it_42_12_850.json": "bc26c16d727861e7a75c59b9f1158a40d391cdfcf7eb374214a02590562ddafb",
+      "it_42_12_900.json": "2fa93dd10128dd1380fccf554f722f2976cf786a29743ed1691b2645c6b118dd",
+      "it_42_12_901.json": "30412d8b828221455d8614e458e0b36a2f74bf12bcc35bf182ada99a4057d036",
+      "it_42_12_902.json": "c022f6006e773aa5f865f6e740cacf38f3069157747e5b498b8e6c20e485d27b",
+      "it_42_12_903.json": "90fb020fcad4aa4aa5a1450effd175bee38d3f98596042e7c7eb6a3c77685295"
+    },
+    "loadedPublicRoutes": 334,
+    "nearby": 2,
+    "physicalOverlap": [
+      {
+        "slug": "osm-hiking-8368292",
+        "name": "Da Battiferro a Forca · 687",
+        "candidateWithin35m": 0.057,
+        "otherWithin35m": 0.041
+      },
+      {
+        "slug": "osm-hiking-8368335",
+        "name": "Da Battiferro a I Santi · 687A",
+        "candidateWithin35m": 0.005,
+        "otherWithin35m": 0.013
+      }
+    ],
+    "officialDirectory": "https://gruppolavorosentiericaiterni.blogspot.com/p/blog-page_46.html",
+    "roadAccessContext": "https://www.comune.terni.it/system/files/documenti/stradario.pdf#page=5",
+    "openingVerified": false,
+    "publicIDAbsent": true,
+    "publish": false,
+    "trekkingSitemap": {
+      "source": "https://www.cimabecco.it/sitemap-trekking-001.xml",
+      "indexUrls": 29,
+      "regionalKeywordHits": [],
+      "notAGeometricStageAudit": true
+    },
+    "shape": {
+      "relationVersion": 5,
+      "osmId": 8368334,
+      "caiId": 20999,
+      "sda": 3,
+      "ref": "688",
+      "sourceRegion": 26,
+      "startLabel": "Battiferro",
+      "endLabel": "Strada Statale Flaminia",
+      "declaredDistanceM": 8100,
+      "totalM": 8120,
+      "maxLegM": 161.47,
+      "sharedEdges": 376,
+      "osmEdges": 390,
+      "officialEdges": 386,
+      "endpoints": [
+        {
+          "node": 5678202502,
+          "present": true,
+          "roads": [
+            {
+              "id": 595895235,
+              "version": 2,
+              "highway": "tertiary",
+              "name": "Strada di Battiferro",
+              "surface": "asphalt"
+            },
+            {
+              "id": 595899684,
+              "version": 1,
+              "highway": "tertiary",
+              "name": "Strada di Battiferro",
+              "surface": "asphalt"
+            },
+            {
+              "id": 595899685,
+              "version": 1,
+              "highway": "unclassified",
+              "surface": "asphalt"
+            }
+          ]
+        },
+        {
+          "node": 253024544,
+          "present": true,
+          "roads": [
+            {
+              "id": 56681722,
+              "version": 10,
+              "highway": "tertiary",
+              "name": "Strada La Castagna",
+              "surface": "asphalt"
+            },
+            {
+              "id": 86194089,
+              "version": 12,
+              "highway": "primary",
+              "name": "Strada Statale 3 Flaminia",
+              "ref": "SS3",
+              "surface": "asphalt"
+            }
+          ]
+        }
+      ],
+      "maxOfficialVertexToOSMSegmentM": 1.78,
+      "maxOSMVertexToOfficialSegmentM": 1.78
+    },
+    "geometrySha256": "e93246f187ebecbff530f1c9ed93f99ae90b05f270d2ceb920d48ba5b4f82cb8",
+    "vertices": 391,
+    "titleCandidate": "688 · Da Battiferro alla Flaminia (La Castagna)",
+    "status": "assembled in private QA only: verify cross-category stage geometry where relevant; exact road junction is not pedestrian access; source starting and finishing elevations appear reversed for this named direction; omit directional metrics pending reconciliation"
+  },
+  "scope": "preflight only: December 8 2026; no changes to online manifest, public GPX or bundle",
+  "publish": false,
+  "publicTotal": 20270,
+  "newInPreview": 334,
+  "minimumEffectiveNewRequired": 400,
+  "regions": {
+    "abruzzo": {
+      "scope": "preflight only: one mapped adjacent road does not prove a valid arrival, public pedestrian access or current opening",
+      "pbfMd5": "a6d460815dc08fa6260f10e901cc9832",
+      "publicManifestSha256": "d046fa92b8f26adbb4ada90ea91d1277f0276ed8da10ce6229a91ed87f02cc84",
+      "publicTotal": 20270,
+      "regionSourceIds": [
+        25
+      ],
+      "selected": 250,
+      "relFound": 225,
+      "graphPass": 185,
+      "sourceEligibleByRegion": {
+        "25": 252
+      },
+      "results": {
+        "missing_or_branched_or_loop": 39,
+        "disconnected": 1,
+        "length": 63,
+        "high_overlap_hold": 14,
+        "gap": 25,
+        "gap_and_length": 10,
+        "exact_source_edges": 66,
+        "source_divergence": 7
+      },
+      "elapsedSeconds": 6.6,
+      "notFoundOrUnsupportedInExtract": 25,
+      "exactRoadBoth": [
+        {
+          "relationVersion": 11,
+          "osmId": 9837043,
+          "caiId": 3460,
+          "sda": 3,
+          "ref": "P",
+          "sourceRegion": 25,
+          "startLabel": "Caramanico",
+          "endLabel": "Rifugio Pomilio",
+          "declaredDistanceM": 17380,
+          "totalM": 17093,
+          "maxLegM": 118.5,
+          "sharedEdges": 1677,
+          "osmEdges": 1677,
+          "officialEdges": 1677,
+          "endpoints": [
+            {
+              "node": 4699311056,
+              "present": true,
+              "roads": [
+                {
+                  "id": 476322076,
+                  "version": 5,
+                  "highway": "primary",
+                  "name": "Strada Statale 487 di Caramanico Terme",
+                  "ref": "SS487",
+                  "surface": "asphalt"
+                },
+                {
+                  "id": 928368432,
+                  "version": 6,
+                  "highway": "primary",
+                  "name": "Strada Statale 487 di Caramanico Terme",
+                  "ref": "SS487",
+                  "foot": "yes",
+                  "surface": "asphalt"
+                }
+              ]
+            },
+            {
+              "node": 4635880535,
+              "present": true,
+              "roads": [
+                {
+                  "id": 842591536,
+                  "version": 9,
+                  "highway": "tertiary",
+                  "ref": "SP220",
+                  "surface": "asphalt"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "relationVersion": 7,
+          "osmId": 9864630,
+          "caiId": 19154,
+          "sda": 3,
+          "ref": "22D",
+          "sourceRegion": 25,
+          "startLabel": "Beffi",
+          "endLabel": "Roccapreturo",
+          "declaredDistanceM": 2000,
+          "totalM": 1973,
+          "maxLegM": 68.35,
+          "sharedEdges": 81,
+          "osmEdges": 81,
+          "officialEdges": 81,
+          "endpoints": [
+            {
+              "node": 3908294062,
+              "present": true,
+              "roads": [
+                {
+                  "id": 239018714,
+                  "version": 4,
+                  "highway": "unclassified"
+                },
+                {
+                  "id": 709191532,
+                  "version": 2,
+                  "highway": "residential",
+                  "name": "Via Monte Grappa"
+                }
+              ]
+            },
+            {
+              "node": 901755747,
+              "present": true,
+              "roads": [
+                {
+                  "id": 709190852,
+                  "version": 2,
+                  "highway": "residential",
+                  "name": "Via Rene"
+                },
+                {
+                  "id": 900889548,
+                  "version": 1,
+                  "highway": "secondary",
+                  "name": "Via Beffi",
+                  "ref": "SP109",
+                  "surface": "asphalt"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "relationVersion": 4,
+          "osmId": 11142736,
+          "caiId": 21909,
+          "sda": 3,
+          "ref": "410",
+          "sourceRegion": 25,
+          "startLabel": null,
+          "endLabel": null,
+          "declaredDistanceM": 1800,
+          "totalM": 1788,
+          "maxLegM": 77.4,
+          "sharedEdges": 64,
+          "osmEdges": 64,
+          "officialEdges": 64,
+          "endpoints": [
+            {
+              "node": 3249671822,
+              "present": true,
+              "roads": [
+                {
+                  "id": 58636194,
+                  "version": 40,
+                  "highway": "tertiary",
+                  "name": "Strada Provinciale 53 della Montagna dei Fiori",
+                  "ref": "SP53",
+                  "surface": "asphalt"
+                }
+              ]
+            },
+            {
+              "node": 4178799817,
+              "present": true,
+              "roads": [
+                {
+                  "id": 58636194,
+                  "version": 40,
+                  "highway": "tertiary",
+                  "name": "Strada Provinciale 53 della Montagna dei Fiori",
+                  "ref": "SP53",
+                  "surface": "asphalt"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "relationVersion": 3,
+          "osmId": 14973980,
+          "caiId": 1361,
+          "sda": 3,
+          "ref": "435",
+          "sourceRegion": 25,
+          "startLabel": null,
+          "endLabel": null,
+          "declaredDistanceM": 12000,
+          "totalM": 11973,
+          "maxLegM": 101.5,
+          "sharedEdges": 751,
+          "osmEdges": 751,
+          "officialEdges": 751,
+          "endpoints": [
+            {
+              "node": 2407617755,
+              "present": true,
+              "roads": [
+                {
+                  "id": 92230749,
+                  "version": 14,
+                  "highway": "tertiary",
+                  "name": "Strada comunale della Fornace vecchia",
+                  "ref": "SP50a",
+                  "surface": "asphalt"
+                },
+                {
+                  "id": 232408682,
+                  "version": 2,
+                  "highway": "unclassified"
+                }
+              ]
+            },
+            {
+              "node": 10240364522,
+              "present": true,
+              "roads": [
+                {
+                  "id": 222985775,
+                  "version": 4,
+                  "highway": "unclassified"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "relationVersion": 2,
+          "osmId": 15791915,
+          "caiId": 15980,
+          "sda": 3,
+          "ref": "651",
+          "sourceRegion": 25,
+          "startLabel": null,
+          "endLabel": null,
+          "declaredDistanceM": 1900,
+          "totalM": 1933,
+          "maxLegM": 118.16,
+          "sharedEdges": 218,
+          "osmEdges": 218,
+          "officialEdges": 218,
+          "endpoints": [
+            {
+              "node": 729805518,
+              "present": true,
+              "roads": [
+                {
+                  "id": 37921781,
+                  "version": 16,
+                  "highway": "unclassified",
+                  "name": "Via Pianacci",
+                  "surface": "asphalt"
+                },
+                {
+                  "id": 1167567397,
+                  "version": 1,
+                  "highway": "unclassified",
+                  "name": "Via Pianacci",
+                  "surface": "asphalt"
+                }
+              ]
+            },
+            {
+              "node": 9045302613,
+              "present": true,
+              "roads": [
+                {
+                  "id": 10534120,
+                  "version": 15,
+                  "highway": "unclassified",
+                  "name": "Via Fonte dell'Abbazia",
+                  "surface": "asphalt"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "relationVersion": 3,
+          "osmId": 16740205,
+          "caiId": 12431,
+          "sda": 3,
+          "ref": "148",
+          "sourceRegion": 25,
+          "startLabel": null,
+          "endLabel": null,
+          "declaredDistanceM": 2200,
+          "totalM": 2185,
+          "maxLegM": 110.13,
+          "sharedEdges": 55,
+          "osmEdges": 55,
+          "officialEdges": 55,
+          "endpoints": [
+            {
+              "node": 1818143988,
+              "present": true,
+              "roads": [
+                {
+                  "id": 170656377,
+                  "version": 5,
+                  "highway": "pedestrian",
+                  "name": "Via Vittorio Veneto"
+                }
+              ]
+            },
+            {
+              "node": 1818143955,
+              "present": true,
+              "roads": [
+                {
+                  "id": 170656362,
+                  "version": 5,
+                  "highway": "residential",
+                  "name": "Via Padre Samuele di Diodato"
+                },
+                {
+                  "id": 933892910,
+                  "version": 1,
+                  "highway": "residential"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "relationVersion": 1,
+          "osmId": 18608596,
+          "caiId": 27881,
+          "sda": 3,
+          "ref": "506",
+          "sourceRegion": 25,
+          "startLabel": null,
+          "endLabel": null,
+          "declaredDistanceM": 3000,
+          "totalM": 2990,
+          "maxLegM": 74.54,
+          "sharedEdges": 253,
+          "osmEdges": 253,
+          "officialEdges": 253,
+          "endpoints": [
+            {
+              "node": 6071509412,
+              "present": true,
+              "roads": [
+                {
+                  "id": 250629145,
+                  "version": 8,
+                  "highway": "unclassified",
+                  "name": "Via Giardino"
+                }
+              ]
+            },
+            {
+              "node": 12529847454,
+              "present": true,
+              "roads": [
+                {
+                  "id": 1074171920,
+                  "version": 2,
+                  "highway": "tertiary",
+                  "surface": "asphalt"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "relationVersion": 1,
+          "osmId": 18651682,
+          "caiId": 27894,
+          "sda": 3,
+          "ref": "502",
+          "sourceRegion": 25,
+          "startLabel": "Centro Storico",
+          "endLabel": "Sentiero CAI",
+          "declaredDistanceM": 6700,
+          "totalM": 5905,
+          "maxLegM": 85.36,
+          "sharedEdges": 436,
+          "osmEdges": 436,
+          "officialEdges": 436,
+          "endpoints": [
+            {
+              "node": 6077934841,
+              "present": true,
+              "roads": [
+                {
+                  "id": 250629136,
+                  "version": 5,
+                  "highway": "residential"
+                }
+              ]
+            },
+            {
+              "node": 4547268944,
+              "present": true,
+              "roads": [
+                {
+                  "id": 646072128,
+                  "version": 1,
+                  "highway": "unclassified"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "relationVersion": 2,
+          "osmId": 18651732,
+          "caiId": 27897,
+          "sda": 3,
+          "ref": "502",
+          "sourceRegion": 25,
+          "startLabel": "Centro Storico di Archi",
+          "endLabel": "Bomba",
+          "declaredDistanceM": 6700,
+          "totalM": 6702,
+          "maxLegM": 119.74,
+          "sharedEdges": 459,
+          "osmEdges": 459,
+          "officialEdges": 459,
+          "endpoints": [
+            {
+              "node": 2570340822,
+              "present": true,
+              "roads": [
+                {
+                  "id": 250629145,
+                  "version": 8,
+                  "highway": "unclassified",
+                  "name": "Via Giardino"
+                },
+                {
+                  "id": 646072128,
+                  "version": 1,
+                  "highway": "unclassified"
+                }
+              ]
+            },
+            {
+              "node": 6077934841,
+              "present": true,
+              "roads": [
+                {
+                  "id": 250629136,
+                  "version": 5,
+                  "highway": "residential"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "relationVersion": 2,
+          "osmId": 19170030,
+          "caiId": 28365,
+          "sda": 3,
+          "ref": "216",
+          "sourceRegion": 25,
+          "startLabel": null,
+          "endLabel": null,
+          "declaredDistanceM": 3600,
+          "totalM": 3585,
+          "maxLegM": 72.57,
+          "sharedEdges": 160,
+          "osmEdges": 160,
+          "officialEdges": 160,
+          "endpoints": [
+            {
+              "node": 928592649,
+              "present": true,
+              "roads": [
+                {
+                  "id": 256732957,
+                  "version": 8,
+                  "highway": "unclassified"
+                },
+                {
+                  "id": 699707547,
+                  "version": 3,
+                  "highway": "residential",
+                  "name": "Via dei Vignali",
+                  "surface": "asphalt"
+                },
+                {
+                  "id": 699707976,
+                  "version": 3,
+                  "highway": "residential",
+                  "name": "Via Pretara",
+                  "surface": "asphalt"
+                }
+              ]
+            },
+            {
+              "node": 12861086886,
+              "present": true,
+              "roads": [
+                {
+                  "id": 932498306,
+                  "version": 5,
+                  "highway": "primary",
+                  "name": "Strada Statale 17 bis",
+                  "ref": "SR17 bis",
+                  "surface": "asphalt"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "relationVersion": 1,
+          "osmId": 19170179,
+          "caiId": 28361,
+          "sda": 3,
+          "ref": "273",
+          "sourceRegion": 25,
+          "startLabel": null,
+          "endLabel": null,
+          "declaredDistanceM": 2100,
+          "totalM": 2105,
+          "maxLegM": 93.07,
+          "sharedEdges": 85,
+          "osmEdges": 85,
+          "officialEdges": 85,
+          "endpoints": [
+            {
+              "node": 5934655640,
+              "present": true,
+              "roads": [
+                {
+                  "id": 23678100,
+                  "version": 31,
+                  "highway": "primary",
+                  "name": "Strada Regionale 17 bis della Funivia del Gran Sasso e Campo Imperatore",
+                  "ref": "SR17 bis",
+                  "surface": "asphalt"
+                },
+                {
+                  "id": 932498314,
+                  "version": 5,
+                  "highway": "primary",
+                  "name": "Strada Regionale 17 bis della Funivia del Gran Sasso e Campo Imperatore",
+                  "ref": "SR17 bis",
+                  "surface": "asphalt"
+                }
+              ]
+            },
+            {
+              "node": 2703871629,
+              "present": true,
+              "roads": [
+                {
+                  "id": 932498315,
+                  "version": 3,
+                  "highway": "residential",
+                  "name": "Viale dei Pini",
+                  "surface": "sett"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "exactRoadOne": [
+        9837073,
+        11156610,
+        14675462,
+        14675494,
+        14675951,
+        14965143,
+        14974020,
+        15262454,
+        16757473,
+        16759179,
+        16759180,
+        16759182,
+        16759183,
+        17633887,
+        18608565,
+        18608572,
+        18651779,
+        19170175,
+        19176313
+      ],
+      "exactWithoutMappedRoad": [
+        10478978,
+        10482907,
+        11156606,
+        11156748,
+        11242130,
+        11242131,
+        11242132,
+        11733213,
+        11734491,
+        14351823,
+        14960603,
+        14961077,
+        15262452,
+        16740210,
+        16740211,
+        16740215,
+        16740721,
+        16740740,
+        16757472,
+        16757483,
+        16759184,
+        17408956,
+        17636297,
+        18996082,
+        19170031,
+        19170032,
+        19170033,
+        19170091,
+        19174139,
+        19175535,
+        19734957,
+        20403637,
+        20994140,
+        21017905,
+        21060563,
+        21396747
+      ],
+      "nearMatchesBothRoads": [
+        {
+          "relationVersion": 21,
+          "osmId": 6936841,
+          "caiId": 2719,
+          "sda": 3,
+          "ref": "L",
+          "sourceRegion": 25,
+          "startLabel": "Sulmona",
+          "endLabel": "Campo di Giove",
+          "declaredDistanceM": 21700,
+          "totalM": 21709,
+          "maxLegM": 156.55,
+          "sharedEdges": 1231,
+          "osmEdges": 1233,
+          "officialEdges": 1232,
+          "endpoints": [
+            {
+              "node": 3017013364,
+              "present": true,
+              "roads": [
+                {
+                  "id": 895045709,
+                  "version": 5,
+                  "highway": "primary",
+                  "name": "Strada Statale 487 di Caramanico Terme",
+                  "ref": "SS487",
+                  "surface": "asphalt"
+                }
+              ]
+            },
+            {
+              "node": 5981002832,
+              "present": true,
+              "roads": [
+                {
+                  "id": 27886049,
+                  "version": 18,
+                  "highway": "secondary",
+                  "name": "Piazza Alessandro Duval",
+                  "ref": "SP12 dir",
+                  "surface": "asphalt"
+                },
+                {
+                  "id": 78240433,
+                  "version": 17,
+                  "highway": "secondary",
+                  "name": "Piazza Alessandro Duval",
+                  "ref": "SP12",
+                  "surface": "asphalt"
+                },
+                {
+                  "id": 707192992,
+                  "version": 3,
+                  "highway": "secondary",
+                  "name": "Piazza Alessandro Duval",
+                  "ref": "SP12",
+                  "surface": "asphalt"
+                }
+              ]
+            }
+          ],
+          "maxOfficialVertexToOSMSegmentM": 0,
+          "maxOSMVertexToOfficialSegmentM": 0
+        },
+        {
+          "relationVersion": 4,
+          "osmId": 9856853,
+          "caiId": 23554,
+          "sda": 3,
+          "ref": "17",
+          "sourceRegion": 25,
+          "startLabel": "Rocca di Mezzo",
+          "endLabel": "Pagliare di Tione",
+          "declaredDistanceM": 11800,
+          "totalM": 11798,
+          "maxLegM": 161.87,
+          "sharedEdges": 304,
+          "osmEdges": 306,
+          "officialEdges": 305,
+          "endpoints": [
+            {
+              "node": 3188964002,
+              "present": true,
+              "roads": [
+                {
+                  "id": 312980936,
+                  "version": 42,
+                  "highway": "primary",
+                  "name": "Strada Provinciale 38 Nuova Vestina",
+                  "ref": "SP38",
+                  "surface": "asphalt"
+                },
+                {
+                  "id": 642885832,
+                  "version": 3,
+                  "highway": "unclassified"
+                },
+                {
+                  "id": 1344821548,
+                  "version": 1,
+                  "highway": "primary",
+                  "name": "Strada Provinciale 38 Nuova Vestina",
+                  "ref": "SP38",
+                  "surface": "asphalt"
+                }
+              ]
+            },
+            {
+              "node": 427799048,
+              "present": true,
+              "roads": [
+                {
+                  "id": 231066676,
+                  "version": 7,
+                  "highway": "unclassified",
+                  "surface": "paving_stones"
+                },
+                {
+                  "id": 637993207,
+                  "version": 2,
+                  "highway": "unclassified",
+                  "surface": "unpaved"
+                },
+                {
+                  "id": 1414701808,
+                  "version": 1,
+                  "highway": "unclassified"
+                }
+              ]
+            }
+          ],
+          "maxOfficialVertexToOSMSegmentM": 0,
+          "maxOSMVertexToOfficialSegmentM": 0
+        },
+        {
+          "relationVersion": 10,
+          "osmId": 9856950,
+          "caiId": 702,
+          "sda": 3,
+          "ref": "21",
+          "sourceRegion": 25,
+          "startLabel": "Fontecchio",
+          "endLabel": "Bominaco",
+          "declaredDistanceM": 6500,
+          "totalM": 6492,
+          "maxLegM": 112.11,
+          "sharedEdges": 376,
+          "osmEdges": 380,
+          "officialEdges": 378,
+          "endpoints": [
+            {
+              "node": 2405273288,
+              "present": true,
+              "roads": [
+                {
+                  "id": 232155094,
+                  "version": 5,
+                  "highway": "residential",
+                  "name": "Via Madonna del Pozzo"
+                }
+              ]
+            },
+            {
+              "node": 903620881,
+              "present": true,
+              "roads": [
+                {
+                  "id": 76691289,
+                  "version": 5,
+                  "highway": "unclassified",
+                  "name": "Via San Pio"
+                },
+                {
+                  "id": 512418071,
+                  "version": 9,
+                  "highway": "secondary",
+                  "name": "Via Dietro le Campane",
+                  "ref": "SP45",
+                  "surface": "asphalt"
+                },
+                {
+                  "id": 931570922,
+                  "version": 2,
+                  "highway": "primary",
+                  "name": "Via Roma",
+                  "ref": "SR261",
+                  "surface": "asphalt"
+                }
+              ]
+            }
+          ],
+          "maxOfficialVertexToOSMSegmentM": 0,
+          "maxOSMVertexToOfficialSegmentM": 0
+        },
+        {
+          "relationVersion": 6,
+          "osmId": 9864584,
+          "caiId": 19149,
+          "sda": 3,
+          "ref": "20B",
+          "sourceRegion": 25,
+          "startLabel": "Campana",
+          "endLabel": "Terranera",
+          "declaredDistanceM": 4600,
+          "totalM": 4557,
+          "maxLegM": 104.62,
+          "sharedEdges": 264,
+          "osmEdges": 270,
+          "officialEdges": 267,
+          "endpoints": [
+            {
+              "node": 2468319015,
+              "present": true,
+              "roads": [
+                {
+                  "id": 239018750,
+                  "version": 5,
+                  "highway": "residential",
+                  "name": "Via Capo la Terra"
+                }
+              ]
+            },
+            {
+              "node": 427798715,
+              "present": true,
+              "roads": [
+                {
+                  "id": 336116425,
+                  "version": 13,
+                  "highway": "residential",
+                  "name": "Via del Cimitero",
+                  "surface": "asphalt"
+                },
+                {
+                  "id": 703982753,
+                  "version": 4,
+                  "highway": "unclassified"
+                }
+              ]
+            }
+          ],
+          "maxOfficialVertexToOSMSegmentM": 0,
+          "maxOSMVertexToOfficialSegmentM": 0
+        },
+        {
+          "relationVersion": 5,
+          "osmId": 9864591,
+          "caiId": 19164,
+          "sda": 3,
+          "ref": "20C",
+          "sourceRegion": 25,
+          "startLabel": "Campana",
+          "endLabel": "Pagliare di Fagnano",
+          "declaredDistanceM": 4600,
+          "totalM": 4595,
+          "maxLegM": 92.81,
+          "sharedEdges": 229,
+          "osmEdges": 231,
+          "officialEdges": 230,
+          "endpoints": [
+            {
+              "node": 2468319015,
+              "present": true,
+              "roads": [
+                {
+                  "id": 239018750,
+                  "version": 5,
+                  "highway": "residential",
+                  "name": "Via Capo la Terra"
+                }
+              ]
+            },
+            {
+              "node": 4683778085,
+              "present": true,
+              "roads": [
+                {
+                  "id": 703982753,
+                  "version": 4,
+                  "highway": "unclassified"
+                }
+              ]
+            }
+          ],
+          "maxOfficialVertexToOSMSegmentM": 0,
+          "maxOSMVertexToOfficialSegmentM": 0
+        }
+      ]
+    },
+    "liguria": {
+      "scope": "preflight only: one mapped adjacent road does not prove a valid arrival, public pedestrian access or current opening",
+      "pbfMd5": "9bd7540ad002920849e2a766e66b0d98",
+      "publicManifestSha256": "d046fa92b8f26adbb4ada90ea91d1277f0276ed8da10ce6229a91ed87f02cc84",
+      "publicTotal": 20270,
+      "regionSourceIds": [
+        18
+      ],
+      "selected": 68,
+      "relFound": 66,
+      "graphPass": 20,
+      "sourceEligibleByRegion": {
+        "18": 68
+      },
+      "results": {
+        "missing_or_branched_or_loop": 46,
+        "exact_source_edges": 3,
+        "length": 12,
+        "high_overlap_hold": 4,
+        "source_divergence": 1
+      },
+      "elapsedSeconds": 6,
+      "notFoundOrUnsupportedInExtract": 2,
+      "exactRoadBoth": [
+        {
+          "relationVersion": 26,
+          "osmId": 7781813,
+          "caiId": 25,
+          "sda": 3,
+          "ref": "102",
+          "sourceRegion": 18,
+          "startLabel": null,
+          "endLabel": null,
+          "declaredDistanceM": 18300,
+          "totalM": 18985,
+          "maxLegM": 117.77,
+          "sharedEdges": 2219,
+          "osmEdges": 2219,
+          "officialEdges": 2219,
+          "endpoints": [
+            {
+              "node": 2376726388,
+              "present": true,
+              "roads": [
+                {
+                  "id": 404050730,
+                  "version": 8,
+                  "highway": "primary",
+                  "name": "Via Roma",
+                  "ref": "SS20",
+                  "surface": "asphalt"
+                }
+              ]
+            },
+            {
+              "node": 1690932155,
+              "present": true,
+              "roads": [
+                {
+                  "id": 303071532,
+                  "version": 31,
+                  "highway": "secondary",
+                  "name": "Corso Mentone",
+                  "ref": "SS1",
+                  "surface": "asphalt"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "relationVersion": 4,
+          "osmId": 16704305,
+          "caiId": 4195,
+          "sda": 4,
+          "ref": "116",
+          "sourceRegion": 18,
+          "startLabel": null,
+          "endLabel": null,
+          "declaredDistanceM": 5000,
+          "totalM": 5029,
+          "maxLegM": 153.51,
+          "sharedEdges": 336,
+          "osmEdges": 336,
+          "officialEdges": 336,
+          "endpoints": [
+            {
+              "node": 384830240,
+              "present": true,
+              "roads": [
+                {
+                  "id": 30104068,
+                  "version": 20,
+                  "highway": "unclassified",
+                  "name": "Piazza Biancheri",
+                  "surface": "asphalt"
+                },
+                {
+                  "id": 1224433169,
+                  "version": 3,
+                  "highway": "unclassified",
+                  "name": "Piazza Biancheri"
+                },
+                {
+                  "id": 1363670260,
+                  "version": 2,
+                  "highway": "pedestrian",
+                  "name": "Via Serro",
+                  "surface": "asphalt"
+                }
+              ]
+            },
+            {
+              "node": 331622279,
+              "present": true,
+              "roads": [
+                {
+                  "id": 503555444,
+                  "version": 5,
+                  "highway": "unclassified",
+                  "name": "Strada Provinciale Collabassa",
+                  "ref": "SP72",
+                  "surface": "asphalt"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "exactRoadOne": [
+        1143785
+      ],
+      "exactWithoutMappedRoad": [],
+      "nearMatchesBothRoads": [
+        {
+          "relationVersion": 21,
+          "osmId": 7103750,
+          "caiId": 1228,
+          "sda": 4,
+          "ref": "130",
+          "sourceRegion": 18,
+          "startLabel": null,
+          "endLabel": null,
+          "declaredDistanceM": 5300,
+          "totalM": 5266,
+          "maxLegM": 53.94,
+          "sharedEdges": 416,
+          "osmEdges": 425,
+          "officialEdges": 427,
+          "endpoints": [
+            {
+              "node": 12396278587,
+              "present": true,
+              "roads": [
+                {
+                  "id": 71394886,
+                  "version": 9,
+                  "highway": "pedestrian",
+                  "name": "Vicolo Ciotto",
+                  "surface": "unhewn_cobblestone"
+                }
+              ]
+            },
+            {
+              "node": 2572004433,
+              "present": true,
+              "roads": [
+                {
+                  "id": 38487734,
+                  "version": 15,
+                  "highway": "pedestrian",
+                  "name": "Piazza Beato Tommaso Reggio",
+                  "surface": "unhewn_cobblestone"
+                },
+                {
+                  "id": 71394887,
+                  "version": 6,
+                  "highway": "pedestrian",
+                  "name": "Via Camurata"
+                },
+                {
+                  "id": 131754638,
+                  "version": 7,
+                  "highway": "pedestrian"
+                },
+                {
+                  "id": 1340276417,
+                  "version": 1,
+                  "highway": "pedestrian"
+                }
+              ]
+            }
+          ],
+          "maxOfficialVertexToOSMSegmentM": 2.66,
+          "maxOSMVertexToOfficialSegmentM": 3.35
+        },
+        {
+          "relationVersion": 89,
+          "osmId": 7591243,
+          "caiId": 308,
+          "sda": 3,
+          "ref": "206",
+          "sourceRegion": 18,
+          "startLabel": "Taggia",
+          "endLabel": null,
+          "declaredDistanceM": 43500,
+          "totalM": 42975,
+          "maxLegM": 141.33,
+          "sharedEdges": 3128,
+          "osmEdges": 3132,
+          "officialEdges": 3132,
+          "endpoints": [
+            {
+              "node": 777044379,
+              "present": true,
+              "roads": [
+                {
+                  "id": 526136396,
+                  "version": 3,
+                  "highway": "secondary",
+                  "name": "Lungo Argentina Domenico Fornara",
+                  "ref": "SP548",
+                  "surface": "asphalt"
+                },
+                {
+                  "id": 526136397,
+                  "version": 3,
+                  "highway": "secondary",
+                  "name": "Lungo Argentina Domenico Fornara",
+                  "ref": "SP548",
+                  "surface": "asphalt"
+                }
+              ]
+            },
+            {
+              "node": 854829014,
+              "present": true,
+              "roads": [
+                {
+                  "id": 1458899010,
+                  "version": 4,
+                  "highway": "primary",
+                  "name": "Via Aurelia",
+                  "ref": "SS1",
+                  "surface": "asphalt"
+                }
+              ]
+            }
+          ],
+          "maxOfficialVertexToOSMSegmentM": 7.33,
+          "maxOSMVertexToOfficialSegmentM": 0.06
+        },
+        {
+          "relationVersion": 13,
+          "osmId": 7781174,
+          "caiId": 9568,
+          "sda": 4,
+          "ref": "114",
+          "sourceRegion": 18,
+          "startLabel": null,
+          "endLabel": null,
+          "declaredDistanceM": 6400,
+          "totalM": 6394,
+          "maxLegM": 68.38,
+          "sharedEdges": 674,
+          "osmEdges": 680,
+          "officialEdges": 679,
+          "endpoints": [
+            {
+              "node": 8423724316,
+              "present": true,
+              "roads": [
+                {
+                  "id": 907156377,
+                  "version": 7,
+                  "highway": "pedestrian",
+                  "name": "Via Repubblica"
+                },
+                {
+                  "id": 1085565576,
+                  "version": 5,
+                  "highway": "pedestrian",
+                  "name": "Via Giacomo Matteotti",
+                  "surface": "paving_stones"
+                }
+              ]
+            },
+            {
+              "node": 913538523,
+              "present": true,
+              "roads": [
+                {
+                  "id": 77643796,
+                  "version": 22,
+                  "highway": "unclassified",
+                  "name": "Strada Fasceo",
+                  "surface": "asphalt"
+                }
+              ]
+            }
+          ],
+          "maxOfficialVertexToOSMSegmentM": 3.03,
+          "maxOSMVertexToOfficialSegmentM": 0.88
+        },
+        {
+          "relationVersion": 37,
+          "osmId": 7781326,
+          "caiId": 24,
+          "sda": 4,
+          "ref": "116",
+          "sourceRegion": 18,
+          "startLabel": null,
+          "endLabel": null,
+          "declaredDistanceM": 21400,
+          "totalM": 21390,
+          "maxLegM": 110.48,
+          "sharedEdges": 2425,
+          "osmEdges": 2548,
+          "officialEdges": 2541,
+          "endpoints": [
+            {
+              "node": 331622279,
+              "present": true,
+              "roads": [
+                {
+                  "id": 503555444,
+                  "version": 5,
+                  "highway": "unclassified",
+                  "name": "Strada Provinciale Collabassa",
+                  "ref": "SP72",
+                  "surface": "asphalt"
+                }
+              ]
+            },
+            {
+              "node": 384830240,
+              "present": true,
+              "roads": [
+                {
+                  "id": 30104068,
+                  "version": 20,
+                  "highway": "unclassified",
+                  "name": "Piazza Biancheri",
+                  "surface": "asphalt"
+                },
+                {
+                  "id": 1224433169,
+                  "version": 3,
+                  "highway": "unclassified",
+                  "name": "Piazza Biancheri"
+                },
+                {
+                  "id": 1363670260,
+                  "version": 2,
+                  "highway": "pedestrian",
+                  "name": "Via Serro",
+                  "surface": "asphalt"
+                }
+              ]
+            }
+          ],
+          "maxOfficialVertexToOSMSegmentM": 5.93,
+          "maxOSMVertexToOfficialSegmentM": 5.06
+        }
+      ]
+    },
+    "piemonte": {
+      "scope": "preflight only: one mapped adjacent road does not prove a valid arrival, public pedestrian access or current opening",
+      "pbfMd5": "14535f6efc2210ec47c6ded22297a6bd",
+      "publicManifestSha256": "d046fa92b8f26adbb4ada90ea91d1277f0276ed8da10ce6229a91ed87f02cc84",
+      "publicTotal": 20270,
+      "regionSourceIds": [
+        17
+      ],
+      "selected": 11,
+      "relFound": 10,
+      "graphPass": 6,
+      "sourceEligibleByRegion": {
+        "17": 11
+      },
+      "results": {
+        "missing_or_branched_or_loop": 4,
+        "gap": 2,
+        "length": 4
+      },
+      "elapsedSeconds": 7.7,
+      "notFoundOrUnsupportedInExtract": 1,
+      "exactRoadBoth": [],
+      "exactRoadOne": [],
+      "exactWithoutMappedRoad": [],
+      "nearMatchesBothRoads": []
+    }
+  },
+  "regionalUniqueScreened": 329,
+  "exactOfficialRelations": 69,
+  "exactWithMappedRoadBoth": 13,
+  "exactWithMappedRoadEither": 33,
+  "priorityEvidence": [
+    {
+      "osmId": 9837043,
+      "status": "hold: reopening order is limited to stretches; do not infer open full route",
+      "source": "https://www.parcomajella.it/file/ordinanza-ripartura-caramanico.pdf#page=2"
+    },
+    {
+      "osmId": 9864630,
+      "status": "hold for current evidence: park state Verifica, not Chiuso",
+      "source": "https://www.parcosirentevelino.it/sentiero.php?id_iti=4404"
+    },
+    {
+      "osmId": 9856950,
+      "status": "hold: geometry different and park state Verifica",
+      "source": "https://www.parcosirentevelino.it/sentiero.php?id_iti=4400"
+    },
+    {
+      "osmId": 9864591,
+      "status": "hold: park state Verifica; terms distinct from Chiuso",
+      "source": "https://www.parcosirentevelino.it/rete-sentieristica.php"
+    },
+    {
+      "osmId": 16704305,
+      "status": "hold identity: local OSM2CAI line is 5.029 km; regional historical inventory presents an Anello Grammondo across the same sector under 116 (26 km). Do not label this fragment an anello; verify its exact current regional ID first.",
+      "source": "https://www.alpmed.it/MT2_REL/2_Manutenzione%20REL_IM_CSS.htm"
+    },
+    {
+      "osmId": 9856853,
+      "status": "priority geometry trace comparison: park state Aperto for same codes/place names does not certify slightly different line",
+      "source": "https://www.parcosirentevelino.it/sentiero.php?id_iti=4367"
+    },
+    {
+      "osmId": 9864584,
+      "status": "priority geometry trace comparison: official park direction is Terranera to Campana and state Aperto is for its own trace",
+      "source": "https://www.parcosirentevelino.it/sentiero.php?id_iti=4397"
+    }
+  ],
+  "cmsPreview": {
+    "merge": "e0e3ae06c8101f80c4c75befec8af742be70b53b",
+    "pagesRun": 48160926087,
+    "path": "/amministrazione/?vista=panoramica&anteprima=v2",
+    "bundle": "/assets/index-xZTnlUgW.js",
+    "adminChunk": "/assets/EditorialAdminPage-CI7TF3sB.js",
+    "publicHttp": 200,
+    "robots": "noindex,nofollow",
+    "consultationTermsPresent": true,
+    "signedInVerified": false
+  },
+  "inputs": {
+    "skip": [
+      10478710,
+      10479583,
+      10479782,
+      10479817,
+      10482841,
+      10483030,
+      10624396,
+      10645738,
+      10646060,
+      10646063,
+      10646091,
+      10646634,
+      10647044,
+      10647149,
+      10647439,
+      10647757,
+      10704524,
+      10745191,
+      10799725,
+      10799729,
+      10800368,
+      11053105,
+      11098360,
+      11098448,
+      11109162,
+      11117672,
+      11121509,
+      11142733,
+      11142734,
+      11142735,
+      11156460,
+      11156607,
+      11156608,
+      11156609,
+      11178258,
+      11178428,
+      11209407,
+      11209408,
+      11209525,
+      11209580,
+      11211416,
+      11242133,
+      11296030,
+      11594825,
+      11731932,
+      11733214,
+      11734545,
+      11826978,
+      11924888,
+      12074796,
+      12101874,
+      12101877,
+      12116076,
+      12116316,
+      12116786,
+      12117780,
+      12128848,
+      12207735,
+      12211916,
+      12218626,
+      12296368,
+      12311531,
+      12326751,
+      12368412,
+      12374347,
+      12404393,
+      12461019,
+      12463330,
+      12463400,
+      12481840,
+      12512212,
+      12541037,
+      12567865,
+      12596304,
+      12618824,
+      12645985,
+      12660953,
+      12681679,
+      12685368,
+      12696220,
+      12721896,
+      12728298,
+      12732326,
+      12755117,
+      12757220,
+      12842657,
+      12872498,
+      12894332,
+      12894333,
+      12894356,
+      12894357,
+      12894625,
+      12943971,
+      13024262,
+      13125999,
+      13126072,
+      13314187,
+      13389836,
+      13390051,
+      13390054,
+      13439556,
+      13439583,
+      13442741,
+      13447309,
+      13454608,
+      13482682,
+      13571068,
+      13623431,
+      13662987,
+      13666608,
+      13666610,
+      13671013,
+      13674211,
+      13674216,
+      13674217,
+      13680548,
+      13680776,
+      13695053,
+      13695152,
+      13697321,
+      13697676,
+      13699077,
+      13699078,
+      13703169,
+      13781477,
+      13804658,
+      13847508,
+      13887303,
+      14159435,
+      14161276,
+      14187761,
+      14187770,
+      14191480,
+      14191492,
+      14211271,
+      14217047,
+      14308347,
+      14326317,
+      14326383,
+      14330286,
+      14390124,
+      14535819,
+      14568991,
+      14570927,
+      14748074,
+      14751643,
+      14753221,
+      14877223,
+      14894320,
+      14894351,
+      14942372,
+      14965091,
+      14974798,
+      14974799,
+      15009924,
+      15038083,
+      15081979,
+      15091926,
+      15322742,
+      15345354,
+      15414036,
+      15885822,
+      15887263,
+      15898419,
+      15901875,
+      15903302,
+      15949475,
+      15956028,
+      15958535,
+      15965824,
+      15968700,
+      16119066,
+      16136258,
+      16136312,
+      16302434,
+      16344875,
+      16509539,
+      16618632,
+      16641584,
+      16809646,
+      17133490,
+      17169516,
+      17265289,
+      17349923,
+      17360268,
+      17361408,
+      17367022,
+      17445928,
+      17445951,
+      17448406,
+      17448422,
+      17597716,
+      17633881,
+      17667206,
+      17671665,
+      17687583,
+      17693534,
+      17716421,
+      17764951,
+      17970075,
+      18165953,
+      18226206,
+      18339479,
+      18349591,
+      18352756,
+      18593549,
+      18844614,
+      18845272,
+      18850792,
+      18851111,
+      18857071,
+      18871152,
+      18879074,
+      18879200,
+      18880355,
+      18880405,
+      18887016,
+      19007119,
+      19118843,
+      19133262,
+      19264760,
+      19268072,
+      19289902,
+      19289989,
+      19291285,
+      19333101,
+      19337712,
+      19372100,
+      19400454,
+      19437560,
+      19437648,
+      19438034,
+      19449709,
+      19548746,
+      19548772,
+      19552002,
+      19553661,
+      19626473,
+      19879352,
+      19979182,
+      19979209,
+      20048810,
+      20051994,
+      20190185,
+      20190256,
+      20246083,
+      20401546,
+      20630961,
+      21147152,
+      21391439,
+      21811719,
+      21907796,
+      21910963,
+      2346057,
+      2767815,
+      4864783,
+      6116542,
+      6116544,
+      6433448,
+      7300266,
+      7311888,
+      7317304,
+      7333616,
+      7363757,
+      7497053,
+      7545357,
+      7587722,
+      7587737,
+      7591603,
+      7778933,
+      7779405,
+      7792975,
+      7794328,
+      7839956,
+      7844029,
+      7844069,
+      7844265,
+      7844315,
+      7844359,
+      7844572,
+      7847941,
+      7847979,
+      7849005,
+      7849113,
+      7849134,
+      7849210,
+      7849344,
+      7849365,
+      7849440,
+      7849458,
+      7849473,
+      7849525,
+      7877986,
+      8126182,
+      8133143,
+      8360141,
+      8374060,
+      8374061,
+      8376958,
+      8376963,
+      8382307,
+      8385362,
+      8551367,
+      8815990,
+      8900792,
+      9056259,
+      9795100,
+      9800361,
+      9800383,
+      9800390,
+      9800452,
+      9800474,
+      9800603,
+      9800642,
+      9801792,
+      9802093,
+      9804249,
+      9804465,
+      9804633,
+      9811379,
+      9812312,
+      9818803,
+      9820019,
+      9820026,
+      9823069,
+      9823200,
+      9832263,
+      9837461,
+      9856926,
+      9857015,
+      9857079,
+      9857736,
+      9864446,
+      9865091,
+      10484563,
+      10491261,
+      10778835,
+      11628667,
+      11730696,
+      11734554,
+      11734565,
+      11977749,
+      11987272,
+      11987353,
+      12549005,
+      12989736,
+      13465993,
+      13959205,
+      16154934,
+      16165429,
+      16178356,
+      16183966,
+      18213689,
+      18630428,
+      18642708,
+      18669353,
+      19258926,
+      19264841,
+      20374740,
+      22070356,
+      9198799,
+      9246647,
+      9249757,
+      9249780,
+      9249786,
+      9281524,
+      9281577,
+      9281674,
+      9281744,
+      9282073,
+      9573302,
+      9574422,
+      9574438,
+      9586941,
+      9678457,
+      9684463,
+      9797372,
+      9814400,
+      9814506,
+      9814507,
+      9814541,
+      9814555,
+      9814559,
+      9814565,
+      9814582,
+      9814596,
+      9814604,
+      9814613,
+      9814695,
+      9814735,
+      9814743,
+      9814750,
+      9814770,
+      9814777,
+      9814789,
+      9823082,
+      9823089,
+      9823094,
+      9823097,
+      9836842,
+      9857528,
+      14745265,
+      2461274,
+      7857367,
+      11783934,
+      12226505,
+      12883927,
+      14864625,
+      14864778,
+      15350910,
+      7794320,
+      7841573,
+      8374052,
+      9800357,
+      9804158,
+      9804202,
+      9804328,
+      9804369,
+      9804426,
+      9804436,
+      9804455,
+      9818830,
+      9822966,
+      9842818,
+      9856995,
+      9864643,
+      10478815,
+      10479654,
+      10482924,
+      10799738,
+      11162023,
+      11178264,
+      11826979,
+      11987192,
+      12226255,
+      12437841,
+      13314253,
+      13390056,
+      13674215,
+      13680280,
+      13699080,
+      13779693,
+      13917117,
+      14158272,
+      14482371,
+      14895138,
+      15739007,
+      16055819,
+      17921485,
+      18007049,
+      18737046,
+      19289712,
+      19289742,
+      19338246,
+      21002756,
+      8066092,
+      9856832,
+      9856980,
+      9856990,
+      9857790,
+      9857793,
+      9864674,
+      9865082,
+      9870034,
+      9870060,
+      10479824,
+      10482821,
+      17813366,
+      10057704,
+      12675318,
+      12680078,
+      12675345,
+      12591237,
+      12680150,
+      12697414,
+      12697347,
+      12697460,
+      12613540,
+      12697441,
+      14099643,
+      12117393,
+      12237921,
+      11783850,
+      15968882,
+      15968752,
+      19995944,
+      17913385,
+      11373828,
+      13123919,
+      15526844,
+      15527011,
+      14737023,
+      15053823,
+      9818791,
+      17858267,
+      8329851,
+      17853139,
+      15831191,
+      13166456,
+      15831184,
+      15831135,
+      17955175,
+      15831189,
+      17853099,
+      13487585,
+      3578768,
+      10411985,
+      15981646,
+      7857290,
+      15006527,
+      11142730,
+      12373157,
+      12721594,
+      13128804,
+      14161406,
+      18880090,
+      8368334
+    ],
+    "prior": []
+  }
+}

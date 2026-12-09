@@ -1,0 +1,260 @@
+{
+  "publicCatalog": 20270,
+  "previewNew": 334,
+  "publish": false,
+  "baselineSHA256": "d046fa92b8f26adbb4ada90ea91d1277f0276ed8da10ce6229a91ed87f02cc84",
+  "crossCategory": [
+    {
+      "osmId": 11373828,
+      "result": "already_public_as_trekking_stage",
+      "httpStatus": 200,
+      "canonical": "https://www.cimabecco.it/trekking/sentiero-italia/tappa-si-t02/",
+      "official": "https://sentieroitalia.cai.it/track/si-t02/"
+    }
+  ],
+  "localShardScope": {
+    "files": [
+      "it_39_16_900",
+      "it_39_16_901",
+      "it_40_16_900"
+    ],
+    "routes": 131,
+    "pairedEndpointThresholdM": 300,
+    "matches": 0,
+    "interpretation": "applies only to loaded shards, not cross-category or the entire national catalog"
+  },
+  "reserve": [
+    {
+      "osmId": 12675318,
+      "caiId": 17303,
+      "ref": "339",
+      "name": "Sentiero Timpone Morello",
+      "lengthM": 6379,
+      "startNode": 892488657,
+      "startRoad": 105299622,
+      "endNode": 4790565499,
+      "endWays": [
+        486440529,
+        939798360
+      ],
+      "result": "hold_end_requires_context"
+    },
+    {
+      "osmId": 17913385,
+      "caiId": 4133,
+      "ref": "664",
+      "lengthM": 4267,
+      "startNode": 9452149775,
+      "startRoad": 1025120058,
+      "endNode": 3902661027,
+      "endRoads": [
+        1305963600,
+        1306302701
+      ],
+      "official": "https://www.basilicatacoasttocoast.com/cammino/percorso-e-tappe/fardella-chiaromonte",
+      "result": "candidate_for_packaging_not_counted"
+    }
+  ],
+  "otherRoadReferences": [
+    {
+      "osmId": 11142730,
+      "caiId": 20200,
+      "sda": 3,
+      "sourceAvailability": null,
+      "origin": "SP52",
+      "destination": "Settecerri",
+      "ref": "452",
+      "declaredKm": 5.4,
+      "osmVersion": 5,
+      "osmRoute": "hiking",
+      "distanceM": 5417,
+      "maxLegM": 49.2,
+      "nodes": 390,
+      "ends": [
+        [
+          "3827154414",
+          [
+            42.7754217,
+            13.5444041
+          ]
+        ],
+        [
+          "12920068138",
+          [
+            42.7481573,
+            13.5436426
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    {
+      "osmId": 12373157,
+      "caiId": 20217,
+      "sda": 4,
+      "sourceAvailability": "percorribile",
+      "origin": "Strada di Fonte Chiappino",
+      "destination": "Stracciacappello",
+      "ref": "176H",
+      "declaredKm": 1,
+      "osmVersion": 6,
+      "osmRoute": "hiking",
+      "distanceM": 990,
+      "maxLegM": 87.3,
+      "nodes": 51,
+      "ends": [
+        [
+          "1883752981",
+          [
+            42.184965,
+            12.1747218
+          ]
+        ],
+        [
+          "3755917560",
+          [
+            42.189028,
+            12.1843185
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    {
+      "osmId": 12721594,
+      "caiId": 21513,
+      "sda": 4,
+      "sourceAvailability": null,
+      "origin": "Stazione FFCC San Nicola",
+      "destination": "Rifugio \"Carrumanco\"",
+      "ref": "441",
+      "declaredKm": 6.7,
+      "osmVersion": 2,
+      "osmRoute": "hiking",
+      "distanceM": 6695,
+      "maxLegM": 238.5,
+      "nodes": 156,
+      "ends": [
+        [
+          "3228201798",
+          [
+            39.2779472,
+            16.5462949
+          ]
+        ],
+        [
+          "6400966848",
+          [
+            39.3138313,
+            16.5535879
+          ]
+        ]
+      ],
+      "issues": [
+        "distance"
+      ]
+    },
+    {
+      "osmId": 13128804,
+      "caiId": 21017,
+      "sda": 4,
+      "sourceAvailability": null,
+      "origin": "Strada Prima Porta",
+      "destination": "Monte Quadraro",
+      "ref": "209B",
+      "declaredKm": 4.9,
+      "osmVersion": 5,
+      "osmRoute": "hiking",
+      "distanceM": 4871,
+      "maxLegM": 210.1,
+      "nodes": 194,
+      "ends": [
+        [
+          "676618805",
+          [
+            42.1049781,
+            12.4422321
+          ]
+        ],
+        [
+          "4057992197",
+          [
+            42.1018769,
+            12.4244218
+          ]
+        ]
+      ],
+      "issues": [
+        "distance"
+      ]
+    },
+    {
+      "osmId": 14161406,
+      "caiId": 3739,
+      "sda": 3,
+      "sourceAvailability": null,
+      "origin": "Via Bonn, Quartu SE",
+      "destination": "La Palma, Cagliari",
+      "ref": "700",
+      "declaredKm": 5.8,
+      "osmVersion": 6,
+      "osmRoute": "hiking",
+      "distanceM": 5777,
+      "maxLegM": 242.4,
+      "nodes": 137,
+      "ends": [
+        [
+          "2814859786",
+          [
+            39.2339916,
+            9.1974626
+          ]
+        ],
+        [
+          "1684832446",
+          [
+            39.2057049,
+            9.1497171
+          ]
+        ]
+      ],
+      "issues": [
+        "distance"
+      ]
+    },
+    {
+      "osmId": 18880090,
+      "caiId": 28151,
+      "sda": 3,
+      "sourceAvailability": null,
+      "origin": "Ballao (Via Rio Bintinoi)",
+      "destination": "Sentiero Italia (C-200)",
+      "ref": "211",
+      "declaredKm": 6.4,
+      "osmVersion": 5,
+      "osmRoute": "hiking",
+      "distanceM": 6356,
+      "maxLegM": 201.4,
+      "nodes": 264,
+      "ends": [
+        [
+          "266752878",
+          [
+            39.5507485,
+            9.3616152
+          ]
+        ],
+        [
+          "5699923985",
+          [
+            39.5619088,
+            9.4075673
+          ]
+        ]
+      ],
+      "issues": [
+        "distance"
+      ]
+    }
+  ]
+}

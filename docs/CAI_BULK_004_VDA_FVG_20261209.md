@@ -1,0 +1,8 @@
+# Lotto CAI 004 · Valle d’Aosta e Friuli-Venezia Giulia
+
+Solo preflight; **0 nuovi ammessi**. Le fonti regionali servono al confronto, non sono state copiate nel catalogo.
+
+- [Valle d’Aosta, pacchetto regionale](https://geoportale.regione.vda.it/download/rete-sentieristica/): SHA `bd6616a5962a7eecfed1c99998f13fabcfcef7bba54836b232909de341913e54`. Usato lo shapefile dei **sentieri**, non poderali né tratte. 1.099 feature, 1.068 linee continue di almeno un km per codice pubblicato. Fra 41 relazioni non online o già previste, quattro confronti a distanza/estremi positiva. Due sono percorsi di 53–89 km da confrontare come trekking/stage e non contati come aggiunte ordinariamente indipendenti.
+- Il 3C Grand Tournalin–Bec de Nannaz e il 5B Veulla–Ruderi Alto Forno sembravano corrispondenti dal confronto fra fonte regionale e cache. Lettura corrente OSM/OSM2CAI per codice: il 3C diverge fino a 1.157,905 m, il secondo fino a 2.264,356 m in un verso nonostante 0,00 nell’altro. Non estendere lo spezzone né trasferire il grado regionale senza risolvere la differenza di perimetro.
+- [Friuli-Venezia Giulia, rete CAI CTRN](https://geodati.gov.it/geoportal-catalog/rest/metadata/item/r_friuve%3Am7941-cc-i6941/html): WFS `RETI_TRASP:SENTIERI_CAI_CTRN_ED1`, 440 feature, 223 linee continue di almeno un km per codice. Nessun match ai criteri di estremi, lunghezza e doppia copertura su 30 candidati non già nel catalogo o nella bozza. Metadati storici: non è un censimento esaustivo o una prova d'apertura. 
+- Stessa soglia di confronto Piemonte/Liguria, verifica al metro solo come confronto cartografico. Prossimo tentativo: partire da archivi di itinerari completi documentati anziché ripetere confronti su raccolte storiche o frammenti.

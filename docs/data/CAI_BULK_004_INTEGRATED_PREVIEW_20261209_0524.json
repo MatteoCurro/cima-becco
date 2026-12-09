@@ -1,0 +1,34 @@
+{
+  "checkedAt": "2026-12-09T04:24:40.541797+00:00",
+  "sourceCommit": "16babfe011afc3d17325be3cc4d8f59244b301aa",
+  "publish": false,
+  "stage": "static shell with real data, build script, route shards and sitemap",
+  "reserveSha256": "941644b61c6bfbd16217a8b9443c760d9f240eeebc424fe9426c05d6afd1d79a",
+  "liveManifestSha256": "aed24cddaaae5b08ee42e8808729a6d25f58c3d692cb75f3933a9af1162cd7b3",
+  "live": 20370,
+  "preview": 20724,
+  "liveIdsPreserved": 20370,
+  "netNew": 354,
+  "shortfall400": 46,
+  "shardsValidated": 29,
+  "titlesAndGeometriesInShards": 354,
+  "newInSitemap": 354,
+  "buildSeconds": 8.92719029,
+  "newSelected": {
+    "osm-hiking-15959428": {
+      "url": "https://www.cimabecco.it/route/osm-hiking-15959428/",
+      "previewOnly": true,
+      "loop": true
+    },
+    "osm-hiking-16704305": {
+      "url": "https://www.cimabecco.it/route/osm-hiking-16704305/",
+      "previewOnly": true,
+      "loop": false
+    },
+    "osm-hiking-7587506": {
+      "url": "https://www.cimabecco.it/route/osm-hiking-7587506/",
+      "previewOnly": true,
+      "loop": false
+    }
+  }
+}

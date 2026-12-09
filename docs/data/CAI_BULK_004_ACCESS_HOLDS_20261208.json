@@ -1,0 +1,188 @@
+{
+  "authorityRefs": 214,
+  "reviewedMatches": 21,
+  "restrictions": [
+    {
+      "id": 9856832,
+      "sourceRef": "14",
+      "sourceStart": "Rovere",
+      "sourceEnd": "Monte Sirente",
+      "authority": {
+        "ref": "14",
+        "status": "Chiuso",
+        "start": "Rovere",
+        "end": "Monte Sirente",
+        "url": "https://www.parcosirentevelino.it/sentiero.php?id_iti=4355"
+      },
+      "match": "bothEnds"
+    },
+    {
+      "id": 9870034,
+      "sourceRef": "11",
+      "sourceStart": "Ovindoli",
+      "sourceEnd": "Serra di Celano",
+      "authority": {
+        "ref": "11",
+        "status": "Verifica",
+        "start": "Ovindoli",
+        "end": "Serra di Celano",
+        "url": "https://www.parcosirentevelino.it/sentiero.php?id_iti=4344"
+      },
+      "match": "bothEnds"
+    },
+    {
+      "id": 9857793,
+      "sourceRef": "15",
+      "sourceStart": "Fonte all'Acqua",
+      "sourceEnd": "Monte Sirente",
+      "authority": {
+        "ref": "15",
+        "status": "Verifica",
+        "start": "Fonte dell'Acqua",
+        "end": "Monte Sirente",
+        "url": "https://www.parcosirentevelino.it/sentiero.php?id_iti=4362"
+      },
+      "match": "oneEndOnly"
+    },
+    {
+      "id": 10479824,
+      "sourceRef": "7",
+      "sourceStart": "Costa Cafornia",
+      "sourceEnd": "Monte Cafornia",
+      "authority": {
+        "ref": "7",
+        "status": "Verifica",
+        "start": "Fonte Canale",
+        "end": "Monte Cafornia",
+        "url": "https://www.parcosirentevelino.it/sentiero.php?id_iti=4331"
+      },
+      "match": "oneEndOnly"
+    },
+    {
+      "id": 10482821,
+      "sourceRef": "10",
+      "sourceStart": "Vado del Ceraso",
+      "sourceEnd": "Monte Magnola",
+      "authority": {
+        "ref": "10",
+        "status": "Verifica",
+        "start": "Piano del Ceraso",
+        "end": "Monte Magnola",
+        "url": "https://www.parcosirentevelino.it/sentiero.php?id_iti=4337"
+      },
+      "match": "oneEndOnly"
+    },
+    {
+      "id": 9856980,
+      "sourceRef": "23",
+      "sourceStart": "Fontanile del Vallone",
+      "sourceEnd": "Capo La Piaia",
+      "authority": {
+        "ref": "23",
+        "status": "Verifica",
+        "start": "Fontana del Vallone",
+        "end": "Capo la Piaia",
+        "url": "https://www.parcosirentevelino.it/sentiero.php?id_iti=4405"
+      },
+      "match": "oneEndOnly"
+    },
+    {
+      "id": 17813366,
+      "sourceRef": "18B",
+      "sourceStart": "Piano di Canale",
+      "sourceEnd": "Neviera",
+      "authority": {
+        "ref": "18B",
+        "status": "Verifica",
+        "start": "Piano di Canale",
+        "end": "Neviera",
+        "url": "https://www.parcosirentevelino.it/sentiero.php?id_iti=4370"
+      },
+      "match": "bothEnds"
+    },
+    {
+      "id": 9864674,
+      "sourceRef": "6",
+      "sourceStart": "Fonte Canale",
+      "sourceEnd": "Monte Velino",
+      "authority": {
+        "ref": "6",
+        "status": "Chiuso",
+        "start": "Fonte Canale",
+        "end": "Monte Velino",
+        "url": "https://www.parcosirentevelino.it/sentiero.php?id_iti=4330"
+      },
+      "match": "bothEnds"
+    },
+    {
+      "id": 9870060,
+      "sourceRef": "11A",
+      "sourceStart": "Bivio Santa Iona",
+      "sourceEnd": "Serra di Celano",
+      "authority": {
+        "ref": "11A",
+        "status": "Verifica",
+        "start": "Bivio S.Iona",
+        "end": "Serra di Celano",
+        "url": "https://www.parcosirentevelino.it/sentiero.php?id_iti=4345"
+      },
+      "match": "oneEndOnly"
+    },
+    {
+      "id": 9865082,
+      "sourceRef": "R10",
+      "sourceStart": "La Cona",
+      "sourceEnd": "Monte Ocre",
+      "authority": {
+        "ref": "r10",
+        "status": "Verifica",
+        "start": "La Cona",
+        "end": "Monte Ocre",
+        "url": "https://www.parcosirentevelino.it/sentiero.php?id_iti=4389"
+      },
+      "match": "bothEnds"
+    },
+    {
+      "id": 9856990,
+      "sourceRef": "25",
+      "sourceStart": "Fontanile del Vallone",
+      "sourceEnd": "Monte Ventrino",
+      "authority": {
+        "ref": "25",
+        "status": "Verifica",
+        "start": "Fontana del Vallone",
+        "end": "Monte Ventrino",
+        "url": "https://www.parcosirentevelino.it/sentiero.php?id_iti=4380"
+      },
+      "match": "oneEndOnly"
+    },
+    {
+      "id": 9857790,
+      "sourceRef": "14B",
+      "sourceStart": "Prati del Sirente",
+      "sourceEnd": "Piana della Chia",
+      "authority": {
+        "ref": "14B",
+        "status": "Verifica",
+        "start": "Prati del Sirente",
+        "end": "Piana della Chia",
+        "url": "https://www.parcosirentevelino.it/sentiero.php?id_iti=4357"
+      },
+      "match": "bothEnds"
+    },
+    {
+      "id": 8066092,
+      "sourceRef": "7A",
+      "sourceStart": "Fonte Canale",
+      "sourceEnd": "Monte Cafornia",
+      "authority": {
+        "ref": "7A",
+        "status": "Verifica",
+        "start": "Costa Cafornia",
+        "end": "Monte Cafornia",
+        "url": "https://www.parcosirentevelino.it/sentiero.php?id_iti=4332"
+      },
+      "match": "oneEndOnly"
+    }
+  ]
+}

@@ -1,0 +1,1018 @@
+{
+  "proof": {
+    "stage": "local static build with real route data",
+    "publish": false,
+    "sourceCommit": "16babfe011afc3d17325be3cc4d8f59244b301aa",
+    "liveManifestSha256": "aed24cddaaae5b08ee42e8808729a6d25f58c3d692cb75f3933a9af1162cd7b3",
+    "draftReserveSha256": "9e53fb488c65f8af742cd4fd9e63a1847771eb27250513a16ec49db14df5acef",
+    "nativeManifestRestored": true,
+    "live": 20370,
+    "preview": 20730,
+    "netNew": 360,
+    "shortfall400": 40,
+    "shardsValidated": 85,
+    "shardTitleGeometryLoopMatches": 360,
+    "newInSitemap": 360,
+    "previouslyHeldAbsent": [
+      "osm-hiking-12459682"
+    ],
+    "added": [
+      "osm-hiking-19448732"
+    ]
+  },
+  "compare": {
+    "publicRowsCompared": 47,
+    "overlapTop": [
+      [
+        0,
+        0,
+        0,
+        "osm-hiking-19400454"
+      ]
+    ],
+    "lengthM": 5077,
+    "sourceVertexCount": 166
+  },
+  "newAlignment": {
+    "oldWay": 1421531935,
+    "from": 1862713777,
+    "to": 8174136956,
+    "oldLenM": 539,
+    "newLenM": 1147,
+    "oldAgainstJan30GPXPct35": 16.94,
+    "newAgainstJan30GPXPct35": 100,
+    "oldAgainstNewPct35": 17.41,
+    "newAgainstOldPct35": 6.79
+  },
+  "byId": {
+    "11295384": {
+      "proof": {
+        "osmId": 11295384,
+        "version": 11,
+        "timestamp": "2023-07-31T21:53:51Z",
+        "caiId": 5255,
+        "ref": "862",
+        "cutoff": null,
+        "vertexCount": 374,
+        "startNode": 3256954501,
+        "endNode": 4816563988,
+        "nativeLoop": false,
+        "exactEdgeMultiset": true,
+        "onlyOsmEdges": 0,
+        "onlyCaiEdges": 0,
+        "taggedBlockedWays": [],
+        "barriersUnqualified": [
+          9538497907
+        ],
+        "provesCurrentOpening": false
+      },
+      "coords": [
+        [
+          15.1383979,
+          37.7926388
+        ],
+        [
+          15.1719314,
+          37.7586874
+        ]
+      ],
+      "meters": 6922.6,
+      "wayDetails": [
+        [
+          825471324,
+          "tertiary",
+          "asphalt",
+          "Via Vena",
+          "2026-09-26T18:41:54Z"
+        ],
+        [
+          825439932,
+          "tertiary",
+          "asphalt",
+          "Via Vena",
+          "2026-09-26T18:41:54Z"
+        ],
+        [
+          825439549,
+          "path",
+          "ground",
+          null,
+          "2020-07-12T15:55:12Z"
+        ],
+        [
+          825475160,
+          "path",
+          "ground",
+          null,
+          "2020-07-12T19:40:07Z"
+        ],
+        [
+          344886434,
+          "track",
+          "pebblestone",
+          null,
+          "2020-07-12T19:40:07Z"
+        ],
+        [
+          825439547,
+          "path",
+          "gravel",
+          null,
+          "2023-07-31T21:53:51Z"
+        ],
+        [
+          1193642270,
+          "unclassified",
+          "ground",
+          "Via Ragaglia",
+          "2023-07-31T21:53:51Z"
+        ],
+        [
+          825439545,
+          "service",
+          "ground",
+          null,
+          "2023-07-31T21:53:51Z"
+        ],
+        [
+          825439540,
+          "path",
+          "ground",
+          null,
+          "2023-07-31T21:53:51Z"
+        ],
+        [
+          489423013,
+          "unclassified",
+          "asphalt",
+          "Via Saette",
+          "2020-07-12T15:55:12Z"
+        ],
+        [
+          825439536,
+          "tertiary",
+          "asphalt",
+          "Via Scorciavacca Montarsi",
+          "2026-09-26T18:41:54Z"
+        ],
+        [
+          825427859,
+          "path",
+          "ground",
+          null,
+          "2020-07-12T15:13:31Z"
+        ],
+        [
+          825427858,
+          "path",
+          "ground",
+          null,
+          "2020-07-12T15:13:31Z"
+        ],
+        [
+          825427857,
+          "path",
+          "ground",
+          null,
+          "2020-07-12T15:13:31Z"
+        ],
+        [
+          825474067,
+          "unclassified",
+          "asphalt",
+          "Via Rinazzo",
+          "2020-07-12T19:31:24Z"
+        ],
+        [
+          825474066,
+          "unclassified",
+          "unpaved",
+          "Via Rinazzo",
+          "2020-07-12T19:31:24Z"
+        ],
+        [
+          489422936,
+          "unclassified",
+          "asphalt",
+          "Via Rinazzo",
+          "2020-07-12T19:31:24Z"
+        ],
+        [
+          986711125,
+          "residential",
+          null,
+          "Via Etnea",
+          "2021-09-24T15:57:44Z"
+        ],
+        [
+          986711120,
+          "path",
+          null,
+          null,
+          "2021-09-24T15:57:44Z"
+        ],
+        [
+          489422887,
+          "residential",
+          null,
+          "Via Balzo",
+          "2021-09-24T15:57:44Z"
+        ],
+        [
+          1193642271,
+          "pedestrian",
+          null,
+          "Via Timpa",
+          "2023-07-31T21:53:51Z"
+        ],
+        [
+          986711119,
+          "path",
+          null,
+          null,
+          "2023-07-31T21:53:51Z"
+        ],
+        [
+          516416651,
+          "residential",
+          "asphalt",
+          "Via Fontanella",
+          "2023-07-31T21:53:51Z"
+        ],
+        [
+          516416649,
+          "residential",
+          "paved",
+          "Via San Domenico",
+          "2021-09-24T15:57:44Z"
+        ],
+        [
+          516416648,
+          "residential",
+          "paved",
+          "Via San Domenico",
+          "2017-08-17T15:07:00Z"
+        ],
+        [
+          489423003,
+          "residential",
+          "paved",
+          "Via San Domenico",
+          "2020-07-12T16:51:05Z"
+        ],
+        [
+          986711124,
+          "residential",
+          null,
+          "Via Etnea",
+          "2021-09-24T15:57:44Z"
+        ],
+        [
+          674636930,
+          "residential",
+          null,
+          "Via Etnea",
+          "2020-07-12T15:13:31Z"
+        ],
+        [
+          674634885,
+          "residential",
+          null,
+          "Via Etnea",
+          "2019-03-05T11:48:09Z"
+        ],
+        [
+          245651095,
+          "residential",
+          null,
+          "Via Etnea",
+          "2019-03-05T11:36:22Z"
+        ],
+        [
+          986711123,
+          "tertiary",
+          "asphalt",
+          "Via Etnea",
+          "2026-09-26T18:41:54Z"
+        ],
+        [
+          518063421,
+          "pedestrian",
+          null,
+          "Via Benedetta",
+          "2017-08-23T18:22:54Z"
+        ],
+        [
+          489423000,
+          "pedestrian",
+          null,
+          "Via Benedetta",
+          "2023-08-02T16:51:47Z"
+        ],
+        [
+          489422999,
+          "steps",
+          "sett",
+          null,
+          "2024-08-31T18:31:25Z"
+        ],
+        [
+          986711121,
+          "tertiary",
+          "asphalt",
+          "Via Piedimonte",
+          "2024-08-31T18:30:32Z"
+        ],
+        [
+          489422890,
+          "tertiary",
+          "asphalt",
+          "Via Etnea",
+          "2026-09-26T18:41:54Z"
+        ],
+        [
+          489422996,
+          "residential",
+          null,
+          "Via Circumetnea",
+          "2024-05-30T10:54:11Z"
+        ]
+      ],
+      "wayDistM": [
+        [
+          825471324,
+          [
+            0,
+            78
+          ]
+        ],
+        [
+          825439932,
+          [
+            78,
+            287
+          ]
+        ],
+        [
+          825439549,
+          [
+            287,
+            909
+          ]
+        ],
+        [
+          825475160,
+          [
+            909,
+            929
+          ]
+        ],
+        [
+          344886434,
+          [
+            929,
+            1281
+          ]
+        ],
+        [
+          825439547,
+          [
+            1281,
+            2119
+          ]
+        ],
+        [
+          1193642270,
+          [
+            2119,
+            2203
+          ]
+        ],
+        [
+          825439545,
+          [
+            2203,
+            2389
+          ]
+        ],
+        [
+          825439540,
+          [
+            2389,
+            3508
+          ]
+        ],
+        [
+          489423013,
+          [
+            3508,
+            4034
+          ]
+        ],
+        [
+          825439536,
+          [
+            4034,
+            4056
+          ]
+        ],
+        [
+          825427859,
+          [
+            4056,
+            4368
+          ]
+        ],
+        [
+          825427858,
+          [
+            4368,
+            4370
+          ]
+        ],
+        [
+          825427857,
+          [
+            4370,
+            4595
+          ]
+        ],
+        [
+          825474067,
+          [
+            4595,
+            4688
+          ]
+        ],
+        [
+          825474066,
+          [
+            4688,
+            5005
+          ]
+        ],
+        [
+          489422936,
+          [
+            5005,
+            5689
+          ]
+        ],
+        [
+          986711125,
+          [
+            5689,
+            5714
+          ]
+        ],
+        [
+          986711120,
+          [
+            5714,
+            5732
+          ]
+        ],
+        [
+          489422887,
+          [
+            5732,
+            5765
+          ]
+        ],
+        [
+          1193642271,
+          [
+            5765,
+            5789
+          ]
+        ],
+        [
+          986711119,
+          [
+            5789,
+            5851
+          ]
+        ],
+        [
+          516416651,
+          [
+            5851,
+            6016
+          ]
+        ],
+        [
+          516416649,
+          [
+            6016,
+            6075
+          ]
+        ],
+        [
+          516416648,
+          [
+            6075,
+            6080
+          ]
+        ],
+        [
+          489423003,
+          [
+            6080,
+            6247
+          ]
+        ],
+        [
+          986711124,
+          [
+            6247,
+            6261
+          ]
+        ],
+        [
+          674636930,
+          [
+            6261,
+            6333
+          ]
+        ],
+        [
+          674634885,
+          [
+            6333,
+            6341
+          ]
+        ],
+        [
+          245651095,
+          [
+            6341,
+            6451
+          ]
+        ],
+        [
+          986711123,
+          [
+            6451,
+            6475
+          ]
+        ],
+        [
+          518063421,
+          [
+            6475,
+            6512
+          ]
+        ],
+        [
+          489423000,
+          [
+            6512,
+            6602
+          ]
+        ],
+        [
+          489422999,
+          [
+            6602,
+            6614
+          ]
+        ],
+        [
+          986711121,
+          [
+            6614,
+            6622
+          ]
+        ],
+        [
+          489422890,
+          [
+            6622,
+            6817
+          ]
+        ],
+        [
+          489422996,
+          [
+            6817,
+            6923
+          ]
+        ]
+      ]
+    },
+    "12480052": {
+      "proof": {
+        "osmId": 12480052,
+        "version": 4,
+        "timestamp": "2023-05-03T16:06:48Z",
+        "caiId": 15937,
+        "ref": "182A",
+        "cutoff": null,
+        "vertexCount": 466,
+        "startNode": 3253945953,
+        "endNode": 5394712856,
+        "nativeLoop": false,
+        "exactEdgeMultiset": true,
+        "onlyOsmEdges": 0,
+        "onlyCaiEdges": 0,
+        "taggedBlockedWays": [],
+        "barriersUnqualified": [],
+        "provesCurrentOpening": false
+      },
+      "coords": [
+        [
+          15.2529555,
+          37.9185693
+        ],
+        [
+          15.2628805,
+          37.9273469
+        ]
+      ],
+      "meters": 6130,
+      "wayDetails": [
+        [
+          232746543,
+          "track",
+          "ground",
+          null,
+          "2021-03-18T22:27:22Z"
+        ],
+        [
+          921095096,
+          "tertiary",
+          "asphalt",
+          "Strada Provinciale 12 di Roccafiorita",
+          "2021-03-22T23:03:05Z"
+        ],
+        [
+          114513888,
+          "tertiary",
+          "asphalt",
+          "Strada Provinciale 12 di Roccafiorita",
+          "2026-09-26T18:41:54Z"
+        ],
+        [
+          520497026,
+          "tertiary",
+          "asphalt",
+          "Strada Provinciale 12 di Roccafiorita",
+          "2026-09-26T18:41:54Z"
+        ],
+        [
+          921095098,
+          "tertiary",
+          "asphalt",
+          "Via Francesco Bonanno",
+          "2026-09-26T18:41:54Z"
+        ],
+        [
+          520496957,
+          "residential",
+          "asphalt",
+          "Via Ingegnere Gioacchino Chillemi",
+          "2026-04-14T12:07:27Z"
+        ],
+        [
+          114513879,
+          "residential",
+          "asphalt",
+          "Via Monte Kalfa",
+          "2026-04-14T09:29:57Z"
+        ],
+        [
+          921095099,
+          "unclassified",
+          "asphalt",
+          null,
+          "2026-04-14T09:29:57Z"
+        ],
+        [
+          114513874,
+          "unclassified",
+          null,
+          null,
+          "2011-05-23T08:46:59Z"
+        ],
+        [
+          114513925,
+          "track",
+          null,
+          null,
+          "2018-02-07T02:02:48Z"
+        ],
+        [
+          559288588,
+          "service",
+          "paved",
+          null,
+          "2025-08-30T06:11:39Z"
+        ]
+      ],
+      "wayDistM": [
+        [
+          232746543,
+          [
+            0,
+            3111
+          ]
+        ],
+        [
+          921095096,
+          [
+            3111,
+            3577
+          ]
+        ],
+        [
+          114513888,
+          [
+            3577,
+            3601
+          ]
+        ],
+        [
+          520497026,
+          [
+            3601,
+            3991
+          ]
+        ],
+        [
+          921095098,
+          [
+            3991,
+            4037
+          ]
+        ],
+        [
+          520496957,
+          [
+            4037,
+            4222
+          ]
+        ],
+        [
+          114513879,
+          [
+            4222,
+            4334
+          ]
+        ],
+        [
+          921095099,
+          [
+            4334,
+            4885
+          ]
+        ],
+        [
+          114513874,
+          [
+            4885,
+            5313
+          ]
+        ],
+        [
+          114513925,
+          [
+            5313,
+            6060
+          ]
+        ],
+        [
+          559288588,
+          [
+            6060,
+            6130
+          ]
+        ]
+      ]
+    },
+    "12767017": {
+      "proof": {
+        "osmId": 12767017,
+        "version": 2,
+        "timestamp": "2021-06-09T15:09:59Z",
+        "caiId": 21411,
+        "ref": "664F",
+        "cutoff": null,
+        "vertexCount": 39,
+        "startNode": 8775743725,
+        "endNode": 8775682030,
+        "nativeLoop": false,
+        "exactEdgeMultiset": true,
+        "onlyOsmEdges": 0,
+        "onlyCaiEdges": 0,
+        "taggedBlockedWays": [],
+        "barriersUnqualified": [],
+        "provesCurrentOpening": false
+      },
+      "coords": [
+        [
+          15.8592716,
+          39.9643365
+        ],
+        [
+          15.8689091,
+          39.9606693
+        ]
+      ],
+      "meters": 1596.3,
+      "wayDetails": [
+        [
+          952703736,
+          "path",
+          null,
+          null,
+          "2021-06-09T15:09:59Z"
+        ],
+        [
+          948068867,
+          "path",
+          null,
+          null,
+          "2021-06-09T15:09:59Z"
+        ],
+        [
+          948062073,
+          "track",
+          null,
+          null,
+          "2021-05-28T08:01:44Z"
+        ]
+      ],
+      "wayDistM": [
+        [
+          952703736,
+          [
+            0,
+            717
+          ]
+        ],
+        [
+          948068867,
+          [
+            717,
+            1513
+          ]
+        ],
+        [
+          948062073,
+          [
+            1513,
+            1596
+          ]
+        ]
+      ]
+    },
+    "19448732": {
+      "proof": {
+        "osmId": 19448732,
+        "version": 7,
+        "timestamp": "2026-02-04T17:15:08Z",
+        "caiId": 28690,
+        "ref": "131",
+        "cutoff": null,
+        "vertexCount": 166,
+        "startNode": 13580671212,
+        "endNode": 1862713777,
+        "nativeLoop": false,
+        "exactEdgeMultiset": true,
+        "onlyOsmEdges": 0,
+        "onlyCaiEdges": 0,
+        "taggedBlockedWays": [],
+        "barriersUnqualified": [],
+        "provesCurrentOpening": false
+      },
+      "coords": [
+        [
+          8.6936609,
+          39.3821577
+        ],
+        [
+          8.679667,
+          39.3912319
+        ]
+      ],
+      "meters": 5077.3,
+      "wayDetails": [
+        [
+          257153564,
+          "track",
+          null,
+          null,
+          "2026-03-02T21:04:05Z"
+        ],
+        [
+          1421541713,
+          "track",
+          null,
+          null,
+          "2025-08-11T13:27:43Z"
+        ],
+        [
+          458110482,
+          "path",
+          null,
+          null,
+          "2026-04-06T14:15:45Z"
+        ],
+        [
+          1421533102,
+          "unclassified",
+          "asphalt",
+          null,
+          "2026-03-02T21:04:05Z"
+        ],
+        [
+          1421532371,
+          "path",
+          null,
+          null,
+          "2026-03-02T21:04:05Z"
+        ],
+        [
+          399165318,
+          "path",
+          null,
+          null,
+          "2026-03-02T21:04:05Z"
+        ],
+        [
+          878671472,
+          "path",
+          null,
+          null,
+          "2026-03-02T21:04:05Z"
+        ]
+      ],
+      "wayDistM": [
+        [
+          257153564,
+          [
+            0,
+            1244
+          ]
+        ],
+        [
+          1421541713,
+          [
+            1244,
+            1569
+          ]
+        ],
+        [
+          458110482,
+          [
+            1569,
+            3163
+          ]
+        ],
+        [
+          1421533102,
+          [
+            3163,
+            3686
+          ]
+        ],
+        [
+          1421532371,
+          [
+            3686,
+            3931
+          ]
+        ],
+        [
+          399165318,
+          [
+            3931,
+            4729
+          ]
+        ],
+        [
+          878671472,
+          [
+            4729,
+            5077
+          ]
+        ]
+      ]
+    }
+  },
+  "sha256": {
+    "D131.gpx": "c49c6123b6b84a1852caf10abfde327e38de463210f10a05e86314a8f9f2a8f0",
+    "D131-history.json": "dbc59f10718eb37ca263988e9d99deb1f3f39201d24b9556c3b678c46bd042ae",
+    "D131-old-start.json": "72d66e036c95b2b312ba873299cd3265f8307c7dc39a760054a8a25f5ddcdbc6",
+    "D131-edit.json": "ae0e27be61e577eab79e12bdf9643b52308e4a0aba2ef4e36ccf640b7c395904",
+    "d131-startmap.json": "2a4dbe9ac99fa46dcbbaa042645902be7e08a86c02b143acd0ef6582fc282bf4",
+    "19448732.osm": "71dd20e28c6c5bd2875f40920a9ef093b6e34fe58173db1400a172ec580520ec",
+    "19448732.cai": "9a0c69154d73895545d070be71f44daed36e2cbc9d81e7aee516276cdd60a184",
+    "matzanni.pdf": "b82a177013a2e94955c6e6e7acfbfca8641416cbb53088f7d1fde831606b15bb",
+    "near.json": "2e7510fc049c5010a979ba4c7304504b5bcaec6a49837de93f5b8c9ea52e6023",
+    "gate862.json": "7ce7a8ec08e46abf80c3f911e49ad335b44d1c5d2285b7ddbe712c4c95e489c6",
+    "settore6.pdf": "30ae5f7e76d596e85f73bca120d90b754c2db387532b58b4c3d41c83d4f3e408"
+  },
+  "reserveFile": "CAI_BULK_004_RESERVES_STAGED_20261209_0826.json.gz",
+  "supersedesFile": "CAI_BULK_004_RESERVES_STAGED_20261209_0753.json.gz"
+}

@@ -1,0 +1,192 @@
+{
+  "proof": {
+    "stage": "local static build with real route data",
+    "publish": false,
+    "sourceCommit": "16babfe011afc3d17325be3cc4d8f59244b301aa",
+    "liveManifestSha256": "aed24cddaaae5b08ee42e8808729a6d25f58c3d692cb75f3933a9af1162cd7b3",
+    "draftReserveSha256": "55e44b822ee3e68a11fffa4afa281bb2c2ec74c5f6f1c27272afcca651349c02",
+    "nativeManifestRestored": true,
+    "live": 20370,
+    "preview": 20729,
+    "netNew": 359,
+    "shortfall400": 41,
+    "shardsValidated": 85,
+    "shardTitleGeometryLoopMatches": 359,
+    "newInSitemap": 359,
+    "previouslyHeldAbsent": [
+      "osm-hiking-12459682"
+    ],
+    "added": [
+      "osm-hiking-8368334",
+      "osm-hiking-14973980"
+    ]
+  },
+  "compare": {
+    "osm-hiking-8368334": {
+      "startNode": 5678202502,
+      "endNode": 253024544,
+      "sourceVertexCount": 387,
+      "lengthM": 8120,
+      "publicRowsCompared": 559,
+      "overlaps": [
+        [
+          4.721,
+          4.759,
+          4.721,
+          "osm-hiking-8368292"
+        ],
+        [
+          0.369,
+          0.369,
+          2.212,
+          "osm-hiking-8368335"
+        ]
+      ]
+    },
+    "osm-hiking-14973980": {
+      "startNode": 2407617755,
+      "endNode": 10240364522,
+      "sourceVertexCount": 752,
+      "lengthM": 11973,
+      "publicRowsCompared": 559,
+      "overlaps": []
+    }
+  },
+  "archived688": {
+    "osmId": 8368334,
+    "version": 4,
+    "timestamp": "2021-12-06T09:08:37Z",
+    "caiId": 20999,
+    "ref": "688",
+    "cutoff": "2025-10-27T12:00:00+00:00",
+    "vertexCount": 387,
+    "startNode": 5678202502,
+    "endNode": 253024544,
+    "nativeLoop": false,
+    "exactEdgeMultiset": true,
+    "onlyOsmEdges": 0,
+    "onlyCaiEdges": 0,
+    "taggedBlockedWays": [],
+    "barriersUnqualified": [],
+    "provesCurrentOpening": false,
+    "sourceSha256": [
+      "9d40c3850431a2cae3883097be1dbb6c3b0706c62165721d4fb49cefb174a52d",
+      "f098a5dd19531ce7168a79d591bf7ee580891c01e2cd6ca5e970b60a34fd5133"
+    ]
+  },
+  "current435": {
+    "osmId": 14973980,
+    "version": 3,
+    "timestamp": "2023-01-23T13:52:55Z",
+    "caiId": 1361,
+    "ref": "435",
+    "cutoff": null,
+    "vertexCount": 752,
+    "startNode": 2407617755,
+    "endNode": 10240364522,
+    "nativeLoop": false,
+    "exactEdgeMultiset": true,
+    "onlyOsmEdges": 0,
+    "onlyCaiEdges": 0,
+    "taggedBlockedWays": [],
+    "barriersUnqualified": [],
+    "provesCurrentOpening": false,
+    "sourceSha256": [
+      "6f66e2ebd41eb7a7e734b607e9fa5113bf7b0413a2b73e9c201ee6d75a6b7d4e",
+      "52789899e95b944e3c1389a4e761f8ea7b82afba681a67947e6ad6fbcd222511"
+    ]
+  },
+  "current688": {
+    "osmId": 8368334,
+    "version": 5,
+    "timestamp": "2025-11-23T09:23:01Z",
+    "caiId": 20999,
+    "ref": "688",
+    "cutoff": null,
+    "vertexCount": 391,
+    "startNode": 5678202502,
+    "endNode": 253024544,
+    "nativeLoop": false,
+    "exactEdgeMultiset": false,
+    "onlyOsmEdges": 14,
+    "onlyCaiEdges": 10,
+    "taggedBlockedWays": [],
+    "barriersUnqualified": [],
+    "provesCurrentOpening": false,
+    "sourceSha256": [
+      "b031969da1624c65a6f43644090bc8982a2d14bc739e1249ef59397a88e3617b",
+      "f098a5dd19531ce7168a79d591bf7ee580891c01e2cd6ca5e970b60a34fd5133"
+    ]
+  },
+  "remainingLiguria": {
+    "7781174": {
+      "osmId": 7781174,
+      "version": 13,
+      "timestamp": "2025-02-25T17:28:36Z",
+      "caiId": 9568,
+      "ref": "114",
+      "cutoff": null,
+      "vertexCount": 681,
+      "startNode": 8423724316,
+      "endNode": 913538523,
+      "nativeLoop": false,
+      "exactEdgeMultiset": false,
+      "onlyOsmEdges": 6,
+      "onlyCaiEdges": 5,
+      "taggedBlockedWays": [],
+      "barriersUnqualified": [],
+      "provesCurrentOpening": false,
+      "sourceSha256": [
+        "e0b25f17b8cbd19e7fcb0cb4b0a3192b3128bbd6fa28d4b9abb2b48d9d0c376e",
+        "0776e8995a8468786fbd673ee3c4186acfba4641ee9a26775e945b564140f2d0"
+      ]
+    },
+    "7781326": {
+      "osmId": 7781326,
+      "version": 37,
+      "timestamp": "2026-01-28T09:03:22Z",
+      "caiId": 24,
+      "ref": "116",
+      "cutoff": null,
+      "vertexCount": 2549,
+      "startNode": 331622279,
+      "endNode": 384830240,
+      "nativeLoop": false,
+      "exactEdgeMultiset": false,
+      "onlyOsmEdges": 123,
+      "onlyCaiEdges": 116,
+      "taggedBlockedWays": [],
+      "barriersUnqualified": [],
+      "provesCurrentOpening": false,
+      "sourceSha256": [
+        "53bed8be148a24c94490636126391cca6b3a15e6c73a3ca3bd2071ad302ab0fd",
+        "eefe6392cd22263c7b7b9ba677f2c4b8d6a8d17abdceede620f65d49a236c4b8"
+      ]
+    },
+    "15961220": {
+      "osmId": 15961220,
+      "version": 11,
+      "timestamp": "2026-03-14T10:22:35Z",
+      "caiId": 4502,
+      "ref": "221",
+      "cutoff": null,
+      "vertexCount": 1165,
+      "startNode": 4454667684,
+      "endNode": 4454667684,
+      "nativeLoop": true,
+      "exactEdgeMultiset": false,
+      "onlyOsmEdges": 126,
+      "onlyCaiEdges": 85,
+      "taggedBlockedWays": [],
+      "barriersUnqualified": [],
+      "provesCurrentOpening": false,
+      "sourceSha256": [
+        "cf092a27c6ccdcddc2e213510986ece7f3b5770c82c44e001e360f4fe531987b",
+        "b9526acabc66e970ff3b7b4bf56a41c5dbedbb1f8f75d52c072127b8354b63e4"
+      ]
+    }
+  },
+  "helperTests": 6,
+  "reserveFile": "CAI_BULK_004_RESERVES_STAGED_20261209_0753.json.gz",
+  "supersedesFile": "CAI_BULK_004_RESERVES_STAGED_20261209_0727.json.gz"
+}

@@ -1,0 +1,859 @@
+{
+  "liveCount": 20370,
+  "liveSHA": "aed24cddaaae5b08ee42e8808729a6d25f58c3d692cb75f3933a9af1162cd7b3",
+  "shards": [
+    "routes-tiles/it_37_15_900.json",
+    "routes-tiles/it_42_10_000.json",
+    "routes-tiles/it_42_10_001.json",
+    "routes-tiles/it_42_12_850.json",
+    "routes-tiles/it_42_12_900.json",
+    "routes-tiles/it_42_12_901.json",
+    "routes-tiles/it_42_12_902.json",
+    "routes-tiles/it_42_12_903.json",
+    "routes-tiles/it_42_13_850.json",
+    "routes-tiles/it_42_13_900.json",
+    "routes-tiles/it_42_13_901.json",
+    "routes-tiles/it_42_13_902.json",
+    "routes-tiles/it_43_7_900.json"
+  ],
+  "routesCompared": 741,
+  "routes": {
+    "2463539": {
+      "osmId": 2463539,
+      "caiId": 4029,
+      "ref": "249",
+      "region": 9,
+      "caigrade": "E",
+      "sda": 4,
+      "reported": {
+        "distanceKm": 1,
+        "forwardMinutes": 30,
+        "backwardMinutes": 30,
+        "gainM": 86,
+        "lossM": 41,
+        "startAltitudeM": 7,
+        "finishAltitudeM": 52
+      },
+      "labels": [
+        "Scaglieri",
+        "Viticcio"
+      ],
+      "osmTags": {
+        "cai_scale": "E",
+        "from": "Scaglieri",
+        "network": "lwn",
+        "operator": "Cai Elba PNAT",
+        "osmc:symbol": "red:red:white_stripe:249:black",
+        "ref": "249",
+        "ref:REI": "LLII2490",
+        "roundtrip": "no",
+        "route": "hiking",
+        "rwn:name": "Rete Escursionistica Toscana (RET)",
+        "source": "survey:CAI",
+        "source:ref": "9126023",
+        "survey:date": "2022-12-22",
+        "to": "Viticcio",
+        "type": "route",
+        "website": "https://www.caielba.it/percorsi/"
+      },
+      "version": 20,
+      "osmSHA": "a1b84a35e0dfc78253028382c9deaad7419bf67eee7dce1bba2d8c4219d78a04",
+      "ends": [
+        1470613958,
+        504710057
+      ],
+      "endCoords": [
+        [
+          10.269141,
+          42.809293
+        ],
+        [
+          10.2744272,
+          42.8157181
+        ]
+      ],
+      "vertexCount": 58,
+      "lengthM": 1055,
+      "box": [
+        10.269141,
+        42.809293,
+        10.2746934,
+        42.8162269
+      ],
+      "edgesExact": true,
+      "blocked": [],
+      "barriers": [],
+      "memberWayNames": {},
+      "live": true,
+      "overlaps": [
+        [
+          "osm-hiking-2463539",
+          "Sentiero 249",
+          100,
+          100
+        ]
+      ],
+      "decision": "exclude",
+      "reason": "Exact ID and geometry already public; preserve latest existing entry. Eligible for a separate title cleanup only."
+    },
+    "7560640": {
+      "osmId": 7560640,
+      "caiId": 21098,
+      "ref": "374A",
+      "region": 26,
+      "caigrade": "E",
+      "sda": 4,
+      "reported": {
+        "distanceKm": 1.6,
+        "forwardMinutes": 60,
+        "backwardMinutes": 30,
+        "gainM": 225,
+        "lossM": 7,
+        "startAltitudeM": 646,
+        "finishAltitudeM": 864
+      },
+      "labels": [
+        null,
+        null
+      ],
+      "osmTags": {
+        "ascent": "215",
+        "cai_scale": "E",
+        "descent": "0",
+        "description:it": "Rasiglia - Morro",
+        "distance": "1.6",
+        "network": "lwn",
+        "note:project_page": "https://wiki.openstreetmap.org/wiki/Umbria/Sentieri",
+        "operator": "CAI Foligno",
+        "osmc:symbol": "red:red:white_stripe:374A:black",
+        "ref": "374A",
+        "ref:REI": "NPGB374A",
+        "route": "hiking",
+        "source": "survey:CAI",
+        "source:ref": "9230004",
+        "symbol": "red and white stripes",
+        "type": "route"
+      },
+      "version": 4,
+      "osmSHA": "95bfc467c3fc0b279e81fc6d74d2b466365267c424d146119af57f9a6ea7c7bb",
+      "ends": [
+        1204777843,
+        5094257424
+      ],
+      "endCoords": [
+        [
+          12.8490668,
+          42.9498689
+        ],
+        [
+          12.8616288,
+          42.9555112
+        ]
+      ],
+      "vertexCount": 87,
+      "lengthM": 1588,
+      "box": [
+        12.8490668,
+        42.9497773,
+        12.862017,
+        42.9555112
+      ],
+      "edgesExact": true,
+      "blocked": [],
+      "barriers": [],
+      "memberWayNames": {},
+      "live": false,
+      "overlaps": [],
+      "decision": "stage",
+      "documentarySources": [
+        "https://caifoligno.it/wp-content/uploads/2020/09/Adotta_un_sentiero-Elenco_Sentieri.pdf#page=1",
+        "https://www.comune.foligno.pg.it/wp-content/uploads/2023/04/CARTA-Umbria-Marche_08_low.pdf#page=1"
+      ],
+      "identification": "CAI exact geometry and two mapped road junctions; no current opening asserted."
+    },
+    "7781813": {
+      "osmId": 7781813,
+      "caiId": 25,
+      "ref": "102",
+      "region": 18,
+      "caigrade": "E",
+      "sda": 3,
+      "reported": {
+        "distanceKm": 18.3,
+        "forwardMinutes": 405,
+        "backwardMinutes": 405,
+        "gainM": 1440,
+        "lossM": 1439,
+        "startAltitudeM": 127,
+        "finishAltitudeM": 128
+      },
+      "labels": [
+        null,
+        null
+      ],
+      "osmTags": {
+        "ascent": "1250",
+        "cai_scale": "E",
+        "descent": "1210",
+        "distance": "19.13",
+        "duration:backward": "7:00",
+        "duration:forward": "7:00",
+        "name": "AM0 - ALPI MARE 0",
+        "network": "lwn",
+        "note": "relation mantained by AlfredoSP (CAI-SP)",
+        "note:it": "relazione mantenuta da AlfredoSP (CAI-SP)",
+        "note:project_page": "http://wiki.openstreetmap.org/wiki/Liguria/Sentieri",
+        "operator": "Provincia di Imperia",
+        "ref": "102",
+        "ref:REI": "GIMA1020",
+        "reg_ref": "GIMA10202PE",
+        "route": "hiking",
+        "source": "survey:CAI",
+        "symbol": "white red flag",
+        "symbol:it": "segnavia bianco e rosso",
+        "type": "route",
+        "website": "https://www.cailaspezia.it/"
+      },
+      "version": 26,
+      "osmSHA": "8b16f6a70f4d543e8c06ad95e7f338daa9be624bd533aa1427e28ff6fade28a1",
+      "ends": [
+        2376726388,
+        1690932155
+      ],
+      "endCoords": [
+        [
+          7.5346535,
+          43.8790368
+        ],
+        [
+          7.5398135,
+          43.7864269
+        ]
+      ],
+      "vertexCount": 2220,
+      "lengthM": 18980,
+      "box": [
+        7.5015303,
+        43.7862332,
+        7.5398392,
+        43.8801897
+      ],
+      "edgesExact": true,
+      "blocked": [],
+      "barriers": [],
+      "memberWayNames": {
+        "30104068": "Piazza Biancheri",
+        "30104292": "Via Torre",
+        "84632460": "Ponte Roncone",
+        "156853988": "Via Parenta",
+        "200591433": "Via Torre",
+        "200591445": "Via Torre",
+        "502557821": "Via Woronoff",
+        "502587082": "Via Case Gina",
+        "502846052": "Via San Michele",
+        "502846054": "Via San Michele",
+        "502846055": "Via San Michele",
+        "502846056": "Via San Michele",
+        "544556287": "Via Woronoff",
+        "636881467": "Viale Rimembranza",
+        "636881470": "Via Torre",
+        "636954094": "Piazza Vittorio Veneto",
+        "690487830": "Via Woronoff",
+        "690487831": "Via Woronoff",
+        "1051568465": "Via San Michele",
+        "1224433165": "Via Parenta",
+        "1224433169": "Piazza Biancheri",
+        "1363664589": "Via San Michele",
+        "1363664590": "Via San Michele",
+        "1412254358": "Via Parenta"
+      },
+      "live": false,
+      "overlaps": [],
+      "decision": "stage",
+      "documentarySources": [
+        "https://www.regione.liguria.it/components/com_publiccompetitions/includes/download.php?id=44683%3Aall-dgr-224-marzo-2019.pdf#page=15",
+        "https://www.alpmed.it/MT2_REL/2_Manutenzione%20REL_IM_CSS.htm"
+      ],
+      "identification": "CAI exact geometry and two mapped road junctions; no current opening asserted."
+    },
+    "7854147": {
+      "osmId": 7854147,
+      "caiId": 4039,
+      "ref": "203",
+      "region": 9,
+      "caigrade": "E",
+      "sda": 4,
+      "reported": {
+        "distanceKm": 2,
+        "forwardMinutes": 45,
+        "backwardMinutes": 45,
+        "gainM": 136,
+        "lossM": 60,
+        "startAltitudeM": 225,
+        "finishAltitudeM": 301
+      },
+      "labels": [
+        null,
+        null
+      ],
+      "osmTags": {
+        "cai_scale": "E",
+        "network": "lwn",
+        "operator": "Cai Elba PNAT",
+        "osmc:symbol": "red:red:white_stripe:203:black",
+        "ref": "203",
+        "ref:REI": "LLII2030",
+        "roundtrip": "no",
+        "route": "hiking",
+        "rwn:name": "Rete Escursionistica Toscana (RET)",
+        "source": "survey:CAI",
+        "source:ref": "9126023",
+        "survey:date": "2022-12-29",
+        "type": "route",
+        "website": "https://www.caielba.it/percorsi/"
+      },
+      "version": 24,
+      "osmSHA": "6122008094c309453c2f46699030affa3dd491e65f544722169501b92fd3c9c2",
+      "ends": [
+        498755052,
+        4210477215
+      ],
+      "endCoords": [
+        [
+          10.4017404,
+          42.8257698
+        ],
+        [
+          10.4150446,
+          42.8266211
+        ]
+      ],
+      "vertexCount": 150,
+      "lengthM": 2023,
+      "box": [
+        10.4017137,
+        42.8233014,
+        10.4150446,
+        42.8278652
+      ],
+      "edgesExact": true,
+      "blocked": [],
+      "barriers": [],
+      "memberWayNames": {},
+      "live": true,
+      "overlaps": [
+        [
+          "osm-hiking-7854147",
+          "Sentiero 203",
+          100,
+          100
+        ]
+      ],
+      "decision": "exclude",
+      "reason": "Exact ID and geometry already public; preserve latest existing entry. Eligible for a separate title cleanup only."
+    },
+    "8213213": {
+      "osmId": 8213213,
+      "caiId": 22249,
+      "ref": "225",
+      "region": 9,
+      "caigrade": "E",
+      "sda": 4,
+      "reported": {
+        "distanceKm": 1.4,
+        "forwardMinutes": 45,
+        "backwardMinutes": 30,
+        "gainM": 201,
+        "lossM": 13,
+        "startAltitudeM": 56,
+        "finishAltitudeM": 243
+      },
+      "labels": [
+        null,
+        null
+      ],
+      "osmTags": {
+        "cai_scale": "E",
+        "network": "lwn",
+        "operator": "Cai Elba Comune di Porto Azzurro",
+        "osmc:symbol": "red:red:white_stripe:225:black",
+        "ref": "225",
+        "ref:REI": "LLII2250",
+        "roundtrip": "no",
+        "route": "hiking",
+        "rwn:name": "Rete Escursionistica Toscana (RET)",
+        "source": "survey:CAI",
+        "source:ref": "9126023",
+        "survey:date": "2023-01-02",
+        "type": "route",
+        "website": "https://www.caielba.it/percorsi/225/"
+      },
+      "version": 12,
+      "osmSHA": "0a85bee81e95ad01633215f3c85c61e746d495919bcd57a423b27dc3f426e6ce",
+      "ends": [
+        3056191105,
+        3056191097
+      ],
+      "endCoords": [
+        [
+          10.3975173,
+          42.7799283
+        ],
+        [
+          10.3912352,
+          42.7782663
+        ]
+      ],
+      "vertexCount": 91,
+      "lengthM": 1441,
+      "box": [
+        10.3901623,
+        42.7782663,
+        10.3975173,
+        42.780483
+      ],
+      "edgesExact": true,
+      "blocked": [],
+      "barriers": [],
+      "memberWayNames": {},
+      "live": true,
+      "overlaps": [
+        [
+          "osm-hiking-8213213",
+          "Sentiero 225",
+          100,
+          100
+        ]
+      ],
+      "decision": "exclude",
+      "reason": "Exact ID and geometry already public; preserve latest existing entry. Eligible for a separate title cleanup only."
+    },
+    "10410499": {
+      "osmId": 10410499,
+      "caiId": 3916,
+      "ref": "261",
+      "region": 9,
+      "caigrade": "T",
+      "sda": 4,
+      "reported": {
+        "distanceKm": 3.4,
+        "forwardMinutes": 45,
+        "backwardMinutes": 75,
+        "gainM": 41,
+        "lossM": 284,
+        "startAltitudeM": 283,
+        "finishAltitudeM": 41
+      },
+      "labels": [
+        null,
+        null
+      ],
+      "osmTags": {
+        "cai_scale": "T",
+        "network": "lwn",
+        "operator": "Cai Elba Proloco Lacona",
+        "osmc:symbol": "red:red:white_stripe:261:black",
+        "ref": "261",
+        "ref:REI": "LLII2610",
+        "roundtrip": "no",
+        "route": "hiking",
+        "source": "survey:CAI",
+        "survey:date": "2023-01-02",
+        "type": "route",
+        "website": "https://www.caielba.it/percorsi/"
+      },
+      "version": 10,
+      "osmSHA": "22d26617bdc1bdb45386cebc63bb75b46ead364ff379c8d7ae5db4241054824f",
+      "ends": [
+        249465329,
+        300654968
+      ],
+      "endCoords": [
+        [
+          10.3251662,
+          42.7648266
+        ],
+        [
+          10.325258,
+          42.7798998
+        ]
+      ],
+      "vertexCount": 191,
+      "lengthM": 3366,
+      "box": [
+        10.3236477,
+        42.7648266,
+        10.3332074,
+        42.7798998
+      ],
+      "edgesExact": true,
+      "blocked": [],
+      "barriers": [],
+      "memberWayNames": {},
+      "live": true,
+      "overlaps": [
+        [
+          "osm-hiking-10410499",
+          "Sentiero 261",
+          100,
+          100
+        ]
+      ],
+      "decision": "exclude",
+      "reason": "Exact ID and geometry already public; preserve latest existing entry. Eligible for a separate title cleanup only."
+    },
+    "10410536": {
+      "osmId": 10410536,
+      "caiId": 3976,
+      "ref": "221",
+      "region": 9,
+      "caigrade": "E",
+      "sda": 4,
+      "reported": {
+        "distanceKm": 1.8,
+        "forwardMinutes": 45,
+        "backwardMinutes": 30,
+        "gainM": 201,
+        "lossM": 9,
+        "startAltitudeM": 61,
+        "finishAltitudeM": 253
+      },
+      "labels": [
+        null,
+        null
+      ],
+      "osmTags": {
+        "cai_scale": "E",
+        "network": "lwn",
+        "osmc:symbol": "red:red:white_stripe:221:black",
+        "ref": "221",
+        "ref:REI": "LLII2210",
+        "roundtrip": "no",
+        "route": "hiking",
+        "rwn:name": "Rete Escursionistica Toscana (RET)",
+        "source": "survey:CAI",
+        "source:ref": "9126023",
+        "survey:date": "2023-01-03",
+        "type": "route",
+        "website": "https://www.islepark.it/rete-sentieristica/sentieri-escursionistici/elba-centrale/221"
+      },
+      "version": 5,
+      "osmSHA": "1f1daa37cf1090e292b5e6a669225ca6a81364083b5387bd8e7f1d9833636928",
+      "ends": [
+        498838024,
+        300657192
+      ],
+      "endCoords": [
+        [
+          10.2835864,
+          42.7870262
+        ],
+        [
+          10.2915456,
+          42.7795656
+        ]
+      ],
+      "vertexCount": 134,
+      "lengthM": 1753,
+      "box": [
+        10.2817077,
+        42.7795656,
+        10.2915456,
+        42.7870262
+      ],
+      "edgesExact": true,
+      "blocked": [],
+      "barriers": [],
+      "memberWayNames": {
+        "184871652": "Via di San Martino"
+      },
+      "live": true,
+      "overlaps": [
+        [
+          "osm-hiking-10410536",
+          "Sentiero 221",
+          100,
+          100
+        ],
+        [
+          "osm-hiking-15323017",
+          "Sentiero Sentiero di Napoleone",
+          100,
+          6.49
+        ]
+      ],
+      "decision": "exclude",
+      "reason": "Exact ID and geometry already public; preserve latest existing entry. Eligible for a separate title cleanup only."
+    },
+    "10442843": {
+      "osmId": 10442843,
+      "caiId": 3424,
+      "ref": "258",
+      "region": 9,
+      "caigrade": "E",
+      "sda": 4,
+      "reported": {
+        "distanceKm": 3.5,
+        "forwardMinutes": 75,
+        "backwardMinutes": 60,
+        "gainM": 196,
+        "lossM": 140,
+        "startAltitudeM": 10,
+        "finishAltitudeM": 66
+      },
+      "labels": [
+        null,
+        null
+      ],
+      "osmTags": {
+        "ascent": "163",
+        "cai_scale": "E",
+        "descent": "97",
+        "distance": "4",
+        "network": "lwn",
+        "operator": "Cai Elba Proloco Lacona",
+        "osmc:symbol": "red:red:white_stripe:258:black",
+        "ref": "258",
+        "ref:REI": "LLII2580",
+        "roundtrip": "no",
+        "route": "hiking",
+        "rwn:name": "Rete Escursionistica Toscana (RET)",
+        "source": "survey:CAI",
+        "survey:date": "2023-01-04",
+        "symbol": "258 on white red flags",
+        "symbol:it": "258 su bandierina bianca e rossa",
+        "type": "route"
+      },
+      "version": 11,
+      "osmSHA": "4d100fed811ac28e7528c526f8d5698150c8718c15caeddc8f0184a24bbfc4b5",
+      "ends": [
+        300543948,
+        300543995
+      ],
+      "endCoords": [
+        [
+          10.3165095,
+          42.7597782
+        ],
+        [
+          10.3226234,
+          42.7416387
+        ]
+      ],
+      "vertexCount": 378,
+      "lengthM": 3517,
+      "box": [
+        10.316048,
+        42.7378672,
+        10.3226234,
+        42.7597782
+      ],
+      "edgesExact": true,
+      "blocked": [],
+      "barriers": [],
+      "memberWayNames": {
+        "40947070": "Strada di Colle Grosso",
+        "79008615": "Via Capo di Stella",
+        "220316783": "Via dell'Arco",
+        "689092787": "Via Capo di Stella",
+        "689092788": "Via Capo di Stella",
+        "757268063": "Via dell'Arco",
+        "1413214435": "Via Capo di Stella"
+      },
+      "live": true,
+      "overlaps": [
+        [
+          "osm-hiking-10442843",
+          "Sentiero 258",
+          100,
+          100
+        ]
+      ],
+      "decision": "exclude",
+      "reason": "Exact ID and geometry already public; preserve latest existing entry. Eligible for a separate title cleanup only."
+    },
+    "11295384": {
+      "osmId": 11295384,
+      "caiId": 5255,
+      "ref": "862",
+      "region": 24,
+      "caigrade": "E",
+      "sda": 3,
+      "reported": {
+        "distanceKm": 6.9,
+        "forwardMinutes": 165,
+        "backwardMinutes": 105,
+        "gainM": 622,
+        "lossM": 73,
+        "startAltitudeM": 182,
+        "finishAltitudeM": 732
+      },
+      "labels": [
+        "Nunziata",
+        "Presa"
+      ],
+      "osmTags": {
+        "ascent": "525",
+        "cai_scale": "E",
+        "descent": "10",
+        "distance": "06.40",
+        "duration:backward": "02:15",
+        "duration:forward": "03:00",
+        "from": "Nunziata",
+        "network": "lwn",
+        "operator": "Associazione Maretna",
+        "osmc:symbol": "red:red:white_stripe:862:black",
+        "ref": "862",
+        "route": "hiking",
+        "source": "survey:CAI",
+        "source:ref": "9246001",
+        "survey:date": "2020-06-16",
+        "symbol": "862 on white red flags",
+        "symbol:it": "862 su bandierina bianca e rossa",
+        "to": "Presa",
+        "type": "route"
+      },
+      "version": 11,
+      "osmSHA": "9b32da6e757112bee7d2c10d3c784d71e6a62fc910e42ef159fdcc2c27682319",
+      "ends": [
+        3256954501,
+        4816563988
+      ],
+      "endCoords": [
+        [
+          15.1383979,
+          37.7926388
+        ],
+        [
+          15.1719314,
+          37.7586874
+        ]
+      ],
+      "vertexCount": 374,
+      "lengthM": 6923,
+      "box": [
+        15.1380787,
+        37.7566837,
+        15.1723715,
+        37.7926388
+      ],
+      "edgesExact": true,
+      "blocked": [],
+      "barriers": [
+        {
+          "id": 9538497907,
+          "tags": {
+            "barrier": "swing_gate"
+          }
+        }
+      ],
+      "memberWayNames": {
+        "245651095": "Via Etnea",
+        "489422887": "Via Balzo",
+        "489422890": "Via Etnea",
+        "489422936": "Via Rinazzo",
+        "489422996": "Via Circumetnea",
+        "489423000": "Via Benedetta",
+        "489423003": "Via San Domenico",
+        "489423013": "Via Saette",
+        "516416648": "Via San Domenico",
+        "516416649": "Via San Domenico",
+        "516416651": "Via Fontanella",
+        "518063421": "Via Benedetta",
+        "674634885": "Via Etnea",
+        "674636930": "Via Etnea",
+        "825439536": "Via Scorciavacca Montarsi",
+        "825439932": "Via Vena",
+        "825471324": "Via Vena",
+        "825474066": "Via Rinazzo",
+        "825474067": "Via Rinazzo",
+        "986711121": "Via Piedimonte",
+        "986711123": "Via Etnea",
+        "986711124": "Via Etnea",
+        "986711125": "Via Etnea",
+        "1193642270": "Via Ragaglia",
+        "1193642271": "Via Timpa"
+      },
+      "live": false,
+      "overlaps": [],
+      "decision": "hold",
+      "reason": "Swing gate on member node 9538497907; mapped pedestrian access unspecified. No official confirmation of the gate scope; do not infer closure or permission."
+    },
+    "14973980": {
+      "osmId": 14973980,
+      "caiId": 1361,
+      "ref": "435",
+      "region": 25,
+      "caigrade": "E",
+      "sda": 3,
+      "reported": {
+        "distanceKm": 12,
+        "forwardMinutes": 255,
+        "backwardMinutes": 210,
+        "gainM": 878,
+        "lossM": 442,
+        "startAltitudeM": 412,
+        "finishAltitudeM": 848
+      },
+      "labels": [
+        null,
+        null
+      ],
+      "osmTags": {
+        "cai_scale": "E",
+        "network": "lwn",
+        "osmc:symbol": "red:red:white_stripe:435:black",
+        "ref": "435",
+        "route": "hiking",
+        "source": "survey:CAI",
+        "type": "route"
+      },
+      "version": 3,
+      "osmSHA": "5ce0072fe1862e0f16e75c315e1e9d85974e3726280165f6ea3263954c4157f1",
+      "ends": [
+        2407617755,
+        10240364522
+      ],
+      "endCoords": [
+        [
+          13.6553951,
+          42.6588447
+        ],
+        [
+          13.566138,
+          42.6748439
+        ]
+      ],
+      "vertexCount": 752,
+      "lengthM": 11973,
+      "box": [
+        13.566138,
+        42.655103,
+        13.6553951,
+        42.6848765
+      ],
+      "edgesExact": true,
+      "blocked": [],
+      "barriers": [],
+      "memberWayNames": {
+        "1119619956": "Strada comunale Olivata"
+      },
+      "live": false,
+      "overlaps": [],
+      "decision": "hold",
+      "reason": "East access SP50a and on-route Via Olivata corroborated; no safely named western endpoint. Need one source documenting complete itinerary or western locality."
+    }
+  },
+  "bomba506": {
+    "decision": "hold",
+    "source": "https://www.halleyweb.com/c069006/zf/index.php/atti-amministrativi/ordinanze/dettaglio/atto/G1XpreETBPT0-A",
+    "note": "Official ordinance 3, 2026-04-02, closes section of Via Giardino from the Via Pallano/Ponte Rosso junction. Dates displayed are publication dates, not duration. Attachment HTTP 503; verify precise section and any revocation before proposing route 506."
+  },
+  "counts": {
+    "stageCount": 419,
+    "publicExactOverlap": 76,
+    "newCandidateCount": 343,
+    "reservePackSHA": "340b3db4737a333ca2533026b7abc1ae030ae21a7815711b5cf90c72a9071504"
+  },
+  "scope": "Draft only, no current opening asserted. Member ways and surrounding live shards checked separately."
+}

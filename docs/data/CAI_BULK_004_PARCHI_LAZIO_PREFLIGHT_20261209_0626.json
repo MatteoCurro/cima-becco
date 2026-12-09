@@ -1,0 +1,1287 @@
+{
+  "publish": false,
+  "netNewVerifiedUnchanged": 354,
+  "catalogCounts": {
+    "lucretili": {
+      "numbered": 59,
+      "already_live_id": 47,
+      "already_in_draft": 1,
+      "kml_queued": 7,
+      "short_record": 6,
+      "non_classifiable_walking": 10,
+      "lower_SDA": 1
+    },
+    "aurunci": {
+      "numbered": 48,
+      "already_live_id": 46,
+      "short_record": 2,
+      "non_classifiable_walking": 4,
+      "not_in_cai_snapshot": 1
+    },
+    "simbruini": {
+      "numbered": 8,
+      "already_live_id": 3,
+      "not_in_cai_snapshot": 4,
+      "non_classifiable_walking": 35,
+      "short_record": 1
+    },
+    "ausoni": {
+      "numbered": 19,
+      "already_live_id": 20,
+      "not_in_cai_snapshot": 1,
+      "kml_queued": 1,
+      "non_classifiable_walking": 1
+    },
+    "veio": {
+      "numbered": 25,
+      "kml_queued": 6,
+      "already_live_id": 16,
+      "short_record": 4
+    }
+  },
+  "geometryChecks": [
+    {
+      "park": "lucretili",
+      "sourceId": 17959,
+      "routeRef": "320A",
+      "sourceLabel": "CAI 320A Cineto Romano-Laghetti di Percile",
+      "parkUrl": "https://www.parchilazio.it/schede-17959-320a_cineto_romano_laghetti_di_percile_cai",
+      "kmlUrl": "https://www.parchilazio.it/documenti/schede/cineto_romano_laghetti_di_percile.kml",
+      "matches": [
+        {
+          "osmId": 12328504,
+          "caiId": 17298,
+          "sda": 4,
+          "sourceFrom": "Cineto Romano",
+          "sourceTo": "Laghetti di Percile",
+          "grade": "E",
+          "sourceHashes": {
+            "osm": "fe8a69f134d8c33af8cd4b788b0431c45b580ff8c3545dce9f40b85f467bbee0",
+            "osm2cai": "98d6cc8d95b213edbff2c1eef30ee6ba7808cd4d30b5e83dc3eb7bbf5ecb79bc"
+          },
+          "version": 5,
+          "relationRef": "320A",
+          "relationREI": "ORMN320A",
+          "osmProfile": {
+            "cai_scale": "E",
+            "from": "Cineto Romano",
+            "name": "Laghetti di Percile-Cineto Romano",
+            "operator": "PNR dei Monti Lucretili",
+            "ref": "320A",
+            "route": "hiking",
+            "to": "Laghetti di Percile"
+          },
+          "lengthM": 5546,
+          "loop": false,
+          "accessNodeIds": [
+            1133891763,
+            1159214444
+          ],
+          "accessNodeCoordinates": [
+            [
+              12.9419482,
+              42.078479
+            ],
+            [
+              12.9642698,
+              42.0511632
+            ]
+          ],
+          "parkEndpointDistanceM": [
+            229.67,
+            0
+          ],
+          "parkGeometry": [
+            [
+              0.9569,
+              229.674
+            ],
+            [
+              1,
+              1.944
+            ]
+          ],
+          "exactEdgeMultiset": false,
+          "caiGeometry": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "restrictedWays": [],
+          "barriers": [],
+          "rejected": "park_scope_mismatch"
+        }
+      ],
+      "kmlSha256": "630f3d20769596d8516cb4e1668b4a459eab4309b68a0b5c137408b61dfad895",
+      "parkDistanceM": 5279
+    },
+    {
+      "park": "lucretili",
+      "sourceId": 18038,
+      "routeRef": "309A",
+      "sourceLabel": "CAI 309A Fonte Castello-Valle Bariletta",
+      "parkUrl": "https://www.parchilazio.it/schede-18038-309a_fonte_castello_valle_bariletta_cai",
+      "kmlUrl": "https://www.parchilazio.it/documenti/schede/fonte_castello_valle_bariletta.kml",
+      "matches": [
+        {
+          "osmId": 12313062,
+          "caiId": 16530,
+          "sda": 4,
+          "sourceFrom": "Fonte Castello",
+          "sourceTo": "Valle Bariletta",
+          "grade": "E",
+          "sourceHashes": {
+            "osm": "4b57af531b5d3a5efefd605f54070eab963154f9c99ad217fd52b7d318fe9361",
+            "osm2cai": "c5deb29c37daa77ddf2d3e2d47408dd9c52abc9a886465e0fe80072a26cd5d56"
+          },
+          "version": 6,
+          "relationRef": "309A",
+          "relationREI": "ORIN309A",
+          "osmProfile": {
+            "cai_scale": "E",
+            "from": "Fonte Castello",
+            "operator": "PNR dei Monti Lucretili",
+            "ref": "309A",
+            "route": "hiking",
+            "to": "Valle Bariletta"
+          },
+          "lengthM": 3395,
+          "loop": false,
+          "accessNodeIds": [
+            1736450114,
+            1861598857
+          ],
+          "accessNodeCoordinates": [
+            [
+              12.8926909,
+              42.180617
+            ],
+            [
+              12.9084111,
+              42.1645606
+            ]
+          ],
+          "parkEndpointDistanceM": [
+            2.9,
+            27.24
+          ],
+          "parkGeometry": [
+            [
+              1,
+              27.559
+            ],
+            [
+              1,
+              27.239
+            ]
+          ],
+          "exactEdgeMultiset": false,
+          "caiGeometry": [
+            [
+              0.993,
+              5.721
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "restrictedWays": [],
+          "barriers": [
+            [
+              1861637635,
+              "gate",
+              null,
+              null,
+              null
+            ]
+          ],
+          "rejected": "mapped_constraint"
+        }
+      ],
+      "kmlSha256": "3701c6d74050c06a017db950c9c2a7051f562de3bfc5ec6549417d483d42a788",
+      "parkDistanceM": 3352
+    },
+    {
+      "park": "lucretili",
+      "sourceId": 18056,
+      "routeRef": "305",
+      "sourceLabel": "CAI 305 Roccagiovine - Monte Gennaro",
+      "parkUrl": "https://www.parchilazio.it/schede-18056-305_roccagiovine_monte_gennaro_cai",
+      "kmlUrl": "https://www.parchilazio.it/documenti/schede/roccagiovine_m_gennaro.kml",
+      "matches": [
+        {
+          "osmId": 2068875,
+          "caiId": 5685,
+          "sda": 4,
+          "sourceFrom": "Roccagiovine",
+          "sourceTo": "Monte Gennaro",
+          "grade": "E",
+          "sourceHashes": {
+            "osm": "5acb8bf7b730ffd385a0b9f77cc98ff75445f090dba7eafe78c2ed2b1d6ebd61",
+            "osm2cai": "7e97bdd69ff6b9254da2110e7f2cdf36af0575ee13a1c512e714518290fcd397"
+          },
+          "version": 27,
+          "relationRef": "305",
+          "relationREI": "ORMN3050",
+          "osmProfile": {
+            "cai_scale": "E",
+            "from": "Roccagiovine",
+            "operator": "Club Alpino Italiano",
+            "ref": "305",
+            "route": "hiking",
+            "to": "Monte Gennaro"
+          },
+          "lengthM": 9805,
+          "loop": false,
+          "accessNodeIds": [
+            4866638615,
+            807080158
+          ],
+          "accessNodeCoordinates": [
+            [
+              12.807004,
+              42.0605462
+            ],
+            [
+              12.8993139,
+              42.0502873
+            ]
+          ],
+          "parkEndpointDistanceM": [
+            0,
+            499.71
+          ],
+          "parkGeometry": [
+            [
+              0.9353,
+              499.711
+            ],
+            [
+              1,
+              30.008
+            ]
+          ],
+          "exactEdgeMultiset": true,
+          "caiGeometry": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "restrictedWays": [],
+          "barriers": [
+            [
+              1180709725,
+              "hampshire_gate",
+              null,
+              null,
+              null
+            ],
+            [
+              8330676938,
+              "hampshire_gate",
+              null,
+              null,
+              null
+            ],
+            [
+              676309390,
+              "gate",
+              null,
+              null,
+              null
+            ]
+          ],
+          "rejected": "mapped_constraint"
+        }
+      ],
+      "kmlSha256": "10b92f4bc0e0c9b365f7a1e71d5308619e32e379aa0b474a526b8664b82ccfc6",
+      "parkDistanceM": 9132
+    },
+    {
+      "park": "lucretili",
+      "sourceId": 18124,
+      "routeRef": "303C",
+      "sourceLabel": "CAI 303C I Ghiacci-Conventillo",
+      "parkUrl": "https://www.parchilazio.it/schede-18124-303c_i_ghiacci_conventillo_cai",
+      "kmlUrl": "https://www.parchilazio.it/documenti/schede/i_ghiacci_conventillo.kml",
+      "matches": [
+        {
+          "osmId": 12108178,
+          "caiId": 16455,
+          "sda": 4,
+          "sourceFrom": "I Ghiacci",
+          "sourceTo": "Conventillo",
+          "grade": "EE",
+          "sourceHashes": {
+            "osm": "6bc8617e4b7f1612d4991ff7ccb1aaea43dd673f1964fea9d68a081eb8965676",
+            "osm2cai": "e68edc39205fac41ae5a38428a4b4ded8701bbb1db4f853133412e9b60368e57"
+          },
+          "version": 8,
+          "relationRef": "303C",
+          "relationREI": "ORMN303C",
+          "osmProfile": {
+            "cai_scale": "EE",
+            "from": "I Ghiacci",
+            "name": "I Ghiacci-Conventillo",
+            "operator": "Parco Monti Lucretili",
+            "ref": "303C",
+            "route": "hiking",
+            "to": "Conventillo"
+          },
+          "rejected": "non_simple_topology"
+        }
+      ],
+      "kmlSha256": "aae3f286b383bce416a31a723c487e0be69441424df88feaf023d9b0783b959c",
+      "parkDistanceM": 1549
+    },
+    {
+      "park": "lucretili",
+      "sourceId": 18129,
+      "routeRef": "301",
+      "sourceLabel": "CAI 301 Marcellina-Monte Gennaro La Scarpellata",
+      "parkUrl": "https://www.parchilazio.it/schede-18129-301_la_scarpellata_cai",
+      "kmlUrl": "https://www.parchilazio.it/documenti/schede/cai_301_marcellina_m_gennaro.kml",
+      "matches": [
+        {
+          "osmId": 11162598,
+          "caiId": 6114,
+          "sda": 3,
+          "sourceFrom": "Macera della Morte",
+          "sourceTo": "Monte Gorzano",
+          "grade": "E",
+          "rejected": "exact_source_missing"
+        }
+      ],
+      "kmlSha256": "adb9256564004b94c29e54298446ad2a7d3027e8ac0f5da394d6f0b5f36719f7",
+      "parkDistanceM": 5968
+    },
+    {
+      "park": "lucretili",
+      "sourceId": 29013,
+      "routeRef": "303A",
+      "sourceLabel": "CAI 303A Marcellina-San Polo",
+      "parkUrl": "https://www.parchilazio.it/schede-29013-cai_303a_marcellina_san_polo",
+      "kmlUrl": "https://www.parchilazio.it/documenti/schede/marcellina_san_polo.kml",
+      "matches": [
+        {
+          "osmId": 14062743,
+          "caiId": 20423,
+          "sda": 4,
+          "sourceFrom": "Marcellina",
+          "sourceTo": "San Polo dei Cavalieri",
+          "grade": "E",
+          "sourceHashes": {
+            "osm": "e9e306e6cc05df2353632b1a97097a7fb068caaff125f88ff14644f83c61adb7",
+            "osm2cai": "4277aa0dc4a96f1d7e740dd92466c510476f8eb6067854629fbe805e5bfbb6e9"
+          },
+          "version": 3,
+          "relationRef": "303A",
+          "relationREI": "ORMN303A",
+          "osmProfile": {
+            "cai_scale": "E",
+            "from": "Marcellina",
+            "name": "Marcellina-San Polo",
+            "operator": "Parco Monti Lucretili",
+            "ref": "303A",
+            "route": "hiking",
+            "to": "San Polo dei Cavalieri"
+          },
+          "lengthM": 4140,
+          "loop": false,
+          "accessNodeIds": [
+            807729591,
+            432832543
+          ],
+          "accessNodeCoordinates": [
+            [
+              12.806762,
+              42.0231721
+            ],
+            [
+              12.840449,
+              42.0105637
+            ]
+          ],
+          "parkEndpointDistanceM": [
+            0,
+            0
+          ],
+          "parkGeometry": [
+            [
+              1,
+              9.04
+            ],
+            [
+              1,
+              9.215
+            ]
+          ],
+          "exactEdgeMultiset": false,
+          "caiGeometry": [
+            [
+              0.9509,
+              1.406
+            ],
+            [
+              0.948,
+              1.422
+            ]
+          ],
+          "restrictedWays": [],
+          "barriers": [],
+          "rejected": "OSM_and_CAI_current_edge_mismatch"
+        }
+      ],
+      "kmlSha256": "46790263a9089f7b1534b64974e22ddd8cc1bbaea27c1dfd2f0d801acdac115e",
+      "parkDistanceM": 4138
+    },
+    {
+      "park": "lucretili",
+      "sourceId": 29030,
+      "routeRef": "320C",
+      "sourceLabel": "CAI 320C Cineto R. - Riofreddo (C-SNP)",
+      "parkUrl": "https://www.parchilazio.it/schede-29030-cai_320c_cineto_r_riofreddo_c_snp",
+      "kmlUrl": "https://www.parchilazio.it/documenti/schede/cineto_r_riofreddo1.kml",
+      "matches": [
+        {
+          "osmId": 12175786,
+          "caiId": 5082,
+          "sda": 4,
+          "sourceFrom": "Cineto Romano",
+          "sourceTo": "Riofreddo",
+          "grade": "E",
+          "sourceHashes": {
+            "osm": "4a862cd1804593b878e856dc1c92ef66f28ae54a72c43f3283acfa7938747a9b",
+            "osm2cai": "60a3971ffc79592b5df792f3146d76cdeb401e24897947c62556b0257d21c0f4"
+          },
+          "version": 3,
+          "relationRef": "320C",
+          "relationREI": "ORMN320C",
+          "osmProfile": {
+            "cai_scale": "E",
+            "from": "Cineto Romano",
+            "name": "Cineto R-Riofreddo",
+            "operator": "PNR dei Monti Lucretili",
+            "ref": "320C",
+            "route": "hiking",
+            "to": "Riofreddo"
+          },
+          "lengthM": 3420,
+          "loop": false,
+          "accessNodeIds": [
+            4009404626,
+            1159214444
+          ],
+          "accessNodeCoordinates": [
+            [
+              12.9944536,
+              42.0599027
+            ],
+            [
+              12.9642698,
+              42.0511632
+            ]
+          ],
+          "parkEndpointDistanceM": [
+            621.3,
+            0
+          ],
+          "parkGeometry": [
+            [
+              0.8293,
+              580.726
+            ],
+            [
+              0.9154,
+              254.122
+            ]
+          ],
+          "exactEdgeMultiset": false,
+          "caiGeometry": [
+            [
+              1,
+              0.002
+            ],
+            [
+              1,
+              0.002
+            ]
+          ],
+          "restrictedWays": [],
+          "barriers": [],
+          "rejected": "park_scope_mismatch"
+        }
+      ],
+      "kmlSha256": "2b792aaf695ccbbf3d3a976629b6cf4652a432a6bf0d3efc40f6457e574ff96f",
+      "parkDistanceM": 3102
+    },
+    {
+      "park": "ausoni",
+      "sourceId": 18354,
+      "routeRef": "501",
+      "sourceLabel": "CAI 501 Via Appia Superiore",
+      "parkUrl": "https://www.parchilazio.it/schede-18354-501_via_appia_superiore",
+      "kmlUrl": "https://www.parchilazio.it/documenti/schede/via_appia_superiore.kml",
+      "matches": [
+        {
+          "osmId": 13478548,
+          "caiId": 10507,
+          "sda": 4,
+          "sourceFrom": "Labro",
+          "sourceTo": "Ponte sul Velino (Allaccio con 366)",
+          "grade": "E",
+          "sourceHashes": {
+            "osm": "e12ec9cbde38ae0d0c926b43338d023b1caa39dbcc29e3b6e6955a93de31495c",
+            "osm2cai": "56626097832f7e0c6d434df927190a96a38c20e5c46172c2a2ce7c482dcf6d67"
+          },
+          "version": 5,
+          "relationRef": "501",
+          "relationREI": "ORIE5010",
+          "osmProfile": {
+            "cai_scale": "E",
+            "from": "Labro",
+            "name": "Labro - Ponte sul Velino",
+            "ref": "501",
+            "route": "hiking",
+            "to": "Ponte sul Velino (Allaccio con 366)"
+          },
+          "lengthM": 7852,
+          "loop": false,
+          "accessNodeIds": [
+            2934050654,
+            8821226952
+          ],
+          "accessNodeCoordinates": [
+            [
+              12.8008346,
+              42.5254367
+            ],
+            [
+              12.7670957,
+              42.4863531
+            ]
+          ],
+          "parkEndpointDistanceM": [
+            139558.28,
+            138535.62
+          ],
+          "parkGeometry": [
+            [
+              0,
+              139557.744
+            ],
+            [
+              0,
+              138612.69
+            ]
+          ],
+          "exactEdgeMultiset": false,
+          "caiGeometry": [
+            [
+              0.9634,
+              4.915
+            ],
+            [
+              0.9634,
+              5.011
+            ]
+          ],
+          "restrictedWays": [],
+          "barriers": [],
+          "rejected": "park_scope_mismatch"
+        }
+      ],
+      "kmlSha256": "a1d2831484e79361f8d2af8a5d7dd15d7369cc3a996f3bcf6d51ffaacd6ca7cf",
+      "parkDistanceM": 7128
+    },
+    {
+      "park": "veio",
+      "sourceId": 17980,
+      "routeRef": "210E",
+      "sourceLabel": "CAI 210e Collegamento CAI 210c con CAI 210",
+      "parkUrl": "https://www.parchilazio.it/schede-17980-210e_collegamento_cai_210c_con_cai_210_cai",
+      "kmlUrl": "https://www.parchilazio.it/documenti/schede/collegamento_cai_210c_con_cai_210.kml",
+      "matches": [
+        {
+          "osmId": 12883927,
+          "caiId": 10612,
+          "sda": 4,
+          "sourceFrom": "Percorso 210C",
+          "sourceTo": "Percorso 210",
+          "grade": "E",
+          "sourceHashes": {
+            "osm": "bf9ab238d3ad2fb9fd86d8aed86d4f4f812dcb0b3fbd5887b36d88091faf97b5",
+            "osm2cai": "dac15aa6cc9d2d8689f2945ef2796d7d71aed2e1cc3e48554de7d91ed68144bf"
+          },
+          "version": 10,
+          "relationRef": "210E",
+          "relationREI": "ORMN210E",
+          "osmProfile": {
+            "cai_scale": "E",
+            "from": "Percorso 210C",
+            "ref": "210E",
+            "route": "hiking",
+            "to": "Percorso 210"
+          },
+          "lengthM": 1168,
+          "loop": false,
+          "accessNodeIds": [
+            8863030038,
+            9060632377
+          ],
+          "accessNodeCoordinates": [
+            [
+              12.4793315,
+              42.1178327
+            ],
+            [
+              12.4756045,
+              42.1262595
+            ]
+          ],
+          "parkEndpointDistanceM": [
+            0,
+            0
+          ],
+          "parkGeometry": [
+            [
+              0.9192,
+              52.399
+            ],
+            [
+              0.9485,
+              52.835
+            ]
+          ],
+          "exactEdgeMultiset": true,
+          "caiGeometry": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "restrictedWays": [],
+          "barriers": [
+            [
+              8863030031,
+              "swing_gate",
+              null,
+              null,
+              null
+            ]
+          ],
+          "rejected": "mapped_constraint"
+        }
+      ],
+      "kmlSha256": "5c1f9429f59422e0d690e9d184f937ecad17e7d6f4204e56cfad10511fc2fa6e",
+      "parkDistanceM": 1150
+    },
+    {
+      "park": "veio",
+      "sourceId": 18196,
+      "routeRef": "210A",
+      "sourceLabel": "CAI 210a Ostello (Morlupo) - Via Aldo Moro (Morlupo)",
+      "parkUrl": "https://www.parchilazio.it/schede-18196-210a_magliano_romano_fontanile_citerna_cai",
+      "kmlUrl": "https://www.parchilazio.it/documenti/schede/magliano_romano_fontanile_citerna.kml",
+      "matches": [
+        {
+          "osmId": 12887106,
+          "caiId": 20655,
+          "sda": 4,
+          "sourceFrom": "Magliano Romano",
+          "sourceTo": "Fontanile Citerna",
+          "grade": "E",
+          "sourceHashes": {
+            "osm": "a5e291257e2a3c7428d7f3da72ec02c6baed754074037990eef7e094ca0de6e8",
+            "osm2cai": "e85652b85425c2e284ef3e93ebd16dc7acded09fd88c52ba4b13b9262da09264"
+          },
+          "version": 5,
+          "relationRef": "210A",
+          "relationREI": "ORMN210A",
+          "osmProfile": {
+            "cai_scale": "E",
+            "from": "Magliano Romano",
+            "name": "Magliano Romano-Fontanile Citerna",
+            "ref": "210A",
+            "route": "hiking",
+            "to": "Fontanile Citerna"
+          },
+          "lengthM": 2866,
+          "loop": false,
+          "accessNodeIds": [
+            1014804980,
+            4713818330
+          ],
+          "accessNodeCoordinates": [
+            [
+              12.4799188,
+              42.1295357
+            ],
+            [
+              12.4787032,
+              42.1472009
+            ]
+          ],
+          "parkEndpointDistanceM": [
+            0,
+            0
+          ],
+          "parkGeometry": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "exactEdgeMultiset": true,
+          "caiGeometry": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "restrictedWays": [],
+          "barriers": [],
+          "status": "endpoint_check"
+        }
+      ],
+      "kmlSha256": "f83d7474a97a45aaf18278c7ddb446f6d0ee183a69be685558fc35c4d7462dda",
+      "parkDistanceM": 2866
+    },
+    {
+      "park": "veio",
+      "sourceId": 18277,
+      "routeRef": "209B",
+      "sourceLabel": "CAI 209b Sacrofano - Loc. Grottini (Sacrofano)",
+      "parkUrl": "https://www.parchilazio.it/schede-18277-209b_strada_prima_porta_monte_quadraro_cai",
+      "kmlUrl": "https://www.parchilazio.it/documenti/schede/strada_prima_porta_monte_quadraro_1.kml",
+      "matches": [
+        {
+          "osmId": 13128804,
+          "caiId": 21017,
+          "sda": 4,
+          "sourceFrom": "Strada Prima Porta",
+          "sourceTo": "Monte Quadraro",
+          "grade": "T",
+          "sourceHashes": {
+            "osm": "f01eff605e98346411bce597f2a84398f9b2fefc046ce09a7855f58c42dfecbe",
+            "osm2cai": "f1e11616a4f1e2d4f491e46bfb98265964123ad71a43ee80ca68216ba4a47e43"
+          },
+          "version": 5,
+          "relationRef": "209B",
+          "relationREI": "ORMN209B",
+          "osmProfile": {
+            "cai_scale": "T",
+            "from": "Strada Prima Porta",
+            "name": "Strada Prima Porta-Monte Quadraro",
+            "operator": "Ente Regionale Parco di Veio",
+            "ref": "209B",
+            "route": "hiking",
+            "to": "Monte Quadraro"
+          },
+          "lengthM": 4859,
+          "loop": false,
+          "accessNodeIds": [
+            676618805,
+            4057992197
+          ],
+          "accessNodeCoordinates": [
+            [
+              12.4422321,
+              42.1049781
+            ],
+            [
+              12.4244218,
+              42.1018769
+            ]
+          ],
+          "parkEndpointDistanceM": [
+            1.1,
+            0
+          ],
+          "parkGeometry": [
+            [
+              1,
+              1.104
+            ],
+            [
+              1,
+              1.08
+            ]
+          ],
+          "exactEdgeMultiset": true,
+          "caiGeometry": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "restrictedWays": [],
+          "barriers": [
+            [
+              2105666731,
+              "lift_gate",
+              null,
+              null,
+              null
+            ]
+          ],
+          "rejected": "mapped_constraint"
+        }
+      ],
+      "kmlSha256": "a8bceb7ca6fb71014eeecbb5d169072d8ee2cdec089e5fff8d36921097a46572",
+      "parkDistanceM": 4858
+    },
+    {
+      "park": "veio",
+      "sourceId": 18317,
+      "routeRef": "207B",
+      "sourceLabel": "CAI 207b Anello di Monte Castagno",
+      "parkUrl": "https://www.parchilazio.it/schede-18317-207b_valle_del_sorbo_cai",
+      "kmlUrl": "https://www.parchilazio.it/documenti/schede/valle_del_sorbo.kml",
+      "matches": [
+        {
+          "osmId": 12156047,
+          "caiId": 20471,
+          "sda": 4,
+          "sourceFrom": "Valle del Sorbo",
+          "sourceTo": "Valle del Sorbo",
+          "grade": "T",
+          "sourceHashes": {
+            "osm": "101bf84142b6658fb973babf5503a5127456e4aea9869fe0ca7ad21a7201bdf2",
+            "osm2cai": "643f23f6a3ff0c60683352b630152a3892bf096633a06bd467de3f119ba07f6b"
+          },
+          "version": 8,
+          "relationRef": "207B",
+          "relationREI": "ORMN207B",
+          "osmProfile": {
+            "cai_scale": "T",
+            "from": "Valle del Sorbo",
+            "name": "Valle del Sorbo",
+            "operator": "Ente Regionale Parco di Veio",
+            "ref": "207B",
+            "route": "hiking",
+            "to": "Valle del Sorbo"
+          },
+          "rejected": "non_simple_topology"
+        }
+      ],
+      "kmlSha256": "4366d843c8ae11bb770603a420ee486b6f5312b31fcf849c13d44f251842d0e2",
+      "parkDistanceM": 2180
+    },
+    {
+      "park": "veio",
+      "sourceId": 18295,
+      "routeRef": "207",
+      "sourceLabel": "CAI 207 Campagnano - Formello (VIA FRANCIGENA)",
+      "parkUrl": "https://www.parchilazio.it/schede-18295-207_campagnano_formello_cai",
+      "kmlUrl": "https://www.parchilazio.it/documenti/schede/207.kml",
+      "matches": [
+        {
+          "osmId": 12989647,
+          "caiId": 2337,
+          "sda": 4,
+          "sourceFrom": "Campagnano",
+          "sourceTo": "Formello",
+          "grade": "T",
+          "sourceHashes": {
+            "osm": "a8ddaa3746e57bfea14826cca4042d279c51598e95317869350f8aa2dcf078ce",
+            "osm2cai": "ecc3bf70ae0fee8281dfd108cee8fd4b836320a653177cd8adfa9ee3b06771b4"
+          },
+          "version": 17,
+          "relationRef": "207",
+          "relationREI": "ORMN2070",
+          "osmProfile": {
+            "cai_scale": "T",
+            "from": "Campagnano",
+            "ref": "207",
+            "route": "hiking",
+            "to": "Formello"
+          },
+          "rejected": "non_simple_topology"
+        }
+      ],
+      "kmlSha256": "a096b791863090ac90af336c45a4156e6bdc6005308471dede869c07dc480765",
+      "parkDistanceM": 8316
+    },
+    {
+      "park": "veio",
+      "sourceId": 18296,
+      "routeRef": "207G",
+      "sourceLabel": "CAI 207g Loc. Le Rughe - Mola di Formello",
+      "parkUrl": "https://www.parchilazio.it/schede-18296-207g_sp10a_sacrofano_santuario_madonna_del_sorbo_cai",
+      "kmlUrl": "https://www.parchilazio.it/documenti/schede/207g.kml",
+      "matches": [
+        {
+          "osmId": 12885339,
+          "caiId": 2995,
+          "sda": 3,
+          "sourceFrom": "sp 10A (provinciale Sacrofano)",
+          "sourceTo": "Santuario Madonna del Sorbo",
+          "grade": "T",
+          "sourceHashes": {
+            "osm": "9dcf63d8c06f3d64e09d2a1a149e2077a5a472e64bb21c1f62a888fab9a9583a",
+            "osm2cai": "9eaec9be24c5cbd4c0d042ab99acac34582ce48ae3a27cdff5175588fe2eefeb"
+          },
+          "version": 8,
+          "relationRef": "207G",
+          "relationREI": "ORMN207G",
+          "osmProfile": {
+            "cai_scale": "T",
+            "from": "sp 10A (provinciale Sacrofano)",
+            "operator": "Ente Regionale Parco di Veio",
+            "ref": "207G",
+            "route": "hiking",
+            "to": "Santuario Madonna del Sorbo"
+          },
+          "lengthM": 2163,
+          "loop": false,
+          "accessNodeIds": [
+            3542776239,
+            4892588158
+          ],
+          "accessNodeCoordinates": [
+            [
+              12.3802284,
+              42.0785808
+            ],
+            [
+              12.3918585,
+              42.0889188
+            ]
+          ],
+          "parkEndpointDistanceM": [
+            0,
+            0
+          ],
+          "parkGeometry": [
+            [
+              1,
+              7.249
+            ],
+            [
+              1,
+              3.676
+            ]
+          ],
+          "exactEdgeMultiset": true,
+          "caiGeometry": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "restrictedWays": [],
+          "barriers": [],
+          "status": "endpoint_check"
+        }
+      ],
+      "kmlSha256": "1609e12d2d8e87ec3e5e11339ae3fb40e2d38d074fcc5961294a1d7f9a363d42",
+      "parkDistanceM": 2145
+    },
+    {
+      "park": "bracciano",
+      "sourceId": 12330215,
+      "routeRef": "260A",
+      "sourceLabel": "sentiero cai 260a bosco san celso bracciano roma",
+      "parkUrl": "https://www.parcobracciano.it/vivere-il-parco/percorsi-e-sentieri/sentiero-cai-260a-bosco-san-celso-bracciano-roma/",
+      "kmlUrl": "https://www.parcobracciano.it/media/2048/sent-260a-bosco-san-celso-bracciano.gpx",
+      "matches": [
+        {
+          "osmId": 12330215,
+          "caiId": 15773,
+          "sda": 4,
+          "sourceFrom": "Lungolago",
+          "sourceTo": "Lungolago",
+          "grade": "T",
+          "sourceHashes": {
+            "osm": "f391a85de0b77456a4023690490262ff41f1c6e76019e4f3ee4ac73c77f6c4d2",
+            "osm2cai": "27440c80cd60b388e7c831f605040d440cf4d2f892c0959f817747e320259543"
+          },
+          "version": 9,
+          "relationRef": "260A",
+          "relationREI": "ORMN260A",
+          "osmProfile": {
+            "cai_scale": "T",
+            "from": "Lungolago",
+            "name": "Bosco San Celso",
+            "operator": "Parco Naturale Regionale di Bracciano - Martignano",
+            "ref": "260A",
+            "route": "hiking",
+            "to": "Lungolago"
+          },
+          "rejected": "non_simple_topology"
+        }
+      ],
+      "kmlSha256": "f361a7e87ceb7ef0280901ba58cb712c3809dcaf212fa42e038954d35c80334d",
+      "parkDistanceM": 1830
+    },
+    {
+      "park": "bracciano",
+      "sourceId": 11353673,
+      "routeRef": "175C",
+      "sourceLabel": "sentiero 175c monte raschio oriolo romano sentiero della faggeta patrimonio mondiale unesco",
+      "parkUrl": "https://www.parcobracciano.it/vivere-il-parco/percorsi-e-sentieri/sentiero-175c-monte-raschio-oriolo-romano-sentiero-della-faggeta-patrimonio-mondiale-unesco/",
+      "kmlUrl": "https://www.parcobracciano.it/media/2051/sent-175c-monte-raschio-oriolo-romano.gpx",
+      "matches": [
+        {
+          "osmId": 11353673,
+          "caiId": 14473,
+          "sda": 4,
+          "sourceFrom": "Oriolo Romano",
+          "sourceTo": "Monte Raschio",
+          "grade": "E",
+          "sourceHashes": {
+            "osm": "7d12c9e76f2dd06def97c00c8f326ace8575b691e5a64e8df22596c63b01e213",
+            "osm2cai": "42a2e4ce34c0cf7db10fa2e8f9c99b6be7fdbadd2baa0387ae04fb42bdee3460"
+          },
+          "version": 31,
+          "relationRef": "175C",
+          "relationREI": "OVTN175C",
+          "osmProfile": {
+            "cai_scale": "E",
+            "from": "Oriolo Romano",
+            "name": "Sentiero Faggeta Unesco",
+            "operator": "Parco Naturale Regionale di Bracciano - Martignano",
+            "ref": "175C",
+            "route": "hiking",
+            "to": "Monte Raschio"
+          },
+          "rejected": "non_simple_topology"
+        }
+      ],
+      "kmlSha256": "75ca7f51ca7567caba654b24788e1b92aecf481e5ee305a5e718f4c9d515b54a",
+      "parkDistanceM": 8115
+    },
+    {
+      "park": "bracciano",
+      "sourceId": 12459726,
+      "routeRef": "269",
+      "sourceLabel": "sentiero cai 269 monterosi viterbo trevignano romano roma ex sentiero cai 101",
+      "parkUrl": "https://www.parcobracciano.it/vivere-il-parco/percorsi-e-sentieri/sentiero-cai-269-monterosi-viterbo-trevignano-romano-roma-ex-sentiero-cai-101/",
+      "kmlUrl": "https://www.parcobracciano.it/media/2065/sent-269-monterosi-centro-trevignano-chiesa-san-bernardino-e.gpx",
+      "matches": [
+        {
+          "osmId": 12459726,
+          "caiId": 1599,
+          "sda": 4,
+          "sourceFrom": "Trevignano Romano",
+          "sourceTo": "Monterosi",
+          "grade": "E",
+          "sourceHashes": {
+            "osm": "c560b0ebdddad1ed0392014dbb389d954e0519fef7da465bee1a32524703676f",
+            "osm2cai": "26839faa1b5718b42efea6ee870d4db5196c3db3a564957d367296e241df337a"
+          },
+          "version": 9,
+          "relationRef": "269",
+          "relationREI": "ORMN2690",
+          "osmProfile": {
+            "cai_scale": "E",
+            "from": "Trevignano Romano",
+            "operator": "Parco Naturale Regionale Bracciano-Martignano",
+            "ref": "269",
+            "route": "hiking",
+            "to": "Monterosi"
+          },
+          "lengthM": 7798,
+          "loop": false,
+          "accessNodeIds": [
+            245928939,
+            245928574
+          ],
+          "accessNodeCoordinates": [
+            [
+              12.2547156,
+              42.1631448
+            ],
+            [
+              12.3104543,
+              42.1950844
+            ]
+          ],
+          "parkEndpointDistanceM": [
+            14.49,
+            7.9
+          ],
+          "parkGeometry": [
+            [
+              0.9908,
+              60.801
+            ],
+            [
+              1,
+              24.359
+            ]
+          ],
+          "exactEdgeMultiset": false,
+          "caiGeometry": [
+            [
+              0.9939,
+              3.525
+            ],
+            [
+              0.9939,
+              3.09
+            ]
+          ],
+          "restrictedWays": [],
+          "barriers": [],
+          "rejected": "OSM_and_CAI_current_edge_mismatch"
+        }
+      ],
+      "kmlSha256": "a11655e46482aba59b021c0f980faf6919277dda4ecf4a52c048ae8c0d1a07e3",
+      "parkDistanceM": 7651
+    }
+  ],
+  "orderedRepeatedWayCheck": [
+    {
+      "osmId": 12330215,
+      "relationRef": "260A",
+      "memberCount": 8,
+      "duplicateMembers": [
+        [
+          698220919,
+          2
+        ]
+      ],
+      "numberOfFullOrderedChains": 1,
+      "parkLineType": "LineString",
+      "caiLineType": "MultiLineString",
+      "memberPrefixCounts": [
+        8,
+        1
+      ],
+      "exactNodes": 166,
+      "startNode": 1407473744,
+      "finishNode": 1407473744,
+      "nativeLoop": true,
+      "projectedLengthM": 1971,
+      "parkLengthM": 1830,
+      "parkEndpointMaxM": 584.84,
+      "parkAligned": [
+        [
+          1,
+          14.93
+        ],
+        [
+          1,
+          1.65
+        ]
+      ],
+      "caiAligned": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "osmId": 11353673,
+      "relationRef": "175C",
+      "memberCount": 61,
+      "duplicateMembers": [
+        [
+          159509045,
+          2
+        ],
+        [
+          398503152,
+          2
+        ],
+        [
+          398503168,
+          2
+        ]
+      ],
+      "numberOfFullOrderedChains": 1,
+      "parkLineType": "LineString",
+      "caiLineType": "MultiLineString",
+      "memberPrefixCounts": [
+        61,
+        1
+      ],
+      "exactNodes": 476,
+      "startNode": 8072197924,
+      "finishNode": 4460118843,
+      "nativeLoop": false,
+      "projectedLengthM": 8038,
+      "parkLengthM": 8115,
+      "parkEndpointMaxM": 118.4,
+      "parkAligned": [
+        [
+          0.9925,
+          44.55
+        ],
+        [
+          0.9877,
+          51.31
+        ]
+      ],
+      "caiAligned": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    }
+  ],
+  "closureProof": [
+    {
+      "ref": "207G",
+      "authority": "https://parcodiveio.it/%E2%9A%A0%EF%B8%8F-avviso-allutenza/",
+      "date": "2026-03-25",
+      "subject": "accesso a Viale Romania",
+      "osmNode": 3542776239,
+      "scope": "local entrance interdiction, not whole trail"
+    },
+    {
+      "ref": "210A",
+      "authority": "https://parcodiveio.it/%E2%9A%A0%EF%B8%8F%F0%9F%9A%AB-chiusura-sentiero-n-210-morlupo-casalaccio-per-frana-%E2%9A%A0%EF%B8%8F%F0%9F%9A%AB/",
+      "date": "2026-05-15",
+      "authorityTrail": "210",
+      "sharedEndpoint": 1014804980,
+      "metresTo210AtFirstEndpoint": 0,
+      "metresTo210AtSecondEndpoint": 1139.07,
+      "within15mOf210Along210A": 50,
+      "scope": "access at intersection not cleared; no inference for entire 210A"
+    }
+  ]
+}

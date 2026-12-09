@@ -1,0 +1,1366 @@
+{
+  "publish": false,
+  "liveCount": 20370,
+  "counts": {
+    "source_precheck": 80,
+    "already_public": 4
+  },
+  "missing": [],
+  "priority": [
+    {
+      "osmId": 12767017,
+      "caiId": 21411,
+      "region": 13,
+      "sda": 4,
+      "labels": [
+        "Case Monaco",
+        "Vallone di Cardìa"
+      ],
+      "ref": "664F",
+      "km": 1.6,
+      "technicalCAI": "E",
+      "rank": 2,
+      "status": "source_precheck"
+    },
+    {
+      "osmId": 12399726,
+      "caiId": 21092,
+      "region": 14,
+      "sda": 4,
+      "labels": [
+        "Mojecce",
+        "Rio Capo dell'Acqua"
+      ],
+      "ref": "365A",
+      "km": 1.0,
+      "technicalCAI": "E",
+      "rank": 2,
+      "status": "source_precheck"
+    },
+    {
+      "osmId": 12451013,
+      "caiId": 20164,
+      "region": 14,
+      "sda": 4,
+      "labels": [
+        "Piè di Macchia",
+        "Cima Monte"
+      ],
+      "ref": "358B",
+      "km": 1.0,
+      "technicalCAI": "E",
+      "rank": 2,
+      "status": "source_precheck"
+    },
+    {
+      "osmId": 11954140,
+      "caiId": 11358,
+      "region": 24,
+      "sda": 4,
+      "labels": [
+        "Area Demaniale Martogna",
+        "Rocce del Calderaro"
+      ],
+      "ref": "601A",
+      "km": 2.7,
+      "technicalCAI": "T",
+      "rank": 2,
+      "status": "source_precheck"
+    },
+    {
+      "osmId": 13318102,
+      "caiId": 20821,
+      "region": 24,
+      "sda": 4,
+      "labels": [
+        "Bosco Santa Maria",
+        "Posteggio Santa Maria"
+      ],
+      "ref": "900B",
+      "km": 1.0,
+      "technicalCAI": "T",
+      "rank": 2,
+      "status": "source_precheck"
+    },
+    {
+      "osmId": 7542460,
+      "caiId": 17067,
+      "region": 26,
+      "sda": 4,
+      "labels": [
+        "Fonte Morigo",
+        "Sella Martorello"
+      ],
+      "ref": "372A",
+      "km": 1.0,
+      "technicalCAI": "E",
+      "rank": 2,
+      "status": "source_precheck"
+    }
+  ],
+  "rows": [
+    {
+      "osmId": 12767017,
+      "caiId": 21411,
+      "region": 13,
+      "sda": 4,
+      "labels": [
+        "Case Monaco",
+        "Vallone di Cardìa"
+      ],
+      "ref": "664F",
+      "km": 1.6,
+      "technicalCAI": "E",
+      "rank": 2,
+      "status": "source_precheck"
+    },
+    {
+      "osmId": 12399726,
+      "caiId": 21092,
+      "region": 14,
+      "sda": 4,
+      "labels": [
+        "Mojecce",
+        "Rio Capo dell'Acqua"
+      ],
+      "ref": "365A",
+      "km": 1.0,
+      "technicalCAI": "E",
+      "rank": 2,
+      "status": "source_precheck"
+    },
+    {
+      "osmId": 12451013,
+      "caiId": 20164,
+      "region": 14,
+      "sda": 4,
+      "labels": [
+        "Piè di Macchia",
+        "Cima Monte"
+      ],
+      "ref": "358B",
+      "km": 1.0,
+      "technicalCAI": "E",
+      "rank": 2,
+      "status": "source_precheck"
+    },
+    {
+      "osmId": 11954140,
+      "caiId": 11358,
+      "region": 24,
+      "sda": 4,
+      "labels": [
+        "Area Demaniale Martogna",
+        "Rocce del Calderaro"
+      ],
+      "ref": "601A",
+      "km": 2.7,
+      "technicalCAI": "T",
+      "rank": 2,
+      "status": "source_precheck"
+    },
+    {
+      "osmId": 13318102,
+      "caiId": 20821,
+      "region": 24,
+      "sda": 4,
+      "labels": [
+        "Bosco Santa Maria",
+        "Posteggio Santa Maria"
+      ],
+      "ref": "900B",
+      "km": 1.0,
+      "technicalCAI": "T",
+      "rank": 2,
+      "status": "source_precheck"
+    },
+    {
+      "osmId": 7542460,
+      "caiId": 17067,
+      "region": 26,
+      "sda": 4,
+      "labels": [
+        "Fonte Morigo",
+        "Sella Martorello"
+      ],
+      "ref": "372A",
+      "km": 1.0,
+      "technicalCAI": "E",
+      "rank": 2,
+      "status": "source_precheck"
+    },
+    {
+      "osmId": 14191495,
+      "caiId": 585,
+      "region": 7,
+      "sda": 3,
+      "labels": [
+        "Genna Muru Mannu",
+        "Ovile Linas"
+      ],
+      "ref": "115",
+      "km": 4.0,
+      "technicalCAI": "E",
+      "rank": 2,
+      "status": "source_precheck"
+    },
+    {
+      "osmId": 19448732,
+      "caiId": 28690,
+      "region": 7,
+      "sda": 3,
+      "labels": [
+        "Sorgente S'Ega Bogas",
+        "Cuccurdoni Mannu-Rifugio Muntoni"
+      ],
+      "ref": "131",
+      "km": 5.1,
+      "technicalCAI": "E",
+      "rank": 2,
+      "status": "source_precheck"
+    },
+    {
+      "osmId": 21414390,
+      "caiId": 31226,
+      "region": 7,
+      "sda": 3,
+      "labels": [
+        "CEEA",
+        "Pranu 'e Murtas"
+      ],
+      "ref": "451A",
+      "km": 1.0,
+      "technicalCAI": "E",
+      "rank": 2,
+      "status": "source_precheck"
+    },
+    {
+      "osmId": 12480052,
+      "caiId": 15937,
+      "region": 24,
+      "sda": 3,
+      "labels": [
+        "Variante per Roccafiorita",
+        "Monte Kalfa"
+      ],
+      "ref": "182A",
+      "km": 6.1,
+      "technicalCAI": "T",
+      "rank": 2,
+      "status": "source_precheck"
+    },
+    {
+      "osmId": 19734957,
+      "caiId": 29054,
+      "region": 25,
+      "sda": 3,
+      "labels": [
+        "Km 1+ 800 SR82",
+        "Pratoni Santuario"
+      ],
+      "ref": "451",
+      "km": 3.3,
+      "technicalCAI": "E",
+      "rank": 2,
+      "status": "source_precheck"
+    },
+    {
+      "osmId": 20994140,
+      "caiId": 30984,
+      "region": 25,
+      "sda": 3,
+      "labels": [
+        "Dal SI di Villaromana",
+        "al sentiero 516 passando per Monte Fontecellese"
+      ],
+      "ref": "501",
+      "km": 5.4,
+      "technicalCAI": "E",
+      "rank": 2,
+      "status": "source_precheck"
+    },
+    {
+      "osmId": 9117541,
+      "caiId": 10833,
+      "region": 3,
+      "sda": 4,
+      "labels": [
+        "Innesto 116A nel Vallone del Faggeto",
+        "Monte Mai"
+      ],
+      "ref": "116C",
+      "km": 1.0,
+      "technicalCAI": "EE",
+      "rank": 1,
+      "status": "source_precheck"
+    },
+    {
+      "osmId": 11782866,
+      "caiId": 21218,
+      "region": 14,
+      "sda": 4,
+      "labels": [
+        "itinerario 120A",
+        "Monte San Valentino"
+      ],
+      "ref": "120H",
+      "km": 1.0,
+      "technicalCAI": "E",
+      "rank": 1,
+      "status": "source_precheck"
+    },
+    {
+      "osmId": 10478978,
+      "caiId": 3508,
+      "region": 25,
+      "sda": 3,
+      "labels": [
+        "Fonte Fredda",
+        "Sentiero P"
+      ],
+      "ref": "A12",
+      "km": 1.0,
+      "technicalCAI": "EE",
+      "rank": 1,
+      "status": "source_precheck"
+    },
+    {
+      "osmId": 10482907,
+      "caiId": 23717,
+      "region": 25,
+      "sda": 3,
+      "labels": [
+        "La Foce",
+        null
+      ],
+      "ref": "12",
+      "km": 5.4,
+      "technicalCAI": "EE",
+      "rank": 1,
+      "status": "source_precheck"
+    },
+    {
+      "osmId": 17636297,
+      "caiId": 9230,
+      "region": 25,
+      "sda": 3,
+      "labels": [
+        null,
+        "Monte Foltrone"
+      ],
+      "ref": "421",
+      "km": 3.3,
+      "technicalCAI": "E",
+      "rank": 1,
+      "status": "source_precheck"
+    },
+    {
+      "osmId": 12858060,
+      "caiId": 17480,
+      "region": 7,
+      "sda": 4,
+      "labels": [
+        null,
+        null
+      ],
+      "ref": "407",
+      "km": 2.9,
+      "technicalCAI": "E",
+      "rank": 0,
+      "status": "source_precheck"
+    },
+    {
+      "osmId": 13909142,
+      "caiId": 10651,
+      "region": 9,
+      "sda": 4,
+      "labels": [
+        null,
+        null
+      ],
+      "ref": "647",
+      "km": 1.1,
+      "technicalCAI": "E",
+      "rank": 0,
+      "status": "source_precheck"
+    },
+    {
+      "osmId": 14965231,
+      "caiId": 11144,
+      "region": 9,
+      "sda": 4,
+      "labels": [
+        null,
+        null
+      ],
+      "ref": "681",
+      "km": 3.4,
+      "technicalCAI": "E",
+      "rank": 0,
+      "status": "source_precheck"
+    },
+    {
+      "osmId": 15016151,
+      "caiId": 11173,
+      "region": 9,
+      "sda": 4,
+      "labels": [
+        null,
+        null
+      ],
+      "ref": "656",
+      "km": 2.0,
+      "technicalCAI": "E",
+      "rank": 0,
+      "status": "source_precheck"
+    },
+    {
+      "osmId": 15027373,
+      "caiId": 11152,
+      "region": 9,
+      "sda": 4,
+      "labels": [
+        null,
+        null
+      ],
+      "ref": "670",
+      "km": 1.3,
+      "technicalCAI": "T",
+      "rank": 0,
+      "status": "source_precheck"
+    },
+    {
+      "osmId": 15057414,
+      "caiId": 11174,
+      "region": 9,
+      "sda": 4,
+      "labels": [
+        null,
+        null
+      ],
+      "ref": "652",
+      "km": 1.8,
+      "technicalCAI": "E",
+      "rank": 0,
+      "status": "source_precheck"
+    },
+    {
+      "osmId": 18657261,
+      "caiId": 27923,
+      "region": 9,
+      "sda": 4,
+      "labels": [
+        null,
+        null
+      ],
+      "ref": "615C",
+      "km": 4.3,
+      "technicalCAI": "T",
+      "rank": 0,
+      "status": "source_precheck"
+    },
+    {
+      "osmId": 20271747,
+      "caiId": 30714,
+      "region": 10,
+      "sda": 4,
+      "labels": [
+        "percorso 161",
+        "percorso 161"
+      ],
+      "ref": "161V",
+      "km": 1.0,
+      "technicalCAI": "E",
+      "rank": 0,
+      "status": "source_precheck"
+    },
+    {
+      "osmId": 12766703,
+      "caiId": 21422,
+      "region": 13,
+      "sda": 4,
+      "labels": [
+        null,
+        null
+      ],
+      "ref": "664B",
+      "km": 2.5,
+      "technicalCAI": "E",
+      "rank": 0,
+      "status": "source_precheck"
+    },
+    {
+      "osmId": 13383651,
+      "caiId": 1107,
+      "region": 22,
+      "sda": 4,
+      "labels": [
+        null,
+        null
+      ],
+      "ref": "701",
+      "km": 8.3,
+      "technicalCAI": "E",
+      "rank": 0,
+      "status": "source_precheck"
+    },
+    {
+      "osmId": 21060563,
+      "caiId": 31032,
+      "region": 25,
+      "sda": 4,
+      "labels": [
+        null,
+        null
+      ],
+      "ref": "422F",
+      "km": 2.3,
+      "technicalCAI": "E",
+      "rank": 0,
+      "status": "source_precheck"
+    },
+    {
+      "osmId": 11964267,
+      "caiId": 21086,
+      "region": 26,
+      "sda": 4,
+      "labels": [
+        null,
+        null
+      ],
+      "ref": "370B",
+      "km": 2.3,
+      "technicalCAI": "E",
+      "rank": 0,
+      "status": "source_precheck"
+    },
+    {
+      "osmId": 9284011,
+      "caiId": 22120,
+      "region": 3,
+      "sda": 3,
+      "labels": [
+        null,
+        null
+      ],
+      "ref": null,
+      "km": 1.6,
+      "technicalCAI": "E",
+      "rank": 0,
+      "status": "source_precheck"
+    },
+    {
+      "osmId": 14755218,
+      "caiId": 1337,
+      "region": 7,
+      "sda": 3,
+      "labels": [
+        "Bivio 802, Sa Ruxi de Morettu",
+        "Bivio 801, Su Casteddu de Su Dinai"
+      ],
+      "ref": "802A",
+      "km": 1.9,
+      "technicalCAI": "E",
+      "rank": 0,
+      "status": "source_precheck"
+    },
+    {
+      "osmId": 17360765,
+      "caiId": 957,
+      "region": 7,
+      "sda": 3,
+      "labels": [
+        "Bivio 805 - 815, Arcu Is Pedras Biancas",
+        "Bivio 815 - 805, Arriu Sa Scova (Mara Solinas)"
+      ],
+      "ref": "805",
+      "km": 3.2,
+      "technicalCAI": "E",
+      "rank": 0,
+      "status": "source_precheck"
+    },
+    {
+      "osmId": 18349762,
+      "caiId": 896,
+      "region": 7,
+      "sda": 3,
+      "labels": [
+        "Bivio 803 - 806, Arcu Sa Spina",
+        "Bivio 811B - 806, Arcu Su Crabiolu"
+      ],
+      "ref": "806",
+      "km": 2.5,
+      "technicalCAI": "E",
+      "rank": 0,
+      "status": "source_precheck"
+    },
+    {
+      "osmId": 21147427,
+      "caiId": 31086,
+      "region": 7,
+      "sda": 3,
+      "labels": [
+        null,
+        null
+      ],
+      "ref": "343",
+      "km": 1.7,
+      "technicalCAI": "E",
+      "rank": 0,
+      "status": "source_precheck"
+    },
+    {
+      "osmId": 21993882,
+      "caiId": 31339,
+      "region": 7,
+      "sda": 3,
+      "labels": [
+        null,
+        null
+      ],
+      "ref": "437",
+      "km": 3.0,
+      "technicalCAI": "E",
+      "rank": 0,
+      "status": "source_precheck"
+    },
+    {
+      "osmId": 11826977,
+      "caiId": 21675,
+      "region": 12,
+      "sda": 3,
+      "labels": [
+        "Sentiero N323",
+        "Sentiero N323"
+      ],
+      "ref": "323a",
+      "km": 6.8,
+      "technicalCAI": "T",
+      "rank": 0,
+      "status": "source_precheck"
+    },
+    {
+      "osmId": 16317777,
+      "caiId": 14213,
+      "region": 13,
+      "sda": 3,
+      "labels": [
+        null,
+        null
+      ],
+      "ref": "614D",
+      "km": 2.6,
+      "technicalCAI": "E",
+      "rank": 0,
+      "status": "source_precheck"
+    },
+    {
+      "osmId": 16317838,
+      "caiId": 14543,
+      "region": 13,
+      "sda": 3,
+      "labels": [
+        null,
+        null
+      ],
+      "ref": "614F",
+      "km": 1.0,
+      "technicalCAI": "E",
+      "rank": 0,
+      "status": "source_precheck"
+    },
+    {
+      "osmId": 16317991,
+      "caiId": 14538,
+      "region": 13,
+      "sda": 3,
+      "labels": [
+        null,
+        null
+      ],
+      "ref": "805D",
+      "km": 4.1,
+      "technicalCAI": "E",
+      "rank": 0,
+      "status": "source_precheck"
+    },
+    {
+      "osmId": 16318075,
+      "caiId": 14536,
+      "region": 13,
+      "sda": 3,
+      "labels": [
+        null,
+        null
+      ],
+      "ref": "805G",
+      "km": 5.2,
+      "technicalCAI": "E",
+      "rank": 0,
+      "status": "source_precheck"
+    },
+    {
+      "osmId": 7847966,
+      "caiId": 11109,
+      "region": 24,
+      "sda": 3,
+      "labels": [
+        "Sentiero Rifugio Pirao 707",
+        "Sentiero Rifugio Saletti 718"
+      ],
+      "ref": "717A",
+      "km": 1.0,
+      "technicalCAI": "E",
+      "rank": 0,
+      "status": "source_precheck"
+    },
+    {
+      "osmId": 9014815,
+      "caiId": 22191,
+      "region": 24,
+      "sda": 3,
+      "labels": [
+        null,
+        null
+      ],
+      "ref": "626",
+      "km": 6.5,
+      "technicalCAI": "E",
+      "rank": 0,
+      "status": "source_precheck"
+    },
+    {
+      "osmId": 9014910,
+      "caiId": 22197,
+      "region": 24,
+      "sda": 3,
+      "labels": [
+        null,
+        null
+      ],
+      "ref": "627A",
+      "km": 1.1,
+      "technicalCAI": "T",
+      "rank": 0,
+      "status": "source_precheck"
+    },
+    {
+      "osmId": 9014959,
+      "caiId": 22193,
+      "region": 24,
+      "sda": 3,
+      "labels": [
+        null,
+        null
+      ],
+      "ref": "628",
+      "km": 5.8,
+      "technicalCAI": "T",
+      "rank": 0,
+      "status": "source_precheck"
+    },
+    {
+      "osmId": 9015122,
+      "caiId": 22190,
+      "region": 24,
+      "sda": 3,
+      "labels": [
+        null,
+        null
+      ],
+      "ref": "629",
+      "km": 1.6,
+      "technicalCAI": "T",
+      "rank": 0,
+      "status": "source_precheck"
+    },
+    {
+      "osmId": 9015403,
+      "caiId": 22188,
+      "region": 24,
+      "sda": 3,
+      "labels": [
+        null,
+        null
+      ],
+      "ref": "629A",
+      "km": 1.2,
+      "technicalCAI": "T",
+      "rank": 0,
+      "status": "source_precheck"
+    },
+    {
+      "osmId": 9818320,
+      "caiId": 21627,
+      "region": 24,
+      "sda": 3,
+      "labels": [
+        null,
+        null
+      ],
+      "ref": "971C",
+      "km": 1.2,
+      "technicalCAI": "E",
+      "rank": 0,
+      "status": "source_precheck"
+    },
+    {
+      "osmId": 13571058,
+      "caiId": 20810,
+      "region": 24,
+      "sda": 3,
+      "labels": [
+        null,
+        null
+      ],
+      "ref": "171A",
+      "km": 2.0,
+      "technicalCAI": "E",
+      "rank": 0,
+      "status": "source_precheck"
+    },
+    {
+      "osmId": 13658556,
+      "caiId": 20849,
+      "region": 24,
+      "sda": 3,
+      "labels": [
+        null,
+        null
+      ],
+      "ref": "163A",
+      "km": 3.0,
+      "technicalCAI": "T",
+      "rank": 0,
+      "status": "source_precheck"
+    },
+    {
+      "osmId": 11156606,
+      "caiId": 21912,
+      "region": 25,
+      "sda": 3,
+      "labels": [
+        null,
+        null
+      ],
+      "ref": null,
+      "km": 2.0,
+      "technicalCAI": "E",
+      "rank": 0,
+      "status": "source_precheck"
+    },
+    {
+      "osmId": 11156748,
+      "caiId": 21848,
+      "region": 25,
+      "sda": 3,
+      "labels": [
+        null,
+        null
+      ],
+      "ref": null,
+      "km": 3.5,
+      "technicalCAI": "E",
+      "rank": 0,
+      "status": "source_precheck"
+    },
+    {
+      "osmId": 11242130,
+      "caiId": 21897,
+      "region": 25,
+      "sda": 3,
+      "labels": [
+        null,
+        null
+      ],
+      "ref": "252",
+      "km": 1.8,
+      "technicalCAI": "E",
+      "rank": 0,
+      "status": "source_precheck"
+    },
+    {
+      "osmId": 11242131,
+      "caiId": 21899,
+      "region": 25,
+      "sda": 3,
+      "labels": [
+        null,
+        null
+      ],
+      "ref": "254",
+      "km": 4.8,
+      "technicalCAI": "EE",
+      "rank": 0,
+      "status": "source_precheck"
+    },
+    {
+      "osmId": 11242132,
+      "caiId": 21894,
+      "region": 25,
+      "sda": 3,
+      "labels": [
+        null,
+        null
+      ],
+      "ref": "260",
+      "km": 2.1,
+      "technicalCAI": "E",
+      "rank": 0,
+      "status": "source_precheck"
+    },
+    {
+      "osmId": 11733213,
+      "caiId": 14157,
+      "region": 25,
+      "sda": 3,
+      "labels": [
+        "Sentiero 501",
+        "Sentiero 501"
+      ],
+      "ref": "501B",
+      "km": 1.4,
+      "technicalCAI": "E",
+      "rank": 0,
+      "status": "source_precheck"
+    },
+    {
+      "osmId": 11734491,
+      "caiId": 19950,
+      "region": 25,
+      "sda": 3,
+      "labels": [
+        null,
+        null
+      ],
+      "ref": "504",
+      "km": 3.4,
+      "technicalCAI": "E",
+      "rank": 0,
+      "status": "source_precheck"
+    },
+    {
+      "osmId": 14351823,
+      "caiId": 12397,
+      "region": 25,
+      "sda": 3,
+      "labels": [
+        null,
+        null
+      ],
+      "ref": "122",
+      "km": 3.0,
+      "technicalCAI": "E",
+      "rank": 0,
+      "status": "source_precheck"
+    },
+    {
+      "osmId": 14960603,
+      "caiId": 18216,
+      "region": 25,
+      "sda": 3,
+      "labels": [
+        null,
+        null
+      ],
+      "ref": "220",
+      "km": 5.7,
+      "technicalCAI": "E",
+      "rank": 0,
+      "status": "source_precheck"
+    },
+    {
+      "osmId": 14961077,
+      "caiId": 3925,
+      "region": 25,
+      "sda": 3,
+      "labels": [
+        null,
+        null
+      ],
+      "ref": "274",
+      "km": 4.2,
+      "technicalCAI": "EE",
+      "rank": 0,
+      "status": "source_precheck"
+    },
+    {
+      "osmId": 15262452,
+      "caiId": 15965,
+      "region": 25,
+      "sda": 3,
+      "labels": [
+        null,
+        null
+      ],
+      "ref": "508A",
+      "km": 1.3,
+      "technicalCAI": "T",
+      "rank": 0,
+      "status": "source_precheck"
+    },
+    {
+      "osmId": 16740210,
+      "caiId": 12493,
+      "region": 25,
+      "sda": 3,
+      "labels": [
+        null,
+        null
+      ],
+      "ref": "147",
+      "km": 1.9,
+      "technicalCAI": "EE",
+      "rank": 0,
+      "status": "source_precheck"
+    },
+    {
+      "osmId": 16740211,
+      "caiId": 12286,
+      "region": 25,
+      "sda": 3,
+      "labels": [
+        null,
+        null
+      ],
+      "ref": "149",
+      "km": 1.8,
+      "technicalCAI": "EE",
+      "rank": 0,
+      "status": "source_precheck"
+    },
+    {
+      "osmId": 16740215,
+      "caiId": 12492,
+      "region": 25,
+      "sda": 3,
+      "labels": [
+        null,
+        null
+      ],
+      "ref": "143",
+      "km": 2.5,
+      "technicalCAI": "EE",
+      "rank": 0,
+      "status": "source_precheck"
+    },
+    {
+      "osmId": 16740721,
+      "caiId": 12487,
+      "region": 25,
+      "sda": 3,
+      "labels": [
+        null,
+        null
+      ],
+      "ref": "211",
+      "km": 2.7,
+      "technicalCAI": "E",
+      "rank": 0,
+      "status": "source_precheck"
+    },
+    {
+      "osmId": 16740740,
+      "caiId": 12480,
+      "region": 25,
+      "sda": 3,
+      "labels": [
+        null,
+        null
+      ],
+      "ref": "101",
+      "km": 2.1,
+      "technicalCAI": "EE",
+      "rank": 0,
+      "status": "source_precheck"
+    },
+    {
+      "osmId": 16757472,
+      "caiId": 12418,
+      "region": 25,
+      "sda": 3,
+      "labels": [
+        null,
+        null
+      ],
+      "ref": "142",
+      "km": 2.0,
+      "technicalCAI": "E",
+      "rank": 0,
+      "status": "source_precheck"
+    },
+    {
+      "osmId": 16757483,
+      "caiId": 5635,
+      "region": 25,
+      "sda": 3,
+      "labels": [
+        null,
+        null
+      ],
+      "ref": "114",
+      "km": 3.0,
+      "technicalCAI": "E",
+      "rank": 0,
+      "status": "source_precheck"
+    },
+    {
+      "osmId": 16759184,
+      "caiId": 12403,
+      "region": 25,
+      "sda": 3,
+      "labels": [
+        null,
+        null
+      ],
+      "ref": "106",
+      "km": 3.8,
+      "technicalCAI": "E",
+      "rank": 0,
+      "status": "source_precheck"
+    },
+    {
+      "osmId": 17408956,
+      "caiId": 28240,
+      "region": 25,
+      "sda": 3,
+      "labels": [
+        null,
+        null
+      ],
+      "ref": "411C",
+      "km": 1.7,
+      "technicalCAI": "E",
+      "rank": 0,
+      "status": "source_precheck"
+    },
+    {
+      "osmId": 18996082,
+      "caiId": 28243,
+      "region": 25,
+      "sda": 3,
+      "labels": [
+        null,
+        "Sentiero 425"
+      ],
+      "ref": "425h",
+      "km": 1.2,
+      "technicalCAI": "E",
+      "rank": 0,
+      "status": "source_precheck"
+    },
+    {
+      "osmId": 19170031,
+      "caiId": 28359,
+      "region": 25,
+      "sda": 3,
+      "labels": [
+        null,
+        null
+      ],
+      "ref": "217",
+      "km": 5.3,
+      "technicalCAI": "E",
+      "rank": 0,
+      "status": "source_precheck"
+    },
+    {
+      "osmId": 19170032,
+      "caiId": 28357,
+      "region": 25,
+      "sda": 3,
+      "labels": [
+        null,
+        null
+      ],
+      "ref": "218",
+      "km": 3.5,
+      "technicalCAI": "E",
+      "rank": 0,
+      "status": "source_precheck"
+    },
+    {
+      "osmId": 19170033,
+      "caiId": 28360,
+      "region": 25,
+      "sda": 3,
+      "labels": [
+        null,
+        null
+      ],
+      "ref": "219",
+      "km": 1.0,
+      "technicalCAI": "E",
+      "rank": 0,
+      "status": "source_precheck"
+    },
+    {
+      "osmId": 19170091,
+      "caiId": 28358,
+      "region": 25,
+      "sda": 3,
+      "labels": [
+        null,
+        null
+      ],
+      "ref": "224",
+      "km": 7.5,
+      "technicalCAI": "E",
+      "rank": 0,
+      "status": "source_precheck"
+    },
+    {
+      "osmId": 19174139,
+      "caiId": 28375,
+      "region": 25,
+      "sda": 3,
+      "labels": [
+        null,
+        null
+      ],
+      "ref": "10A",
+      "km": 1.6,
+      "technicalCAI": "E",
+      "rank": 0,
+      "status": "source_precheck"
+    },
+    {
+      "osmId": 19175535,
+      "caiId": 28374,
+      "region": 25,
+      "sda": 3,
+      "labels": [
+        null,
+        null
+      ],
+      "ref": "R11A",
+      "km": 3.3,
+      "technicalCAI": "E",
+      "rank": 0,
+      "status": "source_precheck"
+    },
+    {
+      "osmId": 20403637,
+      "caiId": 30798,
+      "region": 25,
+      "sda": 3,
+      "labels": [
+        "Bivio sent. 541",
+        "Bivio sent. 540F"
+      ],
+      "ref": "541A",
+      "km": 1.5,
+      "technicalCAI": "E",
+      "rank": 0,
+      "status": "source_precheck"
+    },
+    {
+      "osmId": 21017905,
+      "caiId": 31011,
+      "region": 25,
+      "sda": 3,
+      "labels": [
+        "Percorso 455",
+        "Percorso 450"
+      ],
+      "ref": "455A",
+      "km": 1.0,
+      "technicalCAI": "E",
+      "rank": 0,
+      "status": "source_precheck"
+    },
+    {
+      "osmId": 21396747,
+      "caiId": 31207,
+      "region": 25,
+      "sda": 3,
+      "labels": [
+        null,
+        null
+      ],
+      "ref": "422C",
+      "km": 1.3,
+      "technicalCAI": "E",
+      "rank": 0,
+      "status": "source_precheck"
+    },
+    {
+      "osmId": 8346981,
+      "caiId": 17539,
+      "region": 26,
+      "sda": 3,
+      "labels": [
+        "Intersezione percorso 647",
+        "Intersezione percorso 656"
+      ],
+      "ref": "647A",
+      "km": 1.8,
+      "technicalCAI": "E",
+      "rank": 0,
+      "status": "source_precheck"
+    },
+    {
+      "osmId": 2463540,
+      "caiId": 4034,
+      "region": 9,
+      "sda": 4,
+      "labels": [
+        "Scaglieri",
+        "248"
+      ],
+      "ref": "251",
+      "km": 2.7,
+      "technicalCAI": "E",
+      "rank": 1,
+      "status": "already_public"
+    },
+    {
+      "osmId": 10410113,
+      "caiId": 4005,
+      "region": 9,
+      "sda": 4,
+      "labels": [
+        null,
+        null
+      ],
+      "ref": "134",
+      "km": 1.5,
+      "technicalCAI": "E",
+      "rank": 0,
+      "status": "already_public"
+    },
+    {
+      "osmId": 10410500,
+      "caiId": 3968,
+      "region": 9,
+      "sda": 4,
+      "labels": [
+        null,
+        null
+      ],
+      "ref": "261A",
+      "km": 1.0,
+      "technicalCAI": "T",
+      "rank": 0,
+      "status": "already_public"
+    },
+    {
+      "osmId": 10410518,
+      "caiId": 3996,
+      "region": 9,
+      "sda": 4,
+      "labels": [
+        null,
+        null
+      ],
+      "ref": "243",
+      "km": 3.8,
+      "technicalCAI": "T",
+      "rank": 0,
+      "status": "already_public"
+    }
+  ],
+  "schema": "cai-004-named-foot-access-preflight-v1",
+  "liveSHA256": "aed24cddaaae5b08ee42e8808729a6d25f58c3d692cb75f3933a9af1162cd7b3",
+  "scope": "National prior edge-exact subset without qualifying road endpoints. Precheck only: named locations do not prove publicly documented pedestrian access, no tour recommendation or publication."
+}
