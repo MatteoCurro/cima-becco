@@ -1,0 +1,94 @@
+name: Atlas V2 consolidated legacy source recovery
+on:
+  push:
+    branches: [audit/atlas-v2-cutover-baseline-20261209]
+    paths: ['.github/workflows/atlas-v2-legacy-source-recovery.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Recover pinned release and exact evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/baseline /tmp/evidence /tmp/recovery
+          gh api repos/MatteoCurro/cima-becco/actions/artifacts/16278855399/zip >/tmp/baseline.zip
+          unzip -q /tmp/baseline.zip -d /tmp/baseline
+          gh api repos/MatteoCurro/cima-becco/actions/artifacts/16280336759/zip >/tmp/evidence.zip
+          unzip -q /tmp/evidence.zip -d /tmp/evidence
+          python3 - <<'PY'
+          import json,hashlib,zipfile,tarfile,shutil,pathlib,collections,re,math
+          root=pathlib.Path('/tmp/baseline')
+          manifest=json.loads((root/'manifest.json').read_text())
+          p=root/'original-pages.zip'
+          if hashlib.sha256(p.read_bytes()).hexdigest()!=manifest['zip_sha256']:raise RuntimeError('Baseline checksum')
+          with zipfile.ZipFile(p) as z:
+              members=[m for m in z.infolist() if m.filename.endswith(('.tar','.tar.gz','.tgz'))]
+              if len(members)!=1:raise RuntimeError('Tar mismatch')
+              with z.open(members[0]) as src,open('/tmp/pages.tar','wb') as dst:shutil.copyfileobj(src,dst)
+          rows=json.loads(pathlib.Path('/tmp/evidence/legacy-trails.json').read_text())
+          if len(rows)!=241 or len({r['slug'] for r in rows})!=241:raise RuntimeError('Unexpected legacy set')
+          out=pathlib.Path('/tmp/recovery')
+          files={}
+          resolved=[]
+          with tarfile.open('/tmp/pages.tar','r:*') as tar:
+              idx={m.name.removeprefix('./'):m for m in tar if m.isfile()}
+              def read(path):return tar.extractfile(idx[path]).read()
+              for row in rows:
+                  slug=row['slug'];sources=row['sources'];valid=[s for s in sources if s['valid']]
+                  if not valid:raise RuntimeError('No valid geometry: '+slug)
+                  selected=sorted(valid,key=lambda s:(s['path']=='data/routes.json',s['path'],s['pointer']))[0]
+                  path=selected['path']
+                  raw=read(path)
+                  doc=json.loads(raw)
+                  pointer=selected['pointer']
+                  record=doc
+                  for key in pointer.split('/')[1:]:record=record[int(key)] if isinstance(record,list) else record[key]
+                  if record['slug']!=slug:raise RuntimeError('Source ID mismatch')
+                  activity=record.get('activity')
+                  if activity=='ferrata' and re.fullmatch(r'osm-ferrata-[1-9][0-9]*',slug):kind='legacy_ferrata'
+                  elif activity=='hike' and re.fullmatch(r'memo-anpi-[1-9][0-9]*',slug) and record.get('sourceUrl','').startswith('https://memo.anpi.it/percorsi/'):kind='external_hike'
+                  elif activity=='hike' and re.fullmatch(r'rpe-piemonte-[a-z0-9]{2,13}',slug) and record.get('sourceUrl')=='https://www.geoportale.piemonte.it/geonetwork/geonetwork/api/records/r_piemon:5202db04-0c5f-4417-b9af-de3949066860':kind='external_hike'
+                  elif activity=='hike' and slug=='anello-baccu-e-praidas-monte-ferru' and record.get('proposalKind')=='closed-loop' and record.get('seoIndexable') is False:kind='proposed_loop'
+                  else:raise RuntimeError('Unknown source classification '+slug)
+                  sha=hashlib.sha256(raw).hexdigest();blob=hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()
+                  if sha not in files:
+                      (out/(sha+'.json')).write_bytes(raw)
+                      files[sha]={'sha256':sha,'blob_sha':blob,'path':'release/76b6fd8f1d468e1c94fd63352e5fc26799666edd/'+path,'bytes':len(raw)}
+                  resolved.append({'id':slug,'path':row['catalog']['path'],'name':row['catalog']['name'],'class':kind,'source_path':files[sha]['path'],'source_blob_sha':blob,'source_pointer':pointer,'asset_sha256':sha,'record':record})
+              classes=collections.Counter(r['class'] for r in resolved)
+              if classes!={'legacy_ferrata':91,'external_hike':149,'proposed_loop':1}:raise RuntimeError(str(classes))
+          (out/'records.json').write_text(json.dumps(resolved,ensure_ascii=False,separators=(',',':')))
+          (out/'files.json').write_text(json.dumps(list(files.values()),separators=(',',':')))
+          print('LEGACY_FILES='+json.dumps(list(files.values()),separators=(',',':')))
+          print('LEGACY_COUNTS='+json.dumps({'classes':classes,'files':len(files),'bytes':sum(f['bytes'] for f in files.values())}))
+          PY
+      - name: Prepare lossless field hashes and record metadata
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';import {createHash} from 'node:crypto';
+          const p='/tmp/recovery/',rows=JSON.parse(fs.readFileSync(p+'records.json'));
+          const keys=['coordinates','segments','geometry','track','gpx','elevationProfile'];
+          const sha=x=>createHash('sha256').update(x).digest('hex');
+          const metadata=rows.map(({record,...r})=>{
+            const payload={...record},external_fields={};
+            for(const k of keys)if(Object.hasOwn(record,k)){
+              external_fields['/'+k]={source_path:r.source_path,source_blob_sha:r.source_blob_sha,source_pointer:r.source_pointer+'/'+k,field_sha256:sha(JSON.stringify(record[k])),point_count:k==='coordinates'?record[k].length:null};
+              delete payload[k];
+            }
+            if(!external_fields['/coordinates'])throw Error('Missing coordinates');
+            return {...r,payload,external_fields};
+          });
+          fs.writeFileSync(p+'metadata.json',JSON.stringify(metadata));
+          for(const row of metadata)console.log('LEGACY_METADATA='+JSON.stringify(row));
+          JS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: atlas-v2-legacy-recovery-source-bundle
+          path: /tmp/recovery/
+          retention-days: 30
