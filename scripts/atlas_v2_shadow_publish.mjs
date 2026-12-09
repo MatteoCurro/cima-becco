@@ -10,6 +10,13 @@ import {createHash} from 'node:crypto';
 import {isDeepStrictEqual as equal} from 'node:util';
 import {readFileSync,writeFileSync,mkdirSync,cpSync,readdirSync,existsSync,statSync} from 'node:fs';
 import {join,resolve,relative} from 'node:path';
+import {withCaiDisplayName} from './stage_cai_public_catalog_v1.mjs';
+import {findTrailLandmark,indexTrailLandmarks} from '../src/lib/trailNumberTitle.js';
+import {mergeRefugesForSeo} from './merge_refuges_for_seo.mjs';
+import {mergeSheltersForSeo} from './merge_shelters_for_seo.mjs';
+import {mergeSettlementsForSeo} from './merge_settlements_for_seo.mjs';
+import {applyRuralStructureEvidence} from '../src/lib/ruralStructureEvidence.js';
+import {execFileSync} from 'node:child_process';
 import {applyRevisionFields} from '../src/lib/atlasV2Projection.mjs';
 import {pointerPath,valueAt} from './atlas_v2_record_projection.mjs';
 const [baselineArg,exportArg,outputArg]=process.argv.slice(2);
@@ -30,6 +37,30 @@ function putAt(doc,pointer,value){
  const path=pointerPath(pointer),parent=path.length===1?doc:valueAt(doc,path.slice(0,-1));
  if(!parent||typeof parent!=='object'||!Object.hasOwn(parent,path.at(-1)))throw Error('Existing record pointer required');
  parent[path.at(-1)]=structuredClone(value);
+}
+// Use the SAME release transformations, pinned to the deployed source commit.
+const deployedCommit='76b6fd8f1d468e1c94fd63352e5fc26799666edd';
+const fromGit=path=>execFileSync('git',['show',deployedCommit+':'+path],{maxBuffer:24*1024*1024});
+const namesConfig=JSON.parse(fromGit('data/osm2cai/name-release-v1.json'));
+const titleBytes=fromGit('data/osm2cai/route-display-names-v1.json');
+if(!namesConfig.enabled||createHash('sha256').update(titleBytes).digest('hex')!==namesConfig.idsSha256)throw Error('Pinned CAI titles not verified');
+const caiNames=JSON.parse(titleBytes);
+const data=p=>JSON.parse(readFileSync(join(baseline,p),'utf8'));
+const places=applyRuralStructureEvidence(mergeSettlementsForSeo(mergeSheltersForSeo(mergeRefugesForSeo(
+ data('alpine-places.json').places??[],data('atlas/refuges-v1.json')),data('atlas/shelters-v1.json')),data('atlas/settlements-v1.json')),data('atlas/alpine-structure-evidence-v1.json'));
+const summits=data('atlas/summits-v1.json').entities.filter(e=>e.kind==='summit'&&e.quality?.gate==='G2'&&e.quality?.seoIndexable===true&&!e.quality?.reviewRequired&&!e.quality?.slugRequiresReview&&e.geo?.point&&e.textSources?.some(t=>t.text&&t.licence&&t.sourceUrl)&&e.media?.some(m=>m.kind==='photo'&&m.subjectVerified&&m.reuseAllowed&&m.licence&&m.author));
+const peaks=Object.keys(data('peaks/index.json').cells).filter(key=>/^(35|40|45)_(0|5|10|15)$/.test(key))
+ .flatMap(key=>data('peaks/'+key+'.json'))
+ .filter(([id,,lat,lng,,,country,feature])=>Number.isSafeInteger(id)&&Number.isFinite(lat)&&Number.isFinite(lng)&&country==='IT'&&['MT','PK'].includes(feature))
+ .map(([id,name,lat,lng])=>({id:'geonames:'+id,name,lat,lng,kind:'summit'}));
+const landmarks=indexTrailLandmarks([
+ ...places.filter(p=>p.osmUrl?.startsWith('https://www.openstreetmap.org/')||p.id).map(({id,slug,name,lat,lng,kind,osmUrl})=>({id:id||osmUrl||slug,name,lat,lng,kind})),
+ ...summits.map(e=>({id:'geonames:'+e.sourceIds.geonames,name:e.name,...e.geo.point,kind:'summit'})),
+ ...peaks,
+]);
+function adaptTrail(route){
+ const renamed=withCaiDisplayName(route,caiNames),landmark=findTrailLandmark(renamed,landmarks);
+ return landmark?{...renamed,titleLandmark:landmark}:renamed;
 }
 function addRouteFile(path){
  const f=file(path),a=Array.isArray(f.original)?f.original:f.original.routes;
@@ -75,8 +106,10 @@ function projectRoute(row){
   const original=getAt(file(loc.path).original,loc.pointer);
   if(!Array.isArray(original.coordinates)||original.coordinates.length!==ref.point_count||hash(original.coordinates)!==ref.field_sha256)throw Error('Original geometry field hash mismatch');
   const reconstructed={...row.payload,coordinates:structuredClone(original.coordinates)};
-  assertSame(reconstructed,original);
-  return {loc,value:overlay(row,reconstructed)};
+  // The actual frontend tiles already apply the CAI display-name and landmark adapters.
+  const baselineProjected=adaptTrail(reconstructed);
+  assertSame(baselineProjected,original);
+  return {loc,value:adaptTrail(overlay(row,reconstructed))};
  });
  for(const {loc,value} of prepared)claim(row,loc,value);
 }
@@ -132,7 +165,7 @@ function projectTrekRoot(row){
 }
 function run(row,fn){
  const s=stats[row.kind]??={records:0,projected:0,blocked:0};s.records++;
- try{fn(row);s.projected++}catch(e){s.blocked++;failures.push({kind:row.kind,atlas_id:row.atlas_id,reason:e instanceof Error?e.message:'Unknown projection error'});}
+ try{fn(row);s.projected++}catch(e){s.blocked++;failures.push({kind:row.kind,atlas_id:row.atlas_id,reason:e instanceof Error?e.message:'Unknown projection error',sourcePath:row.source_path??null});}
 }
 for(const row of rows.filter(r=>r.kind!=='trekking'))run(row,row.kind==='trail'?projectRoute:projectDirect);
 for(const row of rows.filter(r=>r.kind==='trekking'&&r.payload.recordType!=='project'))run(row,projectTrekChild);
