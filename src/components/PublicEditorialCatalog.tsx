@@ -32,7 +32,8 @@ export function PublicEditorialCatalog({category}:{category:EditorialCatalogCate
   },[category,visible,rows,retry]);
   function navigate(query:string,nextPage:number,nextStatus:PublicCatalogStatus=status){
     setTerm(query);setPage(nextPage);setStatus(nextStatus);
-    window.history.replaceState(null,'',publicCatalogHref(category,query,nextPage,nextStatus));
+    const recovery=new URLSearchParams(window.location.search).get('anteprima')==='off';
+    window.history.replaceState(null,'',publicCatalogHref(category,query,nextPage,nextStatus)+(recovery?'&anteprima=off':''));
   }
   const links=editable?.rows===visible?editable.links:null;
   const categoryInfo=EDITORIAL_CATALOG_CATEGORIES[category];
