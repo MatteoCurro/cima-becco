@@ -1,5 +1,6 @@
 import {atlasV2PreviewEnabled,atlasV2PreviewReadOnly} from '../lib/atlasV2Cms';
 import {AtlasV2FieldsPanel} from './AtlasV2FieldsPanel';
+import {AtlasV2JsonPreview} from './AtlasV2JsonPreview';
 import {AtlasV2SourcePanels} from './AtlasV2CandidatePanels';
 import {AtlasV2MediaPanel} from './AtlasV2MediaPanel';
 import {AtlasV2RelationsEditor} from './AtlasV2RelationsEditor';
@@ -159,11 +160,12 @@ export function Editor({ target, close, titleInShell }: { target: RevisionTarget
   if(controller.candidate){const candidate=controller.candidate;
     panels.push({id:'atlas-fields',label:'Informazioni',content:<AtlasV2FieldsPanel specs={controller.fieldSpecs} inventory={controller.fieldInventory} payload={candidate.payload} fields={draft.atlas_fields??{}} onChange={controller.changeAtlasField} onSave={()=>void controller.save()} onDiscard={controller.discard} dirty={dirty} pending={pending} readOnly={readOnly} richProblem={controller.richProblem}/>},
       {id:'atlas-data',label:'Fonti (avanzate)',content:<AtlasV2SourcePanels candidate={candidate} mode="data"/>},
+      {id:'atlas-json',label:'Anteprima JSON',content:<AtlasV2JsonPreview candidate={candidate} target={target} specs={controller.fieldSpecs} draft={draft}/>},
       {id:'atlas-media',label:'Media',content:<AtlasV2MediaPanel key={candidate.entity_id} candidate={candidate}/>},
       {id:'atlas-map',label:'Mappa e traccia',content:<AtlasV2SourcePanels candidate={candidate} mode="map"/>},
       {id:'atlas-relations',label:'Relazioni',content:<AtlasV2RelationsEditor key={candidate.entity_id} candidate={candidate}/>});
     if(target.kind.startsWith("climbing_"))panels.push({id:"atlas-climbing",label:"Falesia, settori e vie",content:<AtlasV2ClimbingEditor key={candidate.entity_id} candidate={candidate}/>});
-    const order=["atlas-climbing","atlas-fields","scheda","atlas-media","atlas-map","atlas-relations","cronologia","atlas-data"];panels.sort((a,b)=>order.indexOf(a.id)-order.indexOf(b.id));
+    const order=["atlas-climbing","atlas-fields","scheda","atlas-media","atlas-map","atlas-relations","cronologia","atlas-json","atlas-data"];panels.sort((a,b)=>order.indexOf(a.id)-order.indexOf(b.id));
   }
   return <div className="cb-editorial-workspace__panel">
     {!titleInShell && <h3>{target.display_name}</h3>}
