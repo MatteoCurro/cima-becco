@@ -1,0 +1,45 @@
+name: Atlas V2 archive three missing source shards
+on:
+  push:
+    branches: [audit/atlas-v2-cutover-baseline-20261209]
+    paths: ['.github/workflows/atlas-v2-trail-archive-recovery.yml']
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 76b6fd8f1d468e1c94fd63352e5fc26799666edd
+          persist-credentials: false
+      - name: Transfer exact immutable source bytes to existing private bucket
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/archive-report
+          while read -r expected file; do
+            echo "$expected  $file" | sha256sum -c -
+            TOKEN=$(curl --fail --silent --show-error -H "Authorization: Bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=cimabecco-trail-recovery-20261209" | jq -er .value)
+            echo "::add-mask::$TOKEN"
+            out="/tmp/archive-report/$(basename "$file")"
+            for attempt in 1 2 3 4 5 6; do
+              code=$(curl --silent --show-error --max-time 60 -o "$out" -w '%{http_code}' -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/octet-stream" --data-binary @"$file" https://xdzqxliaodmpwnbyjntd.supabase.co/functions/v1/atlas-v2-trail-recovery-archive)
+              if [ "$code" = 200 ]; then break; fi
+              if [ "$code" != 404 ] && [ "$code" != 401 ]; then echo "Transfer refused: HTTP $code"; exit 1; fi
+              sleep 10
+            done
+            jq -e --arg sha "$expected" '.verified==true and .sha256==$sha' "$out"
+            echo "ARCHIVE_RESULT=$(jq -c . "$out")"
+          done <<'FILES'
+          ea52fc3d8c1b40009c8ed74767e2ad9b818f4c70fea5f84c84c81d0c6a1fc43b public/data/routes-tiles/it_41_15_000.json
+          5390422a40ccef04f7a1a47ceacf48f4436ec8b281d3a26dbd93ed3a43ced6f1 public/data/routes-tiles/it_42_10_000.json
+          dfd417b6d6c014b98c3396fbe4de4111625766ea48c9db1c4d187dc5e952d00e public/data/routes-tiles/it_42_10_001.json
+          FILES
+      - uses: actions/upload-artifact@v4
+        with:
+          name: atlas-v2-trail-recovery-archive-receipts
+          path: /tmp/archive-report/
+          if-no-files-found: error
+          retention-days: 30
