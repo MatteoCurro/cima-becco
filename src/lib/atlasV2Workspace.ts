@@ -36,7 +36,7 @@ export function parseArchiveCoordinates(root:unknown,pointer:string):RoutePoint[
  if(!Array.isArray(c)||c.length<2||!c.every(p=>Array.isArray(p)&&p.length>=3&&p.slice(0,3).every(Number.isFinite)&&Math.abs(p[0])<=180&&Math.abs(p[1])<=90))throw Error('Coordinate archivio non valide');
  return c as RoutePoint[];
 }
-export async function readArchivedRoute(candidate:Candidate,signal:AbortSignal):Promise<Route|null>{
+export async function readArchivedRouteRecord(candidate:Candidate,signal:AbortSignal):Promise<Record<string,unknown>|null>{
  const {data,error}=await supabase.rpc('cima_atlas_v2_track_reference',{p_entity:candidate.entity_id}).abortSignal(signal);
  if(error)throw Error('Riferimento traccia non disponibile');if(!data)return null;
  const ref=data as {storage_key:string;sha256:string;stored_sha256:string;pointer:string;bytes:number};
@@ -52,7 +52,23 @@ export async function readArchivedRoute(candidate:Candidate,signal:AbortSignal):
  const root=JSON.parse(new TextDecoder().decode(raw));
  const coordinates=parseArchiveCoordinates(root,ref.pointer);
  if(signal.aborted)return null;
- const p=candidate.payload;
+ const fields=obj(candidate.external_fields);
+ const record:Record<string,unknown>={...candidate.payload};
+ for(const [path,rawRef] of Object.entries(fields)){
+  const source=obj(rawRef),key=path.slice(1);
+  if(!/^\/[A-Za-z][A-Za-z0-9_]*$/.test(path)||Object.hasOwn(record,key)||typeof source.source_pointer!=='string')throw Error('Campo esterno non supportato');
+  const value=path==='/coordinates'?coordinates:jsonPointer(root,source.source_pointer);
+  if(value===undefined||typeof source.field_sha256!=='string')throw Error('Riferimento campo esterno non verificato');
+  const bytes=new TextEncoder().encode(JSON.stringify(value));
+  if(await sha(bytes.buffer)!==source.field_sha256)throw Error('Checksum del campo esterno diverso dalla fonte');
+  record[key]=value;
+ }
+ return record;
+}
+export async function readArchivedRoute(candidate:Candidate,signal:AbortSignal):Promise<Route|null>{
+ const p=await readArchivedRouteRecord(candidate,signal);
+ if(!p||signal.aborted)return null;
+ const coordinates=p.coordinates as RoutePoint[];
  if(![p.distanceM,p.gainM,p.lossM].every(Number.isFinite)||typeof p.slug!=='string')throw Error('Metadati percorso incompleti');
  return {...p,name:candidate.display_name,slug:p.slug,coordinates,venueSlugs:Array.isArray(p.venueSlugs)?p.venueSlugs:[],distanceM:Number(p.distanceM),gainM:Number(p.gainM),lossM:Number(p.lossM),loop:p.loop===true,source:'curated'} as Route;
 }
