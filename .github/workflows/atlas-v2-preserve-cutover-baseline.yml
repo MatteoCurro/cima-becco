@@ -1,0 +1,72 @@
+name: Atlas V2 preserve deployed cutover baseline
+on:
+  push:
+    branches: [audit/atlas-v2-cutover-baseline-20261209]
+    paths: ['.github/workflows/atlas-v2-preserve-cutover-baseline.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  preserve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Recover immutable deployed Pages artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p retained
+          gh api repos/MatteoCurro/cima-becco/actions/artifacts/16272552147/zip > retained/original-pages.zip
+          python3 - <<'PY'
+          import hashlib, json, pathlib, shutil, tarfile, zipfile
+          root = pathlib.Path('retained')
+          archive = root / 'original-pages.zip'
+          def digest(stream):
+              h = hashlib.sha256()
+              for chunk in iter(lambda: stream.read(1024 * 1024), b''):
+                  h.update(chunk)
+              return h.hexdigest()
+          with archive.open('rb') as f:
+              zip_sha = digest(f)
+          with zipfile.ZipFile(archive) as z:
+              members = [x for x in z.infolist() if not x.is_dir() and x.filename.endswith(('.tar', '.tar.gz', '.tgz'))]
+              if len(members) != 1:
+                  raise RuntimeError(f'Unexpected Pages archive layout: {len(members)} tar files')
+              with z.open(members[0]) as src, open('pages.tar', 'wb') as dst:
+                  shutil.copyfileobj(src, dst)
+          with open('pages.tar', 'rb') as f:
+              tar_sha = digest(f)
+          inventory = {}
+          catalog = None
+          with tarfile.open('pages.tar', 'r:*') as tar:
+              for item in tar:
+                  if not item.isfile():
+                      continue
+                  path = item.name.removeprefix('./')
+                  if path in inventory:
+                      raise RuntimeError(f'Duplicate path: {path}')
+                  with tar.extractfile(item) as f:
+                      inventory[path] = {'sha256': digest(f), 'bytes': item.size}
+                  if path == 'data/atlas/editorial-catalog-v1.json':
+                      with tar.extractfile(item) as f:
+                          catalog = f.read()
+          if catalog is None:
+              raise RuntimeError('Editorial catalog missing from deployed archive')
+          rows = json.loads(catalog)['rows']
+          if len(rows) != 73498 or len({r['path'] for r in rows}) != len(rows):
+              raise RuntimeError('Unexpected baseline editorial paths')
+          (root / 'editorial-catalog-v1.json').write_bytes(catalog)
+          (root / 'file-inventory.json').write_text(json.dumps(inventory, sort_keys=True, separators=(',', ':')) + '\n')
+          manifest = {'source_run': 48282830157, 'source_artifact': 16272552147, 'source_commit': '76b6fd8f1d468e1c94fd63352e5fc26799666edd', 'zip_sha256': zip_sha, 'tar_sha256': tar_sha, 'catalog_sha256': hashlib.sha256(catalog).hexdigest(), 'editorial_paths': len(rows), 'files': len(inventory)}
+          (root / 'manifest.json').write_text(json.dumps(manifest, indent=2) + '\n')
+          print(json.dumps(manifest))
+          PY
+      - name: Retain already deployed public baseline only
+        uses: actions/upload-artifact@v4
+        with:
+          name: atlas-v2-baseline-48282830157
+          path: retained/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 90
