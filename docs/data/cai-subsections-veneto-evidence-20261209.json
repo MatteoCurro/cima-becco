@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "CAI_SUBSECTION_MANUAL_EVIDENCE_STAGING_V1",
+  "checkedOn": "2026-12-09",
+  "eligibleForPublication": false,
+  "rows": [
+    {
+      "name": "Sandrigo",
+      "region": "Veneto",
+      "sourceType": "cai_subsection",
+      "status": "parent_verified_code_missing",
+      "parentName": "MAROSTICA",
+      "parentOrganizationId": "org:cai:sezione:9220026",
+      "officialSubsectionCode": null,
+      "eligibleForPublication": false,
+      "evidenceUrls": [
+        "https://caimarostica.it/sottosezione-sandrigo/"
+      ],
+      "contacts": {
+        "address": "Via S. Gaetano, Patronato Arena",
+        "city": "Sandrigo",
+        "email": "sandrigo@caimarostica.it",
+        "phone": null
+      },
+      "review": "La madre attesta costituzione, sede e email della sottosezione, separate dal piè di pagina di Marostica. Numero mobile non riportato nel candidato finché rimane dubbio se assegnato alla sede o a un referente."
+    },
+    {
+      "name": "Arsiero",
+      "region": "Veneto",
+      "sourceType": "cai_subsection",
+      "status": "parent_verified_code_missing",
+      "parentName": "THIENE",
+      "parentOrganizationId": "org:cai:sezione:9220014",
+      "officialSubsectionCode": null,
+      "eligibleForPublication": false,
+      "evidenceUrls": [
+        "https://www.caithiene.it/sottosezione-di-arsiero/",
+        "https://www.caithiene.it/statuto/"
+      ],
+      "contacts": {
+        "address": "Via Nazioni Unite, 3",
+        "city": "Arsiero",
+        "email": "cai_arsiero@libero.it",
+        "phone": null
+      },
+      "review": "Indirizzo ed email nella sezione contatti locale; non sostituire il telefono mancante con quello di Thiene."
+    }
+  ]
+}

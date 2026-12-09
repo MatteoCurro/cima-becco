@@ -1,6 +1,6 @@
 {
   "schemaVersion": "CAI_SUBSECTION_MANUAL_EVIDENCE_STAGING_V1",
-  "checkedOn": "2026-12-03",
+  "checkedOn": "2026-12-09",
   "eligibleForPublication": false,
   "rows": [
     {
@@ -68,16 +68,18 @@
       "name": "Pantelleria",
       "region": "Sicilia",
       "sourceType": "cai_subsection",
-      "status": "parent_unverified_code_missing",
-      "parentName": null,
-      "parentOrganizationId": null,
+      "status": "parent_verified_code_missing",
+      "parentName": "PETRALIA SOTTANA",
+      "parentOrganizationId": "org:cai:sezione:9246003",
       "officialSubsectionCode": null,
       "eligibleForPublication": false,
       "evidenceUrls": [
         "https://www.parconazionalepantelleria.it/news-dettaglio.php?id=63399",
-        "https://organizzazione.cai.it/gr-sicilia/chi-siamo/sezioni-cai-della-sicilia/"
+        "https://organizzazione.cai.it/gr-sicilia/chi-siamo/sezioni-cai-della-sicilia/",
+        "https://caiscuola.cai.it/news/parco-nazionale-isola-di-pantelleria-2016-2026-cai-scuola/",
+        "https://www.parconazionalepantelleria.it/pagina.php?id=60"
       ],
-      "review": "Parco nazionale e gruppo regionale confermano la sottosezione; parent non attestato esplicitamente."
+      "review": "CAI Scuola e Parco nazionale attestano il parent Petralia Sottana, verificato con API CAI per il solo codice della sezione madre. Codice della sottosezione e sede non attestati."
     },
     {
       "name": "Santo Stefano Quisquina dei Monti Sicani",
@@ -95,6 +97,23 @@
       ],
       "review": "Sezione Catania identifica pubblicamente il soggetto come propria sottosezione a luglio 2026; snapshot centrale lo materializza come sezione. Verificare un atto di promozione con data prima di cambiare o creare scheda.",
       "conflictingOrganizationId": "org:cai:sezione:9246022"
+    },
+    {
+      "name": "Troina",
+      "region": "Sicilia",
+      "sourceType": "cai_subsection",
+      "status": "conflicting_current_type",
+      "parentName": null,
+      "parentOrganizationId": null,
+      "officialSubsectionCode": null,
+      "eligibleForPublication": false,
+      "evidenceUrls": [
+        "https://organizzazione.cai.it/gr-sicilia/2026/05/festa-cai-sicilia-a-troina/",
+        "https://www.halleyweb.com/clubalp/zf/index.php/atti-amministrativi/delibere",
+        "https://www.cai.it/wp-content/themes/yecthemes/customFunctions/responseWebServiceCAI.php?codice=9246021&tipo=sezione"
+      ],
+      "review": "Sottosezione nella notizia regionale di maggio; delibera CDC n. 118 del 20 giugno indica un parere sulla costituzione, non documenta qui la decorrenza. API nominativa oggi rende SEZ. TROINA e G0 la contiene già. Non generare una seconda scheda; data e sezione madre storica distinte da riconciliare.",
+      "conflictingOrganizationId": "org:cai:sezione:9246021"
     }
   ]
 }
