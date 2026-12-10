@@ -45,18 +45,19 @@ begin
  elsif cardinality(v_entities)=1 then
   v_entity:=v_entities[1];
   select kind into v_kind from public.cima_atlas_entities where entity_id=v_entity;
-  if v_kind<>p_kind or (p_match is not null and p_match<>v_entity) then v_decision:='review';v_entity:=null;
+  if (v_kind<>p_kind and not (p_kind='itinerary' and v_kind='trail')) or (p_match is not null and p_match<>v_entity) then v_decision:='review';v_entity:=null;
   elsif exists(select 1 from cima_atlas_v2_private.entity_source_links where entity_id=v_entity and source_id=c.source_id and relation in ('identity','describes')) then v_decision:='already_present';
   else v_decision:='link_existing';end if;
  elsif p_match is not null then
   -- A match supplied by the trusted reconciliation process must be proven,
   -- not an arbitrary nearest entity. Its kind is checked against the live DB.
   select kind into v_kind from public.cima_atlas_entities where entity_id=p_match;
-  if v_kind=p_kind and p_crosswalk->>'status'='verified_equivalence' and p_crosswalk->>'canonical_entity_id'=p_match::text and length(coalesce(p_crosswalk->>'method',''))>0
+  if (v_kind=p_kind or (p_kind='itinerary' and v_kind='trail' and p_crosswalk->>'complete_route_verified'='true')) and p_crosswalk->>'status'='verified_equivalence' and p_crosswalk->>'canonical_entity_id'=p_match::text and length(coalesce(p_crosswalk->>'method',''))>0
   then v_entity:=p_match;v_decision:='link_existing';
   else v_decision:='review';end if;
  elsif p_crosswalk->>'status' is distinct from 'verified_no_equivalence' or p_crosswalk->>'catalog_checked' is distinct from 'true'
   or c.italian_title is null then v_decision:='review';
+ elsif p_kind='itinerary' and c.normalized_facts->'activities' is distinct from '["hiking"]'::jsonb then v_decision:='review';
  elsif p_kind in ('itinerary','ski_tour','ferrata') and (c.geometry_summary->>'gate' is distinct from 'line_candidate' or coalesce((c.geometry_summary->>'points')::int,0)<8) then v_decision:='review';
  elsif p_kind in ('summit','pass','lake','refuge','bivouac','climbing_crag','gym') and (c.latitude is null or c.longitude is null) then v_decision:='review';
  else
@@ -110,7 +111,7 @@ begin
    if v_parent is not null then insert into cima_atlas_v2_private.entity_relations(from_entity_id,to_entity_id,relation_type,evidence) values(v_entity,v_parent,'part_of',jsonb_build_object('publication_state','candidate','method','verified_source_parent','source_id',c.source_id));end if;
    if p_kind='itinerary' and not cima_atlas_v2_private.itinerary_track_ok(v_entity) then raise exception 'canonical track verification failed';end if;
   else
-   insert into cima_atlas_v2_private.entity_source_links(entity_id,source_id,relation,evidence) values(v_entity,c.source_id,'describes',v_evidence||jsonb_build_object('publication_state','candidate')) on conflict do nothing;
+   insert into cima_atlas_v2_private.entity_source_links(entity_id,source_id,relation,evidence) values(v_entity,c.source_id,case when coalesce(cardinality(v_entities),0)=0 then 'identity' else 'describes' end,v_evidence||jsonb_build_object('publication_state','candidate')) on conflict do nothing;
   end if;
   perform set_config('cimabecco.import_item_id','',true);
  end if;
