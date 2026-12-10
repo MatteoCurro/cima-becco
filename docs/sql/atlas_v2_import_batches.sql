@@ -144,3 +144,98 @@ begin
  return (select to_jsonb(i) from cima_atlas_v2_private.import_batch_items i where item_id=v_item);
 end $$;
 revoke all on function cima_atlas_v2_private.import_staged_itinerary(uuid,uuid) from public,anon,authenticated;
+
+-- Exact source identity from the existing registry, never similarity alone.
+create function cima_atlas_v2_private.import_link_known_source(p_batch uuid,p_source uuid)
+returns jsonb language plpgsql set search_path='' as $$
+declare s record;b record;v_entities uuid[];v_entity uuid;v_item uuid;v_decision text;
+begin
+ perform pg_advisory_xact_lock(45320261209);
+ select * into b from cima_atlas_v2_private.import_batches where import_batch_id=p_batch for update;
+ if not found or b.state<>'open' then raise exception 'invalid import batch';end if;
+ select * into s from cima_atlas_v2_private.source_documents where source_id=p_source and provider=b.provider;
+ if not found then raise exception 'source missing or provider mismatch';end if;
+ select item_id into v_item from cima_atlas_v2_private.import_batch_items where import_batch_id=p_batch and document_kind=s.document_kind and external_id=s.external_id and content_sha256=s.content_sha256;
+ if found then return (select to_jsonb(i) from cima_atlas_v2_private.import_batch_items i where item_id=v_item);end if;
+ select array_agg(distinct l.entity_id) into v_entities from cima_atlas_v2_private.entity_source_links l
+ join cima_atlas_v2_private.source_documents d using(source_id)
+ where d.provider=s.provider and d.document_kind=s.document_kind and d.external_id=s.external_id and l.relation='identity';
+ if s.rights_status='restricted' then v_decision:='excluded';
+ elsif coalesce(cardinality(v_entities),0)<>1 or s.rights_status not in ('review','permitted') then v_decision:='review';
+ else
+  v_entity:=v_entities[1];
+  if exists(select 1 from cima_atlas_v2_private.entity_source_links where entity_id=v_entity and source_id=p_source and relation in ('identity','describes')) then v_decision:='already_present';
+  else v_decision:='link_existing';end if;
+ end if;
+ insert into cima_atlas_v2_private.import_batch_items(import_batch_id,document_kind,external_id,content_sha256,decision,canonical_entity_id,evidence)
+ values(p_batch,s.document_kind,s.external_id,s.content_sha256,v_decision,v_entity,jsonb_build_object('source_id',p_source,'method','exact_existing_source_identity','publicationAllowed',false)) returning item_id into v_item;
+ if v_decision='link_existing' then
+  perform set_config('cimabecco.import_item_id',v_item::text,true);
+  insert into cima_atlas_v2_private.entity_source_links(entity_id,source_id,relation,evidence)
+  values(v_entity,p_source,'describes',jsonb_build_object('method','exact_existing_source_identity','publication_state','candidate','import_batch_id',p_batch));
+  perform set_config('cimabecco.import_item_id','',true);
+ end if;
+ return (select to_jsonb(i) from cima_atlas_v2_private.import_batch_items i where item_id=v_item);
+end $$;
+revoke all on function cima_atlas_v2_private.import_link_known_source(uuid,uuid) from public,anon,authenticated;
+
+-- Compensate only known insertions, never rewrite the existing baseline.
+-- The exact PK predicates use the table's types and indexes; row hashes
+-- detect later edits. Archived source/asset/intake rows are retained.
+create function cima_atlas_v2_private.import_event_predicate(p_table text,p_key jsonb)
+returns text language plpgsql stable set search_path='' as $$
+declare v_keys text[];v_col text;v_pred text:='';v_type text;
+begin
+ v_keys:=case p_table
+ when 'public.cima_atlas_entities' then array['entity_id']
+ when 'cima_atlas_v2_private.entity_data' then array['entity_id']
+ when 'cima_atlas_v2_private.entity_source_links' then array['entity_id','source_id','relation']
+ when 'cima_atlas_v2_private.entity_assets' then array['entity_id','asset_id','role']
+ when 'cima_atlas_v2_private.entity_relations' then array['from_entity_id','to_entity_id','relation_type']
+ when 'cima_cms_private.targets' then array['kind','atlas_id']
+ else null end;
+ if v_keys is null or (select count(*) from jsonb_object_keys(p_key))<>cardinality(v_keys) then raise exception 'unsupported undo row';end if;
+ foreach v_col in array v_keys loop
+  if p_key->>v_col is null then raise exception 'missing undo key';end if;
+  v_type:=case when v_col in ('entity_id','source_id','asset_id','from_entity_id','to_entity_id') then 'uuid' else 'text' end;
+  v_pred:=v_pred||case when v_pred='' then '' else ' and ' end||format('t.%I=($1->>%L)::%s',v_col,v_col,v_type);
+ end loop;
+ return v_pred;
+end $$;
+create function cima_atlas_v2_private.undo_import_batch(p_batch uuid,p_apply boolean default false)
+returns jsonb language plpgsql set search_path='' as $$
+declare b record;v record;v_hash text;v_pred text;v_count integer:=0;v_conflicts jsonb:='[]';v_archives integer:=0;
+begin
+ perform pg_advisory_xact_lock(45320261209);
+ select * into b from cima_atlas_v2_private.import_batches where import_batch_id=p_batch for update;
+ if not found or b.state<>'sealed' then raise exception 'only sealed import batch can be undone';end if;
+ -- Later revisions, publications and dependencies are not removed.
+ if exists(select 1 from cima_atlas_v2_private.import_batch_items i
+ join public.cima_atlas_entities e on e.entity_id=i.canonical_entity_id
+ where i.import_batch_id=p_batch and i.decision='create_draft' and
+ (e.publication_state<>'draft' or exists(select 1 from cima_cms_private.revisions r where r.kind=e.kind and r.atlas_id=e.atlas_id)
+ or exists(select 1 from cima_atlas_v2_private.publication_queue q where q.entity_id=e.entity_id)
+ or exists(select 1 from cima_atlas_v2_private.import_batch_items j where j.import_batch_id<>p_batch and j.canonical_entity_id=e.entity_id and j.imported_at>i.imported_at)))
+ then v_conflicts:=v_conflicts||jsonb_build_array('later revision, publication or import');end if;
+ for v in select ev.* from cima_atlas_v2_private.import_batch_events ev join cima_atlas_v2_private.import_batch_items i using(item_id) where i.import_batch_id=p_batch order by ev.event_id desc loop
+  if v.table_name in ('cima_atlas_v2_private.source_documents','cima_atlas_v2_private.assets','cima_atlas_v2_private.itinerary_intake') then v_archives:=v_archives+1;continue;end if;
+  v_pred:=cima_atlas_v2_private.import_event_predicate(v.table_name,v.row_key);
+  execute format('select cima_atlas_v2_private.import_row_hash(to_jsonb(t)) from %s t where %s for update',v.table_name,v_pred) into v_hash using v.row_key;
+  if v_hash is distinct from v.after_sha256 then
+   v_conflicts:=v_conflicts||jsonb_build_array(jsonb_build_object('event_id',v.event_id,'table',v.table_name,'reason','row changed or missing'));
+  else v_count:=v_count+1;end if;
+ end loop;
+ if p_apply and jsonb_array_length(v_conflicts)>0 then raise exception 'import undo has conflicts; preview required';end if;
+ if p_apply then
+  -- Delete in reverse dependency order; restrictive FKs fail the entire
+  -- transaction if a subsequent operation depends on one of these rows.
+  for v in select ev.* from cima_atlas_v2_private.import_batch_events ev join cima_atlas_v2_private.import_batch_items i using(item_id) where i.import_batch_id=p_batch order by ev.event_id desc loop
+   if v.table_name in ('cima_atlas_v2_private.source_documents','cima_atlas_v2_private.assets','cima_atlas_v2_private.itinerary_intake') then continue;end if;
+   v_pred:=cima_atlas_v2_private.import_event_predicate(v.table_name,v.row_key);
+   execute format('delete from %s t where %s',v.table_name,v_pred) using v.row_key;
+  end loop;
+  update cima_atlas_v2_private.import_batches set state='undone',undone_at=clock_timestamp() where import_batch_id=p_batch;
+ end if;
+ return jsonb_build_object('batch',p_batch,'applied',p_apply,'removable_rows',v_count,'retained_archive_rows',v_archives,'conflicts',v_conflicts);
+end $$;
+revoke all on function cima_atlas_v2_private.import_event_predicate(text,jsonb),cima_atlas_v2_private.undo_import_batch(uuid,boolean) from public,anon,authenticated;
