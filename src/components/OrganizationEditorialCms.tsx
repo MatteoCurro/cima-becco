@@ -136,8 +136,8 @@ export function Editor({ target, close, titleInShell }: { target: RevisionTarget
       richProblem={controller.richProblem} editorEpoch={controller.editorEpoch} onSave={() => { void controller.save().then(saved => { if (saved) setConfirmLeave(false); }); }}
       onDiscard={() => { controller.discard(); setConfirmLeave(false); }} dirty={dirty} pending={pending} readOnly={readOnly}
       saveLabel={isAtlasShelter ? 'Salva bozza' : 'Salva nuova revisione'} />
-    {controller.candidate?<AtlasV2PublicationControls candidate={controller.candidate} entry={entry} dirty={dirty} busy={pending} onBusyChange={controller.setExternalBusy}/>:readOnly?<p>Anteprima di sola consultazione.</p>:<DescriptionPublicationControls target={target} entry={entry} dirty={dirty}
-      busy={pending} onBusyChange={controller.setExternalBusy} />}
+    {!controller.candidate&&(readOnly?<p>Anteprima di sola consultazione.</p>:<DescriptionPublicationControls target={target} entry={entry} dirty={dirty}
+      busy={pending} onBusyChange={controller.setExternalBusy} />)}
   </>;
   const history = entry === undefined ? unavailable : <EditorialRevisionHistory
     key={entry?.revision_id ?? 'empty'} target={target} entry={entry} revisions={revisions}
@@ -171,7 +171,7 @@ export function Editor({ target, close, titleInShell }: { target: RevisionTarget
   }
   return <div className="cb-editorial-workspace__panel">
     {!titleInShell && <h3>{target.display_name}</h3>}
-    {controller.candidate&&<p role="status">{controller.candidate.publication_state==='draft'?'Nuova scheda privata · non visibile sul sito.':'Revisione privata · nessun aggiornamento automatico della scheda pubblica.'}</p>}
+    {controller.candidate&&<p role="status">{controller.candidate.publication_state==='draft'?'Nuova scheda privata · non visibile sul sito.':'Le modifiche salvate restano private finché non premi Pubblica.'}</p>}
     {readOnly&&<p role="status">Anteprima CMS v2 · sola consultazione. Nessuna modifica ai dati pubblicati.{entry!==undefined&&!controller.candidate?' Scheda non ancora riconciliata nel database candidato.':''}</p>}
     <div className="cb-editorial-workspace__bar">
       <button className="btn btn-light" type="button" disabled={pending}
@@ -185,6 +185,7 @@ export function Editor({ target, close, titleInShell }: { target: RevisionTarget
       <button className="btn btn-light" type="button" disabled={pending} onClick={close}>Esci senza salvare</button>
     </div>}
     {message && <p role="status">{message}</p>}
+    {controller.candidate&&entry!==undefined&&<AtlasV2PublicationControls key={controller.candidate.entity_id} candidate={controller.candidate} entry={entry} dirty={dirty} busy={pending} onBusyChange={controller.setExternalBusy}/>}
     <EditorialWorkspacePanels key={controller.candidate?.entity_id??"legacy"} label="Strumenti della scheda"
       initial={controller.candidate?(target.kind.startsWith("climbing_")?"atlas-climbing":"atlas-fields"):organization && window.location.hash === '#incarichi' ? 'incarichi' : 'scheda'} panels={panels} />
   </div>;
