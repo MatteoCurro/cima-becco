@@ -93,12 +93,19 @@ export function makeCentralCredits(places=[],routes=[],peakPhotos={}, generatedA
   for(const e of official){
     for(const s of e.sources??[])ferrataText(e,{sourceUrl:s.url,author:s.provider,licence:s.licence,sourceId:s.id,sourceUpdatedAt:s.retrievedAt??null});
   }
+  const trackManifest=ferrataSources.tracks;
+  if(trackManifest?.sourceMetadataUrl&&trackManifest.sourceProvider&&trackManifest.licenseUrl){
+    for(const t of trackManifest.entries??[]){
+      const e=bySlug.get(t.slug);
+      if(e&&(e.id??e.canonicalId)===t.id)ferrataText(e,{sourceUrl:trackManifest.sourceMetadataUrl,author:trackManifest.sourceProvider,licence:'CC0 1.0',licenceUrl:trackManifest.licenseUrl,sourceId:'pat:track:'+t.objectId,sourceUpdatedAt:null});
+    }
+  }
   for(const s of ferrataSources.approved??[]){
     const e=bySlug.get(s.slug);
     if(!e||s.kind!=='ferrata'||s.atlasId!==(e.canonicalId??e.id)||!/^camptocamp:route:[1-9][0-9]*$/.test(s.sourceId)||!/^https:\/\/www\.camptocamp\.org\/routes\/history\/[1-9][0-9]*\/it$/.test(s.attributionUrl)||s.licence!=='CC BY-SA 3.0'||s.licenceUrl!=='https://creativecommons.org/licenses/by-sa/3.0/')throw Error('Invalid approved ferrata source credit');
     const id=s.sourceId.split(':').at(-1);
     if(s.sourceUrl!=='https://www.camptocamp.org/routes/'+id||s.attributionUrl!=='https://www.camptocamp.org/routes/history/'+id+'/it')throw Error('Source attribution identity mismatch');
-    ferrataText(e,{sourceId:s.sourceId,sourceUrl:s.attributionUrl,originalUrl:s.sourceUrl,author:s.author,licence:s.licence+' — '+s.licenceUrl+' · '+s.adaptation,sourceUpdatedAt:s.retrievedAt});
+    ferrataText(e,{sourceId:s.sourceId,sourceUrl:s.attributionUrl,originalUrl:s.sourceUrl,author:s.author,licence:s.licence,licenceUrl:s.licenceUrl,adaptation:s.adaptation,sourceUpdatedAt:s.retrievedAt});
   }
   for(const p of places) {
     if(!p?.slug || !p.kind)continue;
