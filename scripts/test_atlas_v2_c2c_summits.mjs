@@ -8,14 +8,16 @@ test('typed C2C summit leaves all old G2 rows intact',()=>{
  const old={entities:[{id:'legacy',slug:'legacy'}]};
  const r=insertC2cSummits(old,[request]);
  assert.deepEqual(r.catalog.entities,old.entities);
- assert.equal(r.inserted[0].path,'/cime/c2c-123/');
- const [p]=c2cSummitRows(r.catalog);assert.equal(p.facts.elevationM.value,2450);assert.equal(p.quality.seoIndexable,false);assert.equal(p.media.length,0);assert.ok(!p.shortSummary.includes('Camptocamp'));
+ assert.equal(r.inserted[0].path,'/cime/monte-di-prova/');
+ const [p]=c2cSummitRows(r.catalog);assert.equal(p.facts.elevationM.value,2450);assert.deepEqual(p.slugAliases,['c2c-123']);assert.equal(p.quality.seoIndexable,false);assert.equal(p.media.length,0);assert.ok(!p.shortSummary.includes('Camptocamp'));
  const credits=makeCentralCredits([],[],{},'',[],[],[p]);
  assert.ok(credits.textCredits.some(c=>c.sourceId===p.id&&c.sourceUrl.includes('/history/123/it')));
  assert.throws(()=>insertC2cSummits(old,[request,request]));
 });
 test('rejects mismatched identities and attribution in descriptions',()=>{
  assert.ok(isC2cSummitRequest(request));
- assert.equal(isC2cSummitRequest({...request,path:'/cime/legacy/'}),false);
+ assert.equal(isC2cSummitRequest({...request,path:'/falesie/legacy/'}),false);
  assert.throws(()=>insertC2cSummits({entities:[]},[{...request,queued_content:{description:'Fonte: https://example.com'}}]));
 });
+
+test('collision with legacy permalink gets a geographical suffix and existing public slug is retained',()=>{const old={entities:[{id:'legacy',slug:'monte-di-prova'}]};const r=insertC2cSummits(old,[request]);assert.match(r.inserted[0].path,/^\/cime\/monte-di-prova-2450m-4600000-1200000\/$/);const q={...request,path:r.inserted[0].path};assert.equal(insertC2cSummits(old,[q]).inserted[0].path,q.path);});
