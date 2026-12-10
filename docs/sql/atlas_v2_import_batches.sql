@@ -1,0 +1,146 @@
+-- Additive private import ledger. Existing catalog is point zero; no backfill.
+-- First writer is insert-only: existing canonical content can receive evidence
+-- links, never be overwritten. Later editorial updates use the revision writer.
+create table cima_atlas_v2_private.import_batches(
+ import_batch_id uuid primary key default gen_random_uuid(),
+ provider text not null check(provider ~ '^[a-z][a-z0-9_-]{1,39}$'),
+ mapping_version text not null check(length(btrim(mapping_version)) between 1 and 80),
+ manifest_sha256 text not null check(manifest_sha256 ~ '^[a-f0-9]{64}$'),
+ manifest_locator text not null check(length(btrim(manifest_locator)) between 1 and 1000),
+ state text not null default 'open' check(state in ('open','sealed','undone')),
+ started_at timestamptz not null default clock_timestamp(),
+ sealed_at timestamptz,
+ undone_at timestamptz,
+ unique(provider,mapping_version,manifest_sha256)
+);
+create table cima_atlas_v2_private.import_batch_items(
+ item_id uuid primary key default gen_random_uuid(),
+ import_batch_id uuid not null references cima_atlas_v2_private.import_batches(import_batch_id) on delete restrict,
+ document_kind text not null check(document_kind ~ '^[a-z][a-z0-9_-]{1,59}$'),
+ external_id text not null check(length(btrim(external_id)) between 1 and 200),
+ content_sha256 text not null check(content_sha256 ~ '^[a-f0-9]{64}$'),
+ decision text not null check(decision in ('create_draft','link_existing','already_present','review','excluded')),
+ canonical_entity_id uuid, -- historical reference retained after undo
+ evidence jsonb not null default '{}' check(jsonb_typeof(evidence)='object' and octet_length(evidence::text)<=32768),
+ imported_at timestamptz not null default clock_timestamp(),
+ unique(import_batch_id,document_kind,external_id,content_sha256)
+);
+create table cima_atlas_v2_private.import_batch_events(
+ event_id bigint generated always as identity primary key,
+ item_id uuid not null references cima_atlas_v2_private.import_batch_items(item_id) on delete restrict,
+ table_name text not null,
+ row_key jsonb not null check(jsonb_typeof(row_key)='object'),
+ operation text not null check(operation='insert'),
+ after_sha256 text not null check(after_sha256 ~ '^[a-f0-9]{64}$'),
+ created_at timestamptz not null default clock_timestamp()
+);
+create index atlas_import_events_item on cima_atlas_v2_private.import_batch_events(item_id,event_id);
+create index atlas_import_items_entity on cima_atlas_v2_private.import_batch_items(canonical_entity_id);
+create index atlas_import_items_source on cima_atlas_v2_private.import_batch_items(document_kind,external_id,content_sha256);
+alter table cima_atlas_v2_private.import_batches enable row level security;
+alter table cima_atlas_v2_private.import_batch_items enable row level security;
+alter table cima_atlas_v2_private.import_batch_events enable row level security;
+revoke all on cima_atlas_v2_private.import_batches,cima_atlas_v2_private.import_batch_items,cima_atlas_v2_private.import_batch_events from public,anon,authenticated;
+create function cima_atlas_v2_private.import_row_hash(p_row jsonb) returns text
+language sql immutable strict set search_path='' as $$
+ select encode(sha256(convert_to(p_row::text,'UTF8')),'hex')
+$$;
+-- Ledger is written in the same transaction as the canonical change.
+-- Context must be set by the privileged importer, not by the public CMS.
+create function cima_atlas_v2_private.capture_import_insert() returns trigger
+language plpgsql set search_path='' as $$
+declare v_item uuid; v_row jsonb; v_key jsonb; v_decision text; v_entity uuid; v_provider text; v_col text;
+begin
+ if nullif(current_setting('cimabecco.import_item_id',true),'') is null then
+  if tg_op='DELETE' then return old; else return new; end if;
+ end if;
+ v_item:=current_setting('cimabecco.import_item_id',true)::uuid;
+ select i.decision,i.canonical_entity_id,b.provider into v_decision,v_entity,v_provider
+ from cima_atlas_v2_private.import_batch_items i join cima_atlas_v2_private.import_batches b using(import_batch_id)
+ where i.item_id=v_item and b.state='open' for share of b;
+ if not found or v_decision not in ('create_draft','link_existing') then raise exception 'invalid import context'; end if;
+ if tg_op<>'INSERT' then raise exception 'import must not overwrite or delete baseline rows'; end if;
+ v_row:=to_jsonb(new);
+ if tg_table_name='cima_atlas_entities' and (v_decision<>'create_draft' or v_row->>'publication_state'<>'draft' or (v_row->>'entity_id')::uuid is distinct from v_entity) then raise exception 'only new private canonical identities allowed';end if;
+ if tg_table_name='entity_data' and (v_decision<>'create_draft' or (v_row->>'entity_id')::uuid is distinct from v_entity or v_row->>'origin'<>'external') then raise exception 'only new external payload allowed';end if;
+ if tg_table_name='source_documents' and v_row->>'provider' is distinct from v_provider then raise exception 'provider mismatch';end if;
+ if tg_table_name='entity_source_links' and (v_row->>'entity_id')::uuid is distinct from v_entity then raise exception 'source link target mismatch';end if;
+ if tg_table_name='entity_assets' and (v_decision<>'create_draft' or (v_row->>'entity_id')::uuid is distinct from v_entity) then raise exception 'asset association requires new draft';end if;
+ if tg_table_name='entity_relations' and v_entity not in ((v_row->>'from_entity_id')::uuid,(v_row->>'to_entity_id')::uuid) then raise exception 'relation endpoint mismatch';end if;
+ if tg_table_name='entity_relations' and v_row#>>'{evidence,publication_state}' is distinct from 'candidate' then raise exception 'import relations must be candidate';end if;
+ if tg_table_name='targets' and (v_decision<>'create_draft' or not exists(select 1 from public.cima_atlas_entities e where e.entity_id=v_entity and e.kind=v_row->>'kind' and e.atlas_id=v_row->>'atlas_id' and e.publication_state='draft')) then raise exception 'target requires new draft';end if;
+ v_key:='{}';
+ foreach v_col in array tg_argv loop
+  if v_row->v_col is null or v_row->v_col='null'::jsonb then raise exception 'missing import primary key';end if;
+  v_key:=v_key||jsonb_build_object(v_col,v_row->v_col);
+ end loop;
+ insert into cima_atlas_v2_private.import_batch_events(item_id,table_name,row_key,operation,after_sha256)
+ values(v_item,tg_table_schema||'.'||tg_table_name,v_key,'insert',cima_atlas_v2_private.import_row_hash(v_row));
+ return new;
+end $$;
+revoke all on function cima_atlas_v2_private.capture_import_insert(),cima_atlas_v2_private.import_row_hash(jsonb) from public,anon,authenticated;
+-- The normal CMS has no context and continues untouched.
+create trigger capture_batch_import after insert or update or delete on public.cima_atlas_entities for each row execute function cima_atlas_v2_private.capture_import_insert('entity_id');
+create trigger capture_batch_import after insert or update or delete on cima_atlas_v2_private.entity_data for each row execute function cima_atlas_v2_private.capture_import_insert('entity_id');
+create trigger capture_batch_import after insert or update or delete on cima_atlas_v2_private.source_documents for each row execute function cima_atlas_v2_private.capture_import_insert('source_id');
+create trigger capture_batch_import after insert or update or delete on cima_atlas_v2_private.assets for each row execute function cima_atlas_v2_private.capture_import_insert('asset_id');
+create trigger capture_batch_import after insert or update or delete on cima_atlas_v2_private.itinerary_intake for each row execute function cima_atlas_v2_private.capture_import_insert('source_id');
+create trigger capture_batch_import after insert or update or delete on cima_atlas_v2_private.entity_source_links for each row execute function cima_atlas_v2_private.capture_import_insert('entity_id','source_id','relation');
+create trigger capture_batch_import after insert or update or delete on cima_atlas_v2_private.entity_assets for each row execute function cima_atlas_v2_private.capture_import_insert('entity_id','asset_id','role');
+create trigger capture_batch_import after insert or update or delete on cima_atlas_v2_private.entity_relations for each row execute function cima_atlas_v2_private.capture_import_insert('from_entity_id','to_entity_id','relation_type');
+create trigger capture_batch_import after insert or update or delete on cima_cms_private.targets for each row execute function cima_atlas_v2_private.capture_import_insert('kind','atlas_id');
+-- No automatic mutation of existing editorial revisions or public source aliases.
+create function cima_atlas_v2_private.block_import_editorial_write() returns trigger language plpgsql set search_path='' as $$
+begin
+ if nullif(current_setting('cimabecco.import_item_id',true),'') is not null then raise exception 'editorial/public alias write forbidden during raw import';end if;
+ if tg_op='DELETE' then return old; else return new;end if;
+end $$;
+revoke all on function cima_atlas_v2_private.block_import_editorial_write() from public,anon,authenticated;
+create trigger block_batch_import before insert or update or delete on cima_cms_private.entries for each row execute function cima_atlas_v2_private.block_import_editorial_write();
+create trigger block_batch_import before insert or update or delete on cima_cms_private.revisions for each row execute function cima_atlas_v2_private.block_import_editorial_write();
+create trigger block_batch_import before insert or update or delete on public.cima_atlas_source_aliases for each row execute function cima_atlas_v2_private.block_import_editorial_write();
+
+-- Reuse the canonical 100-itinerary pilot data contract. Never construct tracks
+-- or create another identity for another version of the same Camptocamp route.
+create function cima_atlas_v2_private.import_staged_itinerary(p_batch uuid,p_source uuid)
+returns jsonb language plpgsql set search_path='' as $$
+declare v record; b record; v_entity uuid; v_item uuid; v_decision text; v_evidence jsonb;
+begin
+ perform pg_advisory_xact_lock(45320261209);
+ select * into b from cima_atlas_v2_private.import_batches where import_batch_id=p_batch for update;
+ if not found or b.state<>'open' or b.provider<>'camptocamp' then raise exception 'invalid import batch';end if;
+ select i.*,s.external_id,s.source_url,s.content_sha256,s.rights_status,s.reconciliation_status,s.territorial_scope
+ into v from cima_atlas_v2_private.itinerary_intake i join cima_atlas_v2_private.source_documents s using(source_id)
+ where i.source_id=p_source and s.provider='camptocamp' and s.document_kind='route';
+ if not found then raise exception 'missing verified itinerary intake';end if;
+ select item_id into v_item from cima_atlas_v2_private.import_batch_items where import_batch_id=p_batch and document_kind='route' and external_id=v.external_id and content_sha256=v.content_sha256;
+ if found then return (select to_jsonb(i) from cima_atlas_v2_private.import_batch_items i where item_id=v_item);end if;
+ -- All versions share one identity, including the point-zero pilot.
+ select entity_id into v_entity from public.cima_atlas_entities where kind='itinerary' and atlas_id='c2c:route:'||v.external_id;
+ if found then v_decision:='already_present';
+ elsif v.review_state='rejected' or v.rights_status='restricted' then v_decision:='excluded';
+ elsif v.activities<>array['hiking']::text[] or v.external_id !~ '^[1-9][0-9]*$'
+   or v.rights_status not in ('review','permitted') or v.territorial_scope not in ('italy_geometry','italy_reference_point')
+   or v.match_evidence->>'status' is distinct from 'no_strong_overlap_review'
+   or coalesce(v.match_evidence->>'canonical_geometry_comparison','')<>'verified_no_equivalence'
+ then v_decision:='review';
+ else v_decision:='create_draft';v_entity:=p_source;end if;
+ v_evidence:=jsonb_build_object('source_id',p_source,'sourceUrl',v.source_url,'crosswalk',v.match_evidence,'publicationAllowed',false);
+ insert into cima_atlas_v2_private.import_batch_items(import_batch_id,document_kind,external_id,content_sha256,decision,canonical_entity_id,evidence)
+ values(p_batch,'route',v.external_id,v.content_sha256,v_decision,v_entity,v_evidence) returning item_id into v_item;
+ if v_decision='create_draft' then
+  perform set_config('cimabecco.import_item_id',v_item::text,true);
+  insert into public.cima_atlas_entities(entity_id,kind,atlas_id,display_name,path,publication_state)
+   values(v_entity,'itinerary','c2c:route:'||v.external_id,v.display_name,'/itinerari/c2c-'||v.external_id||'/','draft');
+  insert into cima_atlas_v2_private.entity_data(entity_id,payload,external_fields,origin,origin_source_id)
+   values(v_entity,jsonb_build_object('id','c2c:route:'||v.external_id,'name',v.display_name,'kind','itinerary','activities',v.activities,'facts',v.facts,'sourceUrl',v.source_url),
+    jsonb_build_object('/geometry',jsonb_build_object('source_id',p_source,'source_pointer','/geometry/geom_detail','content_sha256',v.content_sha256,'crs','EPSG:3857')),'external',p_source);
+  insert into cima_atlas_v2_private.entity_source_links(entity_id,source_id,relation,evidence) values(v_entity,p_source,'identity',v_evidence);
+  insert into cima_atlas_v2_private.entity_assets(entity_id,asset_id,role,position) values(v_entity,v.track_asset_id,'track',0);
+  insert into cima_cms_private.targets(kind,atlas_id) values('itinerary','c2c:route:'||v.external_id);
+  if not cima_atlas_v2_private.itinerary_track_ok(v_entity) then raise exception 'verified private source track required';end if;
+  perform set_config('cimabecco.import_item_id','',true);
+ end if;
+ return (select to_jsonb(i) from cima_atlas_v2_private.import_batch_items i where item_id=v_item);
+end $$;
+revoke all on function cima_atlas_v2_private.import_staged_itinerary(uuid,uuid) from public,anon,authenticated;
