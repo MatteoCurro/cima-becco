@@ -1,5 +1,12 @@
 /** Central credits manifest. Provenance remains in its originating records. */
 export const SOURCE_PROVIDERS = Object.freeze([
+  {id:'camptocamp',name:'Camptocamp',category:'Relazioni e dati della montagna · contributori e modifiche nelle attribuzioni puntuali',
+   url:'https://www.camptocamp.org/',licence:'CC BY-SA 3.0 per i documenti riutilizzati — https://creativecommons.org/licenses/by-sa/3.0/'},
+  {id:'vieferrate',name:'VieFerrate.it',category:'Relazioni storiche di vie ferrate e sentieri attrezzati',
+   url:'https://www.vieferrate.it/',licence:'Rielaborazioni editoriali; permesso di riuso dichiarato dal titolare del progetto, licenza del singolo contributo conservata quando disponibile'},
+  {id:'pat-ferrate',name:'Provincia autonoma di Trento · Tracciati alpini',category:'Tracciati cartografici delle ferrate',
+   url:'https://geodati.gov.it/geoportale/visualizzazione-metadati/scheda-metadati?metadataid=p_TN%3Af3547bc8-bf1e-4731-85d2-2084d1f4ba07',licence:'CC0 1.0'},
+  {id:'cortina-ferrate',name:'Cortina Marketing',category:'Documenti e dati informativi delle ferrate',url:'https://www.dolomiti.org/',licence:'Fatti attribuiti alla fonte; condizioni della risorsa originale'},
   {id:'osm',name:'OpenStreetMap contributors',category:'Geografia, sentieri e punti d’interesse',
    url:'https://www.openstreetmap.org/copyright',licence:'ODbL 1.0'},
   {id:'memo-anpi',name:'MEMO – ANPI',category:'Escursioni della memoria, dati e geometrie adattati da Cima Becco',
@@ -50,7 +57,7 @@ export const SOURCE_PROVIDERS = Object.freeze([
    url:'https://github.com/StarlightsJourney/HillGPX',licence:'MIT e altre licenze nelle dipendenze'},
 ]);
 
-export function makeCentralCredits(places=[],routes=[],peakPhotos={}, generatedAt='',municipalities=[],people=[],summits=[],naturalPasses=[],naturalLakes=[],lakePointsG1=[],caiOrganizations=[],climbingTopos=null) {
+export function makeCentralCredits(places=[],routes=[],peakPhotos={}, generatedAt='',municipalities=[],people=[],summits=[],naturalPasses=[],naturalLakes=[],lakePointsG1=[],caiOrganizations=[],climbingTopos=null,ferrataSources={}) {
   const records=[];
   const dedup=new Set();
   const add=(kind,slug,name,src,author,licence,mediaUrl)=>{
@@ -71,6 +78,28 @@ export function makeCentralCredits(places=[],routes=[],peakPhotos={}, generatedA
     });
   };
   const textCredits=[];
+  const official=ferrataSources.official??[],reviewed=ferrataSources.reviewed??[];
+  const bySlug=new Map([...official,...reviewed].map(e=>[e.slug,e]));
+  const ferrataText=(e,s)=>{
+    if(!e?.slug||typeof s.sourceUrl!=='string'||!s.sourceUrl.startsWith('https://')||!s.author||!s.licence||!s.sourceId)return;
+    const credit={kind:'ferrata',slug:e.slug,name:e.name,entityUrl:'/ferrate/'+encodeURIComponent(e.slug)+'/',...s};
+    if(!textCredits.some(t=>t.slug===credit.slug&&t.sourceId===credit.sourceId))textCredits.push(credit);
+  };
+  for(const e of reviewed){
+    if(e.status!=='published'||e.qualityGate!=='G2'||e.seoIndexable!==true)continue;
+    const a=e.attribution;
+    if(a?.sourceUrl===e.sourceUrl)ferrataText(e,{sourceUrl:a.sourceUrl,author:a.author,licence:a.licenceNote,sourceId:e.sourceId,sourceUpdatedAt:e.checkedAt??null});
+  }
+  for(const e of official){
+    for(const s of e.sources??[])ferrataText(e,{sourceUrl:s.url,author:s.provider,licence:s.licence,sourceId:s.id,sourceUpdatedAt:s.retrievedAt??null});
+  }
+  for(const s of ferrataSources.approved??[]){
+    const e=bySlug.get(s.slug);
+    if(!e||s.kind!=='ferrata'||s.atlasId!==(e.canonicalId??e.id)||!/^camptocamp:route:[1-9][0-9]*$/.test(s.sourceId)||!/^https:\/\/www\.camptocamp\.org\/routes\/history\/[1-9][0-9]*\/it$/.test(s.attributionUrl)||s.licence!=='CC BY-SA 3.0'||s.licenceUrl!=='https://creativecommons.org/licenses/by-sa/3.0/')throw Error('Invalid approved ferrata source credit');
+    const id=s.sourceId.split(':').at(-1);
+    if(s.sourceUrl!=='https://www.camptocamp.org/routes/'+id||s.attributionUrl!=='https://www.camptocamp.org/routes/history/'+id+'/it')throw Error('Source attribution identity mismatch');
+    ferrataText(e,{sourceId:s.sourceId,sourceUrl:s.attributionUrl,originalUrl:s.sourceUrl,author:s.author,licence:s.licence+' — '+s.licenceUrl+' · '+s.adaptation,sourceUpdatedAt:s.retrievedAt});
+  }
   for(const p of places) {
     if(!p?.slug || !p.kind)continue;
     if(p.photo?.url)add(p.kind,p.slug,p.name,p.photo.sourceUrl,p.photo.author,p.photo.license,p.photo.url);
