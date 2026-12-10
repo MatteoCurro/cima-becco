@@ -8,12 +8,25 @@ export function AtlasV2PublicationControls({candidate,entry,dirty,busy,onBusyCha
  const source=candidate.source&&typeof candidate.source==='object'?candidate.source as Record<string,unknown>:{};
  const md5=typeof source.content_md5==='string'?source.content_md5:'';
  const revision=entry?.revision_id??null;
- useEffect(()=>{const abort=new AbortController();setStatus(undefined);setError('');
-  void supabase.rpc('cima_atlas_v2_publication_status',{p_entity:candidate.entity_id}).abortSignal(abort.signal).then(({data,error})=>{
-    if(abort.signal.aborted)return;if(error){setError('Coda non disponibile. Riapri la scheda.');return;}setStatus(data as Status|null);
-  });
-  return()=>abort.abort();
- },[candidate.entity_id,revision]);
+ useEffect(()=>{setStatus(undefined);setError('');},[candidate.entity_id,revision]);
+ useEffect(()=>{
+  if(busy)return;
+  const abort=new AbortController();let running=false;
+  async function refresh(){
+   if(running||abort.signal.aborted)return;
+   running=true;
+   try{
+    const {data,error}=await supabase.rpc('cima_atlas_v2_publication_status',{p_entity:candidate.entity_id}).abortSignal(abort.signal);
+    if(abort.signal.aborted)return;
+    if(error){setError('Coda non disponibile. Nuovo tentativo automatico.');return;}
+    setStatus(data as Status|null);
+   }catch{if(!abort.signal.aborted)setError('Coda non disponibile. Nuovo tentativo automatico.');}
+   finally{running=false;}
+  }
+  void refresh();
+  const interval=window.setInterval(()=>void refresh(),15000);
+  return()=>{abort.abort();window.clearInterval(interval);};
+ },[candidate.entity_id,revision,busy]);
  async function act(cancel=false){
   if(busy||dirty||!md5||status===undefined)return;
   onBusyChange(true);setError('');
@@ -37,14 +50,16 @@ export function AtlasV2PublicationControls({candidate,entry,dirty,busy,onBusyCha
  }
  const publishEnabled=import.meta.env.VITE_ATLAS_V2_PUBLISH_ENABLED==='true';
  const ready=status?.state==='ready_for_shadow',stale=status?.state==='stale';
+ const newerRevision=Boolean(status&&status.revision_id!==revision);
  return <section aria-label="Preparazione pubblicazione">
  <h3>Pubblicazione</h3>
  <p>{publishEnabled?'Pubblica la revisione con testi, informazioni, fotografie, topo e collegamenti. Il sito verrà aggiornato dal prossimo rilascio confermato.':'Prepara una versione privata con testi, informazioni, fotografie, topo e collegamenti. Il sito pubblico non viene aggiornato da questa azione.'}</p>
  {status===undefined&&!error?<p role="status">Lettura della coda…</p>:null}
- {ready?<p role="status">Versione pronta per la generazione shadow.</p>:stale?<p role="status">La scheda è cambiata: prepara la revisione aggiornata.</p>:status?.state==='cancelled'?<p>Richiesta annullata.</p>:status?.state==='exported'?<p>Versione esportata in shadow.</p>:null}
- {dirty&&<p>Salva o scarta le modifiche prima di preparare la pubblicazione.</p>}
+ {ready?<p role="status">Richiesta ricevuta. In attesa della generazione e del rilascio sul sito.</p>:stale?<p role="status">La scheda è cambiata: prepara la revisione aggiornata.</p>:status?.state==='cancelled'?<p>Richiesta annullata.</p>:status?.state==='exported'?<p>Versione esportata. La visibilità sul sito dipende dal completamento del deploy.</p>:null}
+ {!dirty&&entry&&(!status||newerRevision)&&status!==undefined&&<p role="status">La revisione salvata non è ancora stata richiesta per la pubblicazione.</p>}
+ {dirty&&<p>Salva le modifiche nella scheda corrente, poi premi Pubblica. Le bozze non vengono pubblicate automaticamente.</p>}
  <div className="cb-editorial-workspace__bar">
- <button className="btn btn-accent" type="button" disabled={busy||dirty||status===undefined||!md5} onClick={()=>void act()}>{ready?'Aggiorna richiesta':publishEnabled?'Pubblica':'Prepara pubblicazione'}</button>
+ <button className="btn btn-accent" type="button" disabled={busy||dirty||status===undefined||!md5} onClick={()=>void act()}>{ready&&!newerRevision?'Aggiorna richiesta':publishEnabled?'Pubblica':'Prepara pubblicazione'}</button>
  {ready&&<button type="button" className="btn btn-light" disabled={busy||dirty} onClick={()=>void exportRequest()}>Scarica richiesta privata</button>}
  {(ready||stale)&&<button className="btn btn-light" type="button" disabled={busy||dirty} onClick={()=>void act(true)}>Annulla richiesta</button>}
  </div>
