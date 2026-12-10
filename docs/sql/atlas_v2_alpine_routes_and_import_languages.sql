@@ -2,11 +2,11 @@
 -- dedicated CMS/public adapter and quality gate are implemented.
 alter table public.cima_atlas_entities drop constraint cima_atlas_entities_kind_check;
 alter table public.cima_atlas_entities add constraint cima_atlas_entities_kind_check check(kind in (
- 'trail','itinerary','summit','ferrata','refuge','bivouac','settlement','municipality','climbing_crag','climbing_sector','climbing_route','gym','cai','lake','pass','trekking','person','first_ascent','alpine_route'));
-alter table public.cima_atlas_entities add constraint atlas_v2_alpine_route_private_rollout check(kind<>'alpine_route' or publication_state='draft');
+ 'trail','itinerary','summit','ferrata','refuge','bivouac','settlement','municipality','climbing_crag','climbing_sector','climbing_route','gym','cai','lake','pass','trekking','person','first_ascent','alpine_route','ski_tour'));
+alter table public.cima_atlas_entities add constraint atlas_v2_alpine_route_private_rollout check(kind not in ('alpine_route','ski_tour') or publication_state='draft');
 alter table cima_cms_private.targets drop constraint targets_kind_check;
 alter table cima_cms_private.targets add constraint targets_kind_check check(kind in (
- 'cai','gym','trail','route','itinerary','trekking','ferrata','summit','refuge','bivouac','settlement','municipality','lake','pass','person','first_ascent','climbing_crag','climbing_sector','climbing_route','park','waterfall','water_point','viewpoint','valley','alpine_route'));
+ 'cai','gym','trail','route','itinerary','trekking','ferrata','summit','refuge','bivouac','settlement','municipality','lake','pass','person','first_ascent','climbing_crag','climbing_sector','climbing_route','park','waterfall','water_point','viewpoint','valley','alpine_route','ski_tour'));
 insert into cima_atlas_v2_private.editable_field_registry(kind,field_key,field_path,label,value_type,max_length,field_group) values
  ('alpine_route','title',array['name'],'Titolo','text',280,'Anagrafica'),
  ('alpine_route','description',array['description'],'Descrizione','text',16000,'Sezioni testuali'),
@@ -14,7 +14,16 @@ insert into cima_atlas_v2_private.editable_field_registry(kind,field_key,field_p
  ('alpine_route','ascent',array['ascent'],'Salita','text',16000,'Sezioni testuali'),
  ('alpine_route','descent',array['descent'],'Rientro','text',16000,'Sezioni testuali'),
  ('alpine_route','gear',array['gear'],'Materiale','text',16000,'Sezioni testuali'),
- ('alpine_route','history',array['history'],'Storia','text',16000,'Sezioni testuali') on conflict do nothing;
+ ('alpine_route','history',array['history'],'Storia','text',16000,'Sezioni testuali'),
+ ('ski_tour','title',array['name'],'Titolo','text',280,'Anagrafica'),
+ ('ski_tour','description',array['description'],'Descrizione','text',16000,'Sezioni testuali'),
+ ('ski_tour','approach',array['approach'],'Avvicinamento','text',16000,'Sezioni testuali'),
+ ('ski_tour','ascent',array['ascent'],'Salita','text',16000,'Sezioni testuali'),
+ ('ski_tour','descent',array['descent'],'Discesa con gli sci','text',16000,'Sezioni testuali'),
+ ('ski_tour','gear',array['gear'],'Materiale','text',16000,'Sezioni testuali'),
+ ('ski_tour','ski_grade',array['skiGradeReported'],'Difficoltà sciistica (scala originale)','text',80,'Dati tecnici'),
+ ('ski_tour','exposure_grade',array['exposureGradeReported'],'Esposizione (scala originale)','text',80,'Dati tecnici'),
+ ('ski_tour','orientation',array['orientationReported'],'Orientamento','text',120,'Dati tecnici') on conflict do nothing;
 
 -- Field-level provenance. The original source stays archived, not duplicated in
 -- working tables. A verified Italian translation later points to a CMS revision.
@@ -43,12 +52,12 @@ begin
  select kind into a from public.cima_atlas_entities where entity_id=new.from_entity_id;
  select kind into b from public.cima_atlas_entities where entity_id=new.to_entity_id;
  if new.relation_type='destination_summit' then
-  if a is distinct from 'alpine_route' or b is distinct from 'summit' or new.evidence->>'destination_verified' is distinct from 'true'
+  if (a is null or a not in ('alpine_route','ski_tour')) or b is distinct from 'summit' or new.evidence->>'destination_verified' is distinct from 'true'
    then raise exception 'alpine destination requires documented summit and verified destination';end if;
- elsif a='alpine_route' or b='alpine_route' then
+ elsif a in ('alpine_route','ski_tour') or b in ('alpine_route','ski_tour') then
   if new.relation_type in ('part_of','near','nearby','nearby_settlement','located_in','first_ascended_by','opened_by')
    then raise exception 'use autonomous alpine route, explicit ascent event and no nearby settlement relation';end if;
-  if new.relation_type='ascension_via' and (a is distinct from 'first_ascent' or b is distinct from 'alpine_route')
+  if new.relation_type='ascension_via' and (a is distinct from 'first_ascent' or (b is null or b not in ('alpine_route','ski_tour')))
    then raise exception 'ascent event must reference the alpine route';end if;
  end if;
  return new;
