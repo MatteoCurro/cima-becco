@@ -1358,7 +1358,8 @@ for (const place of alpinePlaces) {
     ['lastInspectionAt','Ultimo controllo indicato'],['owner','Proprietà'],
     ['yearBuilt','Anno di costruzione'],
   ];
-  const publishedDetails=isHut?(place.kind==='bivacco'?shelterDetailKeys:refugeDetailKeys).map(([key,label])=>({
+  const sharedServiceDetails=[['mobileSignalQualityReported','Qualità del segnale mobile'],['familyAccessibilityReported','Adatto alle famiglie'],['mountainBikeAccessibilityReported','Accessibilità in MTB']];
+  const publishedDetails=isHut?[...(place.kind==='bivacco'?shelterDetailKeys:refugeDetailKeys),...sharedServiceDetails].map(([key,label])=>({
     label,value:refugeFact(place,key),fact:place.facts?.[key]
   })).filter(entry=>entry.value!==null):[];
   const photo=place.photo?.url?.startsWith('https://') && place.photo?.license && place.photo?.sourceUrl ? place.photo : null;
