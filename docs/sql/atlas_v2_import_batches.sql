@@ -118,7 +118,7 @@ create trigger block_batch_import before insert or update or delete on public.ci
 -- or create another identity for another version of the same Camptocamp route.
 create function cima_atlas_v2_private.import_staged_itinerary(p_batch uuid,p_source uuid)
 returns jsonb language plpgsql set search_path='' as $$
-declare v record; b record; v_entity uuid; v_item uuid; v_decision text; v_evidence jsonb;
+declare v record; b record; v_entity uuid; v_item uuid; v_decision text; v_evidence jsonb; v_entities uuid[]; v_kind text;
 begin
  perform pg_advisory_xact_lock(45320261209);
  select * into b from cima_atlas_v2_private.import_batches where import_batch_id=p_batch for update;
@@ -130,8 +130,18 @@ begin
  select item_id into v_item from cima_atlas_v2_private.import_batch_items where import_batch_id=p_batch and document_kind='route' and external_id=v.external_id and content_sha256=v.content_sha256;
  if found then return (select to_jsonb(i) from cima_atlas_v2_private.import_batch_items i where item_id=v_item);end if;
  -- All versions share one identity, including the point-zero pilot.
- select entity_id into v_entity from public.cima_atlas_entities where kind='itinerary' and atlas_id='c2c:route:'||v.external_id;
- if found then v_decision:='already_present';
+ select array_agg(distinct e.entity_id) into v_entities from public.cima_atlas_entities e
+ where e.atlas_id='c2c:route:'||v.external_id or exists(
+  select 1 from cima_atlas_v2_private.entity_source_links l
+  join cima_atlas_v2_private.source_documents s using(source_id)
+  where l.entity_id=e.entity_id and l.relation='identity'
+  and s.provider='camptocamp' and s.document_kind='route' and s.external_id=v.external_id);
+ if coalesce(cardinality(v_entities),0)>1 then v_decision:='review';
+ elsif cardinality(v_entities)=1 then
+  v_entity:=v_entities[1];
+  select kind into v_kind from public.cima_atlas_entities where entity_id=v_entity;
+  if v_kind='itinerary' and exists(select 1 from cima_atlas_v2_private.entity_source_links where entity_id=v_entity and source_id=p_source and relation in ('identity','describes')) then v_decision:='already_present';
+  else v_decision:='review';end if;
  elsif v.review_state='rejected' or v.rights_status='restricted' then v_decision:='excluded';
  elsif v.activities<>array['hiking']::text[] or v.external_id !~ '^[1-9][0-9]*$'
    or v.rights_status not in ('review','permitted') or v.territorial_scope not in ('italy_geometry','italy_reference_point')
@@ -236,7 +246,7 @@ begin
  where i.import_batch_id=p_batch and i.decision='create_draft' and
  (e.publication_state<>'draft' or exists(select 1 from cima_cms_private.revisions r where r.kind=e.kind and r.atlas_id=e.atlas_id)
  or exists(select 1 from cima_atlas_v2_private.publication_queue q where q.entity_id=e.entity_id)
- or exists(select 1 from cima_atlas_v2_private.import_batch_items j where j.import_batch_id<>p_batch and j.canonical_entity_id=e.entity_id and j.imported_at>i.imported_at)))
+ or exists(select 1 from cima_atlas_v2_private.import_batch_items j join cima_atlas_v2_private.import_batches jb on jb.import_batch_id=j.import_batch_id where j.import_batch_id<>p_batch and jb.state<>'undone' and j.canonical_entity_id=e.entity_id and j.imported_at>i.imported_at)))
  then v_conflicts:=v_conflicts||jsonb_build_array('later revision, publication or import');end if;
  if exists(
  with created as (select canonical_entity_id as id from cima_atlas_v2_private.import_batch_items where import_batch_id=p_batch and decision='create_draft'),
