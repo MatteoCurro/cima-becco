@@ -1,5 +1,5 @@
-import {cleanEditorialCreditText,sourceCreditsHref} from '../src/lib/editorialCreditCleanup.mjs';
 #!/usr/bin/env node
+import {cleanEditorialCreditText,sourceCreditsHref} from '../src/lib/editorialCreditCleanup.mjs';
 import {readPrivateReleaseDelta} from './atlas_v2_release_delta.mjs';
 import { buildPageMetadata } from './page_metadata_v1.mjs';
 import { writeClimbingGymPages } from './climbing_gyms_v1.mjs';
