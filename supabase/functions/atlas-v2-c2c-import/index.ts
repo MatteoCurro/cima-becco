@@ -33,6 +33,7 @@ async function archive(key:string,raw:Uint8Array,sha:string,compress:boolean){
  const stored=new Uint8Array(await remote.data.arrayBuffer());
  const restored=compress?new Uint8Array(await new Response(new Blob([stored]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()):stored;
  if(restored.length!==raw.length||await hash(restored)!==sha)throw Error('archive checksum');
+ return {verified:true,bucket,encoding:compress?'gzip':'identity',bytes:raw.length,stored_bytes:stored.length,stored_sha256:await hash(stored)};
 }
 const finite=(v:unknown)=>typeof v==='number'&&Number.isFinite(v);
 function verifyLine(d:any){
@@ -76,7 +77,7 @@ async function verifiedDocument(row:any,allowed:Set<string>){
  }
  n.rights=d.license;
  const key='atlas/source/sha256/'+n.sha256.slice(0,2)+'/'+n.sha256+'.gz';
- await archive(key,bytes,n.sha256,true);
+ n.archive_metadata=await archive(key,bytes,n.sha256,true);
  return n;
 }
 Deno.serve(async req=>{
