@@ -47,12 +47,12 @@ def normalize(kind,ident,version,scope,raw,sha,retrieved):
     rel["refs_truncated"]=any(rel["counts"].get(k,0)>len(rel["refs"].get(k,[])) for k in ("routes","waypoints"))
     return {"external_id":str(ident),"document_kind":"route" if kind=="routes" else "waypoint","version":str(version) if version is not None else None,"sha256":sha,"scope":scope,"family":family,"retrieved_at":retrieved,"rights":d["license"],"italian_title":title,"facts":facts,"latitude":lat,"longitude":lon,"geometry":geom,"relations":rel,"languages":loc["fields"]}
 def request(action,manifest,rows=None):
-    tokenurl=os.environ["ACTIONS_ID_TOKEN_REQUEST_URL"]+"&audience="+urllib.parse.quote("cimabecco-c2c-private-import-v1")
+    tokenurl=os.environ["ACTIONS_ID_TOKEN_REQUEST_URL"]+"&audience="+urllib.parse.quote("cimabecco-c2c-private-import-passes-v1")
     req=urllib.request.Request(tokenurl,headers={"Authorization":"Bearer "+os.environ["ACTIONS_ID_TOKEN_REQUEST_TOKEN"]})
     token=json.load(urllib.request.urlopen(req,timeout=30))["value"]
     body={"action":action,"manifest":manifest}
     if rows is not None:body["rows"]=rows
-    req=urllib.request.Request("https://xdzqxliaodmpwnbyjntd.supabase.co/functions/v1/atlas-v2-c2c-import",data=encode(body).encode(),headers={"Content-Type":"application/json","Authorization":"Bearer "+token},method="POST")
+    req=urllib.request.Request("https://xdzqxliaodmpwnbyjntd.supabase.co/functions/v1/atlas-v2-c2c-import-passes",data=encode(body).encode(),headers={"Content-Type":"application/json","Authorization":"Bearer "+token},method="POST")
     with urllib.request.urlopen(req,timeout=180) as r:return json.load(r)
 def run(db,start,size,out,send,family=None):
     con=sqlite3.connect(db.resolve().as_uri()+"?mode=ro",uri=True)
