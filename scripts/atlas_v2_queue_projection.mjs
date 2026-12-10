@@ -1,4 +1,5 @@
 import {isDeepStrictEqual as equal} from 'node:util';
+import {isC2cSummitRequest} from './atlas_v2_new_summits.mjs';
 import {isManualClimbingRequest} from './atlas_v2_new_climbing.mjs';
 const object=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
 const uuid=/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i;
@@ -22,7 +23,7 @@ export function attachQueuedRequests(rows,input){
   const fail=reason=>blocked.push({request_id:q.request_id,entity_id:q.entity_id,kind:q.kind,atlas_id:q.atlas_id,reason});
   if(q.editorial_snapshot?.track?.sha256&&(q.kind!=='trail'||q.publication_state!=='published'||!q.track_projection)){fail('verified_gpx_projection_required');continue;}
   if(q.publication_state!=='published'){
-   if(!isManualClimbingRequest(q)||byEntity.has(q.entity_id)||byIdentity.has(identity(q))){fail('new_identity_adapter_required');continue;}
+   if(!(isManualClimbingRequest(q)||isC2cSummitRequest(q))||byEntity.has(q.entity_id)||byIdentity.has(identity(q))){fail('new_identity_adapter_required');continue;}
    drafts.push(q);
    accepted.push({request_id:q.request_id,entity_id:q.entity_id,kind:q.kind,atlas_id:q.atlas_id,revision_id:q.revision_id,base_content_md5:q.base_content_md5,queue_state:q.queue_state??'ready_for_shadow',legacy_content:q.queued_content,editorial_snapshot:q.editorial_snapshot??{relations:[],photos:[]},requested_at:q.requested_at??'',path:q.path??null,new_identity:true});
    continue;
@@ -35,6 +36,14 @@ export function attachQueuedRequests(rows,input){
   target.specs=q.specs;
   if(q.editorial_snapshot?.track?.sha256){target.track_projection=q.track_projection;target.track_snapshot=q.editorial_snapshot.track;}
   accepted.push({request_id:q.request_id,entity_id:q.entity_id,kind:q.kind,atlas_id:q.atlas_id,revision_id:q.revision_id,base_content_md5:q.base_content_md5,queue_state:q.queue_state??'ready_for_shadow',legacy_content:q.queued_content,editorial_snapshot:q.editorial_snapshot??{relations:[],photos:[]},requested_at:q.requested_at??'',path:q.path??null});
+ }
+ // The worker emits global summit path reservations on the first summit request,
+ // which can be a published GeoNames row rather than a C2C draft. Carry them
+ // across the typed adapter boundary, including reservations for absent rows.
+ const firstC2c=drafts.findIndex(isC2cSummitRequest);
+ if(firstC2c>=0){
+  const historical_summit_paths=requests.flatMap(q=>q.historical_summit_paths??[]);
+  drafts[firstC2c]={...drafts[firstC2c],historical_summit_paths};
  }
  return {rows:next,accepted,blocked,drafts};
 }

@@ -29,6 +29,7 @@ import { mergeRefugesForSeo } from './merge_refuges_for_seo.mjs';
 import { mergeSheltersForSeo } from './merge_shelters_for_seo.mjs';
 import { mergeSettlementsForSeo } from './merge_settlements_for_seo.mjs';
 import { applyRuralStructureEvidence } from '../src/lib/ruralStructureEvidence.js';
+import { c2cSummitRows } from '../src/lib/c2cSummitRelease.mjs';
 import { makeCentralCredits } from './build_source_credits.mjs';
 import { buildClimbingPermalinks } from '../src/lib/climbingPermalinks.mjs';
 import { climbingNarrative, mountainSeoDescription, trailNarrative } from '../src/lib/mountainEditorial.js';
@@ -96,6 +97,7 @@ const summits=summitRelease?.releaseChannel==='GEONAMES_SUMMITS_G2' &&
       e.geo?.point && e.textSources?.some(t=>t.text&&t.licence&&t.sourceUrl) &&
       e.media?.some(m=>m.kind==='photo'&&m.subjectVerified&&m.reuseAllowed&&m.licence&&m.author))
   : [];
+const c2cSummits=c2cSummitRows(summitRelease);
 const publishedSummitLegacySlugs=new Set(summits.flatMap(e=>
   (e.slugAliases||[]).filter(s=>/^gn[1-9][0-9]*-m?[0-9]+xm?[0-9]+$/.test(s))));
 const legacyPeakCredits=Object.fromEntries(Object.entries(peakPhotos).filter(
@@ -341,7 +343,7 @@ const climbingTopos=existsSync(climbingTopoPath)?readJson(climbingTopoPath):null
 if(climbingTopos && (climbingTopos.schema!=='cimabecco.climbing-photo-topos-approved.v1'||
    climbingTopos.qualityGate!=='G1'||climbingTopos.seoIndexable!==false))
   throw Error('Unapproved climbing topo manifest found in public data');
-const centralCredits = makeCentralCredits(alpinePlaces, routes, legacyPeakCredits, TODAY,municipalities,people,summits,naturalPasses,naturalLakes,lakePointsG1,caiOrganizations,climbingTopos);
+const centralCredits = makeCentralCredits(alpinePlaces, routes, legacyPeakCredits, TODAY,municipalities,people,[...summits,...c2cSummits],naturalPasses,naturalLakes,lakePointsG1,caiOrganizations,climbingTopos);
 mkdirSync(join(DIST,'data','atlas'),{recursive:true});
 writeFileSync(join(DIST,'data','atlas','credits-v1.json'),JSON.stringify(centralCredits));
 // Lightweight, public catalogue observability; regenerate on every deploy from
@@ -833,13 +835,33 @@ for (const e of summits) {
     '<meta http-equiv="refresh" content="0;url='+escape(href)+'"></head><body>'+
     '<p><a href="'+escape(href)+'">'+escape(e.name)+'</a></p></body></html>');
 }
-if(summits.length) {
+for(const e of c2cSummits){
+  const p=e.geo.point,h=e.facts.elevationM.value;
+  const href=SITE+'/cime/'+e.slug+'/';
+  page({path:'cime/'+e.slug+'/',noindex:true,
+    atlas:{kind:'summit',id:e.id,name:e.name,aliases:[e.id]},
+    title:e.name+' ('+metres(h)+') | Cima Becco',
+    description:e.shortSummary.slice(0,295),
+    jsonLd:{'@context':'https://schema.org','@type':'Place',name:e.name,url:href,
+      geo:{'@type':'GeoCoordinates',latitude:p.lat,longitude:p.lng,elevation:h}},
+    body:crumbs([['Cime',SITE+'/cime/'],[e.name]])+
+      '<h1>'+escape(e.name)+'</h1><ul class="facts"><li><strong>'+escape(metres(h))+'</strong>Quota</li><li><strong>'+escape(p.lat.toFixed(5)+', '+p.lng.toFixed(5))+'</strong>Coordinate</li></ul>'+
+      '<section class="cima-seo-body"><h2>Territorio e caratteristiche</h2><p>'+escape(e.shortSummary)+'</p></section>'+
+      '<p><a class="cta" href="'+appLink('#venue/'+encodeURIComponent(e.slugAliases[0]))+'">Esplora la cima sulla mappa</a></p>'
+  });
+  placeUrlBySlug.set(e.slugAliases[0],href);
+  const aliasFile=join(DIST,'cime',e.slugAliases[0],'index.html');
+  if(existsSync(aliasFile))throw Error('C2C summit alias collision');
+  mkdirSync(dirname(aliasFile),{recursive:true});
+  writeFileSync(aliasFile,'<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="robots" content="noindex,follow"><link rel="canonical" href="'+escape(href)+'"><meta http-equiv="refresh" content="0;url='+escape(href)+'"></head><body><a href="'+escape(href)+'">'+escape(e.name)+'</a></body></html>');
+}
+if(summits.length||c2cSummits.length) {
   page({path:'cime/',title:'Cime alpine e montagne documentate | Cima Becco',
     description:'Cime alpine con dati GeoNames e Wikidata verificati, fotografie Commons attribuite e testi documentati.',
     jsonLd:{'@context':'https://schema.org','@type':'CollectionPage',name:'Cime alpine',url:SITE+'/cime/'},
     body:crumbs([['Cime']])+'<h1>CIME DOCUMENTATE.</h1>'+
-      '<p class="cima-seo-lead">Solo dossier verificati con fonte identificata, fotografia e testo attribuito.</p>'+
-      '<ul class="list">'+summits.map(e=>'<li><a href="'+SITE+'/cime/'+
+      '<p class="cima-seo-lead">Dossier documentati e schede geografiche delle cime, con quote e coordinate.</p>'+
+      '<ul class="list">'+[...summits,...c2cSummits].map(e=>'<li><a href="'+SITE+'/cime/'+
          encodeURIComponent(e.slug)+'/">'+escape(e.name)+'</a></li>').join('')+'</ul>'});
 }
 

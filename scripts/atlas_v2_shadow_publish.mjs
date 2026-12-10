@@ -20,6 +20,7 @@ import {execFileSync} from 'node:child_process';
 import {projectTrack,extendTrackTile} from './atlas_v2_track_projection.mjs';
 import {applyRevisionFields} from '../src/lib/atlasV2Projection.mjs';
 import {pointerPath,valueAt} from './atlas_v2_record_projection.mjs';
+import {insertC2cSummits,isC2cSummitRequest} from './atlas_v2_new_summits.mjs';
 import {insertManualClimbing,projectClimbingRevision} from './atlas_v2_new_climbing.mjs';
 import {attachQueuedRequests,queueReleasePlan} from './atlas_v2_queue_projection.mjs';
 const [baselineArg,exportArg,outputArg,queueArg]=process.argv.slice(2);
@@ -197,15 +198,22 @@ function run(row,fn){
 for(const row of rows.filter(r=>r.kind!=='trekking'))run(row,row.kind==='trail'?projectRoute:projectDirect);
 for(const row of rows.filter(r=>r.kind==='trekking'&&r.payload.recordType!=='project'))run(row,projectTrekChild);
 for(const row of rows.filter(r=>r.kind==='trekking'&&r.payload.recordType==='project'))run(row,projectTrekRoot);
-// Project new manual identities only through their typed family adapter.
+// Each typed family is projected independently, and all must pass.
 if(batch?.drafts.length){
- const f=file('atlas/climbing-curated-public-v1.json');
- try{
-  const result=insertManualClimbing(f.output,batch.drafts);
-  f.output=result.catalog;f.dirty=true;
-  const byRequest=new Map(result.inserted.map(x=>[x.request_id,x]));
-  for(const a of batch.accepted)if(a.new_identity)a.public_path=byRequest.get(a.request_id).path;
- }catch(e){for(const row of batch.drafts)failures.push({kind:row.kind,atlas_id:row.atlas_id,reason:e instanceof Error?e.message:'New climbing projection failed'});}
+ const groups=[
+  {path:'atlas/climbing-curated-public-v1.json',rows:batch.drafts.filter(q=>!isC2cSummitRequest(q)),project:insertManualClimbing},
+  {path:'atlas/summits-v1.json',rows:batch.drafts.filter(isC2cSummitRequest),project:insertC2cSummits}
+ ];
+ for(const group of groups){
+  if(!group.rows.length)continue;
+  const f=file(group.path);
+  try{
+   const result=group.project(f.output,group.rows);
+   f.output=result.catalog;f.dirty=true;
+   const byRequest=new Map(result.inserted.map(x=>[x.request_id,x]));
+   for(const a of batch.accepted)if(byRequest.has(a.request_id))a.public_path=byRequest.get(a.request_id).path;
+  }catch(e){for(const row of group.rows)failures.push({kind:row.kind,atlas_id:row.atlas_id,reason:e instanceof Error?e.message:'New identity projection failed'});}
+ }
 }
 // Complete data tree: passthrough source-only records, assets, indices and
 // manifests are intentionally unchanged; only successful canonical records

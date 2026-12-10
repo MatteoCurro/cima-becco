@@ -1,6 +1,7 @@
 import type { Venue } from '../types';
 import { DATA_BASE, loadDataset, type Bounds } from './venues';
 import { regionOf } from './regions';
+import { c2cSummitRows } from './c2cSummitRelease.mjs';
 import { summitByGeonames, withVerifiedSummit, type PublishedSummit } from './summitRelease';
 
 /**
@@ -40,7 +41,12 @@ let summitPromise: Promise<Map<string, PublishedSummit>> | null = null;
 function verifiedSummits(): Promise<Map<string, PublishedSummit>> {
   summitPromise ??= fetch(`${DATA_BASE}/atlas/summits-v1.json`)
     .then((response) => response.ok ? response.json() : null)
-    .then(summitByGeonames)
+    .then(release=>{
+      const verified=summitByGeonames(release);
+      // The independent G1 channel does not bypass the GeoNames G2 gate.
+      try{for(const peak of c2cSummitRows(release))verified.set(peak.id,peak);}catch{/* invalid C2C channel is withheld */}
+      return verified;
+    })
     .catch(() => new Map<string, PublishedSummit>());
   return summitPromise;
 }
@@ -97,8 +103,15 @@ function toVenue(row: PeakRow, size: number, photos?: Map<string, PeakPhoto>, su
   return summits ? withVerifiedSummit(venue, summits) : venue;
 }
 
+function c2cVenue(p:PublishedSummit):Venue {
+  return {id:p.id,slug:p.slugAliases[0],name:p.name,type:'hill',lat:p.geo.point.lat,lng:p.geo.point.lng,
+    summitM:typeof p.facts?.elevationM?.value==='number'?p.facts.elevationM.value:null,
+    gainM:null,elevationSource:'community',routeSlugs:[],subtype:p.subtype,
+    sourceIds:p.sourceIds,shortSummary:p.shortSummary,facts:p.facts,geo:{point:p.geo.point,method:'reported',sourceUrl:p.geo.sourceUrl}};
+}
+const c2cVenues=(summits:Map<string,PublishedSummit>)=>[...summits.values()].filter(p=>p.quality.gate==='G1'&&p.sourceIds.camptocamp).map(c2cVenue);
 export function isWorldPeakSlug(slug: string): boolean {
-  return /^gn\d+-m?\d+xm?\d+$/.test(slug);
+  return /^(?:gn\d+-m?\d+xm?\d+|c2c-[1-9]\d*)$/.test(slug);
 }
 
 function loadTile(key: string, size: number): Promise<Venue[]> {
@@ -170,6 +183,7 @@ export async function peaksInView(view: Bounds): Promise<Venue[]> {
   const sig = [...keys].sort().join('|');
   if (viewCache?.sig === sig && viewCache.photos === photos && viewCache.summits === summits) return viewCache.venues;
   const venues = (await Promise.all([...keys].map((key) => loadTile(key, size)))).flat();
+  venues.push(...c2cVenues(summits).filter(v=>keys.has(tileKeyOf(v.lat,v.lng,size))));
   viewCache = { sig, photos, summits, venues };
   return venues;
 }
@@ -213,15 +227,21 @@ export async function searchGeoNamesPeaks(query: string, limit = 24): Promise<Ve
     return name === search ? 2 : name.startsWith(search) ? 1 : 0;
   };
   matching.sort((a,b) => score(b)-score(a) || b[4]-a[4] || a[0]-b[0]);
-  return matching.slice(0,limit).map(row => {
+  const added=c2cVenues(summits).filter(v=>fold(v.name).includes(search));
+  const existing=matching.slice(0,limit).map(row => {
     const venue=toVenue(row,index.tile,photos,summits);
     if (row[6]) notableCountries.set(venue.slug,countryName(row[6]));
     return venue;
   });
+  return [...existing,...added].sort((a,b)=>Number(fold(b.name)===search)-Number(fold(a.name)===search)||Number(fold(b.name).startsWith(search))-Number(fold(a.name).startsWith(search))||(b.summitM??0)-(a.summitM??0)).slice(0,limit);
 }
 
 /** Find one summit by slug (for links and favourites), loading just its tile. */
 export async function worldPeakBySlug(slug: string): Promise<Venue | null> {
+  if(/^c2c-[1-9]\d*$/.test(slug)){
+    const p=(await verifiedSummits()).get('c2c:waypoint:'+slug.slice(4));
+    return p?c2cVenue(p):null;
+  }
   const match = /^gn\d+-(m?\d+)x(m?\d+)$/.exec(slug);
   const index = await loadPeakIndex();
   if (!match || !index) return null;

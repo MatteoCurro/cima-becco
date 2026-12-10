@@ -17,7 +17,7 @@ export function inCimaBeccoSummitScope(lat:number,lng:number):boolean {
 }
 
 type SummitRow={
-  key:string;name:string;gate:'G2'|'G0';
+  key:string;name:string;gate:'G2'|'G1'|'G0';
   href?:string;summary:string;facts:string;
   altitudeM:number|null;
   originalSlug?:string;
@@ -48,13 +48,15 @@ export function SummitsIndexV1({
   loaded,sourceReady,error,
 }:SummitsIndexV1Props){
   const [query,setQuery]=useState('');
-  const [quality,setQuality]=useState<'all'|'G2'|'G0'>('all');
+  const [quality,setQuality]=useState<'all'|'G2'|'G1'|'G0'>('all');
   const [sort,setSort]=useState<'name'|'height'>('name');
   const [limit,setLimit]=useState(36);
   const knownIds=useMemo(()=>new Set(verified.map(v=>v.sourceIds.geonames)),[verified]);
   const rows=useMemo<SummitRow[]>(()=>{
     const result:SummitRow[]=[];
     if(quality!=='G0')for(const peak of verified){
+      const gate=peak.quality.gate==='G1'?'G1':'G2';
+      if(quality!=='all'&&quality!==gate)continue;
       const lat=peak.geo.point.lat,lng=peak.geo.point.lng;
       if(!inCimaBeccoSummitScope(lat,lng))continue;
       const photo=peak.media?.find(m=>m.kind==='photo'&&m.subjectVerified&&
@@ -77,18 +79,18 @@ export function SummitsIndexV1({
         !raw.some(v=>v.slug===originalSlug&&v.notable))continue;
       if(filtersState.withPhoto&&!photo)continue;
       result.push({
-        key:'g2:'+peak.id,name:peak.name,gate:'G2',
+        key:gate+':'+peak.id,name:peak.name,gate,
         href:import.meta.env.BASE_URL+'cime/'+encodeURIComponent(peak.slug)+'/',
         summary:peak.shortSummary||[peak.administrativeHierarchy?.region,
           peak.administrativeHierarchy?.province].filter(Boolean).join(' · ')||
           'Identità geografica riconciliata con GeoNames e Wikidata',
-        facts:altitude+' · G2 · GeoNames + Wikidata',
+        facts:altitude,
         altitudeM,lat,lng,originalSlug,
         photo:photo?.url?{url:photo.url,caption:[photo.author,photo.licence].filter(Boolean).join(' · ')}:undefined,
       });
     }
-    if(quality!=='G2')for(const peak of raw){
-      if(peak.type!=='hill'||!isWorldPeakSlug(peak.slug)||
+    if(quality==='all'||quality==='G0')for(const peak of raw){
+      if(peak.type!=='hill'||!/^gn\d+-/.test(peak.slug)||
         !inCimaBeccoSummitScope(peak.lat,peak.lng))continue;
       const id=/^gn(\d+)-/.exec(peak.slug)?.[1];
       if(id&&knownIds.has(id))continue;
@@ -114,8 +116,9 @@ export function SummitsIndexV1({
     });
   },[verified,raw,quality,query,sort,knownIds,filtersState,favorites]);
   const counts=useMemo(()=>({
-    g2:verified.filter(v=>inCimaBeccoSummitScope(v.geo.point.lat,v.geo.point.lng)).length,
-    g0:raw.filter(v=>v.type==='hill'&&isWorldPeakSlug(v.slug)&&
+    g2:verified.filter(v=>v.quality.gate==='G2'&&inCimaBeccoSummitScope(v.geo.point.lat,v.geo.point.lng)).length,
+    g1:verified.filter(v=>v.quality.gate==='G1'&&inCimaBeccoSummitScope(v.geo.point.lat,v.geo.point.lng)).length,
+    g0:raw.filter(v=>v.type==='hill'&&/^gn\d+-/.test(v.slug)&&
       inCimaBeccoSummitScope(v.lat,v.lng)&&
       !knownIds.has(/^gn(\d+)-/.exec(v.slug)?.[1]||'')).length,
   }),[verified,raw,knownIds]);
@@ -131,6 +134,7 @@ export function SummitsIndexV1({
       }}>
         <option value="all">Tutti · livelli distinti</option>
         <option value="G2">Solo dossier verificati G2</option>
+        <option value="G1">Schede geografiche G1</option>
         <option value="G0">Solo punti GeoNames G0</option>
       </select>
     </label>
@@ -160,10 +164,10 @@ export function SummitsIndexV1({
     <IndexTemplate
       filters={<div className="cbv1-summits__filter-stack">{filters}{qualityFilters}</div>}
       title="CIME."
-      description="Le montagne verificate G2 hanno un proprio dossier. I punti GeoNames consultabili sulla carta restano fonte G0, senza permalink canonico o attestazioni sulla percorribilità."
+      description="Le cime documentate hanno una propria scheda. I punti geografici ancora da riconciliare restano consultabili sulla carta, senza attestazioni sulla percorribilità."
       headingSlot={<div className="cbv1-summits__counts">
         <span>ATLANTE / GEOGRAFIA / VETTE</span>
-        <p>{counts.g2.toLocaleString('it-IT')} dossier G2 · {counts.g0.toLocaleString('it-IT')} punti G0 caricati nella zona</p>
+        <p>{counts.g2.toLocaleString('it-IT')} dossier G2 · {counts.g1.toLocaleString('it-IT')} schede G1 · {counts.g0.toLocaleString('it-IT')} punti G0 caricati nella zona</p>
         <p>Il filtro G0/G2 agisce sull'elenco; la mappa conserva tutte le geometrie della zona. Per cercare fuori carta usa la ricerca geografica.</p>
         {error&&<p role="alert">{error}</p>}
       </div>}
@@ -178,7 +182,7 @@ export function SummitsIndexV1({
           onActivate={!row.href?()=>onFocus({lat:row.lat,lng:row.lng,slug:row.originalSlug}):undefined}
           actionLabel={'Inquadra la cima di fonte sulla mappa: '+row.name}
           title={row.name}
-          eyebrow={row.gate==='G2'?'CIMA VERIFICATA · G2 · DOSSIER':'GEONAMES · G0 · FONTE NON RICONCILIATA'}
+          eyebrow={row.gate==='G2'?'CIMA VERIFICATA · DOSSIER':row.gate==='G1'?'CIMA · SCHEDA GEOGRAFICA':'PUNTO GEOGRAFICO'}
           summary={row.summary}
           facts={row.facts}
           media={row.photo?<img src={row.photo.url} alt={'Fotografia verificata: '+row.name}
@@ -186,7 +190,7 @@ export function SummitsIndexV1({
           highlighted={Boolean(row.originalSlug&&row.originalSlug===selectedSlug)}
           onHighlight={active=>onHover(active?row.originalSlug||null:null)}
         />
-        {row.gate==='G2'&&<button type="button" className="cbv1-summits__focus"
+        {row.gate!=='G0'&&<button type="button" className="cbv1-summits__focus"
           onClick={()=>onFocus({lat:row.lat,lng:row.lng,slug:row.originalSlug})}>
           Inquadra sulla mappa
         </button>}
