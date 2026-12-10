@@ -85,7 +85,7 @@ create function cima_atlas_v2_private.seal_c2c_import_batch(p_batch uuid,p_expec
 returns jsonb language plpgsql set search_path='' as $$
 declare b record;n integer;v_counts jsonb;
 begin
- if p_expected is null or p_expected not between 1 and 5000 then raise exception 'invalid batch size';end if;
+ if p_expected is null or p_expected not between 1 and 6000 then raise exception 'invalid batch size';end if;
  select * into b from cima_atlas_v2_private.import_batches where import_batch_id=p_batch for update;
  if not found or b.provider<>'camptocamp' or b.state='undone' then raise exception 'invalid batch';end if;
  select count(*) into n from cima_atlas_v2_private.import_batch_items where import_batch_id=p_batch;
