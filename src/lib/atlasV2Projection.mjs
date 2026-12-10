@@ -16,6 +16,13 @@ function setObjectPath(root,path,value){
  if(!object(node))throw Error('Not an object path');
  node[path.at(-1)]=structuredClone(value);
 }
+// A CMS assertion is not a CAI/OSM assertion. Retain descriptive metadata,
+ // not evidence, confidence or timestamps belonging to the previous value.
+export const EDITORIAL_FACT_SOURCE='cimabecco:editorial';
+export function editorialFact(fact,label){
+ const {value,unit,group}=fact;
+ return {value,...(label||fact.label?{label:label||fact.label}:{}),...(unit?{unit}:{}),...(group?{group}:{}),sourceId:EDITORIAL_FACT_SOURCE,method:'reported'};
+}
 const immutableRoot=new Set(['id','slug','canonicalId','kind','sourceIds','sourceUrl','licence','license','coordinates','segments','geometry','track','gpx','elevationProfile','quality','publicationAllowed','seoIndexable','routingAllowed','passability']);
 export function applyRevisionFields(record,specs,fields){
  if(!object(record)||!object(fields)||!Array.isArray(specs))throw Error('Invalid revision projection');
@@ -32,7 +39,12 @@ export function applyRevisionFields(record,specs,fields){
   if(value!==null&&(typeof value!==expected||(type==='number'&&!Number.isFinite(value))))throw Error('Invalid revision type: '+key);
   if(value!==null&&type==='number'&&((spec.min_value!=null&&value<spec.min_value)||(spec.max_value!=null&&value>spec.max_value)))throw Error('Invalid revision range: '+key);
   if(typeof value==='string'&&spec.max_length!=null&&value.length>spec.max_length)throw Error('Invalid revision length: '+key);
-  setObjectPath(output,path,value);
+  if(path.length===3&&path[0]==='facts'&&path[2]==='value'){
+   const previous=output.facts?.[path[1]];
+   if(value!==null&&(previous?.value!==value||!(previous?.sourceId||previous?.sourceUrl))){
+    setObjectPath(output,path.slice(0,2),editorialFact({...previous,value},spec.label));
+   }else setObjectPath(output,path,value);
+  }else setObjectPath(output,path,value);
  }
  return output;
 }
