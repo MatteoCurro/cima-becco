@@ -61,7 +61,7 @@ begin
  elsif p_kind in ('itinerary','ski_tour','ferrata') and (c.geometry_summary->>'gate' is distinct from 'line_candidate' or coalesce((c.geometry_summary->>'points')::int,0)<8) then v_decision:='review';
  elsif p_kind in ('summit','pass','lake','refuge','bivouac','climbing_crag','gym') and (c.latitude is null or c.longitude is null) then v_decision:='review';
  else
-  v_decision:='create_draft';v_entity:=gen_random_uuid();
+  v_decision:='create_draft';v_entity:=case when p_kind='itinerary' then c.source_id else gen_random_uuid() end;
   if p_kind='climbing_route' then
    if p_crosswalk->>'parent_verified' is distinct from 'true' or p_crosswalk->>'parent_entity_id' is null then v_decision:='review';v_entity:=null;
    else
@@ -89,12 +89,12 @@ begin
     v_payload:=v_payload||jsonb_build_object('activities',v_activities);
    end if;
    if c.geometry_summary->>'gate'='line_candidate' and c.document_kind='route' then
-    v_geometry:=jsonb_build_object('bucket','atlas-tracks-private','verified',true,'source_pointer','/geometry/geom_detail','geometry_gate','line_candidate','point_count',(c.geometry_summary->>'points')::int,'crs','EPSG:3857');
+    v_geometry:=c.archive_metadata||jsonb_build_object('bucket','atlas-tracks-private','verified',true,'source_pointer','/geometry/geom_detail','geometry_gate','line_candidate','point_count',(c.geometry_summary->>'points')::int,'crs','EPSG:3857');
     if not exists(select 1 from storage.objects o join storage.buckets bk on bk.id=o.bucket_id where o.bucket_id='atlas-tracks-private' and not bk.public and 'supabase://'||o.bucket_id||'/'||o.name=c.archive_locator) then raise exception 'source archive missing';end if;
     insert into cima_atlas_v2_private.assets(storage_key,asset_kind,sha256,metadata)
     values(substring(c.archive_locator from length('supabase://atlas-tracks-private/')+1),'geometry',c.content_sha256,v_geometry)
     on conflict(storage_key) do nothing;
-    select asset_id into v_asset from cima_atlas_v2_private.assets where storage_key=substring(c.archive_locator from length('supabase://atlas-tracks-private/')+1) and sha256=c.content_sha256 and asset_kind='geometry' and metadata->>'verified'='true' and metadata->>'geometry_gate'='line_candidate';
+    select asset_id into v_asset from cima_atlas_v2_private.assets where storage_key=substring(c.archive_locator from length('supabase://atlas-tracks-private/')+1) and sha256=c.content_sha256 and asset_kind='geometry' and metadata->>'verified'='true' and metadata->>'geometry_gate'='line_candidate' and metadata->>'stored_sha256'=c.archive_metadata->>'stored_sha256';
     if not found then raise exception 'verified asset conflict';end if;
     v_geometry:=jsonb_build_object('/geometry',jsonb_build_object('source_id',c.source_id,'source_pointer','/geometry/geom_detail','content_sha256',c.content_sha256,'crs','EPSG:3857'));
    else v_geometry:='{}';end if;
