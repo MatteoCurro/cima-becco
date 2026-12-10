@@ -1,6 +1,6 @@
 {
   "schemaVersion": "cai-organizations-g1-g2-v1",
-  "generatedAt": "2026-12-09T21:28:06+00:00",
+  "generatedAt": "2026-12-10T23:13:23+00:00",
   "releaseChannel": "CAI_ORGANIZATIONS_G1_G2",
   "isPublished": true,
   "releaseAudit": {
@@ -16,8 +16,8 @@
     "unverifiedFacilityRelationsExcluded": true,
     "nationalDirectoryIsNotFullyPublished": true,
     "sourceVerifiedFeedsIncluded": 28,
-    "newOfficialFeedArticlesAdded": 3,
-    "officialFeedArticlesEverAdded": 12,
+    "newOfficialFeedArticlesAdded": 5,
+    "officialFeedArticlesEverAdded": 17,
     "feedItemsRemainAnnouncementsNotCalendarEvents": true
   },
   "entities": [
@@ -2383,6 +2383,23 @@
       ],
       "boardItems": [
         {
+          "id": "board:org:cai:sezione:9212052:16997723cef3b4ad007fb3c8",
+          "organizerOrganizationId": "org:cai:sezione:9212052",
+          "category": "news",
+          "title": "20 dicembre 2026 – Aggiornamento Autosoccorso in Valanga e Tecniche di Ricerca con A.R.T.V.A.",
+          "sourceUrl": "https://www.caibardonecchia.it/20-dicembre-2026-artva/?utm_source=rss&utm_medium=rss&utm_campaign=20-dicembre-2026-artva",
+          "publishedAt": "2026-12-10T08:08:47+00:00",
+          "publishedOn": null,
+          "datePrecision": "datetime",
+          "startsAt": null,
+          "endsAt": null,
+          "checkedAt": "2026-12-10T23:10:09+00:00",
+          "status": "source_reported_unverified_current",
+          "shortSummary": null,
+          "heroMedia": null,
+          "sourceMethod": "official_feed_metadata"
+        },
+        {
           "id": "board:org:cai:sezione:9212052:b85d2decd4f2935ac3d96629",
           "organizerOrganizationId": "org:cai:sezione:9212052",
           "category": "news",
@@ -2924,6 +2941,23 @@
         }
       ],
       "boardItems": [
+        {
+          "id": "board:org:cai:sezione:9212054:988baec08848c5beb67e0755",
+          "organizerOrganizationId": "org:cai:sezione:9212054",
+          "category": "news",
+          "title": "[SCUOLA ALPHARD] 27° CORSO ALPINISMO A1 2027",
+          "sourceUrl": "https://lnx.cainoviligure.it/wp/2026/12/10/scuola-alphard-27-corso-alpinismo-a1-2027/",
+          "publishedAt": "2026-12-10T15:33:06+00:00",
+          "publishedOn": null,
+          "datePrecision": "datetime",
+          "startsAt": null,
+          "endsAt": null,
+          "checkedAt": "2026-12-10T23:10:14+00:00",
+          "status": "source_reported_unverified_current",
+          "shortSummary": null,
+          "heroMedia": null,
+          "sourceMethod": "official_feed_metadata"
+        },
         {
           "id": "board:org:cai:sezione:9212054:7281405f300d356e47e61ccd",
           "organizerOrganizationId": "org:cai:sezione:9212054",
@@ -18257,6 +18291,40 @@
       ],
       "boardItems": [
         {
+          "id": "board:org:cai:sezione:9222024:dd6c59e25bc5489f48a41b2b",
+          "organizerOrganizationId": "org:cai:sezione:9222024",
+          "category": "news",
+          "title": "🥂 18.12 – SERATA DI AUGURI E PROIEZIONE FOTO",
+          "sourceUrl": "https://organizzazione.cai.it/sez-sacile/2026/12/18-12-serata-di-auguri-e-proiezione-foto/",
+          "publishedAt": "2026-12-10T13:05:42+00:00",
+          "publishedOn": null,
+          "datePrecision": "datetime",
+          "startsAt": null,
+          "endsAt": null,
+          "checkedAt": "2026-12-10T23:10:03+00:00",
+          "status": "source_reported_unverified_current",
+          "shortSummary": null,
+          "heroMedia": null,
+          "sourceMethod": "official_feed_metadata"
+        },
+        {
+          "id": "board:org:cai:sezione:9222024:fc55de1ef1de2c6351f0b1f3",
+          "organizerOrganizationId": "org:cai:sezione:9222024",
+          "category": "activity_announcement",
+          "title": "11 dicembre: Giornata Internazionale della Montagna",
+          "sourceUrl": "https://organizzazione.cai.it/sez-sacile/2026/12/11-dicembre-giornata-internazionale-della-montagna/",
+          "publishedAt": "2026-12-10T12:55:06+00:00",
+          "publishedOn": null,
+          "datePrecision": "datetime",
+          "startsAt": null,
+          "endsAt": null,
+          "checkedAt": "2026-12-10T23:10:03+00:00",
+          "status": "source_reported_unverified_current",
+          "shortSummary": null,
+          "heroMedia": null,
+          "sourceMethod": "official_feed_metadata"
+        },
+        {
           "id": "board:org:cai:sezione:9222024:568c04d4edc6cd0cf0cda531",
           "organizerOrganizationId": "org:cai:sezione:9222024",
           "category": "news",
@@ -20623,6 +20691,23 @@
         }
       ],
       "boardItems": [
+        {
+          "id": "board:org:cai:sezione:9226019:8e5fa50242e08ba2e2c1b487",
+          "organizerOrganizationId": "org:cai:sezione:9226019",
+          "category": "news",
+          "title": "Diventa Operatore Naturalistico e Culturale (ONC) del CAI!",
+          "sourceUrl": "https://www.caifivizzano.it/diventa-operatore-naturalistico-e-culturale-onc-del-cai/",
+          "publishedAt": "2026-12-10T12:53:24+00:00",
+          "publishedOn": null,
+          "datePrecision": "datetime",
+          "startsAt": null,
+          "endsAt": null,
+          "checkedAt": "2026-12-10T23:10:19+00:00",
+          "status": "source_reported_unverified_current",
+          "shortSummary": null,
+          "heroMedia": null,
+          "sourceMethod": "official_feed_metadata"
+        },
         {
           "id": "board:org:cai:sezione:9226019:1e96e9910ab5a46f4f19cc2c",
           "organizerOrganizationId": "org:cai:sezione:9226019",
