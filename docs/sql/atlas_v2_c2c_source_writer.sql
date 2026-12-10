@@ -8,7 +8,8 @@ create table cima_atlas_v2_private.import_candidates(
  normalized_facts jsonb not null default '{}' check(jsonb_typeof(normalized_facts)='object' and octet_length(normalized_facts::text)<=8192),
  latitude double precision check(latitude between -90 and 90),
  longitude double precision check(longitude between -180 and 180),
- archive_metadata jsonb not null check(jsonb_typeof(archive_metadata)='object' and archive_metadata->>'verified'='true' and archive_metadata->>'bucket'='atlas-tracks-private' and archive_metadata->>'encoding'='gzip' and coalesce(archive_metadata->>'stored_sha256','') ~ '^[a-f0-9]{64} not null default '{}' check(jsonb_typeof(geometry_summary)='object' and octet_length(geometry_summary::text)<=2048),
+ archive_metadata jsonb not null check(jsonb_typeof(archive_metadata)='object' and archive_metadata->>'verified'='true' and archive_metadata->>'bucket'='atlas-tracks-private' and archive_metadata->>'encoding'='gzip' and coalesce(archive_metadata->>'stored_sha256','') ~ '^[a-f0-9]{64}$' and coalesce((archive_metadata->>'stored_bytes')::bigint,0)>0 and coalesce((archive_metadata->>'bytes')::bigint,0)>0),
+ geometry_summary jsonb not null default '{}' check(jsonb_typeof(geometry_summary)='object' and octet_length(geometry_summary::text)<=2048),
  source_relations jsonb not null default '{}' check(jsonb_typeof(source_relations)='object' and octet_length(source_relations::text)<=16384),
  check((latitude is null)=(longitude is null))
 );
