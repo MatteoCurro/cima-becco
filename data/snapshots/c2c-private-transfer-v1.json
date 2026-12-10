@@ -2,6 +2,6 @@
   "start": 0,
   "size": 6000,
   "family": "ferrata",
-  "send": false,
+  "send": true,
   "publicationAllowed": false
 }
