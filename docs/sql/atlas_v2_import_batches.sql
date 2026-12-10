@@ -209,6 +209,13 @@ begin
  perform pg_advisory_xact_lock(45320261209);
  select * into b from cima_atlas_v2_private.import_batches where import_batch_id=p_batch for update;
  if not found or b.state<>'sealed' then raise exception 'only sealed import batch can be undone';end if;
+ -- Use the same revision advisory lock as the editor; lock ordered by
+ -- identity to prevent inconsistent lock ordering across import batches.
+ for v in select distinct e.kind,e.atlas_id from cima_atlas_v2_private.import_batch_items i
+ join public.cima_atlas_entities e on e.entity_id=i.canonical_entity_id
+ where i.import_batch_id=p_batch and i.decision='create_draft' order by e.kind,e.atlas_id loop
+  perform pg_advisory_xact_lock(hashtextextended(v.kind||':'||v.atlas_id,5491));
+ end loop;
  -- Later revisions, publications and dependencies are not removed.
  if exists(select 1 from cima_atlas_v2_private.import_batch_items i
  join public.cima_atlas_entities e on e.entity_id=i.canonical_entity_id
@@ -217,6 +224,17 @@ begin
  or exists(select 1 from cima_atlas_v2_private.publication_queue q where q.entity_id=e.entity_id)
  or exists(select 1 from cima_atlas_v2_private.import_batch_items j where j.import_batch_id<>p_batch and j.canonical_entity_id=e.entity_id and j.imported_at>i.imported_at)))
  then v_conflicts:=v_conflicts||jsonb_build_array('later revision, publication or import');end if;
+ if exists(
+ with created as (select canonical_entity_id as id from cima_atlas_v2_private.import_batch_items where import_batch_id=p_batch and decision='create_draft'),
+ recorded as (select ev.table_name,ev.row_key from cima_atlas_v2_private.import_batch_events ev join cima_atlas_v2_private.import_batch_items i using(item_id) where i.import_batch_id=p_batch)
+ select 1 from cima_atlas_v2_private.entity_relations r where (r.from_entity_id in (select id from created) or r.to_entity_id in (select id from created))
+ and not exists(select 1 from recorded x where x.table_name='cima_atlas_v2_private.entity_relations' and x.row_key=jsonb_build_object('from_entity_id',r.from_entity_id,'to_entity_id',r.to_entity_id,'relation_type',r.relation_type))
+ union all select 1 from cima_atlas_v2_private.entity_source_links l where l.entity_id in (select id from created)
+ and not exists(select 1 from recorded x where x.table_name='cima_atlas_v2_private.entity_source_links' and x.row_key=jsonb_build_object('entity_id',l.entity_id,'source_id',l.source_id,'relation',l.relation))
+ union all select 1 from cima_atlas_v2_private.entity_assets a where a.entity_id in (select id from created)
+ and not exists(select 1 from recorded x where x.table_name='cima_atlas_v2_private.entity_assets' and x.row_key=jsonb_build_object('entity_id',a.entity_id,'asset_id',a.asset_id,'role',a.role))
+ union all select 1 from public.cima_atlas_source_aliases a where a.entity_id in (select id from created)
+ ) then v_conflicts:=v_conflicts||jsonb_build_array('later relationship, source, asset or alias');end if;
  for v in select ev.* from cima_atlas_v2_private.import_batch_events ev join cima_atlas_v2_private.import_batch_items i using(item_id) where i.import_batch_id=p_batch order by ev.event_id desc loop
   if v.table_name in ('cima_atlas_v2_private.source_documents','cima_atlas_v2_private.assets','cima_atlas_v2_private.itinerary_intake') then v_archives:=v_archives+1;continue;end if;
   v_pred:=cima_atlas_v2_private.import_event_predicate(v.table_name,v.row_key);
