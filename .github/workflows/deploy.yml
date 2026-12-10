@@ -55,6 +55,7 @@ jobs:
       stage_id: ${{ steps.release.outputs.stage_id }}
       sha256: ${{ steps.release.outputs.sha256 }}
       readback_manifest: ${{ steps.publisher_readback.outputs.manifest }}
+      readback_catalog_enabled: ${{ steps.editorial.outputs.enabled }}
     steps:
       - uses: actions/checkout@v4
 
@@ -307,6 +308,8 @@ jobs:
 
       - name: Record all affected publisher dataset digests
         id: publisher_readback
+        env:
+          ATLAS_READBACK_CATALOG_ENABLED: ${{ steps.editorial.outputs.enabled }}
         run: |
           node --test scripts/test_atlas_v2_release_readback.mjs
           node scripts/atlas_v2_release_readback.mjs collect
@@ -332,6 +335,7 @@ jobs:
       - name: Verify all affected live publisher datasets
         env:
           ATLAS_READBACK_MANIFEST: ${{ needs.build.outputs.readback_manifest }}
+          ATLAS_READBACK_CATALOG_ENABLED: ${{ needs.build.outputs.readback_catalog_enabled }}
         run: node scripts/atlas_v2_release_readback.mjs verify
 
       - name: Activate confirmed CMS release
