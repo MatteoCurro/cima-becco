@@ -21,7 +21,7 @@ type CreditPhoto = {
   author:string; licence:string; mediaUrl:string|null;
 };
 type TextCredit = {kind:string;slug:string;name:string;entityUrl:string;sourceUrl:string;
-  author:string;licence:string;sourceId:string;sourceUpdatedAt:string|null};
+  author:string;licence:string;sourceId:string;sourceUpdatedAt:string|null;originalUrl?:string;licenceUrl?:string;adaptation?:string};
 type CentralCredits = {
   schemaVersion:string;generatedAt:string;photoCredits:CreditPhoto[];textCredits?:TextCredit[];
   counts:{total:number;textTotal?:number};
@@ -44,7 +44,7 @@ function PhotoCredits() {
       [p.name,p.author,p.licence,p.kind].some(f=>f.toLocaleLowerCase('it').includes(value)));
   },[data,query]);
   const texts=(data?.textCredits||[]).filter(t=>!query.trim()||
-    [t.name,t.author,t.licence].some(v=>v.toLocaleLowerCase('it').includes(query.trim().toLocaleLowerCase('it'))));
+    [t.name,t.author,t.licence,t.sourceId].some(v=>v.toLocaleLowerCase('it').includes(query.trim().toLocaleLowerCase('it'))));
   return <section aria-labelledby="cb-credits-photos-title">
     <h2 id="cb-credits-photos-title">Attribuzioni fotografiche</h2>
     <p>Autore, licenza e pagina originale rimangono associati a ogni immagine. Qui sono raccolte le attribuzioni delle immagini effettivamente pubblicate, non nelle schede individuali.</p>
@@ -60,14 +60,14 @@ function PhotoCredits() {
       </li>)}</ul>
       {!matches.length&&!texts.length&&<p>Nessuna attribuzione corrisponde alla ricerca.</p>}
       {texts.length>0&&<><h3>Testi e approfondimenti</h3>
-        <p>Gli estratti di Wikipedia sono contenuti riutilizzati con licenza CC BY-SA, non testi originali di Cima Becco. Gli autori e le licenze restano identificati per singola scheda.</p>
+        <p>Le attribuzioni di testi, dati e rielaborazioni sono registrate per singola scheda, con autore, licenza e documento di provenienza.</p>
         <ul>{texts.slice(0,visible).map((t,i)=><li key={t.sourceId+t.slug+i}>
           <a href={t.entityUrl}>{t.name}</a> · {t.author} · {t.licence}
-          {' '}<a href={t.sourceUrl} target="_blank" rel="noopener noreferrer">Voce originale</a>
+          {' '}<a href={t.sourceUrl} target="_blank" rel="noopener noreferrer">{t.originalUrl?'Contributori e cronologia':'Fonte originale'}</a>{t.originalUrl&&<> · <a href={t.originalUrl} target="_blank" rel="noopener noreferrer">Relazione originale</a></>}{t.licenceUrl&&<> · <a href={t.licenceUrl} target="_blank" rel="noopener noreferrer">Licenza</a></>}{t.adaptation&&<> · {t.adaptation}</>}
         </li>)}</ul>
       </>}
-      {matches.length>visible&&<button type="button" onClick={()=>setVisible(n=>n+48)}>
-        Mostra altre {Math.min(48,matches.length-visible)} attribuzioni
+      {Math.max(matches.length,texts.length)>visible&&<button type="button" onClick={()=>setVisible(n=>n+48)}>
+        Mostra altre {Math.min(48,Math.max(matches.length,texts.length)-visible)} attribuzioni
       </button>}
     </> : <p>Il registro dettagliato delle fotografie sarà disponibile con il prossimo aggiornamento dei dati. Le informazioni di provenienza rimangono comunque nei record originali.</p>}
   </section>;
@@ -94,6 +94,8 @@ function DataSources() {
     <h2>Cataloghi CAI di rifugi, bivacchi e ricoveri</h2>
     <p>Le informazioni di <a href="https://rifugi.cai.it/" target="_blank" rel="noopener noreferrer">Unico Rifugi CAI</a> includono rifugi custoditi e incustoditi, bivacchi, capanne sociali e punti d'appoggio. Sono normalizzate per ID della struttura, con la tipologia originale e i singoli campi archiviati insieme alla loro provenienza. La classificazione amministrativa non conferma l'apertura corrente; acqua segnalata non certifica potabilità. I media CAI conservano autore e URL di provenienza.</p>
     <p>Per il territorio trentino utilizziamo inoltre il riferimento all'<a href="https://www.sat.tn.it/elenco-bivacchi/" target="_blank" rel="noopener noreferrer">elenco dei bivacchi SAT</a> e all'<a href="https://www.provincia.tn.it/News/Approfondimenti/Bivacchi" target="_blank" rel="noopener noreferrer">elenco provinciale</a> come fonti ufficiali da riconciliare con coordinate e identità delle strutture, senza deduzioni automatiche dalla sola somiglianza del nome.</p>
+    <h2>Relazioni di montagna e vie ferrate</h2>
+    <p>Le informazioni di <a href="https://www.camptocamp.org/">Camptocamp</a> sono attribuite ai contributori del singolo documento, con cronologia, indicazione delle modifiche e <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a> per i documenti riutilizzati. Le relazioni di <a href="https://www.vieferrate.it/">VieFerrate.it</a> mantengono attribuzione e condizioni della fonte nel registro seguente. I tracciati della Provincia autonoma di Trento conservano la provenienza e la licenza CC0 1.0.</p>
     <PhotoCredits />
     <p className="cima-info-note">Un percorso o un GPX non certifica condizioni, percorribilità e sicurezza della montagna. Prima di partire consulta indicazioni ufficiali, meteo e informazioni aggiornate.</p>
   </>;
