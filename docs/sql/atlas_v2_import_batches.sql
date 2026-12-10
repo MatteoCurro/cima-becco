@@ -34,6 +34,7 @@ create table cima_atlas_v2_private.import_batch_events(
  after_sha256 text not null check(after_sha256 ~ '^[a-f0-9]{64}$'),
  created_at timestamptz not null default clock_timestamp()
 );
+create index atlas_import_events_target on cima_atlas_v2_private.import_batch_events ((row_key->>'kind'),(row_key->>'atlas_id')) where table_name='cima_cms_private.targets';
 create index atlas_import_events_item on cima_atlas_v2_private.import_batch_events(item_id,event_id);
 create index atlas_import_items_entity on cima_atlas_v2_private.import_batch_items(canonical_entity_id);
 create index atlas_import_items_source on cima_atlas_v2_private.import_batch_items(document_kind,external_id,content_sha256);
@@ -93,8 +94,18 @@ create trigger capture_batch_import after insert or update or delete on cima_cms
 create function cima_atlas_v2_private.block_import_editorial_write() returns trigger language plpgsql set search_path='' as $$
 begin
  if nullif(current_setting('cimabecco.import_item_id',true),'') is not null then raise exception 'editorial/public alias write forbidden during raw import';end if;
+ -- Recheck an undone imported target after the CMS revision lock, so a save
+ -- started before the undo cannot recreate an orphan editorial revision.
+ if tg_table_schema='cima_cms_private' and tg_table_name='revisions' and tg_op='INSERT' then
+  if not exists(select 1 from cima_cms_private.targets t where t.kind=new.kind and t.atlas_id=new.atlas_id)
+  and exists(select 1 from cima_atlas_v2_private.import_batch_events ev
+    join cima_atlas_v2_private.import_batch_items i using(item_id)
+    join cima_atlas_v2_private.import_batches b using(import_batch_id)
+    where ev.table_name='cima_cms_private.targets' and ev.row_key->>'kind'=new.kind and ev.row_key->>'atlas_id'=new.atlas_id and b.state='undone')
+  then raise exception 'imported target was removed; reopen CMS' using errcode='PT409';end if;
+ end if;
  if tg_op='DELETE' then return old; else return new;end if;
-end $$;
+end $;
 revoke all on function cima_atlas_v2_private.block_import_editorial_write() from public,anon,authenticated;
 create trigger block_batch_import before insert or update or delete on cima_cms_private.entries for each row execute function cima_atlas_v2_private.block_import_editorial_write();
 create trigger block_batch_import before insert or update or delete on cima_cms_private.revisions for each row execute function cima_atlas_v2_private.block_import_editorial_write();
