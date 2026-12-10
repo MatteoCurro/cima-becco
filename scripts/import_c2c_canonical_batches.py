@@ -108,5 +108,5 @@ def self_test():
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("--db",type=pathlib.Path);p.add_argument("--start",type=int,default=0);p.add_argument("--size",type=int,default=500);p.add_argument("--family",choices=("ski_tour","alpine_route","itinerary","ferrata","summit","pass","lake","refuge","bivouac","climbing_crag","climbing_route_review","gym","alpine_or_sport_review","ski_alpine_mixed_review","mixed_route_review","route_review","waypoint_review"));p.add_argument("--out",type=pathlib.Path,default=pathlib.Path("build/c2c-transfer/report.json"));p.add_argument("--send",action="store_true");p.add_argument("--self-test",action="store_true");a=p.parse_args()
     if a.self_test:self_test()
-    elif a.start<0 or not 1<=a.size<=5000:raise ValueError("batch bounds")
+    elif a.start<0 or not 1<=a.size<=6000:raise ValueError("batch bounds")
     else:run(a.db,a.start,a.size,a.out,a.send,a.family)
