@@ -37,6 +37,14 @@ export function attachQueuedRequests(rows,input){
   if(q.editorial_snapshot?.track?.sha256){target.track_projection=q.track_projection;target.track_snapshot=q.editorial_snapshot.track;}
   accepted.push({request_id:q.request_id,entity_id:q.entity_id,kind:q.kind,atlas_id:q.atlas_id,revision_id:q.revision_id,base_content_md5:q.base_content_md5,queue_state:q.queue_state??'ready_for_shadow',legacy_content:q.queued_content,editorial_snapshot:q.editorial_snapshot??{relations:[],photos:[]},requested_at:q.requested_at??'',path:q.path??null});
  }
+ // The worker emits global summit path reservations on the first summit request,
+ // which can be a published GeoNames row rather than a C2C draft. Carry them
+ // across the typed adapter boundary, including reservations for absent rows.
+ const firstC2c=drafts.findIndex(isC2cSummitRequest);
+ if(firstC2c>=0){
+  const historical_summit_paths=requests.flatMap(q=>q.historical_summit_paths??[]);
+  drafts[firstC2c]={...drafts[firstC2c],historical_summit_paths};
+ }
  return {rows:next,accepted,blocked,drafts};
 }
 export function queueReleasePlan(batch,failures){
