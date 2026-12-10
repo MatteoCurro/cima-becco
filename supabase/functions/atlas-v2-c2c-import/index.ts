@@ -88,7 +88,7 @@ Deno.serve(async req=>{
   const e=JSON.parse(rawBody);
   if(!['begin','ingest','seal'].includes(e.action)||typeof e.manifest!=='string'||e.manifest.length>1000000)throw Error('manifest');
   const m=JSON.parse(e.manifest);
-  if(m.schema!=='c2c-private-source-v1'||m.archive_run!==48242891291||!Number.isInteger(m.start)||m.start<0||!Number.isInteger(m.size)||m.size<1||m.size>5000||!Array.isArray(m.items)||m.items.length<1||m.items.length>m.size)throw Error('manifest scope');
+  if(m.schema!=='c2c-private-source-v1'||m.archive_run!==48242891291||!Number.isInteger(m.start)||m.start<0||!Number.isInteger(m.size)||m.size<1||m.size>6000||!Array.isArray(m.items)||m.items.length<1||m.items.length>m.size)throw Error('manifest scope');
   if(m.items.some((x:any)=>!['route','waypoint'].includes(x.document_kind)||!isId(x.external_id)||!isSha(x.sha256)))throw Error('manifest identity');
   const allowed=new Set<string>(m.items.map(identity));if(allowed.size!==m.items.length)throw Error('duplicate manifest item');
   const manifestBytes=enc.encode(e.manifest),manifestSha=await hash(manifestBytes);
@@ -111,7 +111,7 @@ Deno.serve(async req=>{
   }
   if(!Array.isArray(e.rows)||e.rows.length<1||e.rows.length>5||new Set(e.rows.map((r:any)=>identity(r.normalized))).size!==e.rows.length)throw Error('chunk bounds');
   const normalized: Record<string,unknown>[]=[];
-  for(const row of e.rows)normalized.push(await verifiedDocument(row,allowed));
+  for(const row of e.rows){if(m.family&&row.normalized?.family!==m.family)throw Error('category mismatch');normalized.push(await verifiedDocument(row,allowed));}
   const result=await sql.begin(async tx=>{
    const [size]=await tx.unsafe("select pg_database_size(current_database())::bigint as bytes");
    if(Number(size.bytes)>=350000000)throw Error('DB budget');
