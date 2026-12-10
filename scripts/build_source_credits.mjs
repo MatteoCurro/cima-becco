@@ -57,7 +57,7 @@ export const SOURCE_PROVIDERS = Object.freeze([
    url:'https://github.com/StarlightsJourney/HillGPX',licence:'MIT e altre licenze nelle dipendenze'},
 ]);
 
-export function makeCentralCredits(places=[],routes=[],peakPhotos={}, generatedAt='',municipalities=[],people=[],summits=[],naturalPasses=[],naturalLakes=[],lakePointsG1=[],caiOrganizations=[],climbingTopos=null,ferrataSources={},trekProjects=[]) {
+export function makeCentralCredits(places=[],routes=[],peakPhotos={}, generatedAt='',municipalities=[],people=[],summits=[],naturalPasses=[],naturalLakes=[],lakePointsG1=[],caiOrganizations=[],climbingTopos=null,ferrataSources={},trekProjects=[],climbingCovers=null) {
   const records=[];
   const dedup=new Set();
   const add=(kind,slug,name,src,author,licence,mediaUrl)=>{
@@ -89,6 +89,11 @@ export function makeCentralCredits(places=[],routes=[],peakPhotos={}, generatedA
     if(e.status!=='published'||e.qualityGate!=='G2'||e.seoIndexable!==true)continue;
     const a=e.attribution;
     if(a?.sourceUrl===e.sourceUrl)ferrataText(e,{sourceUrl:a.sourceUrl,author:a.author,licence:a.licenceNote,sourceId:e.sourceId,sourceUpdatedAt:e.checkedAt??null});
+  }
+  for(const raw of ferrataSources.cortina??[]){
+    const slug=raw.sourceId?.replace(/^cortina:article:/,'');
+    if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug||'')||raw.sourceUrl!=='https://cortina.dolomiti.org/it/vie-ferrate/'+slug+'/')continue;
+    textCredits.push({kind:'ferrata',slug:'fonti/cortina/'+slug,name:raw.sourceName,entityUrl:'/ferrate/fonti/cortina/'+slug+'/',sourceUrl:raw.sourceUrl,author:'Cortina Marketing',licence:'Fatti attribuiti alla fonte; condizioni della risorsa originale',sourceId:raw.sourceId,sourceUpdatedAt:null});
   }
   for(const e of official){
     for(const s of e.sources??[])ferrataText(e,{sourceUrl:s.url,author:s.provider,licence:s.licence,sourceId:s.id,sourceUpdatedAt:s.retrievedAt??null});
@@ -261,15 +266,15 @@ export function makeCentralCredits(places=[],routes=[],peakPhotos={}, generatedA
   }
   // Public source documents: preserve the provider, exact document and the actual licence where known.
   for(const trek of trekProjects){
-    const addTrek=(e,slug,name,provider,url,licence,id)=>{
+    const addTrek=(slug,name,provider,url,licence,id)=>{
       if(!slug||!provider||!url?.startsWith('https://')||!id)return;
       textCredits.push({kind:'trekking',slug,name,entityUrl:'/trekking/'+slug+'/',sourceUrl:url,author:provider,licence:licence||'Condizioni della risorsa originale; fonte dei dati',sourceId:id,sourceUpdatedAt:null});
     };
     if(!trek.slug)continue;
-    addTrek(trek,trek.slug,trek.title,trek.source?.provider,trek.source?.url,trek.source?.license,'trekking:'+trek.slug);
+    addTrek(trek.slug,trek.title,trek.source?.provider,trek.source?.url,trek.source?.license,'trekking:'+trek.slug);
     for(const stage of [...(trek.documentedStages||[]),...(trek.documentedVariants||[])]){
       if(!stage.slug)continue;
-      addTrek(stage,trek.slug+'/'+stage.slug,stage.title,stage.sourceProvider||trek.source?.provider,stage.sourceUrl,stage.license||trek.source?.license,'trekking:'+trek.slug+':'+stage.slug);
+      addTrek(trek.slug+'/'+stage.slug,stage.title,stage.sourceProvider||trek.source?.provider,stage.sourceUrl,stage.license||trek.source?.license,'trekking:'+trek.slug+':'+stage.slug);
     }
   }
   for(const r of routes) {
@@ -288,6 +293,13 @@ export function makeCentralCredits(places=[],routes=[],peakPhotos={}, generatedA
       add('climbing_topo',route.curatedRouteId,route.name||route.curatedRouteId,
         media.sourcePageUrl,media.author,media.license,
         'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(photo.commonsFile.replace(/ /g,'_'))+'?width=1440');
+  }
+  // Covers are distinct from topo photos; attribute every approved Commons file.
+  if(climbingCovers?.schema==='cimabecco.climbing-cover-photos-approved.v1'&&climbingCovers.qualityGate==='G1'){
+    for(const photo of climbingCovers.photos??[]){
+      if(!photo.siteSlug||!photo.commonsFile||!photo.sourcePageUrl?.startsWith('https://commons.wikimedia.org/wiki/File:'))continue;
+      add('climbing_topo',photo.siteSlug,photo.depicted||photo.siteSlug,photo.sourcePageUrl,photo.author,photo.license,'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(photo.commonsFile.replace(/ /g,'_'))+'?width=1200');
+    }
   }
   for(const [slug,photo] of Object.entries(peakPhotos||{})) {
     if(Array.isArray(photo) && photo.length>=4)

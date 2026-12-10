@@ -350,7 +350,8 @@ const centralCredits = makeCentralCredits(alpinePlaces, routes, legacyPeakCredit
   reviewed:ferrataCreditDataset('ferrata-vieferrate-reviewed-v1.json','FERRATA_VIEFERRATE_REVIEWED_G2_V1'),
   approved:approvedSourceCredits.entries,
   tracks:readJson(join(ROOT,'src/data/ferrataPatMappedGpxV1.json')),
-},existsSync(join(DATA,'trekking-projects.json'))?readJson(join(DATA,'trekking-projects.json')).projects??[]:[]);
+  cortina:readJson(join(ROOT,'data/snapshots/ferrata-cortina-official-article-identities-2026-11-29-g0.json')).sourceArticles,
+},existsSync(join(DATA,'trekking-projects.json'))?readJson(join(DATA,'trekking-projects.json')).projects??[]:[],existsSync(join(DATA,'atlas/climbing-cover-photos-approved-v1.json'))?readJson(join(DATA,'atlas/climbing-cover-photos-approved-v1.json')):null);
 mkdirSync(join(DIST,'data','atlas'),{recursive:true});
 writeFileSync(join(DIST,'data','atlas','credits-v1.json'),JSON.stringify(centralCredits));
 // Lightweight, public catalogue observability; regenerate on every deploy from

@@ -1,3 +1,4 @@
+import {cleanEditorialCreditText} from './editorialCreditCleanup.mjs';
 import {supabase} from './api';
 import type {AtlasFields,EditorialContent,RevisionTarget,Entry,Revision} from './editorialCms';
 import {safeShelterWebsite} from './shelterEditorial';
@@ -44,7 +45,7 @@ export function candidateBase(candidate:Candidate|null,target:RevisionTarget):Ed
   const p=candidate.payload;
   const desc=typeof p.description==='string'?p.description:target.kind==='ferrata'?record(p.editorial).ferrata:undefined;
   const base:EditorialContent={};
-  if(typeof desc==='string')base.description=desc;
+  if(typeof desc==='string')base.description=cleanEditorialCreditText(desc,target.kind,typeof p.sourceProvider==='string'?p.sourceProvider:undefined);
   if(target.kind==='refuge'||target.kind==='bivouac'){
     const web=p.website??record(record(p.facts).website).value;
     if(typeof web==='string'){const safe=safeShelterWebsite(web);if(safe)base.website_url=safe;}

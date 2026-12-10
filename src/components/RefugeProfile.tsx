@@ -323,7 +323,6 @@ export function RefugeProfile({place,routes,loadingRoutes,nearbyPlaces,allPlaces
     </RefugeBlock>}
     <div className="cb-refuge-credits">
       <p>Informazioni documentate e soggette ad aggiornamento. Apertura, disponibilità e condizioni dei sentieri vanno verificate prima di partire.</p>
-      <a href={import.meta.env.BASE_URL+'fonti-e-crediti/'}>Fonti e crediti del progetto</a>
     </div>
   </div>;
 }

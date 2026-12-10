@@ -66,7 +66,9 @@ export function FerrataGpxAction({track}:{track:MappedFerrata|null}){
 
 export function FerrataTrackCredit({track}:{track:MappedFerrata|null}){
   if(!track)return null;
-  return <p className="cb-location-muted-note cb-ferrata-track-credit">
-    Traccia cartografica · non comprende il giro completo.
-  </p>;
+  const match=atlas.entries.find(row=>row.filename===track.filename);
+  return <section className="cb-location-muted-note cb-ferrata-track-credit" aria-label="Allineamento cartografico e GPX">
+    <p>Traccia cartografica, non una registrazione GPS. Avvicinamento e rientro non sono inclusi come tracce separate.</p>
+    <p>{match?.number} · accuratezza dichiarata {atlas.sourceAccuracyM} m · aggiornamento <time dateTime={atlas.sourceRevision}>{atlas.sourceRevision}</time>.</p>
+  </section>;
 }
