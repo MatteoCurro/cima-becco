@@ -1855,6 +1855,7 @@ const ferrataDossiersFile = join(DATA, 'atlas', 'ferrata-dossiers-v1.json');
 if (existsSync(ferrataDossiersFile)) {
   const ferrataSeo = renderFerrataSeo({
     release:readJson(ferrataDossiersFile),page,escape,crumbs,breadcrumbLd,site:SITE,
+    descriptionFor:(kind,id,fallback)=>atlasReleaseDelta?.descriptionFor(kind,id,fallback)??fallback,
   });
   console.log('Ferrata G2 SEO:', ferrataSeo.count, 'schede informative verificate');
 }
@@ -1867,6 +1868,7 @@ if (existsSync(reviewedVieFerrateFile)) {
   const reviewedSeo=renderReviewedVieFerrateSeo({
     release:readJson(reviewedVieFerrateFile),knownSlugs,
     page,escape,crumbs,breadcrumbLd,site:SITE,
+    descriptionFor:(kind,id,fallback)=>atlasReleaseDelta?.descriptionFor(kind,id,fallback)??fallback,
   });
   console.log('VieFerrate reviewed G2 SEO:',reviewedSeo.count,'additional dossiers');
 }
