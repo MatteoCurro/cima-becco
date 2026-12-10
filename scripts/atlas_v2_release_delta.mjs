@@ -69,6 +69,12 @@ export function makeReleaseDelta(pack){
    for(const {file,data} of edits)writeFileSync(file,JSON.stringify(data)+'\n');
   },
   applyRoute(path,before){return route(path)?apply(path,before):before;},
+  descriptionFor(kind,id,fallback){
+   const rows=(pack.plan.requests??[]).filter(r=>r.kind===kind&&r.atlas_id===id);
+   if(rows.length>1)throw Error('Ambiguous approved description');
+   const d=rows[0]?.legacy_content?.description;
+   return typeof d==='string'&&d.trim()&&d.length<=2000?d:fallback;
+  },
   finish(){if(applied.size!==entries.size)throw Error('Not all approved files reached the release build');return applied.size;}
  };
 }
