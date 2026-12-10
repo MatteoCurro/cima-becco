@@ -93,13 +93,13 @@ Deno.serve(async req=>{
   if(m.items.some((x:any)=>!['route','waypoint'].includes(x.document_kind)||!isId(x.external_id)||!isSha(x.sha256)))throw Error('manifest identity');
   const allowed=new Set<string>(m.items.map(identity));if(allowed.size!==m.items.length)throw Error('duplicate manifest item');
   const manifestBytes=enc.encode(e.manifest),manifestSha=await hash(manifestBytes);
-  const manifestKey='atlas/import/manifests/sha256/'+manifestSha+'.json';
+  const manifestKey='atlas/import/manifests/sha256/'+manifestSha+'.json.gz';
   const locator='supabase://'+bucket+'/'+manifestKey;
   const b=await storage.getBucket(bucket);if(b.error||!b.data||b.data.public)throw Error('private bucket required');
   if(e.action==='begin'){
    const [budget]=await sql.unsafe("select pg_database_size(current_database())::bigint as db_bytes,coalesce((select sum((metadata->>'size')::bigint) from storage.objects where bucket_id='atlas-tracks-private' and metadata->>'size' ~ '^[0-9]+$'),0)::bigint as storage_bytes");
    if(Number(budget.db_bytes)>=350000000||Number(budget.storage_bytes)>=800000000)throw Error('budget gate');
-   await archive(manifestKey,manifestBytes,manifestSha,false);
+   await archive(manifestKey,manifestBytes,manifestSha,true);
   }else{
    const [exists]=await sql.unsafe("select exists(select 1 from storage.objects where bucket_id='atlas-tracks-private' and name=$1) as present",[manifestKey]);
    if(!exists.present)throw Error('manifest not archived');
