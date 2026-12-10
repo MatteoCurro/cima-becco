@@ -8,6 +8,7 @@ import { loadReviewedVieferrate, type ReviewedVieferrate } from '../lib/ferrataV
 import { loadFerrataOsmSourceLines, type FerrataOsmSourceLine } from '../lib/ferrataOsmSource';
 import { cortinaSourceDocuments, cortinaSourceHref } from '../lib/ferrataCortinaSources';
 import type { CortinaSourceDocument } from '../lib/ferrataCortinaSources';
+import { AtlasPublishedDescription } from './AtlasEditorialPublished';
 import { SiteHeader, SiteFooter } from './SiteChrome';
 import { DetailFacts, DetailMetrics, DetailSectionHeading } from './DetailPrimitives';
 import { ThemedDetailLayout } from '../cimabecco-v1/ThemedDetailLayout';
@@ -124,7 +125,7 @@ function FerrataDetail({entry}:{entry:FerrataDossier}){
       </DossierHero>
         <section className="cb-location-section">
           <DetailSectionHeading kicker="01 / LA FERRATA" title="Caratteristiche e contesto"/>
-          <p>{entry.description}</p>
+          <AtlasPublishedDescription category="ferrata" fallback={entry.description}/>
           <DetailFacts rows={[
             {label:'Grado tecnico ferrata · originale',value:entry.technicalDifficulty.originalValue+' · '+entry.technicalDifficulty.sourceLabel},
             ...(entry.technicalDifficulty.sourceGradeVerbatim!==entry.technicalDifficulty.originalValue
@@ -163,7 +164,6 @@ function FerrataDetail({entry}:{entry:FerrataDossier}){
         <section className="cb-location-section">
           <DetailSectionHeading kicker="05 / SICUREZZA" title="Prima di metterti in marcia"/>
           <p>{entry.planning}</p>
-          <p>Fonte descrittiva e metrica: <a href={source.url} target="_blank" rel="noopener noreferrer">{source.provider}</a>. Per attribuzioni e provenienza consulta <a href={import.meta.env.BASE_URL+'fonti-e-crediti/'}>Fonti e crediti</a>.</p>
         </section>
       </ThemedDetailLayout>
     </main>
@@ -215,7 +215,7 @@ function ReviewedFerrataDetail({entry}:{entry:ReviewedVieferrate}){
       </DossierHero>
         <section className="cb-location-section">
           <DetailSectionHeading kicker="01 / PERCORSO" title="Caratteristiche della ferrata"/>
-          <p>{entry.editorial.ferrata}</p><DetailFacts rows={facts}/>
+          <AtlasPublishedDescription category="ferrata" fallback={entry.editorial.ferrata}/><DetailFacts rows={facts}/>
         </section>
         <FerrataTrackCredit track={track}/>
         <section className="cb-location-section">
@@ -229,8 +229,6 @@ function ReviewedFerrataDetail({entry}:{entry:ReviewedVieferrate}){
         <section className="cb-location-section">
           <DetailSectionHeading kicker="04 / PREPARAZIONE" title="Informazioni per pianificare"/>
           {planning&&<p>{planning}</p>}
-          <p>Fonte storica: <a href={entry.sourceUrl} target="_blank" rel="noopener noreferrer">VieFerrate.it</a>.
-            Per attribuzioni e licenze consulta <a href={import.meta.env.BASE_URL+'fonti-e-crediti/'}>Fonti e crediti</a>.</p>
         </section>
       </ThemedDetailLayout>
     </main>
@@ -299,9 +297,6 @@ function CortinaSourceDetail({entry}:{entry:CortinaSourceDocument}){
           <p>Documento originale riconciliato con l'indice della fonte. Non è ancora un dossier
             geografico verificato né una scheda tecnica completa: mancano posizione fisica del tracciato,
             verifica delle relazioni e, quando non presente, grado tecnico nella relativa scala.</p>
-          <p>Fonte: <a href={entry.sourceUrl} target="_blank" rel="noopener noreferrer">
-            Cortina Marketing · articolo originale</a>. <a href={import.meta.env.BASE_URL+'fonti-e-crediti/'}>
-            Fonti e crediti</a>.</p>
         </section>
       </ThemedDetailLayout>
     </main>
