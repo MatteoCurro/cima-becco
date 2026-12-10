@@ -1,5 +1,6 @@
 /** Central credits manifest. Provenance remains in its originating records. */
 export const SOURCE_PROVIDERS = Object.freeze([
+  {id:'camptocamp-summits',name:'Camptocamp',category:'Cime: denominazioni, quote e punti geografici documentati',url:'https://www.camptocamp.org/',licence:'CC BY-SA 3.0'},
   {id:'osm',name:'OpenStreetMap contributors',category:'Geografia, sentieri e punti d’interesse',
    url:'https://www.openstreetmap.org/copyright',licence:'ODbL 1.0'},
   {id:'memo-anpi',name:'MEMO – ANPI',category:'Escursioni della memoria, dati e geometrie adattati da Cima Becco',
@@ -148,6 +149,12 @@ export function makeCentralCredits(places=[],routes=[],peakPhotos={}, generatedA
   // Published G2 summit dossiers: photos and CC BY-SA excerpts are credited
   // in the central register, never repeated as text overlays on each SEO page.
   for(const e of summits) {
+    if(e?.kind==='summit'&&e.quality?.gate==='G1'&&e.sourceIds?.camptocamp&&e.id==='c2c:waypoint:'+e.sourceIds.camptocamp){
+      const id=e.sourceIds.camptocamp;
+      if(!/^[1-9]\d*$/.test(id)||e.slug!=='c2c-'+id)throw Error('Invalid C2C summit attribution');
+      textCredits.push({kind:'summit',slug:e.slug,name:e.name,entityUrl:'/cime/'+e.slug+'/',sourceId:e.id,sourceUrl:'https://www.camptocamp.org/waypoints/history/'+id+'/it',author:'Contributori di Camptocamp',licence:'CC BY-SA 3.0',sourceUpdatedAt:null,originalUrl:'https://www.camptocamp.org/waypoints/'+id,licenceUrl:'https://creativecommons.org/licenses/by-sa/3.0/',adaptation:'Dati geografici rielaborati in italiano'});
+      continue;
+    }
     if(e?.kind!=='summit'||e?.quality?.gate!=='G2'||!e.quality.seoIndexable||!e.slug)continue;
     for(const m of e.media||[]) {
       if(m.kind==='photo'&&m.subjectVerified&&m.reuseAllowed&&m.author&&m.licence&&m.sourceUrl)
