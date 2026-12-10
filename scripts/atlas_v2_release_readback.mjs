@@ -10,19 +10,20 @@ import {isPublisherDataset} from './atlas_v2_release_delta.mjs';
 
 const origin='https://www.cimabecco.it';
 const manifestPath='atlas/publisher-readback-v1.json';
-const fixed=['atlas/refuges-v1.json','atlas/shelters-v1.json','atlas/editorial-catalog-v1.json'];
+const fixed=['atlas/refuges-v1.json','atlas/shelters-v1.json'];
+const catalogPath='atlas/editorial-catalog-v1.json';
 const maxPaths=2500;
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
 const validPaths=paths=>{
  if(!Array.isArray(paths)||paths.length>maxPaths||paths.some(p=>!isPublisherDataset(p)))throw Error('Invalid public publisher paths');
  return [...new Set(paths)].sort();
 };
-export function readbackPaths(previous,current){
+export function readbackPaths(previous,current,catalogEnabled=true){
  const affected=validPaths([...validPaths(previous),...validPaths(current)]);
- return [...new Set([...fixed,...affected,manifestPath])].sort();
+ return [...new Set([...fixed,...(catalogEnabled?[catalogPath]:[]),...affected,manifestPath])].sort();
 }
-export function readbackDigests(root,previous,current){
- return Object.fromEntries(readbackPaths(previous,current).map(path=>[path,sha(readFileSync(join(root,path)))]));
+export function readbackDigests(root,previous,current,catalogEnabled=true){
+ return Object.fromEntries(readbackPaths(previous,current,catalogEnabled).map(path=>[path,sha(readFileSync(join(root,path)))]));
 }
 const cacheKey=()=>[process.env.GITHUB_RUN_ID,process.env.GITHUB_RUN_ATTEMPT].join('-');
 const url=(path,attempt)=>origin+'/data/'+path+'?publisher='+encodeURIComponent(cacheKey()+'-'+attempt);
@@ -47,7 +48,8 @@ async function collect(){
  if(pack&&!Array.isArray(pack.files))throw Error('Invalid private publisher pack');
  const current=validPaths(pack?pack.files.map(f=>f.path):[]),previous=await fetchPrevious();
  writeFileSync(join(root,manifestPath),JSON.stringify({schema:1,paths:current})+'\n');
- const digests=readbackDigests(root,previous,current);
+ const catalogEnabled=process.env.ATLAS_READBACK_CATALOG_ENABLED!=='false';
+ const digests=readbackDigests(root,previous,current,catalogEnabled);
  appendFileSync(process.env.GITHUB_OUTPUT,'manifest='+JSON.stringify(digests)+'\n');
  console.log(JSON.stringify({readbackFiles:Object.keys(digests).length,current:current.length,previous:previous.length}));
 }
@@ -55,7 +57,7 @@ async function verify(){
  const expected=JSON.parse(process.env.ATLAS_READBACK_MANIFEST??'null');
  if(!expected||typeof expected!=='object'||Array.isArray(expected))throw Error('Missing readback manifest');
  const entries=Object.entries(expected);
- const required=[...fixed,manifestPath];
+ const required=[...fixed,manifestPath,...(process.env.ATLAS_READBACK_CATALOG_ENABLED==='false'?[]:[catalogPath])];
  if(entries.length>maxPaths+required.length||required.some(p=>!Object.hasOwn(expected,p))||entries.some(([p,h])=>!(required.includes(p)||isPublisherDataset(p))||!(/^[a-f0-9]{64}$/.test(h))))throw Error('Invalid readback digest manifest');
  let cursor=0;
  async function worker(){
