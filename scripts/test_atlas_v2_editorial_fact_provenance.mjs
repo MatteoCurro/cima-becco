@@ -8,9 +8,10 @@ import {makeReleaseDelta,semanticSha256} from './atlas_v2_release_delta.mjs';
 import {refugeFact,refugeServiceFacts} from '../src/lib/refugeEditorial.js';
 import {mergeRefugesForSeo} from './merge_refuges_for_seo.mjs';
 
-const id='osm:way:199488151';
+const atlasId='osm:way:199488151';
+const id='cb-e743a999-26a7-5115-93b9-45dbc81f1617';
 const values={pets:true,wifi:true,meals:true,showers:true,hotWater:true,electricity:true,cardPayments:true,outsideWater:true,waterAvailableReported:true,familyAccessibilityReported:true,mobileSignalQualityReported:'Buona',mountainBikeAccessibilityReported:true};
-const original={id,kind:'refuge',name:'Rifugio Baita dei Cacciatori',slug:'rifugio-baita-dei-cacciatori-osm-w-199488151',geo:{point:{lat:46.3,lng:11.9}},sourceIds:{osm:'way/199488151'},facts:{elevationM:{value:1700,sourceId:'osm:fixture'}}};
+const original={id,kind:'refuge',name:'Rifugio Baita dei Cacciatori',slug:'rifugio-baita-dei-cacciatori',geo:{point:{lat:46.3,lng:11.9}},sourceIds:{osm:'way/199488151'},facts:{elevationM:{value:1700,sourceId:'osm:fixture'}}};
 const legacy={...original,facts:{...original.facts,...Object.fromEntries(Object.entries(values).map(([k,value])=>[k,{value}]))}};
 const specs=Object.keys(values).map(k=>({field_key:'fact:'+k,path:['facts',k,'value'],value_type:typeof values[k]==='boolean'?'boolean':'text',label:k}));
 const fields=Object.fromEntries(Object.entries(values).map(([k,v])=>['fact:'+k,v]));
@@ -37,7 +38,7 @@ test('active legacy release is upgraded at build without a new edit or database 
  const path='atlas/refuges-v1.json',other={...original,id:'osm:way:123',slug:'other-refuge-osm-w-123',sourceIds:{osm:'way/123'},facts:{wifi:{value:true}}};
  const before={schemaVersion:'1.1',releaseChannel:'OSM_CAI_REFUGES',entities:[original,other]};
  const after={...before,entities:[legacy,other]};
- const pack={schema:'cimabecco.atlas-private-shadow-delta.v1',baseline:'76b6fd8f1d468e1c94fd63352e5fc26799666edd',plan:{complete:true,published:false,requests:[{kind:'refuge',atlas_id:id}]},files:[{path,data:after,base_sha256:semanticSha256(before)}]};
+ const pack={schema:'cimabecco.atlas-private-shadow-delta.v1',baseline:'76b6fd8f1d468e1c94fd63352e5fc26799666edd',plan:{complete:true,published:false,requests:[{kind:'refuge',atlas_id:atlasId}]},files:[{path,data:after,base_sha256:semanticSha256(before)}]};
  mkdirSync(join(dir,'atlas'));writeFileSync(join(dir,path),JSON.stringify(before));
  const delta=makeReleaseDelta(pack);delta.applyDirect(dir);assert.equal(delta.finish(),1);
  const result=JSON.parse(readFileSync(join(dir,path),'utf8'));
