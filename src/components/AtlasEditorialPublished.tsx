@@ -4,13 +4,24 @@ import {normalizeDescriptionDocument} from '../lib/cmsRichDescription';
 import {topoSvgSegments} from '../lib/climbingTopoV2';
 const labels:Record<string,string>={related_to:'Collegamento',access_via:'Accesso',located_in:'Località',serves:'Servizio',born_in:'Luogo di nascita',ascension_of:'Ascensione',participant_in:'Partecipazione',ascension_via:'Via di ascensione',first_ascended_by:'Prima ascensione',opened_by:'Apertura'};
 const safePath=(p:string)=>/^\/[A-Za-z0-9_-]+(?:\/[A-Za-z0-9_-]+)+\/$/.test(p);
+/** Render the approved full description in the domain section, not in a second note. */
+export function AtlasPublishedDescription({fallback,category}:{fallback:string;category:string}){
+ const {data}=useAtlasEditorialPublished(category);
+ const description=data?.description?.trim();
+ if(!description)return <p>{fallback}</p>;
+ if(data?.document)try{
+  const rich=normalizeDescriptionDocument(data.document);
+  if(rich.description===description&&rich.document)return <div className="cb-news-rich-body"><EditorContentView value={rich.document}/></div>;
+ }catch{/* use plain description */}
+ return <>{description.split(/\n\s*\n/).map((part,i)=><p key={i}>{part}</p>)}</>;
+}
 export function AtlasEditorialPublished(){
  const base=import.meta.env.BASE_URL;
  const {category,data:d}=useAtlasEditorialPublished();
  if(!d)return null;
  // Organization and shelter summaries already render the approved description.
  // Keep other V2 sections here, without duplicating that text.
- const descriptionInSummary=['gym','cai','refuge','bivouac'].includes(category??'');
+ const descriptionInSummary=['gym','cai','refuge','bivouac','ferrata'].includes(category??'');
  let rich:unknown=null;
  if(d.description&&d.document)try{const doc=normalizeDescriptionDocument(d.document);if(doc.description===d.description.trim())rich=doc.document;}catch{}
  return <>
