@@ -72,6 +72,7 @@ const FACT_LABELS:Record<string,string>={
   caiCategory:'Classificazione nel catalogo CAI',
   caiCatalogueStatus:'Stato nel catalogo CAI (non stato di apertura)',
   elevationM:'Altitudine',
+  mobileSignalQualityReported:'Qualità del segnale mobile',familyAccessibilityReported:'Adatto alle famiglie',mountainBikeAccessibilityReported:'Accessibilità in MTB',
 };
 const STAY=['bedsTotal','capacityReported','bedsWinter','winterRoom','winterShelter','dormitories','largeDormitoriesAvailableReported','managerBeds'];
 const OPEN=['openingHoursReported','openingHours','seasonality','openingStatus','accessRules'];
@@ -86,7 +87,9 @@ const TERRITORY=['mountainGroupNameReported','municipalityNameReported','localit
   'mountainGroupId','municipalityId','localityId','valleyName','protectedAreaName','regionReported','provinceReported','address'];
 const HISTORY=['yearBuilt','yearRebuilt','yearOpened','dedication'];
 const SPECIAL=['hospitalityRegistrationId','waterCertification','caiCategory','caiCatalogueStatus'];
+const EDITORIAL_SERVICE_DETAILS=['mobileSignalQualityReported','familyAccessibilityReported','mountainBikeAccessibilityReported'];
 const COVERED=new Set([
+  ...EDITORIAL_SERVICE_DETAILS,
   ...STAY,...OPEN,...MANAGEMENT,...PRICES,...TERRITORY,...HISTORY,...SPECIAL,
   ...SHELTER_STAY,...SHELTER_RULES,...SHELTER_MANAGER,
   ...REFUGE_AMENITIES.map(s=>s.key),...BIVOUAC_AMENITIES.map(s=>s.key),
@@ -144,6 +147,8 @@ export function RefugeProfile({place,routes,loadingRoutes,nearbyPlaces,allPlaces
   const isRuralUnverified=isShelter&&place.subtype==='rural_type_unverified';
   const facts=place.facts??{};
   const knownServices=hutServiceFacts(place);
+  const serviceDetails=EDITORIAL_SERVICE_DETAILS.filter(key=>refugeFact(place,key)!==null);
+  const hasServices=knownServices.length>0||serviceDetails.length>0;
   const territoryLinks=resolveRefugeTerritory(place,allPlaces);
   const aliases=hutAliases(place);
   const fullDescription=(editorial?.description??place.description)?.trim();
@@ -176,7 +181,7 @@ export function RefugeProfile({place,routes,loadingRoutes,nearbyPlaces,allPlaces
   const logo=place.logo?.url||galleryLogo?.url;
   const items:DetailJumpItem[]=[
     {id:'cb-refuge-stay',label:isShelter?'Utilizzo':'Ospitalità',icon:'bed'},
-    ...(knownServices.length?[{id:'cb-refuge-services',label:'Servizi',icon:'wifi' as const}]:[]),
+    ...(hasServices?[{id:'cb-refuge-services',label:'Servizi',icon:'wifi' as const}]:[]),
     ...(water.length?[{id:'cb-refuge-water',label:'Acqua',icon:'water' as const}]:[]),
     {id:'cb-refuge-access',label:'Sentieri',icon:'route'},
     ...(hasHistory||hasTerritory?[{id:'cb-refuge-story',label:isShelter?'Il luogo':'Il rifugio',icon:'book-open' as const}]:[]),
@@ -249,9 +254,10 @@ export function RefugeProfile({place,routes,loadingRoutes,nearbyPlaces,allPlaces
       {!hasStay&&!hasOpen&&!hasRules&&!hasContact&&!hasManager&&!hasPrice&&
         <p className="cb-refuge-disclaimer">Informazioni pratiche non ancora disponibili. Verifica accesso e condizioni prima di salire.</p>}
     </RefugeBlock>
-    {knownServices.length>0&&<RefugeBlock id="cb-refuge-services" kicker={isShelter?'DENTRO IL RICOVERO':'VITA IN RIFUGIO'}
+    {hasServices&&<RefugeBlock id="cb-refuge-services" kicker={isShelter?'DENTRO IL RICOVERO':'VITA IN RIFUGIO'}
       title={isShelter?'Dotazioni del bivacco':'Cosa trovi una volta arrivato'}>
       <HutServices place={place}/>
+      {serviceDetails.length>0&&<div className="cb-hut-extra-features"><h3>Altre informazioni</h3><FactLines place={place} keys={serviceDetails}/></div>}
       {isShelter&&['heatingTypeReported','waterSourceTypeReported'].some(key=>value(place,key)!==null)&&
         <div className="cb-hut-extra-features"><h3>Caratteristiche delle dotazioni</h3>
           <FactLines place={place} keys={['heatingTypeReported','waterSourceTypeReported']}/>
