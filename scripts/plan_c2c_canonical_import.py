@@ -15,6 +15,8 @@ def classify(kind, doc):
     titles=[" ".join(str(l.get(k) or "") for k in ("title_prefix","title")) for l in doc.get("locales",[]) if isinstance(l,dict)]
     if "mountain_biking" in acts or any(BIKE.search(t) for t in titles):
         return "excluded_bike"
+    if acts & ALPINE and "via_ferrata" in acts:
+        return "mixed_route_review"
     if acts & ALPINE:
         return "alpine_route"
     if "via_ferrata" in acts:
@@ -31,16 +33,16 @@ def classify(kind, doc):
         return "itinerary"
     return "route_review"
 def locale_plan(doc):
-    locales=[l for l in doc.get("locales",[]) if isinstance(l,dict)]
-    available=sorted({l["lang"] for l in locales if isinstance(l.get("lang"),str) and l["lang"]})
+    locales=[(i,l) for i,l in enumerate(doc.get("locales",[])) if isinstance(l,dict)]
+    available=sorted({l["lang"] for _,l in locales if isinstance(l.get("lang"),str) and l["lang"]})
     plan={}
     for field in TEXT_FIELDS:
-        candidates=[(i,l) for i,l in enumerate(locales) if isinstance(l.get(field),str) and l[field].strip() and l.get("lang")]
+        candidates=[(i,l) for i,l in locales if isinstance(l.get(field),str) and l[field].strip() and l.get("lang")]
         if not candidates:continue
         # Use Italian where available, including field-level fallback rather
         # than treating a partly translated locale as complete.
         i,l=next(((i,l) for i,l in candidates if l["lang"]=="it"),sorted(candidates,key=lambda x:(-len(x[1][field]),str(x[1]["lang"]),x[0]))[0])
-        plan[field]={"original_language":l["lang"],"status":"italian_available" if l["lang"]=="it" else "translation_pending"}
+        plan[field]={"source_locale_index":i,"original_language":l["lang"],"status":"italian_available" if l["lang"]=="it" else "translation_pending"}
     return {"target_language":"it","source_languages":available,"fields":plan,
             "translation_pending":any(f["status"]=="translation_pending" for f in plan.values())}
 def destination_candidate(doc,waypoints):
