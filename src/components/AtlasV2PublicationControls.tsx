@@ -20,6 +20,7 @@ export function AtlasV2PublicationControls({candidate,entry,dirty,busy,onBusyCha
     if(abort.signal.aborted)return;
     if(error){setError('Coda non disponibile. Nuovo tentativo automatico.');return;}
     setStatus(data as Status|null);
+    setError(previous=>previous==='Coda non disponibile. Nuovo tentativo automatico.'?'':previous);
    }catch{if(!abort.signal.aborted)setError('Coda non disponibile. Nuovo tentativo automatico.');}
    finally{running=false;}
   }
@@ -55,7 +56,7 @@ export function AtlasV2PublicationControls({candidate,entry,dirty,busy,onBusyCha
  <h3>Pubblicazione</h3>
  <p>{publishEnabled?'Pubblica la revisione con testi, informazioni, fotografie, topo e collegamenti. Il sito verrà aggiornato dal prossimo rilascio confermato.':'Prepara una versione privata con testi, informazioni, fotografie, topo e collegamenti. Il sito pubblico non viene aggiornato da questa azione.'}</p>
  {status===undefined&&!error?<p role="status">Lettura della coda…</p>:null}
- {ready?<p role="status">Richiesta ricevuta. In attesa della generazione e del rilascio sul sito.</p>:stale?<p role="status">La scheda è cambiata: prepara la revisione aggiornata.</p>:status?.state==='cancelled'?<p>Richiesta annullata.</p>:status?.state==='exported'?<p>Versione esportata. La visibilità sul sito dipende dal completamento del deploy.</p>:null}
+ {ready&&!newerRevision?<p role="status">Richiesta ricevuta. In attesa della generazione e del rilascio sul sito.</p>:stale?<p role="status">La scheda è cambiata: prepara la revisione aggiornata.</p>:status?.state==='cancelled'?<p>Richiesta annullata.</p>:status?.state==='exported'&&!newerRevision?<p>Versione esportata. La visibilità sul sito dipende dal completamento del deploy.</p>:null}
  {!dirty&&entry&&(!status||newerRevision)&&status!==undefined&&<p role="status">La revisione salvata non è ancora stata richiesta per la pubblicazione.</p>}
  {dirty&&<p>Salva le modifiche nella scheda corrente, poi premi Pubblica. Le bozze non vengono pubblicate automaticamente.</p>}
  <div className="cb-editorial-workspace__bar">
