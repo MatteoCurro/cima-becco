@@ -3,7 +3,7 @@
 import argparse, collections, hashlib, json, pathlib, sqlite3
 from geometry_gate_c2c import geometry_check, BIKE
 
-VERSION="c2c-canonical-it-v1"
+VERSION="c2c-canonical-it-v2"
 ITALY={"italy_geometry","italy_reference_point"}
 ALPINE={"mountain_climbing","snow_ice_mixed","ice_climbing"}
 WAYPOINT={"summit":"summit","pass":"pass","lake":"lake","hut":"refuge","bivouac":"bivouac","climbing_outdoor":"climbing_crag","climbing_indoor":"gym"}
@@ -15,6 +15,12 @@ def classify(kind, doc):
     titles=[" ".join(str(l.get(k) or "") for k in ("title_prefix","title")) for l in doc.get("locales",[]) if isinstance(l,dict)]
     if "mountain_biking" in acts or any(BIKE.search(t) for t in titles):
         return "excluded_bike"
+    if "skitouring" in acts:
+        # Ski ascent is a distinct canonical family, not a summer itinerary.
+        # Mixed technical activities may describe a different variant.
+        if acts & (ALPINE | {"via_ferrata","rock_climbing"}):
+            return "ski_alpine_mixed_review"
+        return "ski_tour"
     if acts & ALPINE and "via_ferrata" in acts:
         return "mixed_route_review"
     if acts & ALPINE:
@@ -76,6 +82,9 @@ def inspect(db,out):
         if kind=="routes":
             gate=geometry_check(d)["gate"];geometry[family+":"+gate]+=1
             if family=="itinerary" and gate!="line_candidate":actions["itinerary_archive_only_no_valid_track"]+=1
+            if family=="ski_tour":
+                if gate!="line_candidate":actions["ski_tour_archive_only_no_valid_track"]+=1
+                if destination_candidate(d,by_waypoint):edges["ski_destination_summit_candidate"]+=1
             if family=="alpine_route":
                 if destination_candidate(d,by_waypoint):edges["alpine_destination_summit_candidate"]+=1
                 # Record explicit historical field presence, never infer persons
@@ -93,6 +102,10 @@ def inspect(db,out):
     out.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n")
     print(json.dumps(report,ensure_ascii=False,indent=2))
 def self_test():
+    assert classify("routes",{"activities":["skitouring"]})=="ski_tour"
+    assert classify("routes",{"activities":["hiking","skitouring"]})=="ski_tour"
+    assert classify("routes",{"activities":["skitouring","mountain_climbing"]})=="ski_alpine_mixed_review"
+    assert classify("routes",{"activities":["snowshoeing"]})=="route_review"
     assert classify("routes",{"activities":["mountain_climbing","rock_climbing"]})=="alpine_route"
     assert classify("routes",{"activities":["rock_climbing"]})=="alpine_or_sport_review"
     assert classify("routes",{"activities":["hiking","mountain_biking"]})=="excluded_bike"
