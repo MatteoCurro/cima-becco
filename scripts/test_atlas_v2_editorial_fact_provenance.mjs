@@ -34,7 +34,7 @@ test('editing a sourced value never misattributes it to the old provider; false 
 test('active legacy release is upgraded at build without a new edit or database mutation',()=>{
  const dir=mkdtempSync(join(tmpdir(),'atlas-facts-'));
  try{
- const path='atlas/refuges-v1.json',other={...original,id:'osm:way:123',facts:{wifi:{value:true}}};
+ const path='atlas/refuges-v1.json',other={...original,id:'osm:way:123',slug:'other-refuge-osm-w-123',sourceIds:{osm:'way/123'},facts:{wifi:{value:true}}};
  const before={schemaVersion:'1.1',releaseChannel:'OSM_CAI_REFUGES',entities:[original,other]};
  const after={...before,entities:[legacy,other]};
  const pack={schema:'cimabecco.atlas-private-shadow-delta.v1',baseline:'76b6fd8f1d468e1c94fd63352e5fc26799666edd',plan:{complete:true,published:false,requests:[{kind:'refuge',atlas_id:id}]},files:[{path,data:after,base_sha256:semanticSha256(before)}]};
