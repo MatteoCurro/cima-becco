@@ -45,7 +45,7 @@ jobs:
           d=json.loads(p.read_text()) if p.exists() else {'start':0,'size':500,'send':False,'publicationAllowed':False}
           assert d['publicationAllowed'] is False
           assert type(d['start']) is int and d['start']>=0
-          assert type(d['size']) is int and 1<=d['size']<=5000
+          assert type(d['size']) is int and 1<=d['size']<=6000
           assert type(d['send']) is bool
           family=d.get('family') or ''
           assert family in ('','ski_tour','alpine_route','itinerary','ferrata','summit','pass','lake','refuge','bivouac','climbing_crag','climbing_route_review','gym','alpine_or_sport_review','ski_alpine_mixed_review','mixed_route_review','route_review','waypoint_review')
