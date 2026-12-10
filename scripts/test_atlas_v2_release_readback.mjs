@@ -27,3 +27,14 @@ test('hashes built bytes and fails closed if a formerly published file is missin
   assert(Object.hasOwn(plan,'atlas/publisher-readback-v1.json'));
  }finally{rmSync(root,{recursive:true,force:true});}
 });
+
+test('disabled editorial panel does not require the catalog; enabled panel fails closed',()=>{
+ const root=mkdtempSync(join(tmpdir(),'atlas-readback-disabled-'));
+ try{
+  for(const path of readbackPaths([],[],false)){
+   const target=join(root,path);mkdirSync(dirname(target),{recursive:true});writeFileSync(target,path);
+  }
+  assert(!Object.hasOwn(readbackDigests(root,[],[],false),'atlas/editorial-catalog-v1.json'));
+  assert.throws(()=>readbackDigests(root,[],[],true),/ENOENT/);
+ }finally{rmSync(root,{recursive:true,force:true});}
+});
