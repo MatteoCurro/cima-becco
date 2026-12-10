@@ -110,7 +110,7 @@ Deno.serve(async req=>{
    return json(result.result);
   }
   if(!Array.isArray(e.rows)||e.rows.length<1||e.rows.length>5||new Set(e.rows.map((r:any)=>identity(r.normalized))).size!==e.rows.length)throw Error('chunk bounds');
-  const normalized=[];
+  const normalized: Record<string,unknown>[]=[];
   for(const row of e.rows)normalized.push(await verifiedDocument(row,allowed));
   const result=await sql.begin(async tx=>{
    const [size]=await tx.unsafe("select pg_database_size(current_database())::bigint as bytes");
