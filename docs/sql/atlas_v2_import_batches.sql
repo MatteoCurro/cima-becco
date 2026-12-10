@@ -59,15 +59,18 @@ begin
  select i.decision,i.canonical_entity_id,b.provider into v_decision,v_entity,v_provider
  from cima_atlas_v2_private.import_batch_items i join cima_atlas_v2_private.import_batches b using(import_batch_id)
  where i.item_id=v_item and b.state='open' for share of b;
- if not found or v_decision not in ('create_draft','link_existing') then raise exception 'invalid import context'; end if;
+ if not found then raise exception 'invalid import context';end if;
+ -- Intake-only items may write evidence, never canonical rows.
+ if v_decision not in ('create_draft','link_existing') and tg_table_name not in ('source_documents','assets','itinerary_intake','import_candidates','import_text_languages') then raise exception 'archive-only item cannot change canonical catalog';end if;
  if tg_op<>'INSERT' then raise exception 'import must not overwrite or delete baseline rows'; end if;
  v_row:=to_jsonb(new);
  if tg_table_name='cima_atlas_entities' and (v_decision<>'create_draft' or v_row->>'publication_state'<>'draft' or (v_row->>'entity_id')::uuid is distinct from v_entity) then raise exception 'only new private canonical identities allowed';end if;
  if tg_table_name='entity_data' and (v_decision<>'create_draft' or (v_row->>'entity_id')::uuid is distinct from v_entity or v_row->>'origin'<>'external') then raise exception 'only new external payload allowed';end if;
  if tg_table_name='source_documents' and v_row->>'provider' is distinct from v_provider then raise exception 'provider mismatch';end if;
+ if tg_table_name in ('import_candidates','import_text_languages') and (v_row->>'item_id')::uuid is distinct from v_item then raise exception 'import evidence item mismatch';end if;
  if tg_table_name='entity_source_links' and (v_row->>'entity_id')::uuid is distinct from v_entity then raise exception 'source link target mismatch';end if;
  if tg_table_name='entity_assets' and (v_decision<>'create_draft' or (v_row->>'entity_id')::uuid is distinct from v_entity) then raise exception 'asset association requires new draft';end if;
- if tg_table_name='entity_relations' and v_entity not in ((v_row->>'from_entity_id')::uuid,(v_row->>'to_entity_id')::uuid) then raise exception 'relation endpoint mismatch';end if;
+ if tg_table_name='entity_relations' and (v_entity is null or v_entity not in ((v_row->>'from_entity_id')::uuid,(v_row->>'to_entity_id')::uuid)) then raise exception 'relation endpoint mismatch';end if;
  if tg_table_name='entity_relations' and v_row#>>'{evidence,publication_state}' is distinct from 'candidate' then raise exception 'import relations must be candidate';end if;
  if tg_table_name='targets' and (v_decision<>'create_draft' or not exists(select 1 from public.cima_atlas_entities e where e.entity_id=v_entity and e.kind=v_row->>'kind' and e.atlas_id=v_row->>'atlas_id' and e.publication_state='draft')) then raise exception 'target requires new draft';end if;
  v_key:='{}';
@@ -247,7 +250,7 @@ begin
  union all select 1 from public.cima_atlas_source_aliases a where a.entity_id in (select id from created)
  ) then v_conflicts:=v_conflicts||jsonb_build_array('later relationship, source, asset or alias');end if;
  for v in select ev.* from cima_atlas_v2_private.import_batch_events ev join cima_atlas_v2_private.import_batch_items i using(item_id) where i.import_batch_id=p_batch order by ev.event_id desc loop
-  if v.table_name in ('cima_atlas_v2_private.source_documents','cima_atlas_v2_private.assets','cima_atlas_v2_private.itinerary_intake') then v_archives:=v_archives+1;continue;end if;
+  if v.table_name in ('cima_atlas_v2_private.source_documents','cima_atlas_v2_private.assets','cima_atlas_v2_private.itinerary_intake','cima_atlas_v2_private.import_candidates','cima_atlas_v2_private.import_text_languages') then v_archives:=v_archives+1;continue;end if;
   v_pred:=cima_atlas_v2_private.import_event_predicate(v.table_name,v.row_key);
   execute format('select cima_atlas_v2_private.import_row_hash(to_jsonb(t)) from %s t where %s for update',v.table_name,v_pred) into v_hash using v.row_key;
   if v_hash is distinct from v.after_sha256 then
@@ -259,7 +262,7 @@ begin
   -- Delete in reverse dependency order; restrictive FKs fail the entire
   -- transaction if a subsequent operation depends on one of these rows.
   for v in select ev.* from cima_atlas_v2_private.import_batch_events ev join cima_atlas_v2_private.import_batch_items i using(item_id) where i.import_batch_id=p_batch order by ev.event_id desc loop
-   if v.table_name in ('cima_atlas_v2_private.source_documents','cima_atlas_v2_private.assets','cima_atlas_v2_private.itinerary_intake') then continue;end if;
+   if v.table_name in ('cima_atlas_v2_private.source_documents','cima_atlas_v2_private.assets','cima_atlas_v2_private.itinerary_intake','cima_atlas_v2_private.import_candidates','cima_atlas_v2_private.import_text_languages') then continue;end if;
    v_pred:=cima_atlas_v2_private.import_event_predicate(v.table_name,v.row_key);
    execute format('delete from %s t where %s',v.table_name,v_pred) using v.row_key;
   end loop;
