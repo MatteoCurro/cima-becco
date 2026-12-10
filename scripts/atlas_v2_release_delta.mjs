@@ -17,6 +17,7 @@ const direct=new Set(['alpine-places.json','trekking-projects.json',
  'atlas/natural-lakes-v1.json','atlas/municipalities-v1.json','atlas/natural-features-v1.json',
  'atlas/settlements-v1.json','atlas/summits-v1.json']);
 const route=path=>path==='routes.json'||path==='routes-manifest.json'||/^routes-tiles\/it_\d+_\d+_\d+\.json$/.test(path);
+export const isPublisherDataset=path=>typeof path==='string'&&(direct.has(path)||route(path));
 function canonical(value){
  if(Array.isArray(value))return '['+value.map(canonical).join(',')+']';
  if(value!==null&&typeof value==='object')return '{'+Object.keys(value).sort().map(k=>JSON.stringify(k)+':'+canonical(value[k])).join(',')+'}';
@@ -48,7 +49,7 @@ export function makeReleaseDelta(pack){
  if(pack?.schema!=='cimabecco.atlas-private-shadow-delta.v1'||pack.baseline!==pinned||pack.plan?.complete!==true||pack.plan?.published!==false||!Array.isArray(pack.files))throw Error('Invalid approved publisher input');
  const entries=new Map();
  for(const f of pack.files){
-  if(typeof f?.path!=='string'||(!direct.has(f.path)&&!route(f.path))||entries.has(f.path)||!(/^[a-f0-9]{64}$/.test(f.base_sha256??''))||f.data===null||typeof f.data!=='object')throw Error('Unmapped or invalid publisher file');
+  if(!isPublisherDataset(f?.path)||entries.has(f.path)||!(/^[a-f0-9]{64}$/.test(f.base_sha256??''))||f.data===null||typeof f.data!=='object')throw Error('Unmapped or invalid publisher file');
   entries.set(f.path,f);
  }
  const applied=new Set();
