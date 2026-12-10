@@ -54,6 +54,8 @@ jobs:
     outputs:
       stage_id: ${{ steps.release.outputs.stage_id }}
       sha256: ${{ steps.release.outputs.sha256 }}
+      refuges_sha256: ${{ steps.shelter_readback.outputs.refuges }}
+      shelters_sha256: ${{ steps.shelter_readback.outputs.shelters }}
     steps:
       - uses: actions/checkout@v4
 
@@ -304,6 +306,13 @@ jobs:
           fi
           node scripts/atlas_v2_release_runner.mjs output
 
+      - name: Record published shelter dataset digests
+        id: shelter_readback
+        run: |
+          set -euo pipefail
+          echo "refuges=$(sha256sum dist/data/atlas/refuges-v1.json | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+          echo "shelters=$(sha256sum dist/data/atlas/shelters-v1.json | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
@@ -317,6 +326,29 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+      - name: Verify live shelter datasets against the built release
+        env:
+          REFUGES_SHA: ${{ needs.build.outputs.refuges_sha256 }}
+          SHELTERS_SHA: ${{ needs.build.outputs.shelters_sha256 }}
+        run: |
+          set -euo pipefail
+          tmp="$(mktemp -d)"
+          trap 'rm -rf "$tmp"' EXIT
+          verify() {
+            local name="$1" expected="$2" attempt actual
+            for attempt in 1 2 3 4 5; do
+              if curl --fail --location --silent --show-error --compressed --max-time 60 -H 'Cache-Control: no-cache' "https://www.cimabecco.it/data/atlas/$name-v1.json?release=$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-$attempt" -o "$tmp/$name.json"; then
+                actual="$(sha256sum "$tmp/$name.json" | cut -d' ' -f1)"
+                if [ "$actual" = "$expected" ]; then echo "$name: live digest verified"; return 0; fi
+              fi
+              sleep 10
+            done
+            echo "::error::$name public dataset differs from the built release"
+            return 1
+          }
+          verify refuges "$REFUGES_SHA"
+          verify shelters "$SHELTERS_SHA"
 
       - uses: actions/checkout@v4
         if: needs.build.outputs.stage_id != ''

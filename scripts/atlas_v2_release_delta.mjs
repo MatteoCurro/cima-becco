@@ -6,6 +6,8 @@
 import {createHash} from 'node:crypto';
 import {readFileSync,writeFileSync} from 'node:fs';
 import {resolve,relative,join} from 'node:path';
+import {editorialFact,EDITORIAL_FACT_SOURCE} from '../src/lib/atlasV2Projection.mjs';
+import {shelterEditorialIdentity} from '../src/lib/shelterEditorialIdentity.mjs';
 const pinned='76b6fd8f1d468e1c94fd63352e5fc26799666edd';
 const direct=new Set(['alpine-places.json','trekking-projects.json',
  'atlas/alpine-structure-evidence-v1.json','atlas/refuges-v1.json','atlas/shelters-v1.json',
@@ -21,6 +23,27 @@ function canonical(value){
  return JSON.stringify(value);
 }
 export const semanticSha256=value=>createHash('sha256').update(canonical(value)).digest('hex');
+// Compatibility for already validated shelter packs generated before CMS fact
+// provenance was introduced. Only approved identities and changed fact values
+// are eligible; baseline integrity is checked before invoking this adapter.
+function upgradeShelterFactProvenance(path,before,next,requests){
+ const kinds=path==='atlas/refuges-v1.json'?['refuge']:path==='atlas/shelters-v1.json'?['bivouac','shelter']:[];
+ if(!kinds.length||!Array.isArray(before?.entities)||!Array.isArray(next?.entities)||!Array.isArray(requests))return next;
+ const ids=new Set(requests.filter(q=>kinds.includes(q.kind)).map(q=>q.atlas_id));
+ const originals=new Map(before.entities.map(e=>[e.id,e]));
+ return {...next,entities:next.entities.map(e=>{
+  const original=originals.get(e.id);
+  const identity=shelterEditorialIdentity({...e,kind:path==='atlas/refuges-v1.json'?'rifugio':'bivacco'});
+  if(!identity||!ids.has(identity.atlasId)||!original||!e.facts)return e;
+  let changed=false;
+  const facts={...e.facts};
+  for(const [key,fact] of Object.entries(facts)){
+   if(fact?.value==null||fact.sourceId===EDITORIAL_FACT_SOURCE||Object.is(fact.value,original.facts?.[key]?.value))continue;
+   facts[key]=editorialFact(fact);changed=true;
+  }
+  return changed?{...e,facts}:e;
+ })};
+}
 export function makeReleaseDelta(pack){
  if(pack?.schema!=='cimabecco.atlas-private-shadow-delta.v1'||pack.baseline!==pinned||pack.plan?.complete!==true||pack.plan?.published!==false||!Array.isArray(pack.files))throw Error('Invalid approved publisher input');
  const entries=new Map();
@@ -32,7 +55,7 @@ export function makeReleaseDelta(pack){
  function apply(path,before){
   const next=entries.get(path);if(!next)return before;
   if(applied.has(path)||semanticSha256(before)!==next.base_sha256)throw Error('Publisher baseline differs: '+path);
-  applied.add(path);return next.data;
+  applied.add(path);return upgradeShelterFactProvenance(path,before,next.data,pack.plan.requests);
  }
  return {
   applyDirect(dataDir){
