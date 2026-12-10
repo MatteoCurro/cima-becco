@@ -67,8 +67,6 @@ export function FerrataGpxAction({track}:{track:MappedFerrata|null}){
 export function FerrataTrackCredit({track}:{track:MappedFerrata|null}){
   if(!track)return null;
   return <p className="cb-location-muted-note cb-ferrata-track-credit">
-    Traccia cartografica · non comprende il giro completo.{' '}
-    <a href={atlas.sourceMetadataUrl}>{atlas.sourceProvider}</a> ·{' '}
-    <a href={atlas.licenseUrl}>CC0 1.0</a>.
+    Traccia cartografica · non comprende il giro completo.
   </p>;
 }
