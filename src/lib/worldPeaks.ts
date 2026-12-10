@@ -104,7 +104,7 @@ function toVenue(row: PeakRow, size: number, photos?: Map<string, PeakPhoto>, su
 }
 
 function c2cVenue(p:PublishedSummit):Venue {
-  return {id:p.id,slug:p.slug,name:p.name,type:'hill',lat:p.geo.point.lat,lng:p.geo.point.lng,
+  return {id:p.id,slug:p.slugAliases[0],name:p.name,type:'hill',lat:p.geo.point.lat,lng:p.geo.point.lng,
     summitM:typeof p.facts?.elevationM?.value==='number'?p.facts.elevationM.value:null,
     gainM:null,elevationSource:'community',routeSlugs:[],subtype:p.subtype,
     sourceIds:p.sourceIds,shortSummary:p.shortSummary,facts:p.facts,geo:{point:p.geo.point,method:'reported',sourceUrl:p.geo.sourceUrl}};

@@ -151,7 +151,7 @@ export function makeCentralCredits(places=[],routes=[],peakPhotos={}, generatedA
   for(const e of summits) {
     if(e?.kind==='summit'&&e.quality?.gate==='G1'&&e.sourceIds?.camptocamp&&e.id==='c2c:waypoint:'+e.sourceIds.camptocamp){
       const id=e.sourceIds.camptocamp;
-      if(!/^[1-9]\d*$/.test(id)||e.slug!=='c2c-'+id)throw Error('Invalid C2C summit attribution');
+      if(!/^[1-9]\d*$/.test(id)||!e.slugAliases?.includes('c2c-'+id))throw Error('Invalid C2C summit attribution');
       textCredits.push({kind:'summit',slug:e.slug,name:e.name,entityUrl:'/cime/'+e.slug+'/',sourceId:e.id,sourceUrl:'https://www.camptocamp.org/waypoints/history/'+id+'/it',author:'Contributori di Camptocamp',licence:'CC BY-SA 3.0',sourceUpdatedAt:null,originalUrl:'https://www.camptocamp.org/waypoints/'+id,licenceUrl:'https://creativecommons.org/licenses/by-sa/3.0/',adaptation:'Dati geografici rielaborati in italiano'});
       continue;
     }

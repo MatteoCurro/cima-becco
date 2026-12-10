@@ -847,9 +847,13 @@ for(const e of c2cSummits){
     body:crumbs([['Cime',SITE+'/cime/'],[e.name]])+
       '<h1>'+escape(e.name)+'</h1><ul class="facts"><li><strong>'+escape(metres(h))+'</strong>Quota</li><li><strong>'+escape(p.lat.toFixed(5)+', '+p.lng.toFixed(5))+'</strong>Coordinate</li></ul>'+
       '<section class="cima-seo-body"><h2>Territorio e caratteristiche</h2><p>'+escape(e.shortSummary)+'</p></section>'+
-      '<p><a class="cta" href="'+appLink('#venue/'+encodeURIComponent(e.slug))+'">Esplora la cima sulla mappa</a></p>'
+      '<p><a class="cta" href="'+appLink('#venue/'+encodeURIComponent(e.slugAliases[0]))+'">Esplora la cima sulla mappa</a></p>'
   });
-  placeUrlBySlug.set(e.slug,href);
+  placeUrlBySlug.set(e.slugAliases[0],href);
+  const aliasFile=join(DIST,'cime',e.slugAliases[0],'index.html');
+  if(existsSync(aliasFile))throw Error('C2C summit alias collision');
+  mkdirSync(dirname(aliasFile),{recursive:true});
+  writeFileSync(aliasFile,'<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="robots" content="noindex,follow"><link rel="canonical" href="'+escape(href)+'"><meta http-equiv="refresh" content="0;url='+escape(href)+'"></head><body><a href="'+escape(href)+'">'+escape(e.name)+'</a></body></html>');
 }
 if(summits.length||c2cSummits.length) {
   page({path:'cime/',title:'Cime alpine e montagne documentate | Cima Becco',
