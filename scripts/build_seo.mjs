@@ -348,6 +348,7 @@ const centralCredits = makeCentralCredits(alpinePlaces, routes, legacyPeakCredit
   official:ferrataCreditDataset('ferrata-dossiers-v1.json'),
   reviewed:ferrataCreditDataset('ferrata-vieferrate-reviewed-v1.json','FERRATA_VIEFERRATE_REVIEWED_G2_V1'),
   approved:approvedSourceCredits.entries,
+  tracks:readJson(join(ROOT,'src/data/ferrataPatMappedGpxV1.json')),
 });
 mkdirSync(join(DIST,'data','atlas'),{recursive:true});
 writeFileSync(join(DIST,'data','atlas','credits-v1.json'),JSON.stringify(centralCredits));
