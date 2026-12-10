@@ -7,6 +7,7 @@ import {createHash} from 'node:crypto';
 import {readFileSync,writeFileSync} from 'node:fs';
 import {resolve,relative,join} from 'node:path';
 import {editorialFact,EDITORIAL_FACT_SOURCE} from '../src/lib/atlasV2Projection.mjs';
+import {shelterEditorialIdentity} from '../src/lib/shelterEditorialIdentity.mjs';
 const pinned='76b6fd8f1d468e1c94fd63352e5fc26799666edd';
 const direct=new Set(['alpine-places.json','trekking-projects.json',
  'atlas/alpine-structure-evidence-v1.json','atlas/refuges-v1.json','atlas/shelters-v1.json',
@@ -32,7 +33,8 @@ function upgradeShelterFactProvenance(path,before,next,requests){
  const originals=new Map(before.entities.map(e=>[e.id,e]));
  return {...next,entities:next.entities.map(e=>{
   const original=originals.get(e.id);
-  if(!ids.has(e.id)||!original||!e.facts)return e;
+  const identity=shelterEditorialIdentity({...e,kind:path==='atlas/refuges-v1.json'?'rifugio':'bivacco'});
+  if(!identity||!ids.has(identity.atlasId)||!original||!e.facts)return e;
   let changed=false;
   const facts={...e.facts};
   for(const [key,fact] of Object.entries(facts)){
