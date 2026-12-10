@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import {cleanEditorialCreditText,sourceCreditsHref} from '../src/lib/editorialCreditCleanup.mjs';
 import {readPrivateReleaseDelta} from './atlas_v2_release_delta.mjs';
 import { buildPageMetadata } from './page_metadata_v1.mjs';
 import { writeClimbingGymPages } from './climbing_gyms_v1.mjs';
@@ -341,7 +342,16 @@ const climbingTopos=existsSync(climbingTopoPath)?readJson(climbingTopoPath):null
 if(climbingTopos && (climbingTopos.schema!=='cimabecco.climbing-photo-topos-approved.v1'||
    climbingTopos.qualityGate!=='G1'||climbingTopos.seoIndexable!==false))
   throw Error('Unapproved climbing topo manifest found in public data');
-const centralCredits = makeCentralCredits(alpinePlaces, routes, legacyPeakCredits, TODAY,municipalities,people,summits,naturalPasses,naturalLakes,lakePointsG1,caiOrganizations,climbingTopos);
+const ferrataCreditDataset=(name,channel)=>{const p=join(DATA,'atlas',name);if(!existsSync(p))return [];const d=readJson(p);return d.isPublished===true&&Array.isArray(d.entities)&&(!channel||d.releaseChannel===channel)?d.entities:[];};
+const approvedSourceCredits=readJson(join(ROOT,'data/editorial/approved-source-credits-v1.json'));
+if(approvedSourceCredits.schema!=='cimabecco.approved-source-credits.v1'||!Array.isArray(approvedSourceCredits.entries))throw Error('Invalid approved source credits');
+const centralCredits = makeCentralCredits(alpinePlaces, routes, legacyPeakCredits, TODAY,municipalities,people,summits,naturalPasses,naturalLakes,lakePointsG1,caiOrganizations,climbingTopos,{
+  official:ferrataCreditDataset('ferrata-dossiers-v1.json'),
+  reviewed:ferrataCreditDataset('ferrata-vieferrate-reviewed-v1.json','FERRATA_VIEFERRATE_REVIEWED_G2_V1'),
+  approved:approvedSourceCredits.entries,
+  tracks:readJson(join(ROOT,'src/data/ferrataPatMappedGpxV1.json')),
+  cortina:readJson(join(ROOT,'data/snapshots/ferrata-cortina-official-article-identities-2026-11-29-g0.json')).sourceArticles,
+},existsSync(join(DATA,'trekking-projects.json'))?readJson(join(DATA,'trekking-projects.json')).projects??[]:[],existsSync(join(DATA,'atlas/climbing-cover-photos-approved-v1.json'))?readJson(join(DATA,'atlas/climbing-cover-photos-approved-v1.json')):null);
 mkdirSync(join(DIST,'data','atlas'),{recursive:true});
 writeFileSync(join(DIST,'data','atlas','credits-v1.json'),JSON.stringify(centralCredits));
 // Lightweight, public catalogue observability; regenerate on every deploy from
@@ -1180,7 +1190,7 @@ function trailText(route) {
   if(raw && !/Tracciato OSM da verificare|non certifica percorribilità|^GPX route/i.test(raw))
     return [raw,places].filter(Boolean).join(' ');
   const area=trailArea(route);
-  const editorial=trailNarrative(route,{
+  const editorial=trailNarrative({...route,description:cleanEditorialCreditText(route.description,'trail')},{
     name:trailName(route),area,
     lengthKm:Number.isFinite(route.distanceM)&&route.distanceM>0?route.distanceM/1000:undefined,
   });
@@ -1758,11 +1768,11 @@ for (const trek of trekProjects) {
       (matched.length?'<h2>Tracce OpenStreetMap candidate</h2><p class="sub">Queste relazioni OSM coincidono per nome e area ma non sono attribuite automaticamente a una tappa ufficiale.</p>'+
         '<ul class="list">'+matched.slice(0,50).map(r=>'<li><a href="'+SITE+'/route/'+escape(r.slug)+'/">'+
         escape(trailName(r))+'</a></li>').join('')+'</ul>':'')+
-      (source.url?'<p>Fonte del progetto: <a href="'+escape(source.url)+'">'+escape(source.provider||'Sito ufficiale')+'</a></p>':'')+
+      '<p><a href="'+SITE+sourceCreditsHref('trekking')+'">Fonti e crediti del trekking</a></p>'+
       '<p class="cima-seo-warning">Il trekking non implica una traccia continua verificata. Tempi, segnaletica, strutture e condizioni meteorologiche possono cambiare; consultare le fonti prima della partenza.</p>',
   });
   for(const stage of [...main,...variants]){
-    const editorial=stage.editorial||{};
+    const editorial={...stage.editorial,description:cleanEditorialCreditText(stage.editorial?.description,'trekking',stage.sourceProvider||source.provider)};
     const currentPath=trekStagePath(trek,stage), stageUrl=SITE+'/'+currentPath;
     const prev=main.find(v=>v.slug===stage.previousStageSlug);
     const next=main.find(v=>v.slug===stage.nextStageSlug);
@@ -1822,7 +1832,7 @@ for (const trek of trekProjects) {
         '<p><a href="'+escape(parentUrl)+'">Panoramica di '+escape(trek.title)+'</a></p>'+
         '<ul class="list">'+nav.map(([label,url])=>
           '<li><a href="'+escape(url)+'">'+escape(label)+'</a></li>').join('')+'</ul></section>'+
-        '<p><a href="'+escape(sourceUrl)+'">Fonte originale: '+escape(stage.sourceStageId)+'</a>'+
+        '<p><a href="'+SITE+sourceCreditsHref('trekking')+'">Fonti e crediti del trekking</a>'+
         (stage.gpxUrl?' · <a href="'+escape(stage.gpxUrl)+'">GPX originale della fonte</a>':'')+
         (stage.geometryPath?' · <a href="'+escape(SITE+stage.geometryPath)+'">Dati geometrici della tappa</a>':'')+'</p>'+
         '<p class="cima-seo-warning">La sequenza editoriale non certifica la giunzione geometrica tra le tappe né lo stato di percorribilità attuale. Verificare presso la fonte prima di partire.</p>',
@@ -1847,6 +1857,7 @@ const ferrataDossiersFile = join(DATA, 'atlas', 'ferrata-dossiers-v1.json');
 if (existsSync(ferrataDossiersFile)) {
   const ferrataSeo = renderFerrataSeo({
     release:readJson(ferrataDossiersFile),page,escape,crumbs,breadcrumbLd,site:SITE,
+    descriptionFor:(kind,id,fallback)=>atlasReleaseDelta?.descriptionFor(kind,id,fallback)??fallback,
   });
   console.log('Ferrata G2 SEO:', ferrataSeo.count, 'schede informative verificate');
 }
@@ -1859,6 +1870,7 @@ if (existsSync(reviewedVieFerrateFile)) {
   const reviewedSeo=renderReviewedVieFerrateSeo({
     release:readJson(reviewedVieFerrateFile),knownSlugs,
     page,escape,crumbs,breadcrumbLd,site:SITE,
+    descriptionFor:(kind,id,fallback)=>atlasReleaseDelta?.descriptionFor(kind,id,fallback)??fallback,
   });
   console.log('VieFerrate reviewed G2 SEO:',reviewedSeo.count,'additional dossiers');
 }
@@ -1947,7 +1959,7 @@ page({
     name:'Fonti e crediti · Cima Becco',url:SITE+'/fonti-e-crediti/'},
   body:`${crumbs([['Fonti e crediti']])}
     <h1>Fonti e crediti</h1>
-    <p class="cima-seo-lead">L’atlante conserva autore, licenza e fonte per ogni fatto o media documentato. Consulta qui le attribuzioni dei dati ISTAT, DAIT, CAI, OSM, Wikipedia, Commons, GeoNames e SAT.</p>
+    <p class="cima-seo-lead">L’atlante conserva autore, licenza e fonte per ogni fatto o media documentato. Consulta qui le attribuzioni dei dati ISTAT, DAIT, CAI, OSM, Wikipedia, Commons, GeoNames, SAT, Camptocamp e VieFerrate.it.</p>
     ${caiPublic?'<p>Repertorio Sentieri: <a href="https://infomont.cai.it/">© Club Alpino Italiano / INFOMONT</a> e <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>, <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>. <a href="'+SITE+'/data/cai-trail-scope-v1.json">Elenco delle identità confrontate</a>.</p>':''}
     ${externalExcursionCount?'<p>Escursioni da fonti aperte: <a href="https://memo.anpi.it/documentazione/opendata/">MEMO – ANPI</a> e <a href="https://www.geoportale.piemonte.it/geonetwork/geonetwork/api/records/r_piemon:5202db04-0c5f-4417-b9af-de3949066860">Regione Piemonte · RPE</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Dati e geometrie adattati da Cima Becco.</p>':''}
     <h2>Fotografie, testi e archivio</h2>

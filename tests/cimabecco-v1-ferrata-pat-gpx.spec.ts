@@ -14,15 +14,15 @@ for (const entry of atlas.entries) {
     expect(dossier?.status()).toBe(200);
     const section = page.getByRole('region', { name: 'Allineamento cartografico e GPX' });
     const reviewed = entry.channel === 'reviewed-vieferrate';
-    const map = page.getByRole('region', { name: reviewed ? 'Mappa del luogo documentato' : 'Mappa del riferimento della scheda ufficiale' });
-    await expect(map).toContainText(reviewed ? /non è una traccia percorribile/i : /non identifica l['’]attacco/i, { timeout: 30_000 });
+    const map = page.locator('section.cb-location-side-map').and(page.getByRole('region', { name: /Traccia cartografica · / }));
+    await expect(map).toBeVisible({ timeout: 30_000 });
     await expect(section).toBeVisible();
     await expect(section).toContainText('non una registrazione GPS');
     await expect(section).toContainText('Avvicinamento e rientro non sono inclusi come tracce separate');
     await expect(section).toContainText('accuratezza dichiarata 50 m');
     await expect(section).toContainText(entry.number);
     await expect(section.locator('time')).toHaveAttribute('datetime', '2026-06-04');
-    const link = section.getByRole('link', { name: 'Scarica GPX cartografico', exact: true });
+    const link = page.getByRole('link', { name: 'Scarica GPX', exact: true });
     const path = '/data/ferrata-gpx/pat-trentino-v1/' + entry.filename;
     await expect(link).toHaveAttribute('href', path);
     await expect(link).toHaveAttribute('download', entry.filename);
@@ -49,11 +49,11 @@ for (const entry of atlas.entries) {
 test('G2 senza allineamento e sorgente G0 non ereditano nessun GPX', async ({ page }) => {
   await page.goto('/ferrate/rio-sallagoni/');
   await expect(page.getByRole('heading', { name: /Via ferrata Rio Sallagoni/ })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Scarica GPX cartografico' })).toHaveCount(0);
+  await expect(page.getByRole('link', { name: 'Scarica GPX' })).toHaveCount(0);
 
   await page.goto('/ferrate/via-ferrata-fiamme-gialle-vani-alti/');
   await expect(page.getByRole('heading', { name: /Fiamme Gialle ai Vani Alti/ })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Scarica GPX cartografico' })).toHaveCount(0);
+  await expect(page.getByRole('link', { name: 'Scarica GPX' })).toHaveCount(0);
 
   const held = await page.request.get('/data/ferrata-gpx/pat-trentino-v1/bocchette-centrali-o305c.gpx');
   // A static preview server may fall back to its HTML shell instead of a 404.

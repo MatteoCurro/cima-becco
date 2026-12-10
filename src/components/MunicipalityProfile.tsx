@@ -220,6 +220,6 @@ export function MunicipalityProfile({place,routeGroups,loadingRoutes,nearbyPlace
       </details>
     </section>}
     <AtlasDossierBlocks record={{...place,media:[]}} placement="media"/>
-    <footer className="cb-location-credits">Un atlante in evoluzione. <a href="/fonti-e-crediti/">Fonti e crediti</a>.</footer>
+    
   </div>;
 }

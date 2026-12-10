@@ -542,7 +542,7 @@ export function RoutePanel({ placement = 'map', onToggleDock, fullDetail = false
         {route.photos?.[0]?<img src={route.photos[0].url} loading="lazy" alt={route.photos[0].caption||displayTitle}/>:
           <div className="cb-route-hero-fallback" role="img" aria-label="Illustrazione topografica del sentiero: fotografia non disponibile"/>}
         <figcaption><span>{routeKind.kind==='ferrata'?(routeKind.evidence==='inferred'?'POSSIBILE VIA FERRATA':'VIA FERRATA'):routeKind.kind==='attrezzato'?'ITINERARIO ATTREZZATO · DA VERIFICARE':'SENTIERO / ESCURSIONE'}</span>
-          {route.photos?.[0]?<small>Foto: {route.photos[0].author||'Wikimedia Commons'} · {route.photos[0].license||'Licenza nella fonte'}</small>:<small>Foto da documentare</small>}</figcaption>
+          {!route.photos?.[0]&&<small>Foto da documentare</small>}</figcaption>
       </figure>}
       {fullDetail&&<DetailJumpNav items={[
         {id:'cb-route-summary',label:'In breve',icon:'route'},
@@ -615,7 +615,7 @@ export function RoutePanel({ placement = 'map', onToggleDock, fullDetail = false
 
       {!fullDetail && route.photos?.[0] && <figure className="cima-route-cover">
         <img src={route.photos[0].url} alt={route.photos[0].caption || displayTitle} loading="lazy" />
-        <small>Fotografia: {route.photos[0].author || 'Wikimedia Commons'} · {route.photos[0].license || 'licenza nella fonte'}</small>
+        <small><a href="/fonti-e-crediti/?tipo=routes">Fonti e crediti</a></small>
       </figure>}
       {route.stops && route.stops.length > 0 && (
         <section id={fullDetail?'cb-route-destinations':undefined} className={fullDetail?'cb-route-destinations cb-detail-group':'cb-route-destinations'} aria-label="Rifugi e località vicine alla traccia">
@@ -743,17 +743,7 @@ export function RoutePanel({ placement = 'map', onToggleDock, fullDetail = false
                 <img src={photo.url} alt={photo.caption || `Fotografia associata a ${route.name}`} loading="lazy" />
               </a>
             ))}
-            {(route.photos ?? []).length > 0 && (
-              <p className="photo-credit small muted">
-                Fonti: {(route.photos ?? []).map((photo, i) => (
-                  <span key={photo.sourceUrl}>
-                    {i > 0 ? ' · ' : ''}
-                    <a href={photo.sourceUrl} target="_blank" rel="noopener noreferrer">{photo.author || 'Wikimedia Commons'}</a>
-                    {photo.license ? ` (${photo.license})` : ''}
-                  </span>
-                ))}
-              </p>
-            )}
+
             {routePhotos.map((photo) => (
               <button type="button" key={photo.id} className={`route-photo-thumb ${photo.kind}`} onClick={() => onFocusPhoto(photo)} title={photo.caption || (photo.kind === 'hazard' ? 'Hazard' : 'Photo')}>
                 <img src={photo.url} alt="" loading="lazy" />

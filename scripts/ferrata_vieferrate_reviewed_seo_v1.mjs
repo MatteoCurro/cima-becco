@@ -1,5 +1,5 @@
 /** Render only corroborated VieFerrate G2 documents, never raw source G0. */
-export function renderReviewedVieFerrateSeo({release,knownSlugs,page,escape,crumbs,breadcrumbLd,site}){
+export function renderReviewedVieFerrateSeo({release,knownSlugs,page,escape,crumbs,breadcrumbLd,site,descriptionFor=(_kind,_id,fallback)=>fallback}){
   if(!release||release.schemaVersion!=='1.0'||
     release.releaseChannel!=='FERRATA_VIEFERRATE_REVIEWED_G2_V1'||
     !Array.isArray(release.entities)||
@@ -57,11 +57,11 @@ export function renderReviewedVieFerrateSeo({release,knownSlugs,page,escape,crum
         '<article class="cima-seo-trail"><div class="cima-seo-eyebrow">'+(x.kind==='equipped_trail'?'SENTIERO ATTREZZATO':'VIA FERRATA')+' · DOSSIER INFORMATIVO G2</div>'+
         '<h1>'+escape(x.name)+'</h1><p class="cima-seo-lead">'+escape(x.editorial.summary)+'</p>'+
         '<p>'+escape(graded)+' · '+escape(role)+'</p>'+
-        '<h2>La ferrata</h2><p>'+escape(x.editorial.ferrata)+'</p>'+
+        '<h2>La ferrata</h2>'+descriptionFor('ferrata',x.canonicalId,x.editorial.ferrata).split(/\n\s*\n/).map(t=>'<p>'+escape(t)+'</p>').join('')+
         '<h2>Avvicinamento</h2><p>'+escape(x.editorial.approach)+'</p>'+
         '<h2>Discesa e rientro</h2><p>'+escape(x.editorial.return)+'</p>'+
         (planning?'<h2>Preparazione</h2><p>'+escape(planning)+'</p>':'')+
-        '<p><a href="'+escape(src)+'">Relazione originale VieFerrate.it</a> · <a href="'+site+'/fonti-e-crediti/">Fonti e licenze</a></p></article>',
+        '</article>',
     });
   }
   return {count:seen.size};

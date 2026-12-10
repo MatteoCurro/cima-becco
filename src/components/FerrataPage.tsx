@@ -1,3 +1,4 @@
+import {sourceCreditsHref} from '../lib/editorialCreditCleanup.mjs';
 import { AtlasIcon } from './AtlasIcon';
 import { DossierHero } from '../cimabecco-v1/DossierTemplate';
 import { useEffect, useMemo, useState } from 'react';
@@ -8,6 +9,7 @@ import { loadReviewedVieferrate, type ReviewedVieferrate } from '../lib/ferrataV
 import { loadFerrataOsmSourceLines, type FerrataOsmSourceLine } from '../lib/ferrataOsmSource';
 import { cortinaSourceDocuments, cortinaSourceHref } from '../lib/ferrataCortinaSources';
 import type { CortinaSourceDocument } from '../lib/ferrataCortinaSources';
+import { AtlasPublishedDescription } from './AtlasEditorialPublished';
 import { SiteHeader, SiteFooter } from './SiteChrome';
 import { DetailFacts, DetailMetrics, DetailSectionHeading } from './DetailPrimitives';
 import { ThemedDetailLayout } from '../cimabecco-v1/ThemedDetailLayout';
@@ -69,7 +71,6 @@ function ironico(f:FerrataDossier){
     reason:'Grado tecnico originale '+original+': valutare anche cammino, dislivello e rientro.',
   };
 }
-function ferrataSource(f:FerrataDossier){return f.sources[0];}
 function nameOfRole(role:string){
   return ({
     approach_area:'Area di avvicinamento',
@@ -96,7 +97,6 @@ function FerrataDetail({entry}:{entry:FerrataDossier}){
   const point=entry.geo.point;
   const track=useFerrataMappedGpx(entry);
   const mood=ironico(entry);
-  const source=ferrataSource(entry);
   const v1Design=typeof document!=='undefined'&&
     document.documentElement.classList.contains('cb-cimabecco-v1');
   return <div className="cb-explore-page">
@@ -118,13 +118,12 @@ function FerrataDetail({entry}:{entry:FerrataDossier}){
             <AtlasCompletionButton kind="ferrata" entityId={entry.slug} name={entry.name}/>
             <div className="cb-location-actions">
               <FerrataGpxAction track={track}/>
-              <a className="cb-location-action-primary" href={source.url} target="_blank"
-                rel="noopener noreferrer">CONSULTA LA SCHEDA UFFICIALE <AtlasIcon name="arrow-up-right" size={14}/></a>
+              
             </div>
       </DossierHero>
         <section className="cb-location-section">
           <DetailSectionHeading kicker="01 / LA FERRATA" title="Caratteristiche e contesto"/>
-          <p>{entry.description}</p>
+          <AtlasPublishedDescription category="ferrata" fallback={entry.description}/>
           <DetailFacts rows={[
             {label:'Grado tecnico ferrata · originale',value:entry.technicalDifficulty.originalValue+' · '+entry.technicalDifficulty.sourceLabel},
             ...(entry.technicalDifficulty.sourceGradeVerbatim!==entry.technicalDifficulty.originalValue
@@ -163,7 +162,6 @@ function FerrataDetail({entry}:{entry:FerrataDossier}){
         <section className="cb-location-section">
           <DetailSectionHeading kicker="05 / SICUREZZA" title="Prima di metterti in marcia"/>
           <p>{entry.planning}</p>
-          <p>Fonte descrittiva e metrica: <a href={source.url} target="_blank" rel="noopener noreferrer">{source.provider}</a>. Per attribuzioni e provenienza consulta <a href={import.meta.env.BASE_URL+'fonti-e-crediti/'}>Fonti e crediti</a>.</p>
         </section>
       </ThemedDetailLayout>
     </main>
@@ -209,13 +207,12 @@ function ReviewedFerrataDetail({entry}:{entry:ReviewedVieferrate}){
           <AtlasCompletionButton kind="ferrata" entityId={entry.slug} name={entry.name}/>
           <div className="cb-location-actions">
             <FerrataGpxAction track={track}/>
-            <a className="cb-location-action-primary" href={entry.sourceUrl}
-              target="_blank" rel="noopener noreferrer">CONSULTA LA RELAZIONE ORIGINALE <AtlasIcon name="arrow-up-right" size={14}/></a>
+            
           </div>
       </DossierHero>
         <section className="cb-location-section">
           <DetailSectionHeading kicker="01 / PERCORSO" title="Caratteristiche della ferrata"/>
-          <p>{entry.editorial.ferrata}</p><DetailFacts rows={facts}/>
+          <AtlasPublishedDescription category="ferrata" fallback={entry.editorial.ferrata}/><DetailFacts rows={facts}/>
         </section>
         <FerrataTrackCredit track={track}/>
         <section className="cb-location-section">
@@ -229,8 +226,6 @@ function ReviewedFerrataDetail({entry}:{entry:ReviewedVieferrate}){
         <section className="cb-location-section">
           <DetailSectionHeading kicker="04 / PREPARAZIONE" title="Informazioni per pianificare"/>
           {planning&&<p>{planning}</p>}
-          <p>Fonte storica: <a href={entry.sourceUrl} target="_blank" rel="noopener noreferrer">VieFerrate.it</a>.
-            Per attribuzioni e licenze consulta <a href={import.meta.env.BASE_URL+'fonti-e-crediti/'}>Fonti e crediti</a>.</p>
         </section>
       </ThemedDetailLayout>
     </main>
@@ -266,9 +261,7 @@ function CortinaSourceDetail({entry}:{entry:CortinaSourceDocument}){
             {label:'Dislivello positivo · giro',value:entry.gainM!==null?formatted(entry.gainM)+' m':'Non disponibile'},
             {label:'Quota riportata',value:entry.altitudeM!==null?formatted(entry.altitudeM)+' m':'Non disponibile'},
           ]}/>
-          <div className="cb-location-actions"><a className="cb-location-action-primary"
-            href={entry.sourceUrl} target="_blank" rel="noopener noreferrer">
-            LEGGI LA FONTE UFFICIALE <AtlasIcon name="arrow-up-right" size={14}/></a></div>
+          <div className="cb-location-actions"><a className="cb-location-action-primary" href={sourceCreditsHref('ferrate',import.meta.env.BASE_URL)}>DOCUMENTAZIONE DELLA FONTE</a></div>
       </DossierHero>
         <section className="cb-location-section">
           <DetailSectionHeading kicker="01 / FONTE" title="Dati dichiarati per il tour"/>
@@ -299,9 +292,6 @@ function CortinaSourceDetail({entry}:{entry:CortinaSourceDocument}){
           <p>Documento originale riconciliato con l'indice della fonte. Non è ancora un dossier
             geografico verificato né una scheda tecnica completa: mancano posizione fisica del tracciato,
             verifica delle relazioni e, quando non presente, grado tecnico nella relativa scala.</p>
-          <p>Fonte: <a href={entry.sourceUrl} target="_blank" rel="noopener noreferrer">
-            Cortina Marketing · articolo originale</a>. <a href={import.meta.env.BASE_URL+'fonti-e-crediti/'}>
-            Fonti e crediti</a>.</p>
         </section>
       </ThemedDetailLayout>
     </main>

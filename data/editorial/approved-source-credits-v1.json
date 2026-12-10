@@ -1,0 +1,18 @@
+{
+  "schema": "cimabecco.approved-source-credits.v1",
+  "entries": [
+    {
+      "kind": "ferrata",
+      "atlasId": "cb-ferrata-vf-0056",
+      "slug": "via-ferrata-simone-contessi-monte-due-mani",
+      "sourceId": "camptocamp:route:299830",
+      "sourceUrl": "https://www.camptocamp.org/routes/299830",
+      "attributionUrl": "https://www.camptocamp.org/routes/history/299830/it",
+      "author": "Contributori di Camptocamp",
+      "licence": "CC BY-SA 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "adaptation": "Dati rielaborati in italiano",
+      "retrievedAt": "2026-12-08"
+    }
+  ]
+}

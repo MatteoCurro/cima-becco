@@ -60,7 +60,6 @@ function ClimbingSourceFact({fact,communityValue,limit,unit=''}:{
     <strong>{String(value)}{unit}</strong>
     <small>{origin}{fact.source&&!community?' · '+provider:''}
       {limit?' · '+limit:''}
-      {' '}<a href="/fonti-e-crediti/" aria-label="Consulta le fonti e i crediti">Fonti</a>
     </small>
   </span>;
 }
@@ -494,10 +493,8 @@ export function ClimbingCuratedDossier({catalog,selected:baseSelected,links,topo
             :'Fotografia della parete di '+(site?.name||selected.name)}
           onError={()=>setHeroImageBroken(true)} loading="eager"/>}
         <small>{!heroImageBroken&&cover?
-          <> {cover.role==='local-rock-context'?'Parete nei dintorni (non la falesia)':'Fotografia verificata'}:
-            {' '}<a href={cover.sourcePageUrl} target="_blank" rel="noopener noreferrer">
-              {cover.author} · {cover.license}</a></>:
-          !heroImageBroken&&heroPhoto?'Foto-topo Commons · crediti nella galleria':
+          <> {cover.role==='local-rock-context'?'Parete nei dintorni (non la falesia)':'Fotografia verificata'}</>:
+          !heroImageBroken&&heroPhoto?'Foto-topo':
           'ILLUSTRAZIONE VETTORIALE · CIMA BECCO'}</small>
       </div>
       <DossierTemplate eyebrow={dossierEyebrow} title={selected.name}
@@ -695,9 +692,7 @@ export function ClimbingCuratedDossier({catalog,selected:baseSelected,links,topo
         <Nearby point={sitePoint} towns={nearby.towns} refuges={nearby.refuges} summits={nearby.summits}/>
         <NearbyClimbingTrails point={sitePoint}/>
       </section>
-      <p className="cb-climb-detail-credits">Gradi e valori sono dati descrittivi, non verifiche della sicurezza.
-        Fotografie con licenza controllata e altre fonti sono raccolte in
-        {' '}<a href="/fonti-e-crediti/">Fonti e crediti</a>.</p>
+      <p className="cb-climb-detail-credits">Gradi e valori sono dati descrittivi, non verifiche della sicurezza.</p>
   </>);
   return <div className="cb-climb-dossier-g1">
     <DossierPageShell category="falesie" scrollStage={showPhotoTopos} backHref="/falesie/" backLabel="Tutte le falesie"

@@ -1,5 +1,12 @@
 /** Central credits manifest. Provenance remains in its originating records. */
 export const SOURCE_PROVIDERS = Object.freeze([
+  {id:'camptocamp',name:'Camptocamp',category:'Relazioni e dati della montagna · contributori e modifiche nelle attribuzioni puntuali',
+   url:'https://www.camptocamp.org/',licence:'CC BY-SA 3.0 per i documenti riutilizzati — https://creativecommons.org/licenses/by-sa/3.0/'},
+  {id:'vieferrate',name:'VieFerrate.it',category:'Relazioni storiche di vie ferrate e sentieri attrezzati',
+   url:'https://www.vieferrate.it/',licence:'Rielaborazioni editoriali; permesso di riuso dichiarato dal titolare del progetto, licenza del singolo contributo conservata quando disponibile'},
+  {id:'pat-ferrate',name:'Provincia autonoma di Trento · Tracciati alpini',category:'Tracciati cartografici delle ferrate',
+   url:'https://geodati.gov.it/geoportale/visualizzazione-metadati/scheda-metadati?metadataid=p_TN%3Af3547bc8-bf1e-4731-85d2-2084d1f4ba07',licence:'CC0 1.0'},
+  {id:'cortina-ferrate',name:'Cortina Marketing',category:'Documenti e dati informativi delle ferrate',url:'https://www.dolomiti.org/',licence:'Fatti attribuiti alla fonte; condizioni della risorsa originale'},
   {id:'osm',name:'OpenStreetMap contributors',category:'Geografia, sentieri e punti d’interesse',
    url:'https://www.openstreetmap.org/copyright',licence:'ODbL 1.0'},
   {id:'memo-anpi',name:'MEMO – ANPI',category:'Escursioni della memoria, dati e geometrie adattati da Cima Becco',
@@ -50,7 +57,7 @@ export const SOURCE_PROVIDERS = Object.freeze([
    url:'https://github.com/StarlightsJourney/HillGPX',licence:'MIT e altre licenze nelle dipendenze'},
 ]);
 
-export function makeCentralCredits(places=[],routes=[],peakPhotos={}, generatedAt='',municipalities=[],people=[],summits=[],naturalPasses=[],naturalLakes=[],lakePointsG1=[],caiOrganizations=[],climbingTopos=null) {
+export function makeCentralCredits(places=[],routes=[],peakPhotos={}, generatedAt='',municipalities=[],people=[],summits=[],naturalPasses=[],naturalLakes=[],lakePointsG1=[],caiOrganizations=[],climbingTopos=null,ferrataSources={},trekProjects=[],climbingCovers=null) {
   const records=[];
   const dedup=new Set();
   const add=(kind,slug,name,src,author,licence,mediaUrl)=>{
@@ -71,6 +78,40 @@ export function makeCentralCredits(places=[],routes=[],peakPhotos={}, generatedA
     });
   };
   const textCredits=[];
+  const official=ferrataSources.official??[],reviewed=ferrataSources.reviewed??[];
+  const bySlug=new Map([...official,...reviewed].map(e=>[e.slug,e]));
+  const ferrataText=(e,s)=>{
+    if(!e?.slug||typeof s.sourceUrl!=='string'||!s.sourceUrl.startsWith('https://')||!s.author||!s.licence||!s.sourceId)return;
+    const credit={kind:'ferrata',slug:e.slug,name:e.name,entityUrl:'/ferrate/'+encodeURIComponent(e.slug)+'/',...s};
+    if(!textCredits.some(t=>t.slug===credit.slug&&t.sourceId===credit.sourceId))textCredits.push(credit);
+  };
+  for(const e of reviewed){
+    if(e.status!=='published'||e.qualityGate!=='G2'||e.seoIndexable!==true)continue;
+    const a=e.attribution;
+    if(a?.sourceUrl===e.sourceUrl)ferrataText(e,{sourceUrl:a.sourceUrl,author:a.author,licence:a.licenceNote,sourceId:e.sourceId,sourceUpdatedAt:e.checkedAt??null});
+  }
+  for(const raw of ferrataSources.cortina??[]){
+    const slug=raw.sourceId?.replace(/^cortina:article:/,'');
+    if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug||'')||raw.sourceUrl!=='https://cortina.dolomiti.org/it/vie-ferrate/'+slug+'/')continue;
+    textCredits.push({kind:'ferrata',slug:'fonti/cortina/'+slug,name:raw.sourceName,entityUrl:'/ferrate/fonti/cortina/'+slug+'/',sourceUrl:raw.sourceUrl,author:'Cortina Marketing',licence:'Fatti attribuiti alla fonte; condizioni della risorsa originale',sourceId:raw.sourceId,sourceUpdatedAt:null});
+  }
+  for(const e of official){
+    for(const s of e.sources??[])ferrataText(e,{sourceUrl:s.url,author:s.provider,licence:s.licence,sourceId:s.id,sourceUpdatedAt:s.retrievedAt??null});
+  }
+  const trackManifest=ferrataSources.tracks;
+  if(trackManifest?.sourceMetadataUrl&&trackManifest.sourceProvider&&trackManifest.licenseUrl){
+    for(const t of trackManifest.entries??[]){
+      const e=bySlug.get(t.slug);
+      if(e&&(e.id??e.canonicalId)===t.id)ferrataText(e,{sourceUrl:trackManifest.sourceMetadataUrl,author:trackManifest.sourceProvider,licence:'CC0 1.0',licenceUrl:trackManifest.licenseUrl,sourceId:'pat:track:'+t.objectId,sourceUpdatedAt:null});
+    }
+  }
+  for(const s of ferrataSources.approved??[]){
+    const e=bySlug.get(s.slug);
+    if(!e||s.kind!=='ferrata'||s.atlasId!==(e.canonicalId??e.id)||!/^camptocamp:route:[1-9][0-9]*$/.test(s.sourceId)||!/^https:\/\/www\.camptocamp\.org\/routes\/history\/[1-9][0-9]*\/it$/.test(s.attributionUrl)||s.licence!=='CC BY-SA 3.0'||s.licenceUrl!=='https://creativecommons.org/licenses/by-sa/3.0/')throw Error('Invalid approved ferrata source credit');
+    const id=s.sourceId.split(':').at(-1);
+    if(s.sourceUrl!=='https://www.camptocamp.org/routes/'+id||s.attributionUrl!=='https://www.camptocamp.org/routes/history/'+id+'/it')throw Error('Source attribution identity mismatch');
+    ferrataText(e,{sourceId:s.sourceId,sourceUrl:s.attributionUrl,originalUrl:s.sourceUrl,author:s.author,licence:s.licence,licenceUrl:s.licenceUrl,adaptation:s.adaptation,sourceUpdatedAt:s.retrievedAt});
+  }
   for(const p of places) {
     if(!p?.slug || !p.kind)continue;
     if(p.photo?.url)add(p.kind,p.slug,p.name,p.photo.sourceUrl,p.photo.author,p.photo.license,p.photo.url);
@@ -223,8 +264,22 @@ export function makeCentralCredits(places=[],routes=[],peakPhotos={}, generatedA
           sourceUpdatedAt:t.sourceUpdatedAt||null});
     }
   }
+  // Public source documents: preserve the provider, exact document and the actual licence where known.
+  for(const trek of trekProjects){
+    const addTrek=(slug,name,provider,url,licence,id)=>{
+      if(!slug||!provider||!url?.startsWith('https://')||!id)return;
+      textCredits.push({kind:'trekking',slug,name,entityUrl:'/trekking/'+slug+'/',sourceUrl:url,author:provider,licence:licence||'Condizioni della risorsa originale; fonte dei dati',sourceId:id,sourceUpdatedAt:null});
+    };
+    if(!trek.slug)continue;
+    addTrek(trek.slug,trek.title,trek.source?.provider,trek.source?.url,trek.source?.license,'trekking:'+trek.slug);
+    for(const stage of [...(trek.documentedStages||[]),...(trek.documentedVariants||[])]){
+      if(!stage.slug)continue;
+      addTrek(trek.slug+'/'+stage.slug,stage.title,stage.sourceProvider||trek.source?.provider,stage.sourceUrl,stage.license||trek.source?.license,'trekking:'+trek.slug+':'+stage.slug);
+    }
+  }
   for(const r of routes) {
     if(!r?.slug)continue;
+    if(/^https:\/\/memo\.anpi\.it\//.test(r.sourceUrl||''))textCredits.push({kind:'route',slug:r.slug,name:r.name,entityUrl:'/route/'+encodeURIComponent(r.slug)+'/',sourceUrl:r.sourceUrl,author:'MEMO – ANPI',licence:'CC BY 4.0',licenceUrl:'https://creativecommons.org/licenses/by/4.0/',adaptation:'Dati e geometria adattati da Cima Becco',sourceId:r.slug,sourceUpdatedAt:null});
     for(const photo of r.photos||[])
       add('route',r.slug,r.name,photo.sourceUrl,photo.author||'Archivio della fonte',
           photo.license,photo.url);
@@ -238,6 +293,13 @@ export function makeCentralCredits(places=[],routes=[],peakPhotos={}, generatedA
       add('climbing_topo',route.curatedRouteId,route.name||route.curatedRouteId,
         media.sourcePageUrl,media.author,media.license,
         'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(photo.commonsFile.replace(/ /g,'_'))+'?width=1440');
+  }
+  // Covers are distinct from topo photos; attribute every approved Commons file.
+  if(climbingCovers?.schema==='cimabecco.climbing-cover-photos-approved.v1'&&climbingCovers.qualityGate==='G1'){
+    for(const photo of climbingCovers.photos??[]){
+      if(!photo.siteSlug||!photo.commonsFile||!photo.sourcePageUrl?.startsWith('https://commons.wikimedia.org/wiki/File:'))continue;
+      add('climbing_topo',photo.siteSlug,photo.depicted||photo.siteSlug,photo.sourcePageUrl,photo.author,photo.license,'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(photo.commonsFile.replace(/ /g,'_'))+'?width=1200');
+    }
   }
   for(const [slug,photo] of Object.entries(peakPhotos||{})) {
     if(Array.isArray(photo) && photo.length>=4)

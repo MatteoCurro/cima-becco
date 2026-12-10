@@ -1,3 +1,4 @@
+import {cleanEditorialCreditText} from './editorialCreditCleanup.mjs';
 import type { Route } from '../types';
 import { routeActivity } from './routeAnalysis';
 import { routePhysicalEffort, routePresentationCategory } from './routeClassification';
@@ -156,7 +157,7 @@ export function trailMood(route: Route, metrics?: {gainM?:number;elevationAvaila
 }
 
 export function trailDescription(route: Route): string {
-  const raw = (route.description ?? '').trim();
+  const raw = cleanEditorialCreditText((route.description ?? '').trim(),'trail');
   if (raw && !/Tracciato OSM da verificare|non certifica percorribilità|^GPX route/i.test(raw)) return `${raw} ${trailStopLine(route)}`.trim();
   const narrative=trailNarrative({...route,activity:routeActivity(route)==='ferrata'?'ferrata':'hike'},{
     name:trailTitle(route),area:trailArea(route),

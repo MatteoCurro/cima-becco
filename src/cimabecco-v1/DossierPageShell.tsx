@@ -1,3 +1,4 @@
+import {sourceCreditsHref} from '../lib/editorialCreditCleanup.mjs';
 import { AtlasIcon } from '../components/AtlasIcon';
 import type { ReactNode } from 'react';
 import type { ExploreKind } from '../lib/exploreNavigation';
@@ -40,5 +41,5 @@ export function DossierPageShell({
     stage={stage}
     stageLabel={stageLabel ?? 'Foto, topo o posizione verificata'}
     railLabel={railLabel ?? 'Dossier e informazioni'}
-  >{canonicalFavoritesEnabled()&&<CanonicalFavoriteButton/>}{children}<CanonicalPublishedNote/><AtlasEditorialPublished/></AtlasShell>;
+  >{canonicalFavoritesEnabled()&&<CanonicalFavoriteButton/>}{children}<CanonicalPublishedNote/><AtlasEditorialPublished/><footer className="cb-location-muted-note"><a href={sourceCreditsHref(category,import.meta.env.BASE_URL)}>Fonti e crediti</a></footer></AtlasShell>;
 }
