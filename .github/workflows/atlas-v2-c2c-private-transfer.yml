@@ -22,6 +22,7 @@ jobs:
       send: ${{ steps.config.outputs.send }}
       start: ${{ steps.config.outputs.start }}
       size: ${{ steps.config.outputs.size }}
+      family: ${{ steps.config.outputs.family }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -46,8 +47,10 @@ jobs:
           assert type(d['start']) is int and d['start']>=0
           assert type(d['size']) is int and 1<=d['size']<=5000
           assert type(d['send']) is bool
+          family=d.get('family') or ''
+          assert family in ('','ski_tour','alpine_route','itinerary','ferrata','summit','pass','lake','refuge','bivouac','climbing_crag','climbing_route_review','gym','alpine_or_sport_review','ski_alpine_mixed_review','mixed_route_review','route_review','waypoint_review')
           with open(os.environ['GITHUB_OUTPUT'],'a') as f:
-              f.write(f"start={d['start']}\nsize={d['size']}\nsend={str(d['send']).lower()}\n")
+              f.write(f"start={d['start']}\nsize={d['size']}\nsend={str(d['send']).lower()}\nfamily={family}\n")
           PY
       - uses: actions/download-artifact@v4
         with:
@@ -59,7 +62,11 @@ jobs:
         env:
           START: ${{ steps.config.outputs.start }}
           SIZE: ${{ steps.config.outputs.size }}
-        run: python scripts/import_c2c_canonical_batches.py --db build/c2c-final-source/archive.sqlite --start "$START" --size "$SIZE" --out build/c2c-transfer/report.json
+          FAMILY: ${{ steps.config.outputs.family }}
+        run: |
+          args=()
+          if [ -n "$FAMILY" ]; then args+=(--family "$FAMILY"); fi
+          python scripts/import_c2c_canonical_batches.py --db build/c2c-final-source/archive.sqlite --start "$START" --size "$SIZE" "${args[@]}" --out build/c2c-transfer/report.json
       - uses: actions/upload-artifact@v4
         with:
           name: c2c-transfer-dry-run
@@ -69,7 +76,7 @@ jobs:
     if: needs.prepare.outputs.send == 'true'
     needs: prepare
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 300
     permissions:
       contents: read
       actions: read
@@ -92,7 +99,11 @@ jobs:
         env:
           START: ${{ needs.prepare.outputs.start }}
           SIZE: ${{ needs.prepare.outputs.size }}
-        run: python -u scripts/import_c2c_canonical_batches.py --db build/c2c-final-source/archive.sqlite --start "$START" --size "$SIZE" --out build/c2c-transfer/report.json --send
+          FAMILY: ${{ needs.prepare.outputs.family }}
+        run: |
+          args=()
+          if [ -n "$FAMILY" ]; then args+=(--family "$FAMILY"); fi
+          python -u scripts/import_c2c_canonical_batches.py --db build/c2c-final-source/archive.sqlite --start "$START" --size "$SIZE" "${args[@]}" --out build/c2c-transfer/report.json --send
       - uses: actions/upload-artifact@v4
         if: always()
         with:
