@@ -1,7 +1,7 @@
-name: Camptocamp private transfer (bounded batch)
+name: Camptocamp private transfer — hiking lane
 on:
   push:
-    branches: [feat/atlas-v2-c2c-import-batches-20261210]
+    branches: [feat/atlas-v2-c2c-parallel-hiking-20261210]
     paths:
       - 'scripts/import_c2c_canonical_batches.py'
       - 'supabase/functions/atlas-v2-c2c-import/index.ts'
@@ -12,7 +12,7 @@ permissions:
   contents: read
   actions: read
 concurrency:
-  group: atlas-v2-c2c-private-transfer
+  group: atlas-v2-c2c-private-transfer-hiking
   cancel-in-progress: false
 jobs:
   prepare:
@@ -48,7 +48,7 @@ jobs:
           assert type(d['size']) is int and 1<=d['size']<=6000
           assert type(d['send']) is bool
           family=d.get('family') or ''
-          assert family in ('','ski_tour','alpine_route','itinerary','ferrata','summit','pass','lake','refuge','bivouac','climbing_crag','climbing_route_review','gym','alpine_or_sport_review','ski_alpine_mixed_review','mixed_route_review','route_review','waypoint_review')
+          assert family == 'itinerary' and d['start']==0 and d['size']==6000
           with open(os.environ['GITHUB_OUTPUT'],'a') as f:
               f.write(f"start={d['start']}\nsize={d['size']}\nsend={str(d['send']).lower()}\nfamily={family}\n")
           PY
