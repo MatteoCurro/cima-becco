@@ -1,3 +1,4 @@
+import {cleanEditorialCreditText} from '../lib/editorialCreditCleanup.mjs';
 import { OrganizationPublishedBoardSlot } from './OrganizationPublishedBoardSlot';
 import { ContextualEditorialAdminLink } from './ContextualEditorialAdminLink';
 import { lazy, Suspense } from 'react';
@@ -163,7 +164,7 @@ function ProfileV1({ organization }: { organization: CaiOrganization }) {
       id: 'cai-identita', eyebrow: 'IDENTITÀ', title: 'LA SEZIONE.',
       content: <div className="cbv1-org__text">
         {organization.description && <p>{organization.description}</p>}
-        {organization.history && <p>{organization.history}</p>}
+        {organization.history && <p>{cleanEditorialCreditText(organization.history,'cai')}</p>}
       </div>,
     }] : []),
     {
@@ -277,7 +278,7 @@ function Profile({ organization }: { organization: CaiOrganization }) {
     {organization.description && <section className="cb-detail-group cb-location-section" id="cai-storia">
       <DetailSectionHeading kicker="IDENTITÀ E STORIA" title="UNA STORIA SUL TERRITORIO."/>
       <p>{organization.description}</p>
-      {organization.history && <p>{organization.history}</p>}
+      {organization.history && <p>{cleanEditorialCreditText(organization.history,'cai')}</p>}
     </section>}
     {PANEL_ENABLED && <ContextualEditorialAdminLink kind="cai" atlasId={organization.organizationId} />}
       {OrganizationClaimRequest && <Suspense fallback={null}><OrganizationClaimRequest kind="cai" atlasId={organization.organizationId}/></Suspense>}

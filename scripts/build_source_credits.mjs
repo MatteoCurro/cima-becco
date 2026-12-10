@@ -57,7 +57,7 @@ export const SOURCE_PROVIDERS = Object.freeze([
    url:'https://github.com/StarlightsJourney/HillGPX',licence:'MIT e altre licenze nelle dipendenze'},
 ]);
 
-export function makeCentralCredits(places=[],routes=[],peakPhotos={}, generatedAt='',municipalities=[],people=[],summits=[],naturalPasses=[],naturalLakes=[],lakePointsG1=[],caiOrganizations=[],climbingTopos=null,ferrataSources={}) {
+export function makeCentralCredits(places=[],routes=[],peakPhotos={}, generatedAt='',municipalities=[],people=[],summits=[],naturalPasses=[],naturalLakes=[],lakePointsG1=[],caiOrganizations=[],climbingTopos=null,ferrataSources={},trekProjects=[]) {
   const records=[];
   const dedup=new Set();
   const add=(kind,slug,name,src,author,licence,mediaUrl)=>{
@@ -259,8 +259,22 @@ export function makeCentralCredits(places=[],routes=[],peakPhotos={}, generatedA
           sourceUpdatedAt:t.sourceUpdatedAt||null});
     }
   }
+  // Public source documents: preserve the provider, exact document and the actual licence where known.
+  for(const trek of trekProjects){
+    const addTrek=(e,slug,name,provider,url,licence,id)=>{
+      if(!slug||!provider||!url?.startsWith('https://')||!id)return;
+      textCredits.push({kind:'trekking',slug,name,entityUrl:'/trekking/'+slug+'/',sourceUrl:url,author:provider,licence:licence||'Condizioni della risorsa originale; fonte dei dati',sourceId:id,sourceUpdatedAt:null});
+    };
+    if(!trek.slug)continue;
+    addTrek(trek,trek.slug,trek.title,trek.source?.provider,trek.source?.url,trek.source?.license,'trekking:'+trek.slug);
+    for(const stage of [...(trek.documentedStages||[]),...(trek.documentedVariants||[])]){
+      if(!stage.slug)continue;
+      addTrek(stage,trek.slug+'/'+stage.slug,stage.title,stage.sourceProvider||trek.source?.provider,stage.sourceUrl,stage.license||trek.source?.license,'trekking:'+trek.slug+':'+stage.slug);
+    }
+  }
   for(const r of routes) {
     if(!r?.slug)continue;
+    if(/^https:\/\/memo\.anpi\.it\//.test(r.sourceUrl||''))textCredits.push({kind:'route',slug:r.slug,name:r.name,entityUrl:'/route/'+encodeURIComponent(r.slug)+'/',sourceUrl:r.sourceUrl,author:'MEMO – ANPI',licence:'CC BY 4.0',licenceUrl:'https://creativecommons.org/licenses/by/4.0/',adaptation:'Dati e geometria adattati da Cima Becco',sourceId:r.slug,sourceUpdatedAt:null});
     for(const photo of r.photos||[])
       add('route',r.slug,r.name,photo.sourceUrl,photo.author||'Archivio della fonte',
           photo.license,photo.url);

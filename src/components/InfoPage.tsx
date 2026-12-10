@@ -1,3 +1,4 @@
+import {CREDIT_GROUPS} from '../lib/editorialCreditCleanup.mjs';
 import caiTrailRelease from '../../data/osm2cai/public-release-v1.json';
 import { StatisticsPreferencesButton } from './StatisticsConsent';
 import { useEffect, useMemo, useState } from 'react';
@@ -30,6 +31,8 @@ type CentralCredits = {
 function PhotoCredits() {
   const [data,setData]=useState<CentralCredits|null>(null);
   const [query,setQuery]=useState('');
+  const [group,setGroup]=useState(()=>{const v=new URLSearchParams(window.location.search).get('tipo')||'';return Object.hasOwn(CREDIT_GROUPS,v)?v:'';});
+  const inGroup=(kind:string)=>!group||CREDIT_GROUPS[group]?.kinds.includes(kind);
   const [visible,setVisible]=useState(36);
   useEffect(()=>{
     let active=true;
@@ -40,16 +43,17 @@ function PhotoCredits() {
   },[]);
   const matches=useMemo(()=>{
     const value=query.trim().toLocaleLowerCase('it');
-    return (data?.photoCredits||[]).filter(p=>!value||
-      [p.name,p.author,p.licence,p.kind].some(f=>f.toLocaleLowerCase('it').includes(value)));
-  },[data,query]);
-  const texts=(data?.textCredits||[]).filter(t=>!query.trim()||
-    [t.name,t.author,t.licence,t.sourceId].some(v=>v.toLocaleLowerCase('it').includes(query.trim().toLocaleLowerCase('it'))));
+    return (data?.photoCredits||[]).filter(p=>(!group||CREDIT_GROUPS[group]?.kinds.includes(p.kind))&&(!value||
+      [p.name,p.author,p.licence,p.kind].some(f=>f.toLocaleLowerCase('it').includes(value))));
+  },[data,query,group]);
+  const texts=(data?.textCredits||[]).filter(t=>inGroup(t.kind)&&(!query.trim()||
+    [t.name,t.author,t.licence,t.sourceId].some(v=>v.toLocaleLowerCase('it').includes(query.trim().toLocaleLowerCase('it')))));
   return <section aria-labelledby="cb-credits-photos-title">
-    <h2 id="cb-credits-photos-title">Attribuzioni fotografiche</h2>
+    <h2 id="cb-credits-photos-title">Registro delle attribuzioni</h2>
     <p>Autore, licenza e pagina originale rimangono associati a ogni immagine. Qui sono raccolte le attribuzioni delle immagini effettivamente pubblicate, non nelle schede individuali.</p>
     {data ? <>
       <p><strong>{data.counts.total.toLocaleString('it-IT')}</strong> attribuzioni registrate · {data.generatedAt}</p>
+      <label htmlFor="cb-credits-type">Tipologia di contenuti</label><select id="cb-credits-type" value={group} onChange={event=>{setGroup(event.target.value);setVisible(36);}}><option value="">Tutte le tipologie</option>{Object.entries(CREDIT_GROUPS).map(([id,v])=><option key={id} value={id}>{v.label}</option>)}</select>
       <label htmlFor="cb-credits-search">Cerca per luogo, autore o licenza</label>
       <input id="cb-credits-search" type="search" value={query}
         onChange={event=>{setQuery(event.target.value);setVisible(36);}}
