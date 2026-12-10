@@ -61,7 +61,7 @@ export function renderReviewedVieFerrateSeo({release,knownSlugs,page,escape,crum
         '<h2>Avvicinamento</h2><p>'+escape(x.editorial.approach)+'</p>'+
         '<h2>Discesa e rientro</h2><p>'+escape(x.editorial.return)+'</p>'+
         (planning?'<h2>Preparazione</h2><p>'+escape(planning)+'</p>':'')+
-        '<p><a href="'+escape(src)+'">Relazione originale VieFerrate.it</a> · <a href="'+site+'/fonti-e-crediti/">Fonti e licenze</a></p></article>',
+        '</article>',
     });
   }
   return {count:seen.size};
