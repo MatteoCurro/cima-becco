@@ -85,13 +85,13 @@ create function cima_atlas_v2_private.seal_c2c_import_batch(p_batch uuid,p_expec
 returns jsonb language plpgsql set search_path='' as $$
 declare b record;n integer;v_counts jsonb;
 begin
- if p_expected not between 1 and 5000 then raise exception 'invalid batch size';end if;
+ if p_expected is null or p_expected not between 1 and 5000 then raise exception 'invalid batch size';end if;
  select * into b from cima_atlas_v2_private.import_batches where import_batch_id=p_batch for update;
  if not found or b.provider<>'camptocamp' or b.state='undone' then raise exception 'invalid batch';end if;
  select count(*) into n from cima_atlas_v2_private.import_batch_items where import_batch_id=p_batch;
  if n<>p_expected then raise exception 'incomplete batch: % of %',n,p_expected;end if;
  if b.state='open' then update cima_atlas_v2_private.import_batches set state='sealed',sealed_at=clock_timestamp() where import_batch_id=p_batch;end if;
- select jsonb_object_agg(decision,n) into v_counts from (select decision,count(*) n from cima_atlas_v2_private.import_batch_items where import_batch_id=p_batch group by decision) q;
+ select jsonb_object_agg(q.decision,q.n) into v_counts from (select decision,count(*) n from cima_atlas_v2_private.import_batch_items where import_batch_id=p_batch group by decision) q;
  return jsonb_build_object('batch',p_batch,'count',n,'state','sealed','decisions',v_counts);
 end $$;
 revoke all on function cima_atlas_v2_private.begin_c2c_import_batch(text,text,text),cima_atlas_v2_private.ingest_c2c_source(uuid,jsonb),cima_atlas_v2_private.seal_c2c_import_batch(uuid,integer) from public,anon,authenticated;
