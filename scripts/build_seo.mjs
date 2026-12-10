@@ -341,7 +341,14 @@ const climbingTopos=existsSync(climbingTopoPath)?readJson(climbingTopoPath):null
 if(climbingTopos && (climbingTopos.schema!=='cimabecco.climbing-photo-topos-approved.v1'||
    climbingTopos.qualityGate!=='G1'||climbingTopos.seoIndexable!==false))
   throw Error('Unapproved climbing topo manifest found in public data');
-const centralCredits = makeCentralCredits(alpinePlaces, routes, legacyPeakCredits, TODAY,municipalities,people,summits,naturalPasses,naturalLakes,lakePointsG1,caiOrganizations,climbingTopos);
+const ferrataCreditDataset=(name,channel)=>{const p=join(DATA,'atlas',name);if(!existsSync(p))return [];const d=readJson(p);return d.isPublished===true&&Array.isArray(d.entities)&&(!channel||d.releaseChannel===channel)?d.entities:[];};
+const approvedSourceCredits=readJson(join(ROOT,'data/editorial/approved-source-credits-v1.json'));
+if(approvedSourceCredits.schema!=='cimabecco.approved-source-credits.v1'||!Array.isArray(approvedSourceCredits.entries))throw Error('Invalid approved source credits');
+const centralCredits = makeCentralCredits(alpinePlaces, routes, legacyPeakCredits, TODAY,municipalities,people,summits,naturalPasses,naturalLakes,lakePointsG1,caiOrganizations,climbingTopos,{
+  official:ferrataCreditDataset('ferrata-dossiers-v1.json'),
+  reviewed:ferrataCreditDataset('ferrata-vieferrate-reviewed-v1.json','FERRATA_VIEFERRATE_REVIEWED_G2_V1'),
+  approved:approvedSourceCredits.entries,
+});
 mkdirSync(join(DIST,'data','atlas'),{recursive:true});
 writeFileSync(join(DIST,'data','atlas','credits-v1.json'),JSON.stringify(centralCredits));
 // Lightweight, public catalogue observability; regenerate on every deploy from
@@ -1947,7 +1954,7 @@ page({
     name:'Fonti e crediti · Cima Becco',url:SITE+'/fonti-e-crediti/'},
   body:`${crumbs([['Fonti e crediti']])}
     <h1>Fonti e crediti</h1>
-    <p class="cima-seo-lead">L’atlante conserva autore, licenza e fonte per ogni fatto o media documentato. Consulta qui le attribuzioni dei dati ISTAT, DAIT, CAI, OSM, Wikipedia, Commons, GeoNames e SAT.</p>
+    <p class="cima-seo-lead">L’atlante conserva autore, licenza e fonte per ogni fatto o media documentato. Consulta qui le attribuzioni dei dati ISTAT, DAIT, CAI, OSM, Wikipedia, Commons, GeoNames, SAT, Camptocamp e VieFerrate.it.</p>
     ${caiPublic?'<p>Repertorio Sentieri: <a href="https://infomont.cai.it/">© Club Alpino Italiano / INFOMONT</a> e <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>, <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>. <a href="'+SITE+'/data/cai-trail-scope-v1.json">Elenco delle identità confrontate</a>.</p>':''}
     ${externalExcursionCount?'<p>Escursioni da fonti aperte: <a href="https://memo.anpi.it/documentazione/opendata/">MEMO – ANPI</a> e <a href="https://www.geoportale.piemonte.it/geonetwork/geonetwork/api/records/r_piemon:5202db04-0c5f-4417-b9af-de3949066860">Regione Piemonte · RPE</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Dati e geometrie adattati da Cima Becco.</p>':''}
     <h2>Fotografie, testi e archivio</h2>
