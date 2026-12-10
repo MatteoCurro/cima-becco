@@ -9,10 +9,10 @@ import type {EditorContentV1} from '../lib/editorContent';
  * Only the published projection is read, and only on a registered dossier. */
 export function CanonicalPublishedNote(){
  const path=currentGenericDossierPath();
- const {data:published}=useAtlasEditorialPublished();
+ const {category,data:published}=useAtlasEditorialPublished();
  const [snapshot,setSnapshot]=useState<{path:string;description:string;document?:EditorContentV1}>();
  useEffect(()=>{
-   if(!path||!SUPABASE_CONFIGURED)return;
+   if(!path||category==='ferrata'||!SUPABASE_CONFIGURED)return;
    const c=new AbortController(),timeout=setTimeout(()=>c.abort(),2800);
    void (async()=>{
     try{
@@ -27,7 +27,7 @@ export function CanonicalPublishedNote(){
     finally{clearTimeout(timeout);}
    })();
    return()=>{clearTimeout(timeout);c.abort();};
- },[path]);
- if(!path||snapshot?.path!==path||published?.description?.trim())return null;
+ },[path,category]);
+ if(category==='ferrata'||!path||snapshot?.path!==path||published?.description?.trim())return null;
  return <section className="cbv1-dossier__section" aria-label="Nota redazionale"><h2>Nota redazionale</h2>{snapshot.document?<div className="cb-news-rich-body"><EditorContentView value={snapshot.document}/></div>:<p>{snapshot.description}</p>}</section>;
 }
