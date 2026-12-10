@@ -17,3 +17,8 @@
 
 ## Evidenze
 Il nuovo SQL è stato provato su Supabase in transazione annullata: riconosce il pilota, crea bozza sintetica con archivio verificato, registra 5 inserimenti, retry identico, link candidato nuova versione, rifiuto overwrite, anteprima undo, rifiuto relazione successiva, rimozione selettiva e conservazione fonte/audit. DDL e fixture annullati, nessun nuovo dato persistito. Test versionato in docs/sql/tests/atlas_v2_import_batches_rollback.sql. Il writer è ancora limitato agli itinerari verificati e collegamento esatto di fonti: non un importatore completo né schema già applicato.
+
+## Sci alpinismo — vincolo del titolare
+- Famiglia canonica autonoma `ski_tour`, distinta da itinerari escursionistici, ferrate, falesie e vie alpinistiche. `skitouring` identifica la famiglia anche con hiking; combinazioni tecniche con alpinismo/arrampicata/ferrata restano in revisione, ciaspola non è sci alpinismo. Non duplicare automaticamente lo stesso documento sorgente.
+- Campi dedicati: salita, discesa, avvicinamento, attrezzatura, difficoltà sciistica ed esposizione nella scala originale, orientamento, dislivello e quote se documentati. Conservare traccia reale e distinzione salita/discesa quando disponibile, senza inventare GPX o condizioni nivologiche. Senza traccia valida: archivio/dossier privato, non itinerario navigabile.
+- Collegare cima solo se destinazione verificata e riconciliata; paesi vicini calcolati in seguito. Stessi vincoli di italiano, licenze, deduplica e batch/undo. Classificatore v2 e migrazione candidata aggiornati; test SQL transazionale sci alpinismo superato e annullato. Adapter CMS e writer massivo ancora da completare.
