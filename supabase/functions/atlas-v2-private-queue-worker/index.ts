@@ -6,6 +6,9 @@ import postgres from 'npm:postgres@3.4.5';
 import {createClient} from 'npm:@supabase/supabase-js@2.49.4';
 const repo='MatteoCurro/cima-becco',repoId='1474210281',branch='refs/heads/feat/atlas-v2-coverage-history';
 const pin='__PINNED_COMMIT__',expiry=Date.parse('2026-12-09T15:30:00Z');
+const immutableSubject='repo:MatteoCurro@2512798/cima-becco@1474210281';
+const legacySubject='repo:'+repo;
+const validSubject=(p:any,context:string)=>[legacySubject+':'+context,immutableSubject+':'+context].includes(String(p.sub));
 const issuer='https://token.actions.githubusercontent.com',audience='cimabecco-atlas-private-queue-v1';
 const workflow=repo+'/.github/workflows/atlas-v2-private-queue-worker.yml@';
 const deployWorkflow=repo+'/.github/workflows/deploy.yml@';
@@ -23,7 +26,7 @@ async function authorize(req:Request){
   const {payload:p}=await jwtVerify(h.slice(7),jwks,{issuer,audience,algorithms:['RS256'],requiredClaims:['exp','iat','sub','repository_id','ref','sha','workflow_ref','workflow_sha','event_name']});
   if(p.repository!==repo||p.repository_id!==repoId||p.workflow_sha!==p.sha||![workflow+p.ref,deployWorkflow+p.ref].includes(String(p.workflow_ref)))return null;
   if(p.workflow_ref===workflow+p.ref&&p.ref===branch&&p.sha===pin&&/^[a-f0-9]{40}$/.test(pin)&&p.event_name==='push'&&Date.now()<expiry)return 'acceptance';
-  if(p.ref==='refs/heads/main'&&((p.workflow_ref===workflow+p.ref&&p.event_name==='workflow_dispatch')||(p.workflow_ref===deployWorkflow+p.ref&&['push','schedule','workflow_dispatch'].includes(String(p.event_name))))&&['repo:'+repo+':ref:refs/heads/main','repo:'+repo+':environment:github-pages'].includes(String(p.sub)))return 'main';
+  if(p.ref==='refs/heads/main'&&((p.workflow_ref===workflow+p.ref&&p.event_name==='workflow_dispatch')||(p.workflow_ref===deployWorkflow+p.ref&&['push','schedule','workflow_dispatch'].includes(String(p.event_name))))&&(validSubject(p,'ref:refs/heads/main')||validSubject(p,'environment:github-pages')))return 'main';
   return null;
  }catch{return null;}
 }
@@ -59,7 +62,7 @@ Deno.serve(async req=>{
   // No activation from the private worker workflow. Re-verify deploy workflow identity.
   const h=req.headers.get('authorization')??'';
   const {payload:p}=await jwtVerify(h.slice(7),jwks,{issuer,audience,algorithms:['RS256']});
-  if(p.workflow_ref!==deployWorkflow+'refs/heads/main'||p.sub!=='repo:'+repo+':environment:github-pages')return json({error:'deploy environment required'},403);
+  if(p.workflow_ref!==deployWorkflow+'refs/heads/main'||!validSubject(p,'environment:github-pages'))return json({error:'deploy environment required'},403);
   const {stage_id,sha256}=await req.json();
   if(!uuid.test(stage_id??'')||(sha256!==null&&!/^[a-f0-9]{64}$/.test(sha256??''))||!/^\d+$/.test(String(p.run_id??'')))return json({error:'invalid activation'},400);
   const [r]=await sql.unsafe("select cima_atlas_v2_private.activate_release($1::uuid,$2,$3) as result",[stage_id,sha256,String(p.run_id)]);
