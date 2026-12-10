@@ -129,7 +129,11 @@ Deno.serve(async req=>{
     if(addition!==Boolean(q.new_identity))throw Error('new identity mismatch');
     let draftPath=null;
     if(addition){
-     if(!['climbing_crag','climbing_sector','climbing_route'].includes(row.kind)||typeof q.public_path!=='string'||!q.public_path.endsWith('/scheda-'+row.entity_id+'/')&&q.public_path!=='/falesie/scheda-'+row.entity_id+'/')throw Error('unapproved public path');
+     const summitId=row.kind==='summit'&&/^c2c:waypoint:[1-9][0-9]*$/.test(row.atlas_id)?row.atlas_id.split(':').at(-1):null;
+     if(summitId){
+      if(q.public_path!=='/cime/c2c-'+summitId+'/')throw Error('unapproved summit path');
+      const [proof]=await tx.unsafe("select exists(select 1 from cima_atlas_v2_private.import_batch_items i join cima_atlas_v2_private.import_batches b using(import_batch_id) join cima_atlas_v2_private.entity_data d on d.entity_id=i.canonical_entity_id join cima_atlas_v2_private.source_documents s on s.source_id=d.origin_source_id where i.canonical_entity_id=$1::uuid and i.decision='create_draft' and b.state='sealed' and b.mapping_version='summit-full-catalog-crosswalk-v1' and d.origin='external' and s.provider='camptocamp' and s.document_kind='waypoint' and s.external_id=$2 and s.territorial_scope='italy_reference_point' and s.rights->>'id'='CC-BY-SA-3.0') as verified",[row.entity_id,summitId]);if(!proof.verified)throw Error('summit provenance missing');
+     }else if(!['climbing_crag','climbing_sector','climbing_route'].includes(row.kind)||typeof q.public_path!=='string'||!q.public_path.endsWith('/scheda-'+row.entity_id+'/')&&q.public_path!=='/falesie/scheda-'+row.entity_id+'/')throw Error('unapproved public path');
      const [previous]=await tx.unsafe("select draft_path from cima_atlas_v2_private.release_members where entity_id=$1 and public_path is not null limit 1",[row.entity_id]);
      draftPath=previous?.draft_path??row.path;
     }
