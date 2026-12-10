@@ -1,7 +1,7 @@
 {
   "start": 0,
   "size": 6000,
-  "family": "summit",
+  "family": "alpine_route",
   "send": true,
   "publicationAllowed": false
 }
