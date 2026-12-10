@@ -1,0 +1,53 @@
+name: Camptocamp canonical import preparation (read-only)
+on:
+  push:
+    branches: [feat/atlas-v2-c2c-import-batches-20261210]
+    paths:
+      - 'scripts/plan_c2c_canonical_import.py'
+      - '.github/workflows/atlas-v2-c2c-import-plan.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: atlas-v2-c2c-import-plan
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install 'pyproj==3.7.2' 'shapely==2.1.2'
+      - run: |
+          python scripts/plan_c2c_canonical_import.py --self-test
+          python scripts/crosswalk_c2c_trails.py --self-test
+      - uses: actions/download-artifact@v4
+        with:
+          name: cimabecco-c2c-raw-archive-g0
+          run-id: 48242891291
+          github-token: ${{ github.token }}
+          path: build/c2c-final-source
+      - name: Verify and classify final archive, language and technical families
+        run: |
+          set -euo pipefail
+          test -f build/c2c-final-source/archive.sqlite
+          python scripts/plan_c2c_canonical_import.py --db build/c2c-final-source/archive.sqlite --out build/c2c-import-report/classification.json
+      - name: Recompute existing trail geometry crosswalk on final archive
+        run: |
+          set -euo pipefail
+          python scripts/crosswalk_c2c_trails.py --db build/c2c-final-source/archive.sqlite --out build/c2c-crosswalk
+          cp build/c2c-crosswalk/crosswalk-report.json build/c2c-import-report/
+          cp build/c2c-crosswalk/geometry-report.json build/c2c-import-report/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c2c-canonical-import-aggregate
+          path: build/c2c-import-report/
+          if-no-files-found: warn
+          retention-days: 30
