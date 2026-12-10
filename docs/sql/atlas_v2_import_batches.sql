@@ -105,7 +105,7 @@ begin
   then raise exception 'imported target was removed; reopen CMS' using errcode='PT409';end if;
  end if;
  if tg_op='DELETE' then return old; else return new;end if;
-end $;
+end $$;
 revoke all on function cima_atlas_v2_private.block_import_editorial_write() from public,anon,authenticated;
 create trigger block_batch_import before insert or update or delete on cima_cms_private.entries for each row execute function cima_atlas_v2_private.block_import_editorial_write();
 create trigger block_batch_import before insert or update or delete on cima_cms_private.revisions for each row execute function cima_atlas_v2_private.block_import_editorial_write();
