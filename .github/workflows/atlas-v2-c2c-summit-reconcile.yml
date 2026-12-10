@@ -1,0 +1,42 @@
+name: Camptocamp summit canonical reconciliation (private drafts)
+on:
+  push:
+    branches: [feat/atlas-v2-c2c-summit-crosswalk-20261210]
+    paths: ['scripts/apply_c2c_summit_crosswalk.py','.github/workflows/atlas-v2-c2c-summit-reconcile.yml','supabase/functions/atlas-v2-c2c-summit-reconcile/index.ts']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: atlas-v2-c2c-summit-reconcile
+  cancel-in-progress: false
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: read
+      actions: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.2.12
+      - run: deno check --node-modules-dir=none supabase/functions/atlas-v2-c2c-summit-reconcile/index.ts
+      - uses: actions/download-artifact@v4
+        with:
+          name: c2c-summit-crosswalk
+          run-id: 48593423765
+          github-token: ${{ github.token }}
+          path: build/c2c-crosswalk
+      - run: python -u scripts/apply_c2c_summit_crosswalk.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c2c-summit-reconciliation
+          path: build/c2c-summit-reconciliation/report.json
+          retention-days: 30
+          if-no-files-found: warn
