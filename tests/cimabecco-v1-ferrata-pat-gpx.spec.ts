@@ -14,7 +14,7 @@ for (const entry of atlas.entries) {
     expect(dossier?.status()).toBe(200);
     const section = page.getByRole('region', { name: 'Allineamento cartografico e GPX' });
     const reviewed = entry.channel === 'reviewed-vieferrate';
-    const map = page.getByRole('region', { name: /Traccia cartografica · / });
+    const map = page.locator('section.cb-location-side-map').and(page.getByRole('region', { name: /Traccia cartografica · / }));
     await expect(map).toBeVisible({ timeout: 30_000 });
     await expect(section).toBeVisible();
     await expect(section).toContainText('non una registrazione GPS');
