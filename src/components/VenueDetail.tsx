@@ -808,7 +808,7 @@ function VenueDetailInner({
     ].filter(unique);
   }, [venue, communityPhotos, commons]);
 
-  const isVerifiedSummit = venue.type === 'hill' && venue.sourceIds?.wikidataVerifiedBy === 'P1566+P625';
+  const isVerifiedSummit = venue.type === 'hill' && (venue.sourceIds?.wikidataVerifiedBy === 'P1566+P625' || Boolean(venue.sourceIds?.camptocamp));
   const documentedSummitText = isVerifiedSummit ? venue.textSources?.find(t => t.sourceId?.startsWith('wikipedia:it:'))?.text : undefined;
   const about = isSummit
     ? documentedSummitText ?? venue.shortSummary ?? aboutFallback(venue,typeLabel,area,heightText,routes.length)
