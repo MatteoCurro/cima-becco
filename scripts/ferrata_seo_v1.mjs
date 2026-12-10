@@ -1,5 +1,5 @@
 /** SSR-static G2 ferrata dossiers; the React page hydrates through the SAME SPA shell. */
-export function renderFerrataSeo({release,page,escape,crumbs,breadcrumbLd,site}) {
+export function renderFerrataSeo({release,page,escape,crumbs,breadcrumbLd,site,descriptionFor=(_kind,_id,fallback)=>fallback}) {
   const list=release?.entities;
   if(!release || release.schemaVersion!=='1.0' ||
       release.releaseChannel!=='FERRATA_OFFICIAL_SOURCE_G2_DOSSIERS_V1' ||
@@ -107,7 +107,7 @@ export function renderFerrataSeo({release,page,escape,crumbs,breadcrumbLd,site})
           '<div class="cima-seo-eyebrow">VIA FERRATA · DOSSIER INFORMATIVO G2 · '+escape(e.locationLabel)+'</div>'+
           '<h1>'+escape(e.name)+'</h1>'+
           '<p class="cima-seo-lead">'+escape(e.shortSummary)+'</p>'+
-          '<p>'+escape(e.description)+'</p>'+
+          descriptionFor('ferrata',e.id,e.description).split(/\n\s*\n/).map(t=>'<p>'+escape(t)+'</p>').join('')+
           '<div class="cima-seo-tags"><span>GRADO '+escape(grade(e))+'</span><span>'+escape(e.technicalDifficulty.originalScale)+'</span></div>'+
           '<dl class="cima-seo-details">'+[
             ['Difficoltà ferrata · grado originale',grade(e)+' · '+e.technicalDifficulty.sourceLabel],
