@@ -10,12 +10,15 @@ export function isC2cSummitRequest(q){
 export function insertC2cSummits(catalog,requests){
  const output=structuredClone(catalog),old=output.c2cEntities??[],seen=new Set((output.entities??[]).map(e=>e.id)),paths=new Set((output.entities??[]).map(e=>e.slug));
  if(old.length)throw Error('Unexpected nonempty C2C baseline');
- const inserted=[],rows=[],allocated=new Map();
+ const inserted=[],rows=[],allocated=new Map(),history=new Map();
+ for(const q of requests)for(const r of q.historical_summit_paths??[]){if(!speakingPath(r.path)||typeof r.entity_id!=='string')throw Error('Invalid historical summit reservation');const slug=r.path.split('/')[2];if(history.has(slug)&&history.get(slug)!==r.entity_id)throw Error('Historical summit permalink collision');history.set(slug,r.entity_id);}
+ for(const slug of history.keys())paths.add(slug);
  // Reserve already-public URLs first; subsequent imports and edits never rename them.
  for(const q of requests){
   if(!isC2cSummitRequest(q)||seen.has(q.atlas_id))throw Error('Invalid or duplicate C2C summit identity');
   seen.add(q.atlas_id);
-  if(q.path!==draftPath(q)){const slug=q.path.split('/')[2];if(paths.has(slug))throw Error('Public summit permalink collision');paths.add(slug);allocated.set(q.request_id,slug);}
+  const fixed=q.historical_public_path??(q.path!==draftPath(q)?q.path:null);
+  if(fixed){if(!speakingPath(fixed)||q.path!==draftPath(q)&&q.path!==fixed)throw Error('Historical summit permalink mismatch');const slug=fixed.split('/')[2];if(paths.has(slug)&&history.get(slug)!==q.entity_id)throw Error('Public summit permalink collision');paths.add(slug);history.set(slug,q.entity_id);allocated.set(q.request_id,slug);}
  }
  // Deterministic collision handling uses geography, not a provider ID.
  const pending=requests.filter(q=>!allocated.has(q.request_id)).sort((a,b)=>summitSlugBase(a.payload.name).localeCompare(summitSlugBase(b.payload.name),'en')||a.payload.lat-b.payload.lat||a.payload.lon-b.payload.lon||a.payload.facts.elevation-b.payload.facts.elevation);
