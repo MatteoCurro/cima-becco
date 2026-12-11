@@ -47,7 +47,10 @@ Deno.serve(async req=>{
  if(action==='release-state'&&mode==='main'){
   const [h]=await sql.unsafe("select active_sha,staged_sha,stage_id,stage_kind from cima_atlas_v2_private.release_head where singleton");
   const [q]=await sql.unsafe("select count(*)::int as pending from cima_atlas_v2_private.publication_queue where state='ready_for_shadow'");
-  return json({...h,pending:q.pending});
+  const rollback_removed=h.stage_id&&h.stage_kind==='rollback'?await sql.unsafe(
+   "select m.public_path as path,e.kind,e.atlas_id as id from cima_atlas_v2_private.release_members m join public.cima_atlas_entities e using(entity_id) where m.export_sha256=$1 and m.public_path is not null and not exists(select 1 from cima_atlas_v2_private.release_members n where n.export_sha256=$2 and n.entity_id=m.entity_id and n.public_path is not null) order by m.public_path",
+   [h.active_sha,h.staged_sha]):[];
+  return json({...h,pending:q.pending,rollback_removed});
  }
  if(action==='release-pack'&&mode==='main'){
   const [h]=await sql.unsafe("select active_sha,staged_sha,stage_id from cima_atlas_v2_private.release_head where singleton");
