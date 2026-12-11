@@ -133,7 +133,7 @@ Deno.serve(async req=>{
     const addition=row.publication_state==='draft';
     if(addition!==Boolean(q.new_identity))throw Error('new identity mismatch');
     return addition;
-   }).map((q:any)=>({entity_id:q.entity_id,kind:byId.get(q.request_id).kind,atlas_id:byId.get(q.request_id).atlas_id,public_path:q.public_path??null}));
+   }).map((q:any)=>{const row:any=byId.get(q.request_id);return {entity_id:q.entity_id,kind:row.kind,atlas_id:row.atlas_id,public_path:q.public_path??null};});
    const summitAdditions=additions.filter((a:any)=>a.kind==='summit'&&/^c2c:waypoint:[1-9][0-9]*$/.test(a.atlas_id));
    const proofRows=summitAdditions.length?await tx.unsafe(
     "with requested as (select * from jsonb_to_recordset($1::jsonb) as a(entity_id uuid,atlas_id text,public_path text)) select distinct on (a.entity_id) a.entity_id,d.payload from requested a join cima_atlas_v2_private.import_batch_items i on i.canonical_entity_id=a.entity_id join cima_atlas_v2_private.import_batches b using(import_batch_id) join cima_atlas_v2_private.entity_data d on d.entity_id=a.entity_id join cima_atlas_v2_private.source_documents s on s.source_id=d.origin_source_id where i.decision='create_draft' and b.state='sealed' and b.mapping_version='summit-full-catalog-crosswalk-v1' and d.origin='external' and s.provider='camptocamp' and s.document_kind='waypoint' and s.external_id=split_part(a.atlas_id,':',3) and s.territorial_scope='italy_reference_point' and s.rights->>'id'='CC-BY-SA-3.0' order by a.entity_id,i.item_id",
