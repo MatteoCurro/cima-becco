@@ -1,0 +1,15 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {releasePlan,checkCatalogRelease} from './atlas_v2_release_lanes.mjs';
+const state={active_sha:'a',stage_id:null,pending:50};
+test('data push preserves active CMS without consuming pending requests',()=>assert.deepEqual(releasePlan(state,'data'),{lane:'data',mode:'reuse',build:true}));
+test('CMS trigger consumes only pending approved requests',()=>{assert.equal(releasePlan(state,'cms').mode,'generate');assert.equal(releasePlan({...state,pending:0},'cms').build,false)});
+test('staged recovery wins both lanes',()=>{for(const lane of ['data','cms'])assert.deepEqual(releasePlan({...state,stage_id:'stage'},lane),{lane:'recovery',mode:'reuse',build:true})});
+const row=(path,kind,id)=>({path,identity:{kind,id},archive:false});
+const old=row('/cime/a/','summit','old'),route=row('/route/osm-hiking-16251340/','trail','osm-hiking-16251340'),newPeak=row('/cime/b/','summit','c2c:waypoint:1');
+const catalog=(...rows)=>({version:1,rows});
+const pack={plan:{requests:[{new_identity:true,kind:'summit',atlas_id:'c2c:waypoint:1',public_path:newPeak.path}]}};
+test('OSM addition travels in data lane, not CMS lane',()=>{assert.equal(checkCatalogRelease(catalog(old),catalog(old,route),null,'data').upstreamAdditions,1);assert.throws(()=>checkCatalogRelease(catalog(old),catalog(old,route),null,'cms'),/Unapproved CMS path/)});
+test('after source release CMS independently adds approved peak',()=>assert.equal(checkCatalogRelease(catalog(old,route),catalog(old,route,newPeak),pack,'cms').editorialAdditions,1));
+test('data release must preserve active approved identity',()=>{assert.throws(()=>checkCatalogRelease(catalog(old,newPeak),catalog(old,route),pack,'data'),/Approved identity missing/);assert.throws(()=>checkCatalogRelease(catalog(old),catalog(route),null,'data'),/Existing catalog path missing/);assert.throws(()=>checkCatalogRelease(catalog(old),catalog({...old,identity:{kind:'summit',id:'changed'}}),null,'data'),/Existing identity changed/)});
+test('duplicate paths and unknown lane fail closed',()=>{assert.throws(()=>checkCatalogRelease(catalog(old),catalog(old,old),null,'cms'),/Duplicate/);assert.throws(()=>releasePlan(state,'other'),/Unknown/)});
