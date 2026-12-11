@@ -27,8 +27,10 @@ export function checkCatalogRelease(live,candidate,pack,lane,rollbackRemoved=[])
  assert(Array.isArray(rollbackRemoved)&&(!rollbackRemoved.length||lane==='rollback'),'Unexpected rollback allowlist');
  for(const r of rollbackRemoved){
   assert(typeof r.path==='string'&&typeof r.kind==='string'&&typeof r.id==='string'&&!removals.has(r.path),'Invalid rollback identity');
-  removals.set(r.path,r);
+  assert(!byPath.has(r.path),'Authorized rollback identity still present: '+r.path);
+  if(liveByPath.has(r.path))removals.set(r.path,r);
  }
+ const removedNow=removals.size;
  for(const row of live.rows){
   const next=byPath.get(row.path);
   if(!next&&lane==='rollback'){
@@ -40,7 +42,7 @@ export function checkCatalogRelease(live,candidate,pack,lane,rollbackRemoved=[])
   assert(next.archive===row.archive,'Archive status changed: '+row.path);
   assert(isDeepStrictEqual(next.identity,row.identity),'Existing identity changed: '+row.path);
  }
- assert(removals.size===0,'Authorized rollback identity still present or absent from live catalog');
+ assert(removals.size===0,'Incomplete rollback validation');
  let upstream=0,editorial=0;
  for(const row of candidate.rows){
   if(liveByPath.has(row.path))continue;
@@ -48,5 +50,5 @@ export function checkCatalogRelease(live,candidate,pack,lane,rollbackRemoved=[])
   else if(lane==='data')upstream++;
   else throw Error('Unapproved CMS path: '+row.path);
  }
- return {lane,existingPathsPreserved:live.rows.length-rollbackRemoved.length,rollbackRemovals:rollbackRemoved.length,candidatePaths:candidate.rows.length,upstreamAdditions:upstream,editorialAdditions:editorial};
+ return {lane,existingPathsPreserved:live.rows.length-removedNow,rollbackRemovals:removedNow,candidatePaths:candidate.rows.length,upstreamAdditions:upstream,editorialAdditions:editorial};
 }
