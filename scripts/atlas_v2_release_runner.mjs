@@ -36,7 +36,10 @@ if(action==='plan'){
   if(sha(packed)!==target||r.headers.get('X-Atlas-Release-Sha256')!==target)throw Error('Invalid release archive');
   fs.writeFileSync(file,gunzipSync(packed),{flag:'wx',mode:0o600});
  }
- fs.writeFileSync(join(root,'stage.json'),JSON.stringify({stage_id:s.stage_id,sha256:target}),{flag:'wx',mode:0o600});
+ const actualLane=s.stage_id?(s.stage_kind==='rollback'?'rollback':'recovery'):'data';
+ if(process.env.EXPECTED_RELEASE_LANE&&actualLane!==process.env.EXPECTED_RELEASE_LANE)throw Error('Release stage changed; replan before deployment');
+ if(actualLane==='rollback'&&!Array.isArray(s.rollback_removed))throw Error('Missing attested rollback membership');
+ fs.writeFileSync(join(root,'stage.json'),JSON.stringify({stage_id:s.stage_id,sha256:target,stage_kind:s.stage_kind,rollback_removed:actualLane==='rollback'?s.rollback_removed:[]}),{flag:'wx',mode:0o600});
 }else if(action==='photos'){
  if(fs.existsSync(file)){
   const pack=JSON.parse(fs.readFileSync(file,'utf8')),stage=fs.existsSync(join(root,'stage.json'))?JSON.parse(fs.readFileSync(join(root,'stage.json'),'utf8')):null;
