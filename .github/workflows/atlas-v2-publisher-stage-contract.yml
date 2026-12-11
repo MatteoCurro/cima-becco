@@ -1,0 +1,25 @@
+name: Atlas V2 publisher stage performance contract
+on:
+  pull_request:
+    paths:
+      - 'supabase/functions/atlas-v2-private-queue-worker/**'
+      - '.github/workflows/atlas-v2-publisher-stage-contract.yml'
+  push:
+    branches: [main, fix/atlas-publisher-set-based-stage-20261211]
+    paths:
+      - 'supabase/functions/atlas-v2-private-queue-worker/**'
+      - '.github/workflows/atlas-v2-publisher-stage-contract.yml'
+permissions:
+  contents: read
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.2.12
+      - run: deno check --node-modules-dir=none supabase/functions/atlas-v2-private-queue-worker/index.ts
+      - run: deno test --node-modules-dir=none supabase/functions/atlas-v2-private-queue-worker/stage_members_test.ts

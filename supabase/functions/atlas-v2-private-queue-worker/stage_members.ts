@@ -1,0 +1,48 @@
+/** Pure release membership validation; database access is limited to three set-based lookups.
+ * Transaction and locks are owned by the caller. No writes or public activation here.
+ */
+export async function buildStageMembers(tx:any,requests:any[],byId:Map<any,any>){
+   // Fetch proof and history for the entire candidate in fixed round trips.
+   // Preserve the exact identity, rights, slug, clash and historical-path gates.
+   const additions=requests.filter((q:any)=>{
+    const row:any=byId.get(q.request_id);
+    const addition=row.publication_state==='draft';
+    if(addition!==Boolean(q.new_identity))throw Error('new identity mismatch');
+    return addition;
+   }).map((q:any)=>{const row:any=byId.get(q.request_id);return {entity_id:q.entity_id,kind:row.kind,atlas_id:row.atlas_id,public_path:q.public_path??null};});
+   const summitAdditions=additions.filter((a:any)=>a.kind==='summit'&&/^c2c:waypoint:[1-9][0-9]*$/.test(a.atlas_id));
+   const proofRows=summitAdditions.length?await tx.unsafe(
+    "with requested as (select * from jsonb_to_recordset($1::jsonb) as a(entity_id uuid,atlas_id text,public_path text)) select distinct on (a.entity_id) a.entity_id,d.payload from requested a join cima_atlas_v2_private.import_batch_items i on i.canonical_entity_id=a.entity_id join cima_atlas_v2_private.import_batches b using(import_batch_id) join cima_atlas_v2_private.entity_data d on d.entity_id=a.entity_id join cima_atlas_v2_private.source_documents s on s.source_id=d.origin_source_id where i.decision='create_draft' and b.state='sealed' and b.mapping_version='summit-full-catalog-crosswalk-v1' and d.origin='external' and s.provider='camptocamp' and s.document_kind='waypoint' and s.external_id=split_part(a.atlas_id,':',3) and s.territorial_scope='italy_reference_point' and s.rights->>'id'='CC-BY-SA-3.0' order by a.entity_id,i.item_id",
+    [JSON.stringify(summitAdditions)]):[];
+   const historyRows=additions.length?await tx.unsafe(
+    "select distinct on (m.entity_id) m.entity_id,m.public_path,m.draft_path from cima_atlas_v2_private.release_members m where m.entity_id=any($1::uuid[]) and m.public_path is not null order by m.entity_id,m.export_sha256",
+    [additions.map((a:any)=>a.entity_id)]):[];
+   const clashes=summitAdditions.length?await tx.unsafe(
+    "with requested as (select * from jsonb_to_recordset($1::jsonb) as a(entity_id uuid,public_path text)) select a.entity_id from requested a where exists(select 1 from public.cima_atlas_entities e where e.path=a.public_path and e.entity_id<>a.entity_id) or exists(select 1 from cima_atlas_v2_private.release_members m where m.public_path=a.public_path and m.entity_id<>a.entity_id)",
+    [JSON.stringify(summitAdditions)]):[];
+   const proofByEntity=new Map(proofRows.map((r:any)=>[r.entity_id,r.payload]));
+   const historyByEntity=new Map(historyRows.map((r:any)=>[r.entity_id,r]));
+   const clashing=new Set(clashes.map((r:any)=>r.entity_id));
+   const members=[];
+   for(const q of requests){
+    const row:any=byId.get(q.request_id);const addition=row.publication_state==='draft';
+    let draftPath=null;
+    if(addition){
+     const previous:any=historyByEntity.get(row.entity_id);
+     const summitId=row.kind==='summit'&&/^c2c:waypoint:[1-9][0-9]*$/.test(row.atlas_id)?row.atlas_id.split(':').at(-1):null;
+     if(summitId){
+      if(typeof q.public_path!=='string'||!/^\/cime\/[a-z0-9]+(?:-[a-z0-9]+)*\/$/.test(q.public_path)||/^\/cime\/c2c-[1-9][0-9]*\/$/.test(q.public_path))throw Error('unapproved summit path');
+      const p:any=proofByEntity.get(row.entity_id);if(!p)throw Error('summit provenance missing');
+      const base=String(p.name??'').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,100).replace(/-+$/,'');
+      const collision=base+'-'+String(p.facts.elevation).replace(/\./g,'-')+'m-'+Math.round(p.lat*100000)+'-'+Math.round(p.lon*100000);
+      if(!base||!['/cime/'+base+'/','/cime/'+collision+'/'].includes(q.public_path))throw Error('invalid summit speaking permalink');
+      if(previous&&previous.public_path!==q.public_path)throw Error('summit permalink changed');
+      if(clashing.has(row.entity_id))throw Error('summit path already used');
+     }else if(!['climbing_crag','climbing_sector','climbing_route'].includes(row.kind)||typeof q.public_path!=='string'||!q.public_path.endsWith('/scheda-'+row.entity_id+'/')&&q.public_path!=='/falesie/scheda-'+row.entity_id+'/')throw Error('unapproved public path');
+     draftPath=previous?.draft_path??row.path;
+    }
+    members.push({request_id:q.request_id,entity_id:q.entity_id,public_path:addition?q.public_path:null,draft_path:draftPath});
+   }
+
+ return members;
+}
