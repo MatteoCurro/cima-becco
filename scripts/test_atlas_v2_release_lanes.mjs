@@ -13,3 +13,13 @@ test('OSM addition travels in data lane, not CMS lane',()=>{assert.equal(checkCa
 test('after source release CMS independently adds approved peak',()=>assert.equal(checkCatalogRelease(catalog(old,route),catalog(old,route,newPeak),pack,'cms').editorialAdditions,1));
 test('data release must preserve active approved identity',()=>{assert.throws(()=>checkCatalogRelease(catalog(old,newPeak),catalog(old,route),pack,'data'),/Approved identity missing/);assert.throws(()=>checkCatalogRelease(catalog(old),catalog(route),null,'data'),/Existing catalog path missing/);assert.throws(()=>checkCatalogRelease(catalog(old),catalog({...old,identity:{kind:'summit',id:'changed'}}),null,'data'),/Existing identity changed/)});
 test('duplicate paths and unknown lane fail closed',()=>{assert.throws(()=>checkCatalogRelease(catalog(old),catalog(old,old),null,'cms'),/Duplicate/);assert.throws(()=>releasePlan(state,'other'),/Unknown/)});
+
+test('rollback plan is distinguished from publish recovery',()=>assert.deepEqual(releasePlan({...state,stage_id:'stage',stage_kind:'rollback'},'cms'),{lane:'rollback',mode:'reuse',build:true}));
+test('rollback permits exactly the registered withdrawn identity',()=>{
+ const removed=[{path:newPeak.path,kind:'summit',id:'c2c:waypoint:1'}];
+ assert.equal(checkCatalogRelease(catalog(old,newPeak),catalog(old),null,'rollback',removed).rollbackRemovals,1);
+ assert.throws(()=>checkCatalogRelease(catalog(old,newPeak),catalog(old),null,'rollback',[]),/Unapproved rollback removal/);
+ assert.throws(()=>checkCatalogRelease(catalog(old,newPeak),catalog(old),null,'data',removed),/Unexpected rollback/);
+ assert.throws(()=>checkCatalogRelease(catalog(old,newPeak),catalog(old,newPeak),null,'rollback',removed),/Authorized rollback identity still present/);
+ assert.throws(()=>checkCatalogRelease(catalog(old,newPeak,route),catalog(old),null,'rollback',removed),/Unapproved rollback removal/);
+});
