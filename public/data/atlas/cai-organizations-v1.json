@@ -1,6 +1,6 @@
 {
   "schemaVersion": "cai-organizations-g1-g2-v1",
-  "generatedAt": "2026-12-10T23:13:23+00:00",
+  "generatedAt": "2026-12-11T23:49:28+00:00",
   "releaseChannel": "CAI_ORGANIZATIONS_G1_G2",
   "isPublished": true,
   "releaseAudit": {
@@ -17,7 +17,7 @@
     "nationalDirectoryIsNotFullyPublished": true,
     "sourceVerifiedFeedsIncluded": 28,
     "newOfficialFeedArticlesAdded": 5,
-    "officialFeedArticlesEverAdded": 17,
+    "officialFeedArticlesEverAdded": 22,
     "feedItemsRemainAnnouncementsNotCalendarEvents": true
   },
   "entities": [
@@ -2382,6 +2382,23 @@
         }
       ],
       "boardItems": [
+        {
+          "id": "board:org:cai:sezione:9212052:2879b0bbd63626d9855c3122",
+          "organizerOrganizationId": "org:cai:sezione:9212052",
+          "category": "news",
+          "title": "Il Cai e la Scuola Carlo Giorda: la montagna si impara, la passione si condivide – Da La Valsusa",
+          "sourceUrl": "https://www.caibardonecchia.it/il-cai-e-la-scuola-carlo-giorda-la-montagna-si-impara-la-passione-si-condivide-da-la-valsusa/?utm_source=rss&utm_medium=rss&utm_campaign=il-cai-e-la-scuola-carlo-giorda-la-montagna-si-impara-la-passione-si-condivide-da-la-valsusa",
+          "publishedAt": "2026-12-11T12:10:18+00:00",
+          "publishedOn": null,
+          "datePrecision": "datetime",
+          "startsAt": null,
+          "endsAt": null,
+          "checkedAt": "2026-12-11T23:46:28+00:00",
+          "status": "source_reported_unverified_current",
+          "shortSummary": null,
+          "heroMedia": null,
+          "sourceMethod": "official_feed_metadata"
+        },
         {
           "id": "board:org:cai:sezione:9212052:16997723cef3b4ad007fb3c8",
           "organizerOrganizationId": "org:cai:sezione:9212052",
@@ -13735,6 +13752,23 @@
       ],
       "boardItems": [
         {
+          "id": "board:org:cai:sezione:9220021:1f52ad1dbcc58c30525e258a",
+          "organizerOrganizationId": "org:cai:sezione:9220021",
+          "category": "news",
+          "title": "2° STAGE di ESCURSIONISMO in AMBIENTE INNEVATO – ISCRIZIONI APERTE !!!",
+          "sourceUrl": "https://www.caimestre.it/2-stage-di-escursionismo-in-ambiente-innevato-iscrizioni-aperte/",
+          "publishedAt": "2026-12-11T23:11:37+00:00",
+          "publishedOn": null,
+          "datePrecision": "datetime",
+          "startsAt": null,
+          "endsAt": null,
+          "checkedAt": "2026-12-11T23:47:06+00:00",
+          "status": "source_reported_unverified_current",
+          "shortSummary": null,
+          "heroMedia": null,
+          "sourceMethod": "official_feed_metadata"
+        },
+        {
           "id": "board:org:cai:sezione:9220021:163da35376332938a7367f96",
           "organizerOrganizationId": "org:cai:sezione:9220021",
           "category": "news",
@@ -20692,6 +20726,23 @@
       ],
       "boardItems": [
         {
+          "id": "board:org:cai:sezione:9226019:7aefd7f52b57cdf2c81fe227",
+          "organizerOrganizationId": "org:cai:sezione:9226019",
+          "category": "news",
+          "title": "24-27 GIUGNO: LA VALLE DI COGNE",
+          "sourceUrl": "https://www.caifivizzano.it/24-27-giugno-la-valle-di-cogne/",
+          "publishedAt": "2026-12-11T00:00:33+00:00",
+          "publishedOn": null,
+          "datePrecision": "datetime",
+          "startsAt": null,
+          "endsAt": null,
+          "checkedAt": "2026-12-11T23:46:32+00:00",
+          "status": "source_reported_unverified_current",
+          "shortSummary": null,
+          "heroMedia": null,
+          "sourceMethod": "official_feed_metadata"
+        },
+        {
           "id": "board:org:cai:sezione:9226019:8e5fa50242e08ba2e2c1b487",
           "organizerOrganizationId": "org:cai:sezione:9226019",
           "category": "news",
@@ -22726,6 +22777,40 @@
           "startsAt": null,
           "endsAt": null,
           "checkedAt": "2026-12-04T15:06:28+00:00",
+          "status": "source_reported_unverified_current",
+          "shortSummary": null,
+          "heroMedia": null,
+          "sourceMethod": "official_feed_metadata"
+        },
+        {
+          "id": "board:org:cai:sezione:9230003:ff3d6956032449b1cfceca3d",
+          "organizerOrganizationId": "org:cai:sezione:9230003",
+          "category": "news",
+          "title": "ASPETTANDO IL PRANZO SOCIALE………..",
+          "sourceUrl": "https://organizzazione.cai.it/sez-terni/2026/11/30378/",
+          "publishedAt": "2026-11-10T14:07:49+00:00",
+          "publishedOn": null,
+          "datePrecision": "datetime",
+          "startsAt": null,
+          "endsAt": null,
+          "checkedAt": "2026-12-11T23:46:48+00:00",
+          "status": "source_reported_unverified_current",
+          "shortSummary": null,
+          "heroMedia": null,
+          "sourceMethod": "official_feed_metadata"
+        },
+        {
+          "id": "board:org:cai:sezione:9230003:16e68505af7a9a1935dc67c4",
+          "organizerOrganizationId": "org:cai:sezione:9230003",
+          "category": "news",
+          "title": "QUATTRO PASSI NEL PARCO DEL RE – PARCO DEL GRAN PARADISO",
+          "sourceUrl": "https://organizzazione.cai.it/sez-terni/2026/09/quattro-passi-nel-parco-del-re/",
+          "publishedAt": "2026-09-30T07:29:01+00:00",
+          "publishedOn": null,
+          "datePrecision": "datetime",
+          "startsAt": null,
+          "endsAt": null,
+          "checkedAt": "2026-12-11T23:46:48+00:00",
           "status": "source_reported_unverified_current",
           "shortSummary": null,
           "heroMedia": null,
