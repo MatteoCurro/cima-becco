@@ -1,3 +1,4 @@
+import {isDeepStrictEqual} from 'node:util';
 /** Separate source/application releases from queued CMS releases.
  * An in-flight stage always wins: retry the exact staged pack before advancing.
  */
@@ -26,11 +27,7 @@ export function checkCatalogRelease(live,candidate,pack,lane){
   const next=byPath.get(row.path);
   assert(next,'Existing catalog path missing: '+row.path);
   assert(next.archive===row.archive,'Archive status changed: '+row.path);
-  assert(JSON.stringify(next.identity??null)===JSON.stringify(row.identity??null)||(
-    next.identity?.kind===row.identity?.kind&&next.identity?.id===row.identity?.id&&
-    Object.keys(next.identity??{}).length===Object.keys(row.identity??{}).length&&
-    Object.keys(next.identity??{}).every(k=>next.identity[k]===row.identity?.[k])
-  ),'Existing identity changed: '+row.path);
+  assert(isDeepStrictEqual(next.identity,row.identity),'Existing identity changed: '+row.path);
  }
  let upstream=0,editorial=0;
  for(const row of candidate.rows){
