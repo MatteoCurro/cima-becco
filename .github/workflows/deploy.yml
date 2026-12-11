@@ -168,6 +168,7 @@ jobs:
         if: needs.plan.outputs.mode != 'none'
         env:
           MODE: ${{ needs.plan.outputs.mode }}
+          EXPECTED_RELEASE_LANE: ${{ needs.plan.outputs.lane }}
         run: |
           set -euo pipefail
           if [ "$MODE" = generate ]; then
@@ -292,7 +293,11 @@ jobs:
           const candidate=JSON.parse(readFileSync('dist/data/atlas/editorial-catalog-v1.json','utf8'));
           const file='build/atlas-v2-shadow/approved-delta.json';
           const pack=existsSync(file)?JSON.parse(readFileSync(file,'utf8')):null;
-          console.log(JSON.stringify(checkCatalogRelease(live,candidate,pack,process.env.RELEASE_LANE)));
+          const stageFile='build/atlas-v2-shadow/stage.json';
+          const stage=existsSync(stageFile)?JSON.parse(readFileSync(stageFile,'utf8')):null;
+          const rollback=process.env.RELEASE_LANE==='rollback';
+          if(rollback)assert(stage?.stage_id&&stage.stage_kind==='rollback'&&Array.isArray(stage.rollback_removed),'Missing rollback attestation');
+          console.log(JSON.stringify(checkCatalogRelease(live,candidate,pack,process.env.RELEASE_LANE,rollback?stage.rollback_removed:[])));
           NODE
 
       - name: Register validated CMS release stage
