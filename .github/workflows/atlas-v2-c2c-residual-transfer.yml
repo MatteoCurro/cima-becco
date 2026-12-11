@@ -1,0 +1,95 @@
+name: Camptocamp residual private transfer
+on:
+  push:
+    branches: [feat/atlas-v2-c2c-import-batches-20261210]
+    paths: ['.github/workflows/atlas-v2-c2c-residual-transfer.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: atlas-v2-c2c-residual-private-transfer
+  cancel-in-progress: false
+jobs:
+  transfer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - family: refuge
+            expected: 652
+          - family: bivouac
+            expected: 8
+          - family: climbing_crag
+            expected: 457
+          - family: lake
+            expected: 398
+          - family: gym
+            expected: 2
+          - family: climbing_route_review
+            expected: 717
+          - family: alpine_or_sport_review
+            expected: 1068
+          - family: ski_alpine_mixed_review
+            expected: 425
+          - family: mixed_route_review
+            expected: 14
+          - family: route_review
+            expected: 19
+          - family: waypoint_review
+            expected: 1435
+    permissions:
+      contents: read
+      actions: read
+      id-token: write
+    env:
+      FAMILY: ${{ matrix.family }}
+      EXPECTED: ${{ matrix.expected }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install 'pyproj==3.7.2'
+      - run: python scripts/import_c2c_canonical_batches.py --self-test
+      - uses: actions/download-artifact@v4
+        with:
+          name: cimabecco-c2c-raw-archive-g0
+          run-id: 48242891291
+          github-token: ${{ github.token }}
+          path: build/c2c-final-source
+      - name: Validate manifest and exact family count
+        run: |
+          set -euo pipefail
+          python scripts/import_c2c_canonical_batches.py --db build/c2c-final-source/archive.sqlite --family "$FAMILY" --start 0 --size 6000 --out build/c2c-transfer/dry-run.json
+          python - <<'PY'
+          import json, os
+          d = json.load(open('build/c2c-transfer/dry-run.json'))
+          assert d['family'] == os.environ['FAMILY']
+          assert d['included'] == int(os.environ['EXPECTED'])
+          assert d['families'] == {os.environ['FAMILY']:int(os.environ['EXPECTED'])}
+          assert d['publication_allowed'] is False
+          PY
+      - name: Transfer the same verified manifest into private archive
+        run: |
+          set -euo pipefail
+          python -u scripts/import_c2c_canonical_batches.py --db build/c2c-final-source/archive.sqlite --family "$FAMILY" --start 0 --size 6000 --out build/c2c-transfer/report.json --send
+          python - <<'PY'
+          import json
+          dry = json.load(open('build/c2c-transfer/dry-run.json'))
+          r = json.load(open('build/c2c-transfer/report.json'))
+          assert r['manifest_sha256'] == dry['manifest_sha256']
+          assert r['sent'] == dry['included'] and r['sealed'] is True
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c2c-residual-${{ matrix.family }}
+          path: build/c2c-transfer/*.json
+          retention-days: 30
+          if-no-files-found: warn
