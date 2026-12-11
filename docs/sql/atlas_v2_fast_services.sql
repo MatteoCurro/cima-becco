@@ -41,7 +41,7 @@ revoke all on function cima_atlas_v2_private.service_patch(jsonb,jsonb,jsonb) fr
 -- Source facts are read only from the registered canonical payload approved by the
 -- existing source-MD5 CAS. No arbitrary source fields are returned.
 create or replace function cima_atlas_v2_private.service_projection(p_payload jsonb,p_fields jsonb,p_specs jsonb)
-returns jsonb language plpgsql immutable set search_path to '' as $
+returns jsonb language plpgsql immutable set search_path to '' as $$
 declare k text; v jsonb; spec jsonb; matches int; source jsonb; fact jsonb; result jsonb:='{}';
  keys text[]:=array['wifi','cardPayments','meals','showers','hotWater','electricity','kitchen','pets','solarPower','hydropower','generatorPower'];
 begin
@@ -156,7 +156,7 @@ commit;
   result:=result||jsonb_build_object(k,fact);
  end loop;
  return result;
-end$;
+end$$;
 revoke all on function cima_atlas_v2_private.service_projection(jsonb,jsonb,jsonb) from public,anon,authenticated;
 create or replace function cima_cms_private.atlas_v2_publish_services(p_entity uuid,p_expected uuid,p_source_md5 text,p_external_fields jsonb)
 returns jsonb language plpgsql security definer set search_path to '' as $$
