@@ -18,3 +18,13 @@ begin
  if not (select relrowsecurity from pg_class where oid='cima_atlas_v2_private.service_publications'::regclass) then raise exception 'RLS missing';end if;
  if public.cima_atlas_v2_services('refuge','nonexistent-contract-fixture') is not null then raise exception 'unknown target exposed';end if;
 end$$;
+
+do $$
+declare spec jsonb:='[{"field_key":"fact:wifi","path":["facts","wifi","value"],"label":"Wi-Fi","value_type":"boolean"},{"field_key":"fact:showers","path":["facts","showers","value"],"label":"Docce","value_type":"boolean"}]'; result jsonb;
+begin
+ result:=cima_atlas_v2_private.service_projection('{"facts":{"wifi":{"value":false,"sourceId":"cai","method":"reported"},"showers":{"value":false,"sourceId":"cai","method":"reported"}}}','{"fact:wifi":true,"fact:showers":true}',spec);
+ if (select count(*) from jsonb_object_keys(result))<>11 or result#>'{wifi,value}' is distinct from 'true'::jsonb or result#>'{showers,value}' is distinct from 'true'::jsonb then raise exception 'complete service projection mismatch';end if;
+ if result#>>'{wifi,sourceId}'<>'cimabecco:editorial' or result->'pets' is distinct from 'null'::jsonb then raise exception 'wrong provenance or unknown fact';end if;
+ result:=cima_atlas_v2_private.service_projection('{"facts":{"wifi":{"value":true,"sourceId":"cai","method":"reported"}}}','{"fact:wifi":true}',spec);
+ if result#>>'{wifi,sourceId}'<>'cai' then raise exception 'unchanged source attribution lost';end if;
+end$$;
