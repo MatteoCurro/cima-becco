@@ -23,3 +23,8 @@ test('rollback permits exactly the registered withdrawn identity',()=>{
  assert.throws(()=>checkCatalogRelease(catalog(old,newPeak),catalog(old,newPeak),null,'rollback',removed),/Authorized rollback identity still present/);
  assert.throws(()=>checkCatalogRelease(catalog(old,newPeak,route),catalog(old),null,'rollback',removed),/Unapproved rollback removal/);
 });
+
+test('rollback readback retry is idempotent when Pages already removed the authorized identity',()=>{
+ const removed=[{path:newPeak.path,kind:'summit',id:'c2c:waypoint:1'}];
+ assert.equal(checkCatalogRelease(catalog(old),catalog(old),null,'rollback',removed).rollbackRemovals,0);
+});
