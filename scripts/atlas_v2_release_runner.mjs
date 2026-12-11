@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import {releasePlan} from './atlas_v2_release_lanes.mjs';
 import {join} from 'node:path';
 import {createHash} from 'node:crypto';
 import {gunzipSync,gzipSync} from 'node:zlib';
@@ -23,10 +24,10 @@ const sha=b=>createHash('sha256').update(b).digest('hex');
 const action=process.argv[2];
 if(action==='plan'){
  const s=await (await call('release-state')).json();
- const mode=s.stage_id?'reuse':s.pending?'generate':s.active_sha?'reuse':'none';
- const build=process.env.GITHUB_EVENT_NAME!=='schedule'||s.stage_id||s.pending;
- fs.appendFileSync(process.env.GITHUB_OUTPUT,'build='+Boolean(build)+'\nmode='+mode+'\n');
- console.log(JSON.stringify({mode,pending:s.pending,staged:Boolean(s.stage_id)}));
+ const lane=process.env.ATLAS_RELEASE_LANE??(process.env.GITHUB_EVENT_NAME==='push'?'data':'cms');
+ const plan=releasePlan(s,lane);
+ fs.appendFileSync(process.env.GITHUB_OUTPUT,'build='+plan.build+'\nmode='+plan.mode+'\nlane='+plan.lane+'\n');
+ console.log(JSON.stringify({...plan,pending:s.pending,staged:Boolean(s.stage_id)}));
 }else if(action==='reuse'){
  fs.mkdirSync(root,{recursive:true});
  const s=await (await call('release-state')).json(),target=s.stage_id?s.staged_sha:s.active_sha;
