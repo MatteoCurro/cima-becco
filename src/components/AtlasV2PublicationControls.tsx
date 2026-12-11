@@ -29,11 +29,11 @@ export function AtlasV2PublicationControls({candidate,entry,dirty,busy,onBusyCha
   const interval=window.setInterval(()=>void refresh(),15000);
   return()=>{abort.abort();window.clearInterval(interval);};
  },[candidate.entity_id,revision,busy]);
- async function act(cancel=false){
+ async function act(cancel=false,forceStructural=false){
   if(busy||dirty||!md5||status===undefined)return;
   onBusyChange(true);setError('');
   try{
-   const method=fastServicesEnabled()&&publishEnabled&&candidate.publication_state==='published'&&['refuge','bivouac'].includes(candidate.kind)
+   const method=!forceStructural&&fastServicesEnabled()&&publishEnabled&&candidate.publication_state==='published'&&['refuge','bivouac'].includes(candidate.kind)
     ?'cima_atlas_v2_publish_services':'cima_atlas_v2_prepare_publication';
    const result=cancel&&status?await supabase.rpc('cima_atlas_v2_cancel_publication',{p_entity:candidate.entity_id,p_request:status.request_id}):
     await supabase.rpc(method,{p_entity:candidate.entity_id,p_expected:revision,p_source_md5:md5,p_external_fields:candidate.external_fields??{}});
@@ -64,6 +64,7 @@ export function AtlasV2PublicationControls({candidate,entry,dirty,busy,onBusyCha
  {dirty&&<p>Salva le modifiche nella scheda corrente, poi premi Pubblica. Le bozze non vengono pubblicate automaticamente.</p>}
  <div className="cb-editorial-workspace__bar">
  <button className="btn btn-accent" type="button" disabled={busy||dirty||status===undefined||!md5} onClick={()=>void act()}>{ready&&!newerRevision?'Aggiorna richiesta':publishEnabled?'Pubblica':'Prepara pubblicazione'}</button>
+ {status?.state==='fast_published'&&!newerRevision&&<button type="button" className="btn btn-light" disabled={busy||dirty} onClick={()=>void act(false,true)}>Consolida nel rilascio statico</button>}
  {ready&&<button type="button" className="btn btn-light" disabled={busy||dirty} onClick={()=>void exportRequest()}>Scarica richiesta privata</button>}
  {(ready||stale)&&<button className="btn btn-light" type="button" disabled={busy||dirty} onClick={()=>void act(true)}>Annulla richiesta</button>}
  </div>
