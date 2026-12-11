@@ -137,7 +137,7 @@ grant execute on function cima_cms_public_read.atlas_services(text,text),public.
 commit;
  then left(source->>'sourceUrl',1000) end,
     'licence',left(source->>'licence',500),'sourceUpdatedAt',left(source->>'sourceUpdatedAt',100),
-    'method',case when source->>'method' in ('reported','measured','derived','estimated','verified') then source->>'method' else 'reported' end));
+    'method',case when source->>'method' in ('reported','derived','estimated') then source->>'method' else 'reported' end));
    if coalesce(nullif(fact->>'sourceId',''),nullif(fact->>'sourceUrl','')) is null then fact:='null'::jsonb;end if;
   end if;
   if p_fields?('fact:'||k) then
