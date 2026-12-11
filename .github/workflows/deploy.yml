@@ -221,6 +221,8 @@ jobs:
           VITE_ATLAS_V2_CMS_PREVIEW_ENABLED: ${{ vars.CIMABECCO_ATLAS_V2_PREVIEW_ENABLED != 'false' && steps.editorial.outputs.atlas_cms_enabled == 'true' && 'true' || 'false' }}
           VITE_ATLAS_V2_CMS_PREVIEW_READ_ONLY: 'true'
           VITE_ATLAS_V2_PUBLISH_ENABLED: ${{ vars.CIMABECCO_ATLAS_V2_PUBLISH_ENABLED || 'true' }}
+          # Independent public service projection; fail back to static data on read failure.
+          VITE_ATLAS_V2_FAST_SERVICES_ENABLED: ${{ vars.CIMABECCO_ATLAS_V2_FAST_SERVICES_ENABLED || 'true' }}
           VITE_ATLAS_SHELTER_CATALOG_ENABLED: ${{ steps.editorial.outputs.atlas_cms_enabled }}
           VITE_PROFILE_COVER_ENABLED: 'false'
           VITE_CANONICAL_FAVORITES_ENABLED: 'false'
