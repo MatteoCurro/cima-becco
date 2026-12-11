@@ -273,7 +273,7 @@ jobs:
         run: node scripts/check_pages_artifact_budget.mjs dist
 
       - name: Verify deployed catalog and release ownership
-        if: steps.editorial.outputs.enabled == 'true'
+        if: steps.editorial.outputs.enabled == 'true' || needs.plan.outputs.mode != 'none'
         env:
           RELEASE_LANE: ${{ needs.plan.outputs.lane }}
         run: |
