@@ -10,6 +10,13 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      lane:
+        description: Release data/application or approved CMS content
+        required: true
+        type: choice
+        options: [cms, data]
+        default: cms
   schedule:
     - cron: '*/15 * * * *'
 
@@ -31,6 +38,7 @@ jobs:
     outputs:
       build: ${{ steps.plan.outputs.build }}
       mode: ${{ steps.plan.outputs.mode }}
+      lane: ${{ steps.plan.outputs.lane }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -40,12 +48,14 @@ jobs:
         id: plan
         env:
           ENABLED: ${{ vars.CIMABECCO_ATLAS_V2_PUBLISH_ENABLED || 'true' }}
+          ATLAS_RELEASE_LANE: ${{ github.event_name == 'push' && 'data' || github.event_name == 'schedule' && 'cms' || inputs.lane || 'cms' }}
         run: |
           if [ "$ENABLED" = true ]; then
             node scripts/atlas_v2_release_runner.mjs plan
           else
             echo "mode=none" >> "$GITHUB_OUTPUT"
-            if [ "$GITHUB_EVENT_NAME" = schedule ]; then echo "build=false" >> "$GITHUB_OUTPUT"; else echo "build=true" >> "$GITHUB_OUTPUT"; fi
+            echo "lane=data" >> "$GITHUB_OUTPUT"
+            if [ "$ATLAS_RELEASE_LANE" = cms ]; then echo "build=false" >> "$GITHUB_OUTPUT"; else echo "build=true" >> "$GITHUB_OUTPUT"; fi
           fi
   build:
     needs: plan
@@ -158,6 +168,7 @@ jobs:
         if: needs.plan.outputs.mode != 'none'
         env:
           MODE: ${{ needs.plan.outputs.mode }}
+          EXPECTED_RELEASE_LANE: ${{ needs.plan.outputs.lane }}
         run: |
           set -euo pipefail
           if [ "$MODE" = generate ]; then
@@ -211,6 +222,8 @@ jobs:
           VITE_ATLAS_V2_CMS_PREVIEW_ENABLED: ${{ vars.CIMABECCO_ATLAS_V2_PREVIEW_ENABLED != 'false' && steps.editorial.outputs.atlas_cms_enabled == 'true' && 'true' || 'false' }}
           VITE_ATLAS_V2_CMS_PREVIEW_READ_ONLY: 'true'
           VITE_ATLAS_V2_PUBLISH_ENABLED: ${{ vars.CIMABECCO_ATLAS_V2_PUBLISH_ENABLED || 'true' }}
+          # Independent public service projection; fail back to static data on read failure.
+          VITE_ATLAS_V2_FAST_SERVICES_ENABLED: ${{ vars.CIMABECCO_ATLAS_V2_FAST_SERVICES_ENABLED || 'true' }}
           VITE_ATLAS_SHELTER_CATALOG_ENABLED: ${{ steps.editorial.outputs.atlas_cms_enabled }}
           VITE_PROFILE_COVER_ENABLED: 'false'
           VITE_CANONICAL_FAVORITES_ENABLED: 'false'
@@ -260,39 +273,31 @@ jobs:
       - name: Check uncompressed Pages artifact budget
         run: node scripts/check_pages_artifact_budget.mjs dist
 
-      - name: Verify CMS candidate preserves deployed catalog before staging
-        if: needs.plan.outputs.mode == 'generate'
+      - name: Verify deployed catalog and release ownership
+        if: steps.editorial.outputs.enabled == 'true' || needs.plan.outputs.mode != 'none'
+        env:
+          RELEASE_LANE: ${{ needs.plan.outputs.lane }}
         run: |
           set -euo pipefail
+          node --test scripts/test_atlas_v2_release_lanes.mjs
           tmp="$(mktemp -d)"
           export LIVE_CATALOG="$tmp/live.json"
           trap 'rm -rf "$tmp"' EXIT
           curl --fail --location --silent --show-error --retry 2 --max-time 90 https://www.cimabecco.it/data/atlas/editorial-catalog-v1.json -o "$LIVE_CATALOG"
           node --input-type=module <<'NODE'
           import assert from 'node:assert/strict';
-          import {readFileSync} from 'node:fs';
+          import {readFileSync,existsSync} from 'node:fs';
+          import {checkCatalogRelease} from './scripts/atlas_v2_release_lanes.mjs';
           const live=JSON.parse(readFileSync(process.env.LIVE_CATALOG,'utf8'));
+          assert(live.rows.length>=70000,'Live catalog coverage regression');
           const candidate=JSON.parse(readFileSync('dist/data/atlas/editorial-catalog-v1.json','utf8'));
-          const pack=JSON.parse(readFileSync('build/atlas-v2-shadow/approved-delta.json','utf8'));
-          assert(live.version===1&&candidate.version===1&&Array.isArray(live.rows)&&live.rows.length>=70000);
-          const byPath=new Map(candidate.rows.map(r=>[r.path,r]));
-          const liveByPath=new Map(live.rows.map(r=>[r.path,r]));
-          assert(byPath.size===candidate.rows.length&&liveByPath.size===live.rows.length,'Duplicate catalog paths');
-          for(const row of live.rows){
-            const next=byPath.get(row.path);
-            assert(next,'Existing catalog path missing: '+row.path);
-            assert.equal(next.archive,row.archive,'Archive status changed: '+row.path);
-            assert.deepEqual(next.identity,row.identity,'Existing identity changed: '+row.path);
-          }
-          const approvedNew=new Map(pack.plan.requests.filter(q=>q.new_identity&&!liveByPath.has(q.public_path)).map(q=>[q.public_path,q]));
-          for(const row of candidate.rows){
-            if(liveByPath.has(row.path))continue;
-            const q=approvedNew.get(row.path);
-            assert(q&&row.identity?.kind===q.kind&&row.identity?.id===q.atlas_id&&!row.archive,'Unapproved new path: '+row.path);
-            approvedNew.delete(row.path);
-          }
-          assert.equal(approvedNew.size,0,'Approved new identity missing from candidate');
-          console.log(JSON.stringify({existingPathsPreserved:live.rows.length,candidatePaths:candidate.rows.length,unexpectedChanges:0}));
+          const file='build/atlas-v2-shadow/approved-delta.json';
+          const pack=existsSync(file)?JSON.parse(readFileSync(file,'utf8')):null;
+          const stageFile='build/atlas-v2-shadow/stage.json';
+          const stage=existsSync(stageFile)?JSON.parse(readFileSync(stageFile,'utf8')):null;
+          const rollback=process.env.RELEASE_LANE==='rollback';
+          if(rollback)assert(stage?.stage_id&&stage.stage_kind==='rollback'&&Array.isArray(stage.rollback_removed),'Missing rollback attestation');
+          console.log(JSON.stringify(checkCatalogRelease(live,candidate,pack,process.env.RELEASE_LANE,rollback?stage.rollback_removed:[])));
           NODE
 
       - name: Register validated CMS release stage
@@ -362,3 +367,33 @@ jobs:
           echo "HTTP $status"
           test "$status" = "200"
           grep -Fq 'https://www.cimabecco.it/' /tmp/cimabecco-sitemap.xml
+
+  continue_cms:
+    # Dispatch only after the current public build and readback succeeded.
+    # GITHUB_TOKEN supports workflow_dispatch; ordinary token-generated pushes
+    # do not start another Actions run. Never loop on a failed deployment.
+    needs: [plan, deploy]
+    if: needs.deploy.result == 'success' && vars.CIMABECCO_ATLAS_V2_PUBLISH_ENABLED != 'false'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check remaining approved structural requests
+        id: pending
+        env:
+          ATLAS_RELEASE_LANE: cms
+        run: node scripts/atlas_v2_release_runner.mjs plan
+      - name: Continue structural publication on current main
+        if: steps.pending.outputs.build == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --repo "$GITHUB_REPOSITORY" --ref main -f lane=cms
