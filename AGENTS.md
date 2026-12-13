@@ -8,12 +8,14 @@ Questo file conserva le **decisioni tecniche e di prodotto vincolanti per chi sv
 3. [Fonti escursionistiche](docs/FONTI_ESCURSIONISTICHE.md) — provenienza, licenze, limiti tecnici dei sentieri.
 4. [Bibbia Community, Profili e Social](docs/COMMUNITY_PROFILI_E_SOCIAL.md) — **solo per account, activity/route utenti, rivendicazioni, social sharing, privacy e gamification**; non modifica la fonte canonica dell'Atlante.
 
+Per la chiusura del nucleo pubblico e le prove dopo la pubblicazione, leggere [Chiusura V1](docs/CHIUSURA_V1.md).
+
 ## Decisioni di prodotto da ricordare
 
 - Cima Becco è **atlante informativo della montagna**. Arricchimento massivo dei metadati e relazioni territoriali sono prioritari rispetto all'import di nuove tracce.
 - **Una ricerca, una navigazione, un motore geografico, un DetailLayout**, con adapter e filtri specifici per categoria; non creare layout paralleli.
 - Categorie: comuni, frazioni/borghi, cime/gruppi, passi/laghi/POI/acqua, rifugi/bivacchi, sentieri, escursioni, ferrate, grandi trekking/tappe, falesie/settori, vie mono-/multipitch/tiri/soste, boulder, palestre, alpinisti, parchi, trasporti, meteo, webcam e avvisi.
-- Desktop dettaglio **42% contenuti / 58% mappa**, full-width, mobile responsive: attenersi ad ARCHITECTURE.md, senza stratificazioni CSS.
+- Per proporzioni e responsività prevale la [specifica UI CimaBecco V1](docs/design/cimabecco-v1/SPECIFICA_UI.md): l’indice V1 usa 39/61, il dossier si adatta al contenuto. Non applicare il rapporto storico 42/58 come gate generale.
 - Ogni entità possiede **ID interno stabile** indipendente dal **permalink parlante**, con slug alias/redirect per vecchi URL. ID OSM/Wikidata/CAI restano nei dati; la loro attribuzione pubblica e quella dei media e' centralizzata in **/fonti-e-crediti/**, non ripetuta nei dossier (MODELLO_METADATI_E_LAYOUT.md sez. 1.5).
 - Dati per campo: fonte, URL, licenza, data, unità, metodo, validità e confidenza. **null** per dato sconosciuto; non inventare dati, storie, gradi, stato di apertura, collegamenti sentieristici e sicurezza.
 - **Rinvii consigliati ≠ numero spit**; gradi e scale originali non vanno convertiti arbitrariamente; singoli tiri non devono essere creati se assenti. Priorità a limitazioni e aggiornamenti verificati.
@@ -34,3 +36,15 @@ Questo file conserva le **decisioni tecniche e di prodotto vincolanti per chi sv
 - Per dettagli e limiti usare i report e gli script nelle rispettive PR. Non dichiarare pubblicati dati che sono soltanto in staging sperimentale.
 
 Quando una nuova decisione modifica la tassonomia, aggiornare **prima** il dizionario canonico, poi codice, test e documenti di progetto.
+
+## Passaggio tra sessioni
+
+1. Prima di modificare, leggere questo file e i documenti canonici indicati sotto. Poi verificare PR aperta, branch, ultimo commit e risultati CI riferiti a quel commit. Continuare sulla PR esistente quando copre lo stesso lavoro.
+2. Una correzione che vale anche per le release future va registrata con data, decisione sostituita, comportamento atteso e riferimento verificabile (documento, issue, PR o test). Aggiornare la fonte canonica prima del codice se la decisione la modifica. Non copiare conversazioni o dati riservati nel repo.
+3. Per ogni regressione: riprodurre il caso segnalato, aggiungere o aggiornare una prova che fallisca prima della correzione, quindi verificare i flussi adiacenti. Se una prova su browser, dispositivo o produzione non è stata eseguita, dirlo.
+4. Prima di consegnare, lasciare sulla PR il prossimo passo preciso, il commit, i test passati o mancanti e lo stato distinto di preview, merge e deploy. Conservare la cronologia in Git, ma tenere una sola decisione corrente per argomento. Non chiedere un riepilogo di informazioni già documentate.
+
+## Correzioni da non perdere · 3 dicembre 2026
+
+- **Indici e schede:** tema e componenti condivisi, non CSS per singola pagina. Indici con filtri coerenti, elenco a sinistra e mappa 2D a destra su desktop. Il 3D è riservato ai contesti previsti dal tema, non agli indici. Collaudare indice, scheda e accesso diretto via permalink su desktop e mobile; tenere come coppia di regressione Montorso Vicentino e Cassago Brianza ([PR #257](https://github.com/MatteoCurro/cima-becco/pull/257)). Per la bonifica Sass, partire dalla [PR #262](https://github.com/MatteoCurro/cima-becco/pull/262) e verificare anche gli import rimasti e il lockfile.
+- **CAI:** per la chiusura del censimento usare il macro-import unico ([PR #261](https://github.com/MatteoCurro/cima-becco/pull/261)), senza riattivare il monitor periodico CAI. La rimozione del suo cron è da verificare separatamente dall’import. Questa indicazione non cancella le schedulazioni degli altri importatori. Distinguere le sezioni dell’elenco ufficiale dalle sottosezioni candidate e i dati compilati dalle route effettivamente pubblicate. Un job di preparazione verde non dimostra l’avvenuto deploy Pages.
