@@ -27,6 +27,8 @@ const categoryOf = (category: 'news' | 'course_announcement' | 'activity_announc
   category === 'course_announcement' ? 'course' : category === 'activity_announcement' ? 'activity' : 'news';
 const sourceUrl = (value: string): string | undefined => /^https:\/\/[^/]+\//i.test(value) ? value : undefined;
 
+const sourceKey = (url: string): string => url.replace(/%[\da-f]{2}/gi, code => code.toUpperCase());
+
 /**
  * Un unico feed editorialmente ordinato. Un corso e il suo annuncio sullo stesso
  * URL non generano due card. Le date del corso rimangono date d'inizio e non
@@ -39,7 +41,7 @@ export function caiBoardToFeed(source: CaiBoardSource, limit = 24): Organization
     const published = toDay(article.publishedAt ?? article.publishedOn);
     const starts = toDay(article.startsAt);
     if (!url || !article.title.trim() || (!published && !starts)) continue;
-    bySource.set(url, {
+    bySource.set(sourceKey(url), {
       id: article.id,
       title: article.title,
       kind: categoryOf(article.category),
@@ -52,8 +54,8 @@ export function caiBoardToFeed(source: CaiBoardSource, limit = 24): Organization
     const url = sourceUrl(course.sourceUrl);
     const starts = toDay(course.startsOn);
     if (!url || !starts || !course.title.trim()) continue;
-    const previous = bySource.get(url);
-    bySource.set(url, {
+    const previous = bySource.get(sourceKey(url));
+    bySource.set(sourceKey(url), {
       id: previous?.id ?? course.id,
       title: previous?.title ?? course.title,
       kind: 'course',
