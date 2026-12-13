@@ -45,6 +45,11 @@ export function routeHasElevation(route: Route): boolean {
   return route.elevationAvailable !== false;
 }
 
+/** Terrain-sampled values are estimates, unlike an elevation supplied by the track. */
+export function routeElevationIsEstimated(source: Route['elevationSource']): boolean {
+  return source === 'terrain' || source === 'dem';
+}
+
 /** `bookmarks` are the hearted route slugs ("Saved"); "On this device" is GPX files saved locally. */
 export function filterRoutes(routes: Route[], filters: RouteFilters, bookmarks: ReadonlySet<string> = new Set()): Route[] {
   return routes.filter((route) => {

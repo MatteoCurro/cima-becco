@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import type { Route, RouteActivity, RoutePoint } from '../types';
 import {
   NO_ROUTE_FILTERS, filterRoutes, mixByDifficulty, nearestPointOnRoute,
-  radiusBounds, routeEndpoints, routeFromPoints, routeLink,
+  radiusBounds, routeElevationIsEstimated, routeEndpoints, routeFromPoints, routeLink,
   routeSlugFromHash, routesBounds, routesNear, routesWithin,
 } from './routes';
 import { routeEstimateS } from './routeTime';
@@ -26,6 +26,15 @@ const route = (name: string, slug: string, lng: number, lat: number, distanceM: 
 const cadore = route('Sentiero Cadore', 'sentiero-cadore', 12.28, 46.52, 5_000, 400);
 const fassa = route('Sentiero Fassa', 'sentiero-fassa', 11.65, 46.45, 10_000, 800);
 const routes = [cadore, fassa];
+
+describe('fonte del dislivello nei sentieri', () => {
+  it('distingue stime del terreno e quote GPS', () => {
+    expect(routeElevationIsEstimated('terrain')).toBe(true);
+    expect(routeElevationIsEstimated('dem')).toBe(true);
+    expect(routeElevationIsEstimated('gps')).toBe(false);
+    expect(routeElevationIsEstimated(undefined)).toBe(false);
+  });
+});
 
 describe('ricerca geografica percorsi a piedi', () => {
   it('ritrova solo il sentiero vicino', () => {

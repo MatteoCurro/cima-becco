@@ -1,6 +1,6 @@
 import { memo, useEffect, useMemo, useState } from 'react';
 import type { Route } from '../types';
-import { routeIntersects } from '../lib/routes';
+import { routeElevationIsEstimated, routeIntersects } from '../lib/routes';
 import { trailMood, trailTitle, trailArea } from '../lib/routeEditorial';
 import { routePresentationCategory } from '../lib/routeClassification';
 import { useTrailGain } from '../lib/useTrailGain';
@@ -38,7 +38,7 @@ function TrailStats({ route }: { route: Route }) {
   return (
     <span className="result-card-gain cima-route-facts">
       <span><strong>{units.distance(route.distanceM)}</strong><small>Distanza</small></span>
-      <span><strong>{gain == null ? (pending ? '…' : 'n.d.') : units.height(gain)}</strong><small>Dislivello +{gain != null && route.elevationAvailable === false ? ' · stimato' : ''}</small></span>
+      <span><strong>{gain == null ? (pending ? '…' : 'n.d.') : units.height(gain)}</strong><small>Dislivello +{gain != null && (route.elevationAvailable === false || routeElevationIsEstimated(route.elevationSource)) ? ' · stimato' : ''}</small></span>
       <span><strong>{formatEstimate(routeEstimateS(route))}</strong><small>Tempo indicativo</small></span>
     </span>
   );
