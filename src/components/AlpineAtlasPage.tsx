@@ -8,6 +8,7 @@ import { homeHref } from '../lib/navigation';
 import { loadAlpinePlaces, alpinePlaceLink, atlasCategory, placeBounds, type AlpinePlace, type AlpinePlacesDataset } from '../lib/alpinePlaces';
 import { loadRouteBySlug, loadRoutesInBounds } from '../lib/routeTiles';
 import { loadTrekkingStageTrack } from '../lib/trekkingStageGeometry';
+import { previewStageTitle } from '../lib/trailStageTitlePilot';
 import { routesNear } from '../lib/routes';
 import { AtlasRouteGroup as RouteGroup } from './AtlasRouteGroup';
 import { MunicipalityProfile } from './MunicipalityProfile';
@@ -432,6 +433,7 @@ function TrekStageDetail({trek,stage}:{trek:TrekProject;stage:TrekSourceStage}) 
       .then(routes=>{if(alive)setStageRoutes(routes);});
     return ()=>{alive=false;};
   },[stage.geometryPath,stage.title,stage.gpxUrl,stage.sourceUrl]);
+  const suggestedTitle=useMemo(()=>previewStageTitle(trek.slug,stage,stageRoutes),[trek.slug,stage,stageRoutes]);
   const lengthUnknown=typeof stage.reportedDistanceKm!=='number' && typeof stage.distanceKmDerived!=='number';
   return <ThemedDetailLayout category="trekking"
     backHref={parentHref}
@@ -466,6 +468,7 @@ function TrekStageDetail({trek,stage}:{trek:TrekProject;stage:TrekSourceStage}) 
   >
     <DossierHero eyebrow={<><span className="cb-atlas-kind cb-atlas-kind--trek">{isVariant?'VARIANTE DOCUMENTATA':'TAPPA DOCUMENTATA'} · {stage.sourceStageId}</span></>} title={stage.title}
         media={<><figure className="cb-trek-hero-art" aria-label="Illustrazione topografica, non fotografia della tappa"><span>{isVariant?'VARIANTE':'TAPPA'} {ordinal}</span></figure></>}>
+        {suggestedTitle&&<p className="cb-location-muted-note" data-trail-title-pilot="true">Titolo suggerito: {suggestedTitle}</p>}
         <p className="cbv1-dossier__lead">{stage.from&&stage.to?'Da '+stage.from+' a '+stage.to:trek.title}</p>
         <p className="cb-location-story">{stage.editorial?.description??'Dati in aggiornamento: consulta la fonte originale.'}</p>
         <DetailMetrics label="Dati della tappa" items={[
