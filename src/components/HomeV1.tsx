@@ -6,7 +6,7 @@ import {AlpineAtlasMap,type NaturalMapPoint} from './AlpineAtlasMap';
 import {loadRouteBySlug} from '../lib/routeTiles';
 import {FaIcon, type FaIconName} from './FaIcon';
 import {hasMapboxTiles,type MountainBasemap} from '../map/mountainBasemap';
-import {parseHomeMapWeather,type HomeMapWeather} from '../lib/homeMapWeather';
+import {beginHomeWeatherRefresh,parseHomeMapWeather,type HomeMapWeather,type HomeWeatherReading} from '../lib/homeMapWeather';
 import {DATA_BASE} from '../lib/venues';
 import {validHomeEditorialFeed,homeTerritoryForDay,romeDay,
   type HomeEditorialFeed,type HomeEditorialPlace} from '../lib/homeEditorial';
@@ -55,7 +55,7 @@ export function HomeV1({routes}:{routes:Route[]}){
  const [terrainAvailable,setTerrainAvailable]=useState(true);
  const [hovered,setHovered]=useState<string|null>(null);
  const [camera,setCamera]=useState<{lat:number;lng:number}|null>(null);
- const [weatherState,setWeatherState]=useState<{key:string;data:HomeMapWeather|null;error?:boolean}|null>(null);
+ const [weatherState,setWeatherState]=useState<HomeWeatherReading|null>(null);
  const [lastGoodAtmosphere,setLastGoodAtmosphere]=useState<HomeMapWeather|null>(null);
  const now=useMemo(()=>new Date(),[]);
  const date=romeDay(now);
@@ -110,7 +110,7 @@ export function HomeV1({routes}:{routes:Route[]}){
        timer=window.setTimeout(refresh,WEATHER_CACHE_MS-age);
        return;
      }
-     setWeatherState({key:weatherKey,data:null});
+     setWeatherState(previous=>beginHomeWeatherRefresh(previous,weatherKey));
      controller=new AbortController();
      const request=controller;
      deadline=window.setTimeout(()=>request.abort(),failures?4500:4000);

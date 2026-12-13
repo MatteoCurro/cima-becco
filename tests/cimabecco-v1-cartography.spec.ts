@@ -267,8 +267,10 @@ test.describe('CimaBecco V1 — riconciliazione cartografica PR251', () => {
           const map=hook.memoizedState?.current;
           if(typeof map?.getTerrain!=='function')continue;
           const layers=Object.fromEntries(layerIds.map(id=>[id,map.getLayer(id)?map.getLayoutProperty(id,'visibility')??'visible':null]));
+          const sources=map.getStyle()?.sources;
+          if(!sources)return null;
           return {layers,terrain:Boolean(map.getTerrain()),pitch:map.getPitch(),
-            imageryCredit:map.getStyle().sources['cb-satellite-tiles']?.attribution??null};
+            imageryCredit:sources['cb-satellite-tiles']?.attribution??null};
         }
         fiber=fiber.return;
       }
@@ -380,13 +382,19 @@ test.describe('CimaBecco V1 — riconciliazione cartografica PR251', () => {
       const home=page.locator('.cbv1-home-map');
       await expect(home.locator('.cb-atlas-map')).toBeVisible();
       test.skip(await home.locator('.cb-atlas-raster-fallback').isVisible(),'Browser senza WebGL');
-      await expect(home.locator('#weatherValue')).toContainText(label,{timeout:22_000});
       const effect=home.locator('.cb-atlas-map');
+      if(mode)await expect(home.locator('#weatherValue')).toContainText(label,{timeout:22_000});
       await home.locator('.cbv1-home-map-options summary').click();
       await home.getByRole('button',{name:'Vista satellitare',exact:true}).click();
       if(!mode){
+        // The focus route may load after the initial camera, aborting its request.
+        // Match retries for the final cell rather than counting a superseded location.
+        await expect(home.locator('#weatherValue')).toContainText(label,{timeout:22_000});
         await expect(effect).toHaveAttribute('data-home-atmosphere','neutral');
-        expect(requests).toHaveLength(2);
+        const last=requests.at(-1);
+        let attempts=0;
+        for(let i=requests.length-1;i>=0&&requests[i]===last;i--)attempts++;
+        expect(attempts).toBe(2);
         return;
       }
       await expect(home.locator('.weatherSub')).toContainText(time+' locale');
@@ -541,10 +549,17 @@ test.describe('CimaBecco V1 — riconciliazione cartografica PR251', () => {
     const targetKey=await move();
     try{
       await expect.poll(()=>held,{timeout:10_000}).toBe(true);
-      await expect(home.locator('#weatherValue')).toContainText('In aggiornamento');
-      await expect(effect).toHaveAttribute('data-home-atmosphere','dusk:rain');
+      // Read both observable states together before releasing the mocked request.
+      // Two separate round trips can exhaust the deadline on a slow WebKit worker.
+      const during=await home.evaluate(node=>({
+        text:node.querySelector('#weatherValue')?.textContent,
+        atmosphere:node.querySelector('.cb-atlas-map')?.getAttribute('data-home-atmosphere'),
+      }));
+      expect(during).toEqual({text:expect.stringContaining('In aggiornamento'),atmosphere:'dusk:rain'});
     }finally{release();}
-    await expect(effect).toHaveAttribute('data-home-atmosphere','dawn:snow');
+    // The app may retry once after 4 s + 1.8 s; retain the final-state and
+    // mixed shader checks, but allow that existing retry window in the probe.
+    await expect(effect).toHaveAttribute('data-home-atmosphere','dawn:snow',{timeout:12_000});
     const intermediate=async()=> (await samples()).filter(v=>v.rain>.01&&v.rain<.99&&v.snow>.01&&v.snow<.99);
     await expect.poll(async()=> (await intermediate()).length).toBeGreaterThan(0);
     expect(weatherKeys.at(-1)).toBe(targetKey);

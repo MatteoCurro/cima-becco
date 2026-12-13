@@ -1,9 +1,15 @@
 import {describe,it,expect} from 'vitest';
-import {parseHomeMapWeather} from './homeMapWeather';
+import {beginHomeWeatherRefresh,parseHomeMapWeather} from './homeMapWeather';
 const parse=(code:number,options:Record<string,unknown>={})=>parseHomeMapWeather({current:{
   temperature_2m:-3,weather_code:code,...options,
 }});
 describe('Meteo attuale al centro della mappa',()=>{
+  it('keeps a reading only when refreshing its own centre',()=>{
+    const reading={key:'46.55:12.10',data:parse(80)};
+    expect(beginHomeWeatherRefresh(reading,reading.key)).toBe(reading);
+    expect(beginHomeWeatherRefresh(reading,'46.55:12.15')).toEqual({key:'46.55:12.15',data:null});
+    expect(beginHomeWeatherRefresh({key:reading.key,data:null,error:true},reading.key)).toEqual({key:reading.key,data:null});
+  });
   it('distinguishes snow, rain showers, fog and thunderstorms by explicit WMO code',()=>{
     for(const id of [71,73,75,77,85,86]) expect(parse(id)?.mode).toBe('snow');
     for(const id of [80,81,82,95,96,99]) expect(parse(id)?.mode).toBe('rain');
