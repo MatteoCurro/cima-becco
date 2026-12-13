@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Cima Becco · conversione PAT" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata><name>Via ferrata "I Magnifici 4" · PAT P03</name><desc>Allineamento cartografico provinciale, fonte Provincia autonoma di Trento · Tracciati alpini, revisione 2026-06-04, CC0 1.0, accuratezza dichiarata 50 m. Conversione del tracciato vettoriale, non registrazione GPS. Non prova apertura, sicurezza, continuità sul terreno o lunghezza dei cavi; non include avvicinamento/rientro separati né indicazioni di percorrenza.</desc><link href="https://geodati.gov.it/geoportale/visualizzazione-metadati/scheda-metadati?metadataid=p_TN%3Af3547bc8-bf1e-4731-85d2-2084d1f4ba07"><text>Fonte e licenza</text></link></metadata>
+  <trk><name>Via ferrata "I Magnifici 4" · PAT P03</name><type>provincial_named_ferrata_alignment</type><trkseg>
+      <trkpt lat="46.4200347" lon="11.7279333"/>
+      <trkpt lat="46.4201410" lon="11.7279758"/>
+      <trkpt lat="46.4203341" lon="11.7278718"/>
+      <trkpt lat="46.4208500" lon="11.7280952"/>
+      <trkpt lat="46.4212432" lon="11.7284485"/>
+      <trkpt lat="46.4214254" lon="11.7286924"/>
+      <trkpt lat="46.4217094" lon="11.7289660"/>
+      <trkpt lat="46.4221202" lon="11.7292955"/>
+      <trkpt lat="46.4224001" lon="11.7297419"/>
+      <trkpt lat="46.4226149" lon="11.7304076"/>
+      <trkpt lat="46.4230134" lon="11.7312554"/>
+      <trkpt lat="46.4231347" lon="11.7311874"/>
+      <trkpt lat="46.4231312" lon="11.7299020"/>
+      <trkpt lat="46.4233990" lon="11.7304962"/>
+      <trkpt lat="46.4234379" lon="11.7299421"/>
+      <trkpt lat="46.4236857" lon="11.7306588"/>
+      <trkpt lat="46.4237522" lon="11.7300196"/>
+      <trkpt lat="46.4240915" lon="11.7304814"/>
+      <trkpt lat="46.4244341" lon="11.7304491"/>
+      <trkpt lat="46.4246563" lon="11.7308062"/>
+      <trkpt lat="46.4244562" lon="11.7309568"/>
+      <trkpt lat="46.4242810" lon="11.7311334"/>
+      <trkpt lat="46.4242057" lon="11.7314262"/>
+      <trkpt lat="46.4242651" lon="11.7317999"/>
+      <trkpt lat="46.4242360" lon="11.7319468"/>
+      <trkpt lat="46.4243416" lon="11.7321745"/>
+      <trkpt lat="46.4245700" lon="11.7322724"/>
+      <trkpt lat="46.4246971" lon="11.7323158"/>
+      <trkpt lat="46.4249355" lon="11.7323525"/>
+      <trkpt lat="46.4250374" lon="11.7323823"/>
+      <trkpt lat="46.4251165" lon="11.7326457"/>
+      <trkpt lat="46.4253207" lon="11.7330390"/>
+      <trkpt lat="46.4255056" lon="11.7331719"/>
+      <trkpt lat="46.4257916" lon="11.7333592"/>
+      <trkpt lat="46.4260230" lon="11.7333337"/>
+      <trkpt lat="46.4263202" lon="11.7334103"/>
+      <trkpt lat="46.4265239" lon="11.7334699"/>
+      <trkpt lat="46.4267058" lon="11.7333678"/>
+      <trkpt lat="46.4268353" lon="11.7333125"/>
+      <trkpt lat="46.4270754" lon="11.7332751"/>
+      <trkpt lat="46.4272809" lon="11.7332607"/>
+      <trkpt lat="46.4274645" lon="11.7334429"/>
+      <trkpt lat="46.4274663" lon="11.7330104"/>
+      <trkpt lat="46.4277798" lon="11.7331250"/>
+      <trkpt lat="46.4276671" lon="11.7328351"/>
+      <trkpt lat="46.4278763" lon="11.7326602"/>
+      <trkpt lat="46.4279726" lon="11.7325661"/>
+      <trkpt lat="46.4280120" lon="11.7323456"/>
+      <trkpt lat="46.4278487" lon="11.7320285"/>
+      <trkpt lat="46.4276742" lon="11.7318221"/>
+      <trkpt lat="46.4275097" lon="11.7315543"/>
+      <trkpt lat="46.4272045" lon="11.7314526"/>
+      <trkpt lat="46.4273078" lon="11.7310623"/>
+      <trkpt lat="46.4275062" lon="11.7309857"/>
+      <trkpt lat="46.4277125" lon="11.7312926"/>
+      <trkpt lat="46.4278075" lon="11.7316063"/>
+      <trkpt lat="46.4280633" lon="11.7316314"/>
+      <trkpt lat="46.4283741" lon="11.7318571"/>
+      <trkpt lat="46.4285910" lon="11.7320780"/>
+      <trkpt lat="46.4288729" lon="11.7317213"/>
+      <trkpt lat="46.4290897" lon="11.7315212"/>
+    </trkseg></trk>
+</gpx>
