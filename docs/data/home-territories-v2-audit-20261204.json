@@ -1,0 +1,391 @@
+{
+  "exactRepoRead": "95e1383e819aed733903014040ecc832d73d8745",
+  "liveFeed": 11,
+  "liveGeneratedAt": "2026-12-04T09:13:26.277Z",
+  "elapsedMs": 1294,
+  "outputSha256": "d37cfe9318d8cec1accb27e09c381e5b45e2a7d382a7a3141876c38ed8bb5e70",
+  "publicGpx": [
+    "amicizia-cima-sat-o404b.gpx",
+    "che-guevara-monte-casale-d02.gpx",
+    "colodri-colt-o431b.gpx",
+    "ottorino-marangoni-monte-albano-o675.gpx",
+    "rino-pisetta-dain-piccolo-f02.gpx"
+  ],
+  "schemaVersion": "home-territory-audit-v2",
+  "policy": "candidate-not-published",
+  "total": 786,
+  "sources": {
+    "volume": {
+      "town:G2": 659,
+      "summit:G2": 86,
+      "pass:G2": 5,
+      "lake:G2": 2,
+      "refuge:G1": 376,
+      "bivacco:G1": 366,
+      "crag:G1": 504,
+      "route:public_curated": 92,
+      "ferrata:G2": 5,
+      "gym:public_catalogue": 118
+    },
+    "dropped": {
+      "town:invalid_name_or_id": 1,
+      "lake:no_local_public_permalink": 11,
+      "refuge:held_G0": 403,
+      "bivacco:invalid_name_or_id": 1,
+      "bivacco:held_G0": 22,
+      "crag:collapsed_subordinate_records": 22383,
+      "crag:invalid_name_or_id": 1,
+      "route:alternate_ferrata_representation": 4,
+      "ferrata:no_complete_public_technical_alignment": 98,
+      "gym:no_verified_position": 135,
+      "gym:no_local_public_permalink": 11,
+      "cai:no_verified_public_office": 160,
+      "trekking:project_not_admitted_without_complete_scene_geometry": 29
+    }
+  },
+  "composition": {
+    "acceptedInputs": 2211,
+    "candidateAnchors": 1627,
+    "rejected": {
+      "geometry_over_15_km": 2,
+      "anchor_insufficient_compact_group": 466,
+      "plain_settlement_cluster": 97,
+      "duplicate_exact_members": 731,
+      "duplicate_near_similar_group": 110
+    }
+  },
+  "byRegion": {
+    "Abruzzo": 12,
+    "Friuli Venezia Giulia": 45,
+    "Lombardia": 219,
+    "Marche": 1,
+    "Piemonte": 145,
+    "Savoia Francia": 1,
+    "Sicilia": 1,
+    "Svizzera": 1,
+    "Toscana": 5,
+    "Trentino-Alto Adige": 156,
+    "Valle d'Aosta": 20,
+    "Veneto": 89,
+    "non determinata": 91
+  },
+  "byRegionBasis": {
+    "anchor_source": 369,
+    "non determinata": 91,
+    "unique_region_among_members": 326
+  },
+  "byType": {
+    "alta_montagna": 67,
+    "arrampicata": 264,
+    "escursionismo": 10,
+    "territorio": 402,
+    "urbano_e_montano": 15,
+    "vallata": 28
+  },
+  "byDiameterKm": {
+    "8–12": 93,
+    "<=8": 693
+  },
+  "byCount": {
+    "3": 228,
+    "4": 191,
+    "5": 138,
+    "6": 90,
+    "7": 132,
+    "8": 7
+  },
+  "containing": {
+    "bivacco": 462,
+    "crag": 495,
+    "ferrata": 15,
+    "gym": 15,
+    "lake": 6,
+    "pass": 26,
+    "refuge": 527,
+    "route": 91,
+    "summit": 128,
+    "town": 518
+  },
+  "byMemberTier": {
+    "G1": 2340,
+    "G2": 1157,
+    "public_catalogue": 15,
+    "public_curated": 146
+  },
+  "bySceneTier": {
+    "all_G2": 11,
+    "mixed_with_G2": 579,
+    "no_G2_members": 196
+  },
+  "examples": [
+    [
+      "territory-v2-02fa4200a5239042",
+      "Rifugio Puez",
+      "Trentino-Alto Adige",
+      "urbano_e_montano",
+      7.03,
+      [
+        [
+          "Rifugio Puez",
+          "refuge",
+          "/rifugi/rifugio-puez-cai-921900203/"
+        ],
+        [
+          "Sassongher",
+          "summit",
+          "/cime/sassongher/"
+        ],
+        [
+          "Colfosco",
+          "town",
+          "/borghi/colfosco-corvara-in-badia/"
+        ],
+        [
+          "Corvara in Badia",
+          "town",
+          "/comuni/corvara-in-badia/"
+        ],
+        [
+          "Murfrëit - Mëisules",
+          "crag",
+          "/falesie/murfreit-meisules/"
+        ],
+        [
+          "Boulder Center Corvara",
+          "gym",
+          "/palestre/boulder-center-corvara/"
+        ]
+      ]
+    ],
+    [
+      "territory-v2-19bff7aedb2750cb",
+      "Col Rodella",
+      "Trentino-Alto Adige",
+      "alta_montagna",
+      7.26,
+      [
+        [
+          "Col Rodella",
+          "summit",
+          "/cime/col-rodella/"
+        ],
+        [
+          "Passo di Sella",
+          "pass",
+          "/passi/passo-di-sella/"
+        ],
+        [
+          "PASSO SELLA",
+          "refuge",
+          "/rifugi/passo-sella-cai-921900206/"
+        ],
+        [
+          "Canazei",
+          "town",
+          "/comuni/canazei/"
+        ],
+        [
+          "Penia",
+          "town",
+          "/borghi/penia/"
+        ],
+        [
+          "Col Rodella",
+          "crag",
+          "/falesie/col-rodella/"
+        ],
+        [
+          "Sass Pordoi",
+          "summit",
+          "/cime/sass-pordoi/"
+        ]
+      ]
+    ],
+    [
+      "territory-v2-3b7732e0c2ad5286",
+      "Siusi allo Sciliar",
+      "Trentino-Alto Adige",
+      "vallata",
+      7.55,
+      [
+        [
+          "Siusi allo Sciliar",
+          "town",
+          "/borghi/siusi-allo-sciliar/"
+        ],
+        [
+          "Castelrotto",
+          "town",
+          "/comuni/castelrotto/"
+        ],
+        [
+          "Compatsch",
+          "town",
+          "/borghi/compatsch-castelrotto/"
+        ],
+        [
+          "Siusi allo Sciliar",
+          "crag",
+          "/falesie/siusi-allo-sciliar/"
+        ],
+        [
+          "MALGA BOCCIA",
+          "bivacco",
+          "/bivacchi/malga-boccia-cai-921900208/"
+        ],
+        [
+          "Sentiero 15A",
+          "route",
+          "/route/osm-hiking-10556383/"
+        ],
+        [
+          "Schnürlsteig",
+          "route",
+          "/route/osm-hiking-11340957/"
+        ]
+      ]
+    ],
+    [
+      "territory-v2-1af453bad85e343d",
+      "Rifugio Franz Kostner al Vallon",
+      "Trentino-Alto Adige",
+      "urbano_e_montano",
+      7.13,
+      [
+        [
+          "Rifugio Franz Kostner al Vallon",
+          "refuge",
+          "/rifugi/rifugio-franz-kostner-al-vallon-cai-921900202/"
+        ],
+        [
+          "Piz Boe",
+          "summit",
+          "/cime/piz-boe/"
+        ],
+        [
+          "Colfosco",
+          "town",
+          "/borghi/colfosco-corvara-in-badia/"
+        ],
+        [
+          "Corvara in Badia",
+          "town",
+          "/comuni/corvara-in-badia/"
+        ],
+        [
+          "Sentiero SI",
+          "route",
+          "/route/osm-hiking-11628199/"
+        ],
+        [
+          "Bec De Roces",
+          "crag",
+          "/falesie/bec-de-roces/"
+        ],
+        [
+          "Rifugio Boé",
+          "refuge",
+          "/rifugi/rifugio-boe-cai-921800106/"
+        ],
+        [
+          "Boulder Center Corvara",
+          "gym",
+          "/palestre/boulder-center-corvara/"
+        ]
+      ]
+    ],
+    [
+      "territory-v2-03f1b48b1d461f8d",
+      "MONTE CALINO/SAN PIETRO",
+      "Trentino-Alto Adige",
+      "territorio",
+      7.71,
+      [
+        [
+          "MONTE CALINO/SAN PIETRO",
+          "refuge",
+          "/rifugi/monte-calino-san-pietro-cai-921800164/"
+        ],
+        [
+          "Tenno",
+          "town",
+          "/comuni/tenno/"
+        ],
+        [
+          "Volta di No",
+          "crag",
+          "/falesie/volta-di-no/"
+        ],
+        [
+          "Via ferrata Colodri – Colt",
+          "ferrata",
+          "/ferrate/colodri-colt/"
+        ],
+        [
+          "SANTA BARBARA",
+          "bivacco",
+          "/bivacchi/santa-barbara-cai-921800166/"
+        ],
+        [
+          "Riva del Garda",
+          "town",
+          "/comuni/riva-del-garda/"
+        ],
+        [
+          "Via ferrata dell’Amicizia – Cima SAT",
+          "ferrata",
+          "/ferrate/amicizia-cima-sat/"
+        ]
+      ]
+    ],
+    [
+      "territory-v2-e4fce6e7edfa7014",
+      "Sentiero SI",
+      "Trentino-Alto Adige",
+      "urbano_e_montano",
+      10.09,
+      [
+        [
+          "Sentiero SI",
+          "route",
+          "/route/osm-hiking-11628130/"
+        ],
+        [
+          "Colfosco",
+          "town",
+          "/borghi/colfosco-corvara-in-badia/"
+        ],
+        [
+          "Corvara in Badia",
+          "town",
+          "/comuni/corvara-in-badia/"
+        ],
+        [
+          "Sassongher",
+          "summit",
+          "/cime/sassongher/"
+        ],
+        [
+          "Rifugio Franz Kostner al Vallon",
+          "refuge",
+          "/rifugi/rifugio-franz-kostner-al-vallon-cai-921900202/"
+        ],
+        [
+          "Murfrëit - Mëisules",
+          "crag",
+          "/falesie/murfreit-meisules/"
+        ],
+        [
+          "Piz Boe",
+          "summit",
+          "/cime/piz-boe/"
+        ],
+        [
+          "Boulder Center Corvara",
+          "gym",
+          "/palestre/boulder-center-corvara/"
+        ]
+      ]
+    ]
+  ]
+}
