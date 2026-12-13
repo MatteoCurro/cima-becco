@@ -72,6 +72,26 @@
       "sha256": "a6ed2f5071db326556c17ba9d4dc2c007aa7e4b75c8c17cfb1a87c7297c2fc7e",
       "pointCount": 241,
       "channel": "reviewed-vieferrate"
+    },
+    {
+      "id": "cb-ferrata-vf-rio-secco-cadino",
+      "slug": "via-ferrata-rio-secco-cadino",
+      "number": "E490",
+      "objectId": 39218,
+      "filename": "rio-secco-e490.gpx",
+      "sha256": "8b13becde83793b65210fca671049356edbc9392a4996cb42c6260a495bc080c",
+      "pointCount": 92,
+      "channel": "reviewed-vieferrate"
+    },
+    {
+      "id": "cb-ferrata-vf-sosat-dolomiti-brenta",
+      "slug": "via-ferrata-sosat-dolomiti-brenta",
+      "number": "O305B",
+      "objectId": 39517,
+      "filename": "sosat-o305b.gpx",
+      "sha256": "63001c2b44356d39bef1f5d825ba31fd88266ad222dedb4d56d0f24b74a78869",
+      "pointCount": 339,
+      "channel": "reviewed-vieferrate"
     }
   ]
 }

@@ -3,7 +3,7 @@
   "releaseChannel": "FERRATA_VIEFERRATE_REVIEWED_G2_V1",
   "isPublished": true,
   "counts": {
-    "informativeG2Published": 86,
+    "informativeG2Published": 88,
     "totalVieFerrateSources": 249
   },
   "entities": [
@@ -6061,6 +6061,110 @@
       "operationalStatusVerified": false
     },
     {
+      "sourceId": "vieferrate:article:316d6d75e18b6c05d10d",
+      "status": "published",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/trentino-alto-adige/97-alpi-fiemme/183-rio-secco.html",
+      "checkedAt": "2026-12-07",
+      "canonicalId": "cb-ferrata-vf-rio-secco-cadino",
+      "kind": "ferrata",
+      "slug": "via-ferrata-rio-secco-cadino",
+      "name": "Via ferrata del Rio Secco a Cadino",
+      "identityEvidence": [
+        {
+          "url": "https://www.vieferrate.it/pag-relazioni/trentino-alto-adige/97-alpi-fiemme/183-rio-secco.html",
+          "note": "Identità storica della medesima ferrata."
+        },
+        {
+          "url": "https://www.sat.tn.it/wp-content/uploads/2026/03/7.-Catasto-SAT-al-30.11.2025.pdf",
+          "note": "Classificazione, segnavia ed estremi del percorso nel catasto SAT al 30/11/2025."
+        },
+        {
+          "url": "https://geodati.gov.it/geoportale/visualizzazione-metadati/scheda-metadati?metadataid=p_TN%3Af3547bc8-bf1e-4731-85d2-2084d1f4ba07",
+          "note": "Identità PAT confermata dal numero provinciale e punto cartografico sul tracciato."
+        },
+        {
+          "url": "https://www.visitrotaliana.it/en/itineraries/rio-secco-via-ferrata",
+          "note": "Itinerario turistico di San Michele all’Adige, dati del giro completo."
+        },
+        {
+          "url": "https://www.satarco.it/clientfiles/attachment/20231002142046_FERRATA%20RIO%20SECCO%20081023.pdf",
+          "note": "Sezione SAT: località Cadino, avvicinamento 490 e rientro 489."
+        },
+        {
+          "url": "https://www.sat.tn.it/chiusura-via-ferrata-del-rio-secco-cadino-faedo-sat-e490-e-la-relativa-ferrata-di-rientro-e489/",
+          "note": "Chiusura storica limitata a ottobre 2022; conferma la distinzione tra E490 ed E489."
+        },
+        {
+          "url": "https://www.sat.tn.it/sentieri/sentieri-chiusi/",
+          "note": "Mappa SAT da consultare per gli avvisi operativi; nessuna apertura attestata."
+        },
+        {
+          "url": "https://sentieri.sat.tn.it/webapps/schede-sentieri?numero=E490",
+          "note": "Scheda SAT del tracciato; non costituisce conferma datata di accesso o apertura."
+        }
+      ],
+      "geo": {
+        "lat": 46.2173274,
+        "lng": 11.1559972,
+        "role": "ferrata_reference",
+        "method": "crosschecked",
+        "sourceUrl": "https://geodati.gov.it/geoportale/visualizzazione-metadati/scheda-metadati?metadataid=p_TN%3Af3547bc8-bf1e-4731-85d2-2084d1f4ba07",
+        "precisionNote": "Vertice del vettoriale PAT (accuratezza dichiarata 50 m). Non è un attacco né un accesso stradale."
+      },
+      "editorial": {
+        "summary": "Via ferrata nella forra del Rio Secco, a Cadino di San Michele all’Adige, con rientro attrezzato distinto.",
+        "ferrata": "L’E490 percorre la gola del Rio Secco, dove i traversi nel canyon alternano passaggi attrezzati e balzi di roccia. Il catasto SAT segna il tracciato dalla quota 252 m alla Val dei Teari; la linea del tratto principale non coincide con l’intera escursione.",
+        "approach": "Da Cadino, sul lato della statale verso il versante, la SAT indica il sentiero 490 verso l’imbocco della gola. Il riferimento in mappa è lungo il percorso, non all’attacco.",
+        "return": "Per il rientro verso Cadino la SAT identifica l’E489, un percorso attrezzato separato dall’E490. Non è incluso nella linea della ferrata principale.",
+        "planning": "Stato di percorribilità non confermato. In forra le condizioni possono cambiare con le piogge. Prima dell’uscita controlla il meteo e gli avvisi SAT."
+      },
+      "facts": {
+        "originalGrade": "EEA-MD",
+        "gradeScale": "CAI · catasto SAT",
+        "trailRef": "E490",
+        "sourceDurationsMinutesByRole": {
+          "wholeTour": 165
+        },
+        "sourceGainMetresByRole": {
+          "wholeTourGainM": 435
+        },
+        "wholeTourDistanceM": 2510,
+        "provenance": {
+          "grade": {
+            "sourceUrl": "https://www.sat.tn.it/wp-content/uploads/2026/03/7.-Catasto-SAT-al-30.11.2025.pdf",
+            "method": "reported"
+          },
+          "wholeTour": {
+            "sourceUrl": "https://www.visitrotaliana.it/en/itineraries/rio-secco-via-ferrata",
+            "method": "reported"
+          }
+        },
+        "reviewGeometry": {
+          "status": "pat_alignment_in_preview",
+          "pullRequest": "https://github.com/MatteoCurro/cima-becco/pull/421",
+          "asset": "rio-secco-e490.gpx",
+          "sha256": "8b13becde83793b65210fca671049356edbc9392a4996cb42c6260a495bc080c",
+          "scope": "provincial_named_ferrata_alignment"
+        },
+        "operationalStatus": {
+          "state": "not_confirmed",
+          "checkedAt": "2026-12-07",
+          "sourceUrl": "https://sentieri.sat.tn.it/webapps/schede-sentieri?numero=E490"
+        }
+      },
+      "attribution": {
+        "sourceUrl": "https://www.vieferrate.it/pag-relazioni/trentino-alto-adige/97-alpi-fiemme/183-rio-secco.html",
+        "licenceNote": "Testo originale su dati fattuali SAT, cartografia PAT CC0 e fonti territoriali; nessun testo, fotografia o GPX di terzi riprodotto.",
+        "author": "Cima Becco"
+      },
+      "qualityGate": "G2",
+      "seoIndexable": true,
+      "routingAllowed": false,
+      "safetyVerified": false,
+      "technicalRouteGeometryVerified": false,
+      "operationalStatusVerified": false
+    },
+    {
       "sourceId": "vieferrate:article:8b091e88fea67dd570a2",
       "status": "published",
       "sourceUrl": "https://www.vieferrate.it/pag-relazioni/emilia-romagna/62-appennini-bolognesi/27-rocca-di-badolo.html",
@@ -6362,6 +6466,95 @@
         "sourceUrl": "https://www.vieferrate.it/pag-relazioni/lombardia/63-prealpi-lombarde/148-simone-contessi.html",
         "licenceNote": "Rielaborazione editoriale originale su dati VieFerrate.it; permesso di riuso dichiarato dal titolare del progetto, variante di licenza del singolo contributo da controllare; nessun media o GPX di terzi copiato.",
         "author": "VieFerrate.it / autore come indicato alla fonte"
+      },
+      "qualityGate": "G2",
+      "seoIndexable": true,
+      "routingAllowed": false,
+      "safetyVerified": false,
+      "technicalRouteGeometryVerified": false,
+      "operationalStatusVerified": false
+    },
+    {
+      "sourceId": "vieferrate:article:0ba1af3482eb33c41ff6",
+      "status": "published",
+      "sourceUrl": "https://www.vieferrate.it/pag-relazioni/trentino-alto-adige/58-brenta/203-sosat.html",
+      "checkedAt": "2026-12-07",
+      "canonicalId": "cb-ferrata-vf-sosat-dolomiti-brenta",
+      "kind": "ferrata",
+      "slug": "via-ferrata-sosat-dolomiti-brenta",
+      "name": "Via ferrata SOSAT nelle Dolomiti di Brenta",
+      "identityEvidence": [
+        {
+          "url": "https://www.vieferrate.it/pag-relazioni/trentino-alto-adige/58-brenta/203-sosat.html",
+          "note": "Identità storica della medesima ferrata."
+        },
+        {
+          "url": "https://www.sat.tn.it/wp-content/uploads/2026/03/7.-Catasto-SAT-al-30.11.2025.pdf",
+          "note": "Classificazione, segnavia ed estremi del percorso nel catasto SAT al 30/11/2025."
+        },
+        {
+          "url": "https://geodati.gov.it/geoportale/visualizzazione-metadati/scheda-metadati?metadataid=p_TN%3Af3547bc8-bf1e-4731-85d2-2084d1f4ba07",
+          "note": "Identità PAT confermata dal numero provinciale e punto cartografico sul tracciato."
+        },
+        {
+          "url": "https://www.campigliodolomiti.it/it/itinerari/sentiero-attrezzato-sosat-via-ferrata-nelle-dolomiti-di-brenta",
+          "note": "APT: collegamento tra versante Brentei/Alimonta e settore Tuckett, esposizione, percorso e tempi indicativi."
+        },
+        {
+          "url": "https://www.pnab.it/it/il-parco/pagine/scheda-punto-d-interesse/vallesinella",
+          "note": "Parco Adamello Brenta: accessi territoriali da Vallesinella, collegamenti ai rifugi e identità SOSAT distinta da Benini."
+        },
+        {
+          "url": "https://www.sat.tn.it/sentieri/sentieri-chiusi/",
+          "note": "Mappa SAT da consultare per gli avvisi operativi; nessuna apertura attestata."
+        },
+        {
+          "url": "https://sentieri.sat.tn.it/webapps/schede-sentieri?numero=O305B",
+          "note": "Scheda SAT del tracciato; non costituisce conferma datata di accesso o apertura."
+        }
+      ],
+      "geo": {
+        "lat": 46.184012,
+        "lng": 10.874692,
+        "role": "ferrata_reference",
+        "method": "crosschecked",
+        "sourceUrl": "https://geodati.gov.it/geoportale/visualizzazione-metadati/scheda-metadati?metadataid=p_TN%3Af3547bc8-bf1e-4731-85d2-2084d1f4ba07",
+        "precisionNote": "Vertice del vettoriale PAT (accuratezza dichiarata 50 m). Non è un attacco né un accesso stradale."
+      },
+      "editorial": {
+        "summary": "Il SOSAT collega il Vallone dei Brentei al Vallone del Tuckett sul versante occidentale delle Dolomiti di Brenta.",
+        "ferrata": "Le cenge sotto le Punte di Campiglio sono il filo del percorso. I passaggi verticali e l’esposizione richiedono esperienza anche dove la difficoltà tecnica è contenuta; non tutta la traversata è attrezzata. Il catasto SAT identifica il collegamento come O305B, distinto da Bocchette Alte e Benini.",
+        "approach": "Vallesinella è un accesso ai rifugi della zona. Il percorso si organizza dal versante Brentei–Alimonta o dal settore Tuckett, secondo il verso scelto.",
+        "return": "Dopo la traversata il rientro dipende dal rifugio e dal verso scelti. I collegamenti dei rifugi con Vallesinella sono separati dal tratto O305B.",
+        "planning": "Stato di percorribilità non confermato. Le durate del solo SOSAT non comprendono l’avvicinamento e il rientro. Per le condizioni in quota consulta gli avvisi SAT."
+      },
+      "facts": {
+        "originalGrade": "EEA-D",
+        "gradeScale": "CAI · catasto SAT",
+        "trailRef": "O305B",
+        "provenance": {
+          "grade": {
+            "sourceUrl": "https://www.sat.tn.it/wp-content/uploads/2026/03/7.-Catasto-SAT-al-30.11.2025.pdf",
+            "method": "reported"
+          }
+        },
+        "reviewGeometry": {
+          "status": "pat_alignment_in_preview",
+          "pullRequest": "https://github.com/MatteoCurro/cima-becco/pull/421",
+          "asset": "sosat-o305b.gpx",
+          "sha256": "63001c2b44356d39bef1f5d825ba31fd88266ad222dedb4d56d0f24b74a78869",
+          "scope": "provincial_named_ferrata_alignment"
+        },
+        "operationalStatus": {
+          "state": "not_confirmed",
+          "checkedAt": "2026-12-07",
+          "sourceUrl": "https://sentieri.sat.tn.it/webapps/schede-sentieri?numero=O305B"
+        }
+      },
+      "attribution": {
+        "sourceUrl": "https://www.vieferrate.it/pag-relazioni/trentino-alto-adige/58-brenta/203-sosat.html",
+        "licenceNote": "Testo originale su dati fattuali SAT, cartografia PAT CC0 e fonti territoriali; nessun testo, fotografia o GPX di terzi riprodotto.",
+        "author": "Cima Becco"
       },
       "qualityGate": "G2",
       "seoIndexable": true,
