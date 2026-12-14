@@ -1,0 +1,43 @@
+name: Publisher release lanes contract
+on:
+  pull_request:
+    paths:
+      - 'scripts/atlas_v2_release_lanes.mjs'
+      - 'scripts/test_atlas_v2_release_lanes.mjs'
+      - 'scripts/atlas_v2_release_runner.mjs'
+      - 'src/lib/atlasFastServices*'
+      - 'src/components/RefugeProfile.tsx'
+      - 'src/components/AtlasV2PublicationControls.tsx'
+      - 'docs/sql/atlas_v2_fast_services.sql'
+      - '.github/workflows/deploy.yml'
+      - '.github/workflows/atlas-publisher-lanes-contract.yml'
+  push:
+    branches: [feat/atlas-publisher-release-lanes-20261211]
+    paths:
+      - 'scripts/atlas_v2_release_lanes.mjs'
+      - 'scripts/test_atlas_v2_release_lanes.mjs'
+      - 'scripts/atlas_v2_release_runner.mjs'
+      - 'src/lib/atlasFastServices*'
+      - 'src/components/RefugeProfile.tsx'
+      - 'src/components/AtlasV2PublicationControls.tsx'
+      - 'docs/sql/atlas_v2_fast_services.sql'
+      - '.github/workflows/deploy.yml'
+      - '.github/workflows/atlas-publisher-lanes-contract.yml'
+permissions:
+  contents: read
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: node --test scripts/test_atlas_v2_release_lanes.mjs scripts/test_atlas_v2_release_readback.mjs
+      - run: node --check scripts/atlas_v2_release_runner.mjs
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npx vitest run src/lib/atlasFastServices.test.ts src/lib/refugeEditorial.test.tsx src/lib/hutEditorial.test.tsx
