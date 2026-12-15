@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import {releasePlan} from './atlas_v2_release_lanes.mjs';
 import {join} from 'node:path';
 import {createHash} from 'node:crypto';
 import {gunzipSync,gzipSync} from 'node:zlib';
@@ -23,10 +24,10 @@ const sha=b=>createHash('sha256').update(b).digest('hex');
 const action=process.argv[2];
 if(action==='plan'){
  const s=await (await call('release-state')).json();
- const mode=s.stage_id?'reuse':s.pending?'generate':s.active_sha?'reuse':'none';
- const build=process.env.GITHUB_EVENT_NAME!=='schedule'||s.stage_id||s.pending;
- fs.appendFileSync(process.env.GITHUB_OUTPUT,'build='+Boolean(build)+'\nmode='+mode+'\n');
- console.log(JSON.stringify({mode,pending:s.pending,staged:Boolean(s.stage_id)}));
+ const lane=process.env.ATLAS_RELEASE_LANE??(process.env.GITHUB_EVENT_NAME==='push'?'data':'cms');
+ const plan=releasePlan(s,lane);
+ fs.appendFileSync(process.env.GITHUB_OUTPUT,'build='+plan.build+'\nmode='+plan.mode+'\nlane='+plan.lane+'\n');
+ console.log(JSON.stringify({...plan,pending:s.pending,staged:Boolean(s.stage_id)}));
 }else if(action==='reuse'){
  fs.mkdirSync(root,{recursive:true});
  const s=await (await call('release-state')).json(),target=s.stage_id?s.staged_sha:s.active_sha;
@@ -35,7 +36,10 @@ if(action==='plan'){
   if(sha(packed)!==target||r.headers.get('X-Atlas-Release-Sha256')!==target)throw Error('Invalid release archive');
   fs.writeFileSync(file,gunzipSync(packed),{flag:'wx',mode:0o600});
  }
- fs.writeFileSync(join(root,'stage.json'),JSON.stringify({stage_id:s.stage_id,sha256:target}),{flag:'wx',mode:0o600});
+ const actualLane=s.stage_id?(s.stage_kind==='rollback'?'rollback':'recovery'):'data';
+ if(process.env.EXPECTED_RELEASE_LANE&&actualLane!==process.env.EXPECTED_RELEASE_LANE)throw Error('Release stage changed; replan before deployment');
+ if(actualLane==='rollback'&&!Array.isArray(s.rollback_removed))throw Error('Missing attested rollback membership');
+ fs.writeFileSync(join(root,'stage.json'),JSON.stringify({stage_id:s.stage_id,sha256:target,stage_kind:s.stage_kind,rollback_removed:actualLane==='rollback'?s.rollback_removed:[]}),{flag:'wx',mode:0o600});
 }else if(action==='photos'){
  if(fs.existsSync(file)){
   const pack=JSON.parse(fs.readFileSync(file,'utf8')),stage=fs.existsSync(join(root,'stage.json'))?JSON.parse(fs.readFileSync(join(root,'stage.json'),'utf8')):null;
