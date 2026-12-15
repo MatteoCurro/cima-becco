@@ -39,3 +39,20 @@ test('mixed published GeoNames request forwards historical reservations to the C
  assert.notEqual(result.inserted[0].path,history[0].path);
  assert.equal(result.catalog.entities[0].slug,'legacy');
 });
+
+test('verified C2C legacy match adds a G1 dossier but keeps the original marker and alias',()=>{
+ const raw=[100,'Monte di prova',46,12,2450,'s','IT','MT'];
+ const entry={external_id:'123',geonames_id:'100',tile:'45_10',distance_m:0,elevation_delta_m:0,legacy:raw,decision:'verified'};
+ const context={entries:new Map([['123',entry]]),getRow:()=>raw,tileSize:5};
+ const result=insertC2cSummits({entities:[]},[request],context);
+ const [p]=c2cSummitRows(result.catalog);
+ assert.equal(p.sourceIds.geonames,'100');
+ assert.deepEqual(p.slugAliases,['gn100-45x10','c2c-123']);
+ assert.deepEqual(p.geo.point,{lat:46,lng:12});
+ assert.equal(p.quality.seoIndexable,false);
+ assert.throws(()=>insertC2cSummits({entities:[{id:'other',slug:'other',sourceIds:{geonames:'100'}}]},[request],context),/Duplicate GeoNames/);
+ assert.throws(()=>insertC2cSummits({entities:[]},[request],{...context,getRow:()=>[...raw.slice(0,4),2500,...raw.slice(5)]}),/evidence changed/);
+ assert.throws(()=>insertC2cSummits({entities:[]},[request],{...context,entries:new Map([['123',{...entry,decision:'territorial_review'}]])}),/requires review/);
+ const bad={...p,slugAliases:['gn999-45x10','c2c-123']};
+ assert.throws(()=>c2cSummitRows({c2cEntities:[bad]}));
+});
