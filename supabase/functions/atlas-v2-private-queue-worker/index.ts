@@ -1,7 +1,7 @@
 // Private shadow worker. No public deploy, no unrestricted database API.
 // Candidate acceptance uses an exact expiring commit; after integration only
 // owner-controlled main/manual workflow can export queued private revisions.
-import {buildStageMembers} from './stage_members.ts';
+import {buildStageMembers,jsonArrayParameter} from './stage_members.ts';
 import {createRemoteJWKSet,jwtVerify} from 'npm:jose@5.9.6';
 import postgres from 'npm:postgres@3.4.5';
 import {createClient} from 'npm:@supabase/supabase-js@2.49.4';
@@ -131,7 +131,7 @@ Deno.serve(async req=>{
    const again=await fingerprint(tx);if(again.digest!==before.digest||again.queueDigest!==before.queueDigest||again.queued!==before.queued||again.effective!==before.effective||again.invalid)throw Error('stale');
    await tx.unsafe("insert into cima_atlas_v2_private.publication_exports(sha256,storage_key,baseline_commit,snapshot_digest,request_count,changed_files,stored_bytes) values($1,$2,$3,$4,$5,$6,$7) on conflict(sha256) do nothing",[sha,key,baseline,before.digest,effective.length,pack.files.length,raw.length]);
    const members=await buildStageMembers(tx,plan.requests,byId);
-   const inserted=await tx.unsafe("insert into cima_atlas_v2_private.release_members(export_sha256,request_id,entity_id,public_path,draft_path) select $1,m.request_id,m.entity_id,m.public_path,m.draft_path from jsonb_to_recordset($2::jsonb) as m(request_id uuid,entity_id uuid,public_path text,draft_path text) returning request_id",[sha,JSON.stringify(members)]);
+   const inserted=await tx.unsafe("insert into cima_atlas_v2_private.release_members(export_sha256,request_id,entity_id,public_path,draft_path) select $1,m.request_id,m.entity_id,m.public_path,m.draft_path from jsonb_to_recordset($2::jsonb) as m(request_id uuid,entity_id uuid,public_path text,draft_path text) returning request_id",[sha,jsonArrayParameter(tx,members)]);
    if(inserted.length!==members.length)throw Error('incomplete release members');
    const ids=ready.map((q:any)=>q.request_id);
    const updated=await tx.unsafe("update cima_atlas_v2_private.publication_queue set state='exported',finished_at=now(),export_sha256=$1 where request_id=any($2::uuid[]) and state='ready_for_shadow' returning request_id",[sha,ids]);
@@ -141,5 +141,5 @@ Deno.serve(async req=>{
   });return json(result);
  }
  return json({error:'action unavailable'},400);
- }catch(e){console.error('atlas private queue worker failed');return json({error:'worker failed'},500);}
+ }catch(e){const code=(e as {code?:unknown})?.code;console.error('atlas private queue worker failed',typeof code==='string'&&/^[0-9A-Z]{5}$/.test(code)?code:'internal');return json({error:'worker failed'},500);}
 });

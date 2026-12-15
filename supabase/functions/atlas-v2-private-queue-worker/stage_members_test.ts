@@ -6,8 +6,9 @@ const proof=(n:number)=>({entity_id:'e'+n,payload:{name:'Monte '+n,lat:46,lon:12
 const hist=(n:number)=>({entity_id:'e'+n,public_path:'/cime/monte-'+n+'/',draft_path:'/original/'+n+'/'});
 function fake(proofs:any[],history:any[],clash:any[]=[]){
  let calls=0;
- return {get calls(){return calls;},async unsafe(query:string,args:unknown[]){calls++;
+ return {get calls(){return calls;},json(value:unknown){check(Array.isArray(value),'JSONB parameter was serialized prematurely');return value;},async unsafe(query:string,args:unknown[]){calls++;
   check(args.length===1,'expected scoped argument');
+  if(query.includes('jsonb_to_recordset'))check(Array.isArray(args[0]),'recordset expects typed array parameter');
   if(query.includes('import_batch_items'))return proofs;
   if(query.includes('select distinct on (m.entity_id)'))return history;
   if(query.includes('where exists(select 1 from public.cima_atlas_entities'))return clash;

@@ -1,3 +1,9 @@
+/** Pass a typed JSONB parameter, not a pre-serialized JSON string. postgres.js
+ * serializes typed parameters itself, including with prepare:false. */
+export function jsonArrayParameter(tx:any,rows:unknown[]){
+ if(!Array.isArray(rows))throw Error('Release JSON parameter must be an array');
+ return tx.json(rows);
+}
 /** Pure release membership validation; database access is limited to three set-based lookups.
  * Transaction and locks are owned by the caller. No writes or public activation here.
  */
@@ -13,13 +19,13 @@ export async function buildStageMembers(tx:any,requests:any[],byId:Map<any,any>)
    const summitAdditions=additions.filter((a:any)=>a.kind==='summit'&&/^c2c:waypoint:[1-9][0-9]*$/.test(a.atlas_id));
    const proofRows=summitAdditions.length?await tx.unsafe(
     "with requested as (select * from jsonb_to_recordset($1::jsonb) as a(entity_id uuid,atlas_id text,public_path text)) select distinct on (a.entity_id) a.entity_id,d.payload from requested a join cima_atlas_v2_private.import_batch_items i on i.canonical_entity_id=a.entity_id join cima_atlas_v2_private.import_batches b using(import_batch_id) join cima_atlas_v2_private.entity_data d on d.entity_id=a.entity_id join cima_atlas_v2_private.source_documents s on s.source_id=d.origin_source_id where i.decision='create_draft' and b.state='sealed' and b.mapping_version='summit-full-catalog-crosswalk-v1' and d.origin='external' and s.provider='camptocamp' and s.document_kind='waypoint' and s.external_id=split_part(a.atlas_id,':',3) and s.territorial_scope='italy_reference_point' and s.rights->>'id'='CC-BY-SA-3.0' order by a.entity_id,i.item_id",
-    [JSON.stringify(summitAdditions)]):[];
+    [jsonArrayParameter(tx,summitAdditions)]):[];
    const historyRows=additions.length?await tx.unsafe(
     "select distinct on (m.entity_id) m.entity_id,m.public_path,m.draft_path from cima_atlas_v2_private.release_members m where m.entity_id=any($1::uuid[]) and m.public_path is not null order by m.entity_id,m.export_sha256",
     [additions.map((a:any)=>a.entity_id)]):[];
    const clashes=summitAdditions.length?await tx.unsafe(
     "with requested as (select * from jsonb_to_recordset($1::jsonb) as a(entity_id uuid,public_path text)) select a.entity_id from requested a where exists(select 1 from public.cima_atlas_entities e where e.path=a.public_path and e.entity_id<>a.entity_id) or exists(select 1 from cima_atlas_v2_private.release_members m where m.public_path=a.public_path and m.entity_id<>a.entity_id)",
-    [JSON.stringify(summitAdditions)]):[];
+    [jsonArrayParameter(tx,summitAdditions)]):[];
    const proofByEntity=new Map(proofRows.map((r:any)=>[r.entity_id,r.payload]));
    const historyByEntity=new Map(historyRows.map((r:any)=>[r.entity_id,r]));
    const clashing=new Set(clashes.map((r:any)=>r.entity_id));
