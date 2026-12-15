@@ -1,0 +1,898 @@
+{
+  "schema": "cimabecco.c2c-itinerary-shadow-manifest.v1",
+  "archive_artifact": 16266717006,
+  "route_crosswalk_artifact": 16875730893,
+  "entries": [
+    {
+      "kind": "itinerary",
+      "external_id": "57792",
+      "content_sha256": "1adbf0c1c93562d44a362e29fce330c950c37c9dfff92bec9efa9e593eec5f4a",
+      "title_sha256": "0aa26cdae2478030b1c9e907a5996b6a0d0dab9170801e6650e44533decc7138",
+      "points": 98,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "itinerary",
+      "external_id": "181033",
+      "content_sha256": "9cc77af2dcd2c9be68cacf77ebdb0ead7596a31bb114105d3188fd07a15722ef",
+      "title_sha256": "f74fb753b32e714258c0ea77bd1104758a3e78c6cb48d575d0c150e0455f72fd",
+      "points": 497,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "itinerary",
+      "external_id": "386038",
+      "content_sha256": "e2ac4da8da37bd5c854e125b806070b334daf2bc7235a2dd30bc941d7363874b",
+      "title_sha256": "7d4be225c5947e67febcd2f0a3109dceee8ffc2b0ce9c42ebcef9422192458d3",
+      "points": 441,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "itinerary",
+      "external_id": "590916",
+      "content_sha256": "8a2d994189b08c839a557db1aee622827ebb2a231862ab34c259db0f97e52d9d",
+      "title_sha256": "4b38469e2bedecce6b53cd10e837484679c33fce1c0062c71ab58f85e26ea78c",
+      "points": 181,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "itinerary",
+      "external_id": "694126",
+      "content_sha256": "6b11c67ff3feffe372952c20de13be14f792e02e25bc672c19cd3119e0915b13",
+      "title_sha256": "1491fdda85b80554fc441ad81657f82bed9e3989d278665a38f09652466ff960",
+      "points": 397,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "itinerary",
+      "external_id": "694218",
+      "content_sha256": "36e49f5416af36c39f27f75ede16202c3ba9d240dfcbe2c61faefb435106d1be",
+      "title_sha256": "6e69afeb9d594254d709d915c2c2e55e6abb7c390dbab154d7db9f56c2b9a807",
+      "points": 369,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "itinerary",
+      "external_id": "764480",
+      "content_sha256": "f80b8caff66a62c5bd0901e39c293ded407e5223941fbb9ccd7cae72c7e19214",
+      "title_sha256": "1448a22dd48d4a558d8a254e1537c7d85afc73e0c1b55324beefa76d4d5dd091",
+      "points": 628,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "itinerary",
+      "external_id": "780802",
+      "content_sha256": "89a85a4ca0e7fc1c881a0f8eee26f42c4ead89493bc37260336384dcce58667f",
+      "title_sha256": "320df331919a9d2c48078d626e14578ca6e7a0419af73509f2c5d09c4e83ed76",
+      "points": 495,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "itinerary",
+      "external_id": "793643",
+      "content_sha256": "e6fa6c002eae1502fbb8732f5f03fd3a5a26034d8713b318cc8c0235981e31cd",
+      "title_sha256": "8e2fe7b687ee3a0c50347b3f68555c26f4dce69963ba730f8c0f1a41b84658d1",
+      "points": 252,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "itinerary",
+      "external_id": "798036",
+      "content_sha256": "432e3b433928b11f23b4df194e18d9764ec93edec957c9fa2054c2f11890e74b",
+      "title_sha256": "f18401dc3a9dcd4750ca99adbbd0d5527f64557a6f30a499dff7c105b902bf03",
+      "points": 389,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "itinerary",
+      "external_id": "800476",
+      "content_sha256": "e847dcbb960aea2b90e8ec0b8397097c615d84f2d5e9bf909703b9a614b5797e",
+      "title_sha256": "6338bbffe1d37b8bae296d9f0af70cda2079462887f0dcbc2c55a201a074cfcd",
+      "points": 582,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "itinerary",
+      "external_id": "810405",
+      "content_sha256": "2e54bacc079cf88b9cb80d8e2a47e650723cebc3b5a5f172c67544f39dacdb3d",
+      "title_sha256": "3d6e2f7c607c9b4c31613bbb9799f561218961086064d82f6bd71fca6a707585",
+      "points": 234,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "itinerary",
+      "external_id": "814553",
+      "content_sha256": "d16413904b22f9bc23f6b3bd510b37d1ec4c1c65202ce76b915ebe5c22a0bfb1",
+      "title_sha256": "da5b86243491a27c2ebb1f8825d663336f42731fe018800e7f8a8692dfb2b807",
+      "points": 181,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "itinerary",
+      "external_id": "827625",
+      "content_sha256": "5bce44c0a9a5aeb81d94ad01e44c1a145916702dc1cd9bc3d919a6557b9447ee",
+      "title_sha256": "6ab31c0036e89c43b4769773517e57f9d2e1b86ad0fed4472e96d9da97afca27",
+      "points": 18,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "itinerary",
+      "external_id": "839391",
+      "content_sha256": "468874e44d3625e6785a868f88481f06b25bb1ea82206d968376de6355b62b36",
+      "title_sha256": "0fb5c5134e5dea001aad65093e8f260e1989eb7664d2787fbf0fec9d2c12e689",
+      "points": 191,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "itinerary",
+      "external_id": "839397",
+      "content_sha256": "aea9360b44d557518c07fd002811b6b687a87097454bd34c78f625dd1ef23bd9",
+      "title_sha256": "bd0a3a2121018529cc1fd14b8275e6c324f7c1b27ef08a7cb8aaa05225441875",
+      "points": 41,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "itinerary",
+      "external_id": "920185",
+      "content_sha256": "8c3695142e6bb7233695714144ea6a033c381feadfcac0a4d8e734e3393b4a9f",
+      "title_sha256": "f1676155b61f90a38e31d88a46c1e2829a8c1c9b6a56cab7870c5251b8a64af4",
+      "points": 174,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "itinerary",
+      "external_id": "920287",
+      "content_sha256": "8774450bf34c811376a1e79285bc8fbb089e0ad628c35df8bc4b6a70ab10cdbd",
+      "title_sha256": "0457a33645d36422ff40fde9a90863b3703d93cc3c984f2296695cd58e6f4181",
+      "points": 208,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "itinerary",
+      "external_id": "921276",
+      "content_sha256": "b472f5ddd886bfb4e1e428c202b1bee211bdd313313dff1876502df68b678935",
+      "title_sha256": "4a642b80fb205c5cba1782d2dc64eab87c204bfbdbc1160a1433810dc7362518",
+      "points": 217,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "itinerary",
+      "external_id": "941501",
+      "content_sha256": "1d39cb60bef54c81b45b0bac5fd146c53c718ef54ba9392d81d7997b6f45d228",
+      "title_sha256": "9d8a19f8c9e867d1c221dd0c69a415bed377286ec7e3b240a1a7afe08bfd156d",
+      "points": 148,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "itinerary",
+      "external_id": "946014",
+      "content_sha256": "b595c403f83e22568421f0711f198ef014b51c8feb54296272280d9855a714dd",
+      "title_sha256": "d56b8d7d2da6c128faada958013d0d14fe49376b92c76dab3064606ff5a31a73",
+      "points": 135,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "itinerary",
+      "external_id": "1005684",
+      "content_sha256": "b581734113af17cef298a2449a2dd52fe4df26aeafe579a33784b2bb684bed8a",
+      "title_sha256": "0cf95c32e8255572250c9bb61b72e5d26ed2530dfcdd1ebe9f94e244a9c5d821",
+      "points": 130,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "itinerary",
+      "external_id": "1009249",
+      "content_sha256": "5a9fe4173c16de7bfe3f39cb2ac9df0cabefab0c9154321a9bcf6477d7e1050a",
+      "title_sha256": "32cf29a7b2d99a3b6eca56b2b84ff602a5edc05ea1312b70c17b42a5901c05a5",
+      "points": 144,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "itinerary",
+      "external_id": "1016429",
+      "content_sha256": "8cf99a67c881a21ea6ac70c4c19a4d5cc7b1a15630c437033d6d037456361fac",
+      "title_sha256": "0cb219a16e5fa69642e01377245e89736328da585b4a975144724f29481934f9",
+      "points": 191,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "itinerary",
+      "external_id": "1021909",
+      "content_sha256": "a26d460f6546d6acfe1c226cdd343b2dd1f89c3cf5d91adf9902cc3d41c75787",
+      "title_sha256": "d4ec011c2f93540f5ce2557df5c6a635a650871afdf421d874edc932f7501ab2",
+      "points": 55,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "itinerary",
+      "external_id": "1043576",
+      "content_sha256": "c4f50c6582a6ed2baf50c3563b4b84e09031149fdfb9a96269110b28974cea41",
+      "title_sha256": "a7c2b0aa5f94b47087eecf6158bf50aac3639746a52d4e5be70b1cc9b2dbe799",
+      "points": 125,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "itinerary",
+      "external_id": "1051300",
+      "content_sha256": "296107d76111a447587c48ed371dd982354a9d536c1c493963809f7d5ee3eebd",
+      "title_sha256": "ad03ff5a2e03031e29e1007a8dc74dbbd354d707694cf227cd983a164496906f",
+      "points": 248,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "itinerary",
+      "external_id": "1052354",
+      "content_sha256": "c8824c24c8fec4fbd4525462c1ed0b36f5d09eb01b9ea58790fb36fb5f0e7227",
+      "title_sha256": "c269c485b57645bd7daf9707038668b807fd819f97c33109c3daa2b6b4b2e33e",
+      "points": 128,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "itinerary",
+      "external_id": "1106349",
+      "content_sha256": "d9fff9657810621d1bdbee703221652c4cdefa384511b5ee431aacab43ab0308",
+      "title_sha256": "4051e2b1566e497057b8d504309f7d179eb9de3d6fd1d2d739890b0613c0ed61",
+      "points": 312,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "itinerary",
+      "external_id": "1118744",
+      "content_sha256": "70bf8ed9151edf668f605903822d7876c8e8a805095e24d87fff7709e6f39cb5",
+      "title_sha256": "735a32508dccb50d4c083c1dae7e8932f51d608ce4b29ecbf03a7e1ac2b2167a",
+      "points": 332,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "itinerary",
+      "external_id": "1121834",
+      "content_sha256": "c30c36423214a10be8187542cb50f923027c7b76a1ffb1e24e00f340fed8bbc7",
+      "title_sha256": "0a03fae9945b24c76e459cc510cb560dc601940d0bf2a7b9f842d44c0f09244a",
+      "points": 317,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "itinerary",
+      "external_id": "1121911",
+      "content_sha256": "5f0d3732b8fc613b027208ff86c7a0309c9d7799530af472df07844cae4f3b88",
+      "title_sha256": "187c97f86ee864e17e7940bc14f97e830e86baaa4a35f1bb002aaa3ff0458932",
+      "points": 449,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "itinerary",
+      "external_id": "1123723",
+      "content_sha256": "9dee82fca679b38932d0cfe55eccefeeb4db91d31f893c81d9b6254f87abecfd",
+      "title_sha256": "7d33b333337b790d8c8897491ae2892d91bc69c4584ff93626af5918230032f4",
+      "points": 452,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "itinerary",
+      "external_id": "1128645",
+      "content_sha256": "4ba11222bcf325367c105997d998ff27783ac4a70efba1bf29e0c1da7a43c752",
+      "title_sha256": "8ad7077fd01e5b35eacc5176b891b8d8fad4b1074acee1e8ade14ca6e821138d",
+      "points": 485,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "itinerary",
+      "external_id": "1129023",
+      "content_sha256": "c509fb3beb63ab3f65c3e914b6747ffdab442aac07a4a4c11d5df2146f1504eb",
+      "title_sha256": "fa6dee8a520a4f016a31b121a7aaee3c1bf26f858942715abb6c0484a1578279",
+      "points": 304,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "itinerary",
+      "external_id": "1133920",
+      "content_sha256": "cb783760b6bd9a05eb33e4124f294a6310979ea633bb7ac90f935f4d0a865f55",
+      "title_sha256": "7ceeaa1b3c8fb2131bdf79c8ed703011587e507c1b93a1ab898e727e52367e4c",
+      "points": 377,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "itinerary",
+      "external_id": "1138203",
+      "content_sha256": "a806b8c22c83943156b6ee1b718ed60489c03e05e28606bc74610502474ebeb1",
+      "title_sha256": "2d10f96574ce6323d9c18c50fcd04aa0bf6e010ac38247de0e1e7c34e97a4e68",
+      "points": 290,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "itinerary",
+      "external_id": "1142339",
+      "content_sha256": "42e2c23246482f3a7dc26f825fb9d36297ac37a0005f4f3e7bf473b521f4ea11",
+      "title_sha256": "bba87bc15ff56b6bb93fa9b8f2709d4c3dd947e5e22d3833ebb01598f4c85c50",
+      "points": 316,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "itinerary",
+      "external_id": "1148165",
+      "content_sha256": "ce063443b3a53c03c7a143c090c19f0f801d5ccdc1289f8453c4966a4e4bc713",
+      "title_sha256": "f9fc791be6cc3494c83180656ff24f701bd4838727c09ce486789729a9a33bcb",
+      "points": 658,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "itinerary",
+      "external_id": "1152209",
+      "content_sha256": "3b4eca021c555f49c5fc1d799aef87a8bbae831a46c95080a09d2aa640889e0f",
+      "title_sha256": "2ed877ce28b7b73bf33bccc845e80e11fc6fab76979b15222318e18ec474185a",
+      "points": 418,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "itinerary",
+      "external_id": "1218455",
+      "content_sha256": "218e60762a4260368265c25344ca3632eb360d26ec450b5f1a2ee8e82f7ac41c",
+      "title_sha256": "25e1ac97fd99f56ce6e6d7ee6bd6e62c10356101f4e370a3b486e6fbe974f508",
+      "points": 373,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "itinerary",
+      "external_id": "1228104",
+      "content_sha256": "c2c5b61b8d9e8d89141d950fcb779eb203b88fddf0fa2971cb5767faea03cf6c",
+      "title_sha256": "0f492685b98b070a9adbc636f0ff2420c5f4c8bd1e82f52ec10b5c9db8957df5",
+      "points": 345,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "itinerary",
+      "external_id": "1229881",
+      "content_sha256": "6a273b55fefcef0391402e1ae6640aa2d749ee573a8ef6734b6cb5f79cc35ab3",
+      "title_sha256": "4a80649342d7b689c07798f0b26a9f8a74889bd6342d61b08eb66a7035856c9b",
+      "points": 354,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "itinerary",
+      "external_id": "1232029",
+      "content_sha256": "f96fa22818e380452db65cabdf7218ebf40a29992cc50181082070b4861ce97f",
+      "title_sha256": "1cee7331bd2638aed1eb936295ba4e534d1cd8c01b33862e202e8a3f730ce5bc",
+      "points": 438,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "itinerary",
+      "external_id": "1237199",
+      "content_sha256": "7dd1326423cefaf955c22c40e3a606f69b2e824b2d300239a7fc8f3c0a419de4",
+      "title_sha256": "31380588cd5ef5545f042ecb30690c7ad801ddc27a44ce3a947d5e2d7493b242",
+      "points": 408,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "itinerary",
+      "external_id": "1238307",
+      "content_sha256": "fe4841c09a7b5b4168225f67894f3388a0178dbe1a99d763e04b140c1be5aabc",
+      "title_sha256": "d7ceeae3f0891accbdbbfb4a13565bcaa7d2a26e77f5805f7d8a1e9205ddb05d",
+      "points": 471,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "itinerary",
+      "external_id": "1243626",
+      "content_sha256": "f094dd766f237635da90a357baa015393534a36e2f855ed8686a429c97cdd87e",
+      "title_sha256": "df09f66c25eb6ca8b8b77ac8e7608f4a7b4d8a4271eeffb66bf1f0474387842b",
+      "points": 374,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "itinerary",
+      "external_id": "1250732",
+      "content_sha256": "01e737f8f1e47edf30f6b496af2ef702e961cc389fe2d7399b36a2ade9d53f1f",
+      "title_sha256": "a25271e0389ad175d60bce94dfce00a1991ecf68c5f4fa82e03870bd6d54e89c",
+      "points": 436,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "itinerary",
+      "external_id": "1252768",
+      "content_sha256": "9e35425d5354fadc0c07bd3421406c335ee61fe1c969ebfb3d9de5ef05ccafab",
+      "title_sha256": "6767645d590c2449854ea7146bece24933462a27a5e014f0dab0934376e1aa72",
+      "points": 555,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "itinerary",
+      "external_id": "1253383",
+      "content_sha256": "adaae975adef2e176928156dd96d3af5121112ee01669d9b50524bc0da820068",
+      "title_sha256": "019c011155c66c8d9f396973f5b0873601703faab86a9c3b9b6b1c010e695978",
+      "points": 353,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "itinerary",
+      "external_id": "1253889",
+      "content_sha256": "f54fc3231cca569420f075ea55855ca96a926cb5c88f51c3a0eb8908de8f862a",
+      "title_sha256": "f70f264759882774642119654dee65d1ac66db78a0371a17fe7bfbf6f458c180",
+      "points": 661,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "itinerary",
+      "external_id": "1254853",
+      "content_sha256": "5524a979a07cba72861e16ee312696e5c7980fbeaba934953d83a83392aff7e9",
+      "title_sha256": "205050bde42539a8a224527a9f237a2bbf3d218298f3454f3af771fb5d29aabb",
+      "points": 120,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "itinerary",
+      "external_id": "1257502",
+      "content_sha256": "6383625aff271fac383b316e4816aa098b9914bae11137889e17eccb233f3681",
+      "title_sha256": "9c5514887c8d273a2c2cd38db9a876455a3e4ceac8b472fef59cd485bd84398b",
+      "points": 469,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "itinerary",
+      "external_id": "1259004",
+      "content_sha256": "3a7c017fcddd2ca3860d5c6d833e2d500b537b4d4d69727f73a6a8f6cc06f266",
+      "title_sha256": "90d930a9034c0ad53d4b3b9239bc5ae5b32b9b2f6adf6168a6ec497cadbbaded",
+      "points": 428,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "itinerary",
+      "external_id": "1260261",
+      "content_sha256": "623aed0c5faabd9a9f26010bdb40ecf0bcc55d19bf907ff7dbdaa3e8ffcea8e7",
+      "title_sha256": "cbb25850a9cdda3dab0a7d406284d9833faa97633feb9b9af0ab965887ae33b5",
+      "points": 446,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "itinerary",
+      "external_id": "1290645",
+      "content_sha256": "515ab941c00a7c675494c6876b31e1c5a31e3322ff9e2170e686d342bdb98f3b",
+      "title_sha256": "1abbc56472a528497a1a8ba3dc1368e9c4e6def210d67f43af9426aefcb39ba0",
+      "points": 339,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "itinerary",
+      "external_id": "1290886",
+      "content_sha256": "a2b8f909c1470ff11451d3bb9f7e36ca8af799ded58a1cc4f3fe5c1a132e4542",
+      "title_sha256": "2cb8eb9aa8b229bb2f08ccb3a03229065aec16763a826b574b866b71c33ce8d8",
+      "points": 312,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "itinerary",
+      "external_id": "1292964",
+      "content_sha256": "47a4351bd7cd77b6ff5e7d7ebb422e3036a2d590ef8e0b39a3c863e5c4819fc4",
+      "title_sha256": "5833f47b103b4e7af2513603d1b1651b632a8a3d6a1aed5afea6162e74b26e7f",
+      "points": 355,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "itinerary",
+      "external_id": "1312046",
+      "content_sha256": "491e6dc6951ae81e03a07223a41694d7b0876e326c464abd2f492ad3a79a1114",
+      "title_sha256": "588d2baab906f27e73b1b1f432a059cf6d3568d970c07e5feb237cf6a8c00262",
+      "points": 416,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "itinerary",
+      "external_id": "1333387",
+      "content_sha256": "32d8e17f577545cd17aad264c2e0f96a2c5004f3ff1ffc46eab2aaf161751ce8",
+      "title_sha256": "5ac8bd71f19509602170cccef36ca3088d43ca4d9bc3a9a5b9c12c72b7e6eac5",
+      "points": 595,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "itinerary",
+      "external_id": "1333405",
+      "content_sha256": "d71a9b0e08b592ca66bb88dccf787cbe739e73866ea2666bc39c544983efbb58",
+      "title_sha256": "046af862a20927af274ed422718edf573556601a4a4a8f3e68d5f16f29755bca",
+      "points": 223,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "itinerary",
+      "external_id": "1340775",
+      "content_sha256": "a15b84bab733496f10a0c2aaa2d7e2c1eec4e542ce7bf00c64ef6a2c88ff7a51",
+      "title_sha256": "11dbf8e999f705e966af5617f728111d27dabbe90d4d34037540bc61fb126b95",
+      "points": 597,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "itinerary",
+      "external_id": "1341970",
+      "content_sha256": "25607c0d1a6ae44a564da8b9e68866cc8d0f986e12599ba639c32699018badef",
+      "title_sha256": "ee7f8c9f42a57e4accfcea7aeaa30444c190d602a4852de1c786f5c9c560b0ea",
+      "points": 815,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "itinerary",
+      "external_id": "1345643",
+      "content_sha256": "b45934c6d3bbcaa498820e3c4e3708ec41fdadc00ce4811cdba9cb13c247397f",
+      "title_sha256": "f554dd786ba3d1d48b524a56c06727cf6251351dac24bdc64b5d5fdb7fe2e2dc",
+      "points": 437,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "itinerary",
+      "external_id": "1353123",
+      "content_sha256": "bff2b6b20023ef626b6a0c38c1b833e6d5f06bc3361e1abe57d18be766b27ff8",
+      "title_sha256": "ec21320e57511ee9026104adf6fe7812a6eb876db8e48d12cd5f761e9d005285",
+      "points": 513,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "itinerary",
+      "external_id": "1354325",
+      "content_sha256": "93be9ce693c21b5f76bafa510ef97b1c7c79a02336c5196bf0e78afbcbad255a",
+      "title_sha256": "5bbfbda1f6f79cb4c7bd91ef897403cf86b61468493def892d330b98e29da076",
+      "points": 459,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "itinerary",
+      "external_id": "1359500",
+      "content_sha256": "b4b1ef38f8e58f4a3f03e5a1291962f1cff1c8a0497e14980276f157d886c399",
+      "title_sha256": "96c107cbcefcdda1521d4f91222e440dfb373da0e590bc92c42a96cad172a131",
+      "points": 463,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "itinerary",
+      "external_id": "1360293",
+      "content_sha256": "a6d90e055bfa27ddd08f539e63004fa7f4004c468f6fa3a0f355db3b9182a8f3",
+      "title_sha256": "070b3cfe6c356179a2a21bcd275b164fa051868a2e3fe3750bafcbf9187fece7",
+      "points": 428,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "itinerary",
+      "external_id": "1381212",
+      "content_sha256": "b26e7bf7f031ce14505dc11cf18255066ff391c0791e0abcae8aba8b6cc3932d",
+      "title_sha256": "eed01358dc7598f1310e401fbe8f00256f733dfb72af78eae5b234516dceb2fa",
+      "points": 212,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "itinerary",
+      "external_id": "1433998",
+      "content_sha256": "e0db2dcaa22244d519bde753b177f00ab4cc0c0581c5f4399747c2aea956d160",
+      "title_sha256": "1c7f2ffb798a2f99657165406df15537fa198f2f7da5a30c2f87ffbc519fab9e",
+      "points": 677,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "itinerary",
+      "external_id": "1437177",
+      "content_sha256": "6516ac33fa839d24478eea296ed161b583324da00162e913e14139cd8b84eeb5",
+      "title_sha256": "151ef186da94d9f4e06f4d83c424ef04de6e0e2221b777c072f0a33ee7282afe",
+      "points": 465,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "itinerary",
+      "external_id": "1460016",
+      "content_sha256": "2f0c18a2ccba908112d3a7a7829b500b7b6e72787e9aa7edef7f25c76a997f0f",
+      "title_sha256": "2d9198f3a41182edcfb2abb018e6edd5c696b8230ae3e53cf215c402bbec58a8",
+      "points": 750,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "itinerary",
+      "external_id": "1461012",
+      "content_sha256": "2b43a7fb78163af869a62d52e68efe084302bdf2872f3504cf847967ad682618",
+      "title_sha256": "7f2c6d5f300009d1897639d6593c723f26d9ec5f217caf31d6a7d355d1a5b14e",
+      "points": 395,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "itinerary",
+      "external_id": "1464163",
+      "content_sha256": "a436f650cd51304ca31a80c33740f62fdac95d37adf064c79a7cf55b3c94ace3",
+      "title_sha256": "07bbf18d4244ce9282f35c86d48cda31b81ca6086b2acf29d073f4b95cfb7536",
+      "points": 611,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "itinerary",
+      "external_id": "1470649",
+      "content_sha256": "6365d078c05362c6948be845cca82e47603aa684f94a76ff0192bf5a2dd31beb",
+      "title_sha256": "9a32f1f6196645f03b5dd94f32df03267bce7712f7aad21818070511bf2e695c",
+      "points": 665,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "itinerary",
+      "external_id": "1471454",
+      "content_sha256": "e6ce71d436f7f42c4bf0481b4b96e8bf8a0c312325732088a26b733d9cd51f7c",
+      "title_sha256": "092210aa97a5ed31b16a5f786288fd677a657d2c0c21a9163a37cd6a482c54e3",
+      "points": 773,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "itinerary",
+      "external_id": "1472611",
+      "content_sha256": "8de2f0d0956c4a581e144153257a78412b4ddf97af1f380a3fcb27d4c21aeaf7",
+      "title_sha256": "e512838c43793f9e3e11a57648ce0ad7a853ae1f48078e08d899051c2405eba2",
+      "points": 2487,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "itinerary",
+      "external_id": "1478751",
+      "content_sha256": "7506d56a85cafb72dee7ae3e648ae76080e6bab0b832bc2d21dc208573d52da0",
+      "title_sha256": "c023aac4163156879cd9a6386cc39860734c7d3b8ecd63831f31089bba58722e",
+      "points": 505,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "itinerary",
+      "external_id": "1482685",
+      "content_sha256": "bb72fc79c7e6b7c066b810094f72cea1df22cf474ac4e5fe7a392f86dcc8ea6c",
+      "title_sha256": "df1c9e3e3dfe7d6259f49eb3b64ec257924dcf17b3ebc106bbd513ffbf9e3e28",
+      "points": 229,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "itinerary",
+      "external_id": "1489276",
+      "content_sha256": "06df7f22a5cd19c929e4aadad9159d7708c4915e2a9e14a2e20c60f6507893e0",
+      "title_sha256": "02cd9ab2b708cf4dedc7f6a9603d31bcf57d08291a3c28d0fe4ab3494eef5e79",
+      "points": 556,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "itinerary",
+      "external_id": "1563537",
+      "content_sha256": "bd8b83d868718d84776e645e39c44180ec7069859eb82ec80f6b372efff55084",
+      "title_sha256": "42b158428699d6724600cb7aa1efe84f444c7dfbfe1c07e1ed76e9d6a8b77c22",
+      "points": 672,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "itinerary",
+      "external_id": "1563886",
+      "content_sha256": "d39d4677186b0178304947eb0c1b41b8396301748562853528c96e7288953a17",
+      "title_sha256": "9b799bc967835c44da21d1649200924974bb4b715515af478c743006270b4819",
+      "points": 367,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "itinerary",
+      "external_id": "1576450",
+      "content_sha256": "2528e118fb2632d7c6e95d64122177e226fb8e525d895a8c41442dc556cf7c65",
+      "title_sha256": "ac3b18e107e05502900f8217acc4448f4c3445c998f5c6081c94e03cd4346fb8",
+      "points": 661,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "itinerary",
+      "external_id": "1596027",
+      "content_sha256": "976effa717b6d25ea15cfb721bc4e1e614095cd5f1d733b546bbda29e8151358",
+      "title_sha256": "e5ac8c353744c93488afbe6d8d9f4c77620e22209003198c6b3cf909ab4789c2",
+      "points": 535,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "itinerary",
+      "external_id": "1664682",
+      "content_sha256": "dac581fb28d9c94d99045127bcd84ea83ba1f57958450a39d96939d762e045b3",
+      "title_sha256": "cae76a712a0e56379c37e84688392b914a3c9648591973a9ec4ce5bf26cbacef",
+      "points": 47,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "itinerary",
+      "external_id": "1673250",
+      "content_sha256": "d00d9f642da786bfed2a1e68914aa2bbf4c20736c9190ba068b07fb847841880",
+      "title_sha256": "651f99737be41bf9d37a5a72c68fc9dc85e5df04345a274ef391ddfef66bc552",
+      "points": 52,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "itinerary",
+      "external_id": "1679156",
+      "content_sha256": "17cc6ba737f1e0cd098a056420aeb750a19b892bf6c228c2a46dee18003a47da",
+      "title_sha256": "150d92a8fa6bb2b8b341773238faf450a8e96c9e92558b5d55a1c3234b15bd8d",
+      "points": 111,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "itinerary",
+      "external_id": "1681084",
+      "content_sha256": "32bd650c4f279927a334a40777cda29c4c4d0ad0f91f31484682cd75f5c3b322",
+      "title_sha256": "a1d7315769f85d6bb031ea36391274258759d2d45a27ff57c1e306b7589e0e7b",
+      "points": 98,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "itinerary",
+      "external_id": "1689129",
+      "content_sha256": "fece9ac7230885fa0a92d1a0fb8a52860ad6e63df7ae25e501a70588c644842f",
+      "title_sha256": "1c10e3e9ad3c5748f382f357aaeb383821c8b2dd575f24b7092faa2a5b072ad4",
+      "points": 230,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "itinerary",
+      "external_id": "1788165",
+      "content_sha256": "b42878b2994bed877daea3aed18d980793e2ed9c411a43b4ee8f5e091b942d6a",
+      "title_sha256": "47dc0c6d057554e1e2897b329e143606c6ce15528729e09f57717a9798170cbf",
+      "points": 475,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "itinerary",
+      "external_id": "1792869",
+      "content_sha256": "d4af670b62e3e97e3907fc1105541ccfe93f2cd8bfbe1890475f4d3fb77a5440",
+      "title_sha256": "8a81680b98402672a1c3edcd7bdaeebc3ec84a17b891cfad40d8a1d0acbf39d6",
+      "points": 663,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "itinerary",
+      "external_id": "1820148",
+      "content_sha256": "9edb1ffff96fa64b0e69d667d3e354690e310456482bd8ff0227b2e7c84ba657",
+      "title_sha256": "e7137d4da9c5bff686147f6ab066fdad9027ded69632751b8403dda6eb0adedd",
+      "points": 65,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "itinerary",
+      "external_id": "1823051",
+      "content_sha256": "f885ccdaf14f8f4903473e637e300de398aad3dd085b4f9f3105042483962e72",
+      "title_sha256": "2a8ea370695ff593ae9a306cb41905ba43c3f6e7acf6ac5862296b051bfbc66c",
+      "points": 446,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "itinerary",
+      "external_id": "1826330",
+      "content_sha256": "1443f80ca744de9bd83a823f9becdb56ba6ad52635c5c8629601cea2d29d83f0",
+      "title_sha256": "9f81153f15423fedeff3811485fbdd07f87ef11bd3995ab20d66fb26dd0f2f89",
+      "points": 557,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "itinerary",
+      "external_id": "1893107",
+      "content_sha256": "6eeb15b8cce4b84d8f3dd8f07eb5d00d5744cc015da03ea208c09ac3282559df",
+      "title_sha256": "0a41b1a5b7f92adb218c907e978891529fe5686eab03dd70ff3e9db0a94c39f9",
+      "points": 646,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "itinerary",
+      "external_id": "1927402",
+      "content_sha256": "4cdde86f0dc1192292be390e58ce52c27684b736a9d6c9b7e02fa479cdde9eed",
+      "title_sha256": "7126d003b716bf49126f9b7b94c0a322b6461a0173485446b503398b434d2e3d",
+      "points": 347,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "itinerary",
+      "external_id": "1931522",
+      "content_sha256": "e9a509a98a95e2182e26b1afbb3b676134ecef7a98cb2db01aefbeea40efb8c1",
+      "title_sha256": "22a145ec5eca5aeb5eafa9fc746c4115d01e41960433575cfc9d214d4dba0383",
+      "points": 504,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "itinerary",
+      "external_id": "1947132",
+      "content_sha256": "f4d823e2a0d6a410410a630e8b356b2d6f85e7b7312a427ce42d421224f52d1a",
+      "title_sha256": "b05d1312940c3484c912d47f3b8b562ce40278003e34f65126eb3edcd62524ac",
+      "points": 552,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "itinerary",
+      "external_id": "1950439",
+      "content_sha256": "f35b0bf291a3ee2ccd8c02f7ebc099b6e7b01daeffb076a61073704659ebe07a",
+      "title_sha256": "2cdff953a1447d024f92310b4caa657f4fe89a63a5644221076c54a0a3cb2f1d",
+      "points": 617,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    }
+  ]
+}

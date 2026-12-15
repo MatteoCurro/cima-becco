@@ -1,5 +1,5 @@
 /** Shared private route-source contract: only source assets explicitly linked to an effective approved request. */
-export const routeSourceKinds=new Set(['ski_tour','alpine_route']);
+export const routeSourceKinds=new Set(['ski_tour','alpine_route','itinerary']);
 export const sourceHash=/^[a-f0-9]{64}$/;
 export const routeSourceId=/^c2c:route:([1-9]\d*)$/;
 export const sourceArchiveKey=sha=>'atlas/source/sha256/'+sha.slice(0,2)+'/'+sha+'.gz';

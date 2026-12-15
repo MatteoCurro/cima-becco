@@ -4,7 +4,7 @@ import type {CuratedClimbingRow} from './climbingCurated';
 import type {Candidate} from './atlasV2Cms';
 import type {Route,RoutePoint} from '../types';
 import type {EditorialCatalogCategory} from './editorialCatalogRegistry.mjs';
-export const CMS_CATEGORY_KINDS:Record<EditorialCatalogCategory,readonly string[]>={trail:['trail'],summit:['summit'],ferrata:['ferrata'],refuge:['refuge'],bivouac:['bivouac'],village:['municipality','settlement'],climbing:['climbing_crag'],gym:['gym'],cai:['cai'],lake:['lake'],pass:['pass'],trek:['trekking'],ski:['ski_tour'],alpine:['alpine_route']};
+export const CMS_CATEGORY_KINDS:Record<EditorialCatalogCategory,readonly string[]>={trail:['trail'],summit:['summit'],ferrata:['ferrata'],refuge:['refuge'],bivouac:['bivouac'],village:['municipality','settlement'],climbing:['climbing_crag'],gym:['gym'],cai:['cai'],lake:['lake'],pass:['pass'],trek:['trekking'],ski:['ski_tour'],alpine:['alpine_route'],itinerary:['itinerary']};
 export type CatalogRecord={publication_state?:'draft'|'published';entity_id:string;kind:string;atlas_id:string;display_name:string;path:string;territory:string|null;children:number};
 export async function readDatabaseCatalog(category:EditorialCatalogCategory,term:string,page:number,signal:AbortSignal){
  const {data,error}=await supabase.rpc('cima_atlas_v2_catalog_page',{p_kinds:CMS_CATEGORY_KINDS[category],p_term:term,p_offset:page*30}).abortSignal(signal);

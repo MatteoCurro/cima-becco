@@ -1,21 +1,22 @@
 /** Canonical C2C route dataset. Deliberately separate from the OSM/CAI infrastructure network.
- * Only approved, source-verified ski/alpine identities may be projected by this release.
+ * Source-backed itineraries require a separately sealed hiking import and staged release membership.
  */
 import {routeSourceKinds,routeSourceId,sourceHash} from './route_source_contract.mjs';
 export const routeDataset='atlas/c2c-verified-routes-v1.json';
-export const routeSections={ski_tour:'sci-alpinismo',alpine_route:'vie-alpinistiche'};
+export const routeDossierKinds=routeSourceKinds;
+export const routeSections={ski_tour:'sci-alpinismo',alpine_route:'vie-alpinistiche',itinerary:'itinerari'};
 const object=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
 const slugBase=name=>String(name??'').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,90).replace(/-+$/,'');
 export function routeSlug(kind,id,name){
  const external=routeSourceId.exec(id??'')?.[1],base=slugBase(name);
- if(!routeSourceKinds.has(kind)||!external||!base)throw Error('Invalid route permalink');
+ if(!routeDossierKinds.has(kind)||!external||!base)throw Error('Invalid route permalink');
  return base+'-c2c-'+external;
 }
 export function routePublicPath(kind,id,name){return '/'+routeSections[kind]+'/'+routeSlug(kind,id,name)+'/';}
 export const emptyRouteCatalog=()=>({schema:'cimabecco.c2c-verified-routes.v1',rows:[]});
 export function isC2cRouteRequest(q){
  const p=q?.payload,ref=q?.external_fields?.['/geometry'];
- if(!routeSourceKinds.has(q?.kind)||q.publication_state!=='draft'||!routeSourceId.test(q.atlas_id??'')||p?.id!==q.atlas_id||p?.kind!==q.kind||p?.source!=='camptocamp'||p?.sourceUrl!=='https://api.camptocamp.org/routes/'+q.atlas_id.split(':').at(-1)||
+ if(!routeDossierKinds.has(q?.kind)||q.publication_state!=='draft'||!routeSourceId.test(q.atlas_id??'')||p?.id!==q.atlas_id||p?.kind!==q.kind||p?.source!=='camptocamp'||p?.sourceUrl!=='https://api.camptocamp.org/routes/'+q.atlas_id.split(':').at(-1)||
  typeof p.name!=='string'||!p.name.trim()||p.name.length>280||!object(p.facts)||Object.keys(q.external_fields??{}).length!==1||!sourceHash.test(ref?.content_sha256??'')||ref?.source_pointer!=='/geometry/geom_detail'||ref?.crs!=='EPSG:3857'||!ref?.source_id||
  [q.source_path,q.source_pointer,q.source_blob_sha].some(v=>v!=null)||q.revision_id!==null||Object.keys(q.queued_content??{}).length||Object.keys(q.queued_fields??{}).length||
  q.editorial_snapshot?.track||q.editorial_snapshot?.photos?.length||q.editorial_snapshot?.relations?.length)return false;
@@ -23,9 +24,9 @@ export function isC2cRouteRequest(q){
  return q.path===draft||q.path===routePublicPath(q.kind,q.atlas_id,p.name);
 }
 const finite=(x,min,max)=>typeof x==='number'&&Number.isFinite(x)&&x>=min&&x<=max;
-const activitiesOK=(kind,a)=>Array.isArray(a)&&a.every(x=>typeof x==='string'&&/^[a-z_]+$/.test(x))&&new Set(a).size===a.length&&!a.includes('mountain_biking')&&(kind==='ski_tour'?a.includes('skitouring')&&!a.some(x=>['via_ferrata','rock_climbing','mountain_climbing','ice_climbing','snow_ice_mixed'].includes(x)):a.some(x=>['mountain_climbing','ice_climbing','snow_ice_mixed'].includes(x))&&!a.some(x=>['skitouring','via_ferrata'].includes(x)));
+const activitiesOK=(kind,a)=>Array.isArray(a)&&a.every(x=>typeof x==='string'&&/^[a-z_]+$/.test(x))&&new Set(a).size===a.length&&!a.includes('mountain_biking')&&(kind==='itinerary'?a.length===1&&a[0]==='hiking':kind==='ski_tour'?a.includes('skitouring')&&!a.some(x=>['via_ferrata','rock_climbing','mountain_climbing','ice_climbing','snow_ice_mixed'].includes(x)):a.some(x=>['mountain_climbing','ice_climbing','snow_ice_mixed'].includes(x))&&!a.some(x=>['skitouring','via_ferrata'].includes(x)));
 export function validateRouteGeometry(r){
- if(!r||!routeSourceKinds.has(r.kind)||!routeSourceId.test(r.id??'')||typeof r.name!=='string'||!r.name.trim()||r.name.length>280||!activitiesOK(r.kind,r.activities)||!Array.isArray(r.segments)||!r.segments.length)throw Error('Invalid verified route identity');
+ if(!r||!routeDossierKinds.has(r.kind)||!routeSourceId.test(r.id??'')||typeof r.name!=='string'||!r.name.trim()||r.name.length>280||!activitiesOK(r.kind,r.activities)||!Array.isArray(r.segments)||!r.segments.length)throw Error('Invalid verified route identity');
  let count=0,z=true;
  for(const seg of r.segments){
   if(!Array.isArray(seg)||seg.length<2)throw Error('Invalid route segment');
