@@ -55,7 +55,8 @@ describe('G2 cime → GeoNames map adapter',()=>{
 });
 
 it('overlays a verified G1 C2C dossier on a legacy GeoNames venue without changing its pin',()=>{
- const g1={...profile,id:'c2c:waypoint:123',sourceIds:{geonames:'100',camptocamp:'123'},slugAliases:['gn100-45x10','c2c-123'],quality:{gate:'G1',seoIndexable:false}};
+ const base=summitByGeonames({releaseChannel:'GEONAMES_SUMMITS_G2',isPublished:true,entities:[profile]}).get('100')!;
+ const g1={...base,id:'c2c:waypoint:123',sourceIds:{geonames:'100',camptocamp:'123'},slugAliases:['gn100-45x10','c2c-123'],quality:{gate:'G1',seoIndexable:false}};
  const v=withVerifiedSummit(legacy,new Map([['100',g1]]));
  expect(v.slug).toBe(legacy.slug);
  expect(v.lat).toBe(legacy.lat);
