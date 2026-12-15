@@ -49,8 +49,8 @@ select q.request_id,q.entity_id,q.payload->>'name' as title,q.kind,q.atlas_id,s.
  and a.asset_kind='geometry' and a.sha256=s.content_sha256 and a.metadata->>'verified'='true' and a.metadata->>'geometry_gate'='line_candidate'
  and a.metadata->>'encoding'='gzip' and a.metadata->>'stored_sha256'=c.archive_metadata->>'stored_sha256'
  and a.metadata->>'point_count'=c.geometry_summary->>'points' and s.archive_locator='supabase://atlas-tracks-private/'||a.storage_key
- and exists(select 1 from cima_atlas_v2_private.import_batch_items i join cima_atlas_v2_private.import_batches b using(import_batch_id)
- where i.canonical_entity_id=q.entity_id and i.content_sha256=s.content_sha256 and i.decision='create_draft' and b.state='sealed' and b.mapping_version=case when q.kind='itinerary' then 'route-itinerary-crosswalk-v1-20261215' else 'route-discipline-crosswalk-v1-20261215-'||q.kind end)
+ and (exists(select 1 from cima_atlas_v2_private.import_batch_items i join cima_atlas_v2_private.import_batches b using(import_batch_id)
+ where i.canonical_entity_id=q.entity_id and i.content_sha256=s.content_sha256 and i.decision='create_draft' and b.state='sealed' and b.mapping_version=case when q.kind='itinerary' then 'route-itinerary-crosswalk-v1-20261215' else 'route-discipline-crosswalk-v1-20261215-'||q.kind end) or (q.kind='itinerary' and cima_atlas_v2_private.itinerary_pilot_release_proof(q.entity_id,s.content_sha256)))
  and (q.kind<>'itinerary' or (c.normalized_facts->'activities'='["hiking"]'::jsonb and cima_atlas_v2_private.itinerary_track_ok(q.entity_id)))`;
 export async function resolveRouteSource(tx:any,requestId:string){
  const rows=await tx.unsafe(routeSourceQuery,[[requestId]]);

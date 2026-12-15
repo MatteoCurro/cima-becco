@@ -37,7 +37,7 @@ jobs:
           run-id: 48242891291
           github-token: ${{ github.token }}
           path: build/c2c-full-source
-      - name: Build all 497 source-backed shadow fixtures (398 alpine and 99 hiking)
+      - name: Build all 551 source-backed shadow fixtures (398 alpine and 153 hiking)
         run: |
           set -euo pipefail
           mapfile -t dbs < <(find build/c2c-full-source -type f -name archive.sqlite)
