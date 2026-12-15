@@ -5,7 +5,7 @@ import {isShelterEditorialKind,listShelterEditorialTargets,safeShelterWebsite,ty
 export type OrganizationKind = 'gym' | 'cai';
 export type EditorialKind=OrganizationKind|ShelterEditorialKind;
 export interface Target { kind: EditorialKind; atlas_id: string; display_name: string; slug: string; active: boolean }
-export type GenericEditorialKind='trail'|'summit'|'ferrata'|'settlement'|'municipality'|'climbing_crag'|'climbing_sector'|'climbing_route'|'lake'|'pass'|'trekking';
+export type GenericEditorialKind='trail'|'summit'|'ferrata'|'settlement'|'municipality'|'climbing_crag'|'climbing_sector'|'climbing_route'|'lake'|'pass'|'trekking'|'ski_tour'|'alpine_route';
 export type RevisionKind=EditorialKind|GenericEditorialKind|'person'|'first_ascent'|'itinerary';
 export type RevisionTarget=Omit<Target,'kind'>&{kind:RevisionKind;path?:string;publication_state?:'draft'|'published'};
 export const targetKey = (kind: EditorialKind, id: string) => kind + ':' + id;
