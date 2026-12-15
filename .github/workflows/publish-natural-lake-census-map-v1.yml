@@ -1,4 +1,5 @@
 name: Publish source-only lake census map (G0, no canonical lake pages)
+# Catalogo di base acquisito: aggiornamenti soltanto su richiesta; CI PR invariata.
 on:
   pull_request:
     branches: [main]
@@ -15,17 +16,6 @@ on:
       - src/components/AlpineAtlasMap.tsx
       - src/alpineAtlas.css
       - .github/workflows/publish-natural-lake-census-map-v1.yml
-  push:
-    branches: [main]
-    paths:
-      - scripts/publish_natural_lake_census_map_v1.py
-      - src/lib/naturalLakeCensus.ts
-      - src/components/NaturalLakePage.tsx
-      - data/snapshots/official-lakes-source-registry-g0.json
-      - .github/workflows/publish-natural-lake-census-map-v1.yml
-  schedule:
-    # Refresh only after the Sunday regional WFS census has saved sources.
-    - cron: '35 5 * * 1'
   workflow_dispatch:
 permissions:
   contents: read

@@ -1,4 +1,5 @@
 name: Release G1 lake point profiles and verified Wikimedia media
+# Catalogo di base acquisito: aggiornamenti soltanto su richiesta; CI PR invariata.
 on:
   pull_request:
     branches: [main]
@@ -16,17 +17,6 @@ on:
       - scripts/build_source_credits.mjs
       - tests/lake-identified-g1.spec.ts
       - .github/workflows/release-natural-lake-points-g1-v1.yml
-  push:
-    branches: [main]
-    paths:
-      - scripts/publish_natural_lake_points_g1_v1.py
-      - src/lib/naturalLakePointsG1.ts
-      - src/components/NaturalLakePage.tsx
-      - .github/workflows/release-natural-lake-points-g1-v1.yml
-  schedule:
-    # Identities and stable points come from versioned source snapshots.
-    # Wikimedia may be refreshed weekly, independently of G2 geometry.
-    - cron: '10 7 * * 1'
   workflow_dispatch:
 permissions:
   contents: read

@@ -1,24 +1,7 @@
 name: Release localita ISTAT21/OSM G2
+# Catalogo di base acquisito: aggiornamenti soltanto su richiesta; CI PR invariata.
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - .github/workflows/release-settlements-v1.yml
-      - scripts/import_settlements_v1.py
-      - scripts/enrich_settlement_istat_geometry_v1.py
-      - scripts/enrich_settlements_wikimedia_v1.py
-      - scripts/enrich_settlement_history_v1.py
-      - scripts/merge_settlements_for_seo.mjs
-      - scripts/build_seo.mjs
-      - scripts/build_source_credits.mjs
-      - scripts/import_metrics_v1.mjs
-      - src/lib/settlementRelease.ts
-      - src/lib/alpinePlaces.ts
-      - src/components/AlpineAtlasPage.tsx
-      - docs/MODELLO_METADATI_E_LAYOUT.md
-  schedule:
-    - cron: '10 6 * * *'
 permissions:
   contents: write
   actions: read
