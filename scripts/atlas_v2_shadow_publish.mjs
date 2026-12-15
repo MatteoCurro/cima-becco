@@ -52,6 +52,16 @@ const titleBytes=fromGit('data/osm2cai/route-display-names-v1.json');
 if(!namesConfig.enabled||createHash('sha256').update(titleBytes).digest('hex')!==namesConfig.idsSha256)throw Error('Pinned CAI titles not verified');
 const caiNames=JSON.parse(titleBytes);
 const data=p=>JSON.parse(readFileSync(join(baseline,p),'utf8'));
+const legacyManifest=JSON.parse(readFileSync(new URL('../data/camptocamp/summit-geonames-crosswalk-v1.json',import.meta.url),'utf8'));
+if(legacyManifest.schema!=='c2c-geonames-summit-crosswalk-v1'||legacyManifest.rows.length!==499)throw Error('Invalid GeoNames reconciliation manifest');
+const legacyEntries=new Map(legacyManifest.rows.map(r=>[r.external_id,r]));
+if(legacyEntries.size!==499||new Set(legacyManifest.rows.map(r=>r.geonames_id)).size!==499)throw Error('Nonunique GeoNames crosswalk');
+const legacyTiles=new Map();
+const legacyContext={entries:legacyEntries,tileSize:data('peaks/index.json').tile,getRow(entry){
+ if(!/^\d+_\d+$/.test(entry.tile))throw Error('Invalid legacy tile');
+ if(!legacyTiles.has(entry.tile))legacyTiles.set(entry.tile,data('peaks/'+entry.tile+'.json'));
+ return legacyTiles.get(entry.tile).find(r=>String(r[0])===entry.geonames_id);
+}};
 const places=applyRuralStructureEvidence(mergeSettlementsForSeo(mergeSheltersForSeo(mergeRefugesForSeo(
  data('alpine-places.json').places??[],data('atlas/refuges-v1.json')),data('atlas/shelters-v1.json')),data('atlas/settlements-v1.json')),data('atlas/alpine-structure-evidence-v1.json'));
 const summits=data('atlas/summits-v1.json').entities.filter(e=>e.kind==='summit'&&e.quality?.gate==='G2'&&e.quality?.seoIndexable===true&&!e.quality?.reviewRequired&&!e.quality?.slugRequiresReview&&e.geo?.point&&e.textSources?.some(t=>t.text&&t.licence&&t.sourceUrl)&&e.media?.some(m=>m.kind==='photo'&&m.subjectVerified&&m.reuseAllowed&&m.licence&&m.author));
@@ -202,7 +212,7 @@ for(const row of rows.filter(r=>r.kind==='trekking'&&r.payload.recordType==='pro
 if(batch?.drafts.length){
  const groups=[
   {path:'atlas/climbing-curated-public-v1.json',rows:batch.drafts.filter(q=>!isC2cSummitRequest(q)),project:insertManualClimbing},
-  {path:'atlas/summits-v1.json',rows:batch.drafts.filter(isC2cSummitRequest),project:insertC2cSummits}
+  {path:'atlas/summits-v1.json',rows:batch.drafts.filter(isC2cSummitRequest),project:(catalog,requests)=>insertC2cSummits(catalog,requests,legacyContext)}
  ];
  for(const group of groups){
   if(!group.rows.length)continue;

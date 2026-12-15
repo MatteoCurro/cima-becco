@@ -53,3 +53,12 @@ describe('G2 cime → GeoNames map adapter',()=>{
     expect(summitByGeonames(data).size).toBe(0);
   });
 });
+
+it('overlays a verified G1 C2C dossier on a legacy GeoNames venue without changing its pin',()=>{
+ const g1={...profile,id:'c2c:waypoint:123',sourceIds:{geonames:'100',camptocamp:'123'},slugAliases:['gn100-45x10','c2c-123'],quality:{gate:'G1',seoIndexable:false}};
+ const v=withVerifiedSummit(legacy,new Map([['100',g1]]));
+ expect(v.slug).toBe(legacy.slug);
+ expect(v.lat).toBe(legacy.lat);
+ expect(v.lng).toBe(legacy.lng);
+ expect(v.sourceIds?.camptocamp).toBe('123');
+});

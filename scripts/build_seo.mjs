@@ -839,7 +839,7 @@ for(const e of c2cSummits){
   const p=e.geo.point,h=e.facts.elevationM.value;
   const href=SITE+'/cime/'+e.slug+'/';
   page({path:'cime/'+e.slug+'/',noindex:true,
-    atlas:{kind:'summit',id:e.id,name:e.name,aliases:[e.id]},
+    atlas:{kind:'summit',id:e.id,name:e.name,aliases:e.sourceIds.geonames?[e.id,'geonames:'+e.sourceIds.geonames]:[e.id]},
     title:e.name+' ('+metres(h)+') | Cima Becco',
     description:e.shortSummary.slice(0,295),
     jsonLd:{'@context':'https://schema.org','@type':'Place',name:e.name,url:href,
@@ -850,7 +850,7 @@ for(const e of c2cSummits){
       '<p><a class="cta" href="'+appLink('#venue/'+encodeURIComponent(e.slugAliases[0]))+'">Esplora la cima sulla mappa</a></p>'
   });
   placeUrlBySlug.set(e.slugAliases[0],href);
-  const aliasFile=join(DIST,'cime',e.slugAliases[0],'index.html');
+  const aliasFile=join(DIST,'cime','c2c-'+e.sourceIds.camptocamp,'index.html');
   if(existsSync(aliasFile))throw Error('C2C summit alias collision');
   mkdirSync(dirname(aliasFile),{recursive:true});
   writeFileSync(aliasFile,'<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="robots" content="noindex,follow"><link rel="canonical" href="'+escape(href)+'"><meta http-equiv="refresh" content="0;url='+escape(href)+'"></head><body><a href="'+escape(href)+'">'+escape(e.name)+'</a></body></html>');

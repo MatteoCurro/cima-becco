@@ -44,7 +44,11 @@ function verifiedSummits(): Promise<Map<string, PublishedSummit>> {
     .then(release=>{
       const verified=summitByGeonames(release);
       // The independent G1 channel does not bypass the GeoNames G2 gate.
-      try{for(const peak of c2cSummitRows(release))verified.set(peak.id,peak);}catch{/* invalid C2C channel is withheld */}
+      try{
+        const rows=c2cSummitRows(release);
+        for(const peak of rows)if(peak.sourceIds.geonames&&verified.has(peak.sourceIds.geonames))throw Error('Duplicate GeoNames profile');
+        for(const peak of rows)verified.set(peak.sourceIds.geonames||peak.id,peak);
+      }catch{/* invalid C2C channel is withheld */}
       return verified;
     })
     .catch(() => new Map<string, PublishedSummit>());
@@ -109,7 +113,7 @@ function c2cVenue(p:PublishedSummit):Venue {
     gainM:null,elevationSource:'community',routeSlugs:[],subtype:p.subtype,
     sourceIds:p.sourceIds,shortSummary:p.shortSummary,facts:p.facts,geo:{point:p.geo.point,method:'reported',sourceUrl:p.geo.sourceUrl}};
 }
-const c2cVenues=(summits:Map<string,PublishedSummit>)=>[...summits.values()].filter(p=>p.quality.gate==='G1'&&p.sourceIds.camptocamp).map(c2cVenue);
+const c2cVenues=(summits:Map<string,PublishedSummit>)=>[...summits.values()].filter(p=>p.quality.gate==='G1'&&p.sourceIds.camptocamp&&!p.sourceIds.geonames).map(c2cVenue);
 export function isWorldPeakSlug(slug: string): boolean {
   return /^(?:gn\d+-m?\d+xm?\d+|c2c-[1-9]\d*)$/.test(slug);
 }
@@ -221,7 +225,7 @@ export async function searchGeoNamesPeaks(query: string, limit = 24): Promise<Ve
     loadPeakSearchRows(), loadPeakIndex(), loadPeakPhotos(), verifiedSummits(),
   ]);
   if (!index) return [];
-  const matching = rows.filter(row => fold(row[1]).includes(search) && row[7] !== 'MTS' && row[7] !== 'HLLS');
+  const matching = rows.filter(row => (fold(row[1]).includes(search)||fold(summits.get(String(row[0]))?.name??'').includes(search)) && row[7] !== 'MTS' && row[7] !== 'HLLS');
   const score = (row: PeakRow) => {
     const name = fold(row[1]);
     return name === search ? 2 : name.startsWith(search) ? 1 : 0;
@@ -239,8 +243,9 @@ export async function searchGeoNamesPeaks(query: string, limit = 24): Promise<Ve
 /** Find one summit by slug (for links and favourites), loading just its tile. */
 export async function worldPeakBySlug(slug: string): Promise<Venue | null> {
   if(/^c2c-[1-9]\d*$/.test(slug)){
-    const p=(await verifiedSummits()).get('c2c:waypoint:'+slug.slice(4));
-    return p?c2cVenue(p):null;
+    const profiles=await verifiedSummits();
+    const p=[...profiles.values()].find(x=>x.id==='c2c:waypoint:'+slug.slice(4));
+    return p?(p.sourceIds.geonames?worldPeakBySlug(p.slugAliases[0]):c2cVenue(p)):null;
   }
   const match = /^gn\d+-(m?\d+)x(m?\d+)$/.exec(slug);
   const index = await loadPeakIndex();
