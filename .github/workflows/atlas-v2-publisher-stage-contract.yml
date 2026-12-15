@@ -34,7 +34,7 @@ jobs:
         with:
           deno-version: v2.2.12
       - run: deno check --node-modules-dir=none supabase/functions/atlas-v2-private-queue-worker/index.ts
-      - run: deno test --node-modules-dir=none supabase/functions/atlas-v2-private-queue-worker/stage_members_test.ts
+      - run: deno test --node-modules-dir=none supabase/functions/atlas-v2-private-queue-worker/stage_members_test.ts supabase/functions/atlas-v2-private-queue-worker/route_source_test.ts
       - name: Real PostgreSQL wire-format contract (same driver and prepare=false)
         env:
           ATLAS_TEST_DATABASE_URL: postgresql://postgres:local_ci_only@127.0.0.1:5432/atlas_test

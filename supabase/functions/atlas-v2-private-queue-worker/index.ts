@@ -2,6 +2,7 @@
 // Candidate acceptance uses an exact expiring commit; after integration only
 // owner-controlled main/manual workflow can export queued private revisions.
 import {buildStageMembers,jsonArrayParameter} from './stage_members.ts';
+import {resolveRouteSource} from './route_source.ts';
 import {createRemoteJWKSet,jwtVerify} from 'npm:jose@5.9.6';
 import postgres from 'npm:postgres@3.4.5';
 import {createClient} from 'npm:@supabase/supabase-js@2.49.4';
@@ -86,6 +87,17 @@ Deno.serve(async req=>{
   const [r]=await sql.unsafe("select e.entity_id,e.kind,e.atlas_id,e.path,e.publication_state,d.payload,d.external_fields,d.content_md5,d.source_path,d.source_pointer,d.source_blob_sha,md5(d.content_md5||':'||d.external_fields::text) as base_content_md5,(select jsonb_agg(to_jsonb(s) order by s.field_key) from cima_cms_private.atlas_v2_field_specs(e.kind,e.atlas_id) s) as specs from public.cima_atlas_entities e join cima_atlas_v2_private.entity_data d using(entity_id) where e.kind='trail' and e.atlas_id='osm-hiking-10410325' and e.publication_state='published'");
   if(!r)return json({error:'acceptance record unavailable'},409);
   return json({request:{...r,schema:'cimabecco.atlas-publication-request.v1',request_id:'12345678-0000-4000-8000-000000000001',revision_id:'12345678-0000-4000-8000-000000000002',queued_content:{},queued_fields:{'fact:operator':'CMS shadow acceptance only'}}});
+ }
+ if(action==='route-source'&&mode==='main'){
+  const {request_id}=await req.json();
+  if(typeof request_id!=='string'||!uuid.test(request_id))return json({error:'request'},400);
+  const p=await resolveRouteSource(sql,request_id);
+  if(!p)return json({error:'route source unavailable'},404);
+  const f=await storage.from(bucket).download(p.key);
+  if(f.error||!f.data)return json({error:'route source unavailable'},404);
+  const bytes=new Uint8Array(await f.data.arrayBuffer());
+  if(bytes.length!==p.stored_bytes||await digest(bytes)!==p.stored_sha256)return json({error:'route source integrity'},409);
+  return new Response(bytes,{headers:{'Content-Type':'application/gzip','Cache-Control':'no-store','X-Atlas-Route-Source':JSON.stringify(p)}});
  }
  if(action==='track'&&mode==='main'){
   const {sha256}=await req.json();if(typeof sha256!=='string'||!/^[a-f0-9]{64}$/.test(sha256))return json({error:'hash'},400);

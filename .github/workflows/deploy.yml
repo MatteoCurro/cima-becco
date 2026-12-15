@@ -173,6 +173,7 @@ jobs:
           set -euo pipefail
           if [ "$MODE" = generate ]; then
             bash scripts/recover_atlas_v2_baseline.sh
+            python3 -m pip install --quiet 'pyproj==3.7.2'
             node scripts/atlas_v2_private_queue_worker.mjs
           else
             node scripts/atlas_v2_release_runner.mjs reuse
