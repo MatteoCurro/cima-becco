@@ -1,5 +1,6 @@
 import {ContextualEditorialAdminLink} from './ContextualEditorialAdminLink';
 import {shelterEditorialScope,usePublishedShelterEditorial} from '../lib/shelterEditorial';
+import {useFastShelterServices} from '../lib/atlasFastServices';
 import {PublishedRichDescription} from './PublishedRichDescription';
 import { DossierHero } from '../cimabecco-v1/DossierTemplate';
 import type { ReactNode } from 'react';
@@ -138,8 +139,9 @@ function RouteLine({route}:{route:Route}){
     <FaIcon name="arrow-right" size={13}/>
   </a>;
 }
-export function RefugeProfile({place,routes,loadingRoutes,nearbyPlaces,allPlaces,water,onWaterSelect}:RefugeProfileProps){
-  const editorialScope=shelterEditorialScope(place);
+export function RefugeProfile({place:basePlace,routes,loadingRoutes,nearbyPlaces,allPlaces,water,onWaterSelect}:RefugeProfileProps){
+  const editorialScope=shelterEditorialScope(basePlace);
+  const place=useFastShelterServices(basePlace,editorialScope);
   const editorial=usePublishedShelterEditorial(editorialScope);
   const officialWebsite=editorial?.website??place.website;
   const isShelter=place.kind==='bivacco';

@@ -223,6 +223,8 @@ jobs:
           VITE_ATLAS_V2_CMS_PREVIEW_ENABLED: ${{ vars.CIMABECCO_ATLAS_V2_PREVIEW_ENABLED != 'false' && steps.editorial.outputs.atlas_cms_enabled == 'true' && 'true' || 'false' }}
           VITE_ATLAS_V2_CMS_PREVIEW_READ_ONLY: 'true'
           VITE_ATLAS_V2_PUBLISH_ENABLED: ${{ vars.CIMABECCO_ATLAS_V2_PUBLISH_ENABLED || 'true' }}
+          # Real-schema migration and reversible CMS edit contract passed 2026-12-15. Explicit false remains a kill switch.
+          VITE_ATLAS_V2_FAST_SERVICES_ENABLED: ${{ vars.CIMABECCO_ATLAS_V2_FAST_SERVICES_ENABLED != 'false' && 'true' || 'false' }}
           VITE_ATLAS_SHELTER_CATALOG_ENABLED: ${{ steps.editorial.outputs.atlas_cms_enabled }}
           VITE_PROFILE_COVER_ENABLED: 'false'
           VITE_CANONICAL_FAVORITES_ENABLED: 'false'
