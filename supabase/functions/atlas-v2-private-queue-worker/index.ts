@@ -142,7 +142,7 @@ Deno.serve(async req=>{
    await tx.unsafe("select pg_advisory_xact_lock(hashtextextended(k,5491)) from unnest($1::text[]) with ordinality as locks(k,ord) order by ord",[lockKeys]);
    const again=await fingerprint(tx);if(again.digest!==before.digest||again.queueDigest!==before.queueDigest||again.queued!==before.queued||again.effective!==before.effective||again.invalid)throw Error('stale');
    await tx.unsafe("insert into cima_atlas_v2_private.publication_exports(sha256,storage_key,baseline_commit,snapshot_digest,request_count,changed_files,stored_bytes) values($1,$2,$3,$4,$5,$6,$7) on conflict(sha256) do nothing",[sha,key,baseline,before.digest,effective.length,pack.files.length,raw.length]);
-   const members=await buildStageMembers(tx,plan.requests,byId);
+   const members=await buildStageMembers(tx,plan.requests,byId,pack.files);
    const inserted=await tx.unsafe("insert into cima_atlas_v2_private.release_members(export_sha256,request_id,entity_id,public_path,draft_path) select $1,m.request_id,m.entity_id,m.public_path,m.draft_path from jsonb_to_recordset($2::jsonb) as m(request_id uuid,entity_id uuid,public_path text,draft_path text) returning request_id",[sha,jsonArrayParameter(tx,members)]);
    if(inserted.length!==members.length)throw Error('incomplete release members');
    const ids=ready.map((q:any)=>q.request_id);

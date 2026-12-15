@@ -1,7 +1,7 @@
 import {assertRouteSourceMetadata} from './route_source_contract.mjs';
 // This query is anchored to the effective queue request, not a caller-supplied object key.
 // All proof rows must agree with the sealed import, canonical identity, geometry and private asset.
-export const routeSourceQuery = `select q.kind,q.atlas_id,s.content_sha256 as sha256,a.storage_key as key,
+export const routeSourceQuery = `select q.request_id,q.entity_id,q.payload->>'name' as title,q.kind,q.atlas_id,s.content_sha256 as sha256,a.storage_key as key,
  a.metadata->>'stored_sha256' as stored_sha256,(a.metadata->>'bytes')::int as bytes,(a.metadata->>'stored_bytes')::int as stored_bytes,
  s.territorial_scope as scope,(c.geometry_summary->>'points')::int as points,(c.geometry_summary->>'parts')::int as parts
  from cima_atlas_v2_private.publication_queue_effective_v1 q
@@ -28,4 +28,12 @@ export async function resolveRouteSource(tx:any,requestId:string){
  const rows=await tx.unsafe(routeSourceQuery,[requestId]);
  if(rows.length!==1)return null;
  return assertRouteSourceMetadata(rows[0]);
+}
+
+export async function resolveRouteSources(tx:any,requestIds:string[]){
+ if(!requestIds.length)return [];
+ const query=routeSourceQuery.replace('q.request_id=$1::uuid','q.request_id=any($1::uuid[])').replace(/\s+limit 2$/,'');
+ const rows=await tx.unsafe(query,[requestIds]);
+ if(rows.length!==requestIds.length||new Set(rows.map((p:any)=>p.request_id)).size!==rows.length)throw Error('Incomplete approved route source proof');
+ return rows.map(assertRouteSourceMetadata);
 }

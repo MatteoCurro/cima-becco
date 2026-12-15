@@ -15,7 +15,7 @@ const direct=new Set(['alpine-places.json','trekking-projects.json',
  'atlas/climbing-curated-public-v1.json','atlas/ferrata-dossiers-v1.json',
  'atlas/ferrata-vieferrate-reviewed-v1.json','atlas/climbing-gyms-v1.json',
  'atlas/natural-lakes-v1.json','atlas/municipalities-v1.json','atlas/natural-features-v1.json',
- 'atlas/settlements-v1.json','atlas/summits-v1.json']);
+ 'atlas/settlements-v1.json','atlas/summits-v1.json','atlas/c2c-verified-routes-v1.json']);
 const route=path=>path==='routes.json'||path==='routes-manifest.json'||/^routes-tiles\/it_\d+_\d+_\d+\.json$/.test(path);
 export const isPublisherDataset=path=>typeof path==='string'&&(direct.has(path)||route(path));
 function canonical(value){

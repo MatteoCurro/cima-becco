@@ -17,3 +17,6 @@ git worktree add --detach "$tmp" "$pinned" >/dev/null
 )
 cp -a "$tmp/dist/data/." build/atlas-v2-shadow/baseline/
 test -f build/atlas-v2-shadow/baseline/atlas/editorial-catalog-v1.json
+
+# Typed extension: deterministic empty source catalog; no change to the pinned legacy baseline.
+printf '%s\n' '{"schema":"cimabecco.c2c-verified-routes.v1","rows":[]}' > build/atlas-v2-shadow/baseline/atlas/c2c-verified-routes-v1.json
