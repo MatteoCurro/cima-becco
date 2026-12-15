@@ -1,0 +1,53 @@
+name: C2C canonical route publication contract
+on:
+  pull_request:
+    paths:
+      - 'scripts/c2c_route_pages.mjs'
+      - 'scripts/test_c2c_route_publication.mjs'
+      - 'scripts/build_seo.mjs'
+      - 'scripts/atlas_v2_*.mjs'
+      - 'supabase/functions/atlas-v2-private-queue-worker/**'
+      - 'docs/sql/atlas_v2_c2c_route_publication.sql'
+      - '.github/workflows/atlas-v2-c2c-route-publication.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test scripts/test_c2c_route_publication.mjs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install 'pyproj==3.7.2'
+      - uses: actions/download-artifact@v4
+        with:
+          name: cimabecco-c2c-raw-archive-g0
+          run-id: 48242891291
+          github-token: ${{ github.token }}
+          path: build/c2c-full-source
+      - name: Build all 398 source-backed shadow fixtures
+        run: |
+          set -euo pipefail
+          mapfile -t dbs < <(find build/c2c-full-source -type f -name archive.sqlite)
+          test "${#dbs[@]}" = 1
+          python scripts/build_c2c_route_shadow_fixture.py "${dbs[0]}" build/c2c-shadow-fixture.json
+          node scripts/build_c2c_route_shadow_fixture.mjs
+      - run: npm ci --no-audit --no-fund
+      - name: Build normal site with complete isolated route shadow pack
+        env:
+          ATLAS_V2_RELEASE_MODE: shadow
+          ATLAS_V2_RELEASE_DELTA_FILE: build/atlas-v2-shadow/approved-delta.json
+          CB_CANONICAL_REGISTRY_QA: 'true'
+          SITE_URL: https://www.cimabecco.it
+          VITE_BASE: /
+        run: npm run build
+      - name: Verify all actual dossiers, GPX, credits and registry
+        run: node scripts/verify_c2c_route_shadow_fixture.mjs
