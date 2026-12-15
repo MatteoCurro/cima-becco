@@ -3,6 +3,10 @@ export const routeSourceKinds=new Set(['ski_tour','alpine_route','itinerary']);
 export const sourceHash=/^[a-f0-9]{64}$/;
 export const routeSourceId=/^c2c:route:([1-9]\d*)$/;
 export const sourceArchiveKey=sha=>'atlas/source/sha256/'+sha.slice(0,2)+'/'+sha+'.gz';
+// The original private hiking pilot predates the flat source facts schema.
+export function isPilotHikingPayload(p){
+ return p?.kind==='itinerary'&&p.source===undefined&&Array.isArray(p.activities)&&p.activities.length===1&&p.activities[0]==='hiking'&&p.facts?.language==='it'&&p.facts?.geometry?.geometry_gate==='line_candidate'&&p.facts.reported!==null&&typeof p.facts.reported==='object'&&!Array.isArray(p.facts.reported);
+}
 export function assertRouteSourceMetadata(p){
  if(!p||!routeSourceKinds.has(p.kind)||!routeSourceId.test(p.atlas_id)||!sourceHash.test(p.sha256)||!sourceHash.test(p.stored_sha256)||p.key!==sourceArchiveKey(p.sha256)||
   !['italy_geometry','italy_reference_point'].includes(p.scope)||!Number.isInteger(p.points)||p.points<8||p.points>250000||!Number.isInteger(p.parts)||p.parts<1||p.parts>p.points/2||
@@ -12,7 +16,7 @@ export function assertRouteSourceMetadata(p){
 export function assertRouteSourceResponse(q,p){
  assertRouteSourceMetadata(p);
  const ref=q.external_fields?.['/geometry'];
- if(q.kind!==p.kind||q.atlas_id!==p.atlas_id||q.payload?.id!==p.atlas_id||q.payload.kind!==p.kind||q.payload.source!=='camptocamp'||Object.keys(q.external_fields??{}).length!==1||
+ if(q.kind!==p.kind||q.atlas_id!==p.atlas_id||q.payload?.id!==p.atlas_id||q.payload.kind!==p.kind||(q.payload.source!=='camptocamp'&&!isPilotHikingPayload(q.payload))||Object.keys(q.external_fields??{}).length!==1||
   ref?.content_sha256!==p.sha256||ref?.source_pointer!=='/geometry/geom_detail'||ref?.crs!=='EPSG:3857'||!ref?.source_id)throw Error('Route source response mismatch');
  return p;
 }

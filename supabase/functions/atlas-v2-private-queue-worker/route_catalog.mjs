@@ -1,7 +1,7 @@
 /** Canonical C2C route dataset. Deliberately separate from the OSM/CAI infrastructure network.
  * Source-backed itineraries require a separately sealed hiking import and staged release membership.
  */
-import {routeSourceKinds,routeSourceId,sourceHash} from './route_source_contract.mjs';
+import {routeSourceKinds,routeSourceId,sourceHash,isPilotHikingPayload} from './route_source_contract.mjs';
 export const routeDataset='atlas/c2c-verified-routes-v1.json';
 export const routeDossierKinds=routeSourceKinds;
 export const routeSections={ski_tour:'sci-alpinismo',alpine_route:'vie-alpinistiche',itinerary:'itinerari'};
@@ -16,7 +16,7 @@ export function routePublicPath(kind,id,name){return '/'+routeSections[kind]+'/'
 export const emptyRouteCatalog=()=>({schema:'cimabecco.c2c-verified-routes.v1',rows:[]});
 export function isC2cRouteRequest(q){
  const p=q?.payload,ref=q?.external_fields?.['/geometry'];
- if(!routeDossierKinds.has(q?.kind)||q.publication_state!=='draft'||!routeSourceId.test(q.atlas_id??'')||p?.id!==q.atlas_id||p?.kind!==q.kind||p?.source!=='camptocamp'||p?.sourceUrl!=='https://api.camptocamp.org/routes/'+q.atlas_id.split(':').at(-1)||
+ if(!routeDossierKinds.has(q?.kind)||q.publication_state!=='draft'||!routeSourceId.test(q.atlas_id??'')||p?.id!==q.atlas_id||p?.kind!==q.kind||(p?.source!=='camptocamp'&&!isPilotHikingPayload(p))||p?.sourceUrl!=='https://api.camptocamp.org/routes/'+q.atlas_id.split(':').at(-1)||
  typeof p.name!=='string'||!p.name.trim()||p.name.length>280||!object(p.facts)||Object.keys(q.external_fields??{}).length!==1||!sourceHash.test(ref?.content_sha256??'')||ref?.source_pointer!=='/geometry/geom_detail'||ref?.crs!=='EPSG:3857'||!ref?.source_id||
  [q.source_path,q.source_pointer,q.source_blob_sha].some(v=>v!=null)||q.revision_id!==null||Object.keys(q.queued_content??{}).length||Object.keys(q.queued_fields??{}).length||
  q.editorial_snapshot?.track||q.editorial_snapshot?.photos?.length||q.editorial_snapshot?.relations?.length)return false;
@@ -63,10 +63,10 @@ export function projectC2cRoutes(catalog,requests){
  for(const q of requests){
   if(!isC2cRouteRequest(q))throw Error('Invalid approved route request');
   const r=validateRouteGeometry(q.source_route_projection);
-  if(r.schema!=='cimabecco.c2c-route-projection.v1'||r.quality?.publicationAllowed!==false||r.id!==q.atlas_id||r.kind!==q.kind||r.name!==q.payload.name||r.source.sourceSha256!==q.external_fields['/geometry'].content_sha256||JSON.stringify(r.activities)!==JSON.stringify(q.payload.facts.activities))throw Error('Route source projection differs from canonical facts');
+  if(r.schema!=='cimabecco.c2c-route-projection.v1'||r.quality?.publicationAllowed!==false||r.id!==q.atlas_id||r.kind!==q.kind||r.name!==q.payload.name||r.source.sourceSha256!==q.external_fields['/geometry'].content_sha256||JSON.stringify(r.activities)!==JSON.stringify(isPilotHikingPayload(q.payload)?q.payload.activities:q.payload.facts.activities))throw Error('Route source projection differs from canonical facts');
   const slug=routeSlug(r.kind,r.id,r.name),path=routePublicPath(r.kind,r.id,r.name);
   if(q.historical_public_path&&q.historical_public_path!==path)throw Error('Route permalink changed');
-  const row=validatePublicRoute({id:r.id,kind:r.kind,name:r.name,slug,activities:r.activities,segments:r.segments,geometryFacts:r.geometryFacts,source:r.source,reported:safeReportedFacts(q.payload.facts),quality:{gate:'G1',seoIndexable:false,trackSourceVerified:true}});
+  const row=validatePublicRoute({id:r.id,kind:r.kind,name:r.name,slug,activities:r.activities,segments:r.segments,geometryFacts:r.geometryFacts,source:r.source,reported:safeReportedFacts(isPilotHikingPayload(q.payload)?q.payload.facts.reported:q.payload.facts),quality:{gate:'G1',seoIndexable:false,trackSourceVerified:true}});
   rows.push(row);inserted.push({request_id:q.request_id,entity_id:q.entity_id,path});
  }
  const output={...emptyRouteCatalog(),rows:rows.sort((a,b)=>a.slug.localeCompare(b.slug,'en'))};

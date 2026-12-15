@@ -42,3 +42,10 @@ Deno.test('itinerary uses same scoped proof, sealed hiking batch and mandatory t
  assertRouteSourceMetadata({...p,kind:'itinerary'});
  for(const term of ["q.kind='itinerary' then 'route-itinerary-crosswalk-v1-20261215'","c.normalized_facts->'activities'='[\"hiking\"]'::jsonb","cima_atlas_v2_private.itinerary_track_ok(q.entity_id)"])if(!routeSourceQuery.includes(term))throw Error('Missing itinerary proof '+term);
 });
+
+Deno.test('old pilot requires exact sealed evidence and accepts only strict hiking payload',()=>{
+ if(!routeSourceQuery.includes('itinerary_pilot_release_proof(q.entity_id,s.content_sha256)'))throw Error('Missing sealed pilot proof');
+ const pilot={...q,kind:'itinerary',payload:{id:p.atlas_id,kind:'itinerary',activities:['hiking'],facts:{language:'it',geometry:{geometry_gate:'line_candidate'},reported:{hiking_rating:'T3'}}}};
+ assertRouteSourceResponse(pilot,{...p,kind:'itinerary'});
+ throws(()=>assertRouteSourceResponse({...pilot,payload:{...pilot.payload,activities:['hiking','via_ferrata']}},{...p,kind:'itinerary'}));
+});

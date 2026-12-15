@@ -42,3 +42,9 @@ test('itinerary projection reuses route catalog and rejects mixed activities',()
  assert.equal(r.kind,'itinerary');assert.equal(editorialCatalogCategory(routePublicPath(r.kind,r.id,r.name)),'itinerary');
  assert.throws(()=>projectC2cRoutes(emptyRouteCatalog(),[{...hiking,source_route_projection:{...hiking.source_route_projection,activities:['hiking','via_ferrata']}}]));
 });
+
+test('original hiking pilot payload keeps reported facts and original source geometry without rewriting DB',()=>{
+ const hiking={...q,kind:'itinerary',path:'/itinerari/c2c-123/',payload:{...q.payload,kind:'itinerary',source:undefined,activities:['hiking'],facts:{language:'it',geometry:{geometry_gate:'line_candidate'},reported:{hiking_rating:'T3',route_length:3210}}},source_route_projection:{...projection,kind:'itinerary',activities:['hiking']}};
+ const r=projectC2cRoutes(emptyRouteCatalog(),[hiking]).catalog.rows[0];assert.equal(r.reported.hiking_rating,'T3');assert.equal(r.reported.route_length,3210);
+ assert.throws(()=>projectC2cRoutes(emptyRouteCatalog(),[{...hiking,payload:{...hiking.payload,facts:{...hiking.payload.facts,language:'fr'}}}]));
+});
