@@ -3,6 +3,7 @@
 // owner-controlled main/manual workflow can export queued private revisions.
 import {buildStageMembers,jsonArrayParameter} from './stage_members.ts';
 import {resolveRouteSource} from './route_source.ts';
+import {routeSourceHeader} from './route_source_contract.mjs';
 import {createRemoteJWKSet,jwtVerify} from 'npm:jose@5.9.6';
 import postgres from 'npm:postgres@3.4.5';
 import {createClient} from 'npm:@supabase/supabase-js@2.49.4';
@@ -97,7 +98,7 @@ Deno.serve(async req=>{
   if(f.error||!f.data)return json({error:'route source unavailable'},404);
   const bytes=new Uint8Array(await f.data.arrayBuffer());
   if(bytes.length!==p.stored_bytes||await digest(bytes)!==p.stored_sha256)return json({error:'route source integrity'},409);
-  return new Response(bytes,{headers:{'Content-Type':'application/gzip','Cache-Control':'no-store','X-Atlas-Route-Source':JSON.stringify(p)}});
+  return new Response(bytes,{headers:{'Content-Type':'application/gzip','Cache-Control':'no-store','X-Atlas-Route-Source':routeSourceHeader(p)}});
  }
  if(action==='track'&&mode==='main'){
   const {sha256}=await req.json();if(typeof sha256!=='string'||!/^[a-f0-9]{64}$/.test(sha256))return json({error:'hash'},400);

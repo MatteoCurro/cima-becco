@@ -16,3 +16,13 @@ export function assertRouteSourceResponse(q,p){
   ref?.content_sha256!==p.sha256||ref?.source_pointer!=='/geometry/geom_detail'||ref?.crs!=='EPSG:3857'||!ref?.source_id)throw Error('Route source response mismatch');
  return p;
 }
+
+/** HTTP headers must be ASCII. Never serialize the title (Unicode) or private
+ * request/entity UUIDs from the SQL proof into a wire header. */
+export function routeSourceHeader(p){
+ assertRouteSourceMetadata(p);
+ const fields=['kind','atlas_id','sha256','key','stored_sha256','bytes','stored_bytes','scope','points','parts'];
+ const value=JSON.stringify(Object.fromEntries(fields.map(k=>[k,p[k]])));
+ if(/[^\x20-\x7e]/.test(value))throw Error('Non-ASCII route source metadata');
+ return value;
+}

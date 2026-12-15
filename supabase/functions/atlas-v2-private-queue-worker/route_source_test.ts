@@ -1,4 +1,4 @@
-import {assertRouteSourceMetadata,assertRouteSourceResponse,sourceArchiveKey} from './route_source_contract.mjs';
+import {assertRouteSourceMetadata,assertRouteSourceResponse,sourceArchiveKey,routeSourceHeader} from './route_source_contract.mjs';
 import {resolveRouteSource,routeSourceQuery} from './route_source.ts';
 const sha='a'.repeat(64),stored='b'.repeat(64);
 const p={kind:'ski_tour',atlas_id:'c2c:route:123',sha256:sha,stored_sha256:stored,key:sourceArchiveKey(sha),scope:'italy_geometry',points:100,parts:2,bytes:1000,stored_bytes:500};
@@ -15,4 +15,11 @@ Deno.test('route source resolver is request-scoped and rejects missing or ambigu
  const db=(rows:unknown[])=>({unsafe:async(query:string,args:unknown[])=>{if(query!==routeSourceQuery||args.length!==1||args[0]!==id||!query.includes('q.snapshot_valid')||!query.includes('b.state=\'sealed\'')||!query.includes('not bk.public'))throw Error('unscoped');return rows;}});
  if(await resolveRouteSource(db([]),id)!==null||await resolveRouteSource(db([p,p]),id)!==null)throw Error('ambiguous source allowed');
  if((await resolveRouteSource(db([p]),id))?.sha256!==sha)throw Error('valid proof missing');
+});
+
+Deno.test('route source headers omit non-ASCII title and internal IDs',()=>{
+ const h=routeSourceHeader({...p,title:'Cima — salita Č',request_id:'private-request',entity_id:'private-entity'});
+ if(h.includes('private-')||h.includes('title'))throw Error('Unexpected private header fields');
+ if(new Headers({'X-Atlas-Route-Source':h}).get('X-Atlas-Route-Source')!==h)throw Error('Invalid wire header');
+ assertRouteSourceResponse(q,JSON.parse(h));
 });
