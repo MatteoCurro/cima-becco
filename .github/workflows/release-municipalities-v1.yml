@@ -1,32 +1,6 @@
 name: Release Comuni con Wikimedia (G2)
+# Catalogo di base acquisito: aggiornamenti soltanto su richiesta; CI PR invariata.
 on:
-  push:
-    branches: [main, feat/municipality-release-compatible-20261128]
-    paths:
-      - .github/workflows/release-municipalities-v1.yml
-      - scripts/enrich_municipalities_v1.py
-      - scripts/enrich_municipality_history_v1.py
-      - tests/test_enrich_municipality_history_v1.py
-      - scripts/update_municipality_progress_v1.py
-      - tests/test_municipality_progress_v1.py
-      - tests/test_enrich_municipalities_v1.py
-      - scripts/enrich_municipality_altimetry_v1.py
-      - tests/test_enrich_municipality_altimetry_v1.py
-      - scripts/enrich_municipality_people_v1.py
-      - tests/test_enrich_municipality_people_v1.py
-      - tests/test_person_profile_media_v1.py
-      - scripts/build_source_credits.mjs
-      - scripts/test_central_credits.mjs
-      - src/locationProfile.css
-      - docs/MODELLO_METADATI_E_LAYOUT.md
-      - scripts/import_metrics_v1.mjs
-      - src/components/SiteInsightsPage.tsx
-      - src/components/AlpineAtlasPage.tsx
-      - src/lib/atlasDossier.ts
-      - scripts/build_seo.mjs
-      - src/lib/municipalityRelease.ts
-  schedule:
-    - cron: '40 4 * * *'
   workflow_dispatch:
 permissions:
   contents: write

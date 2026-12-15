@@ -1,24 +1,6 @@
 name: Release verified GeoNames summit dossiers G2
+# Catalogo di base acquisito: aggiornamenti soltanto su richiesta; CI PR invariata.
 on:
-  push:
-    branches: [main]
-    paths:
-      - .github/workflows/release-summits-v1.yml
-      - scripts/import_summits_v1.py
-      - scripts/resolve_summit_wikidata_v1.py
-      - tests/test_resolve_summit_wikidata_v1.py
-      - scripts/publish_summits_v1.py
-      - scripts/summit_batch_cursor_v1.py
-      - scripts/enrich_summits_wikimedia_v1.py
-      - scripts/build_seo.mjs
-      - scripts/build_source_credits.mjs
-      - src/lib/summitRelease.ts
-      - src/lib/worldPeaks.ts
-      - src/App.tsx
-      - src/components/VenueDetail.tsx
-      - src/lib/summitRelease.test.ts
-      - tests/test_publish_summits_v1.py
-      - tests/test_summit_batch_cursor_v1.py
   pull_request:
     branches: [main]
     paths:
@@ -38,9 +20,6 @@ on:
       - src/lib/summitRelease.test.ts
       - tests/test_publish_summits_v1.py
       - tests/test_summit_batch_cursor_v1.py
-  schedule:
-    # Three small, serialized G2 batches per day; raw GeoNames tiles remain unchanged.
-    - cron: '20 5,13,21 * * *'
   workflow_dispatch:
 permissions:
   contents: write

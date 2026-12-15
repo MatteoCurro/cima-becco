@@ -1,21 +1,6 @@
 name: Release verified natural mountain passes G2
+# Catalogo di base acquisito: aggiornamenti soltanto su richiesta; CI PR invariata.
 on:
-  push:
-    branches: [main]
-    paths:
-      - .github/workflows/release-natural-passes-v1.yml
-      - scripts/publish_natural_passes_v1.py
-      - scripts/resolve_natural_wikidata_v1.py
-      - scripts/enrich_natural_wikimedia_v1.py
-      - src/lib/naturalPassRelease.ts
-      - src/components/NaturalFeaturePage.tsx
-      - src/components/AlpineAtlasMap.tsx
-      - src/lib/exploreNavigation.ts
-      - src/App.tsx
-      - src/lib/analytics.ts
-      - src/lib/naturalPassRelease.test.ts
-      - scripts/build_seo.mjs
-      - scripts/build_source_credits.mjs
   pull_request:
     branches: [main]
     paths:
@@ -31,8 +16,6 @@ on:
       - src/lib/naturalPassRelease.test.ts
       - scripts/build_seo.mjs
       - scripts/build_source_credits.mjs
-  schedule:
-    - cron: '15 6 * * *'
   workflow_dispatch:
 permissions:
   contents: write
