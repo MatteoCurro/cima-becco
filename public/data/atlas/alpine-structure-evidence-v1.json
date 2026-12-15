@@ -6,6 +6,19 @@
   "entries": [
     {
       "sourceIds": {
+        "osm": "way/199054410"
+      },
+      "name": "Margherita Bedin",
+      "kind": "bivacco",
+      "subtype": "alpine_bivouac",
+      "shelterTypeLabel": "Bivacco alpino non custodito",
+      "officialUrl": "https://www.agordinodolomiti.it/it_IT/esperienze/cosa-vedere/rifugi-malghe-e-casere-in-agordino/casere-e-bivacchi-in-agordino/bivacco-bedin-agordino-dolomiti/",
+      "classificationSource": "https://www.regione.veneto.it/c/document_library/get_file?groupId=93132&uuid=74f990d2-522d-4b52-b605-85e35c985272#page=1",
+      "classificationNote": "Il registro regionale identifica Bedin Margherita come bivacco a quota 2210 m a Taibon Agordino, con gestore GAV Vicenza; il portale territoriale conferma la tipologia. Nessuna attestazione di apertura o accessibilità attuale.",
+      "previousKind": "rifugio"
+    },
+    {
+      "sourceIds": {
         "osm": "way/175876228"
       },
       "name": "Malga Casera Campigàt",
