@@ -5,7 +5,7 @@ Never synthesise a connection or elevation; original bytes remain private.
 This module returns a public-data candidate and GPX bytes, not a publication.
 The caller must validate canonical request, rights and public-path membership.
 """
-import argparse, collections, hashlib, json, math, pathlib, sqlite3
+import argparse, collections, hashlib, json, math, pathlib, sqlite3, sys
 import xml.etree.ElementTree as ET
 from geometry_gate_c2c import geometry_check, WGS, GEOD
 
@@ -127,5 +127,11 @@ def audit_archive(db,manifest_path,report_path):
     report_path.parent.mkdir(parents=True,exist_ok=True);report_path.write_text(json.dumps(report,indent=2)+"\n")
     print(json.dumps(report,indent=2))
 if __name__=="__main__":
-    p=argparse.ArgumentParser();p.add_argument("--db",type=pathlib.Path,required=True);p.add_argument("--manifest",type=pathlib.Path,required=True);p.add_argument("--report",type=pathlib.Path,required=True);a=p.parse_args()
-    audit_archive(a.db,a.manifest,a.report)
+    if len(sys.argv)==3 and sys.argv[1]=="--project-stdin":
+        entry=json.loads(sys.argv[2])
+        candidate=project(sys.stdin.buffer.read(16*1024*1024+1),entry)
+        verify_gpx(candidate,to_gpx(candidate))
+        print(json.dumps(candidate,separators=(",",":"),ensure_ascii=False,allow_nan=False))
+    else:
+        p=argparse.ArgumentParser();p.add_argument("--db",type=pathlib.Path,required=True);p.add_argument("--manifest",type=pathlib.Path,required=True);p.add_argument("--report",type=pathlib.Path,required=True);a=p.parse_args()
+        audit_archive(a.db,a.manifest,a.report)

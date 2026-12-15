@@ -2,7 +2,7 @@ import {supabase} from './api';
 import type {RevisionTarget} from './editorialCms';
 export const DRAFT_KINDS=['climbing_crag','climbing_sector','climbing_route','person','first_ascent','summit','lake','pass','settlement','municipality','refuge','bivouac','trail','ferrata','trekking'] as const;
 export type DraftKind=typeof DRAFT_KINDS[number];
-const labels:Record<string,string>={climbing_crag:'Falesia',climbing_sector:'Settore',climbing_route:'Via di arrampicata',person:'Alpinista',first_ascent:'Ascensione storica',summit:'Cima',lake:'Lago',pass:'Passo',settlement:'Paese',municipality:'Comune',itinerary:'Itinerario',trail:'Sentiero',trekking:'Trekking',refuge:'Rifugio',bivouac:'Bivacco',ferrata:'Ferrata',gym:'Palestra',cai:'Sezione CAI'};
+const labels:Record<string,string>={climbing_crag:'Falesia',climbing_sector:'Settore',climbing_route:'Via di arrampicata',person:'Alpinista',first_ascent:'Ascensione storica',summit:'Cima',lake:'Lago',pass:'Passo',settlement:'Paese',municipality:'Comune',itinerary:'Itinerario',ski_tour:'Scialpinismo',alpine_route:'Via alpinistica',trail:'Sentiero',trekking:'Trekking',refuge:'Rifugio',bivouac:'Bivacco',ferrata:'Ferrata',gym:'Palestra',cai:'Sezione CAI'};
 export const kindLabel=(kind:string)=>labels[kind]??kind;
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 export function uuidFromAtlasId(id:string){const value=id.startsWith('cimabecco:')?id.slice('cimabecco:'.length):'';return uuid.test(value)?value:null;}

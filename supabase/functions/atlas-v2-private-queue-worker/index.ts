@@ -2,6 +2,8 @@
 // Candidate acceptance uses an exact expiring commit; after integration only
 // owner-controlled main/manual workflow can export queued private revisions.
 import {buildStageMembers,jsonArrayParameter} from './stage_members.ts';
+import {resolveRouteSource} from './route_source.ts';
+import {routeSourceHeader} from './route_source_contract.mjs';
 import {createRemoteJWKSet,jwtVerify} from 'npm:jose@5.9.6';
 import postgres from 'npm:postgres@3.4.5';
 import {createClient} from 'npm:@supabase/supabase-js@2.49.4';
@@ -87,6 +89,17 @@ Deno.serve(async req=>{
   if(!r)return json({error:'acceptance record unavailable'},409);
   return json({request:{...r,schema:'cimabecco.atlas-publication-request.v1',request_id:'12345678-0000-4000-8000-000000000001',revision_id:'12345678-0000-4000-8000-000000000002',queued_content:{},queued_fields:{'fact:operator':'CMS shadow acceptance only'}}});
  }
+ if(action==='route-source'&&mode==='main'){
+  const {request_id}=await req.json();
+  if(typeof request_id!=='string'||!uuid.test(request_id))return json({error:'request'},400);
+  const p=await resolveRouteSource(sql,request_id);
+  if(!p)return json({error:'route source unavailable'},404);
+  const f=await storage.from(bucket).download(p.key);
+  if(f.error||!f.data)return json({error:'route source unavailable'},404);
+  const bytes=new Uint8Array(await f.data.arrayBuffer());
+  if(bytes.length!==p.stored_bytes||await digest(bytes)!==p.stored_sha256)return json({error:'route source integrity'},409);
+  return new Response(bytes,{headers:{'Content-Type':'application/gzip','Cache-Control':'no-store','X-Atlas-Route-Source':routeSourceHeader(p)}});
+ }
  if(action==='track'&&mode==='main'){
   const {sha256}=await req.json();if(typeof sha256!=='string'||!/^[a-f0-9]{64}$/.test(sha256))return json({error:'hash'},400);
   const [p]=await sql.unsafe("select editorial_snapshot#>>'{track,key}' as key,(editorial_snapshot#>>'{track,bytes}')::int as bytes from cima_atlas_v2_private.publication_queue_effective_v1 where snapshot_valid and editorial_snapshot#>>'{track,sha256}'=$1 limit 1",[sha256]);
@@ -130,7 +143,7 @@ Deno.serve(async req=>{
    await tx.unsafe("select pg_advisory_xact_lock(hashtextextended(k,5491)) from unnest($1::text[]) with ordinality as locks(k,ord) order by ord",[lockKeys]);
    const again=await fingerprint(tx);if(again.digest!==before.digest||again.queueDigest!==before.queueDigest||again.queued!==before.queued||again.effective!==before.effective||again.invalid)throw Error('stale');
    await tx.unsafe("insert into cima_atlas_v2_private.publication_exports(sha256,storage_key,baseline_commit,snapshot_digest,request_count,changed_files,stored_bytes) values($1,$2,$3,$4,$5,$6,$7) on conflict(sha256) do nothing",[sha,key,baseline,before.digest,effective.length,pack.files.length,raw.length]);
-   const members=await buildStageMembers(tx,plan.requests,byId);
+   const members=await buildStageMembers(tx,plan.requests,byId,pack.files);
    const inserted=await tx.unsafe("insert into cima_atlas_v2_private.release_members(export_sha256,request_id,entity_id,public_path,draft_path) select $1,m.request_id,m.entity_id,m.public_path,m.draft_path from jsonb_to_recordset($2::jsonb) as m(request_id uuid,entity_id uuid,public_path text,draft_path text) returning request_id",[sha,jsonArrayParameter(tx,members)]);
    if(inserted.length!==members.length)throw Error('incomplete release members');
    const ids=ready.map((q:any)=>q.request_id);

@@ -2,7 +2,9 @@ import fs from 'node:fs';
 import {join} from 'node:path';
 import {execFileSync} from 'node:child_process';
 import {isDeepStrictEqual as equal} from 'node:util';
-import {gzipSync} from 'node:zlib';
+import {gzipSync,gunzipSync} from 'node:zlib';
+import {createHash} from 'node:crypto';
+import {routeSourceKinds,assertRouteSourceResponse} from '../supabase/functions/atlas-v2-private-queue-worker/route_source_contract.mjs';
 import {semanticSha256} from './atlas_v2_release_delta.mjs';
 const rootPathForFixture=()=> 'build/atlas-v2-shadow';
 const root='build/atlas-v2-shadow',baseline=join(root,'baseline'),input=join(root,'published.ndjson'),output=join(root,'output');
@@ -71,6 +73,32 @@ else {
  if(requests.length!==before.effective||requests.filter(q=>q.queue_state==='ready_for_shadow').length!==before.queued)throw Error('Incomplete cumulative snapshot');
 }
 if(mode==='main'){
+ // Only the two canonical disciplines with sealed, verified import batches.
+ // Read original source bytes through the existing main-only OIDC worker.
+ const routes=requests.filter(q=>routeSourceKinds.has(q.kind));let cursor=0;
+ const sourceDigest=b=>createHash('sha256').update(b).digest('hex');
+ async function hydrateRoute(){
+  while(cursor<routes.length){
+   const q=routes[cursor++];let response;
+   for(let retry=0;retry<5;retry++){
+    if(!token)await getToken();
+    response=await fetch(endpoint+'?action=route-source',{method:'POST',headers:{authorization:'Bearer '+token,'content-type':'application/json'},body:JSON.stringify({request_id:q.request_id})});
+    if(response.ok)break;
+    if(response.status===401){token='';continue;}
+    if(![429,503].includes(response.status))throw Error('Approved route source unavailable: '+response.status);
+    await new Promise(r=>setTimeout(r,2000));
+   }
+   if(!response?.ok)throw Error('Approved route source unavailable');
+   const p=assertRouteSourceResponse(q,JSON.parse(response.headers.get('X-Atlas-Route-Source')??'null'));
+   const compressed=Buffer.from(await response.arrayBuffer());
+   if(compressed.length!==p.stored_bytes||sourceDigest(compressed)!==p.stored_sha256)throw Error('Route compressed checksum mismatch');
+   const raw=gunzipSync(compressed,{maxOutputLength:16*1024*1024});
+   if(raw.length!==p.bytes||sourceDigest(raw)!==p.sha256)throw Error('Route source checksum mismatch');
+   const e={external_id:q.atlas_id.split(':').at(-1),kind:q.kind,content_sha256:p.sha256,title_sha256:sourceDigest(Buffer.from(q.payload.name)),scope:p.scope,points:p.points,parts:p.parts};
+   q.source_route_projection=JSON.parse(execFileSync('python3',['scripts/c2c_verified_route_projection.py','--project-stdin',JSON.stringify(e)],{input:raw,maxBuffer:40*1024*1024,stdio:['pipe','pipe','pipe']}));
+  }
+ }
+ if(routes.length){await Promise.all(Array.from({length:Math.min(4,routes.length)},hydrateRoute));console.log(JSON.stringify({verifiedRouteSources:routes.length}));}
  for(const q of requests){
   const t=q.editorial_snapshot?.track;
   if(!t?.sha256)continue;

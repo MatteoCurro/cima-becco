@@ -2,7 +2,7 @@ import {supabase,SUPABASE_CONFIGURED} from './api';
 import {catalogIdentity,editorialCatalogCategory,type EditorialCatalogCategory} from './editorialCatalogRegistry.mjs';
 import type {GenericEditorialKind,RevisionTarget} from './editorialCms';
 export const genericAtlasCmsEnabled=()=>import.meta.env.VITE_ATLAS_GENERIC_CMS_ENABLED==='true';
-const categories:Record<GenericEditorialKind,EditorialCatalogCategory>={trail:'trail',summit:'summit',ferrata:'ferrata',settlement:'village',municipality:'village',climbing_crag:'climbing',climbing_sector:'climbing',climbing_route:'climbing',lake:'lake',pass:'pass',trekking:'trek'};
+const categories:Record<GenericEditorialKind,EditorialCatalogCategory>={trail:'trail',summit:'summit',ferrata:'ferrata',settlement:'village',municipality:'village',climbing_crag:'climbing',climbing_sector:'climbing',climbing_route:'climbing',lake:'lake',pass:'pass',trekking:'trek',ski_tour:'ski',alpine_route:'alpine'};
 export function genericKindCategory(kind:unknown):EditorialCatalogCategory|null{
  return typeof kind==='string'&&Object.hasOwn(categories,kind)?categories[kind as GenericEditorialKind]:null;
 }

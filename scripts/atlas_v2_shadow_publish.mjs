@@ -20,6 +20,7 @@ import {execFileSync} from 'node:child_process';
 import {projectTrack,extendTrackTile} from './atlas_v2_track_projection.mjs';
 import {applyRevisionFields} from '../src/lib/atlasV2Projection.mjs';
 import {pointerPath,valueAt} from './atlas_v2_record_projection.mjs';
+import {routeDataset,projectC2cRoutes,isC2cRouteRequest} from '../supabase/functions/atlas-v2-private-queue-worker/route_catalog.mjs';
 import {insertC2cSummits,isC2cSummitRequest} from './atlas_v2_new_summits.mjs';
 import {insertManualClimbing,projectClimbingRevision} from './atlas_v2_new_climbing.mjs';
 import {attachQueuedRequests,queueReleasePlan} from './atlas_v2_queue_projection.mjs';
@@ -211,8 +212,9 @@ for(const row of rows.filter(r=>r.kind==='trekking'&&r.payload.recordType==='pro
 // Each typed family is projected independently, and all must pass.
 if(batch?.drafts.length){
  const groups=[
-  {path:'atlas/climbing-curated-public-v1.json',rows:batch.drafts.filter(q=>!isC2cSummitRequest(q)),project:insertManualClimbing},
-  {path:'atlas/summits-v1.json',rows:batch.drafts.filter(isC2cSummitRequest),project:(catalog,requests)=>insertC2cSummits(catalog,requests,legacyContext)}
+  {path:'atlas/climbing-curated-public-v1.json',rows:batch.drafts.filter(q=>!isC2cSummitRequest(q)&&!isC2cRouteRequest(q)),project:insertManualClimbing},
+  {path:'atlas/summits-v1.json',rows:batch.drafts.filter(isC2cSummitRequest),project:(catalog,requests)=>insertC2cSummits(catalog,requests,legacyContext)},
+  {path:routeDataset,rows:batch.drafts.filter(isC2cRouteRequest),project:projectC2cRoutes}
  ];
  for(const group of groups){
   if(!group.rows.length)continue;
