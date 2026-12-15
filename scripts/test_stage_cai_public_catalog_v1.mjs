@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {publicTrail,publicPilotRow,stageCaiPublicCatalog,validCaiBatchCount} from './stage_cai_public_catalog_v1.mjs';
+import {publicTrail,publicPilotRow,stageCaiPublicCatalog,validCaiBatchCount,reconcileCaiOverlap} from './stage_cai_public_catalog_v1.mjs';
 
 const route=(id)=>({slug:'osm-hiking-'+id,sourceUrl:'https://www.openstreetmap.org/relation/'+id});
 const confirmed=new Set([7064261]);
@@ -43,4 +43,21 @@ test('new catalog overlay has independent, positively confirmed trail identities
 test('bulk CAI publication accepts 400+ but refuses mini batches',()=>{
   for(const n of [0,19,111,250,399,400.5,'400',1201])assert.equal(validCaiBatchCount(n),false);
   for(const n of [400,499,500,700])assert.equal(validCaiBatchCount(n),true);
+});
+
+test('rolling OSM and CAI batch overlap preserves identity and geometry while recovering an official name',()=>{
+  const existing={...route(10579820),name:'Sentiero 101',coordinates:[[13.2,42.8,1800],[13.3,42.9,1900]],distanceM:2000};
+  const incoming={...route(10579820),name:'Da Forca di Presta a Monte Vettore · 101',officialDescriptionUrl:'https://osm2cai.cai.it/api/v2/hiking-route-osm/10579820',coordinates:[[13.4,42.7,1700]],distanceM:1000};
+  const scope=new Set([10579820]);
+  const result=reconcileCaiOverlap(existing,incoming,scope);
+  assert.equal(result.name,incoming.name);
+  assert.equal(result.officialDescriptionUrl,incoming.officialDescriptionUrl);
+  assert.equal(result.slug,existing.slug);
+  assert.equal(result.coordinates,existing.coordinates);
+  assert.equal(result.distanceM,existing.distanceM);
+  const named={...existing,name:'Existing documented name'};
+  assert.equal(reconcileCaiOverlap(named,incoming,scope),named);
+  assert.equal(reconcileCaiOverlap(existing,incoming,new Set()),existing);
+  assert.equal(reconcileCaiOverlap(existing,{...incoming,slug:'osm-hiking-123'},scope),existing);
+  assert.equal(reconcileCaiOverlap(existing,{...incoming,officialDescriptionUrl:'https://example.com'},scope),existing);
 });

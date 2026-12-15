@@ -44,7 +44,17 @@ function readCaiTitles(release) {
 // Separate build overlay: incoming CAI routes are never written back into the legacy shards.
 export function validCaiBatchCount(count) {return Number.isSafeInteger(count)&&count>=400&&count<=1200;}
 
-function addCaiRoutes({release,root,confirmed,seen,tiles,lookup,generatedAt}) {
+// A rolling OSM refresh may already contain an official CAI batch identity.
+// Keep its existing geometry and permalink; enrich only a generic name using
+// the positively verified CAI record for that same OSM relation.
+export function reconcileCaiOverlap(existing,incoming,confirmed) {
+  if(existing.slug!==incoming.slug||!publicTrail(existing,confirmed)||!publicTrail(incoming,confirmed)||
+    incoming.officialDescriptionUrl!=='https://osm2cai.cai.it/api/v2/hiking-route-osm/'+legacyHiking.exec(incoming.slug)?.[1])return existing;
+  if(!/^(?:sentiero(?:\s+(?:cai|sat))?\s+[\w\-/]+|route\s*\d+|\d+[a-z]?)$/i.test(existing.name?.trim()??''))return existing;
+  if(typeof incoming.name!=='string'||!incoming.name.trim()||incoming.name.length>100||/[<>]/.test(incoming.name))return existing;
+  return {...existing,name:incoming.name,officialDescriptionUrl:incoming.officialDescriptionUrl};
+}
+function addCaiRoutes({release,root,confirmed,seen,tiles,lookup,generatedAt,publishedFiles,overlapUpdates}) {
   const file=join(dirname(release),'new-routes-v1.json');
   if(!existsSync(file))return 0;
   const first=read(file);
@@ -82,7 +92,7 @@ function addCaiRoutes({release,root,confirmed,seen,tiles,lookup,generatedAt}) {
   }
   const incoming=[...first,...followup,...bulk];
   if(incoming.length>20000)throw Error('Nuovi lotti CAI oltre il limite');
-  const batches=new Map(), imported=new Set();
+  const batches=new Map(), imported=new Set(), overlapping=new Map();
   for(const route of incoming) {
     const id=legacyHiking.exec(route.slug)?.[1];
     if(!id||!publicTrail(route,confirmed)||imported.has(id)||route.activity!=='hike'||
@@ -94,7 +104,15 @@ function addCaiRoutes({release,root,confirmed,seen,tiles,lookup,generatedAt}) {
          p[0]<6.5||p[0]>18.6||p[1]<35.4||p[1]>47.2))throw Error('Nuovo sentiero CAI non valido: '+route.slug);
     imported.add(id);
     // If the rolling legacy source later discovers this identity, keep the already-visible route.
-    if(seen.has(route.slug)||seen.has('osm-ferrata-'+id))continue;
+    if(seen.has(route.slug)||seen.has('osm-ferrata-'+id)){
+      // Only public paths may enter the directory, never hidden or ferrata identities.
+      const file=publishedFiles.get(route.slug);
+      if(file&&lookup[route.slug]){
+        const rows=overlapping.get(file)??new Map();
+        rows.set(route.slug,route);overlapping.set(file,rows);
+      }
+      continue;
+    }
     const [lon,lat]=route.coordinates[Math.floor(route.coordinates.length/2)];
     const y=Math.floor(lat), x=Math.floor(lon), key='it_'+y+'_'+x;
     const bucket=batches.get(key)??{bbox:[y,x,y+1,x+1],routes:[]};
@@ -105,6 +123,21 @@ function addCaiRoutes({release,root,confirmed,seen,tiles,lookup,generatedAt}) {
     bucket.routes.push(route);lookup[route.slug]=key;batches.set(key,bucket);
   }
   const updates=[];
+  for(const [file,incomingRows] of overlapping){
+    const path=join(root,file),tile=read(path);
+    let changed=false;
+    const routes=tile.routes.map(existing=>{
+      const incoming=incomingRows.get(existing.slug);
+      if(!incoming)return existing;
+      const next=reconcileCaiOverlap(existing,incoming,confirmed);
+      if(next!==existing){changed=true;overlapUpdates.set(existing.slug,incoming);}
+      // An already visible CAI batch path remains discoverable without a second track.
+      updates.push({slug:next.slug,name:next.name});
+      return next;
+    });
+    if(changed)put(path,{...tile,routes});
+  }
+  let added=0;
   for(const [key,bucket] of batches) {
     const existing=tiles.find(item=>item.id===key);
     const files=[];
@@ -121,10 +154,10 @@ function addCaiRoutes({release,root,confirmed,seen,tiles,lookup,generatedAt}) {
       existing.bbox=existing.bbox.map((n,i)=>i<2?Math.min(n,bucket.bbox[i]):Math.max(n,bucket.bbox[i]));
       existing.files.push(...files);existing.count+=bucket.routes.length;
     }else tiles.push({id:key,bbox:bucket.bbox,files,count:bucket.routes.length,updatedAt:generatedAt});
-    updates.push(...bucket.routes.map(({slug,name})=>({slug,name})));
+    updates.push(...bucket.routes.map(({slug,name})=>({slug,name})));added+=bucket.routes.length;
   }
   put(join(root,'cai-new-trails-v1.json'),updates);
-  return updates.length;
+  return added;
 }
 
 function filterAreaPilot(dist,confirmed,names) {
@@ -173,7 +206,7 @@ export function stageCaiPublicCatalog({source,dist,release,idsPath}) {
   const confirmed=new Set(ids), names=readCaiTitles(release);
   const root=join(dist,'data');
   const m=read(join(source,'routes-manifest.json'));
-  const archive=new Map(),outputFiles=[],seen=new Set(),tiles=[],lookup={};
+  const archive=new Map(),outputFiles=[],seen=new Set(),tiles=[],lookup={},publishedFiles=new Map(),overlapUpdates=new Map();
   let checked=0,renamed=0;
   for(const tile of m.tiles) {
     let count=0;
@@ -185,7 +218,7 @@ export function stageCaiPublicCatalog({source,dist,release,idsPath}) {
       const rows=old.routes.filter(route=>{
         if(seen.has(route.slug)||m.lookup[route.slug]!==tile.id)throw Error('Lookup incoerente');
         seen.add(route.slug);checked++;
-        if(publicTrail(route,confirmed)){lookup[route.slug]=tile.id;return true;}
+        if(publicTrail(route,confirmed)){lookup[route.slug]=tile.id;publishedFiles.set(route.slug,file);return true;}
         archive.set(route.slug,{slug:route.slug,name:route.name});
         return false;
       }).map(route=>{const next=withCaiDisplayName(route,names);if(next!==route)localNames++;return next;});
@@ -209,8 +242,9 @@ export function stageCaiPublicCatalog({source,dist,release,idsPath}) {
     if(edit.data)put(join(root,edit.file),edit.data);
     else rmSync(join(root,edit.file),{force:true});
   }
-  const added=addCaiRoutes({release,root,confirmed,seen,tiles,lookup,generatedAt:m.generatedAt});
-  put(join(root,'routes.json'),isBare?filtered:{...routeList,routes:filtered});
+  const added=addCaiRoutes({release,root,confirmed,seen,tiles,lookup,generatedAt:m.generatedAt,publishedFiles,overlapUpdates});
+  const finalRoutes=filtered.map(route=>overlapUpdates.has(route.slug)?reconcileCaiOverlap(route,overlapUpdates.get(route.slug),confirmed):route);
+  put(join(root,'routes.json'),isBare?finalRoutes:{...routeList,routes:finalRoutes});
   put(join(root,'routes-manifest.json'),{...m,tiles,lookup,routeCount:Object.keys(lookup).length});
   const pilot=filterAreaPilot(dist,confirmed,names);
   put(join(root,'cai-trail-scope-v1.json'),{source:conf.source,
