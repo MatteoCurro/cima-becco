@@ -14,6 +14,18 @@ permissions:
 jobs:
   contract:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:15
+        env:
+          POSTGRES_PASSWORD: local_ci_only
+          POSTGRES_DB: atlas_test
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
     steps:
       - uses: actions/checkout@v4
         with:
@@ -23,3 +35,7 @@ jobs:
           deno-version: v2.2.12
       - run: deno check --node-modules-dir=none supabase/functions/atlas-v2-private-queue-worker/index.ts
       - run: deno test --node-modules-dir=none supabase/functions/atlas-v2-private-queue-worker/stage_members_test.ts
+      - name: Real PostgreSQL wire-format contract (same driver and prepare=false)
+        env:
+          ATLAS_TEST_DATABASE_URL: postgresql://postgres:local_ci_only@127.0.0.1:5432/atlas_test
+        run: deno test --node-modules-dir=none --allow-env --allow-net supabase/functions/atlas-v2-private-queue-worker/stage_members_postgres_test.ts
