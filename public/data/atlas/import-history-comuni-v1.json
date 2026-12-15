@@ -7707,6 +7707,82 @@
         "comuni": 0,
         "persone": 1
       }
+    },
+    {
+      "runId": "49559020209",
+      "pipeline": "comuni",
+      "status": "success",
+      "recordedAt": "2026-12-15T14:13:02.709Z",
+      "sourceSha": "9376432b14a4eb69a1a8c7b238ffc8e0e96e91b9",
+      "sources": {
+        "comuni": {
+          "count": 628,
+          "facts": 20889,
+          "media": 795,
+          "relations": 817,
+          "coverage": {
+            "Quota documentata": 620,
+            "Altimetria del territorio": 628,
+            "Superficie": 624,
+            "Popolazione ISTAT datata": 0,
+            "Sindaco (DAIT)": 623,
+            "Sito istituzionale": 179,
+            "Foto attribuita": 628,
+            "Testo documentato": 628,
+            "Relazioni territoriali": 261,
+            "Stemma o logo verificato": 138,
+            "Stemma comunale": 137,
+            "Archivio fotografico storico datato": 24,
+            "Personaggi documentati": 259,
+            "Figure di montagna": 86
+          },
+          "denominator": 628
+        },
+        "persone": {
+          "count": 1020,
+          "facts": 3443,
+          "media": 325,
+          "relations": 2048,
+          "coverage": {
+            "Con relazione documentata": 1020,
+            "Fotografia verificata": 316,
+            "Biografia con QID verificato": 606,
+            "Data di nascita documentata": 998,
+            "Opere, eventi o associazioni": 352
+          },
+          "denominator": 1020
+        }
+      },
+      "report": {
+        "newG2": 0,
+        "newMedia": 80,
+        "newWikiText": 0,
+        "publishedG2": 628,
+        "selectedCandidates": 80,
+        "municipalities": 7894,
+        "mayorsMatched": 7779,
+        "daitRowsOfficialCrosswalkRejected": 3,
+        "sourceAltimetryMatched": 628,
+        "metricsAdded": 0,
+        "municipalityPeopleLinks": 742,
+        "peopleCatalogued": 1020,
+        "mountainLinks": 267,
+        "otherNotableLinks": 475,
+        "portraitsAdded": 0,
+        "imagesHeldForReview": 9,
+        "profilesWithPortrait": 316,
+        "biographiesAdded": 0,
+        "profilesWithBiography": 606,
+        "associationsObserved": 1026,
+        "historicPhotosAdded": 0,
+        "historicCommunesCovered": 24,
+        "historicCandidatesChecked": 89,
+        "failuresCount": 15
+      },
+      "delta": {
+        "comuni": 0,
+        "persone": 0
+      }
     }
   ]
 }
