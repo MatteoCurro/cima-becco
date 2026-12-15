@@ -29,6 +29,8 @@ import { mergeRefugesForSeo } from './merge_refuges_for_seo.mjs';
 import { mergeSheltersForSeo } from './merge_shelters_for_seo.mjs';
 import { mergeSettlementsForSeo } from './merge_settlements_for_seo.mjs';
 import { applyRuralStructureEvidence } from '../src/lib/ruralStructureEvidence.js';
+import {routeDataset,publicRouteRows} from '../supabase/functions/atlas-v2-private-queue-worker/route_catalog.mjs';
+import {renderC2cRoutePages} from './c2c_route_pages.mjs';
 import { c2cSummitRows } from '../src/lib/c2cSummitRelease.mjs';
 import { makeCentralCredits } from './build_source_credits.mjs';
 import { buildClimbingPermalinks } from '../src/lib/climbingPermalinks.mjs';
@@ -67,7 +69,7 @@ if (!existsSync(DIST)) {
   process.exit(1);
 }
 // Start from the app alone, so a second run does not count its own pages.
-for (const dir of ['place', 'country', 'route', 'cime', 'passi', 'laghi', 'ferrate', 'falesie', 'sezioni-cai', 'palestre']) rmSync(join(DIST, dir), { recursive: true, force: true });
+for (const dir of ['place', 'country', 'route', 'cime', 'passi', 'laghi', 'ferrate', 'falesie', 'sezioni-cai', 'palestre', 'sci-alpinismo', 'vie-alpinistiche']) rmSync(join(DIST, dir), { recursive: true, force: true });
 
 const readJson = (path) => JSON.parse(readFileSync(path, 'utf8'));
 const caiPublic=stageCaiPublicCatalog({source:SOURCE_DATA,dist:DIST,
@@ -98,6 +100,8 @@ const summits=summitRelease?.releaseChannel==='GEONAMES_SUMMITS_G2' &&
       e.media?.some(m=>m.kind==='photo'&&m.subjectVerified&&m.reuseAllowed&&m.licence&&m.author))
   : [];
 const c2cSummits=c2cSummitRows(summitRelease);
+const c2cRouteCatalog=existsSync(join(DATA,routeDataset))?readJson(join(DATA,routeDataset)):{schema:'cimabecco.c2c-verified-routes.v1',rows:[]};
+const c2cRoutes=publicRouteRows(c2cRouteCatalog);
 const publishedSummitLegacySlugs=new Set(summits.flatMap(e=>
   (e.slugAliases||[]).filter(s=>/^gn[1-9][0-9]*-m?[0-9]+xm?[0-9]+$/.test(s))));
 const legacyPeakCredits=Object.fromEntries(Object.entries(peakPhotos).filter(
@@ -343,7 +347,7 @@ const climbingTopos=existsSync(climbingTopoPath)?readJson(climbingTopoPath):null
 if(climbingTopos && (climbingTopos.schema!=='cimabecco.climbing-photo-topos-approved.v1'||
    climbingTopos.qualityGate!=='G1'||climbingTopos.seoIndexable!==false))
   throw Error('Unapproved climbing topo manifest found in public data');
-const centralCredits = makeCentralCredits(alpinePlaces, routes, legacyPeakCredits, TODAY,municipalities,people,[...summits,...c2cSummits],naturalPasses,naturalLakes,lakePointsG1,caiOrganizations,climbingTopos);
+const centralCredits = makeCentralCredits(alpinePlaces, routes, legacyPeakCredits, TODAY,municipalities,people,[...summits,...c2cSummits],naturalPasses,naturalLakes,lakePointsG1,caiOrganizations,climbingTopos,c2cRoutes);
 mkdirSync(join(DIST,'data','atlas'),{recursive:true});
 writeFileSync(join(DIST,'data','atlas','credits-v1.json'),JSON.stringify(centralCredits));
 // Lightweight, public catalogue observability; regenerate on every deploy from
@@ -483,14 +487,15 @@ const editorialCatalogEnabled=editorialAdminEnabled||process.env.CB_CANONICAL_RE
 const editorialCatalog=new Map();
 
 const SEO_ARROW='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-.16em"><path d="M5 19 19 5M8 5h11v11"/></svg>';
-function page({ path, title, description, image, jsonLd, body, noindex = false, seo, staticOnly = false, atlas }) {
+function page({ path, title, description, image, jsonLd, body, noindex = false, seo, staticOnly = false, canonicalStatic = false, atlas }) {
   path = path.replace(/^\/+|\/+$/g, '') + '/';
   const url = `${SITE}/${path}`;
   if(editorialCatalogEnabled){
     const category=editorialCatalogCategory('/'+path),name=catalogName(title,seo,jsonLd);
     if(category&&name){
       const legacyFerrataArchive=atlas?.archiveReason==='legacy_ferrata_geometry'&&/^osm-ferrata-[1-9]\d*$/.test(atlas?.legacySourceId??'')&&'/'+path==='/route/'+atlas.legacySourceId+'/';
-      const archive=staticOnly===true||legacyFerrataArchive||/^\/(?:laghi\/(?:censiti|identificati)\/|ferrate\/fonti\/)/.test('/'+path);
+      const typedStatic=canonicalStatic===true&&staticOnly===true&&['ski_tour','alpine_route'].includes(atlas?.kind)&&/^c2c:route:[1-9]\d*$/.test(atlas?.id??'');
+      const archive=(staticOnly===true&&!typedStatic)||legacyFerrataArchive||/^\/(?:laghi\/(?:censiti|identificati)\/|ferrate\/fonti\/)/.test('/'+path);
       const identity=archive||!atlas?null:catalogIdentity(category,atlas.kind,atlas.id,atlas.aliases??[]);
       editorialCatalog.set('/'+path,{category,name:typeof atlas?.name==='string'&&atlas.name.trim()&&atlas.name.length<=280?atlas.name.trim():name,path:'/'+path,archive,
         territory:catalogTerritory(atlas?.territory),identity,...(legacyFerrataArchive?{archiveReason:'legacy_ferrata_geometry',legacySourceId:atlas.legacySourceId}:{})});
@@ -529,7 +534,7 @@ ${staticOnly?'':APP_ASSETS}
 <main>
 ${body}
 </main>
-<footer>Cima Becco · Ogni cima, un nuovo percorso. <a href="${SITE}/catalogo/">Catalogo completo</a> · <a href="${SITE}/fonti-e-crediti/">Fonti e crediti</a> · <a href="${SITE}/#privacy">Privacy</a></footer>
+<footer>Cima Becco · Ogni cima, un nuovo percorso. <a href="${SITE}/catalogo/">Catalogo completo</a> · <a href="${SITE}/fonti-e-crediti/">Fonti e crediti</a>${c2cRoutes.some(r=>r.kind==='ski_tour')?' · <a href="'+SITE+'/sci-alpinismo/">Scialpinismo</a>':''}${c2cRoutes.some(r=>r.kind==='alpine_route')?' · <a href="'+SITE+'/vie-alpinistiche/">Vie alpinistiche</a>':''} · <a href="${SITE}/#privacy">Privacy</a></footer>
 </div>
 </body>
 </html>
@@ -2024,6 +2029,8 @@ writeFileSync(
   `<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Pagina non trovata · Cima Becco</title><meta name="description" content="Questa pagina non è disponibile. Torna a Cima Becco per esplorare l’atlante della montagna."><meta name="robots" content="noindex">${SEO_STATIC_CSS_LINK}</head><body><header><a class="brand" href="${SITE}/">${MARK}Cima Becco</a></header><main><h1>Pagina non trovata</h1><p class="sub">L’indirizzo potrebbe essere cambiato o non essere corretto.</p><p><a class="cta" href="${SITE}/">Torna a Cima Becco</a></p></main></body></html>\n`,
 );
 
+// New typed dossiers do not displace any existing legacy path in the file-budget calculation.
+if(c2cRoutes.length)console.log('Verified C2C route dossiers:',renderC2cRoutePages({catalog:c2cRouteCatalog,dist:DIST,site:SITE,page,crumbs}));
 if(editorialCatalogEnabled){
   // Read-only inventory of actual generated public dossiers, not a second dataset.
   // Includes noindex dossiers, but not navigation pages, aliases or raw unrendered records.

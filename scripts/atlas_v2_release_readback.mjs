@@ -6,6 +6,8 @@ import {createHash} from 'node:crypto';
 import {existsSync,readFileSync,writeFileSync,appendFileSync} from 'node:fs';
 import {join,resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {routeDataset,publicRouteRows} from '../supabase/functions/atlas-v2-private-queue-worker/route_catalog.mjs';
+import {gpxPath} from './c2c_route_pages.mjs';
 import {isPublisherDataset} from './atlas_v2_release_delta.mjs';
 
 const origin='https://www.cimabecco.it';
@@ -23,7 +25,10 @@ export function readbackPaths(previous,current,catalogEnabled=true){
  return [...new Set([...fixed,...(catalogEnabled?[catalogPath]:[]),...affected,manifestPath])].sort();
 }
 export function readbackDigests(root,previous,current,catalogEnabled=true){
- return Object.fromEntries(readbackPaths(previous,current,catalogEnabled).map(path=>[path,sha(readFileSync(join(root,path)))]));
+ const paths=readbackPaths(previous,current,catalogEnabled);
+ if(paths.includes(routeDataset))for(const r of publicRouteRows(JSON.parse(readFileSync(join(root,routeDataset),'utf8'))))paths.push(gpxPath(r));
+ if(paths.length>maxPaths)throw Error('Too many readback paths');
+ return Object.fromEntries(paths.map(path=>[path,sha(readFileSync(join(root,path)))]));
 }
 const cacheKey=()=>[process.env.GITHUB_RUN_ID,process.env.GITHUB_RUN_ATTEMPT].join('-');
 const url=(path,attempt)=>origin+'/data/'+path+'?publisher='+encodeURIComponent(cacheKey()+'-'+attempt);
@@ -58,7 +63,7 @@ async function verify(){
  if(!expected||typeof expected!=='object'||Array.isArray(expected))throw Error('Missing readback manifest');
  const entries=Object.entries(expected);
  const required=[...fixed,manifestPath,...(process.env.ATLAS_READBACK_CATALOG_ENABLED==='false'?[]:[catalogPath])];
- if(entries.length>maxPaths+required.length||required.some(p=>!Object.hasOwn(expected,p))||entries.some(([p,h])=>!(required.includes(p)||isPublisherDataset(p))||!(/^[a-f0-9]{64}$/.test(h))))throw Error('Invalid readback digest manifest');
+ if(entries.length>maxPaths+required.length||required.some(p=>!Object.hasOwn(expected,p))||entries.some(([p,h])=>!(required.includes(p)||isPublisherDataset(p)||/^atlas\/c2c-route-gpx\/c2c-[1-9]\d*\.gpx$/.test(p))||!(/^[a-f0-9]{64}$/.test(h))))throw Error('Invalid readback digest manifest');
  let cursor=0;
  async function worker(){
   while(cursor<entries.length){
