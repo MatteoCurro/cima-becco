@@ -1,6 +1,6 @@
 /** Central credits manifest. Provenance remains in its originating records. */
 export const SOURCE_PROVIDERS = Object.freeze([
-  {id:'camptocamp-routes',name:'Camptocamp',category:'Scialpinismo e alpinismo: geometrie originali convertite e dati tecnici',url:'https://www.camptocamp.org/',licence:'CC BY-SA 3.0'},
+  {id:'camptocamp-routes',name:'Camptocamp',category:'Escursionismo, scialpinismo e alpinismo: geometrie originali convertite e dati tecnici',url:'https://www.camptocamp.org/',licence:'CC BY-SA 3.0'},
   {id:'camptocamp-summits',name:'Camptocamp',category:'Cime: denominazioni, quote e punti geografici documentati',url:'https://www.camptocamp.org/',licence:'CC BY-SA 3.0'},
   {id:'osm',name:'OpenStreetMap contributors',category:'Geografia, sentieri e punti d’interesse',
    url:'https://www.openstreetmap.org/copyright',licence:'ODbL 1.0'},
@@ -74,7 +74,7 @@ export function makeCentralCredits(places=[],routes=[],peakPhotos={}, generatedA
   };
   const textCredits=[];
   for(const r of c2cRoutes){
-    const id=/^c2c:route:([1-9]\d*)$/.exec(r.id)?.[1],prefix=r.kind==='ski_tour'?'sci-alpinismo':r.kind==='alpine_route'?'vie-alpinistiche':null;
+    const id=/^c2c:route:([1-9]\d*)$/.exec(r.id)?.[1],prefix=r.kind==='ski_tour'?'sci-alpinismo':r.kind==='alpine_route'?'vie-alpinistiche':r.kind==='itinerary'?'itinerari':null;
     if(!id||!prefix||r.source?.historyUrl!=='https://www.camptocamp.org/routes/history/'+id+'/it'||r.source?.license!=='CC-BY-SA-3.0')throw Error('Invalid C2C route attribution');
     textCredits.push({kind:r.kind,slug:r.slug,name:r.name,entityUrl:'/'+prefix+'/'+r.slug+'/',sourceId:r.id,sourceUrl:r.source.historyUrl,author:'Contributori di Camptocamp',licence:'CC BY-SA 3.0',sourceUpdatedAt:null,originalUrl:r.source.url,licenceUrl:r.source.licenseUrl,adaptation:'Conversione della geometria originale EPSG:3857 in WGS84 e GPX; dati tecnici riportati dalla fonte'});
   }

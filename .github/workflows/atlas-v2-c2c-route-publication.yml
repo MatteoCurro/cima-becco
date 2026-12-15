@@ -3,6 +3,10 @@ on:
   pull_request:
     paths:
       - 'scripts/c2c_route_pages.mjs'
+      - 'data/camptocamp/itinerary-shadow-manifest-v1.json'
+      - 'scripts/build_c2c_route_shadow_fixture.py'
+      - 'scripts/build_c2c_route_shadow_fixture.mjs'
+      - 'scripts/verify_c2c_route_shadow_fixture.mjs'
       - 'scripts/test_c2c_route_publication.mjs'
       - 'scripts/build_seo.mjs'
       - 'scripts/atlas_v2_*.mjs'
@@ -33,12 +37,12 @@ jobs:
           run-id: 48242891291
           github-token: ${{ github.token }}
           path: build/c2c-full-source
-      - name: Build all 398 source-backed shadow fixtures
+      - name: Build all 497 source-backed shadow fixtures (398 alpine and 99 hiking)
         run: |
           set -euo pipefail
           mapfile -t dbs < <(find build/c2c-full-source -type f -name archive.sqlite)
           test "${#dbs[@]}" = 1
-          python scripts/build_c2c_route_shadow_fixture.py "${dbs[0]}" build/c2c-shadow-fixture.json
+          python scripts/build_c2c_route_shadow_fixture.py "${dbs[0]}" build/c2c-shadow-fixture.json data/camptocamp/itinerary-shadow-manifest-v1.json
           node scripts/build_c2c_route_shadow_fixture.mjs
       - run: npm ci --no-audit --no-fund
       - name: Build normal site with complete isolated route shadow pack
@@ -50,4 +54,12 @@ jobs:
           VITE_BASE: /
         run: npm run build
       - name: Verify all actual dossiers, GPX, credits and registry
+        env:
+          C2C_ITINERARY_SHADOW: '1'
         run: node scripts/verify_c2c_route_shadow_fixture.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: itinerary-private-dossier-preview
+          path: build/itinerary-preview/
+          if-no-files-found: error
+          retention-days: 30

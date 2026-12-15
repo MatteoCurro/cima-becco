@@ -6,7 +6,7 @@ const q={kind:p.kind,atlas_id:p.atlas_id,payload:{id:p.atlas_id,kind:p.kind,sour
 function throws(f:()=>unknown){let ok=false;try{f()}catch{ok=true}if(!ok)throw Error('expected rejection')}
 Deno.test('source archive requires exact approved route proof and bounded immutable key',()=>{
  assertRouteSourceResponse(q,p);
- for(const [k,v] of Object.entries({key:'arbitrary/private.gz',points:7,parts:51,bytes:17*1024*1024,stored_bytes:0,scope:'outside',kind:'itinerary',sha256:'c'.repeat(64)}))throws(()=>assertRouteSourceMetadata({...p,[k]:v}));
+ for(const [k,v] of Object.entries({key:'arbitrary/private.gz',points:7,parts:51,bytes:17*1024*1024,stored_bytes:0,scope:'outside',kind:'ferrata',sha256:'c'.repeat(64)}))throws(()=>assertRouteSourceMetadata({...p,[k]:v}));
  throws(()=>assertRouteSourceResponse({...q,atlas_id:'c2c:route:124'},p));
  throws(()=>assertRouteSourceResponse({...q,external_fields:{}},p));
 });
@@ -36,4 +36,9 @@ Deno.test('batch route proof requires exact requested IDs',async()=>{
  for(const bad of [[rows[0]],[rows[0],rows[0]],[rows[0],{...rows[1],request_id:'other'}]]){
   let rejected=false;try{await resolveRouteSources(db(bad),ids)}catch{rejected=true}if(!rejected)throw Error('Unexpected proof accepted');
  }
+});
+
+Deno.test('itinerary uses same scoped proof, sealed hiking batch and mandatory track gate',()=>{
+ assertRouteSourceMetadata({...p,kind:'itinerary'});
+ for(const term of ["q.kind='itinerary' then 'route-itinerary-crosswalk-v1-20261215'","c.normalized_facts->'activities'='[\"hiking\"]'::jsonb","cima_atlas_v2_private.itinerary_track_ok(q.entity_id)"])if(!routeSourceQuery.includes(term))throw Error('Missing itinerary proof '+term);
 });

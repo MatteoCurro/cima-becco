@@ -69,7 +69,7 @@ if (!existsSync(DIST)) {
   process.exit(1);
 }
 // Start from the app alone, so a second run does not count its own pages.
-for (const dir of ['place', 'country', 'route', 'cime', 'passi', 'laghi', 'ferrate', 'falesie', 'sezioni-cai', 'palestre', 'sci-alpinismo', 'vie-alpinistiche']) rmSync(join(DIST, dir), { recursive: true, force: true });
+for (const dir of ['place', 'country', 'route', 'cime', 'passi', 'laghi', 'ferrate', 'falesie', 'sezioni-cai', 'palestre', 'sci-alpinismo', 'vie-alpinistiche', 'itinerari']) rmSync(join(DIST, dir), { recursive: true, force: true });
 
 const readJson = (path) => JSON.parse(readFileSync(path, 'utf8'));
 const caiPublic=stageCaiPublicCatalog({source:SOURCE_DATA,dist:DIST,
@@ -494,7 +494,7 @@ function page({ path, title, description, image, jsonLd, body, noindex = false, 
     const category=editorialCatalogCategory('/'+path),name=catalogName(title,seo,jsonLd);
     if(category&&name){
       const legacyFerrataArchive=atlas?.archiveReason==='legacy_ferrata_geometry'&&/^osm-ferrata-[1-9]\d*$/.test(atlas?.legacySourceId??'')&&'/'+path==='/route/'+atlas.legacySourceId+'/';
-      const typedStatic=canonicalStatic===true&&staticOnly===true&&['ski_tour','alpine_route'].includes(atlas?.kind)&&/^c2c:route:[1-9]\d*$/.test(atlas?.id??'');
+      const typedStatic=canonicalStatic===true&&staticOnly===true&&['ski_tour','alpine_route','itinerary'].includes(atlas?.kind)&&/^c2c:route:[1-9]\d*$/.test(atlas?.id??'');
       const archive=(staticOnly===true&&!typedStatic)||legacyFerrataArchive||/^\/(?:laghi\/(?:censiti|identificati)\/|ferrate\/fonti\/)/.test('/'+path);
       const identity=archive||!atlas?null:catalogIdentity(category,atlas.kind,atlas.id,atlas.aliases??[]);
       editorialCatalog.set('/'+path,{category,name:typeof atlas?.name==='string'&&atlas.name.trim()&&atlas.name.length<=280?atlas.name.trim():name,path:'/'+path,archive,
@@ -534,7 +534,7 @@ ${staticOnly?'':APP_ASSETS}
 <main>
 ${body}
 </main>
-<footer>Cima Becco · Ogni cima, un nuovo percorso. <a href="${SITE}/catalogo/">Catalogo completo</a> · <a href="${SITE}/fonti-e-crediti/">Fonti e crediti</a>${c2cRoutes.some(r=>r.kind==='ski_tour')?' · <a href="'+SITE+'/sci-alpinismo/">Scialpinismo</a>':''}${c2cRoutes.some(r=>r.kind==='alpine_route')?' · <a href="'+SITE+'/vie-alpinistiche/">Vie alpinistiche</a>':''} · <a href="${SITE}/#privacy">Privacy</a></footer>
+<footer>Cima Becco · Ogni cima, un nuovo percorso. <a href="${SITE}/catalogo/">Catalogo completo</a> · <a href="${SITE}/fonti-e-crediti/">Fonti e crediti</a>${c2cRoutes.some(r=>r.kind==='ski_tour')?' · <a href="'+SITE+'/sci-alpinismo/">Scialpinismo</a>':''}${c2cRoutes.some(r=>r.kind==='alpine_route')?' · <a href="'+SITE+'/vie-alpinistiche/">Vie alpinistiche</a>':''}${c2cRoutes.some(r=>r.kind==='itinerary')?' · <a href="'+SITE+'/itinerari/">Itinerari</a>':''} · <a href="${SITE}/#privacy">Privacy</a></footer>
 </div>
 </body>
 </html>

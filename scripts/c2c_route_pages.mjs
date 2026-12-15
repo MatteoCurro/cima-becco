@@ -3,7 +3,7 @@ import {join,dirname} from 'node:path';
 import {routeSections,publicRouteRows,validatePublicRoute} from '../supabase/functions/atlas-v2-private-queue-worker/route_catalog.mjs';
 export const gpxPath=r=>'atlas/c2c-route-gpx/c2c-'+r.id.split(':').at(-1)+'.gpx';
 const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&apos;');
-const labels={ski_tour:'Scialpinismo',alpine_route:'Vie alpinistiche'};
+const labels={ski_tour:'Scialpinismo',alpine_route:'Vie alpinistiche',itinerary:'Itinerari escursionistici'};
 const ratings={global_rating:'Difficoltà alpinistica',ski_rating:'Difficoltà sciistica',ski_exposition:'Esposizione sciistica',engagement_rating:'Impegno',equipment_rating:'Attrezzatura',rock_free_rating:'Grado libero',rock_required_rating:'Grado obbligatorio',ice_rating:'Difficoltà su ghiaccio',mixed_rating:'Difficoltà su misto',hiking_rating:'Scala escursionistica'};
 const reportedNumber={route_length:'Lunghezza riportata',height_diff_up:'Dislivello positivo riportato',height_diff_down:'Dislivello negativo riportato',elevation_min:'Quota minima riportata',elevation_max:'Quota massima riportata'};
 export function routeGpx(r){

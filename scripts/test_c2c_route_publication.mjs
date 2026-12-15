@@ -35,3 +35,10 @@ test('rejects source, identity, geometry, unsafe revisions and historical path c
   assert.throws(()=>projectC2cRoutes(emptyRouteCatalog(),[bad]));
  }
 });
+
+test('itinerary projection reuses route catalog and rejects mixed activities',()=>{
+ const hiking={...q,kind:'itinerary',path:'/itinerari/c2c-123/',payload:{...q.payload,kind:'itinerary',facts:{...q.payload.facts,activities:['hiking'],hiking_rating:'T3'}},source_route_projection:{...projection,kind:'itinerary',activities:['hiking']}};
+ const r=projectC2cRoutes(emptyRouteCatalog(),[hiking]).catalog.rows[0];
+ assert.equal(r.kind,'itinerary');assert.equal(editorialCatalogCategory(routePublicPath(r.kind,r.id,r.name)),'itinerary');
+ assert.throws(()=>projectC2cRoutes(emptyRouteCatalog(),[{...hiking,source_route_projection:{...hiking.source_route_projection,activities:['hiking','via_ferrata']}}]));
+});
