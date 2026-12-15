@@ -16,15 +16,19 @@ export function includeCaiOverlayInTrailPilot(root) {
       !scope || typeof scope !== 'object' || Array.isArray(scope)) throw new Error('Invalid trail area sample');
   const finalCatalog = read(join(root, 'routes-manifest.json'));
   const expected = new Set(read(join(root, 'cai-new-trails-v1.json')).map(({ slug }) => slug));
-  const files = new Set(finalCatalog.tiles.flatMap(({ files }) => files).filter(f => /^routes-tiles\/it_\d+_\d+_9\d{2}\.json$/.test(f)));
-  const seen = new Set(), intersecting = new Set(), additions = new Map();
+  // A CAI batch identity may now live in a regular legacy shard after
+  // a rolling OSM refresh. Resolve its current tile from the final lookup.
+  const relevantTiles = new Set([...expected].map(slug => finalCatalog.lookup[slug]).filter(Boolean));
+  const files = new Set(finalCatalog.tiles.filter(tile => relevantTiles.has(tile.id))
+    .flatMap(({ files }) => files).filter(f => /^routes-tiles\/it_\d+_\d+_\d{3}\.json$/.test(f)));
+  const seen = new Set(), intersecting = new Set(), additions = new Map(), names = new Map();
   for (const file of files) {
     for (const route of read(join(root, file)).routes) {
       if (!expected.has(route.slug)) continue;
       if (seen.has(route.slug) || !finalCatalog.lookup[route.slug] || route.activity !== 'hike' ||
           !/^osm-hiking-\d+$/.test(route.slug) || typeof route.name !== 'string' ||
           !Array.isArray(route.coordinates)) throw new Error('Inconsistent CAI route ' + route.slug);
-      seen.add(route.slug);
+      seen.add(route.slug); names.set(route.slug, route.name.slice(0,160));
       const parts = route.segments ?? [route.coordinates];
       for (const key of trailCandidateCells(parts)) {
         if (!Object.hasOwn(scope, key)) continue; // This is still a pilot, not national coverage.
@@ -47,8 +51,16 @@ export function includeCaiOverlayInTrailPilot(root) {
     const before = old ? read(join(pilot,old)) : [];
     const slugs = new Set(before.map(row => row[1]));
     const more = newRows.filter(row => !slugs.has(row[1]));
-    if (!more.length) continue;
-    const bytes = JSON.stringify([...before,...more])+'\n';
+    // Reconcile display text only. Keep the existing ID, local geometry and
+    // scoped search semantics for identities already present in the pilot.
+    let renamed = false;
+    const retained = before.map(row => {
+      const title = names.get(row[1]);
+      if (title === undefined || row[2] === title) return row;
+      const next = [...row]; next[2] = title; renamed = true; return next;
+    });
+    if (!more.length && !renamed) continue;
+    const bytes = JSON.stringify([...retained,...more])+'\n';
     const sha = createHash('sha256').update(bytes).digest('hex').slice(0,12);
     const file = 'cell-'+key.replace(':','_')+'-'+sha+'.json';
     writeFileSync(join(pilot,file),bytes);
