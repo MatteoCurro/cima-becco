@@ -1,0 +1,43 @@
+name: Verified Camptocamp route projection and GPX
+on:
+  pull_request:
+    paths:
+      - 'scripts/c2c_verified_route_projection.py'
+      - 'scripts/test_c2c_verified_route_projection.py'
+      - 'data/camptocamp/route-source-projection-manifest-v1.json'
+      - '.github/workflows/atlas-v2-c2c-route-projection.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  projection:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install 'pyproj==3.7.2'
+      - run: python scripts/test_c2c_verified_route_projection.py
+      - uses: actions/download-artifact@v4
+        with:
+          name: cimabecco-c2c-raw-archive-g0
+          run-id: 48242891291
+          github-token: ${{ github.token }}
+          path: build/c2c-projection-source
+      - name: Validate source projection and GPX roundtrip for all 398 canonical drafts
+        run: |
+          set -euo pipefail
+          mapfile -t dbs < <(find build/c2c-projection-source -name archive.sqlite -type f)
+          test "${#dbs[@]}" = 1
+          python scripts/c2c_verified_route_projection.py --db "${dbs[0]}" --manifest data/camptocamp/route-source-projection-manifest-v1.json --report build/c2c-route-projection/report.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: c2c-route-projection-report
+          path: build/c2c-route-projection/report.json
+          retention-days: 90
+          if-no-files-found: error

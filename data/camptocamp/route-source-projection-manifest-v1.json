@@ -1,0 +1,3589 @@
+{
+  "schema": "cimabecco.c2c-route-source-projection-manifest.v1",
+  "archive_artifact": 16266717006,
+  "route_crosswalk_artifact": 16875730893,
+  "entries": [
+    {
+      "kind": "alpine_route",
+      "external_id": "54073",
+      "content_sha256": "e9e138a8383803074ecfe363587b7000618991bb0e03c53f1254da7fef78625a",
+      "title_sha256": "1196817446061dc78f73bfdb4c264a04f001fd6457069871bb01ed4d85e62f25",
+      "points": 162,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "alpine_route",
+      "external_id": "54537",
+      "content_sha256": "23555be102a967df15fb23f87943e240200a411383e338b716cd1ae8bb34b464",
+      "title_sha256": "073cf81908695dad3fe4e1319c5c5b156a681e14e7649c4bcb4b491d8d85be53",
+      "points": 261,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "alpine_route",
+      "external_id": "54619",
+      "content_sha256": "08d3cf862035519aca9606463b565f60e97b5599e2c179a430f8dd6a5c14045b",
+      "title_sha256": "b23b83dddb1f03d72de6543cc2aba73e3eabdbbfe4666c6aed4b2834ce703485",
+      "points": 128,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "alpine_route",
+      "external_id": "54664",
+      "content_sha256": "44bbd1d23c7944cb14e1a92cb231683efa35938f607293c1f90dcd56e730147c",
+      "title_sha256": "087b9fb0d6ca51756a48d1ae10e8fa28210be2687e70903033a1ae413e7c7e17",
+      "points": 82,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "alpine_route",
+      "external_id": "55219",
+      "content_sha256": "2c2738c9a5d34dd32e1438dfb49217cfc95df7fe7f7f88120eab77ce90a6ee9c",
+      "title_sha256": "4eef03e2c58f73cebfbb81260ab975490591c5dcf09dcdccd96ba910aaacff88",
+      "points": 116,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "alpine_route",
+      "external_id": "56045",
+      "content_sha256": "6f10aab53af753c3f39e03ae20fbeff0c22f0d794c3b74468ffcd9eda81467e1",
+      "title_sha256": "df1c6bf3af5509f88715e46eb506e7c142eae88d69f1b3dc48e4cd406389d73b",
+      "points": 60,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "alpine_route",
+      "external_id": "56476",
+      "content_sha256": "2e13d3df989f841f1a07c911f307a746bf20891a274352242acfdf56f2f58aa1",
+      "title_sha256": "4ba3809c452e856a30720c2c6828fb75a1d5a4b81149d23ba4544330468f6611",
+      "points": 61,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "alpine_route",
+      "external_id": "56777",
+      "content_sha256": "7116fa300d18c92203a1c2477b31132f3a3f821797873bd28f01257cc0f282b5",
+      "title_sha256": "aab177775b27147d1752f2f380107a2ca503881e2d4e13a5baff8feb697a8991",
+      "points": 400,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "alpine_route",
+      "external_id": "56960",
+      "content_sha256": "a969cb24440594069f710a61bfbcb96a7b80768acd671c36b4267f860db23bb2",
+      "title_sha256": "8660373637a92e45b3c585663fe59120f028b70ab001d0b2177032a02e42bfee",
+      "points": 32,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "alpine_route",
+      "external_id": "57658",
+      "content_sha256": "ea83590cb67f4f85a5b9832c932d76ea80bbcff8dcb3a446f2bbbe335a5e081e",
+      "title_sha256": "b7d12baee885f05ecaf3d92761c278c12e0c90ab2851194212bbc9cf7c07d630",
+      "points": 31,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "alpine_route",
+      "external_id": "57929",
+      "content_sha256": "5269512db65d69860bd5ee3014f8c9999f2a1ba46bcdb3a204d1117ed9228b7e",
+      "title_sha256": "9958c2e54b75e77ed084dd7d964758b279a5c70c1ede5a558b63e761b22fceab",
+      "points": 381,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "alpine_route",
+      "external_id": "108623",
+      "content_sha256": "9d1d2299cc5fe98f646b9c9ad3accc87a682579a2da25a83595a83f789dad3d1",
+      "title_sha256": "3c1b9344d6037d53d4ee23a31fe8f8f6c89a01dac8014208798e96526ced8fec",
+      "points": 218,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "alpine_route",
+      "external_id": "128564",
+      "content_sha256": "33c1e743b75942c75dc94544bbffa198359f2db212b45fbf9059673a3f42b21d",
+      "title_sha256": "8fcc9dc7f681500d8ed2f9ded339d9589a0106e340768af6806ec754e5a31b9e",
+      "points": 218,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "alpine_route",
+      "external_id": "128703",
+      "content_sha256": "a97972171d815179215370b2367acdb946e5392214167d9cf8523ac59788c9aa",
+      "title_sha256": "b7d4ab92e3813fbe3a539e84ee19a676820ee0d756cea69e9f2576921165be4f",
+      "points": 257,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "alpine_route",
+      "external_id": "135008",
+      "content_sha256": "0f7ebf8100ba76adbdb4e87bfb0bbec05827751b76b7cca56157a818a67da07b",
+      "title_sha256": "36d3b23a15ef941bfe75bf0ca1ebbdd450a3a007323bbd169fd3b45924b01ccd",
+      "points": 208,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "alpine_route",
+      "external_id": "178453",
+      "content_sha256": "050ce57e833f8370e700dedd5331f70ee37905ff64805c0f6efe83a97d1c7a2c",
+      "title_sha256": "c1408de0bea3ac4f0c4242aca08a13fa43629f88b0dc3980821a0a85d2708cea",
+      "points": 136,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "alpine_route",
+      "external_id": "185677",
+      "content_sha256": "6748801ea07c7ea70439478d5a3b86265f43fd1e9153374ce977205adc5ad65c",
+      "title_sha256": "8e3a821f30c17ba8d791716b52d5951566660b01417a3d76334dd4afd98f2bec",
+      "points": 72,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "alpine_route",
+      "external_id": "190851",
+      "content_sha256": "e992ea06f630f3d168425eb016bf9043268f4d83a2ee2ee79f5621ffe1cdd279",
+      "title_sha256": "3d6f827cec76c169c22aeb14fca62cd065df8db78e59a0a26e35947f52225ada",
+      "points": 376,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "alpine_route",
+      "external_id": "195319",
+      "content_sha256": "c79c174c072390849437f27bdd2aa757c4bcfd113f368cb1eae879195e26f5f4",
+      "title_sha256": "3c41a480b792403da13e72cbb4b550bd8b91fa126e145348d8fbd073f9cac9e6",
+      "points": 184,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "alpine_route",
+      "external_id": "204950",
+      "content_sha256": "f2321b9a4174af4baf5e1a8858db2e962d5c967593a9dfdd0d8846da9227e0df",
+      "title_sha256": "b881deaace60fd7db7f5fca517eaba20c54d2e3aa6b191223009629aec419069",
+      "points": 108,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "alpine_route",
+      "external_id": "232937",
+      "content_sha256": "853e7dab1f979f67b7f59a4f0687bbb09c158bcb1d68cd59ba7296586e7b9193",
+      "title_sha256": "b2cf9805b1d6073840fad73ac384bce2a2340b4b034ec44fbdb8ebb42c55e479",
+      "points": 400,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "alpine_route",
+      "external_id": "288116",
+      "content_sha256": "e2a85c0f24bf29a81d3049f244dac2e255aa68393bfb4731e389832092778102",
+      "title_sha256": "cb5f15ab858841b341b2fc66a462a5abaaf2f1431e09d4f3af45a73e862bacea",
+      "points": 62,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "alpine_route",
+      "external_id": "297579",
+      "content_sha256": "ae8a4066151d4ba3b04e163ebbdbbd4a1bd6215d71f36a918479747764db8e8b",
+      "title_sha256": "84d818d9c4cb7a14c92ba846e474642148e7c2787bbe87703ce55a31481df4f6",
+      "points": 661,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "alpine_route",
+      "external_id": "551148",
+      "content_sha256": "00c912ca4c506fe0e0eff817d4e6c70613519ad9f7bbcb00093113b27f704b05",
+      "title_sha256": "e3dd85c42ac512fd2adcc8f48563040d7b691f2422ff6724e2ef449236ab7801",
+      "points": 502,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "alpine_route",
+      "external_id": "648545",
+      "content_sha256": "4f83749919bbaa6d658aca36f961cbd37c1c62f21ea77831f5c0f40041c6b9b8",
+      "title_sha256": "d6e64f736b536bd0ab45f873a590f565f12b47e40586f675d9a43018a8a91451",
+      "points": 281,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "alpine_route",
+      "external_id": "650011",
+      "content_sha256": "9105f5faa69fb1429038dc57f82b3faa9f379702c813ef2c5951e850bc6a0008",
+      "title_sha256": "bb043a47d368cebeb67bf74c977df4eece20fe36e267462a0589a6bc3297e592",
+      "points": 466,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "alpine_route",
+      "external_id": "651273",
+      "content_sha256": "a4e242ea4f3a191054932fef99e082d924e8c5bb53c5609f9822b0df249cfa06",
+      "title_sha256": "0905569b76333025b70c3c64dacec379c806876908d0161da45ff6cddf1eacc9",
+      "points": 297,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "alpine_route",
+      "external_id": "655128",
+      "content_sha256": "476cd46c896c66e73e26c4701164cb545bde38e8dcf599c3a553b009acdcc8aa",
+      "title_sha256": "c85116fb1a3222aa8e081cb5b9b0cb9de142dd6315d5f28ac18ef8e6eccf77a7",
+      "points": 472,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "alpine_route",
+      "external_id": "658114",
+      "content_sha256": "8caa49c568043bdd9957ea97752c4f7ecaaee720dc8f0c597d3e0be5b74d3e13",
+      "title_sha256": "fc5680e65b89bb2eddfce42b914c58a5370b1115c16fca6eee34827b6ce065a1",
+      "points": 283,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "alpine_route",
+      "external_id": "685186",
+      "content_sha256": "a02bae619a2435ea31d804c4407f1a2eb1f0bcc30967baf99d1b67f45822a410",
+      "title_sha256": "76a6531ef9ac09e13afbc7df8b17d24dd1a2cc5d9b6a1812b7deb7bba8501350",
+      "points": 521,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "alpine_route",
+      "external_id": "766748",
+      "content_sha256": "9a0b4b9d652ac508ffb23bbe59952dd83e32ac99535b311ac4c5bad0e2c04dd1",
+      "title_sha256": "97ff7f4416f539a049d82b2fea17e343a425c126f040458cdbec234ecab82cbb",
+      "points": 410,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "alpine_route",
+      "external_id": "766768",
+      "content_sha256": "00a25f0ca56010630e960468595518ea4dd4115e20c73083f9acd304278efd9e",
+      "title_sha256": "72c989cfafea2d5dd02ee6c594196dce0f423cf0302cfcb91b6077a3d189be9d",
+      "points": 328,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "alpine_route",
+      "external_id": "794607",
+      "content_sha256": "97252588ffc48dccc8630f96a44d2073b5f9eab538aabedd788298ba3b6b73aa",
+      "title_sha256": "6915524c90940f7750aeea5a25199055542ebece2373a5864e57cc964aa57805",
+      "points": 279,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "alpine_route",
+      "external_id": "843302",
+      "content_sha256": "1664ef7c69fe749ed4abbfbeec8310dab4982e2d55d880d6910928dd30e94ede",
+      "title_sha256": "7b2521e70f343a681317db3bd119952dc8c573f4b60bc4a96266800e2230f67d",
+      "points": 14,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "alpine_route",
+      "external_id": "847602",
+      "content_sha256": "42fa2bdeb7cc75973ec14144de9acadffb6809af0de3ee2f474e665ae70da0b6",
+      "title_sha256": "f771eeac426db94d5c24aeb9f1bdf88e0893aef2bf55f0e5aba6c0a37447baaa",
+      "points": 91,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "alpine_route",
+      "external_id": "901975",
+      "content_sha256": "6a3e42394bfccbb7523bf90c210a7c528fd37b1195849a26a4fd9b4966f71658",
+      "title_sha256": "ac477364409482cdfe51ab9e2d7b35d2367d46a2c89eefb050123ca056974ab4",
+      "points": 768,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "alpine_route",
+      "external_id": "939942",
+      "content_sha256": "51917be254d878d241ac60553b881079c3309715615d05d3bda5d9b80f9c02b8",
+      "title_sha256": "dc121c414a1c08ad69a43aa89bc139c43afea41347e05ab7496f016c7aa7f350",
+      "points": 149,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "alpine_route",
+      "external_id": "1017912",
+      "content_sha256": "6bf521436a81eb306ab415cce9afebdba693e891714493e11f3609b558c7ee65",
+      "title_sha256": "06ac2cfe5b1bd4a650ebe826270e3e93364667c42746362a9b5c3e210b362b42",
+      "points": 163,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "alpine_route",
+      "external_id": "1023061",
+      "content_sha256": "f7e79ac6bf04232a81552cd05d3ee04b3aa88cd8471145b0dda36d86725d05b9",
+      "title_sha256": "66f18906700b4b9e3518e3582ccb25b011c46b5d3bfb402f780acf120b698121",
+      "points": 158,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "alpine_route",
+      "external_id": "1145432",
+      "content_sha256": "461b0dec39788287aa5d55536aa6ab39d135fcf6e96332eb6844a572be618f32",
+      "title_sha256": "e83f09870a04c6336bd48326b287883e94385cf95f33ac4793fd99cad6550f10",
+      "points": 523,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "alpine_route",
+      "external_id": "1325996",
+      "content_sha256": "73c1c48dcbc022b31970318db800fca8ede870fa9f1421772edb0f665d015885",
+      "title_sha256": "a06e9cd8420d980cf25348360caf16cce110aa01eb378d931c68e5e2bf2c326c",
+      "points": 635,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "alpine_route",
+      "external_id": "1331142",
+      "content_sha256": "ed25eabb00b4b09644feab09528d61caaa2c87b40f4948935a4985901197087f",
+      "title_sha256": "a441d74c2cb86af84820bb0395ab63bc9ab789f7d481d0f1d5090816d3031db8",
+      "points": 82,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "alpine_route",
+      "external_id": "1461961",
+      "content_sha256": "d145e14d902dd11bb4827878ee3b0a8909d6f7fc2845d6548ce7a3b255e623d4",
+      "title_sha256": "d176a9d1472f652a61937ccaf00e1ce4c26557784c07b32788a0e0d86edbd545",
+      "points": 549,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "alpine_route",
+      "external_id": "1561386",
+      "content_sha256": "24ba49301ce248bb0fec5a6e297cc126d40c0222440173f3a535d364de26f3d7",
+      "title_sha256": "167c96df0b3a1bc1c18e9030b594d6ba94158b47eaab378790ac3ef9b57beead",
+      "points": 576,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "alpine_route",
+      "external_id": "1565596",
+      "content_sha256": "3911643df213d6198350d374249ada8d49a904b4467193d629f516913fa6d21f",
+      "title_sha256": "74798af24ac464439bcc0c6a823557402cb9bb5e52f396ee20dfa2ad102710e3",
+      "points": 721,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "alpine_route",
+      "external_id": "1578780",
+      "content_sha256": "e50b083a5605c566933ee4239a7a24166d61b6a9edd09a8a3eb007842a7fcdfd",
+      "title_sha256": "3b829486bb568e1450f0895030239bc3aee9d389843cfef8587f857640774c58",
+      "points": 30,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "alpine_route",
+      "external_id": "1921799",
+      "content_sha256": "f02c62f4cd9c9d0932675d69f9d47320e216a5871c83cfe366059bbd2c9939b4",
+      "title_sha256": "b0230dd362b547932c722c0b401848b37e6e8495b255c8cdcd5de551e9081501",
+      "points": 197,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "45150",
+      "content_sha256": "080b66552dc6e9431f053dc2f7cf09c3e7861591ea1c84d41a9c57c6a4bb8b5c",
+      "title_sha256": "1aff6414f6d23f02b366451d9061fa50c3ab85a262577637108d866d27b5840f",
+      "points": 227,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "45255",
+      "content_sha256": "32521dae75e4b50418185b8237858ae058e419c6eccf34d08d8e19f585248636",
+      "title_sha256": "e561dc5c9fb2285d5ca24d2c0e709ea21182633c25bcb810fd9d6deb9c26f20d",
+      "points": 246,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "45369",
+      "content_sha256": "16726ecf7a084b4db5f95d24e7541696040d3eaba91b12e9fd255d93b2fabd61",
+      "title_sha256": "bfab55c714e08852ba11b1d9519a90d19dcb430eb5fe560bf439b30010f9b9e0",
+      "points": 227,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "45389",
+      "content_sha256": "c648a19571fd511be0bfeb223d144d1dfdde14aa3e9ab0892960d37e5344f423",
+      "title_sha256": "8751d7751caa1679cb0912f983bb95c09d2f53dccf35d91dfcd637115e1f472f",
+      "points": 189,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "45433",
+      "content_sha256": "2bc588add29017559c2a4fd832e5adbd66bbf04f7119712b881ee1e7fa354ab2",
+      "title_sha256": "db7124df77ad9fac30f7e3349085044ecfa9cb567672909171da870e64386eaa",
+      "points": 292,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "45464",
+      "content_sha256": "42ef319561f379f2b81be3e2cef8337d3a8e4b21818cef1e3e45e12bd1b36dc8",
+      "title_sha256": "9d7928ed2f4ccc3eaa1b161c424977700ecab8ad2fbee9b4396942285f5ac0f1",
+      "points": 116,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "45518",
+      "content_sha256": "589a4446d1dc09bb7c412c8e057f8de5515769c792ddd17eda22b5430426ad3c",
+      "title_sha256": "7afa9006d4e94a37402d896498c4455dea3df50c2b1ff8c10bdaeff395b9620f",
+      "points": 204,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "45701",
+      "content_sha256": "fe82db568292e7034de553f888b3367558b736867f96be78cc04e6176670f075",
+      "title_sha256": "cc36532e56a6708c21549245444c7d1f37965c63c63474b0168b7d10f3df2504",
+      "points": 234,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "45711",
+      "content_sha256": "83e1cccb6c57e7689cf4cf07930e54788c4bfb35e2c6397f9d8b8de5c62ea97e",
+      "title_sha256": "433c9c7da77dda066bd1f3bbaff6778be20058ec3659421184210b26bdf90e59",
+      "points": 127,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "45767",
+      "content_sha256": "944a0ee41c56a219c7b43ce29233fa1abb86218aadc950324514c6b1080635c1",
+      "title_sha256": "22cb5a14417b51e5e0463e8cd20f02503b1ae4c10b3fc09a13f2c7e4541c2ca6",
+      "points": 204,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "45853",
+      "content_sha256": "d456687c55a980b5cf9df313681df523c1573883a56af4fa94bb269d84afe623",
+      "title_sha256": "c9b41465b36213f0e9ae3921cfaa43d17efc2da4a204f099860ffb2b5e323062",
+      "points": 125,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "45868",
+      "content_sha256": "86c01248f310f91451d22d97c948d3e28dcd9ba75a6ca1e3fb243522de3e3f07",
+      "title_sha256": "395b2b6e19854e59fd99d9df30271ff9ebafe5b46933a76d6b649c0f9108bf3b",
+      "points": 157,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "45954",
+      "content_sha256": "188493d68adbaa6c582f709cc68cd47c7e9f59eeb578ffd68a52e209c220dbfc",
+      "title_sha256": "d3459a4038af1ff9dd2938eb2fad6048d5752bcfa78c95a9661ab164c68dae30",
+      "points": 357,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "46096",
+      "content_sha256": "4dfb5641e16228f6c8eb060f60b7af31954cce809f24882b93c7049239029499",
+      "title_sha256": "b3ce45494464ba813ceae93d401e8e2bf0be122c89fe0b8292e1967e37801d87",
+      "points": 297,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "46129",
+      "content_sha256": "9a0048ec8d155aa6760676bb896d120fb37c028f61aa93787880223582981770",
+      "title_sha256": "31555bac9f75d1a84fd4ea4539312ba5d853eff9bfffe93c4c77ffb8a8c96bf8",
+      "points": 124,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "46141",
+      "content_sha256": "bde8451dd86ab4560a77d6409b886a086206feb18fc17fbe65e13221f51e564d",
+      "title_sha256": "9ccd96a6f6f8f659398f6385f997ff09369f419101710aea2104e0076bc7cb6c",
+      "points": 254,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "46174",
+      "content_sha256": "1d2155446cca3d0187dff4eb1341e422919f67b5bd65820ded2283061ce2e934",
+      "title_sha256": "55e03df4b139bbb73b12d2ee881e73fb8e7c310b1f60cb47fe03ef6df054de24",
+      "points": 428,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "46201",
+      "content_sha256": "fe07cdac3c27d64c2c832ef777631334ee11834050419a956d8ade23b6c14f43",
+      "title_sha256": "db626c2ac2c395ca61eae07f68af1a9f7e1e7de275ded8d8c84635a057e66160",
+      "points": 436,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "46208",
+      "content_sha256": "50faf44cb8ac5397544498cdf72d84c152fd69dd66aa67679d01888650527d2a",
+      "title_sha256": "0453a542e60b44fef91bfafc217bee31c380d391e1c580438a892a9bcfc5fdbe",
+      "points": 170,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "46210",
+      "content_sha256": "f1e0efe7ee217ea83a315ea90b60c8116102efa2109cd692203e5170039d312b",
+      "title_sha256": "4dbad03e2c4c89c19ac6607f5d84ce9011d92610c0255568842ca9b0ed9de38e",
+      "points": 232,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "46220",
+      "content_sha256": "9d25331dd92cef5353a7e498d0a0a75c07cc54027744cf8945e0d028f2ac204b",
+      "title_sha256": "d9d9aa0c70ac81a80ac60b0e3f7ca14e136fcea564b3dd821f3b255a8864b53a",
+      "points": 277,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "46224",
+      "content_sha256": "26338fd7f66964585519f804d52a2c4bd8681650f9644b47c0dd1ee5b79ed47d",
+      "title_sha256": "e84b4f061ee9428cf78e489369cd88d67674e887085b594030ee18225a088fd8",
+      "points": 90,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "46295",
+      "content_sha256": "ded723170a85b7f715f1a1c867b63316d60e0e9501051bbc9bc95ad70b195463",
+      "title_sha256": "678173b3ba25e1e6fe7db9d33f220f5df5b5667d91e282caa24d8d458be5a7f6",
+      "points": 29,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "46334",
+      "content_sha256": "82cfb153bb8f6d7528fc3e040bfc904e41fc5168799baf19fb8992d6781c4ac4",
+      "title_sha256": "4e263fea19ded9455d339384c99d9776ae98a51c088cbb76991b3f60c88561db",
+      "points": 195,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "46487",
+      "content_sha256": "ae72e82790551315ffceb75fe852441054d8ece719b7bf8182195b7b89e19ce3",
+      "title_sha256": "c19f959d2323cb5ff29d9654a1e9be9e0c50c3521d5b61176d45459c2adb95dc",
+      "points": 548,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "46565",
+      "content_sha256": "801e31f7b389931894055ff997b34ac955f9106612dbe56b9be71cdff4f08fd4",
+      "title_sha256": "0ed9f2a983fb9a4e731713f6ebc13e356a3fc7c23c7c63362d7ed21ca499dcab",
+      "points": 100,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "46650",
+      "content_sha256": "a93ec7d1875f7a24c16c15b14d22208c462d92ea0cc61f425a952cf99e89062d",
+      "title_sha256": "983df4d5acb48437fff43ef9ef1835652c853b098d05ab17c262cc84bfd2328b",
+      "points": 463,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "46659",
+      "content_sha256": "636359fe39289a6d2a6847df4d6d31c405316bee0cb8540155f923fea92247b2",
+      "title_sha256": "796f9c457b789a10fa08daaa7eb899bfcedeb979f70a119106ba90136a97e182",
+      "points": 125,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "46691",
+      "content_sha256": "f1c21cd96d0357f6dc49e9f13f0e7a5901cd73a7a82f52fe6cd9df9440767ae2",
+      "title_sha256": "e197c58db968bda0b853cb96f89466b3c9448a6f706b0d8b801e03f277e3ea43",
+      "points": 323,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "46709",
+      "content_sha256": "7da7e6bd83228ceeb4adaf7a6c3b578513aa8657769396f1bb51632fad76748f",
+      "title_sha256": "831a0e2fa6e3c7aec7e73e1ef81cc6c16651841c2ee5f7667388c25d42d1bf3d",
+      "points": 275,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "46840",
+      "content_sha256": "f0bae77be7e87a9b2dfbc9db87b21025b2e9e2d9d2206ef6cb5fb810a4eaf6c6",
+      "title_sha256": "7eac760372fd1a828912de1483cdb1d15fc80587096a563d63a607fd47c8c911",
+      "points": 320,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "46850",
+      "content_sha256": "a515ec82c3251505238604389180a3d702df8fbc72275fca23f75bcaee9ed677",
+      "title_sha256": "f70d8937f465ff541d4ca12ee751b0749e5841f994ec41a619ddf91c329eabae",
+      "points": 435,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "46857",
+      "content_sha256": "ef1ad8c70a9eef9dbf88352c385339446e19fc497cdb9ef970f072ac45c29fcb",
+      "title_sha256": "b7f7bc1f8dbea4d3fa6f1a248303c7171b57e670a6af9e30ac3533054377655f",
+      "points": 180,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "46878",
+      "content_sha256": "b519772ddfb96e0dc2e9bf8c5d464bf758e8af6b8d5fe44b86457b8659b0cce4",
+      "title_sha256": "aec194bf9c9cd5114b4d795fe8965e4b8ef73ced8d63c5f090a1814ebe90ce65",
+      "points": 302,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "47007",
+      "content_sha256": "b933b471e784c6e937f99bebf4cd71f7d754bd686b3e11d6d95629086e9b6cdf",
+      "title_sha256": "9e3c116fef3f5a95787bed3b0e6206174db7761d63db0229ef2f2585d233711f",
+      "points": 278,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "47036",
+      "content_sha256": "74fc55657b82f64bcbcd75415c589b5362389bdcf58aa57a9420628d9cb5fab1",
+      "title_sha256": "5a3589fa4962f3ae0b01ce465148bc60bf16893fc5a2fb006b3d20ea3553b10c",
+      "points": 16,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "47075",
+      "content_sha256": "d1bed1552f72efe24f1c07688078ac056bb3914779d0d4b713bd365d19e3932f",
+      "title_sha256": "fffd5966691683fa75b4a619fc0166594be9b70d21f9b0945a0456f2d918b046",
+      "points": 248,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "47189",
+      "content_sha256": "ac24277eb6185679f2ef057f4460037878aab32cd50fc4701fd0285aa14ed182",
+      "title_sha256": "5379afc25dfdd750126d2ecb0fa737a535c6b0bd96ffd187cbea3a14eb1de5fd",
+      "points": 513,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "47248",
+      "content_sha256": "a46a5ddab6ec02d03ed530ae6a2fbf5263f4d11e3690e85ccdc53044f75bab24",
+      "title_sha256": "1c333af9bdd9359e1165e47adcbdcc2ca5b784701af9345489392b714310daf9",
+      "points": 125,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "47252",
+      "content_sha256": "a0bca9a09ed75d42f974f77331a9fdda013ec118d1f96ccefa78d48ccb1ce3cf",
+      "title_sha256": "5d7b911c300a737c0f1c80d5050e887853476bc7535d215bc3b6b66d4f961dca",
+      "points": 98,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "47309",
+      "content_sha256": "0c3d3d67ae2e766f69223ecfe6122e780070f07ecb8962097f37d3f2b845b807",
+      "title_sha256": "e39a69c723dcf2851a86c5e5a22fd4e6faa2b320b828e08e992dd0a3654c3a86",
+      "points": 171,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "47424",
+      "content_sha256": "3ff7b36e3cbf6e003347a904f956b00f8a894e045ae25ef7df9ca375d9434e02",
+      "title_sha256": "b8dcea3c848cdbb953492c577da517a6f4bbedcbefc49ded9396e5450b80d92c",
+      "points": 258,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "47458",
+      "content_sha256": "c8f4fe67a99d7f54717a21eb4f5b9d4103808038e400e2dc21ebf56cde8de2d6",
+      "title_sha256": "207d7c706d50c1e38f9f5090df07989cd600997be9a4357ab93447f31dc34b7c",
+      "points": 59,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "47643",
+      "content_sha256": "50224611c5efd16d624ba6dcb2f59783e4645a5c441b8048da25ba8a10371f0b",
+      "title_sha256": "65287a6ea12f91602309f9bc9367c7f6a576a8817ad5d80637d430fa8518d96a",
+      "points": 71,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "47668",
+      "content_sha256": "7bbaa4f4a83015d6009e2450d0bc49bdd236d7186106b8e000cc4a4f95f2b41d",
+      "title_sha256": "3ef8e0ce102e149b7024f70cf39d698b9cc0674a505afa8dab2622aeaba53ac0",
+      "points": 196,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "47669",
+      "content_sha256": "9893360042aef06b2833cd3b93dd9a090374f07364ee2fdb2d9a5d633d8e38ba",
+      "title_sha256": "056290434b96a9dca3697e215a004a9f1d25d927b60dc32a66fd72934da48b9f",
+      "points": 438,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "47699",
+      "content_sha256": "fa8924a0b6bbc7db7d52e63d166200a7d00b89362e440c2e3271284ca3ec9b93",
+      "title_sha256": "651dc1c69b951ba24fd7eaf73c6a59b23f9d0cd5491b8157f1e14589726f99ea",
+      "points": 99,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "47757",
+      "content_sha256": "34521f80c0d67da3b1f9efe6985745a141c614de50ac443d3f1bcda4e342d72c",
+      "title_sha256": "37fce37c1d96a913756431ceb27efd0b7878b8d00e0029173b0930b8f4984fe0",
+      "points": 99,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "47778",
+      "content_sha256": "b0a00e9115eecfd8c12f4a3123763c09c8d812e1a27eec8391206689d457ca1f",
+      "title_sha256": "388301f595c9a38ba26eb4083a8489faa20b15d3af1e00a5e04a859dc1a242df",
+      "points": 440,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "47891",
+      "content_sha256": "4964d2774a7815855197258880251adbd4d6d7e79b457ae27f5cce58c81c70f1",
+      "title_sha256": "eb09d57ca81df84e0895e3fc233ba5de54ec82126fc940fe6ba5137bd707f159",
+      "points": 109,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "47919",
+      "content_sha256": "8e9e419bbf86dca281531844dc17e3385d59ce5fec3df952cf4612adefe17f4c",
+      "title_sha256": "a98f4901d6bb5d0ac48fdb3b2b46cf14601c3c3494fab40bff2aaa45b8e18675",
+      "points": 132,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "47978",
+      "content_sha256": "4f10f196b11c3299cfa63d5fb9efb68305f9c1871253fcc2d32217f822e05011",
+      "title_sha256": "ae3d7ca177e65e8c66e556d2e05e229ef0d6ad3997163d3f89c0cbbd56590086",
+      "points": 483,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "47984",
+      "content_sha256": "f5db10df702d901bb81995f2d07901d507206a4b37ffae72f898e2c40aa85f80",
+      "title_sha256": "af092d16ee31e647310587b7c970f402306923ce5b90f4c75edbdb143faae6be",
+      "points": 441,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "48017",
+      "content_sha256": "7736856aa68e47ed2e18c4dc66356cf83d7e95f437a70cd5d5333d4432cc3680",
+      "title_sha256": "799ee7db49c9390c94495bf09bc1c0ef4fbd0e18a3aecb7689ee6005f2e572e4",
+      "points": 571,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "48105",
+      "content_sha256": "c807ac39ca032ad35a269ff71eea838c49167e22e94e996c07c88b83fb71e846",
+      "title_sha256": "5d8d4d8dc738ccd9bc9877e20f26df078ff36709982ef2cbf0b8a07530306463",
+      "points": 240,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "48124",
+      "content_sha256": "10aa6b0d3b4d6fe7462bb73679772222b73e2403d5fcb919033fa378a70a4544",
+      "title_sha256": "b6d69b2830bcede7a9036653c08f233d966a29252cb458eb1c7ab953a239f245",
+      "points": 445,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "48145",
+      "content_sha256": "1d31ee3eda10e90d4b7af3f300c46779b3db6cf97e7b63c4961e6b46a575f7b9",
+      "title_sha256": "a448cd0324e33f0fdf1b4d9cf6bdedc2c087d1fcc8ef843e1da986eada7cffaa",
+      "points": 100,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "48277",
+      "content_sha256": "cc8f51da66271385734aafc95e97e72b0e0704ddef1ef1b8882374853281e4db",
+      "title_sha256": "4a58806c83e60cdf22323ac77f6949dab1d36af2ab75ab20bdf0aec03196c336",
+      "points": 350,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "48353",
+      "content_sha256": "002e19ba449cbb0f1b8a7728c7c14bf522a49eb22cdfa85beb1d4cc4341a369d",
+      "title_sha256": "511d03054dbacc350e2bc85914f76aa3ad6468396d8472d0e31c510565565d46",
+      "points": 72,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "48440",
+      "content_sha256": "036ea3a34442048d462a818ce30b555c0849d90f70bca1ae038b7b3e9668a401",
+      "title_sha256": "2b5bdf0cb1fbc42741f56b676fe8bbdec2a7198a3edd9fcdd9271d91817ae655",
+      "points": 343,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "48643",
+      "content_sha256": "c254f6d950021832ed65fa428667cb447a0c18547386673ac9b6b4716145e36b",
+      "title_sha256": "d1caeb4f825062c10ad99584cc8b35316cc03be820ff4824e5e07d2cd4967ca9",
+      "points": 191,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "48644",
+      "content_sha256": "552bce55c7f260995ad18bb818c01cd977f5c3d62f881158de3f7e16a234008c",
+      "title_sha256": "4b05a0c3305be17d89d18e9e63be448ad89cd4fb3cfd86cc781e10253b5cf761",
+      "points": 40,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "48650",
+      "content_sha256": "cc5104c20e4ea074438d3597a5dcf2ff3a40134e2b0e652bfae227fe357d9714",
+      "title_sha256": "78b0699a023ef24e99a0df727524268bd00a1ac5722fb92d909013a863786504",
+      "points": 504,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "48722",
+      "content_sha256": "0de4a371f0ac3898d0aeb7db014c3942565bf292c9f5d39914cac1a1c624fdc2",
+      "title_sha256": "f5d32d743b9992dd80aa293875f7a3bbf9eb44c80018f18ce99b64341fe32521",
+      "points": 77,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "48848",
+      "content_sha256": "56521629186741d295d1ff71252b3d290ee292e64aa552e7d63a1d2bf6f0028c",
+      "title_sha256": "ee615f2d5dbc80123f46c72eebb7941f5f5d4dd2453606fcf93d450fe20e225a",
+      "points": 162,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "48872",
+      "content_sha256": "d1bdf2e78e8ed6d0ce85b8a816572f1fb923cc8dc6171e3c7e196f66859fd454",
+      "title_sha256": "0c579586c2ca5757d812855f3d3944b6a65e7f3820230fd061188dec0df7c9ee",
+      "points": 131,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "49046",
+      "content_sha256": "fa96e7734a1de076322cba751ef9e8d66b5e8839362377a312fbcf8a0aa7e3a1",
+      "title_sha256": "ecdf2ae04f325749d414b5a663931259349010c001b85a9d8e4f37efce641466",
+      "points": 90,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "49077",
+      "content_sha256": "a3dc50dafc46b90bce481499424f08de626773acad519349175759b2d497d98f",
+      "title_sha256": "cfb9caa8702017384301dddcd8c24ddbbe07ad0dc57a10d3c028b11e2bfa24d9",
+      "points": 269,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "49112",
+      "content_sha256": "701f8548fb0dc6ca813d13c218ed562622ae5ac9bbc51b2b85844e7bcc3a5e3a",
+      "title_sha256": "3ff8be02fa38a389dea1fa2343dbc9326629bd434ad9e6956f00968830532bca",
+      "points": 301,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "49275",
+      "content_sha256": "0b4a4014adb6f751fff2494b62be9c73dc7cd2a18b3db6f87787f67e0d474547",
+      "title_sha256": "04bdecdedaa7708bcc0e49a2e2d647a7a60d0f816f3e64eec53bbb3672b2547a",
+      "points": 262,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "49287",
+      "content_sha256": "998bfa2af470a06c1d26cfeb5c8d1c89c60d9d3b1c176170b4861a774b15de9a",
+      "title_sha256": "dfa424b2a83e5dbb044210771921d8708fd429f8e51c42262196702797174e7b",
+      "points": 395,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "49336",
+      "content_sha256": "8156b4739781cf2e33c5596e1689dfcad06e497ab70bc0c3675796987abbd1a0",
+      "title_sha256": "5c64181499818ae49e82d9b2284c40a6de915998dba815a9f0738c19c7649d83",
+      "points": 416,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "49359",
+      "content_sha256": "170a7e1518357213fbae9adc671aa9549cb7f7b6ce5761d44d7284dcf6c050d1",
+      "title_sha256": "2e89a3108afe5b5d88a9767da1678f4e8f7a1b5175c8e60f728eb61c9d050f33",
+      "points": 134,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "49381",
+      "content_sha256": "32d99b302aa15ed43a289deb248149138f400e3c36380b10b30112bc1c232b23",
+      "title_sha256": "0912afd4eba3aefc1bbdcf73bbfbd2ec19b5d202f65bf8c229ccda34b148df8f",
+      "points": 437,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "49402",
+      "content_sha256": "aaaa6fde7fa43bcf73d5765b79621f75a9c1727ab08a9a0cc27a8e42db025111",
+      "title_sha256": "9b2854e94285f1116f173cea1af84531de6f9eb9c8facda9aa05a5b91ece7145",
+      "points": 470,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "49475",
+      "content_sha256": "9626e497b5b87f365b1f7a17fea24a413cb96a0a67e1f5cc70ee32db6b497481",
+      "title_sha256": "e2ec0f6340037fa6a707921fd17cc8df3ed249702de489e7d9df9d5af8cfdde3",
+      "points": 450,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "49500",
+      "content_sha256": "4c2b88d5d1722323bc537edbcb96f93dd893210249e029a3af05804de45267d1",
+      "title_sha256": "63cda941311101d75211a03759771cddd1cf38ab3ddeb513854e5e0cb6e86c72",
+      "points": 387,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "49564",
+      "content_sha256": "428ae6241f85447cc4ce7dedae16c7a09e7e35a0543a140eac9ee983335dbef9",
+      "title_sha256": "046867c0adad5b9a661f7b60545335a1a45b0bc8d63269453072fe29b6bd446e",
+      "points": 305,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "49679",
+      "content_sha256": "23322aa51fb3f2abe673148d4cff669952e0a4c09f40b4f03ec45c421fcc4b49",
+      "title_sha256": "8868a95570efa9e4cc01f0fd151e2c924ce0f196c93cc81ea02f3a0b6fea39b8",
+      "points": 251,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "49720",
+      "content_sha256": "28d8859c296fe81448692874e061808c9226e15daffa6195b600aefe4e50a89c",
+      "title_sha256": "33294907bbcfb249ebfda82da7947c0919df6784b7e7e13f9d93661a23a06273",
+      "points": 373,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "49768",
+      "content_sha256": "610ec38fc47c9304175067a88e2d2d87d7e66379ac9626162389b28e31c6bd61",
+      "title_sha256": "3e84a2d3da7f80af02427927c148b7c941f442afae927d1ea5817d96f2fd87be",
+      "points": 422,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "49789",
+      "content_sha256": "cc3b40daa4e2ce12b99ab6c1c64e533ef02d1b35afa153d7656e6dbcd188ef48",
+      "title_sha256": "e168e99a7cdf92a75b7fc6f53bef3cb60aacfd175bde963b09f6804aa99d9175",
+      "points": 547,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "49817",
+      "content_sha256": "1318d4ff6a410e1eed1aec34857b0500d3e122f60ab0d45b3b722ae3c7975dca",
+      "title_sha256": "1762b409585b766874196968093182ac97cec65ee1b1be7939e122af24d6abe7",
+      "points": 243,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "49840",
+      "content_sha256": "1e9f2b35d429cc4ac030b9a5f75e4a26ed4572cd3b7fd86734ae47af05c911a5",
+      "title_sha256": "2962a13fdfc754702968a943228d05a880c5d7f154a70d4e942a60d56c01b630",
+      "points": 270,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "49887",
+      "content_sha256": "f5f5782a5b536372df544dd0f6eb7df94c7fa64a8f14cd66d702f2af37d88bb3",
+      "title_sha256": "7586ba7a5be0343e7c2c178fb9cca12c7ec9386cb0d5c90b829a131919bfab64",
+      "points": 272,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "49889",
+      "content_sha256": "b98cc6008cf9837d89ced391b68348c391d730c17bff142a48df85082637db17",
+      "title_sha256": "810da2329ab5508ae74170a25b2e7bb427f6623f6d83ebf36d4f895e3dc04e21",
+      "points": 394,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "49899",
+      "content_sha256": "bdc4d178c00a1c3628ecb6b0780820eee786d1134b279520bb7ca89bdba726dc",
+      "title_sha256": "7ef629f964b4857e911afdbcac77f301d8e573d12cecd4e7c6287f3062e28330",
+      "points": 242,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "49917",
+      "content_sha256": "04ace37078ddebc801bbb9d68c776080e2d89d09bbfb511645bfa7cf7d2c2e5a",
+      "title_sha256": "ff5ff6f987f1aeb4712d08cfe079247f3b6c239fea30e9fa541cfe8697a06f43",
+      "points": 148,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "49923",
+      "content_sha256": "5a68b0ec5ae04d430b1e1f72ad8bbe9fcf0607c43a804e5a38e3b148559536a1",
+      "title_sha256": "cbc10d8e6f54c702a0431d3b822660b51e3c6119d2b162e8239a256b71f88f4f",
+      "points": 245,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "49948",
+      "content_sha256": "13684044ed58349f9849e3678308ada7e5e4c0f52c2566e0ec5e70af59a3da2c",
+      "title_sha256": "fa37a6a148f3e4bf74dcd03f5e057522856c4de522533833c398a628a9c18c52",
+      "points": 496,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "49956",
+      "content_sha256": "4f776e9934be21443f6fe1aa1dc56ce56d1508c83156e58fdba4e8030f674a79",
+      "title_sha256": "0d669f704f502d5a4d6bd1c107d55476fb60f71be7fc0094d40f290533245ece",
+      "points": 388,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "49978",
+      "content_sha256": "d6bac506aba578d0eef34e3291b9a38dcaabd7c712064c1e1b581eddba72f2d1",
+      "title_sha256": "2b671f8214a51e3594d8af412b22dbc82c10948d3cdb3ca638c799c13fa2274c",
+      "points": 200,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "50005",
+      "content_sha256": "9711780b092a7061044ba4081dbee8dc6a2cfc5f7708140da0e5d81b211ed6cd",
+      "title_sha256": "b3410d4cd5c191daa9f7437b898e5e64049ea610e909814d5edc1ea9c8a8a6b6",
+      "points": 369,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "50155",
+      "content_sha256": "051c110f3d15ec80d3ad5fd914979b34995531f95fad938e5f8f2b29c3e2cb61",
+      "title_sha256": "ac3c8f32808658baff9a404e4cbc08a52a0222c598f15df9d78d8782bebca195",
+      "points": 90,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "50205",
+      "content_sha256": "99dbc12863a12e1cab0302dcd465810778fa4f8be60b272a7d57013726982de2",
+      "title_sha256": "14e8a9379c6d0ef0e5f8940262a6183075a36c3736735b944b13a8844da58eba",
+      "points": 404,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "50313",
+      "content_sha256": "bd86417d2fa2bc068c0c15e0ad5cffac1500aaae8255e260afd09f7d7b0a70cd",
+      "title_sha256": "777a79bd5fac81d69618e3ae1ee4542b928f19b44dec6bc8ac0e3ce058365e6f",
+      "points": 428,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "50320",
+      "content_sha256": "fa64ab1ca1810c7f5d527d9d1e172cd9d080d8721ed65e5d2941f8d5665af5e2",
+      "title_sha256": "fde0de9cd84e1d80244fcbd46bc320e50005182694efc9d4abdb9b234ae0fa4f",
+      "points": 167,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "50349",
+      "content_sha256": "c2bff48e77bfc4ef500e3613e55f7203a4b457e6277b56767845e8abf4325ba1",
+      "title_sha256": "f8b1fc50e73c581b57d8e1fd35bb1b6506f5930bbc07fc02907cf5a7b7a7c62e",
+      "points": 406,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "50366",
+      "content_sha256": "756fae95968b227af881fda045952c27069caac3c46289b6784fbe648f3f616d",
+      "title_sha256": "be261cd7a367ad4f3e7d83c8c13e69fc19b3a33549eec6e541545015da3365f4",
+      "points": 86,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "50474",
+      "content_sha256": "5f83de31856f7c9715d3faaf6dbf9be4d31016eea9fecb744a8dec79aa3427c5",
+      "title_sha256": "abb08fa55d3c98949430983db9a9c587bfae7597501a5fee9c4e1708e9887ff8",
+      "points": 95,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "50481",
+      "content_sha256": "1319ee6ecd0559ad6e0dc2776f6425a3a396f0bb810bffd5938b5f09597f19a6",
+      "title_sha256": "fb90a9ed8b6f6550c2ddded4c69f7efdfcf301d0cba6b31692345f52cff9c1ce",
+      "points": 201,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "50594",
+      "content_sha256": "92c1bdf6c01253ea1271e6251e43a8fb1c2bd669a4ec61c900e464a0c3a164b5",
+      "title_sha256": "457d79a2b2c77666e4701272524b18806e41f3a453229928ab4a5f77ca2dac81",
+      "points": 197,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "50651",
+      "content_sha256": "65959026426f71554b7386de8385dddde33ba7920ad38374acca9fa2b29d4f80",
+      "title_sha256": "598f52a635519b8f36e3dc680a95cd8ffb340de4b38aca6ac0bce858048317b0",
+      "points": 199,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "50664",
+      "content_sha256": "946d874f1610cf2217079719073d46dff939a87a1cb153fbf25dcbae177bc70e",
+      "title_sha256": "c89ac346cd31efdad9a67e8fa8aa3977748099d0907e9511da6b59a823942662",
+      "points": 517,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "50697",
+      "content_sha256": "7136ff82abfd6fbaef8a0aed7426071320128ea89a9a1dad758815e083620c16",
+      "title_sha256": "0591af679c4e504d309b7e4c3a267bf827b0cca2e59867a286e085acf009e638",
+      "points": 172,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "50849",
+      "content_sha256": "11dd31d4ba4c05ec5520629208522801637c43727d2530dc1425d21d57c47ba6",
+      "title_sha256": "4cdb2629da4a9e80d1629beef9f62f98d35438deb22243b3e572a8d17d2175d4",
+      "points": 84,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "51015",
+      "content_sha256": "2580d9483af3e9892a4352b8b3f4ec14d167849997267a54e91aedaa737d7ceb",
+      "title_sha256": "4f4779bdc5779ea8bb99b2d57ae04a9af7e88236958cdffdfd1c1cca1ed90291",
+      "points": 57,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "51058",
+      "content_sha256": "caa5948e11e5a33fd8a79884b23450cfbaab1e6db5983c2cf86ad8e9a131030a",
+      "title_sha256": "f9d86a49af2dee15ec72924d5ed52f5fe2451ca6772b7890116ce09fa97e6739",
+      "points": 560,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "51068",
+      "content_sha256": "6c0b88f62e1cc3699b2c357249bff5c039f9252abc299206a9ba2f3a70592bd8",
+      "title_sha256": "ed88516f4a26cf97389e417fb17f2590b5ac626c75d14256811dd53f9ab14efa",
+      "points": 125,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "51088",
+      "content_sha256": "075948d8de91a9a69a626beb4fa15e9aff3d601465e65dd68255d10410247623",
+      "title_sha256": "27af65ba161c46b57d7073e6bb3348fdcacd854732e8d1bc52dd6f825c83a0df",
+      "points": 43,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "51108",
+      "content_sha256": "3e7a0f5982dcf320ea71df9ab8dc7c24abcb65e0bb63f8cd2748b2ff78d88f93",
+      "title_sha256": "dd4a818d079a0f1d4d70ee47c5828ef06141f4cab05f2954494522840e9d6159",
+      "points": 72,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "51269",
+      "content_sha256": "d5e6bb7c20a7629cff5be39b803191ed6afc21a6b990987f7cbb4ceeb4a891a8",
+      "title_sha256": "3603a9605a248554f65255290008ec5493ef134d4506a1fb11456f61207bb3c6",
+      "points": 729,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "51340",
+      "content_sha256": "496fb7b319a7cecf94fab1064d0b511218f9b0816d3c9a87e7cd7fd1c2c04e0e",
+      "title_sha256": "1a8a4d4d4c9e774058bbc126a3be58edf9c71cb805dcd268828968bf973eeca2",
+      "points": 31,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "51584",
+      "content_sha256": "86df0c016be74e488f5ce029a6854515d400528d669724572f198bdd00309c90",
+      "title_sha256": "05959dd82974cc8f2e432b6d4b0d652012e109fbe94a19b5364b316125ab2856",
+      "points": 273,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "51587",
+      "content_sha256": "40583b7137bcbaa6ba3edb81fc3de483fcdd1efeffc42388cb03ed25f5565644",
+      "title_sha256": "9893f80a3fc2d457de1868b62eee8402e5f4740ab4218107d69361ad1aa5b217",
+      "points": 67,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "51606",
+      "content_sha256": "26c563edbc06c60484ee0e2496976e2b228d4a57aaabc2f4a3e1268072dce4ab",
+      "title_sha256": "89c0d89e250e5afdb0104ad016412a4d5404ce80e25327b28f8a447b9f63885d",
+      "points": 93,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "51630",
+      "content_sha256": "ee7638318f988440d12f0665384c4c18868d5efe1ab630814eef9bf0ea33d801",
+      "title_sha256": "db5583c80e2bafe5fee7b5bf031115d3af340f0a5135b98ab2f5dfbc90c491ad",
+      "points": 224,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "51933",
+      "content_sha256": "f7aa9e2ac048a737f591bb7cc81094fc63189e1883bfd239d27a5d763dc84b02",
+      "title_sha256": "9e6652727f78d7b7082d283d44c2510fb8e9c4117e8d4cf9eea1bb1052300849",
+      "points": 114,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "51987",
+      "content_sha256": "cec20303edd1b8d6c7bf79ec9a2240093955267c4fc70da83bdc999471a94c1d",
+      "title_sha256": "77ee8f7b7c4e3b1c2468bb6ace021184cbfffa6a132b4153229ccd86a4304fc0",
+      "points": 203,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "51993",
+      "content_sha256": "f8f61a71858c7c6aa8f221cc1194093d7ba3dcd805e7e730ebab3b1b17535bc7",
+      "title_sha256": "5d9b357d88af1dff881b99ba7c3734f83807ed66c189b596d42f332e8a81563e",
+      "points": 291,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "52262",
+      "content_sha256": "fed0b15c2de693aea31a973d74315770fe92514c06f36241a54010a552dbeee0",
+      "title_sha256": "decbe1ae3ce8e575c85706126f16ee1bdb56bcf20e4fbe7149d03250691fbabc",
+      "points": 317,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "52327",
+      "content_sha256": "c752f90539a4d8adead8e26fd605ee27d5c3ee8ed4805952d57d2e9ef7d5a5e9",
+      "title_sha256": "28df96b6f3f97436be21eb8b28ecaf1457882dd7c3b62d38705011d7c836e33a",
+      "points": 83,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "52455",
+      "content_sha256": "b24ace47d631d84627b102406e77395623c85c7bb32347abf7ec3de3c4e71e1c",
+      "title_sha256": "b9af7f3dc461e599cfb9ed97c79a9aa19039bc4f0ada41789fee3a9539f45bdc",
+      "points": 176,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "52546",
+      "content_sha256": "a29d1a1fc8752e69289a2aa9c7ab764632c8cac1ebb8a7e17616d4c1ce69cea7",
+      "title_sha256": "ddf37656296fd5527305cff30356d0fb02d5e8d5b5e7387ae03bf80e4dcd3992",
+      "points": 371,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "52710",
+      "content_sha256": "9434fe81fd84c91d6e6b1a30b2b6866d3d49bfc8d4974c06af44d4f3ca23f23f",
+      "title_sha256": "c00cb7041b68e7af9d5d713e5fb7b04cb0a18d7e66ff654a1f0835037702855c",
+      "points": 719,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "52772",
+      "content_sha256": "00f06bad65da2522d01ef235ec62efb742643be62d947a6f78872ee9a9a5561e",
+      "title_sha256": "1396b3c0a1b096727345114be995f0b4be39b70866a6c86940333e1f3c7bea0c",
+      "points": 461,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "52859",
+      "content_sha256": "98ae21dcb048a5f1a891c91ae8db2e0a73fe0bec8645043721ff3aec40c42cc2",
+      "title_sha256": "aad9097fa8e677ffb6cbef20e3b71ef8b905254d0d107896289de66d3e52b09a",
+      "points": 279,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "52890",
+      "content_sha256": "a7d4b683e02eb914bba1f8183bfd2d55e5c4e9bb473db2b922d99806a03a91fd",
+      "title_sha256": "2ccd0e04f2edfed9b116325123c7b460780a6d57ab6ae31caca6005264677bf6",
+      "points": 222,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "52986",
+      "content_sha256": "45c7d0dc44fcb11acefcd3adde317a6fa8896ff68a5c822267a8aa655e663a1e",
+      "title_sha256": "42f78a1b79a1a5052bea0ece90140c67b76795d1434ab5b613f93c5317bdc1ce",
+      "points": 101,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "53093",
+      "content_sha256": "e050b1ebf83ac50290294c7538844da9ab2645e99e9dd5df3e59e37464d9cd08",
+      "title_sha256": "077d4e36906d47c6cea8a3b2ba948030abec9e5f4730b924ab6f33f25b92cade",
+      "points": 50,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "53254",
+      "content_sha256": "3b4b05890a3a9e3db2251523ba1fba3751d654c2e177007caf16ff512b5d1a32",
+      "title_sha256": "073c1fb05e1813788051b1fd748a47b469d41ba1f56667c8b90d20e83456fe6b",
+      "points": 142,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "53527",
+      "content_sha256": "ad4d349f76d0b3f73465e4002850da70249bf653925ed0aefb2808212c6b5ca5",
+      "title_sha256": "d8bc4dff963c37ede05d9d96e69a3ef880756c79964efde21d19b5f34545c40e",
+      "points": 93,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "53543",
+      "content_sha256": "6418906c18a5837fc75a8c46d84ad1901f603136320fae78a55fb21c6e98d1e2",
+      "title_sha256": "b2d0c0bfd9cd969cf1362301241842f2ea67758d269bec795996eccc37ae4426",
+      "points": 272,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "53650",
+      "content_sha256": "3d6846721558820da56206b61ac5621350e98bcd6b075f94f0d99ef4ff1f04f7",
+      "title_sha256": "612419586618bdfe0f11177291b8e15141c2013333f67d4f19eda7eaa04142c0",
+      "points": 230,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "53698",
+      "content_sha256": "5dc6d500ba30f7ca98b89b72e8899e71b90b3c585d5664c306ab7bc2b5d178be",
+      "title_sha256": "4868b1206eb91929d7553f24311deee0e2416e888223ded542a78ab3a0fb4a73",
+      "points": 247,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "108613",
+      "content_sha256": "ae5e05dd8bb0a3db629d192f1c22d60eb6e41dc981052a8b2fd0611969e51cb9",
+      "title_sha256": "b19d6f59c792573decbd734c7dbf128fe368995663954929b2d425c404348205",
+      "points": 366,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "113045",
+      "content_sha256": "241dc7199c987585b15734f76e023c13f99112758e33921604cb67712df45f41",
+      "title_sha256": "610fff0d07fcc186af20663ef39d9c5be5ff858a0537cbaf048c34afab3d652f",
+      "points": 388,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "114238",
+      "content_sha256": "4530df3c9c8274ff5c8bbde9469b510ba2617704dfbe93226f8bffbf5e0d4085",
+      "title_sha256": "ed02708d84fce9848c5791a053fa17f18ded244091c88500b95965e9a2344b5b",
+      "points": 258,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "115313",
+      "content_sha256": "6a08dcb05259b53e23af50372db8fec60bb6b90b0c2ee6fc65c1bd866460b640",
+      "title_sha256": "40e311cab194ee2659893f8b4f1d13812a3aaf2d7213d9b88e9d614046e02718",
+      "points": 141,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "115997",
+      "content_sha256": "aad4ffbca9c6685047fbad98eed9fe17382e1daa32ecc337aa2007c86ed035b8",
+      "title_sha256": "f2e5937f4163a6fdf23ea060362d813a1d50e16f5747258d7767a56bd722cb50",
+      "points": 143,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "117627",
+      "content_sha256": "2286cd255248cf7a3d5ea3f8f10610679e905f5def33e2c976905fdab50046c4",
+      "title_sha256": "cd92a3209199d077ca30ddfa15ee15a87969323638b6a309dd4860207d50125b",
+      "points": 424,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "119518",
+      "content_sha256": "3cd3689b30e8ff63b388f74f758ba093f14d75e1e465f7a38fd4290b224acf46",
+      "title_sha256": "edb8f633bc2f1dcc220dffa69be3cd94422235ce8fcb3ed06073006b973b207f",
+      "points": 201,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "120667",
+      "content_sha256": "112f74bdc96ebbf5e78b0b32b478d2ed642891480eb1129b9c4dca9f92c53ec2",
+      "title_sha256": "75d6d2299fd32ab9413cf9c4eb59ce4a39618f105d1490e2618cccd2e41bc7e8",
+      "points": 161,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "121937",
+      "content_sha256": "be53981be5903cbc624fe166f537f6ce9058b1f418ba80f093ef9c36da0d1ae8",
+      "title_sha256": "ff459afecc1df0bba4870417b782b302db96e1f95e56c0da73d05998fdc13dce",
+      "points": 160,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "122506",
+      "content_sha256": "5edde6cda44dcf3d7eb0d694ea410a1397a154670af2bd8886cc0c19c2dc6d94",
+      "title_sha256": "47e12e73aa1a0557a17b2ff5ef17a8ecfeff7d34c0c4b6ff11faf998da45adcb",
+      "points": 115,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "122773",
+      "content_sha256": "2367aada1f2e39617e96b19b2bb426c2c287fe93a8042318f020635b78e61730",
+      "title_sha256": "5334de21a5317d4c5c018d2654940f633c4e59359ab11ea01a8662ed21d61cc3",
+      "points": 633,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "126378",
+      "content_sha256": "9d07c4a173c387bcc807e1bce464d7c7bb3de79384838136c844a50a5f754030",
+      "title_sha256": "bb03c1ee61e38579972662847b704b0059e521e02e508e868cd9b2739e63f627",
+      "points": 292,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "143683",
+      "content_sha256": "6a176805161a16e1a04d86d838fadc6e2815e3cc880219956eb2b84ae09c7090",
+      "title_sha256": "6bc67c98711000bd20afdc440a9b009c01117724ad1190c555219c452365c246",
+      "points": 310,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "143805",
+      "content_sha256": "384ff794c2813d3c727fdefccfb3d8c0308f32a1c6c3e4b3b17a19669d6ded04",
+      "title_sha256": "3f5445f3c47c4ad733023441f5ec473260ba16ba827d9fecfb69c238bbe3a56d",
+      "points": 211,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "144363",
+      "content_sha256": "40199e0fc272ab504dfc92077e1dcf2cea64263b3198a405e737d21abc86cb0e",
+      "title_sha256": "2b8e9862868bda433c999b9efeb685a0fa5e75e4c4ce56916f2baf68c60f809d",
+      "points": 178,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "145033",
+      "content_sha256": "689a950824087f8374c6f86ff36ac4a6c7c695c8575454ec185cfd0cf6a65868",
+      "title_sha256": "a76639a394abb8531cbd1263df420fe8d350f7cec82d351dd6373cb95cfb1d63",
+      "points": 272,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "145611",
+      "content_sha256": "a21bac2a73fe47df9ee7fbb72a3d5e35c0211dd707841ec31ef01261461c1301",
+      "title_sha256": "8ece5625e66f2f09ebf4745ab446bb19cd1bb1af89b2e750cce284d5c36d0601",
+      "points": 228,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "147812",
+      "content_sha256": "0f258e221ff7b31ca61e1232648bb7c29cef901265738690db4f7fb54cb5e60f",
+      "title_sha256": "4cdbdbcbd0db64469266dbed9228508296f3c8515b6820e594a1dc05ca72cec0",
+      "points": 285,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "148632",
+      "content_sha256": "0127ad7a14a9ec7fa15ad49d6cab169ddcc1a2e66120c0e9dd9a911a1bf6cba5",
+      "title_sha256": "b288b2d6c02c80d3fd773ff20e021aac064cb1447988008809e0b4ed3282f775",
+      "points": 458,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "149690",
+      "content_sha256": "5081540bc49b6223a0fafeb393ad232a6fac24c6d00403b2e4502c034fd0448b",
+      "title_sha256": "89f3e0739d51833134294bff293eaa64fcb246d0783434f41cba82fa93ffa681",
+      "points": 222,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "150221",
+      "content_sha256": "a09feccb12114387bc3360ac5986ee53d5480343cf6705329682b00c47ebdecf",
+      "title_sha256": "0c298ed92a946635a27abe2e2ed2eb6ec52082e05616161dac3d16e13fc80eea",
+      "points": 226,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "153692",
+      "content_sha256": "02cc6c5ad66671f0738d1a2e5d9ad5ea95b2426539d7ed0b7ff3435d5273de95",
+      "title_sha256": "42a97b1026fab69ff2ca7d67f799a4ecad9ab6019d510ff8354ce0f20dc3d5e2",
+      "points": 60,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "153764",
+      "content_sha256": "48b3f0b4ea372b15421beba7771a5e1efc69750c871151d8e4d2699e4c7f4bd5",
+      "title_sha256": "331f08e16c1d9e66b6ba37538b38566a91497cb9a336928a2b05e95ad30b13bc",
+      "points": 125,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "154388",
+      "content_sha256": "8e4fcd066ad43391eb9939f69df56ebe8fb6b8757b0d42fa14c8657297d86d31",
+      "title_sha256": "4301130c9a65d5efdc043decb289a2106b7249739f5c87e177cff4c7d2f132af",
+      "points": 354,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "155957",
+      "content_sha256": "0dd50fa69266757a2ad24d14103c4479b5ab85dc64ad720e66cab7eee1e6d796",
+      "title_sha256": "4bea95c11f70040549aa33d972e5ee2c3fe1426b2a556f31b6a9fddeed522463",
+      "points": 964,
+      "parts": 2,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "157039",
+      "content_sha256": "008b38af23486d24d88c14c2cba96b413fabaaa53a9b1a9c141be82bf436a460",
+      "title_sha256": "c9b0f8275c48cac6943d954899547cef8e4123629b44cc5d35460e04cb9caced",
+      "points": 351,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "158998",
+      "content_sha256": "ea6dc50534fcf58299898a8e70b728fc43d66b7ae0045e831ef7ba1990f4f5f2",
+      "title_sha256": "fb915832f2aa3ba45d482897c233e15f8a2e6a6a5a72bd02e79925d4c7d1bdb2",
+      "points": 135,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "160353",
+      "content_sha256": "0db0ee7d0f45c6c1fea02c45dba22feaade2559b12251215569b838ba2dc9f5d",
+      "title_sha256": "1500670fc70cdf536060a37cb06912e885c413fa2f8388ccc9010b013a6f0d13",
+      "points": 389,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "160868",
+      "content_sha256": "1be3f6b890661426c231f4646dbeaf0b3b43b739aab0eaf4624cd803542f3af1",
+      "title_sha256": "e8022969e0b45b5cddad84db107b10606585bd00c8854fb1b739d181ae329173",
+      "points": 113,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "163500",
+      "content_sha256": "e4944fbc32355cbe4b6bf9ed37a5b584cfe8560c11c3dae187c507d0d20ef376",
+      "title_sha256": "7666901a5a987acf380d2e0187f71097892d288ce8b43c3f31b0dce0c65a33b4",
+      "points": 58,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "193944",
+      "content_sha256": "f02d0885dd27ef990674f9053239e72eedc82dc4c024f76829a374a40b1712cb",
+      "title_sha256": "023e8eb9eadfa4503e47efd302c9bb7e1c5e40bc962ede03b966bb025cebe263",
+      "points": 243,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "195274",
+      "content_sha256": "00fdcd84b380bf3f15903520542e70e977869f36c53d3b6e1aa83bed202cb914",
+      "title_sha256": "7b97da50fb9116e17037fa15fb808cf78e830d0fb8adf340fdc1b09f0dee8ecc",
+      "points": 197,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "195961",
+      "content_sha256": "e31004426c3f6795926336cb2049fc5f2d66472c427405d73907ccdd9b3134a3",
+      "title_sha256": "a1fcf7ab5f86beeb89022a7968427f81f5ec7c48c0701fe7da91a151944605d4",
+      "points": 268,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "196803",
+      "content_sha256": "1c4f97137db10ebdedf1005d50694670dfd7b8bc5db7f47c95840cfdb8df816a",
+      "title_sha256": "09fdb7cf8aacd071a7d85ceb68929a3e0dc6dc1be7bc875148990640db45c21e",
+      "points": 55,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "197121",
+      "content_sha256": "d6f4bc3a9a4e78c554a38d7a56f5a917b02ffc130823a9d0f1d69a14653c61c6",
+      "title_sha256": "5159ef8b3fde935b66a08674decf32591294c05ca6563b9d5f9d2dc629ecdcb6",
+      "points": 59,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "201202",
+      "content_sha256": "f875a6d972905f1317b5d3f09181128cc1f33886c84cc41231dd671096d8bfeb",
+      "title_sha256": "ac849f88e7252ab8fa0e87596dd381923c414fa157c460c195d1c5f21a1476f6",
+      "points": 401,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "201517",
+      "content_sha256": "73eb61f443257436b880de800c0fca764a83e4bfef8b450d9c394cff271839a7",
+      "title_sha256": "5981f89db0b4f8582b2ba433bdb162c34ef2f8f91e602f989cdbcdce56b4d7ee",
+      "points": 486,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "202244",
+      "content_sha256": "f73e96ede62fdc03da334466f079838004c242a2b0635956065d828f8e0862a2",
+      "title_sha256": "a24e28ce4e5e61eb893218c1c3449676e99ca2e1cef0e2a86f1c93397d087ae7",
+      "points": 367,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "204514",
+      "content_sha256": "7809239b07f9bcb36972335f65c0ea2c99bd300da7878ba82efc3e59c876b168",
+      "title_sha256": "1832386422e76ea35a786895a9356655a7adc13721eb754e952c25fe72ce315c",
+      "points": 236,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "204678",
+      "content_sha256": "c243444d9583549eea77bcddc7d844f61a81b20e13ef646f9fec15c9c80f1ad7",
+      "title_sha256": "a049321d925fce9d03370e4e3d90fb3e2624022ae8c53df1688dc28b1333bf97",
+      "points": 91,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "206424",
+      "content_sha256": "eba29eefbdf79c9eb0908dfce6765f0750d129722604ab3a6204a52a9e82e77c",
+      "title_sha256": "26b1e6caf29084c3fbdf65552b50e5e4e4507eb344938d9d69e1eb44c1b10425",
+      "points": 323,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "206596",
+      "content_sha256": "e5ff4eeaa9a29a1cfd4b901ffe6f84060cf7bc09c7aedb21f6bdb0c7c8d8d5b7",
+      "title_sha256": "0b8b231af85938e1d8feacf03f35a6ab89ac28819db0b6448d51920eedec2fad",
+      "points": 84,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "207304",
+      "content_sha256": "af7704a0ddb5997a4805e26c5daf8c81eca53fae676f1ec6b1c98c15a10a973d",
+      "title_sha256": "ef26c027406ddb7dc597a413e1546e55ebff19ebbb6dfd2334775df9cc787a0b",
+      "points": 331,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "207306",
+      "content_sha256": "fc30fc7171cd7fc4a691e8e8526861e1db2c999dafc0f82510de9ca9d6d5a20a",
+      "title_sha256": "76ffe3b4d0a882951568b45fb19f5f827ae14b52336d6e2c0ee93eed96a8e140",
+      "points": 97,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "207421",
+      "content_sha256": "6fca4492c51590ffcc3dcdf2d4f4944d857cf533e816136810495cd07df6f3a2",
+      "title_sha256": "7feedf8ceb87e52507bdb20bc6da2c77ad08bb19cbdd7080bdff1ede97755715",
+      "points": 100,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "208332",
+      "content_sha256": "6bb3828ab26072f117f1eefc1e1ef8e72f1da8e83c6eeb73104903e3f4c1fded",
+      "title_sha256": "e6eae1ea146e8626e0e6ee61c072e6e0a18aec0eea182bb65d8733f0434f6ba3",
+      "points": 255,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "208779",
+      "content_sha256": "2a0bc3d297da1f46e68f4d486cf6de6e512f19f364df773617edee2d0c875bc8",
+      "title_sha256": "982c22a2f5c4aa7fe359c2c055a6408d67f321f21e940568a5644f93edabc111",
+      "points": 94,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "210183",
+      "content_sha256": "978ad17081b45560c5c33da708110e04fa36572ca90f53d0ef2fb6df7623f7f9",
+      "title_sha256": "a5d05b8d118b88394965b31141baae3d088bf4ed9db191456bb0617ec5c10fd2",
+      "points": 307,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "214120",
+      "content_sha256": "7b3be79ee82453a5b05fee9a30ac06b7f2cb08754428a43e93cfb1263b726724",
+      "title_sha256": "a05f2aa5efd882d84540a4e261e9134aad590c3ee6b6bc3c5e162fd85507f351",
+      "points": 192,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "216608",
+      "content_sha256": "6991513da7ec38ea398b3dbb404ff669eb322b4662b7215c582dcf9cfc9437e3",
+      "title_sha256": "b7b7c49394c47764005cd5de6a2ee17015dcecd73c137389c7809e1853574717",
+      "points": 332,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "222887",
+      "content_sha256": "19c94c79c59f1fc9f2cbb175fee47fc94bd2ddcdfa10b7b4dd23e0feeb2167b0",
+      "title_sha256": "2fdfb589c01890e6d2635371016b0295f1a7e3bf8196754c3bb1add141e2ef71",
+      "points": 282,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "223034",
+      "content_sha256": "c220a99b4ac4bfbf35b66e0d852687c7e9f25ab533de921b2b7b31ac31dc461d",
+      "title_sha256": "8912a7ba160cf650d01bdab11ff57aec66424e7f772080ebd49dcb13855995e9",
+      "points": 201,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "224386",
+      "content_sha256": "10940d5ce94c81777d67b3b119b0c37a28d89e97cbb8ac02717f96d1c5567ff0",
+      "title_sha256": "4e24120187d03a2cbd5a368eb9c0bc3dcb5a8d85417574ffa7d5aa6aa99acc88",
+      "points": 237,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "248816",
+      "content_sha256": "9f47ed3331a54fadb8e303b371aa19ee43612d7ecdf6ea88f6ab9ded057a02b8",
+      "title_sha256": "21a79ced15f50a1d89ea9a9a9852d32f979d1a9a0bb02f5e65009d060b9134f1",
+      "points": 268,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "251193",
+      "content_sha256": "ab1da3938d829e1ae11b9f5e54eaac9b6874389a2bf4ae02136876c656e8578b",
+      "title_sha256": "953133d2407e91c06d62dff11d0173d1c329906808d052cb9d06e1318d7b0a09",
+      "points": 222,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "257006",
+      "content_sha256": "11b35b4c71948b07b14fddc1d613d4586d6ec93e622c8d33842e3acc69629a24",
+      "title_sha256": "aff4a88cceb8c65223d07cecc80436040e14aa70d10a91fd2e127fe34c44d11b",
+      "points": 487,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "259473",
+      "content_sha256": "824e1805e3e69a842a78d54bd517e18418dad39e11a90b41132b3722bb41704b",
+      "title_sha256": "a7a24b59be77a829405d57aabc95ee428a0f70c17316395a43097fc25efe3233",
+      "points": 167,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "261802",
+      "content_sha256": "8b02dfe00905c2287574286e4a6a0979c9094b3ca73385926f13be9047383319",
+      "title_sha256": "c11d09244382aa7273cf21d461434b2d7f49d00271be389e7dfd81954fcf34fe",
+      "points": 197,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "261987",
+      "content_sha256": "e0f915adc3f9e19b355d14f07129accfcb027e6bf19d5a25980d5522b24554a1",
+      "title_sha256": "3b6fd924c1a2661168220e52681df8584822a344fd1dfcf3f87eb55be28c7931",
+      "points": 193,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "265768",
+      "content_sha256": "b690e624a4bc202291df313a4c4212e3061a800e67b71dbb5cd19027e4de3907",
+      "title_sha256": "09d73429d6483745e7bc5d358ce21734f791ee85153c30d7e29b7cb36843bda5",
+      "points": 493,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "266919",
+      "content_sha256": "5e74d02fba6739bfa7b0f77280ad9679af54d126826be3bae7b21aa43ca3aa3d",
+      "title_sha256": "8ec5fa1b23f231ee3f1ce04c58faa32777b5a16cad62bfb4417265868637f7c5",
+      "points": 156,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "267414",
+      "content_sha256": "fb7eab91881f82c2f69c96d7966a0d7ad649d64a81636199a693d38c46007752",
+      "title_sha256": "5f78bd3f8a56f35d9fcc16a7fcf6630e901122d20b5481aba5f57bd2a1a09bda",
+      "points": 268,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "268536",
+      "content_sha256": "4d892bb3222cb9128a489d8363e426a8206392ab5825775d7e661705f6459bd8",
+      "title_sha256": "c9c2b29294a3de126a42c26224a4b44f266d583fa815f2709b69857318497519",
+      "points": 196,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "269050",
+      "content_sha256": "9ca64d3a9e001e7ef320827c07383678faa86e68e7fa478689974ea6ea4a2b91",
+      "title_sha256": "5340b846526e523fb1e2f9f159814948fadabe973d702ab7bec4b50d6e9abb07",
+      "points": 109,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "271987",
+      "content_sha256": "4efa54870f7245a1e19979ad15cbacf5b9050963ff4afc3b30503a5a7ca77def",
+      "title_sha256": "bdbdf93a30acb984aadda22f0a5ac762bae6b3c7bcdbb9427e134d212eb59b4f",
+      "points": 169,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "273156",
+      "content_sha256": "67ddad5f64b7b92696c336bc0dc8309e0e4e51352d1fc91adaf70fa76d4edcc0",
+      "title_sha256": "a0453eefadbc618dde361c5bed4aafaf8087c6e18f4fc83862c56a9f4e2effad",
+      "points": 315,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "278006",
+      "content_sha256": "c9386f1b3d58367cd89eb19f378011aa5e01a6ee6de01a97ce02304336dd56a4",
+      "title_sha256": "870651f1d6aebdea226867fbdc37af0ce3bd9594487594f58a47453c6cdac7e0",
+      "points": 675,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "307450",
+      "content_sha256": "a7c0c47efacde566a2fdf174190041bf8ba898fc233c7a72c8a61dc560f1e758",
+      "title_sha256": "21ab19a928685e5c3451dfc8654d928e7af45371ceffff8114ef35984e63e233",
+      "points": 452,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "313132",
+      "content_sha256": "52b37085dfe41f43ba23132763813699396dd4d050d655aa8aa36a7a165d7415",
+      "title_sha256": "fbd2ce337633a0692055a860a7b88a2e7dd3a4db102fd36ef2d5ed5a67739e68",
+      "points": 369,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "313524",
+      "content_sha256": "a96ae2e1b3f9d2069178db23e066ff4ac78b48349e80df9209c7a80ad1d1d53b",
+      "title_sha256": "52309b8bcd15f19a8fb340fc3733365a2024c2b0af4cc505a3b1ac3e07f0feb0",
+      "points": 51,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "313821",
+      "content_sha256": "b975b1cac23ec6a03b3fd46719d2c7083203717433c578de7901d2a272e4dd00",
+      "title_sha256": "940b9d91f1cc032316bc9d47a632161a8a1298fa95c642e2ba69a06086960521",
+      "points": 389,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "324476",
+      "content_sha256": "aed245766c21d16cc4ea0f573c735c03c1de0a174432d6c776f289d8b5ff24b0",
+      "title_sha256": "df5ab062c8569caa0dcb8aa5c86e14dd40b3a30f9fd9eb1c8543dc27587976b9",
+      "points": 232,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "326721",
+      "content_sha256": "6a5ac302cfb2b7649b7fde0a5840c9a175961d434a4cd63c6742eb4ad4b8967a",
+      "title_sha256": "29737b8334e5cdcdba857835a2fd621c7d7923e580a6e141b724cd5337f180f6",
+      "points": 318,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "328437",
+      "content_sha256": "bdb89a3f308ad4453e78f3aa3b511eba7741e017415ced66cec1be826154b5d1",
+      "title_sha256": "3035b3a3a5a1490281d04164b5f25ca05b278108b52174bd202654dbe4ac7fe5",
+      "points": 221,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "331313",
+      "content_sha256": "19bc441c40bf6f9816bb4e551ef9bfe334800cbb06617ea4f9a6f374ac856aa2",
+      "title_sha256": "0bf0e2a6308244bbd0c35f106f18d2aa593cf7483b083a94bae4954c8458faab",
+      "points": 342,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "333155",
+      "content_sha256": "7fae29f8ef61cb62367d2a904e74688f916797dc27c15462dd9727d79bae2d33",
+      "title_sha256": "3b8d612417781e8d94ea43c969dc972beee74add6b8c1da924f1e97624254051",
+      "points": 171,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "334642",
+      "content_sha256": "f7074a423d1be41fed9b37adaf434915dda30905a08a7a542881ffc544ad6d8e",
+      "title_sha256": "dedf9a4c9f43489f392e122f8a40fca3757f639c20cd97e1fa5017d6c435713b",
+      "points": 325,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "337042",
+      "content_sha256": "b39b155685df22cf59fd5291c23dbec6d21caa28167aeb2183055fe12f4a1614",
+      "title_sha256": "201f00cdd6ce6308446f2a1967a7de711ca0d5f152aaad700fd151a2a5ee8ea7",
+      "points": 68,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "340489",
+      "content_sha256": "c6292de3e4865e2eb66c9816f8159369e82e2ae968378df530a7488f499df13b",
+      "title_sha256": "e5a9e560a762bda58bd36a5d89bfe9f75bc1e02b015acf22332272954f911b5e",
+      "points": 553,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "341471",
+      "content_sha256": "374c4c9d5fb30e307f1dbdd45154c780da5b1e5f5225585c7c6b153d739f6b0a",
+      "title_sha256": "6f92aed34d2db7b9b98e9457781dab441abc8c0da0f981d23a8dcc54dfed4329",
+      "points": 90,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "341885",
+      "content_sha256": "4d824181d1070b5181f9edfa9f01d3bc84f7f09c954c1815f0c048a085e25855",
+      "title_sha256": "5737bba065bf7806a979740151cae37e8096d8a64075b2b475491a3dee427673",
+      "points": 165,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "347869",
+      "content_sha256": "8c1370e5cf9eb069a73c8009aa2282ae4e3f174b42d1a9a13d7bcfb266ee2d42",
+      "title_sha256": "59e3f9cb70ff2a0224187cf3178a4f6814f75f1ec2a57edb18c14a370c7f3456",
+      "points": 271,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "388989",
+      "content_sha256": "3f4f003f64be504bb3c0b536b524737c5658bd660624f96720310e834ea107cc",
+      "title_sha256": "7c8dae2940f0c58cc936570cfa5705b284b41d2a3e17afe19d04a754d79c32b5",
+      "points": 333,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "392390",
+      "content_sha256": "e3a4fc67941b426efb1f5bc994faf58152e98dd89a4311a92c3ef4c3aa8c5cbb",
+      "title_sha256": "d92c5384255ffd7b20c2e653f452e4ea2ee12f6e0c9c5db1de93b7ab95f7f020",
+      "points": 198,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "394991",
+      "content_sha256": "07a20497c7441a0ce1fcb54dea4392ac1bab746489bcd77a4241d654fc5f84aa",
+      "title_sha256": "477b37fe63687ac3590b2af50a3c427c3dc284cce33ced16fc03d17d3eba576e",
+      "points": 446,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "402904",
+      "content_sha256": "1dba437f819612ecdfa9e825cd8b0283dc3b0d80c249f575ca6caab0d2308ab8",
+      "title_sha256": "2030078d2f70bb4a9e821d384fb5071f4402b43fe4f2311ed4656134058cdebb",
+      "points": 424,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "405610",
+      "content_sha256": "6cf5feed9ce69ebf4b6f1bf9211f1cdd0cac2464244e76560570e8380787d628",
+      "title_sha256": "d642026e0e6690bb760d1afc585b72a8107ca339fe28ae6092206f8c8a6a81c4",
+      "points": 54,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "417364",
+      "content_sha256": "f6b59c0b33f475921079035a89536026655748a389b90e7549173c21aa1edf74",
+      "title_sha256": "007c5961542bad50722170246add4cbdd39f9244ac39249e92e8c29229989e9e",
+      "points": 201,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "422261",
+      "content_sha256": "b85c3ee01b851bd347c5f2eb1e80987d87a98506c58b9095bd21e2289b9f7eb4",
+      "title_sha256": "9fe1c589279c552486549f0cb19f856a9e8b1a655ac6bb01959a245db4a4e511",
+      "points": 276,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "422565",
+      "content_sha256": "48f4bf4945b452d851b1e7332df52e1e0a079ed5f2c84f908d6b5b29aea7f1ab",
+      "title_sha256": "f2244648083985d9663cebe5ccad050f6a565f3d7eabc1d2d875639636491766",
+      "points": 419,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "423870",
+      "content_sha256": "a6f17aed5fd122cb8cc986cc65ecfcb8f33753644efe1d0e33673e08a4077665",
+      "title_sha256": "73037f34adb093d1cf1cd3291f6128a2b94a9d9839bcb550984e6bc46a796916",
+      "points": 200,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "424427",
+      "content_sha256": "83a3656881f0ce0226ae850d7122d2894bf2c856d6b91fe3f0b684b67f69897a",
+      "title_sha256": "b7ef706c8b9e2286de95fd1d54cca7221b1e229e0ba7ad4a264da78332af3200",
+      "points": 168,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "425093",
+      "content_sha256": "4e7cd64e909b7191013c8ce86ced544e285356e637a5c6a0a07da98d0e3cf8d1",
+      "title_sha256": "17a576011a0c5beed51ca29c35ba88597cca755b304f1b2cdfa836bf1cc64fed",
+      "points": 94,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "432970",
+      "content_sha256": "04338e3d54a7e22527766385e433b7bdf5824c4e4aca7308075ef30da56751f1",
+      "title_sha256": "f2e412e1ad125c6ab220891bf97b2ab038b93c47b12718693d069cdbdeaaffc5",
+      "points": 133,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "445345",
+      "content_sha256": "62cb16e84dd4b199d9a636323c08a155a46c7be5d22b325143d6878e8afae2de",
+      "title_sha256": "06c8790f7ca654afc3d1ea6e81b974a8ad97d6167d770d674d78b4b6959dc006",
+      "points": 329,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "475261",
+      "content_sha256": "40d9eb644c330134ba01e0bf68111acefab156f445c2417dfbea436030c3c5fe",
+      "title_sha256": "ddb60f0adf627a318cfea246dbd44697634a2e9d7998537dc4c1f3a364ec7dea",
+      "points": 49,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "481950",
+      "content_sha256": "c385109903dda0c29181d62d7836425b816c461bc98bc2330dc305c87c67e6af",
+      "title_sha256": "1fcf0a011c540f9847b5e3ee73fe91d627466ba2ca7dcb5af1afe8df045d6244",
+      "points": 93,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "484500",
+      "content_sha256": "5691ce7c3af870b41674b37f63b810d5459b2c84875d16388d49131cd98f3049",
+      "title_sha256": "56ad3cc4a62d2e1f4a734f435f6d2b711731814b62b0ea3772a2b689df82eceb",
+      "points": 189,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "491223",
+      "content_sha256": "52377ab1f7dbca82b8be305c121eca509855ab3a8a33d9ac32caa1c60a1492d8",
+      "title_sha256": "e18ffdbc213716344d2e42afa5617aa97b6caddd4f06ec846c93fc87f2a6638b",
+      "points": 244,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "491229",
+      "content_sha256": "a93dbfd618906da0d3394c395e5bbf073f995de4e9f6d809eb99243debf5b33e",
+      "title_sha256": "7d1bb901e3d2492f9f73325328964de4f7802ec741e92ba13e459ec9250c76fe",
+      "points": 289,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "500657",
+      "content_sha256": "ecb5795a4ecf86b1e14513319425d60dfc8ae29ebbac87d8d7ef7a7fc9f67226",
+      "title_sha256": "b2f898849c2d418a4871adcc096705169ff18265e8de2977400884557838205b",
+      "points": 197,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "503823",
+      "content_sha256": "9868ee9dac717b72b99f4daaffc0cb17759c2ecec89f75db8ff0c259a16af591",
+      "title_sha256": "29f03d95a792db949ba8f19250c19256186c9568513f4db4830bc2cc57b29e55",
+      "points": 670,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "506774",
+      "content_sha256": "7cad85bfed1ec95520e98f7ace3cafc9bdf469d17addbf1cf9497bcc79549db8",
+      "title_sha256": "74c6c22bb93b6975640745740a168a12287aee8504f0d972b511c0803498fdb9",
+      "points": 229,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "511152",
+      "content_sha256": "e37735020eff8cada3dc36f3bc4c13fa9f0db3b0b98faef16357bf86fecd90c1",
+      "title_sha256": "084fa33b1d14496c6fcfea27fdaab0a8afb18f2ef44562d308d65780094be06f",
+      "points": 466,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "511390",
+      "content_sha256": "7082ba2d87a36903b40f47eed9e5ece4bfa4949256a11600a9032be66f078a72",
+      "title_sha256": "64cec0ef8e2ea0be39fc2935685fec8747f0ebb6b0d34324d0f1011e8a56e9ae",
+      "points": 153,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "520066",
+      "content_sha256": "31338909d8a4622e4cd1d3fbeea3d06c402009959018c309bccc0ff0745fec74",
+      "title_sha256": "2a8415dca0db559f93898fd225afd7698563c1a3beb91d5e1e80cb8acedc515b",
+      "points": 71,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "520138",
+      "content_sha256": "1747b689603b131938c52a60ce1ec25964a8a2c4cbc9c30032aa4b3a84d3db09",
+      "title_sha256": "3ee4450f54c570097f40e58896acfc23884d27d468eb60879545ce8c990501d8",
+      "points": 477,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "521132",
+      "content_sha256": "1956c697c83aff05eddbe76364b75195f7faed7512fda3def227f8329c89c62c",
+      "title_sha256": "3411edc9b032204d702e23adfd9a0bf389cb06913038b38c79df2fa4c77bdd3b",
+      "points": 385,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "524981",
+      "content_sha256": "339a43621a6a60bb2bb085309232b15588d5878cf1173336d484f4e61c61eb6c",
+      "title_sha256": "e9c9fe99003c00cc087aae70062db3c99e12519679ad105b3b580f9e6cf1b817",
+      "points": 105,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "531962",
+      "content_sha256": "3031772164689571d7f85bafa00fa543c54aff3b1f5eb5bba4dce8295f31103b",
+      "title_sha256": "3cb67576d68717223ef865cd1bbb8370ff8dcd5e4f42f0b7534f790399c754ae",
+      "points": 511,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "584768",
+      "content_sha256": "e7a033d8c18186d1aa31e8f19cd49f60a39c41032580fc387000f18cb91d5ae8",
+      "title_sha256": "f82119972e7faea1f1f5135ad173bbe63f44d8d8ab1f6d2ef9eb8f28ea0605e8",
+      "points": 249,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "588334",
+      "content_sha256": "a635dd826995a606ec6141bd1da7288ec76728c8f898b3428cfef1a942ace05b",
+      "title_sha256": "eab8f6e3929b844964735b38b02d3397e6af5ddfb060c9ca06e4caf5a09d27e6",
+      "points": 219,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "595282",
+      "content_sha256": "976c786b2b0b43bcff2a8240ae165e23999cf90c21950c3756cba13d56b814b7",
+      "title_sha256": "a304fd54b2f39f837143a707935770396c8bf1755c5a26925f5ae78fc5959a61",
+      "points": 205,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "597600",
+      "content_sha256": "756a15710b5be3b98b97615dd43f5d2fa3e1c2d81c785df750a5d037b1018efa",
+      "title_sha256": "9b72e5b75ef95f090ed78867ed116382c0266814cb793cfbfce35f3a969d4361",
+      "points": 99,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "605050",
+      "content_sha256": "15c40443beb4d2f1dfb17f90f06fc83b3c9dd0bdd36406a8277c570e64993226",
+      "title_sha256": "a7d6112d3134327add1e8568b249231247258b80925b4ca7ab99d65156681b73",
+      "points": 335,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "606078",
+      "content_sha256": "b1db46db207be47a22604d641a789973c0e44ab458fb2feee68d531b717d2f86",
+      "title_sha256": "2fca362e3b7b9b1b2cffce5e6d83a4e385c4b773e0734a8f6f25c7b67464f246",
+      "points": 322,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "606337",
+      "content_sha256": "7baa58b32d388cc32d29362596737260df2a9fdda8d36039c363db14a20dfcc5",
+      "title_sha256": "a79296116c164bdb986e8afb402b207691bad7db355f57c4829022ad7dbf5604",
+      "points": 256,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "606368",
+      "content_sha256": "8a29fad14a910435affc9a1f2a2ea217aa892eff133eed80560e1a3207100f1b",
+      "title_sha256": "adb5a84331aed02425fa07be42cbd58604c060fe70d64005764a5be2df5aab5c",
+      "points": 127,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "606375",
+      "content_sha256": "4fcb91db7b84654187c6781a305aeab9c7f2fc459715fe1a1042c7c4e260da85",
+      "title_sha256": "e1221882db0d5aa81f147b9861281aca978239fb19ba08c063cf2a1097472ef5",
+      "points": 271,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "608572",
+      "content_sha256": "35ea74534b248e8f7eb70f558cf8ae58c4890884b87ca8112c5e2890f1e27d19",
+      "title_sha256": "3532a175a01066f3e539073e4fbd228f297f44c608410e61912dfc836b7771dc",
+      "points": 499,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "611608",
+      "content_sha256": "fba54388f3eca079a6b0d200b602b0ea0ce449b91b8d9d32afcf6537e2045dfd",
+      "title_sha256": "269b37cd97c8f80596f5500dca8f075e1e989e3726e3746b37920c69da071faa",
+      "points": 250,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "615469",
+      "content_sha256": "b98e3498173c6ea3120eebf541724b163dec86377209aceab8362739a94cd292",
+      "title_sha256": "7d16f45cc2edd622d4f8e573470f427fcc9fe9d5b7c827ac2cef7cfe004cf124",
+      "points": 157,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "617813",
+      "content_sha256": "c05e8fc66880e22cee862c21d3334c0d14e3777ab7878bd6e88767e5162798ef",
+      "title_sha256": "3cbf7a57c8d4d0771108ca4fc6533a45c3c3b4745ac671174563d47ea25ce8a9",
+      "points": 471,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "621299",
+      "content_sha256": "51ad3a3d0aa5272f1bdbcc5cd034f8bda2ea5bf69db9c185c76e6b0a72b30c17",
+      "title_sha256": "a349068e9c64beca3198bcad3525a68614c8f11fec5dadce29aa328bb35e9d54",
+      "points": 148,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "621456",
+      "content_sha256": "fb4e3c483ba097bd3cbc89d8550f756cd82af66483440fddebd01ccb30f5af2f",
+      "title_sha256": "c9f3d972a4a98b60f6575e5702286043048a27dc73b89b2e1b95bc6aba5f8ef2",
+      "points": 569,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "625662",
+      "content_sha256": "12dc80db7fb4e50d9d707e4387a4ca2bda8a2081cffd3bda7952efd228a97a88",
+      "title_sha256": "2f69062d4dbea5edae446d204551075baec51b4becc443c43e56095f7b57c573",
+      "points": 500,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "725720",
+      "content_sha256": "4426e83ae87281cec26ad9d4eda2bde717d50fc3ca13209b9d6a2973552c0ce0",
+      "title_sha256": "01143e25659db9a0186dc9e5d5592bb78313f9bd2faef6a6c0883b4b6343f20e",
+      "points": 367,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "729101",
+      "content_sha256": "6be2996556cc64be5c53f2e456dc12b60ee26db83b5a7729f067f4d331c39a06",
+      "title_sha256": "c0de5f97d0dfb3b4eeb8e00fc70604f8bc1845d52d9061b33b63322a9bb20a75",
+      "points": 179,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "729218",
+      "content_sha256": "b0f329b59d5d6192f4364aa10b2777a5a8cf880914a73a5c74a5f0cf3064b212",
+      "title_sha256": "376975388b800698dd25f8e5310925b0b36ad275bf69127e270036d52e4f0d7f",
+      "points": 398,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "729550",
+      "content_sha256": "91bc58212a1524e52c2921b88f3ae5977601499d8d6eda7830cefd32559dc4ff",
+      "title_sha256": "f89e5deca0ac686fb6a62bab5eaedca6e6874949ddb8488d611e99bcf7973e8d",
+      "points": 223,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "729866",
+      "content_sha256": "ad1fa4573987d80b9a99c4125f3df79f0811c7a5cd75a9dea8b0a8eaab5fdffe",
+      "title_sha256": "a45de14c14243c5c94f0e75d55a2d87d5dfa9b04039c9b1db434ebb5173a6bd7",
+      "points": 379,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "732249",
+      "content_sha256": "9e080fe61d17df266786e22edbf5489c135ca7f2fa441c00d40b1163fdf601d0",
+      "title_sha256": "d8739821b161cbe7e1adc965deee98efb590001d17acd6374baba1ba13941d5e",
+      "points": 49,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "734503",
+      "content_sha256": "b99f625b7e307d24ce0df7f9e4f79246b3b3fd74c1a6e6b17a0476286477466c",
+      "title_sha256": "9bc77a46bf827bf2de186304be11e5826c5d13e1b4449ab573bf188118e26f21",
+      "points": 229,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "738113",
+      "content_sha256": "dd8eb1adcd81a7aeaadc1dc89d6f4009ea2bd1d19cf7e8f329276c3e953740d1",
+      "title_sha256": "0cd65cacaecd19a6a80b496328744979aeeddbae2e2cb7ac36b5f146cbed616e",
+      "points": 151,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "738391",
+      "content_sha256": "f7d9af131d1f4ce476d1f6132e0a182b609c3bb7ec6d75eacfe6deb2fd6d7183",
+      "title_sha256": "f5640b98b5734751c9d5521292a4ea1fe1ecf6f51605323d4dacb2c816b2f98c",
+      "points": 315,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "741499",
+      "content_sha256": "12ff390b0d3dc2e4ed63efeb0bc2e8183e1e6a24642d6f7481574d1dc0e7dc12",
+      "title_sha256": "5d6d3793e5d9fbf45287117fc79ce0e65aaced705c11a60ff81ffd3e44b25fd8",
+      "points": 128,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "749617",
+      "content_sha256": "acfe457472c892c3780a6e3ed7cfa7244228237b128f6c5dd0a30a50928c6d2d",
+      "title_sha256": "6856029c23750c2fb7a7d037208dee496fd579879e85843196e87c6818ed422e",
+      "points": 401,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "751724",
+      "content_sha256": "a6bee9e656935235716cea346b0eccc8a970627adfb1f8e4eb88e0afe80a273b",
+      "title_sha256": "f8b8e743bf34eaa6b007fca646673e7065980cb968642c1976426df832e7763f",
+      "points": 387,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "834172",
+      "content_sha256": "dee51c98a7049804c28001841315ecabc34033875213636bb3466d9f84791b5e",
+      "title_sha256": "9bace24ee13700a0db9a8295b75cbc4bb5cc3f2fc2840548183896bd23f799ba",
+      "points": 137,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "844627",
+      "content_sha256": "38695cb71d1ba54e1e05282941f2dad95fe4f46894c74c3a58b9614c6eaa083a",
+      "title_sha256": "54d202b5ca892afbed5c20e8c1cb85432731874d98c6748363f4266ad4d61835",
+      "points": 92,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "865875",
+      "content_sha256": "28004f7cea22404e107d12028d4af4078260a3442d75eaa93e9e1aebf23e1ba1",
+      "title_sha256": "d21957f73abd6467bea3147701d8347ff7fcd0eff1b9b62411ac7674d49868f4",
+      "points": 46,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "868750",
+      "content_sha256": "71da2e711867cba60f3a0fac0031f74c840a67c4ab1382d6551ebcd6d20ca067",
+      "title_sha256": "fb791ca1c80505c41630ad2d6f97afbb1426f6a98e2320cd2aeff62a4203018a",
+      "points": 46,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "872656",
+      "content_sha256": "0c8c3c0294e59ab62e2b0640b0f7de3da6bc4d0a7cabd940f6892de8797fe6a9",
+      "title_sha256": "00d5848c0619edfe317847ac8bec43f0e025a047ed35b9123610fd5be5678995",
+      "points": 198,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "873507",
+      "content_sha256": "41851b7b0021556f9c8d27506f2c1e26881710f0caebdd4c26d4ad7f14603b0b",
+      "title_sha256": "14515f6ad32c74839a1b31c934f2e3bc3b3f6d9f80c463305fc0be27be032c31",
+      "points": 144,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "874983",
+      "content_sha256": "789d43295e41f1426def1231da164076f1d1fe867a207bc07ca8fad11dce264e",
+      "title_sha256": "917d1f56d8a75a3759b1beaa8e59cd66ab1471aaee48dae9031c0d1cade046e0",
+      "points": 232,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "876923",
+      "content_sha256": "c4aa1aa53a0c7e09e781437980b4e7605cf5970b71df455f8e3aaac6b88a2016",
+      "title_sha256": "0d50af00f6487abb08bc7899f5dce6d2bfc5a61237fd92cc4b18967253644a17",
+      "points": 228,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "877068",
+      "content_sha256": "481040fe34773544e5ffb3c16a683d80473ed3f1a16da7b1dab706677468105a",
+      "title_sha256": "4a36b5b99bda3670cc4f58f32283501cf94e40b2ba9d630dd7683f721d40c951",
+      "points": 65,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "951225",
+      "content_sha256": "568e2d7cccd16c2ee56f145b02608e8f8fd38a7e75c47d211ae018c1df71e9ee",
+      "title_sha256": "3837e180c36cecfa0b668454ae0d184b2ba449d63a26c413820f8b0bf086dea5",
+      "points": 93,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "951519",
+      "content_sha256": "aab98c2cc34797b1aa6b726e218b38ffae7e18fe091ac421e0b4b64a5cd3e6ed",
+      "title_sha256": "543ff87eb300bd40d70f318f58ba4b5a147bf6f3ea9edfa9803e49c424e45a29",
+      "points": 89,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "955776",
+      "content_sha256": "a39dd09b70c77c09aad9c60792a63826c9f7c029f947350775e0fe06058a50d7",
+      "title_sha256": "397e2b360ac0a5e92ba67924c934d863d9c8bad597b94a10325398c679293f2a",
+      "points": 172,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "957028",
+      "content_sha256": "91f654513f5070dd9d99238d9534c7e77fdff0fce2ac54eafde072bd0a03f4be",
+      "title_sha256": "426b4c944523ff0cd901c9c7f049b8a9c4fe1155898173e1a5600b57033dc79e",
+      "points": 148,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "966325",
+      "content_sha256": "3a81d900d07d2a7fb12754c7aa259bacf1f81ad0f6f7ff019b14d4b908bf1673",
+      "title_sha256": "0a9a8f8cba7711907af00cc3efd1d059f1374314fa73a1e21c8e99f94bdd602c",
+      "points": 307,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "976871",
+      "content_sha256": "e0b316412af9bc80af1dc2323c4b9b4272c82aa339a0d9176a86d7e1ff877927",
+      "title_sha256": "a93d0de0fa0a6bc67b074d085279e3e5a62e6ecb6342ab78b5859edf8d76f842",
+      "points": 212,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "979191",
+      "content_sha256": "55f7dd7806f445b3f4bd1fd016cc8be25cc72848ea2591733a36c6c4cd6493df",
+      "title_sha256": "c0e40519ed9de74111d1956fc85db8014edc8af5d8c0d59fd3dcc8f332749f37",
+      "points": 114,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "981603",
+      "content_sha256": "5dc6310f7c4b6a2ecaa9cae1ccff47eaf3a00af0cb30c478965a563dcd688d6a",
+      "title_sha256": "72c75b0c7b16150e1446328ca9ae5984fbfcc0363cf0d944fd40d36f1aef272e",
+      "points": 115,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "985745",
+      "content_sha256": "c3396533d191ec236dcc50bf27bfb6c7ff352ecfae2f7c80a87a859a05d8e416",
+      "title_sha256": "19e885433d20df063b92458cf47c61424565707b6389ecffcb33fde5d5da08f6",
+      "points": 127,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "992089",
+      "content_sha256": "c3e4eba1692275013773cae85a74dae9748645c9a4e53eae33b242651d599231",
+      "title_sha256": "c91d777367556d0e05d5caf7e9fea6ee7819fc9c6ee75551a983b6582e6e9f56",
+      "points": 112,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "1006916",
+      "content_sha256": "5fab8650e8f9f76d7849f5f1b9269766921ac089f28579850e3d9c8ed170f537",
+      "title_sha256": "57ee0e815647afc099c97ebf87e104f7f3f6c891cfae3d79c772a64026e4d5a7",
+      "points": 24,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "1068240",
+      "content_sha256": "e462d11689b7d16d77e239b0a5a3da1c4d79f45b619e54cf4e973b3d604b9a95",
+      "title_sha256": "4e6a5bb032d270327b60c15de75bf1cda3abc899268ce8d964c47449ef252010",
+      "points": 121,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "1077053",
+      "content_sha256": "91a1aef42c4cbc5edcab0eace13bdd02806e4cd4de58e5cce3e697e9b077fa69",
+      "title_sha256": "85ba051c3d8ca3098dbdee7c633c45dd24d0371fedbfc443f846177d95bd919a",
+      "points": 67,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "1083948",
+      "content_sha256": "c26fe03a40f7627a298e422e506211a4ea7e5750069bb9a537e5bde7e88835b2",
+      "title_sha256": "1e3435c264bac4c30bf749b3435fe7d0e2c927d6e4dac67a600a4842b5743568",
+      "points": 181,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "1085297",
+      "content_sha256": "06007a6a2937d6bd8436c546880793cea654985736b5d0eec2690a3a10c49c94",
+      "title_sha256": "2cb8969d2e7972808d2171e772b535b4ce2e669b63caa7fa45b77ea9934d81a3",
+      "points": 207,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "1089182",
+      "content_sha256": "d5df8e0b789556b02e9abb0f7c3fd57c94eaf4402f9d2274d76be492f3349fd4",
+      "title_sha256": "ba5975dd1e451b01bedd982646b3a7d61374702cabe1526713e44338a1497438",
+      "points": 130,
+      "parts": 2,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "1095809",
+      "content_sha256": "9742c940d7ed593cd8dd3e52a1f75b45592ebe0017660197f236f18176a1ed03",
+      "title_sha256": "15d8be631e3c8c1e42c644c168ea172ec4685ca5d0b06732fe5f73067288e257",
+      "points": 220,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "1103833",
+      "content_sha256": "06e6906f625c66e46db30aecaa175a6c16aca34698c2d08d5dd8fec75990239d",
+      "title_sha256": "33074ed3a64045acca926e5d3f01259233701eeeb868a129b2cc11dcb0244049",
+      "points": 290,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "1105163",
+      "content_sha256": "ae6eb4ad86c20a3ee26de982f90f0cf3977c9ef471b5a5f6d853c9b71c559de2",
+      "title_sha256": "ff05e112a38447234d680e9c81af2f08ccf62a00c217c26fc504b295ca9e7d58",
+      "points": 420,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "1168639",
+      "content_sha256": "f7b714da59a8340306c5ad6409ad69adfd8def46aecbc9f207e660ff5f7297b1",
+      "title_sha256": "f9b4e90c7d984bbce6df5870888901097b552f84e620211f5ed6f6f0d31ece88",
+      "points": 179,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "1168775",
+      "content_sha256": "2a21ed27e63bb773bd89b33b3533992658479b9f35be7310697a3e8671b5bbf8",
+      "title_sha256": "d4cdf09d4b99b9db5f7ea537513821bce3f118b5c18d031588ca082893f177a5",
+      "points": 397,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "1169744",
+      "content_sha256": "1f128201c64926ab135e7449e5e29c1967ed518f4e0ab384e02e5e5ef036262a",
+      "title_sha256": "29411bf86e66e30576751f9bfa59336dcfd3819a0f4dd94ff8b39b5a0f896875",
+      "points": 395,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "1170457",
+      "content_sha256": "777b1656c2329a327e5b6607a10761aec41b1f770faa05b8b052bc344d0060db",
+      "title_sha256": "2084ea87519325f12a019122ace7c4b614a441994ee79e4e2bbcac1f11d1a423",
+      "points": 66,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "1176599",
+      "content_sha256": "6889309d944ba5732c60cdc715910e7562be3a4d7ed12012a754d6ebb6a933b1",
+      "title_sha256": "46bf08da0ccd55ac74686890cc19a0a271699536eaaf575e97f61c979d75002b",
+      "points": 69,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "1185399",
+      "content_sha256": "fc7cf68e0771b270ce476ca30d708d2d3cb83fe1b3be2113ae2e1afe9133ae5c",
+      "title_sha256": "263cb973beda1eb6fa2151e4a2cd3646037933743db3da763256d3d2fc2bec18",
+      "points": 506,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "1190171",
+      "content_sha256": "9a1e403b5b039e9e2feac6408c3f55deed1bd21da9babb81c26cf6b1a06c9a12",
+      "title_sha256": "42e4b413c062baaa52d572a099a3fb7a35e05519f387814cd0d96663ec8acb8d",
+      "points": 421,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "1204308",
+      "content_sha256": "539653698f0460259f5daf32bab4fe96b27d045281f4eb206648a66e194a55e3",
+      "title_sha256": "a208ecda2c6b131a51216707a697dfbcdcc82b36ac186d80902d240f47361422",
+      "points": 385,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "1209550",
+      "content_sha256": "a9340ddcfdccb4a90d9158ca48954995800d7da24fd18c4f69b8b1747751a7a1",
+      "title_sha256": "d529e3a427e7478ffc9f8994b578e7b2ee4b5bc4fb34dd7a0d5cb1ea3e14ead5",
+      "points": 401,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "1213577",
+      "content_sha256": "f363cbc225f8a1e9775c29384899947a9d1418b5beb51d523e0cabf76ee43977",
+      "title_sha256": "ccc8fa1389ea9680df065abb1c9ea1c7ac1c2bfce49637ee251dba9cf15d9d10",
+      "points": 140,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "1266307",
+      "content_sha256": "331c765f0029ef807bf479760e5e6dbf0439db6ef94bc5c86e69c246a5b0463d",
+      "title_sha256": "19ce06f422076cd9f7395ddacd99372a9c2ecf9c5299216bdce74f0ce012bbe7",
+      "points": 30,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "1269320",
+      "content_sha256": "30ed700a5f3beaf05ee9f9014ef3a2282df41d0d8f98b96a0ad2e1ced5d4c562",
+      "title_sha256": "198f0cb41938d520317c30b1657c98b00aa89b5f4982d3f91135a4e2798b5d34",
+      "points": 345,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "1270514",
+      "content_sha256": "c77c952500bc74ae0a019e387819e7a757d440aade72b70488433a2be6a7f153",
+      "title_sha256": "6e608b6303d03391076cee5bb18b33a588b14f8ddaec76dda3f38d45d9310e50",
+      "points": 193,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "1271468",
+      "content_sha256": "f8b8127468655fa048bc381c9723e9d4d09a64054ef1f107ba5cc74374c0c13f",
+      "title_sha256": "413d29ec5eec85ccf7ef5edb257b4d867da5eaea4a176c914502ea7c28abbc5d",
+      "points": 18,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "1271622",
+      "content_sha256": "cb8965e8545143f782e693eaeb33f778dec2399dbb087737af0d2c36a16a5f54",
+      "title_sha256": "701d87c31633180ed42ca87b438c73960b99d6db09b3f59b7618a4e6695edb70",
+      "points": 110,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "1274449",
+      "content_sha256": "565152cceba417c6e520137bf9336771edc651741b9e4cbeaf0459a8b4354ccd",
+      "title_sha256": "0ddc18f8177ed7765f006aa13848ed7ba45352669e7f271fd6ecac086738c7b1",
+      "points": 289,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "1277414",
+      "content_sha256": "12ddb618838679260b3411e1f643b6a9525443657e23de237e5812456a1bb529",
+      "title_sha256": "ef68ac245898bbaeb98bdad4a1fdb99650dc485b90ad361bc3fee6e8df6aeba2",
+      "points": 377,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "1277881",
+      "content_sha256": "3cbfce0eb58c683b4340288283176a4a1d17b361994db4d84780f254af851409",
+      "title_sha256": "cebb07ebee57446d332192eb6b3a0d66f8c557059378b22189a9985525ab91e9",
+      "points": 274,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "1278990",
+      "content_sha256": "ba015e37570381eb52ba8346dd708e6285a611f904cb756f4f604a38f3d280c7",
+      "title_sha256": "2bee5ac80cbd7255281a30dc1177e300851dd99e947f366bcfc7aed902451b27",
+      "points": 231,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "1282661",
+      "content_sha256": "c26b681d963d387edcc80b00249aa71c8383ecb930e2222e82e76fe9d150380f",
+      "title_sha256": "628b799b583842796d0a05b2bc1f1f32255896235707736b823698cc2e387802",
+      "points": 47,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "1286697",
+      "content_sha256": "a44dd482c2d2775fd773828337d88833fe7e78d6253f82e77d34de37060990dc",
+      "title_sha256": "9e26bb0e07ba722a11f75080cf150f2b13b3450ccda02f985c2e0c5b687d257d",
+      "points": 217,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "1288361",
+      "content_sha256": "9be0084aa8f7b404bd9f27eedc9b0e06f0867da4d819d9da8b7b83ba93dbfb35",
+      "title_sha256": "9878d7b00331250c4a7a4dde4711bcfbc442ad7c284287c5b9a6964608af3594",
+      "points": 311,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "1288392",
+      "content_sha256": "33816b17d1fc7f0e5faceb0bd15105516e53b0ab633ed02f3f9251134e23af56",
+      "title_sha256": "9b5a93f04a8dba693b11298922fb131bd4efba42e174e02a53145b8ad4d54daa",
+      "points": 292,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "1296490",
+      "content_sha256": "cbd104153a908c5ec5a697f27b95db784955f266a57e9eafdc8e3da04704a2f2",
+      "title_sha256": "8e3f819f22e21878dcc44942dc1e0893aaa7f42742353e016e774d3d19c8b786",
+      "points": 601,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "1300707",
+      "content_sha256": "f330f32741e52966a4b498a3e95fc6b421b0e5410b11090092cbe0fae32662e2",
+      "title_sha256": "819a1650ea26f91f7b6a90fdc2143728cf00f6d36026298b48545b96dd855f28",
+      "points": 177,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "1309468",
+      "content_sha256": "56704475bef219fdfa893ee5015137eb7c7cf7f134d125d5068a6d836fd29beb",
+      "title_sha256": "d81ae10237e8c87c6e1ba19d5f37263091dc46bf4e41f72dd31a367cf27889a5",
+      "points": 311,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "1347510",
+      "content_sha256": "d817cf4dbd77022e4c188a329936a544a9c7deba8613c3ad8f6dda8317a52659",
+      "title_sha256": "bcdc3dfc3e99261293155b36b5dc2bd4227eade6d1b89c0fc7d3b4e87d5d80c8",
+      "points": 661,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "1378968",
+      "content_sha256": "fd98422815f541451d311df94d868a3c0972f0299b8c362c37033182bfed13a9",
+      "title_sha256": "fbc26b52432fd38666941b5cc270e94bf14b4589ac0980031413c2994cda6e00",
+      "points": 451,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "1381846",
+      "content_sha256": "14a87d446a285693a425f84fa01ebfc22093d4c31aba2799df2f12c91ab3d94e",
+      "title_sha256": "9b8dac14aed3dec6e787e34c68dd00f438b605ec890a9f98def218699dec6240",
+      "points": 145,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "1387968",
+      "content_sha256": "09906ccc94e85ffa7741b180719a2c7b91b912b68f62394957f3c7ae4fd22f54",
+      "title_sha256": "0f06d4fb7dafe84defbdb7702838f078e3782da3eb74794d9da843cf6dfcad7c",
+      "points": 109,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "1387987",
+      "content_sha256": "5decff626f55b5ad3ec8e5e60d765e6973345153c8a76acbcf77602c09c3e1be",
+      "title_sha256": "ebdebd5684b1334d575db3dcc6eceef54c8fe4a17bfdafbe4f0f4f7abd3722a2",
+      "points": 331,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "1387995",
+      "content_sha256": "2c32d98b947dbc08d8d87ae56fa04348632f3de8ebd399dbab94b26fd661b899",
+      "title_sha256": "b3e9ca6f3dd7242d0c4cd5130832611266c41797752837d1d8596446530ef492",
+      "points": 78,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "1392549",
+      "content_sha256": "e10710371aeb4d7bc5b07730f33a135aac6b0eeb07ffc978048656b571922f4f",
+      "title_sha256": "4ea1a067ef4921577cd381f1bfff842377526d40f4a4972d768f7eaa0c967c4b",
+      "points": 459,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "1499812",
+      "content_sha256": "ad90a539f30df34fbb321c67fb5d7c1b915b8ec93d3063e5dd2f660881bf2226",
+      "title_sha256": "0b689d6bf2694b916406add59594e5bcb87c6143b94ff5646a01f2ff4b69f064",
+      "points": 168,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "1513014",
+      "content_sha256": "e395bd7092c3d5054ea9d9a9be8c16b5162545e617ebdc016448f31299667648",
+      "title_sha256": "0467a6cd896055a09f902b09c2f0cbe8b9f455b443cd44e14503f432b2405daa",
+      "points": 232,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "1519294",
+      "content_sha256": "1489aa2c265994957896dde4620cbaa17b8a280565f840166537e36f88feee2f",
+      "title_sha256": "b1d941db824ec94d0f5a248cb457905c201f287c78b86f507afe2b9c9dcf8e3d",
+      "points": 431,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "1531874",
+      "content_sha256": "8c74408395c5c3fc21641487454cedd08c16198e3e690f4d15ca0084e81698cc",
+      "title_sha256": "f221bf3a27d563cb192f24328b9f23d41bc92fb68d7684a7cd8383dc1b4118bc",
+      "points": 342,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "1597398",
+      "content_sha256": "a9b63aba0f5f73b05619fd6b1a03dc553c7e0a7f90388cc66f33577bb0ca2fb9",
+      "title_sha256": "bd14a18bb9af7811a777e280f45464e7225853e714748bd5a36356f11e3de741",
+      "points": 408,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "1639583",
+      "content_sha256": "f629774f351dec56f9b38041bf0d39462ce0c9f34e3bd7d455c4cddc57928304",
+      "title_sha256": "77d8aa213e708df66c9d5ff47808316b0012894d61b5706ffd1de62b4d71ce3f",
+      "points": 187,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "1744093",
+      "content_sha256": "ecd4ad736c1ce0434536267577be8068374bb89da34cdd3e088d3ceb13550203",
+      "title_sha256": "32bdacc1f1670826ef7783ca00d7178aa605c3c5235d5daa8f8ee9c704362cfb",
+      "points": 308,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "1748308",
+      "content_sha256": "9bac8a7acc1c82bdb12a254f58a7f735c7c12bc6f24fabf2cacba80341a90d5f",
+      "title_sha256": "3ad8faa3d4158a5905c687c21192cda7ecc2906397def81445598b719a0a55fe",
+      "points": 417,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "1749438",
+      "content_sha256": "91687d7dbf417d64934edb582cb198fd86c559258ad67342b51eba51d2b555c6",
+      "title_sha256": "aada805032fa196bea428d40e6bd57db91a35a41184569883ec968403cfa1607",
+      "points": 113,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "1753659",
+      "content_sha256": "7b27172810a32004a29eb479b83a7f75ca3be7cd5cdcd5b681b70ecc30c4ab88",
+      "title_sha256": "fc4fc19d8c1e60ab2280c16ba6cc31ec397d1acd8f08eef011b64861e26252de",
+      "points": 249,
+      "parts": 1,
+      "scope": "italy_geometry"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "1758389",
+      "content_sha256": "8ab45b7d23e8b77b140b7bc9697d0e04a595a88e25566ae9f9f4319d8ffdaa42",
+      "title_sha256": "13590ca29a4a3fda37bd2c09d4d50ab5eaa9ad2b2f008f4d84c4ec9413b415de",
+      "points": 342,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "1762610",
+      "content_sha256": "ba5c7f880f4b98663b9ea1d93e87247607c76170036eb2ea022a701b66a52b23",
+      "title_sha256": "532c9a692b884a92d777e46f85c0be6b6fa1c78f3d65adddd63bccf8fe086a83",
+      "points": 312,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "1870700",
+      "content_sha256": "f00e1dcf5cd296aa331f22ed8f6c11d6996f2854c12b554ceca1deabc259222d",
+      "title_sha256": "c6b2bf03441e553a108d23816ba2ff223a349755a9aa0528d781fafac8136387",
+      "points": 363,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "1872486",
+      "content_sha256": "13ed4b2a06340ed5c2ae6985e1757569f9053d5d42b717ca53e16bc883ca5eb6",
+      "title_sha256": "94221c6eb02207da5822bca9a23cfa46fb9f02804c2327a7fede320507f61cee",
+      "points": 268,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "1872882",
+      "content_sha256": "ccb626121ce6149692f98e357eee1895123ca6f38808f6c93a3170ef33e02f9b",
+      "title_sha256": "92cc83f5b36acd958c38f3807e08a3e50df493d39e9f33b302a5686ef2b90d5b",
+      "points": 363,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "1883069",
+      "content_sha256": "7f1c127438f76d5f381ed029008b888287b6bab105a5afb72319484c9c55854c",
+      "title_sha256": "f250344320a916b3aa9d58a9717e553a3ff0ebf17aa4dde3032c149f0172b124",
+      "points": 279,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    },
+    {
+      "kind": "ski_tour",
+      "external_id": "1891640",
+      "content_sha256": "71f2df7320ce088c29aeb33b8091c63144827cfa938ef0c205c21fe90b3c1da8",
+      "title_sha256": "72b217854621a951aecb0b34317dbfe4f4f9439c98e14ffca61a04a4b64d6342",
+      "points": 394,
+      "parts": 1,
+      "scope": "italy_reference_point"
+    }
+  ]
+}
