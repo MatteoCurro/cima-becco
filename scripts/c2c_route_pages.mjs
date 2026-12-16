@@ -24,21 +24,31 @@ export function traceSvg(r){
 }
 export function renderC2cRoutePages({catalog,dist,site,page,crumbs,legacy=[]}){
  const rows=publicRouteRows(catalog);
+ const details=[];
  for(const r of rows){
   const prefix=routeSections[r.kind],section=labels[r.kind],path=prefix+'/'+r.slug+'/',href=site+'/'+path,gpx=gpxPath(r);
   const target=join(dist,'data',gpx);mkdirSync(dirname(target),{recursive:true});writeFileSync(target,routeGpx(r));
   const g=r.geometryFacts,km=(g.distanceM/1000).toLocaleString('it-IT',{maximumFractionDigits:2}),mt=n=>Math.round(n).toLocaleString('it-IT')+' m';
   const fact=(label,value)=>'<li><strong>'+esc(value)+'</strong>'+esc(label)+'</li>';
-  const technical=Object.entries(ratings).filter(([k])=>typeof r.reported[k]==='string'&&r.reported[k].trim()).map(([k,label])=>fact(label,r.reported[k]));
-  const sourceFacts=Object.entries(reportedNumber).filter(([k])=>typeof r.reported[k]==='number').map(([k,label])=>fact(label,mt(r.reported[k])));
+  const technical=Object.entries(ratings).filter(([k])=>typeof r.reported[k]==='string'&&r.reported[k].trim()).map(([k,label])=>({label,value:r.reported[k]}));
+  const sourceFacts=Object.entries(reportedNumber).filter(([k])=>typeof r.reported[k]==='number'&&Number.isFinite(r.reported[k])&&r.reported[k]>=0).map(([k,label])=>({label,value:mt(r.reported[k])}));
+  // A compact read-model from the same authorized corpus, not the deduplicated
+  // index: old direct URLs remain reachable even if excluded from distribution.
+  details.push({id:r.id,name:r.name,path:'/'+path,source:'Camptocamp',gpxPath:'data/'+gpx,
+   coordinate:r.segments[0][0].slice(0,2),distance:g.distanceM,gain:g.elevationAvailable?g.gainM:null,
+   loss:g.elevationAvailable?g.lossM:null,technical,sourceFacts,titleAdaptation:Boolean(r.source.titleAdaptation)});
   const description=r.name+' — '+section+'. Tracciato documentato di '+km+' km, con geometria e dati tecnici di fonte.';
-  page({path,title:r.name+' | Cima Becco',description,noindex:true,staticOnly:true,canonicalStatic:true,atlas:{kind:r.kind,id:r.id,name:r.name,aliases:[r.id]},
+  page({path,title:r.name+' | Cima Becco',description,noindex:true,canonicalStatic:true,atlas:{kind:r.kind,id:r.id,name:r.name,aliases:[r.id]},
    jsonLd:{'@context':'https://schema.org','@type':'CreativeWork',name:r.name,description,url:href,license:r.source.licenseUrl},
-   body:crumbs([[section,site+'/'+prefix+'/'],[r.name]])+'<div class="cima-seo-eyebrow">'+esc(section)+'</div><h1>'+esc(r.name)+'</h1><ul class="facts">'+fact('Lunghezza geometrica',km+' km')+(g.elevationAvailable?fact('Dislivello geometrico positivo',mt(g.gainM))+fact('Dislivello geometrico negativo',mt(g.lossM)):fact('Quote', 'Incomplete'))+technical.join('')+'</ul>'+
+   body:crumbs([[section,site+'/'+prefix+'/'],[r.name]])+'<div class="cima-seo-eyebrow">'+esc(section)+'</div><h1>'+esc(r.name)+'</h1><ul class="facts">'+fact('Lunghezza geometrica',km+' km')+(g.elevationAvailable?fact('Dislivello geometrico positivo',mt(g.gainM))+fact('Dislivello geometrico negativo',mt(g.lossM)):fact('Quote', 'Incomplete'))+technical.map(x=>fact(x.label,x.value)).join('')+'</ul>'+
    traceSvg(r)+'<p><a class="cta" download href="'+esc(site+'/data/'+gpx)+'">Scarica GPX originale convertito</a></p>'+
-   (sourceFacts.length?'<h2>Dati riportati dalla fonte</h2><ul class="facts">'+sourceFacts.join('')+'</ul>':'')+
+   (sourceFacts.length?'<h2>Dati riportati dalla fonte</h2><ul class="facts">'+sourceFacts.map(x=>fact(x.label,x.value)).join('')+'</ul>':'')+
    '<p>La difficoltà è quella riportata dalla fonte, nella scala originale. Verificare condizioni, accessi, materiale e preparazione prima della partenza.</p><p>'+(r.source.titleAdaptation?'Titolo adattato in italiano. ':'')+'<a href="'+esc(site+'/fonti-e-crediti/')+'">Fonti e crediti del tracciato</a></p>'});
  }
+ // The projection has no coordinates beyond the first real point, and no
+ // private source payloads. Complete segments are loaded from existing GPX.
+ const detailDir=join(dist,'data','atlas');mkdirSync(detailDir,{recursive:true});
+ writeFileSync(join(detailDir,'activity-dossiers-v1.json'),JSON.stringify({schema:'cimabecco.activity-dossiers.v1',rows:details}));
  for(const kind of Object.keys(routeSections)){
   const {rows:directoryRows,held}=activityRows(kind,rows,legacy,dist);
   renderRouteDirectory({kind,rows:directoryRows,site,page,crumbs,dist});

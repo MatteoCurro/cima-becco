@@ -1,3 +1,4 @@
+import { activityDossierTarget } from './lib/activityIndex';
 import { isActivityDirectoryKind, type ActivityDirectoryKind } from './lib/exploreNavigation';
 import { homeHref, routeHref, routeDetailHref, initialMapMode, lastMapMode } from './lib/navigation';
 import { loadAlpineWater, type AlpineWaterPoint } from './lib/alpineWater';
@@ -95,6 +96,7 @@ const ClimbingCensusPage = lazy(() => import('./components/ClimbingCuratedPage')
 const FerrataPage = lazy(() => import('./components/FerrataPage').then(m => ({default:m.FerrataPage})));
 const GymsPage = lazy(() => import('./components/GymsPage').then(m => ({ default: m.GymsPage })));
 const CaiOrganizationsPage = lazy(() => import('./components/CaiOrganizationsPage').then(m => ({ default: m.CaiOrganizationsPage })));
+const ActivityDossierPage = lazy(() => import('./components/ActivityDossierPage').then(m=>({default:m.ActivityDossierPage})));
 const ActivityIndexPage = lazy(() => import('./components/ActivityIndexPage').then(m=>({default:m.ActivityIndexPage})));
 const AlpineExplorePage = lazy(() => import('./components/AlpineExplorePage').then((m) => ({ default: m.AlpineExplorePage })));
 const EditorialAdminPage = import.meta.env.VITE_EDITORIAL_ADMIN_ENABLED === 'true'
@@ -105,7 +107,7 @@ const DossierManagementPage = import.meta.env.VITE_ORG_DOSSIER_MANAGEMENT_ENABLE
 const SiteInsightsPage = lazy(() => import('./components/SiteInsightsPage').then((m) => ({ default: m.SiteInsightsPage })));
 const PublicProfilePage = lazy(() => import('./components/PublicProfilePage').then((m) => ({ default: m.PublicProfilePage })));
 
-type View = ActivityDirectoryKind | 'landing' | 'planner' | 'atlas' | 'explore' | 'passes' | 'lakes' | 'cai' | 'palestre' | 'falesie' | 'ferrate' | 'insights' | 'editorial_admin' | 'dossier_management' | 'public_profile' | 'map' | 'training' | 'account' | 'settings' | InfoPageId;
+type View = 'activity_dossier' | ActivityDirectoryKind | 'landing' | 'planner' | 'atlas' | 'explore' | 'passes' | 'lakes' | 'cai' | 'palestre' | 'falesie' | 'ferrate' | 'insights' | 'editorial_admin' | 'dossier_management' | 'public_profile' | 'map' | 'training' | 'account' | 'settings' | InfoPageId;
 
 const INFO_PAGES: ReadonlySet<string> = new Set<InfoPageId>(['privacy', 'terms', 'community', 'data', 'contact']);
 
@@ -127,6 +129,7 @@ function viewFromHash(): View {
   const pathWithoutBase = window.location.pathname.startsWith(base)
     ? '/' + window.location.pathname.slice(base.length).replace(/^\/+/, '').replace(/\/+$/, '')
     : window.location.pathname.replace(/\/+$/, '');
+  if(activityDossierTarget(window.location.pathname,hash,base))return 'activity_dossier';
   const activity=pathWithoutBase.slice(1);
   if(isActivityDirectoryKind(activity)&&(!hash || (activity==='alpinisti'&&/^#wikidata-q[1-9]\d*$/i.test(hash))))return activity;
   if (DossierManagementPage && pathWithoutBase === '/gestione') return 'dossier_management';
@@ -193,7 +196,7 @@ export default function App() {
   useEffect(()=>{
     // I permalink SEO hanno un path vero; i vecchi link hash tornano alla home SPA.
     const jump=(event:MouseEvent)=>{
-      if(!cleanEntity())return;
+      if(!cleanEntity()&&!activityDossierTarget(window.location.pathname,window.location.hash,import.meta.env.BASE_URL))return;
       const target=event.target as Element|null;
       const anchor=target?.closest?.('a[href^="#"]');
       const hash=anchor?.getAttribute('href');
@@ -219,6 +222,8 @@ export default function App() {
         <Suspense fallback={<div className="map-skeleton" aria-busy="true" />}><PlannerPage /></Suspense>
       ) : view === 'atlas' ? (
         <Suspense fallback={<div className="map-skeleton" aria-busy="true" />}><AlpineAtlasPage /></Suspense>
+      ) : view === 'activity_dossier' ? (
+        <Suspense fallback={<div className="map-skeleton" aria-busy="true" />}><ActivityDossierPage/></Suspense>
       ) : isActivityDirectoryKind(view) ? (
         <Suspense fallback={<div className="map-skeleton" aria-busy="true" />}><ActivityIndexPage key={view} kind={view}/></Suspense>
       ) : view === 'explore' ? (
