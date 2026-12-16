@@ -3,6 +3,9 @@ on:
   pull_request:
     paths:
       - 'scripts/c2c_route_pages.mjs'
+      - 'scripts/c2c_verified_route_projection.py'
+      - 'scripts/test_c2c_verified_route_projection.py'
+      - 'docs/sql/atlas_v2_c2c_localized_route_publication.sql'
       - 'data/camptocamp/itinerary-shadow-manifest-v1.json'
       - 'scripts/build_c2c_route_shadow_fixture.py'
       - 'scripts/build_c2c_route_shadow_fixture.mjs'
@@ -31,6 +34,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install 'pyproj==3.7.2'
+      - run: python scripts/test_c2c_verified_route_projection.py
       - uses: actions/download-artifact@v4
         with:
           name: cimabecco-c2c-raw-archive-g0

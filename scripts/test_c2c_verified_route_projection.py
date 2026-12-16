@@ -25,6 +25,17 @@ class Test(unittest.TestCase):
         with self.assertRaises(ValueError):project(*encode(d,e))
         d,e=fixture();d["geometry"]["geom_detail"]=None
         with self.assertRaises(ValueError):project(*encode(d,e))
+    def test_localization_bound_to_raw_source_and_canonical_title(self):
+        d,e=fixture();d["locales"]=[{"lang":"fr","title_prefix":"Monte & prova","title":"  Montée  "}]
+        name="Monte & prova — Salita"
+        e.update(localized_title=name,localization={"locale_index":0,"language":"fr","prefix_sha256":sha("Monte & prova".encode()),"original_sha256":sha("Montée".encode()),"localized_sha256":sha(name.encode())})
+        raw,e=encode(d,e);r=project(raw,e);self.assertEqual(r["name"],name);self.assertIn("italiano",r["source"]["titleAdaptation"]);verify_gpx(r,to_gpx(r))
+        for key,value in [("locale_index",1),("language","en"),("prefix_sha256","0"*64),("original_sha256","0"*64),("localized_sha256","0"*64)]:
+            with self.subTest(key=key),self.assertRaises(ValueError):project(raw,{**e,"localization":{**e["localization"],key:value}})
+        with self.assertRaises(ValueError):project(raw,{**e,"localized_title":"Non approvato"})
+        with self.assertRaises(ValueError):project(raw,{**e,"localization":None})
+        d["locales"].append({"lang":"it","title":"Titolo ufficiale"})
+        with self.assertRaises(ValueError):project(*encode(d,e))
     def test_rights_and_mixed(self):
         d,e=fixture();d["license"]["id"]="unknown"
         with self.assertRaises(ValueError):project(*encode(d,e))

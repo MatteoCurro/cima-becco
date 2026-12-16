@@ -10,7 +10,7 @@ export function routeGpx(r){
  validatePublicRoute(r);
  const links=[[r.source.url,'Relazione originale'],[r.source.historyUrl,'Contributori e cronologia'],[r.source.licenseUrl,'CC BY-SA 3.0']].map(([href,text])=>'<link href="'+esc(href)+'"><text>'+esc(text)+'</text></link>').join('');
  const segments=r.segments.map(seg=>'<trkseg>'+seg.map(([lon,lat,z])=>'<trkpt lat="'+lat.toFixed(9)+'" lon="'+lon.toFixed(9)+'">'+(z===null?'':'<ele>'+z.toFixed(3)+'</ele>')+'</trkpt>').join('')+'</trkseg>').join('');
- return '<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="Cima Becco - conversione geometria Camptocamp" xmlns="http://www.topografix.com/GPX/1/1"><metadata><name>'+esc(r.name)+'</name><desc>Conversione della geometria Camptocamp, segmenti originali conservati; quote assenti non ricostruite.</desc><copyright author="Contributori Camptocamp"><license>'+esc(r.source.licenseUrl)+'</license></copyright>'+links+'</metadata><trk><name>'+esc(r.name)+'</name>'+segments+'</trk></gpx>\n';
+ return '<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="Cima Becco - conversione geometria Camptocamp" xmlns="http://www.topografix.com/GPX/1/1"><metadata><name>'+esc(r.name)+'</name><desc>Conversione della geometria Camptocamp, segmenti originali conservati; quote assenti non ricostruite.'+(r.source.titleAdaptation?' Titolo adattato in italiano.':'')+'</desc><copyright author="Contributori Camptocamp"><license>'+esc(r.source.licenseUrl)+'</license></copyright>'+links+'</metadata><trk><name>'+esc(r.name)+'</name>'+segments+'</trk></gpx>\n';
 }
 export function traceSvg(r){
  const pts=r.segments.flat();
@@ -36,7 +36,7 @@ export function renderC2cRoutePages({catalog,dist,site,page,crumbs}){
    body:crumbs([[section,site+'/'+prefix+'/'],[r.name]])+'<div class="cima-seo-eyebrow">'+esc(section)+'</div><h1>'+esc(r.name)+'</h1><ul class="facts">'+fact('Lunghezza geometrica',km+' km')+(g.elevationAvailable?fact('Dislivello geometrico positivo',mt(g.gainM))+fact('Dislivello geometrico negativo',mt(g.lossM)):fact('Quote', 'Incomplete'))+technical.join('')+'</ul>'+
    traceSvg(r)+'<p><a class="cta" download href="'+esc(site+'/data/'+gpx)+'">Scarica GPX originale convertito</a></p>'+
    (sourceFacts.length?'<h2>Dati riportati dalla fonte</h2><ul class="facts">'+sourceFacts.join('')+'</ul>':'')+
-   '<p>La difficoltà è quella riportata dalla fonte, nella scala originale. Verificare condizioni, accessi, materiale e preparazione prima della partenza.</p><p><a href="'+esc(site+'/fonti-e-crediti/')+'">Fonti e crediti del tracciato</a></p>'});
+   '<p>La difficoltà è quella riportata dalla fonte, nella scala originale. Verificare condizioni, accessi, materiale e preparazione prima della partenza.</p><p>'+(r.source.titleAdaptation?'Titolo adattato in italiano. ':'')+'<a href="'+esc(site+'/fonti-e-crediti/')+'">Fonti e crediti del tracciato</a></p>'});
  }
  for(const [kind,prefix] of Object.entries(routeSections)){
   const group=rows.filter(r=>r.kind===kind);if(!group.length)continue;

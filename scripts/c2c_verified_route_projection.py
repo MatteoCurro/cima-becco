@@ -26,6 +26,33 @@ def italian_title(doc):
     if not name or len(name)>280: fail("invalid title")
     return name
 
+def localized_title(doc,entry):
+    """Only an already approved canonical translation, tied to the exact raw locale.
+    The trusted worker supplies the proof from a sealed private import item.
+    Do not substitute or mutate the source Italian locale.
+    """
+    proof=entry.get("localization")
+    if proof is None:
+        return italian_title(doc)
+    required={"locale_index","language","prefix_sha256","original_sha256","localized_sha256"}
+    if not isinstance(proof,dict) or set(proof)!=required: fail("invalid localization proof")
+    index=proof["locale_index"];locales=doc.get("locales",[])
+    if type(index) is not int or index<0 or index>=len(locales) or proof["language"] not in {"fr","en","sl"}:
+        fail("invalid localization locale")
+    if any(x.get("lang")=="it" and isinstance(x.get("title"),str) and x["title"].strip() for x in locales):
+        fail("original Italian title must take precedence")
+    loc=locales[index];prefix=loc.get("title_prefix") or "";original=loc.get("title")
+    if loc.get("lang")!=proof["language"] or not isinstance(prefix,str) or not isinstance(original,str) or not original.strip():
+        fail("localization source mismatch")
+    # The sealed intake records locale titles with surrounding whitespace stripped.
+    # The complete immutable raw document is still checked byte-for-byte above.
+    if sha(prefix.strip().encode())!=proof["prefix_sha256"] or sha(original.strip().encode())!=proof["original_sha256"]:
+        fail("localization source title mismatch")
+    name=entry.get("localized_title")
+    if not isinstance(name,str) or not name.strip() or name!=name.strip() or len(name)>280 or sha(name.encode())!=proof["localized_sha256"]:
+        fail("localization canonical title mismatch")
+    return name
+
 def activity_ok(kind,activities):
     a=set(activities)
     if "mountain_biking" in a: return False
@@ -44,7 +71,7 @@ def project(raw,entry):
     if d.get("type")!="r" or not activity_ok(entry["kind"],d.get("activities",[])): fail("activity mismatch")
     lic=d.get("license") or {}
     if lic.get("id")!=LICENCE_ID or lic.get("url")!=LICENCE_URL: fail("rights not verified")
-    title=italian_title(d)
+    title=localized_title(d,entry)
     if sha(title.encode())!=entry["title_sha256"]: fail("canonical title mismatch")
     audit=geometry_check(d)
     if audit.get("gate")!="line_candidate" or audit.get("points",0)<8 or audit.get("points")!=entry["points"] or audit.get("parts")!=entry["parts"]: fail("geometry evidence mismatch")
@@ -69,7 +96,7 @@ def project(raw,entry):
     history_url="https://www.camptocamp.org/routes/history/"+entry["external_id"]+"/it"
     facts={"distanceM":audit["length_m"],"gainM":round(gain,1) if gain is not None else None,"lossM":round(loss,1) if loss is not None else None,"elevationAvailable":z_complete,"pointCount":audit["points"],"segmentCount":len(segments),"maxGapM":audit["max_gap_m"],"maxStepM":audit["max_step_m"]}
     candidate={"schema":"cimabecco.c2c-route-projection.v1","id":"c2c:route:"+entry["external_id"],"kind":entry["kind"],"name":title,"activities":d["activities"],"segments":segments,"geometryFacts":facts,
-               "source":{"provider":"camptocamp","url":source_url,"historyUrl":history_url,"license":LICENCE_ID,"licenseUrl":LICENCE_URL,"sourceSha256":entry["content_sha256"],"geometryPointer":"/geometry/geom_detail","geometryConversion":"EPSG:3857 to EPSG:4326; original segment order; omitted unknown elevation and timestamps"},
+               "source":{"provider":"camptocamp","url":source_url,"historyUrl":history_url,"license":LICENCE_ID,"licenseUrl":LICENCE_URL,"sourceSha256":entry["content_sha256"],"geometryPointer":"/geometry/geom_detail","geometryConversion":"EPSG:3857 to EPSG:4326; original segment order; omitted unknown elevation and timestamps",**({"titleAdaptation":"Titolo adattato in italiano"} if entry.get("localization") is not None else {})},
                "quality":{"gate":"G1","seoIndexable":False,"publicationAllowed":False}}
     return candidate
 
@@ -78,7 +105,7 @@ def to_gpx(candidate):
     root=ET.Element(tag("gpx"),{"version":"1.1","creator":"Cima Becco — geometry conversion from Camptocamp"})
     metadata=ET.SubElement(root,tag("metadata"))
     ET.SubElement(metadata,tag("name")).text=candidate["name"]
-    ET.SubElement(metadata,tag("desc")).text="Tracciato convertito dalla geometria originale Camptocamp. Segmenti originali conservati; quote assenti non ricostruite."
+    ET.SubElement(metadata,tag("desc")).text="Tracciato convertito dalla geometria originale Camptocamp. Segmenti originali conservati; quote assenti non ricostruite." + (" Titolo adattato in italiano." if candidate["source"].get("titleAdaptation") else "")
     copyright=ET.SubElement(metadata,tag("copyright"),{"author":"Contributori Camptocamp"})
     ET.SubElement(copyright,tag("license")).text=LICENCE_URL
     for url,label in [(candidate["source"]["url"],"Relazione originale"),(candidate["source"]["historyUrl"],"Contributori e cronologia"),(LICENCE_URL,"CC BY-SA 3.0")]:
