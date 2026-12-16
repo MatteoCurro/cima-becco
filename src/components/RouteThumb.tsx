@@ -46,7 +46,7 @@ function liveThumb(route: Route, key: string): Promise<string | null> {
   return pending;
 }
 
-export function RouteThumb({ route, animate = true, indexPreview = false }: { route: Route; animate?: boolean; indexPreview?: boolean }) {
+export function RouteThumb({ route, animate = true, indexPreview = false, schematicOnly = false }: { route: Route; animate?: boolean; indexPreview?: boolean; schematicOnly?: boolean }) {
   const id = useId();
   const [imageFailed, setImageFailed] = useState(false);
   const [live, setLive] = useState<{ id: string; url: string } | null>(null);
@@ -81,7 +81,7 @@ export function RouteThumb({ route, animate = true, indexPreview = false }: { ro
   // No stored image to show: render one here.
   const verifiedPhoto = !imageFailed ? route.photos?.[0]?.url : null;
   // A result list must never start a second WebGL map per missing thumbnail.
-  const needsLive = !indexPreview && Boolean(shape) && !verifiedPhoto && (route.source === 'local' || imageFailed);
+  const needsLive = !schematicOnly && !indexPreview && Boolean(shape) && !verifiedPhoto && (route.source === 'local' || imageFailed);
   useEffect(() => {
     if (!needsLive || !shape) return;
     let cancelled = false;
@@ -95,7 +95,7 @@ export function RouteThumb({ route, animate = true, indexPreview = false }: { ro
 
   if (!shape) return <span className="route-thumb" />;
   const liveUrl = live?.id === shape.key ? live.url : null;
-  const href = verifiedPhoto ?? liveUrl ?? (route.source !== 'local' && !imageFailed ? shape.image : null);
+  const href = schematicOnly ? null : verifiedPhoto ?? liveUrl ?? (route.source !== 'local' && !imageFailed ? shape.image : null);
   const showImage = Boolean(href);
 
   return (

@@ -221,6 +221,7 @@ jobs:
           tests/public-metadata.spec.ts
           tests/cimabecco-v1-demo-parity.spec.ts
           tests/cimabecco-v1-index.spec.ts
+          tests/cimabecco-v1-activity-index.spec.ts
           tests/cimabecco-v1-alpine-index.spec.ts
           tests/cimabecco-v1-cai-index.spec.ts
           tests/cimabecco-v1-ferrata-index.spec.ts

@@ -1,3 +1,4 @@
+import { isActivityDirectoryKind, type ActivityDirectoryKind } from './lib/exploreNavigation';
 import { homeHref, routeHref, routeDetailHref, initialMapMode, lastMapMode } from './lib/navigation';
 import { loadAlpineWater, type AlpineWaterPoint } from './lib/alpineWater';
 import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -94,6 +95,7 @@ const ClimbingCensusPage = lazy(() => import('./components/ClimbingCuratedPage')
 const FerrataPage = lazy(() => import('./components/FerrataPage').then(m => ({default:m.FerrataPage})));
 const GymsPage = lazy(() => import('./components/GymsPage').then(m => ({ default: m.GymsPage })));
 const CaiOrganizationsPage = lazy(() => import('./components/CaiOrganizationsPage').then(m => ({ default: m.CaiOrganizationsPage })));
+const ActivityIndexPage = lazy(() => import('./components/ActivityIndexPage').then(m=>({default:m.ActivityIndexPage})));
 const AlpineExplorePage = lazy(() => import('./components/AlpineExplorePage').then((m) => ({ default: m.AlpineExplorePage })));
 const EditorialAdminPage = import.meta.env.VITE_EDITORIAL_ADMIN_ENABLED === 'true'
   ? lazy(() => import('./components/EditorialAdminPage').then(m => ({ default: m.EditorialAdminPage })))
@@ -103,7 +105,7 @@ const DossierManagementPage = import.meta.env.VITE_ORG_DOSSIER_MANAGEMENT_ENABLE
 const SiteInsightsPage = lazy(() => import('./components/SiteInsightsPage').then((m) => ({ default: m.SiteInsightsPage })));
 const PublicProfilePage = lazy(() => import('./components/PublicProfilePage').then((m) => ({ default: m.PublicProfilePage })));
 
-type View = 'landing' | 'planner' | 'atlas' | 'explore' | 'passes' | 'lakes' | 'cai' | 'palestre' | 'falesie' | 'ferrate' | 'insights' | 'editorial_admin' | 'dossier_management' | 'public_profile' | 'map' | 'training' | 'account' | 'settings' | InfoPageId;
+type View = ActivityDirectoryKind | 'landing' | 'planner' | 'atlas' | 'explore' | 'passes' | 'lakes' | 'cai' | 'palestre' | 'falesie' | 'ferrate' | 'insights' | 'editorial_admin' | 'dossier_management' | 'public_profile' | 'map' | 'training' | 'account' | 'settings' | InfoPageId;
 
 const INFO_PAGES: ReadonlySet<string> = new Set<InfoPageId>(['privacy', 'terms', 'community', 'data', 'contact']);
 
@@ -125,6 +127,8 @@ function viewFromHash(): View {
   const pathWithoutBase = window.location.pathname.startsWith(base)
     ? '/' + window.location.pathname.slice(base.length).replace(/^\/+/, '').replace(/\/+$/, '')
     : window.location.pathname.replace(/\/+$/, '');
+  const activity=pathWithoutBase.slice(1);
+  if(isActivityDirectoryKind(activity)&&(!hash || (activity==='alpinisti'&&/^#wikidata-q[1-9]\d*$/i.test(hash))))return activity;
   if (DossierManagementPage && pathWithoutBase === '/gestione') return 'dossier_management';
   if (EditorialAdminPage && pathWithoutBase === '/amministrazione') return 'editorial_admin';
   if (pathWithoutBase === '/fonti-e-crediti' && (!hash || hash === '#data')) return 'data';
@@ -215,6 +219,8 @@ export default function App() {
         <Suspense fallback={<div className="map-skeleton" aria-busy="true" />}><PlannerPage /></Suspense>
       ) : view === 'atlas' ? (
         <Suspense fallback={<div className="map-skeleton" aria-busy="true" />}><AlpineAtlasPage /></Suspense>
+      ) : isActivityDirectoryKind(view) ? (
+        <Suspense fallback={<div className="map-skeleton" aria-busy="true" />}><ActivityIndexPage key={view} kind={view}/></Suspense>
       ) : view === 'explore' ? (
         <Suspense fallback={<div className="map-skeleton" aria-busy="true" />}><AlpineExplorePage /></Suspense>
       ) : view === 'passes' ? (

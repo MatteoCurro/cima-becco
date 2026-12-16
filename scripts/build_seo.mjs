@@ -390,7 +390,6 @@ function photoUrl(file) {
 }
 
 const STYLE = `
-.cima-directory-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}.cima-directory-nav a{border:1px solid var(--line);border-radius:8px;background:var(--sage);padding:7px 12px;color:var(--ink);font-weight:600;text-decoration:none}.cima-directory-nav a[aria-current=page]{background:var(--ink);color:#fff}.cima-directory-controls{display:flex;flex-wrap:wrap;align-items:end;gap:12px;margin:20px 0}.cima-directory-controls label{display:grid;gap:4px;font-size:13px;font-weight:600;flex:1;min-width:160px}.cima-directory-controls input,.cima-directory-controls select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font:inherit;color:var(--ink);background:#fff}.cima-directory-controls p{margin:0;color:var(--muted);font-size:13px}.cima-directory-list{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:12px}.cima-directory-card{min-width:0;border:1px solid var(--line);border-radius:12px;padding:16px;background:#fff}.cima-directory-card[hidden]{display:none}.cima-directory-card h2{margin:0 0 6px;font-size:19px;line-height:1.3}.cima-directory-card a{color:var(--ink)}.cima-directory-card p{margin:4px 0;font-size:14px}.cima-directory-metrics{font-weight:700}.cima-directory-source{color:var(--muted)}.cima-person-portrait img{height:150px;max-width:180px;object-fit:contain;object-position:left center;background:none}.cima-person-portrait{margin:0 0 12px}.cima-person-portrait figcaption{font-size:10px}.cima-directory-card details p{line-height:1.5}
 
 :root{--ink:#143d2f;--muted:#637766;--accent:#ff2677;--line:#e1e8de;--sage:#eaf1e8;--paper:#fbfcf8}
 *{box-sizing:border-box}body{margin:0;font:16px/1.65 'Space Grotesk',-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--paper)}
@@ -2034,7 +2033,7 @@ writeFileSync(
 
 // New typed dossiers do not displace any existing legacy path in the file-budget calculation.
 console.log('Verified C2C route dossiers:',renderC2cRoutePages({catalog:c2cRouteCatalog,dist:DIST,site:SITE,page,crumbs,legacy:routes}));
-console.log('Published legacy mountaineer directory:',renderMountaineerDirectory({people,site:SITE,page,crumbs}));
+console.log('Published legacy mountaineer directory:',renderMountaineerDirectory({people,site:SITE,page,crumbs,dist:DIST}));
 if(editorialCatalogEnabled){
   // Read-only inventory of actual generated public dossiers, not a second dataset.
   // Includes noindex dossiers, but not navigation pages, aliases or raw unrendered records.
