@@ -25,7 +25,7 @@ test('typed routes use immutable approved requests, preserve segments and have n
  const dir=mkdtempSync(join(tmpdir(),'c2c-route-test-'));
  try{
   const pages=[];assert.equal(renderC2cRoutePages({catalog:result.catalog,dist:dir,site:'https://example.test',page:p=>pages.push(p),crumbs:()=>''}),1);
-  assert.equal(pages.length,2);assert.equal(pages[0].canonicalStatic,true);assert.equal(pages[0].noindex,true);assert(pages[0].body.includes('Scarica GPX'));assert.equal(readFileSync(join(dir,'data',gpxPath(r)),'utf8'),gpx);
+  assert.equal(pages.length,4);assert.equal(pages[0].canonicalStatic,true);assert.equal(pages[0].noindex,true);assert(pages[0].body.includes('Scarica GPX'));assert.equal(readFileSync(join(dir,'data',gpxPath(r)),'utf8'),gpx);
   const c=makeCentralCredits([],[],{},'',[],[],[],[],[],[],[],null,[r]);assert.equal(c.textCredits[0].entityUrl,path);assert.equal(c.textCredits[0].sourceUrl,source.historyUrl);
   assert.throws(()=>makeReleaseDelta(pack).finish(),/Not all/);
  }finally{rmSync(dir,{recursive:true,force:true});}

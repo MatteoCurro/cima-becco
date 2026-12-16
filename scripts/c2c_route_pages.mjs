@@ -1,6 +1,7 @@
 import {mkdirSync,writeFileSync} from 'node:fs';
 import {join,dirname} from 'node:path';
 import {routeSections,publicRouteRows,validatePublicRoute} from '../supabase/functions/atlas-v2-private-queue-worker/route_catalog.mjs';
+import {activityRows,renderRouteDirectory} from './public_activity_directory.mjs';
 export const gpxPath=r=>'atlas/c2c-route-gpx/c2c-'+r.id.split(':').at(-1)+'.gpx';
 const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&apos;');
 const labels={ski_tour:'Scialpinismo',alpine_route:'Vie alpinistiche',itinerary:'Itinerari escursionistici'};
@@ -21,7 +22,7 @@ export function traceSvg(r){
  const xy=([x,y])=>[(dx+(x*cos-minX)*scale).toFixed(2),(dy+(maxY-y)*scale).toFixed(2)].join(',');
  return '<figure><svg role="img" aria-label="Anteprima schematica del tracciato, non cartografia di navigazione" viewBox="0 0 640 300" width="100%" xmlns="http://www.w3.org/2000/svg"><rect width="640" height="300" rx="8" fill="#e7eddf"/>'+r.segments.map(seg=>'<polyline points="'+seg.map(xy).join(' ')+'" fill="none" stroke="#bf2459" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>').join('')+'</svg><figcaption>Anteprima schematica della geometria originale; non sostituisce la cartografia e non attesta la percorribilità.</figcaption></figure>';
 }
-export function renderC2cRoutePages({catalog,dist,site,page,crumbs}){
+export function renderC2cRoutePages({catalog,dist,site,page,crumbs,legacy=[]}){
  const rows=publicRouteRows(catalog);
  for(const r of rows){
   const prefix=routeSections[r.kind],section=labels[r.kind],path=prefix+'/'+r.slug+'/',href=site+'/'+path,gpx=gpxPath(r);
@@ -38,11 +39,10 @@ export function renderC2cRoutePages({catalog,dist,site,page,crumbs}){
    (sourceFacts.length?'<h2>Dati riportati dalla fonte</h2><ul class="facts">'+sourceFacts.join('')+'</ul>':'')+
    '<p>La difficoltà è quella riportata dalla fonte, nella scala originale. Verificare condizioni, accessi, materiale e preparazione prima della partenza.</p><p>'+(r.source.titleAdaptation?'Titolo adattato in italiano. ':'')+'<a href="'+esc(site+'/fonti-e-crediti/')+'">Fonti e crediti del tracciato</a></p>'});
  }
- for(const [kind,prefix] of Object.entries(routeSections)){
-  const group=rows.filter(r=>r.kind===kind);if(!group.length)continue;
-  const section=labels[kind];page({path:prefix+'/',title:section+' | Cima Becco',description:'Percorsi documentati, dati tecnici e GPX originali convertiti.',noindex:true,staticOnly:true,
-   jsonLd:{'@context':'https://schema.org','@type':'CollectionPage',name:section,url:site+'/'+prefix+'/'},
-   body:crumbs([[section]])+'<h1>'+esc(section)+'</h1><p>'+group.length+' schede documentate. Consultare le difficoltà originali e verificare le condizioni.</p><ul class="list">'+group.map(r=>'<li><a href="'+esc(site+'/'+prefix+'/'+r.slug+'/')+'">'+esc(r.name)+'</a></li>').join('')+'</ul>'});
+ for(const kind of Object.keys(routeSections)){
+  const {rows:directoryRows,held}=activityRows(kind,rows,legacy,dist);
+  renderRouteDirectory({kind,rows:directoryRows,site,page,crumbs});
+  console.log('Activity directory',kind,directoryRows.length,'semantic review',held);
  }
  return rows.length;
 }

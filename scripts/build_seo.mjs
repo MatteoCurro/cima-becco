@@ -31,6 +31,7 @@ import { mergeSettlementsForSeo } from './merge_settlements_for_seo.mjs';
 import { applyRuralStructureEvidence } from '../src/lib/ruralStructureEvidence.js';
 import {routeDataset,publicRouteRows} from '../supabase/functions/atlas-v2-private-queue-worker/route_catalog.mjs';
 import {renderC2cRoutePages} from './c2c_route_pages.mjs';
+import {renderMountaineerDirectory} from './public_activity_directory.mjs';
 import { c2cSummitRows } from '../src/lib/c2cSummitRelease.mjs';
 import { makeCentralCredits } from './build_source_credits.mjs';
 import { buildClimbingPermalinks } from '../src/lib/climbingPermalinks.mjs';
@@ -69,7 +70,7 @@ if (!existsSync(DIST)) {
   process.exit(1);
 }
 // Start from the app alone, so a second run does not count its own pages.
-for (const dir of ['place', 'country', 'route', 'cime', 'passi', 'laghi', 'ferrate', 'falesie', 'sezioni-cai', 'palestre', 'sci-alpinismo', 'vie-alpinistiche', 'itinerari']) rmSync(join(DIST, dir), { recursive: true, force: true });
+for (const dir of ['place', 'country', 'route', 'cime', 'passi', 'laghi', 'ferrate', 'falesie', 'sezioni-cai', 'palestre', 'sci-alpinismo', 'vie-alpinistiche', 'itinerari', 'alpinisti']) rmSync(join(DIST, dir), { recursive: true, force: true });
 
 const readJson = (path) => JSON.parse(readFileSync(path, 'utf8'));
 const caiPublic=stageCaiPublicCatalog({source:SOURCE_DATA,dist:DIST,
@@ -389,6 +390,8 @@ function photoUrl(file) {
 }
 
 const STYLE = `
+.cima-directory-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}.cima-directory-nav a{border:1px solid var(--line);border-radius:8px;background:var(--sage);padding:7px 12px;color:var(--ink);font-weight:600;text-decoration:none}.cima-directory-nav a[aria-current=page]{background:var(--ink);color:#fff}.cima-directory-controls{display:flex;flex-wrap:wrap;align-items:end;gap:12px;margin:20px 0}.cima-directory-controls label{display:grid;gap:4px;font-size:13px;font-weight:600;flex:1;min-width:160px}.cima-directory-controls input,.cima-directory-controls select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font:inherit;color:var(--ink);background:#fff}.cima-directory-controls p{margin:0;color:var(--muted);font-size:13px}.cima-directory-list{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:12px}.cima-directory-card{min-width:0;border:1px solid var(--line);border-radius:12px;padding:16px;background:#fff}.cima-directory-card[hidden]{display:none}.cima-directory-card h2{margin:0 0 6px;font-size:19px;line-height:1.3}.cima-directory-card a{color:var(--ink)}.cima-directory-card p{margin:4px 0;font-size:14px}.cima-directory-metrics{font-weight:700}.cima-directory-source{color:var(--muted)}.cima-person-portrait img{height:150px;max-width:180px;object-fit:contain;object-position:left center;background:none}.cima-person-portrait{margin:0 0 12px}.cima-person-portrait figcaption{font-size:10px}.cima-directory-card details p{line-height:1.5}
+
 :root{--ink:#143d2f;--muted:#637766;--accent:#ff2677;--line:#e1e8de;--sage:#eaf1e8;--paper:#fbfcf8}
 *{box-sizing:border-box}body{margin:0;font:16px/1.65 'Space Grotesk',-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--paper)}
 header{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:880px;margin:0 auto;padding:18px 20px;border-bottom:1px solid var(--line)}
@@ -534,7 +537,7 @@ ${staticOnly?'':APP_ASSETS}
 <main>
 ${body}
 </main>
-<footer>Cima Becco · Ogni cima, un nuovo percorso. <a href="${SITE}/catalogo/">Catalogo completo</a> · <a href="${SITE}/fonti-e-crediti/">Fonti e crediti</a>${c2cRoutes.some(r=>r.kind==='ski_tour')?' · <a href="'+SITE+'/sci-alpinismo/">Scialpinismo</a>':''}${c2cRoutes.some(r=>r.kind==='alpine_route')?' · <a href="'+SITE+'/vie-alpinistiche/">Vie alpinistiche</a>':''}${c2cRoutes.some(r=>r.kind==='itinerary')?' · <a href="'+SITE+'/itinerari/">Itinerari</a>':''} · <a href="${SITE}/#privacy">Privacy</a></footer>
+<footer>Cima Becco · Ogni cima, un nuovo percorso. <a href="${SITE}/catalogo/">Catalogo completo</a> · <a href="${SITE}/fonti-e-crediti/">Fonti e crediti</a> · <a href="${SITE}/alpinisti/">Alpinisti</a>${c2cRoutes.some(r=>r.kind==='ski_tour')?' · <a href="'+SITE+'/sci-alpinismo/">Scialpinismo</a>':''}${c2cRoutes.some(r=>r.kind==='alpine_route')?' · <a href="'+SITE+'/vie-alpinistiche/">Vie alpinistiche</a>':''}${c2cRoutes.some(r=>r.kind==='itinerary')?' · <a href="'+SITE+'/itinerari/">Itinerari</a>':''} · <a href="${SITE}/#privacy">Privacy</a></footer>
 </div>
 </body>
 </html>
@@ -2030,7 +2033,8 @@ writeFileSync(
 );
 
 // New typed dossiers do not displace any existing legacy path in the file-budget calculation.
-if(c2cRoutes.length)console.log('Verified C2C route dossiers:',renderC2cRoutePages({catalog:c2cRouteCatalog,dist:DIST,site:SITE,page,crumbs}));
+console.log('Verified C2C route dossiers:',renderC2cRoutePages({catalog:c2cRouteCatalog,dist:DIST,site:SITE,page,crumbs,legacy:routes}));
+console.log('Published legacy mountaineer directory:',renderMountaineerDirectory({people,site:SITE,page,crumbs}));
 if(editorialCatalogEnabled){
   // Read-only inventory of actual generated public dossiers, not a second dataset.
   // Includes noindex dossiers, but not navigation pages, aliases or raw unrendered records.
