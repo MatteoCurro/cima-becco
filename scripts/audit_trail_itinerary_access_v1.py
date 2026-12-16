@@ -93,6 +93,7 @@ def main():
         def relation(self,r):
             if r.id in records:self.relations[int(r.id)]=(dict(r.tags),[(str(m.type)[0],int(m.ref),str(m.role or "")) for m in r.members])
     h=Relations();h.apply_file(str(a.extract),locations=True,idx="flex_mem")
+    if not h.relations:raise ValueError("No requested relations in extract; cannot interpret audit")
     targets={};results=[];anchors=set()
     for i,rec in records.items():
         rel=h.relations.get(i);g,reason=topology(rel[1],h.ways,rel[0]) if rel else (None,"relation_missing")
@@ -126,7 +127,7 @@ def main():
         ok=all(p["features"] and p["nodeId"] not in access.blocked for p in proof)
         results.append({"slug":records[i]["slug"],"classification":"documented_access_candidate" if ok else "review","reason":"exact_osm_topology_and_access_nodes" if ok else "access_unproved_or_restricted","proof":proof})
     counts=collections.Counter(r["reason"] for r in results)
-    report={"schema":"cimabecco.trail-access-audit.v1","sourceSnapshot":"20261129","publicationAllowed":False,"passability":"not-verified","records":len(results),"candidates":sum(r["classification"]=="documented_access_candidate" for r in results),"reasons":dict(counts)}
+    report={"schema":"cimabecco.trail-access-audit.v1","sourceSnapshot":"20261129","publicationAllowed":False,"passability":"not-verified","records":len(results),"relationsFound":len(h.relations),"missingRelations":len(records)-len(h.relations),"candidates":sum(r["classification"]=="documented_access_candidate" for r in results),"reasons":dict(counts)}
     if len(results)!=len(records) or len({r["slug"] for r in results})!=len(records):raise ValueError("audit lost routes")
     (a.out/"report.json").write_text(json.dumps(report,indent=2)+"\n")
     (a.out/"decisions.json").write_text(json.dumps(sorted(results,key=lambda r:r["slug"]),ensure_ascii=False)+"\n")

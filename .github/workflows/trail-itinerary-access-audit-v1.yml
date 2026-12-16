@@ -40,7 +40,15 @@ jobs:
       - name: Extract exact route relations and referenced nodes/ways
         run: |
           set -euo pipefail
-          osmium getid -r -i build/trail-itinerary-access/relation-ids.txt build/italy.osm.pbf -o build/route-relations.osm.pbf
+          # Some catalog relations may be absent from this older national snapshot.
+          # getid exit 1 covers missing IDs as well as errors; validate the file and
+          # classify every missing relation/member as review instead of promoting it.
+          rc=0
+          osmium getid -v -r -i build/trail-itinerary-access/relation-ids.txt build/italy.osm.pbf -o build/route-relations.osm.pbf || rc=$?
+          test "$rc" -le 1
+          test -s build/route-relations.osm.pbf
+          osmium fileinfo -e --json build/route-relations.osm.pbf > build/trail-itinerary-access/extract-fileinfo.json
+          echo "$rc" > build/trail-itinerary-access/getid-exit-code.txt
       - name: Audit topology, published GPX endpoint alignment and mapped access
         run: |
           set -euo pipefail
