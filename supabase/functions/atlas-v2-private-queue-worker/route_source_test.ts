@@ -49,3 +49,11 @@ Deno.test('old pilot requires exact sealed evidence and accepts only strict hiki
  assertRouteSourceResponse(pilot,{...p,kind:'itinerary'});
  throws(()=>assertRouteSourceResponse({...pilot,payload:{...pilot.payload,activities:['hiking','via_ferrata']}},{...p,kind:'itinerary'}));
 });
+
+Deno.test('localized proof is ASCII, bounded, and source-scoped without private title text',()=>{
+ const localization={locale_index:2,language:'fr',prefix_sha256:sha,original_sha256:sha,localized_sha256:sha};
+ const h=routeSourceHeader({...p,title:'Titolo Č',localization});
+ const proof=JSON.parse(h);assertRouteSourceResponse(q,proof);
+ if(JSON.stringify(proof.localization)!==JSON.stringify(localization)||h.includes('Titolo')||!routeSourceQuery.includes('localized_route_release_proof(q.entity_id,s.content_sha256)'))throw Error('localized title not scoped');
+ for(const bad of [{...localization,locale_index:-1},{...localization,language:'it'},{...localization,original_sha256:'x'},{...localization,original_title:'private'}])throws(()=>routeSourceHeader({...p,localization:bad}));
+});

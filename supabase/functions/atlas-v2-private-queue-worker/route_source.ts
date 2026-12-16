@@ -31,7 +31,7 @@ export const routeSourceQuery = `with requested as materialized (
 )
 select q.request_id,q.entity_id,q.payload->>'name' as title,q.kind,q.atlas_id,s.content_sha256 as sha256,a.storage_key as key,
  a.metadata->>'stored_sha256' as stored_sha256,(a.metadata->>'bytes')::int as bytes,(a.metadata->>'stored_bytes')::int as stored_bytes,
- s.territorial_scope as scope,(c.geometry_summary->>'points')::int as points,(c.geometry_summary->>'parts')::int as parts
+ s.territorial_scope as scope,(c.geometry_summary->>'points')::int as points,(c.geometry_summary->>'parts')::int as parts, loc.proof as localization
  from effective q
  join cima_atlas_v2_private.entity_data d using(entity_id)
  join cima_atlas_v2_private.source_documents s on s.source_id=d.origin_source_id
@@ -40,17 +40,18 @@ select q.request_id,q.entity_id,q.payload->>'name' as title,q.kind,q.atlas_id,s.
  join cima_atlas_v2_private.assets a on a.asset_id=l.asset_id
  join storage.objects o on o.bucket_id='atlas-tracks-private' and o.name=a.storage_key
  join storage.buckets bk on bk.id=o.bucket_id and not bk.public
+ cross join lateral (select case when c.italian_title is null then cima_atlas_v2_private.localized_route_release_proof(q.entity_id,s.content_sha256) else null end as proof) loc
  where q.snapshot_valid and q.kind in ('ski_tour','alpine_route','itinerary')
  and q.atlas_id='c2c:route:'||s.external_id and d.origin='external' and s.provider='camptocamp' and s.document_kind='route'
  and s.territorial_scope in ('italy_geometry','italy_reference_point') and s.rights_status in ('review','permitted') and s.rights->>'id'='CC-BY-SA-3.0'
- and c.family=q.kind and c.italian_title=q.payload->>'name' and c.geometry_summary->>'gate'='line_candidate'
+ and c.family=q.kind and (c.italian_title=q.payload->>'name' or loc.proof is not null) and c.geometry_summary->>'gate'='line_candidate'
  and q.external_fields#>>'{/geometry,source_id}'=s.source_id::text and q.external_fields#>>'{/geometry,content_sha256}'=s.content_sha256
  and q.external_fields#>>'{/geometry,source_pointer}'='/geometry/geom_detail' and q.external_fields#>>'{/geometry,crs}'='EPSG:3857'
  and a.asset_kind='geometry' and a.sha256=s.content_sha256 and a.metadata->>'verified'='true' and a.metadata->>'geometry_gate'='line_candidate'
  and a.metadata->>'encoding'='gzip' and a.metadata->>'stored_sha256'=c.archive_metadata->>'stored_sha256'
  and a.metadata->>'point_count'=c.geometry_summary->>'points' and s.archive_locator='supabase://atlas-tracks-private/'||a.storage_key
  and (exists(select 1 from cima_atlas_v2_private.import_batch_items i join cima_atlas_v2_private.import_batches b using(import_batch_id)
- where i.canonical_entity_id=q.entity_id and i.content_sha256=s.content_sha256 and i.decision='create_draft' and b.state='sealed' and b.mapping_version=case when q.kind='itinerary' then 'route-itinerary-crosswalk-v1-20261215' else 'route-discipline-crosswalk-v1-20261215-'||q.kind end) or (q.kind='itinerary' and cima_atlas_v2_private.itinerary_pilot_release_proof(q.entity_id,s.content_sha256)))
+ where i.canonical_entity_id=q.entity_id and i.content_sha256=s.content_sha256 and i.decision='create_draft' and b.state='sealed' and b.mapping_version=case when q.kind='itinerary' then 'route-itinerary-crosswalk-v1-20261215' else 'route-discipline-crosswalk-v1-20261215-'||q.kind end) or (q.kind='itinerary' and cima_atlas_v2_private.itinerary_pilot_release_proof(q.entity_id,s.content_sha256)) or loc.proof is not null)
  and (q.kind<>'itinerary' or (c.normalized_facts->'activities'='["hiking"]'::jsonb and cima_atlas_v2_private.itinerary_track_ok(q.entity_id)))`;
 export async function resolveRouteSource(tx:any,requestId:string){
  const rows=await tx.unsafe(routeSourceQuery,[[requestId]]);

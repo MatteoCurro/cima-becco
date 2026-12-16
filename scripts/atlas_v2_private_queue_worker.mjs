@@ -94,7 +94,7 @@ if(mode==='main'){
    if(compressed.length!==p.stored_bytes||sourceDigest(compressed)!==p.stored_sha256)throw Error('Route compressed checksum mismatch');
    const raw=gunzipSync(compressed,{maxOutputLength:16*1024*1024});
    if(raw.length!==p.bytes||sourceDigest(raw)!==p.sha256)throw Error('Route source checksum mismatch');
-   const e={external_id:q.atlas_id.split(':').at(-1),kind:q.kind,content_sha256:p.sha256,title_sha256:sourceDigest(Buffer.from(q.payload.name)),scope:p.scope,points:p.points,parts:p.parts};
+   const e={external_id:q.atlas_id.split(':').at(-1),kind:q.kind,content_sha256:p.sha256,title_sha256:sourceDigest(Buffer.from(q.payload.name)),scope:p.scope,points:p.points,parts:p.parts,...(p.localization?{localization:p.localization,localized_title:q.payload.name}:{})};
    q.source_route_projection=JSON.parse(execFileSync('python3',['scripts/c2c_verified_route_projection.py','--project-stdin',JSON.stringify(e)],{input:raw,maxBuffer:40*1024*1024,stdio:['pipe','pipe','pipe']}));
   }
  }
