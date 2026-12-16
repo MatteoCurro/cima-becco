@@ -7,9 +7,13 @@ const rows=publicRouteRows(JSON.parse(fs.readFileSync(join('dist/data',routeData
 const expected=process.env.C2C_ITINERARY_SHADOW==='1'?551:398;assert.equal(rows.length,expected);assert.equal(rows.filter(r=>r.kind==='itinerary').length,expected-398);assert.equal(rows.filter(r=>r.kind==='ski_tour').length,351);
 const catalog=JSON.parse(fs.readFileSync('dist/data/atlas/editorial-catalog-v1.json','utf8'));
 const credits=JSON.parse(fs.readFileSync('dist/data/atlas/credits-v1.json','utf8'));
+const dossiers=JSON.parse(fs.readFileSync('dist/data/atlas/activity-dossiers-v1.json','utf8'));
+assert.equal(dossiers.schema,'cimabecco.activity-dossiers.v1');assert.equal(dossiers.rows.length,expected);assert.equal(new Set(dossiers.rows.map(r=>r.path)).size,expected);
+const byPath=new Map(dossiers.rows.map(r=>[r.path,r]));
 for(const r of rows){
  const path=routePublicPath(r.kind,r.id,r.name),html=fs.readFileSync(join('dist',path.slice(1),'index.html'),'utf8');
- assert(html.includes('noindex,follow')&&html.includes('Scarica GPX')&&html.includes(gpxPath(r))&&!html.includes('type="module"'));
+ assert(html.includes('noindex,follow')&&html.includes('Scarica GPX')&&html.includes(gpxPath(r))&&html.includes('type="module"'));
+ const detail=byPath.get(path);assert(detail);assert.equal(detail.id,r.id);assert.equal(detail.name,r.name);assert.equal(detail.gpxPath,'data/'+gpxPath(r));assert.equal(detail.distance,r.geometryFacts.distanceM);assert.equal(detail.gain,r.geometryFacts.elevationAvailable?r.geometryFacts.gainM:null);assert.equal(detail.loss,r.geometryFacts.elevationAvailable?r.geometryFacts.lossM:null);assert.deepEqual(detail.coordinate,r.segments[0][0].slice(0,2));assert(!('segments' in detail));
  assert.equal(fs.readFileSync(join('dist/data',gpxPath(r)),'utf8'),routeGpx(r));
  assert(catalog.rows.some(x=>x.path===path&&!x.archive&&x.identity?.kind===r.kind&&x.identity.id===r.id));
  assert(credits.textCredits.some(x=>x.sourceId===r.id&&x.entityUrl===path&&x.sourceUrl===r.source.historyUrl));

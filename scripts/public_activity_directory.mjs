@@ -80,6 +80,6 @@ export function mountaineerRows(people){
 export function renderMountaineerDirectory({people,site,page,crumbs,dist}){
  const rows=mountaineerRows(people);
  writeProjection(dist,'alpinisti',rows);
- page({path:'alpinisti/',title:'Alpinisti | Cima Becco',description:'Alpinisti, guide alpine, arrampicatori e scialpinisti già documentati nell’atlante.',noindex:true,jsonLd:{'@context':'https://schema.org','@type':'CollectionPage',name:'Alpinisti',url:site+'/alpinisti/'},body:crumbs([['Alpinisti']])+'<h1>Alpinisti</h1><ul>'+rows.map(p=>'<li id="wikidata-'+p.id.toLowerCase()+'">'+esc(p.name)+'</li>').join('')+'</ul>'});
+ page({path:'alpinisti/',title:'Alpinisti | Cima Becco',description:'Alpinisti, guide alpine, arrampicatori e scialpinisti già documentati nell’atlante.',noindex:true,jsonLd:{'@context':'https://schema.org','@type':'CollectionPage',name:'Alpinisti',url:site+'/alpinisti/'},body:crumbs([['Alpinisti']])+'<h1>Alpinisti</h1><ul>'+rows.map(p=>'<li id="wikidata-'+p.id.toLowerCase()+'"><a href="#wikidata-'+p.id.toLowerCase()+'">'+esc(p.name)+'</a></li>').join('')+'</ul>'});
  return rows.length;
 }

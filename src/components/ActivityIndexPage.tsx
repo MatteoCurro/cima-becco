@@ -5,7 +5,7 @@ import { RouteThumb } from './RouteThumb';
 import type { AlpinePlace } from '../lib/alpinePlaces';
 import type { Route } from '../types';
 import { ACTIVITY_DIRECTORIES, type ActivityDirectoryKind } from '../lib/exploreNavigation';
-import { activityThumbnail, directoryHref, fetchActivityIndex, isRouteEntry, loadActivityTrack, type ActivityIndexEntry, type RouteIndexEntry, type PersonIndexEntry } from '../lib/activityIndex';
+import { activityThumbnail, directoryHref, fetchActivityIndex, isRouteEntry, loadActivityTrack, type ActivityIndexEntry, type RouteIndexEntry } from '../lib/activityIndex';
 
 const NO_PLACES:AlpinePlace[]=[];
 const NO_TRACKS:Route[]=[];
@@ -25,17 +25,6 @@ function metricRows(row:RouteIndexEntry){
  if(row.difficulty)metrics.push({label:'Difficoltà di fonte',value:row.difficulty});
  return metrics;
 }
-function PersonEvidence({person}:{person:PersonIndexEntry}){
- return <div className="cbv1-trek__stage-picker">
-  {person.bio&&<><h3>Biografia documentata</h3><p>{person.bio.text}</p>
-   <p>{person.bio.originalLanguage?'Lingua originale: '+person.bio.originalLanguage+' · ':''}{person.bio.author} · {person.bio.licence} · <a href={person.bio.sourceUrl}>Fonte</a></p></>}
-  {person.portrait&&<p>Foto: {person.portrait.author} · <a href={person.portrait.licenceUrl}>{person.portrait.licence}</a> · <a href={person.portrait.sourceUrl}>Fonte</a></p>}
-  {person.places.length>0&&<p>Luoghi documentati: {person.places.join(', ')}</p>}
-  {person.wikidataUrl&&<p><a href={person.wikidataUrl}>Identità Wikidata</a></p>}
-  {person.wikipediaUrl&&<p><a href={person.wikipediaUrl}>Biografia di fonte</a></p>}
-  {!person.bio&&<p>Testo biografico non ancora validato.</p>}
- </div>;
-}
 /** Only the data adapter is new: the shell, filters, rows, map, thumbnails,
  * navigation and pagination remain the existing CimaBecco V1 components. */
 export function ActivityIndexPage({kind}:{kind:ActivityDirectoryKind}){
@@ -47,7 +36,7 @@ export function ActivityIndexPage({kind}:{kind:ActivityDirectoryKind}){
  const [source,setSource]=useState('');
  const [sort,setSort]=useState<Sort>('name');
  const [limit,setLimit]=useState(24);
- const [selectedId,setSelectedId]=useState<string|null>(()=>people?window.location.hash.match(/^#wikidata-(q[1-9]\d*)$/i)?.[1]?.toUpperCase()??null:null);
+ const [selectedId,setSelectedId]=useState<string|null>(null);
  const [hovered,setHovered]=useState<string|null>(null);
  const [tracks,setTracks]=useState<Route[]>(NO_TRACKS);
  const [trackOwner,setTrackOwner]=useState<string|null>(null);
@@ -56,10 +45,10 @@ export function ActivityIndexPage({kind}:{kind:ActivityDirectoryKind}){
   const controller=new AbortController();
   setStatus('loading');
   void fetchActivityIndex(kind,controller.signal).then(result=>{
-   if(!controller.signal.aborted){setAll(result);setStatus('ready');if(people){const id=window.location.hash.match(/^#wikidata-(q[1-9]\d*)$/i)?.[1]?.toUpperCase();const found=result.findIndex(x=>x.id===id);if(found>=24)setLimit(found+1);}}
+   if(!controller.signal.aborted){setAll(result);setStatus('ready');}
   }).catch(()=>{if(!controller.signal.aborted)setStatus('error');});
   return ()=>controller.abort();
- },[kind,people]);
+ },[kind]);
  const selected=all.find(x=>x.id===selectedId);
  const selectedRoute=selected&&isRouteEntry(selected)?selected:null;
  useEffect(()=>{
@@ -86,7 +75,6 @@ export function ActivityIndexPage({kind}:{kind:ActivityDirectoryKind}){
  },[all,query,source,sort]);
  const pins=useMemo<NaturalMapPoint[]>(()=>filtered.filter(isRouteEntry).map(row=>({slug:row.id,name:row.name,lng:row.coordinate[0],lat:row.coordinate[1],subtype:'route',gradeReported:row.difficulty})),[filtered]);
  function resetFilters(fn:()=>void){fn();setLimit(24);setSelectedId(null);setHovered(null);}
- const selectedPerson=selected&&!isRouteEntry(selected)?selected:null;
  const effectiveTrackStatus=selectedRoute&&trackOwner!==selectedRoute.id?'loading':trackStatus;
  const activeTrack=effectiveTrackStatus==='ready'?tracks:NO_TRACKS;
  const mapPins=selectedRoute&&activeTrack.length?[]:pins;
@@ -99,9 +87,9 @@ export function ActivityIndexPage({kind}:{kind:ActivityDirectoryKind}){
   floatingNavigation={<V1FloatingNavigation/>} railLabel={'Indice e filtri: '+title} stageLabel={people?'Repertorio biografico':'Mappa topografica dei percorsi documentati'}
   railFooter={<p className="cbv1-rail__source">Fonti documentate · <a href={import.meta.env.BASE_URL+'fonti-e-crediti/'}>Fonti e crediti</a></p>}
   stage={people?<div className="cbv1-cai__stage">
-   <span className="cbv1-cai__stage-eyebrow">ATLANTE / PERSONE</span><strong>{selectedPerson?.name??'ALPINISTI.'}</strong>
-   <p>{selectedPerson?selectedPerson.roles.join(' · '):all.length.toLocaleString('it-IT')+' identità con ruoli documentati.'}</p>
-   <small>{selectedPerson?'Le informazioni e i riferimenti di fonte sono nella scheda selezionata.':'Seleziona una persona per consultarne i dati. Nessuna posizione geografica è attribuita senza prova.'}</small>
+   <span className="cbv1-cai__stage-eyebrow">ATLANTE / PERSONE</span><strong>ALPINISTI.</strong>
+   <p>{all.length.toLocaleString('it-IT')+' identità con ruoli documentati.'}</p>
+   <small>Seleziona una persona per consultarne i dati.</small>
   </div>:<div className="cbv1-explore__map">
    <AlpineAtlasMap places={NO_PLACES} kind="borgo" naturalPoints={mapPins} routes={activeTrack} height="100%"
     presentation="index" initialBasemap="topo" pitch={0} highlightedNaturalSlug={hovered} onNaturalHover={setHovered}
@@ -129,12 +117,10 @@ export function ActivityIndexPage({kind}:{kind:ActivityDirectoryKind}){
      </div>;
     }
     return <div id={'wikidata-'+row.id.toLowerCase()}>
-     <IndexResultRow title={row.name} eyebrow={row.roles.join(' · ').toLocaleUpperCase('it-IT')} summary={row.description}
+     <IndexResultRow href={directoryHref('/alpinisti/#wikidata-'+row.id.toLowerCase())} title={row.name} eyebrow={row.roles.join(' · ').toLocaleUpperCase('it-IT')} summary={row.description}
       facts={row.places.length?'Luoghi documentati: '+row.places.join(', '):undefined}
       media={row.portrait?<img src={row.portrait.url} alt={row.name} loading="lazy" decoding="async"/>:undefined}
-      mediaCaption={row.portrait?[row.portrait.author,row.portrait.licence].join(' · '):undefined}
-      onActivate={()=>setSelectedId(selectedId===row.id?null:row.id)} actionLabel={'Informazioni su '+row.name} highlighted={selectedId===row.id}/>
-     {selectedId===row.id&&<PersonEvidence person={row}/>}
+      highlighted={false}/>
     </div>;
    }}/>
   {filtered.length>limit&&<button className="cbv1-index__more" type="button" onClick={()=>setLimit(n=>n+24)}>Mostra altri risultati ({filtered.length-limit} rimanenti)</button>}

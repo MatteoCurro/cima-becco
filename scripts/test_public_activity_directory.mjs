@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import {mkdtempSync,mkdirSync,writeFileSync,rmSync,readFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {tmpdir} from 'node:os';
+import {renderC2cRoutePages,routeGpx} from './c2c_route_pages.mjs';
+import {routeSlug} from '../supabase/functions/atlas-v2-private-queue-worker/route_catalog.mjs';
 import {activityRows,selectPublicMountaineers,renderRouteDirectory,renderMountaineerDirectory} from './public_activity_directory.mjs';
 test('only rendered canonical dossiers and documented complete legacy excursions enter the shared index projection',()=>{
  const dist=mkdtempSync(join(tmpdir(),'cb-directory-'));
@@ -37,5 +39,30 @@ test('mountaineer projection keeps documented people and opens the same SPA, not
  assert.equal(pages[0].path,'alpinisti/');assert.notEqual(pages[0].staticOnly,true);assert.match(pages[0].body,/wikidata-q1/);
  const p=JSON.parse(readFileSync(join(dist,'data/atlas/activity-alpinisti-v1.json'),'utf8')).rows[0];
  assert.equal(p.id,'Q1');assert.equal(p.bio.author,'Autore');assert.equal(p.private_note,undefined);
+ }finally{rmSync(dist,{recursive:true,force:true});}
+});
+
+test('single dossier projection uses the same canonical URLs, facts and GPX, even if the directory deduplicates geometry',()=>{
+ const dist=mkdtempSync(join(tmpdir(),'cb-dossiers-'));
+ try{
+ const shape=Array.from({length:8},(_,i)=>[11+i*.001,46+i*.001,null]);
+ const row=id=>{
+  const atlasId='c2c:route:'+id,name='Percorso '+id,kind='itinerary';
+  return {id:atlasId,name,kind,slug:routeSlug(kind,atlasId,name),activities:['hiking'],segments:[shape],geometryFacts:{pointCount:8,segmentCount:1,elevationAvailable:false,distanceM:1200,gainM:null,lossM:null,maxGapM:0,maxStepM:150},
+   source:{provider:'camptocamp',url:'https://www.camptocamp.org/routes/'+id+'/it',historyUrl:'https://www.camptocamp.org/routes/history/'+id+'/it',license:'CC-BY-SA-3.0',licenseUrl:'https://creativecommons.org/licenses/by-sa/3.0/',sourceSha256:'a'.repeat(64),geometryPointer:'/geometry/geom_detail'},
+   reported:{elevation_max:1800,hiking_rating:'T2'},quality:{gate:'G1',seoIndexable:false,trackSourceVerified:true}};
+ };
+ const rows=[row(1),row(2)],pages=[];
+ renderC2cRoutePages({catalog:{schema:'cimabecco.c2c-verified-routes.v1',rows},dist,site:'https://example.test',crumbs:()=>'',page:p=>{pages.push(p);const dir=join(dist,p.path);mkdirSync(dir,{recursive:true});writeFileSync(join(dir,'index.html'),p.body);}});
+ const dossiers=JSON.parse(readFileSync(join(dist,'data/atlas/activity-dossiers-v1.json'),'utf8'));
+ const index=JSON.parse(readFileSync(join(dist,'data/atlas/activity-itinerari-v1.json'),'utf8'));
+ assert.equal(dossiers.rows.length,2);assert.equal(index.rows.length,1);
+ for(const [i,p] of dossiers.rows.entries()){
+  assert.equal(p.path,'/itinerari/'+rows[i].slug+'/');
+  const page=pages.find(x=>'/'+x.path===p.path);assert.equal(page.noindex,true);assert.notEqual(page.staticOnly,true);assert.equal(page.atlas.id,rows[i].id);
+  assert.equal(p.loss,null);assert.equal(p.gain,null);assert.deepEqual(p.technical,[{label:'Scala escursionistica',value:'T2'}]);
+  assert(!('segments' in p));assert(!('sourceSha256' in p));assert.equal(readFileSync(join(dist,p.gpxPath),'utf8'),routeGpx(rows[i]));
+  assert.match(page.body,/Scarica GPX originale convertito/);
+ }
  }finally{rmSync(dist,{recursive:true,force:true});}
 });

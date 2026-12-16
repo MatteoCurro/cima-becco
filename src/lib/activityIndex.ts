@@ -67,14 +67,17 @@ export function parseActivityGpx(entry:RouteIndexEntry,xml:string):Route[]{
  if(!segments.length||segments.length>22)return []; // shared map supports 22 parts; fail rather than truncate.
  const result:Route[]=[];
  for(const [i,segment] of segments.entries()){
-  const points:RoutePoint[]=[];
+  const points:RoutePoint[]=[];let elevationAvailable=true;
   for(const n of Array.from(segment.getElementsByTagNameNS('*','trkpt'))){
-   const lon=n.getAttribute('lon'),lat=n.getAttribute('lat');if(lon===null||lat===null)return [];
+   const lon=n.getAttribute('lon'),lat=n.getAttribute('lat');if(!lon?.trim()||!lat?.trim())return [];
    const p:[number,number]=[Number(lon),Number(lat)];if(!safePoint(p))return [];
-   points.push([p[0],p[1],0]);
+   const raw=n.getElementsByTagNameNS('*','ele')[0]?.textContent?.trim();
+   const altitude=raw?Number(raw):NaN;
+   if(!Number.isFinite(altitude))elevationAvailable=false;
+   points.push([p[0],p[1],Number.isFinite(altitude)?altitude:0]);
   }
   if(points.length<2)return [];
-  result.push(previewRoute(entry,points,'-part-'+i));
+  result.push({...previewRoute(entry,points,'-part-'+i),elevationAvailable});
  }
  return result;
 }
@@ -95,4 +98,35 @@ export async function loadActivityTrack(entry:RouteIndexEntry,signal:AbortSignal
  const response=await fetch(import.meta.env.BASE_URL+entry.gpxPath,{signal});
  if(!response.ok)return [];
  return parseActivityGpx(entry,await response.text());
+}
+
+export type RouteDossier = RouteIndexEntry & {loss:number|null;technical:{label:string;value:string}[];sourceFacts:{label:string;value:string}[];titleAdaptation:boolean};
+export function activityDossierTarget(pathname:string,hash:string,base:string):{kind:ActivityDirectoryKind;path:string;personId?:string}|null{
+ if(!pathname.startsWith(base))return null;
+ const parts=pathname.slice(base.length).replace(/\/+$/,'').split('/');
+ if(parts.length===1&&parts[0]==='alpinisti'){
+  const id=hash.match(/^#wikidata-(q[1-9]\d*)$/i)?.[1]?.toUpperCase();
+  return id?{kind:'alpinisti',path:'/alpinisti/',personId:id}:null;
+ }
+ if(parts.length!==2||!slug.test(parts[1]))return null;
+ const kind=parts[0];
+ return kind==='itinerari'||kind==='sci-alpinismo'||kind==='vie-alpinistiche'?{kind,path:'/'+parts.join('/')+'/'}:null;
+}
+const isFactList=(v:unknown):v is {label:string;value:string}[]=>Array.isArray(v)&&v.every(x=>x&&typeof x.label==='string'&&typeof x.value==='string');
+const nonnegative=(v:unknown):v is number=>typeof v==='number'&&Number.isFinite(v)&&v>=0;
+export function readRouteDossier(value:unknown,kind:ActivityDirectoryKind,path:string):RouteDossier|null{
+ if(kind==='alpinisti'||!value||typeof value!=='object')return null;
+ const d=value as {schema?:string;rows?:unknown[]};
+ if(d.schema!=='cimabecco.activity-dossiers.v1'||!Array.isArray(d.rows))return null;
+ const matches=d.rows.filter(x=>x&&typeof x==='object'&&(x as {path?:string}).path===path);
+ if(matches.length!==1)return null;
+ const r=matches[0] as Record<string,unknown>;
+ const row=readActivityProjection({schema:'cimabecco.activity-index.v1',kind,rows:[r]},kind)[0];
+ if(!row||!isRouteEntry(row)||!nonnegative(r.distance)||!isFactList(r.technical)||!isFactList(r.sourceFacts)||!(r.gain===null||nonnegative(r.gain))||!(r.loss===null||nonnegative(r.loss))||typeof r.titleAdaptation!=='boolean')return null;
+ return {...row,loss:r.loss,technical:r.technical,sourceFacts:r.sourceFacts,titleAdaptation:r.titleAdaptation};
+}
+export async function fetchRouteDossier(kind:ActivityDirectoryKind,path:string,signal:AbortSignal){
+ const response=await fetch(import.meta.env.BASE_URL+'data/atlas/activity-dossiers-v1.json',{signal});
+ if(!response.ok)throw new Error('Dossier non disponibile');
+ return readRouteDossier(await response.json(),kind,path);
 }
