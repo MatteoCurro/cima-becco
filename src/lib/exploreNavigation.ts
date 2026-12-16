@@ -1,7 +1,8 @@
 import { homeHref } from './navigation';
 
 /** Sorgente unica delle categorie: menu, tab, URL e future estensioni. */
-export type ExploreKind = 'routes'|'ferrate'|'peaks'|'passi'|'laghi'|'rifugi'|'bivacchi'|'paesi'|'trekking'|'falesie'|'palestre'|'sezioni-cai';
+export type ActivityDirectoryKind = 'itinerari'|'sci-alpinismo'|'vie-alpinistiche'|'alpinisti';
+export type ExploreKind = ActivityDirectoryKind|'routes'|'ferrate'|'peaks'|'passi'|'laghi'|'rifugi'|'bivacchi'|'paesi'|'trekking'|'falesie'|'palestre'|'sezioni-cai';
 export const EXPLORE_CATEGORIES: ReadonlyArray<{
   id:ExploreKind;label:string;menuLabel:string;hash:string;enabled:boolean;group:'Percorsi'|'Luoghi'|'Arrampicata'|'Organizzazioni';
 }> = [
@@ -18,7 +19,7 @@ export const EXPLORE_CATEGORIES: ReadonlyArray<{
   {id:'palestre',label:'Palestre',menuLabel:'Palestre di arrampicata',hash:'palestre',enabled:true,group:'Arrampicata'},
   {id:'sezioni-cai',label:'Sezioni CAI',menuLabel:'Sezioni CAI · corsi e notizie',hash:'sezioni-cai',enabled:true,group:'Organizzazioni'},
 ];
-// Canonical static directories share the same navigation as the map.
+// Canonical activity indices use the shared index shell and navigation.
 export const ACTIVITY_DIRECTORIES = [
  {id:'itinerari',label:'Itinerari',menuLabel:'Itinerari escursionistici',path:'itinerari/',group:'Percorsi'},
  {id:'sci-alpinismo',label:'Scialpinismo',menuLabel:'Scialpinismo',path:'sci-alpinismo/',group:'Percorsi'},
@@ -26,6 +27,7 @@ export const ACTIVITY_DIRECTORIES = [
  {id:'alpinisti',label:'Alpinisti',menuLabel:'Alpinisti e storia',path:'alpinisti/',group:'Luoghi'}
 ] as const;
 export const activityDirectoryHref=(path:string)=>homeHref()+path;
+export const isActivityDirectoryKind=(value:string):value is ActivityDirectoryKind=>ACTIVITY_DIRECTORIES.some(category=>category.id===value);
 export const exploreGroups = (['Percorsi','Luoghi','Arrampicata','Organizzazioni'] as const).map(title=>({
   title,items:[...ACTIVITY_DIRECTORIES.filter(category=>category.group===title).map(category=>({label:category.menuLabel,href:activityDirectoryHref(category.path)})),...EXPLORE_CATEGORIES.filter(category=>category.group===title).map(category=>({
     label:category.menuLabel,href:category.enabled?homeHref(category.hash):null,

@@ -41,7 +41,7 @@ export function renderC2cRoutePages({catalog,dist,site,page,crumbs,legacy=[]}){
  }
  for(const kind of Object.keys(routeSections)){
   const {rows:directoryRows,held}=activityRows(kind,rows,legacy,dist);
-  renderRouteDirectory({kind,rows:directoryRows,site,page,crumbs});
+  renderRouteDirectory({kind,rows:directoryRows,site,page,crumbs,dist});
   console.log('Activity directory',kind,directoryRows.length,'semantic review',held);
  }
  return rows.length;

@@ -16,7 +16,7 @@ export function ExploreNavigation({active,children,onModeChange}:{
   };
   return <nav className="cb-browse-bar" aria-label="Esplora e filtra le risorse">
     <div className="cb-browse-tabs" role="tablist" aria-label="Tipo di risorsa">
-      {ACTIVITY_DIRECTORIES.map(category=><a key={category.id} role="tab" aria-selected={false} href={activityDirectoryHref(category.path)}>{category.label}</a>)}
+      {ACTIVITY_DIRECTORIES.map(category=><a key={category.id} role="tab" className={active===category.id?'is-active':''} aria-selected={active===category.id} href={activityDirectoryHref(category.path)}>{category.label}</a>)}
       {EXPLORE_CATEGORIES.map(category=>category.enabled?
         <a key={category.id} className={active===category.id?'is-active':''}
           role="tab" aria-selected={active===category.id} href={homeHref(category.hash)}
