@@ -2,6 +2,7 @@ import {createHash} from 'node:crypto';
 import {mkdirSync,writeFileSync,readFileSync,existsSync} from 'node:fs';
 import {join} from 'node:path';
 import {editorialShard} from '../src/lib/atlasEditorialShard.mjs';
+import {resolveVerifiedRouteAssociations,appendAssociationSections} from './atlas_v2_c2c_associations.mjs';
 const types=new Set(['related_to','access_via','located_in','serves','part_of','born_in','ascension_of','participant_in','ascension_via','first_ascended_by','opened_by']);
 const sha=b=>createHash('sha256').update(b).digest('hex');
 const validPath=p=>typeof p==='string'&&/^\/[A-Za-z0-9_-]+(?:\/[A-Za-z0-9_-]+)+\/$/.test(p);
@@ -66,6 +67,28 @@ export function projectEditorialSupplements(plan,records,media,output){
   item(from).relations.push({type:r.type,direction:'out',name:to.name,path:to.path});
   item(to).relations.push({type:r.type,direction:'in',name:from.name,path:from.path});
  }
+ // Imported source associations are not editorial notes; use the same public
+ // relation projection and canonical paths. Explicit editorial removals win.
+ const associationSnapshot=JSON.parse(readFileSync(new URL('./c2c_verified_route_associations_v1.json',import.meta.url),'utf8'));
+ const sourceAssociations=resolveVerifiedRouteAssociations(associationSnapshot,catalog,output);
+ const sourceByPath=new Map();let sourcePublished=0;
+ const removed=new Set();
+ for(const r of edges.values())if(!r.active&&r.type==='related_to'){
+  const from=get(r.from),to=get(r.to);if(from&&to){removed.add(from.path+'|'+to.path);removed.add(to.path+'|'+from.path);}
+ }
+ function sourceLink(row,relation){
+  const dest=item(row);
+  // Prefer the precise imported relation label over a generic duplicate.
+  dest.relations=dest.relations.filter(r=>!(r.path===relation.path&&r.type==='related_to'));
+  dest.relations.push(relation);
+  if(!sourceByPath.has(row.path))sourceByPath.set(row.path,[]);
+  sourceByPath.get(row.path).push(relation);
+ }
+ for(const {from,to,outward,inward} of sourceAssociations.pairs){
+  if(removed.has(from.path+'|'+to.path))continue;
+  sourceLink(from,outward);sourceLink(to,inward);sourcePublished++;
+ }
+ appendAssociationSections(output,sourceByPath);
  const shards=new Map();
  for(const [path,data] of items){
   const shard=editorialShard(path);if(!shards.has(shard))shards.set(shard,{});
@@ -76,5 +99,5 @@ export function projectEditorialSupplements(plan,records,media,output){
   writeFileSync(join(root,key+'.json'),JSON.stringify({schema:'cimabecco.editorial-public.v2',rows})+'\n');
  }
  for(const [file,bytes] of used){const root=join(output,'media/atlas-editorial');mkdirSync(root,{recursive:true});writeFileSync(join(root,file),bytes);}
- return {dossiers:items.size,shards:shards.size,photos:used.size,relations:[...edges.values()].filter(r=>r.active&&r.type!=='part_of').length};
+ return {dossiers:items.size,shards:shards.size,photos:used.size,relations:[...edges.values()].filter(r=>r.active&&r.type!=='part_of').length,sourceAssociations:sourcePublished,sourceAssociationsNotRendered:sourceAssociations.missing};
 }

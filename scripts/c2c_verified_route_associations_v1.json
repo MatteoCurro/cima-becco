@@ -1,0 +1,2847 @@
+{
+  "schema": "cimabecco.c2c-verified-associations.v1",
+  "edges": [
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:1005684",
+      "target_kind": "refuge",
+      "target_id": "cai:921202204",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:1021909",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:114727",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:1033689",
+      "target_kind": "refuge",
+      "target_id": "cai:922200107",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:1033691",
+      "target_kind": "refuge",
+      "target_id": "cai:922200107",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:1039272",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:119586",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:1041512",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:300412",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:1052354",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:375667",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:1068240",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:1068152",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:1077053",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:39270",
+      "type": "destination_summit"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:1085297",
+      "target_kind": "refuge",
+      "target_id": "cai:921603001",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "alpine_route",
+      "route_id": "c2c:route:108623",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:108617",
+      "type": "destination_summit"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:1095809",
+      "target_kind": "refuge",
+      "target_id": "cai:921600105",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:1095809",
+      "target_kind": "refuge",
+      "target_id": "cai:921603001",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:1103833",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:485691",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:1109414",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:41368",
+      "type": "destination_summit"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:1121834",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:116846",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:1121834",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:249994",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:1129023",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:118954",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:113045",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:40771",
+      "type": "destination_summit"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:1136067",
+      "target_kind": "refuge",
+      "target_id": "cai:921205901",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "alpine_route",
+      "route_id": "c2c:route:1138228",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:44061",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:1142339",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:1137790",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "alpine_route",
+      "route_id": "c2c:route:1160504",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:38181",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:1168639",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:1168636",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:1170457",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:42637",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:117627",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:712035",
+      "type": "destination_summit"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:1180522",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:491224",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:1183155",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:728976",
+      "type": "destination_summit"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:1184856",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:185367",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:1185399",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:41966",
+      "type": "destination_summit"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:1190171",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:284551",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:120557",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:120554",
+      "type": "destination_summit"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:1205799",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:255735",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:1205799",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:376863",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:120667",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:120665",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:1213577",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:792113",
+      "type": "destination_summit"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:1218455",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:1218453",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:1218455",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:1218454",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:121937",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:121931",
+      "type": "destination_summit"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:1225010",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:238829",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:1229881",
+      "target_kind": "refuge",
+      "target_id": "cai:921602803",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:1238714",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:341470",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:1238714",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:425091",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:1238714",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:43611",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:1238714",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:631308",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:1238714",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:979165",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:1253889",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:1253884",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:1257502",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:498149",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:1259004",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:1258995",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:1260261",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:1260132",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:126378",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:38437",
+      "type": "destination_summit"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:1266307",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:39270",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:1271622",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:1271395",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:1274449",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:122166",
+      "type": "destination_summit"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:1277881",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:1277880",
+      "type": "destination_summit"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:1278990",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:40045",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "alpine_route",
+      "route_id": "c2c:route:128564",
+      "target_kind": "refuge",
+      "target_id": "cai:921202204",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "alpine_route",
+      "route_id": "c2c:route:128703",
+      "target_kind": "refuge",
+      "target_id": "cai:921200203",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "alpine_route",
+      "route_id": "c2c:route:128703",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:39659",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "alpine_route",
+      "route_id": "c2c:route:128703",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:40238",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:1292657",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:37489",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:1292964",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:376863",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:1309468",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:485691",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:1320787",
+      "target_kind": "refuge",
+      "target_id": "cai:921201104",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:1322479",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:1322476",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "alpine_route",
+      "route_id": "c2c:route:1329240",
+      "target_kind": "refuge",
+      "target_id": "cai:921203101",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:1330591",
+      "target_kind": "refuge",
+      "target_id": "cai:921600305",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:1333405",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:206668",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "alpine_route",
+      "route_id": "c2c:route:1342739",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:1342737",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:1347510",
+      "target_kind": "refuge",
+      "target_id": "cai:921600506",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:1347510",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:1347498",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:135883",
+      "target_kind": "refuge",
+      "target_id": "cai:921601401",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:1359500",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:1359352",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:1359500",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:200009",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:1381212",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:1381104",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:1381212",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:1381114",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:1381212",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:1381129",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:1386808",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:600151",
+      "type": "destination_summit"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:139529",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:41966",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:1400913",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:326718",
+      "type": "destination_summit"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:1416365",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:40604",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "alpine_route",
+      "route_id": "c2c:route:1432947",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:145610",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "alpine_route",
+      "route_id": "c2c:route:1432947",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:1590297",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:1437177",
+      "target_kind": "refuge",
+      "target_id": "cai:921601401",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:1441903",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:39640",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:1443246",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:1443131",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:144363",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:144362",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:145611",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:145610",
+      "type": "destination_summit"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:1470425",
+      "target_kind": "refuge",
+      "target_id": "cai:921400105",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:1470649",
+      "target_kind": "refuge",
+      "target_id": "cai:921000103",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:1470649",
+      "target_kind": "refuge",
+      "target_id": "cai:921200602",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:1472611",
+      "target_kind": "refuge",
+      "target_id": "cai:921200602",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:1472611",
+      "target_kind": "refuge",
+      "target_id": "cai:921200607",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:1478751",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:529601",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:1482685",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:1482672",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:148632",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:41174",
+      "type": "destination_summit"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:1489276",
+      "target_kind": "refuge",
+      "target_id": "cai:921606001",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:1489276",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:40870",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:1489276",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:40888",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:149690",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:149689",
+      "type": "destination_summit"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:150221",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:150211",
+      "type": "destination_summit"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:1515464",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:825179",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:1517869",
+      "target_kind": "refuge",
+      "target_id": "cai:921400106",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:1519294",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:314985",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:1531874",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:1531869",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:153692",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:153688",
+      "type": "destination_summit"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:1549567",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:39891",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:1549567",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:724861",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:1552328",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:702470",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:1552328",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:702471",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:155957",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:40888",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:1559976",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:375436",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "alpine_route",
+      "route_id": "c2c:route:1561386",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:1561387",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "alpine_route",
+      "route_id": "c2c:route:1563688",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:1278566",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:1563886",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:1137790",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:1564502",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:1564524",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "alpine_route",
+      "route_id": "c2c:route:1565596",
+      "target_kind": "refuge",
+      "target_id": "cai:921600506",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "alpine_route",
+      "route_id": "c2c:route:1565596",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:39648",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "alpine_route",
+      "route_id": "c2c:route:1578780",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:1370532",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:158998",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:158987",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:1597398",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:1597386",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:1610280",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:728976",
+      "type": "destination_summit"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:162129",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:41719",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:1637991",
+      "target_kind": "refuge",
+      "target_id": "cai:921200607",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:1639583",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:121650",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:165166",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:165160",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:1664682",
+      "target_kind": "refuge",
+      "target_id": "cai:922200108",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "alpine_route",
+      "route_id": "c2c:route:1672955",
+      "target_kind": "refuge",
+      "target_id": "cai:921200501",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:1673250",
+      "target_kind": "refuge",
+      "target_id": "cai:922200308",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:1673250",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:38695",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:167728",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:40999",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:1679156",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:1677787",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:1681084",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:1677858",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "alpine_route",
+      "route_id": "c2c:route:1688433",
+      "target_kind": "refuge",
+      "target_id": "cai:921400106",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "alpine_route",
+      "route_id": "c2c:route:1690615",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:39990",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:1694703",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:114863",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:1737063",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:236474",
+      "type": "destination_summit"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:1748308",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:41966",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:1749438",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:1749436",
+      "type": "destination_summit"
+    },
+    {
+      "route_kind": "alpine_route",
+      "route_id": "c2c:route:176488",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:37468",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:1783251",
+      "target_kind": "refuge",
+      "target_id": "cai:921203101",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "alpine_route",
+      "route_id": "c2c:route:178453",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:178452",
+      "type": "destination_summit"
+    },
+    {
+      "route_kind": "alpine_route",
+      "route_id": "c2c:route:1785117",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:1018929",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "alpine_route",
+      "route_id": "c2c:route:1785117",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:1378971",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:1790785",
+      "target_kind": "refuge",
+      "target_id": "cai:922200103",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:1795141",
+      "target_kind": "refuge",
+      "target_id": "cai:921600506",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:1801748",
+      "target_kind": "refuge",
+      "target_id": "cai:922200108",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "alpine_route",
+      "route_id": "c2c:route:1806412",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:43133",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:1814182",
+      "target_kind": "refuge",
+      "target_id": "cai:922200304",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "alpine_route",
+      "route_id": "c2c:route:1816020",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:182552",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:1820148",
+      "target_kind": "refuge",
+      "target_id": "cai:922200103",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:1823051",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:1823052",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:1823051",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:1823053",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "alpine_route",
+      "route_id": "c2c:route:185677",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:40448",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:1862681",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:975391",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "alpine_route",
+      "route_id": "c2c:route:186443",
+      "target_kind": "refuge",
+      "target_id": "cai:921200102",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:1870700",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:615839",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:1871637",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:39441",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:1872882",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:1872880",
+      "type": "destination_summit"
+    },
+    {
+      "route_kind": "alpine_route",
+      "route_id": "c2c:route:1873184",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:1873209",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:1893107",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:1892859",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "alpine_route",
+      "route_id": "c2c:route:190851",
+      "target_kind": "refuge",
+      "target_id": "cai:921601506",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "alpine_route",
+      "route_id": "c2c:route:1921799",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:41597",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "alpine_route",
+      "route_id": "c2c:route:1923091",
+      "target_kind": "refuge",
+      "target_id": "cai:921200203",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "alpine_route",
+      "route_id": "c2c:route:1923091",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:39659",
+      "type": "destination_summit"
+    },
+    {
+      "route_kind": "alpine_route",
+      "route_id": "c2c:route:1925760",
+      "target_kind": "refuge",
+      "target_id": "cai:921200102",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:193944",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:193942",
+      "type": "destination_summit"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:1950439",
+      "target_kind": "refuge",
+      "target_id": "cai:921601402",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:1950439",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:122324",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "alpine_route",
+      "route_id": "c2c:route:195319",
+      "target_kind": "refuge",
+      "target_id": "cai:921601901",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "alpine_route",
+      "route_id": "c2c:route:195319",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:38323",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "alpine_route",
+      "route_id": "c2c:route:1956798",
+      "target_kind": "refuge",
+      "target_id": "osm:way:74495667",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "alpine_route",
+      "route_id": "c2c:route:1956798",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:138557",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:195867",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:195865",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:195867",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:391601",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "alpine_route",
+      "route_id": "c2c:route:1959753",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:1352529",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:1967037",
+      "target_kind": "refuge",
+      "target_id": "cai:921601505",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:196803",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:196800",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:201517",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:122740",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:204678",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:204670",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:206596",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:120105",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:207304",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:207303",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:207306",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:207305",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:207421",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:38243",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:207524",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:207427",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:214120",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:39648",
+      "type": "destination_summit"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:216608",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:43557",
+      "type": "destination_summit"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:222887",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:37276",
+      "type": "destination_summit"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:231644",
+      "target_kind": "refuge",
+      "target_id": "cai:921601506",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "alpine_route",
+      "route_id": "c2c:route:232937",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:232935",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "alpine_route",
+      "route_id": "c2c:route:235302",
+      "target_kind": "refuge",
+      "target_id": "cai:921200125",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:251193",
+      "target_kind": "refuge",
+      "target_id": "cai:921601402",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:252793",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:110677",
+      "type": "destination_summit"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:257006",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:43542",
+      "type": "destination_summit"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:265768",
+      "target_kind": "refuge",
+      "target_id": "cai:921200303",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:268536",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:38864",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:268536",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:39375",
+      "type": "destination_summit"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:271987",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:271986",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:273083",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:44815",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:278006",
+      "target_kind": "refuge",
+      "target_id": "cai:921600510",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:278006",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:37686",
+      "type": "destination_summit"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:305255",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:252568",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:307402",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:307401",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:310792",
+      "target_kind": "refuge",
+      "target_id": "cai:921611001",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:310792",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:310789",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:313524",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:313470",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:313821",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:313813",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:324476",
+      "target_kind": "refuge",
+      "target_id": "cai:921400106",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:325329",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:145610",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:331313",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:331298",
+      "type": "destination_summit"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:333155",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:44815",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:334642",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:334628",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:336171",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:162138",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:337042",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:337040",
+      "type": "destination_summit"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:340489",
+      "target_kind": "refuge",
+      "target_id": "cai:921200115",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:341471",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:341470",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:380440",
+      "target_kind": "refuge",
+      "target_id": "cai:921200701",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:380440",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:380427",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:380718",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:380717",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:386038",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:386028",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:394991",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:38189",
+      "type": "destination_summit"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:422261",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:40238",
+      "type": "destination_summit"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:423870",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:423868",
+      "type": "destination_summit"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:425093",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:425091",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:425481",
+      "target_kind": "refuge",
+      "target_id": "cai:921600606",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:432970",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:432966",
+      "type": "destination_summit"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:445345",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:43611",
+      "type": "destination_summit"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:45255",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:37321",
+      "type": "destination_summit"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:45282",
+      "target_kind": "refuge",
+      "target_id": "cai:921400102",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:45464",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:37512",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:457416",
+      "target_kind": "refuge",
+      "target_id": "cai:921200602",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:45868",
+      "target_kind": "refuge",
+      "target_id": "cai:921601402",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:45868",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:37852",
+      "type": "destination_summit"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:46174",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:37286",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:46420",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:39441",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:46487",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:38316",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:465530",
+      "target_kind": "refuge",
+      "target_id": "cai:921200115",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:465530",
+      "target_kind": "refuge",
+      "target_id": "cai:921200116",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:465530",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:41574",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:46650",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:38433",
+      "type": "destination_summit"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:46659",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:38437",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:46709",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:37954",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:468105",
+      "target_kind": "refuge",
+      "target_id": "cai:921600305",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:46840",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:38564",
+      "type": "destination_summit"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:46850",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:38571",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:46878",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:38584",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:47007",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:38697",
+      "type": "destination_summit"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:47036",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:38722",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:47309",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:38936",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:47424",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:39090",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:475261",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:475259",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:47643",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:39253",
+      "type": "destination_summit"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:47668",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:39270",
+      "type": "destination_summit"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:47757",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:38243",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:47778",
+      "target_kind": "refuge",
+      "target_id": "cai:921600113",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:47778",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:39346",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:47891",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:41994",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:47978",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:39455",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:48017",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:38420",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:48105",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:39538",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:48124",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:39548",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:481248",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:481243",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:48145",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:39565",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:48277",
+      "target_kind": "refuge",
+      "target_id": "cai:921600506",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:48277",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:39648",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:483224",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:40957",
+      "type": "destination_summit"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:48353",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:39780",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:484500",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:484486",
+      "type": "destination_summit"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:48643",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:1735555",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:48643",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:39989",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:48644",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:39990",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:48722",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:40045",
+      "type": "destination_summit"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:487818",
+      "target_kind": "refuge",
+      "target_id": "cai:921600105",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:49046",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:40239",
+      "type": "destination_summit"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:49068",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:40249",
+      "type": "destination_summit"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:49077",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:40254",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:491223",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:491215",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:491229",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:491224",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:49287",
+      "target_kind": "refuge",
+      "target_id": "cai:921601402",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:49287",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:40372",
+      "type": "destination_summit"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:49336",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:41994",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:49359",
+      "target_kind": "refuge",
+      "target_id": "cai:921601506",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:49402",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:40426",
+      "type": "destination_summit"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:49500",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:39648",
+      "type": "destination_summit"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:49781",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:40830",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:498552",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:121524",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:49887",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:40894",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:49917",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:40870",
+      "type": "destination_summit"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:49923",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:110677",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:49978",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:40957",
+      "type": "destination_summit"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:50155",
+      "target_kind": "refuge",
+      "target_id": "cai:921601402",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:50205",
+      "target_kind": "refuge",
+      "target_id": "cai:921601506",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:50474",
+      "target_kind": "refuge",
+      "target_id": "cai:921200303",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:50474",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:40408",
+      "type": "destination_summit"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:50481",
+      "target_kind": "refuge",
+      "target_id": "cai:921600308",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:50481",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:38323",
+      "type": "destination_summit"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:51015",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:41707",
+      "type": "destination_summit"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:510633",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:41574",
+      "type": "destination_summit"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:51068",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:41761",
+      "type": "destination_summit"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:51340",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:40957",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:51584",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:38936",
+      "type": "destination_summit"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:51587",
+      "target_kind": "refuge",
+      "target_id": "cai:921601506",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:51630",
+      "target_kind": "refuge",
+      "target_id": "cai:921601402",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:51933",
+      "target_kind": "refuge",
+      "target_id": "cai:921600506",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:51933",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:38897",
+      "type": "destination_summit"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:51987",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:42491",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:52455",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:42760",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:524731",
+      "target_kind": "refuge",
+      "target_id": "cai:921400102",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:52546",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:40870",
+      "type": "destination_summit"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:52772",
+      "target_kind": "refuge",
+      "target_id": "cai:921601506",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:528233",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:158073",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:528233",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:315257",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:52859",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:42377",
+      "type": "destination_summit"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:52986",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:41231",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:53527",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:43534",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:53543",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:43542",
+      "type": "destination_summit"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:53574",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:43557",
+      "type": "destination_summit"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:535940",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:1262361",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "alpine_route",
+      "route_id": "c2c:route:54073",
+      "target_kind": "refuge",
+      "target_id": "cai:921400102",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:542500",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:542493",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "alpine_route",
+      "route_id": "c2c:route:54537",
+      "target_kind": "refuge",
+      "target_id": "cai:921200501",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "alpine_route",
+      "route_id": "c2c:route:54619",
+      "target_kind": "refuge",
+      "target_id": "cai:921200203",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "alpine_route",
+      "route_id": "c2c:route:54619",
+      "target_kind": "refuge",
+      "target_id": "cai:921200501",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "alpine_route",
+      "route_id": "c2c:route:54664",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:38947",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:551683",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:300414",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "alpine_route",
+      "route_id": "c2c:route:55219",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:39612",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "alpine_route",
+      "route_id": "c2c:route:552308",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:43133",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "alpine_route",
+      "route_id": "c2c:route:55822",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:42281",
+      "type": "destination_summit"
+    },
+    {
+      "route_kind": "alpine_route",
+      "route_id": "c2c:route:56045",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:41574",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:564686",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:39270",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "alpine_route",
+      "route_id": "c2c:route:56854",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:43133",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "alpine_route",
+      "route_id": "c2c:route:56960",
+      "target_kind": "refuge",
+      "target_id": "cai:921000103",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:572677",
+      "target_kind": "refuge",
+      "target_id": "cai:921202204",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:574947",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:310789",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:57792",
+      "target_kind": "refuge",
+      "target_id": "cai:922200103",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:57792",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:38792",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "alpine_route",
+      "route_id": "c2c:route:57929",
+      "target_kind": "refuge",
+      "target_id": "cai:921600506",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "alpine_route",
+      "route_id": "c2c:route:57929",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:39648",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:584768",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:39832",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:587346",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:583240",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:590916",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:590915",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:597600",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:597595",
+      "type": "destination_summit"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:603914",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:542493",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:605050",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:605049",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:606337",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:40830",
+      "type": "destination_summit"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:606368",
+      "target_kind": "refuge",
+      "target_id": "osm:way:152250683",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:611608",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:611602",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:618872",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:618827",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:618872",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:618835",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:621299",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:621298",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:621456",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:621444",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:625662",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:40426",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "alpine_route",
+      "route_id": "c2c:route:652495",
+      "target_kind": "refuge",
+      "target_id": "cai:921200129",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:657675",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:40045",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "alpine_route",
+      "route_id": "c2c:route:658114",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:120428",
+      "type": "destination_summit"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:671407",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:671399",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:671441",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:41966",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "alpine_route",
+      "route_id": "c2c:route:685186",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:118559",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "alpine_route",
+      "route_id": "c2c:route:685186",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:41605",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:694126",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:40239",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:694218",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:158073",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:694218",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:315257",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:716070",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:716062",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:725720",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:687653",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:729218",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:729475",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:734503",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:382216",
+      "type": "destination_summit"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:738113",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:214117",
+      "type": "destination_summit"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:741464",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:38471",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:741499",
+      "target_kind": "summit",
+      "target_id": "6944b6be-66ad-55fa-8301-7438188efaa1",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:749617",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:185367",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:749617",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:362357",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "alpine_route",
+      "route_id": "c2c:route:766768",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:42111",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "alpine_route",
+      "route_id": "c2c:route:786785",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:38544",
+      "type": "destination_summit"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:792117",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:792113",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:793643",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:39891",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:798036",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:319668",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:814553",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:307666",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:817801",
+      "target_kind": "refuge",
+      "target_id": "cai:921200102",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:822569",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:657167",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:827625",
+      "target_kind": "climbing_crag",
+      "target_id": "cragguide:/crags/mazzano",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:839391",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:375929",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:847453",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:204670",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:852205",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:38243",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:852205",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:40839",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:864939",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:864938",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:865875",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:485691",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:873507",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:873627",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:874983",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:484486",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:874983",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:875010",
+      "type": "destination_summit"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:876018",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:44397",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:876923",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:40510",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:877068",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:37286",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "alpine_route",
+      "route_id": "c2c:route:902251",
+      "target_kind": "refuge",
+      "target_id": "cai:921201103",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:921276",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:41605",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:940346",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:40870",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:961584",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:300412",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:962029",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:337040",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:966325",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:44886",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "itinerary",
+      "route_id": "c2c:route:974507",
+      "target_kind": "refuge",
+      "target_id": "cai:921000103",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:976871",
+      "target_kind": "refuge",
+      "target_id": "cai:921200303",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:982534",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:331298",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:984732",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:873627",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:985745",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:985744",
+      "type": "destination_summit"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:992089",
+      "target_kind": "refuge",
+      "target_id": "osm:way:125011241",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:992089",
+      "target_kind": "refuge",
+      "target_id": "osm:way:152271730",
+      "type": "related_to"
+    },
+    {
+      "route_kind": "ski_tour",
+      "route_id": "c2c:route:992089",
+      "target_kind": "summit",
+      "target_id": "c2c:waypoint:155323",
+      "type": "related_to"
+    }
+  ]
+}
