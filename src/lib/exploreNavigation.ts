@@ -18,8 +18,16 @@ export const EXPLORE_CATEGORIES: ReadonlyArray<{
   {id:'palestre',label:'Palestre',menuLabel:'Palestre di arrampicata',hash:'palestre',enabled:true,group:'Arrampicata'},
   {id:'sezioni-cai',label:'Sezioni CAI',menuLabel:'Sezioni CAI · corsi e notizie',hash:'sezioni-cai',enabled:true,group:'Organizzazioni'},
 ];
+// Canonical static directories share the same navigation as the map.
+export const ACTIVITY_DIRECTORIES = [
+ {id:'itinerari',label:'Itinerari',menuLabel:'Itinerari escursionistici',path:'itinerari/',group:'Percorsi'},
+ {id:'sci-alpinismo',label:'Scialpinismo',menuLabel:'Scialpinismo',path:'sci-alpinismo/',group:'Percorsi'},
+ {id:'vie-alpinistiche',label:'Vie alpinistiche',menuLabel:'Vie alpinistiche',path:'vie-alpinistiche/',group:'Percorsi'},
+ {id:'alpinisti',label:'Alpinisti',menuLabel:'Alpinisti e storia',path:'alpinisti/',group:'Luoghi'}
+] as const;
+export const activityDirectoryHref=(path:string)=>homeHref()+path;
 export const exploreGroups = (['Percorsi','Luoghi','Arrampicata','Organizzazioni'] as const).map(title=>({
-  title,items:EXPLORE_CATEGORIES.filter(category=>category.group===title).map(category=>({
+  title,items:[...ACTIVITY_DIRECTORIES.filter(category=>category.group===title).map(category=>({label:category.menuLabel,href:activityDirectoryHref(category.path)})),...EXPLORE_CATEGORIES.filter(category=>category.group===title).map(category=>({
     label:category.menuLabel,href:category.enabled?homeHref(category.hash):null,
-  })),
+  }))],
 }));

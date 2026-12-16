@@ -10,7 +10,7 @@ import { COMMUNITY_ACCOUNTS_READY } from '../lib/communityAccess';
 import { HeaderControls } from './HeaderControls';
 import { CoverageModal, useCoverage } from './Coverage';
 import { Mark, ExternalLinkIcon, MenuIcon, CloseIcon } from './icons';
-import { exploreGroups } from '../lib/exploreNavigation';
+import { exploreGroups, ACTIVITY_DIRECTORIES, activityDirectoryHref } from '../lib/exploreNavigation';
 import { SiteSearch } from './SearchBar';
 
 /** Marchio condiviso: segno brutalista e tipografia già in uso nel sito. */
@@ -131,6 +131,7 @@ export function SiteFooter({ openSourcePill = false }: { openSourcePill?: boolea
             <h3>Vai a vedere</h3>
             <a href="/#map">Cime e montagne</a>
             <a href="/#routes">Escursioni e sentieri</a>
+            {ACTIVITY_DIRECTORIES.map(item=><a key={item.id} href={activityDirectoryHref(item.path)}>{item.menuLabel}</a>)}
             <a href="/ferrate/">Vie ferrate verificate</a>
             <a href="/#rifugi">Rifugi</a>
             <a href="/#bivacchi">Bivacchi</a>

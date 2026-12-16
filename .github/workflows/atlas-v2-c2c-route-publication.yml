@@ -3,6 +3,8 @@ on:
   pull_request:
     paths:
       - 'scripts/c2c_route_pages.mjs'
+      - 'scripts/public_activity_directory.mjs'
+      - 'scripts/test_public_activity_directory.mjs'
       - 'scripts/c2c_verified_route_projection.py'
       - 'scripts/test_c2c_verified_route_projection.py'
       - 'docs/sql/atlas_v2_c2c_localized_route_publication.sql'
@@ -29,7 +31,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node --test scripts/test_c2c_route_publication.mjs
+      - run: node --test scripts/test_c2c_route_publication.mjs scripts/test_public_activity_directory.mjs
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
