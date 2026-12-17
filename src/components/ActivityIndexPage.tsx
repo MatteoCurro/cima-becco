@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { AtlasShell, IndexResultRow, IndexTemplate, V1Brand, V1Categories, V1FloatingNavigation } from '../cimabecco-v1';
 import { AlpineAtlasMap, type NaturalMapPoint } from './AlpineAtlasMap';
 import { RouteThumb } from './RouteThumb';
+import { AtlasIcon } from './AtlasIcon';
 import type { AlpinePlace } from '../lib/alpinePlaces';
 import type { Route } from '../types';
 import { ACTIVITY_DIRECTORIES, type ActivityDirectoryKind } from '../lib/exploreNavigation';
@@ -110,7 +111,7 @@ export function ActivityIndexPage({kind}:{kind:ActivityDirectoryKind}){
      const thumb=activityThumbnail(row);
      return <div className="cbv1-trek__row">
       <IndexResultRow href={directoryHref(row.path)} title={row.name} eyebrow={row.source.toLocaleUpperCase('it-IT')+' · GPX'}
-       metrics={metricRows(row)} summary={row.start?'Partenza documentata: '+row.start:undefined}
+       metrics={metricRows(row)} facts={row.routeType?<span><AtlasIcon name={row.routeType==='loop'?'refresh':'swap'}/> {row.routeType==='loop'?'Anello':'Andata e ritorno'}{row.routeType==='loop'&&row.trackClosure==='open_or_unverified'?' · traccia non chiusa':''}</span>:undefined} summary={row.start?'Partenza documentata: '+row.start:undefined}
        media={thumb?<RouteThumb route={thumb} schematicOnly animate={false} indexPreview/>:undefined} missingMediaLabel="Traccia GPX disponibile"
        highlighted={hovered===row.id||selectedId===row.id} onHighlight={a=>setHovered(a?row.id:null)}/>
       <button className="cbv1-trek__preview" type="button" onClick={()=>setSelectedId(row.id)} aria-label={'Mostra sulla mappa: '+row.name}>Mostra GPX sulla mappa</button>

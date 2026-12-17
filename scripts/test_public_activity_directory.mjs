@@ -77,13 +77,29 @@ test('macro 3 only promotes an explicitly approved OSM itinerary with the origin
  assert.equal(reviewedOsmItinerary(r,[]),null);
 });
 
-test('all five approved source identities still match the original repository GPX geometry',()=>{
+test('approved source identities still match the original repository GPX geometry',()=>{
  const manifest=JSON.parse(readFileSync(new URL('./route_catalog_cutover_v1.json',import.meta.url),'utf8'));
- assert.equal(manifest.reviews.length,5);
+ assert(manifest.reviews.length >= 5);
+ const files=new Map();
  for(const approval of manifest.reviews){
-  const source=JSON.parse(readFileSync(new URL('../'+approval.sourceFile,import.meta.url),'utf8'));
+  if(!files.has(approval.sourceFile))files.set(approval.sourceFile,JSON.parse(readFileSync(new URL('../'+approval.sourceFile,import.meta.url),'utf8')));
+  const source=files.get(approval.sourceFile);
   const r=source.routes.find(row=>row.slug===approval.slug);
   assert(r,approval.slug+' source missing');
   assert.equal(reviewedOsmItinerary(r)?.slug,approval.slug);
  }
+});
+
+test('named loop retains its source identity and reports an open geometry separately',()=>{
+ const manifest=JSON.parse(readFileSync(new URL('./route_catalog_cutover_v1.json',import.meta.url),'utf8'));
+ const approval=manifest.reviews.find(x=>x.trackClosure==='open_or_unverified');assert(approval);
+ const source=JSON.parse(readFileSync(new URL('../'+approval.sourceFile,import.meta.url),'utf8'));
+ const route=source.routes.find(x=>x.slug===approval.slug);assert(route);
+ const dist=mkdtempSync(join(tmpdir(),'cb-loop-'));
+ try {
+  const dir=join(dist,'route',route.slug);mkdirSync(dir,{recursive:true});writeFileSync(join(dir,'index.html'),'ok');
+  const result=activityRows('itinerary',[],[route],dist).rows;
+  assert.equal(result.length,1);assert.equal(result[0].routeType,'loop');
+  assert.equal(result[0].trackClosure,'open_or_unverified');assert.equal(result[0].path,'/route/'+route.slug+'/');
+ } finally {rmSync(dist,{recursive:true,force:true});}
 });

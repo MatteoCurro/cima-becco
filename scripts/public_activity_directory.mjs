@@ -46,7 +46,7 @@ export function activityRows(kind,c2c,legacy,dist){
   const proposed=r.proposalKind==='closed-loop'&&r.loop===true&&typeof r.proposalStart?.label==='string'&&safeUrl(r.proposalStart?.source)&&Array.isArray(r.proposalLegs)&&r.proposalLegs.length>=2;
   const reviewed=reviewedOsmItinerary(r);
   if(!memo&&!rpe&&!proposed&&!reviewed)continue;
-  add({id:r.slug,legacySlug:r.slug,name:r.name,path:'/route/'+r.slug+'/',source:proposed?'Anello proposto · partenza documentata':memo?'MEMO / ANPI':reviewed?'OpenStreetMap · '+(reviewed.mode==='anello'?'anello documentato':'traversata documentata'):'Regione Piemonte',distance:r.distanceM,gain:r.elevationAvailable?r.gainM:null,difficulty:r.caiDifficulty??'',kind:proposed?'proposed':'documented',start:proposed?r.proposalStart.label:null},r.coordinates);
+  add({id:r.slug,legacySlug:r.slug,name:r.name,path:'/route/'+r.slug+'/',source:proposed?'Anello proposto · partenza documentata':memo?'MEMO / ANPI':reviewed?'OpenStreetMap':'Regione Piemonte',...(reviewed?.mode==='anello'?{routeType:'loop',trackClosure:reviewed.trackClosure??'unknown'}:{}),distance:r.distanceM,gain:r.elevationAvailable?r.gainM:null,difficulty:r.caiDifficulty??'',kind:proposed?'proposed':'documented',start:proposed?r.proposalStart.label:null},r.coordinates);
  }
  return {rows:rows.sort((a,b)=>a.name.localeCompare(b.name,'it')),held};
 }
