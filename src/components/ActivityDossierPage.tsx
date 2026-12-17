@@ -1,6 +1,6 @@
 import {useEffect,useState} from 'react';
 import {DossierPageShell} from '../cimabecco-v1/DossierPageShell';
-import {DossierTemplate,type DossierSection} from '../cimabecco-v1/DossierTemplate';
+import {DossierTemplate,type DossierSection,type DossierLink} from '../cimabecco-v1/DossierTemplate';
 import {DetailFacts,DetailMetrics,type DetailMetric} from './DetailPrimitives';
 import {AlpineAtlasMap} from './AlpineAtlasMap';
 import {ElevationProfile} from './ElevationProfile';
@@ -22,12 +22,19 @@ function PersonDossier({person}:{person:PersonIndexEntry}){
  usePageTitle(person.name);
  const sections:DossierSection[]=[];
  if(person.bio)sections.push({id:'biografia',title:'Biografia',content:<><p>{person.bio.text}</p>{person.bio.originalLanguage&&person.bio.originalLanguage!=='it'&&<small>Lingua originale: {person.bio.originalLanguage}</small>}</>});
- if(person.places.length)sections.push({id:'luoghi',title:'Luoghi documentati',content:<ul>{person.places.map(place=><li key={place}>{place}</li>)}</ul>});
+ const labels={born_in:'Paese natale documentato',resided_in:'Residenza storica documentata',worked_in:'Luogo di attività documentato'};
+ const links:DossierLink[]=(person.relations??[]).map(r=>({
+  id:r.type+':'+r.target.id,label:r.target.name,href:directoryHref(r.target.href),description:labels[r.type],
+ }));
+ const linkedNames=new Set((person.relations??[]).map(r=>r.target.name));
+ const otherPlaces=person.places.filter(name=>!linkedNames.has(name));
+ if(otherPlaces.length)sections.push({id:'luoghi',title:links.length?'Altri luoghi citati':'Luoghi documentati',
+  content:<ul>{otherPlaces.map(place=><li key={place}>{place}</li>)}</ul>});
  return <DossierPageShell category="alpinisti" backHref={directoryHref('/alpinisti/')} backLabel="Tutti gli alpinisti" stageLabel="Ritratto e identità documentata" scrollStage={false}
   stage={<div className="cbv1-profile__stage">{person.portrait&&<img className="cbv1-profile__cover" src={person.portrait.url} alt={'Ritratto di '+person.name}/>}<span className="cbv1-profile__stage-kicker">ATLANTE / PERSONE</span><strong>{person.name}</strong><p>{person.roles.join(' · ')}</p></div>}>
   <DossierTemplate eyebrow="ALPINISTI" title={person.name} summary={person.description}
    metrics={<DetailFacts rows={[{label:'Ruoli documentati',value:person.roles.join(' · ')}]}/>}
-   actions={<a href={credits()}>Fonti e crediti</a>} sections={sections}/>
+   actions={<a href={credits()}>Fonti e crediti</a>} sections={sections} related={links}/>
  </DossierPageShell>;
 }
 
