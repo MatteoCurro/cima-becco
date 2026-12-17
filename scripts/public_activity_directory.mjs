@@ -99,20 +99,37 @@ export function selectPublicMountaineers(people){
  }
  return out.sort((a,b)=>a.name.localeCompare(b.name,'it'));
 }
-export function mountaineerRows(people){
+/**
+ * Link only to a published town whose canonical identity agrees with the
+ * source relation. Never turn a toponym into a guessed internal permalink.
+ * Historical ascent candidates are not a public relation projection.
+ */
+export function mountaineerRows(people,municipalities=[]){
+ const byTownSlug=new Map(municipalities.filter(t=>t.kind==='municipality'&&t.id&&t.slug&&t.name)
+  .map(t=>[t.slug,t]));
  return selectPublicMountaineers(people).map(p=>{
   const portrait=(p.media??[]).find(m=>m.kind==='photo'&&m.personQid===p.qid&&m.subjectVerified&&m.reuseAllowed&&m.portraitCandidate&&m.author&&m.licence&&[m.url,m.sourceUrl,m.licenceUrl].every(safeUrl));
   const bio=(p.textSources??[]).find(x=>x.text===p.biography&&safeUrl(x.sourceUrl)&&x.author&&/^CC BY(?:-SA)? [34]\.0$/.test(x.licence??''));
   const places=[...new Set((p.relations??[]).filter(r=>r.verified&&typeof r.target?.name==='string').map(r=>r.target.name))];
-  return {id:p.qid,name:p.name,roles:p.mountaineerRoles,places,
+  const relationTypes=new Set(['born_in','resided_in','worked_in']);
+  const relations=(p.relations??[]).filter(r=>{
+   if(!r.verified||!relationTypes.has(r.type)||r.target?.kind!=='municipality')return false;
+   const town=byTownSlug.get(r.target.slug);
+   const sourceClaim=r.type==='born_in' ? ':P19' : r.type==='resided_in' ? ':P551' : ':P937';
+   return Boolean(town&&town.id===r.target.id&&town.name===r.target.name&&
+    typeof r.sourceId==='string'&&r.sourceId.startsWith('wikidata:')&&r.sourceId.endsWith(sourceClaim));
+  }).map(r=>({type:r.type,target:{id:r.target.id,name:r.target.name,
+   href:'/comuni/'+encodeURIComponent(r.target.slug)+'/'}}));
+  const uniqueRelations=[...new Map(relations.map(r=>[r.type+':'+r.target.id,r])).values()];
+  return {id:p.qid,name:p.name,roles:p.mountaineerRoles,places,relations:uniqueRelations,
    ...(typeof p.description==='string'&&p.descriptionLicence==='CC0'?{description:p.description}:{}),
    ...(portrait?{portrait:{url:portrait.url,author:portrait.author,licence:portrait.licence,licenceUrl:portrait.licenceUrl,sourceUrl:portrait.sourceUrl}}:{}),
    ...(bio?{bio:{text:bio.text,author:bio.author,licence:bio.licence,sourceUrl:bio.sourceUrl,originalLanguage:bio.originalLanguage}}:{}),
    ...(safeUrl(p.wikidataUrl)?{wikidataUrl:p.wikidataUrl}:{}),...(safeUrl(p.wikipediaUrl)?{wikipediaUrl:p.wikipediaUrl}:{})};
  });
 }
-export function renderMountaineerDirectory({people,site,page,crumbs,dist}){
- const rows=mountaineerRows(people);
+export function renderMountaineerDirectory({people,municipalities=[],site,page,crumbs,dist}){
+ const rows=mountaineerRows(people,municipalities);
  writeProjection(dist,'alpinisti',rows);
  page({path:'alpinisti/',title:'Alpinisti | Cima Becco',description:'Alpinisti, guide alpine, arrampicatori e scialpinisti già documentati nell’atlante.',noindex:true,jsonLd:{'@context':'https://schema.org','@type':'CollectionPage',name:'Alpinisti',url:site+'/alpinisti/'},body:crumbs([['Alpinisti']])+'<h1>Alpinisti</h1><ul>'+rows.map(p=>'<li id="wikidata-'+p.id.toLowerCase()+'"><a href="#wikidata-'+p.id.toLowerCase()+'">'+esc(p.name)+'</a></li>').join('')+'</ul>'});
  return rows.length;
