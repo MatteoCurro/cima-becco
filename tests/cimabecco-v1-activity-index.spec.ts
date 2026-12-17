@@ -92,6 +92,7 @@ test('A documented mountaineer opens a real V1 dossier at the existing deep link
 });
 
 test('Relations use the common dossier rail, exact shard, clear labels and responsive layout',async({page})=>{
+ test.setTimeout(90000); // Real terrain rendering in software WebGL can starve the browser on shared CI runners.
  const {relationShard}=await import('../src/lib/atlasRelations.mjs');
  const path='/itinerari/qa-relazioni-c2c-900000001/';
  const secondary='/itinerari/qa-collegato-c2c-900000002/';
@@ -119,17 +120,20 @@ test('Relations use the common dossier rail, exact shard, clear labels and respo
  expect(secondaryFetches).toBe(0);
  await related.getByText('Mostra altri 2 collegamenti').click();
  await expect(related.getByRole('link',{name:/Rifugio 5/})).toBeVisible();
- for(const width of [320,390,768,1024,1440]){
-  await page.setViewportSize({width,height:850});
-  expect(await related.evaluate(el=>el.scrollWidth-el.clientWidth)).toBeLessThanOrEqual(2);
- }
  // A real MapLibre stage may fall back on platforms with no WebGL. The
  // interface must not offer an inert action in that case.
  const preview=related.getByRole('button',{name:/Mostra traccia sulla mappa:/});
  if(await preview.count()){
-  await preview.click();await expect(related.getByRole('status')).toContainText('Traccia collegata',{timeout:20000});
+  await preview.scrollIntoViewIfNeeded();
+  await preview.click({timeout:30000});
+  await expect(related.getByRole('button',{name:/Chiudi anteprima:/})).toBeVisible({timeout:30000});
+  await expect(related.getByRole('status')).toContainText('Traccia collegata',{timeout:30000});
   expect(secondaryFetches).toBe(1);
   await related.getByRole('button',{name:/Chiudi anteprima:/}).click();
   await expect(related.getByRole('status')).toHaveCount(0);
+ }
+ for(const width of [320,390,768,1024,1440]){
+  await page.setViewportSize({width,height:850});
+  expect(await related.evaluate(el=>el.scrollWidth-el.clientWidth)).toBeLessThanOrEqual(2);
  }
 });
