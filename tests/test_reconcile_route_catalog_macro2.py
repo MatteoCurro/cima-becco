@@ -1,5 +1,5 @@
 import unittest
-from reconcile_route_catalog_macro2 import access_mode, point_dist, osm_shape, normalized_tech_name
+from reconcile_route_catalog_macro2 import access_mode, point_dist, osm_shape, normalized_tech_name, ferrata_candidates
 class Tests(unittest.TestCase):
     def test_return_and_access(self):
         parts=[[[11,46],[11.01,46]]]
@@ -14,6 +14,13 @@ class Tests(unittest.TestCase):
     def test_name_and_conflict(self):
         self.assertNotEqual(normalized_tech_name("Via ferrata Gran Cir"),normalized_tech_name("Via ferrata Piccolo Cir"))
         self.assertEqual(osm_shape({},{"geometry":{"geometry_sha256":"a"}},{"geometry_sha256":"b"},{},set()),"representation_conflict_or_missing")
+    def test_ferrata_geo_shapes(self):
+        t={"geometry":{"geometry_sha256":"a"},"name":"Ferrata Gamma"}
+        l={"geometry_sha256":"a","start":[11,46],"end":[11.001,46],"technical_xy":[[[11,46],[11.001,46]]]}
+        f={"entity_id":"x","atlas_id":"f","display_name":"Via ferrata Gamma","geo":{"lat":46,"lng":11,"role":"ferrata_entry"}}
+        self.assertEqual(len(ferrata_candidates(t,l,[f])),1)
+        f["geo"]={"point":{"lat":46,"lng":11,"role":"official_route_reference_not_ferrata_entry"}}
+        self.assertEqual(len(ferrata_candidates(t,l,[f])),1)
     def test_road_only(self):
         t={"geometry":{"geometry_sha256":"a","gate":"line_candidate","endpoint_distance_m":0},"source_file":"f","activity":"hike","source_loop":True,"name":"Sentiero Natura"}
         l={"geometry_sha256":"a","country":"Italy","licence":"ODbL"}

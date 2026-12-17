@@ -82,7 +82,8 @@ def ferrata_candidates(t,l,ferratas):
     for f in ferratas:
         fn=normalized_tech_name(f["display_name"])
         if not fn:continue
-        point=(f.get("geo") or {}).get("point") or {}
+        geo_value=f.get("geo") or {}
+        point=geo_value.get("point") or geo_value
         if not isinstance(point.get("lng"),(float,int)) or not isinstance(point.get("lat"),(float,int)):continue
         q=[point["lng"],point["lat"]]
         if min(hav(q,l["start"]),hav(q,l["end"]))>5000:continue
@@ -99,7 +100,7 @@ def main():
     canonical=list(jsonl(a.macro1/"canonical-decisions.jsonl"));source=list(jsonl(a.macro1/"c2c-source-decisions.jsonl"))
     tracked=index(jsonl(a.macro1/"tracked-routes.jsonl"),"slug");top=index(jsonl(a.macro1/"osm-topology-decisions.jsonl"),"slug");locations=index(jsonl(a.locations),"slug")
     by_atlas=index(canonical,"atlas_id");by_entity=index(canonical,"entity_id")
-    prior=index(read_many(a.db,"review-*.jsonl"),"entity_id");assets=multi(read_many(a.db,"candidate-assets-*.jsonl"),"atlas_id")
+    prior=index(read_many(a.db,"review-*.jsonl"),"entity_id");prior_positive=index(read_json(a.db/"prior-positive.json"),"entity_id");assets=multi(read_many(a.db,"candidate-assets-*.jsonl"),"atlas_id")
     rights={(x["external_id"],x["content_sha256"]):x for x in read_many(a.db,"c2c-rights-*.jsonl")}
     wlinks=multi(read_many(a.db,"waypoints-*.jsonl"),"external_id")
     ferratas=read_many(a.db,"ferratas-*.jsonl");relations=read_many(a.db,"relations-*.jsonl")
@@ -199,7 +200,14 @@ def main():
             if k=="ferrata":decision="retain_ferrata_dossier_technical_line_unverified" if not any(f["entity_id"]==ident and f.get("tech_geometry") is True for f in ferratas) else "retain_ferrata_with_documented_technical_line"
             else:decision="retain_existing_typed_entity"
             status=None
-        elif previous:decision="preserve_prior_editorial_review";status=None
+        elif previous:
+            # Upgrade only prior machine-generated G0 reviews with exact archived geometry comparison,
+            # unchanged hash, no human author, and explicit access/purpose; preserve conflicting official facts.
+            old=prior_positive.get(ident,{});proof=old.get("evidence",{});comparison=proof.get("geometry_comparison_v1",{})
+            conflict_note=any("diverse" in norm(n.get("note")) or "verificare chiusura" in norm(n.get("note")) for n in proof.get("corroborating_sources",[]))
+            if x and x["decision"]=="documented_experience_candidate" and not x["exact_geometry_peers"] and previous["reviewed_by"] is None and previous["publication_status"]=="needs_review" and previous["source_content_md5"]==c["content_md5"] and old.get("reviewed_at")==previous["reviewed_at"] and proof.get("audit_run")==49724150060 and comparison.get("exact_geometry_sha256") is True and not conflict_note and len(assets.get(c["atlas_id"],[]))==1 and assets[c["atlas_id"]][0].get("metadata",{}).get("verified") is True:
+                decision="upgrade_machine_review_documented_candidate";status="itinerary_candidate"
+            else:decision="preserve_prior_editorial_review";status=None
         elif x and x["decision"]=="documented_experience_candidate" and len(assets.get(c["atlas_id"],[]))==1 and assets[c["atlas_id"]][0].get("metadata",{}).get("verified") is True:
             if x["exact_geometry_peers"]:decision="hold_exact_geometry_identity";status="needs_review"
             else:decision=x["decision"];status="itinerary_candidate"
@@ -214,6 +222,6 @@ def main():
     relation_decisions=[{**r,"decision":"retain_typed_existing_relation" if r["relation_type"] in ("part_of","next_stage","serves","alternative_to","destination_summit") else "documented_association_not_access_or_proximity","publication_allowed":False} for r in relations]
     # Same pair can be documented by several source versions; keep each evidentiary row, not duplicate relations.
     for name,rows in (("canonical-reconciliation",result),("c2c-reconciliation",sources),("tracked-reconciliation",tracked_decisions),("poi-associations",edges),("existing-relations",relation_decisions)):write_jsonl(a.out/(name+".jsonl"),rows)
-    summary={"schema":VERSION,"publication_allowed":False,"canonical_fingerprints":route_fingerprints(canonical),"canonical_count":len(result),"canonical_decisions":dict(collections.Counter(r["decision"] for r in result)),"staged_review_counts":dict(collections.Counter(r["stage_review_status"] for r in result if r["stage_review_status"])),"preserved_prior_reviews":len(prior),"tracked_count":len(tracked_decisions),"tracked_decisions":dict(collections.Counter(r["decision"] for r in tracked_decisions)),"c2c_count":len(sources),"c2c_decisions":dict(collections.Counter(r["decision"] for r in sources)),"c2c_documented_access_modes":dict(collections.Counter(r["access_mode"] for r in sources)),"c2c_current_rights":dict(collections.Counter(r["rights_status"] for r in sources)),"existing_relations_count":len(relations),"poi_evidence_rows":len(edges),"poi_distinct_pairs":len({(r["from_entity_id"],r["to_entity_id"]) for r in edges}),"poi_pairs_without_existing_relation":len({(r["from_entity_id"],r["to_entity_id"]) for r in edges if not r["existing_relation_types"]}),"ferrata_source_candidates_with_named_point_match":sum(bool(r["ferrata_identity_candidates"]) for r in tracked_decisions),"notes":["All statuses are staged, never access, current conditions, rights approval, or publication.","Source coordinate equivalence is not identity. C2C metadata is not copied into public texts.","OSM exact nodes are the archived 2026-11-29 snapshot, not current field verification; changed source files are held.","Existing human review records and canonical entities/URLs/assets remain untouched.","No new tracks: archive SHA of a tile is not the route SHA; both source route hash and archive reference are kept."]}
+    summary={"schema":VERSION,"publication_allowed":False,"canonical_fingerprints":route_fingerprints(canonical),"canonical_count":len(result),"canonical_decisions":dict(collections.Counter(r["decision"] for r in result)),"staged_review_counts":dict(collections.Counter(r["stage_review_status"] for r in result if r["stage_review_status"])),"preserved_prior_reviews":sum(r["decision"]=="preserve_prior_editorial_review" for r in result),"upgraded_prior_machine_reviews":sum(r["decision"]=="upgrade_machine_review_documented_candidate" for r in result),"tracked_count":len(tracked_decisions),"tracked_decisions":dict(collections.Counter(r["decision"] for r in tracked_decisions)),"c2c_count":len(sources),"c2c_decisions":dict(collections.Counter(r["decision"] for r in sources)),"c2c_documented_access_modes":dict(collections.Counter(r["access_mode"] for r in sources)),"c2c_current_rights":dict(collections.Counter(r["rights_status"] for r in sources)),"existing_relations_count":len(relations),"poi_evidence_rows":len(edges),"poi_distinct_pairs":len({(r["from_entity_id"],r["to_entity_id"]) for r in edges}),"poi_pairs_without_existing_relation":len({(r["from_entity_id"],r["to_entity_id"]) for r in edges if not r["existing_relation_types"]}),"ferrata_source_candidates_with_named_point_match":sum(bool(r["ferrata_identity_candidates"]) for r in tracked_decisions),"notes":["All statuses are staged, never access, current conditions, rights approval, or publication.","Source coordinate equivalence is not identity. C2C metadata is not copied into public texts.","OSM exact nodes are the archived 2026-11-29 snapshot, not current field verification; changed source files are held.","Existing human reviews are untouched; only exact-geometry prior machine reviews may be upgraded with old evidence retained. Canonical entities/URLs/assets remain untouched.","No new tracks: archive SHA of a tile is not the route SHA; both source route hash and archive reference are kept."]}
     write_json(a.out/"report.json",summary);print(json.dumps(summary,ensure_ascii=False,indent=2))
 if __name__=="__main__":main()
