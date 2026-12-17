@@ -39,7 +39,7 @@ export function readActivityProjection(value:unknown,kind:ActivityDirectoryKind)
     r&&['born_in','resided_in','worked_in'].includes(r.type)&&
     typeof r.target?.id==='string'&&r.target.id.startsWith('municipality:')&&
     typeof r.target.name==='string'&&r.target.name.trim()&&
-    typeof r.target.href==='string'&&/^\\/comuni\\/[a-z0-9]+(?:-[a-z0-9]+)*\\/$/.test(r.target.href)):[];
+    typeof r.target.href==='string'&&/^\/comuni\/[a-z0-9]+(?:-[a-z0-9]+)*\/$/.test(r.target.href)):[];
    out.push({...p,relations,wikidataUrl:https(p.wikidataUrl)?p.wikidataUrl:undefined,wikipediaUrl:https(p.wikipediaUrl)?p.wikipediaUrl:undefined});
   }else{
    if(typeof r.path!=='string'||typeof r.source!=='string'||!safePoint(r.coordinate))continue;
