@@ -71,7 +71,7 @@ export function FerrataIndexV1({
     <IndexTemplate
       filters={filters}
       title="FERRATE."
-      description="Vie ferrate e sentieri attrezzati, con relazioni e gradi di difficoltà."
+      description="Vie ferrate documentate e tracciati cartografici, con dati e difficoltà quando disponibili."
       headingSlot={<span className="cbv1-index__eyebrow">ATLANTE / PERCORSI ATTREZZATI</span>}
       items={items}
       getKey={item => item.id}
@@ -93,3 +93,4 @@ export function FerrataIndexV1({
     <details className="cbv1-explore__source"><summary>Fonti e sicurezza</summary><p>I punti sono riferimenti documentali, non indicazioni di attacco. I tratti OSM non attestano un itinerario continuo o la percorribilità. Verifica le condizioni prima della partenza.</p></details>
   </AtlasShell>;
 }
+

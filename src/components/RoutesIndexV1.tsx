@@ -11,6 +11,7 @@ import { RouteThumb } from './RouteThumb';
 import { AtlasIcon } from './AtlasIcon';
 import { loadReviewedVieferrate, type ReviewedVieferrate } from '../lib/ferrataVieferrateReviewed';
 import { ferrataHref } from '../lib/ferrataRelease';
+import { cortinaSourceDocuments, cortinaSourceHref } from '../lib/ferrataCortinaSources';
 import equippedTrails from '../data/equipped-trails-v1.json';
 
 const equippedBySlug:Record<string,{name:string;sourceUrl:string}>=equippedTrails;
@@ -87,9 +88,11 @@ function PublishedTrailBatch({kind}:{kind:keyof typeof publishedTrailBatches}) {
 function EquippedDossiers() {
   const [rows,setRows]=useState<ReviewedVieferrate[]>([]);
   useEffect(()=>{let active=true;void loadReviewedVieferrate().then(all=>{if(active)setRows(all.filter(x=>x.kind==='equipped_trail'));}).catch(()=>{});return()=>{active=false;};},[]);
-  if(!rows.length)return null;
-  return <details className="cbv1-route__scope"><summary>Sentieri attrezzati documentati ({rows.length})</summary>
+  const documents=cortinaSourceDocuments.filter(x=>x.tourKind==='equipped_trail_g0');
+  if(!rows.length&&!documents.length)return null;
+  return <details className="cbv1-route__scope"><summary>Sentieri attrezzati documentati ({rows.length+documents.length})</summary>
     {rows.map(row=><IndexResultRow key={row.canonicalId} href={ferrataHref(row.slug)} title={row.name} eyebrow="SENTIERO ATTREZZATO" summary={row.editorial.summary} facts={<span><AtlasIcon name="anchor"/> Sentiero attrezzato</span>}/>)}
+    {documents.map(row=><IndexResultRow key={row.id} href={cortinaSourceHref(row.slug)} title={row.name} eyebrow="SENTIERO ATTREZZATO · DOCUMENTO" summary={row.sourceRegionalContext} facts={<span><AtlasIcon name="anchor"/> Posizione e tracciato non verificati</span>}/>)}
   </details>;
 }
 

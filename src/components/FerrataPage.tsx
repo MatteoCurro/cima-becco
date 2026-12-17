@@ -384,9 +384,9 @@ export function FerrataPage(){
       .some(t=>t.toLocaleLowerCase('it-IT').includes(query.trim().toLocaleLowerCase('it-IT'))))
   ),[reviewed,query,grade]);
   const sourceMatches=useMemo(()=>cortinaSourceDocuments.filter(item=>
-    !query.trim()||[item.name,item.sourceRegionalContext,item.startAsText||'',
+    item.tourKind!=='equipped_trail_g0' && (!query.trim()||[item.name,item.sourceRegionalContext,item.startAsText||'',
       item.endAsText||'',item.supportPlacesAsText||''].some(t=>
-        t.toLocaleLowerCase('it-IT').includes(query.trim().toLocaleLowerCase('it-IT')))),[query]);
+        t.toLocaleLowerCase('it-IT').includes(query.trim().toLocaleLowerCase('it-IT'))))),[query]);
   const people=usePublicCompletionCounts('ferrata',[
     ...matches.map(item=>item.slug),...reviewedMatches.map(item=>item.slug),
   ]);
