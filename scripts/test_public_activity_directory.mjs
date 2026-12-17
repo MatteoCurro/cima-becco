@@ -75,6 +75,8 @@ test('macro 3 only promotes an explicitly approved OSM itinerary with the origin
  assert.equal(reviewedOsmItinerary({...r,coordinates:[[11.1,46.1,0],[11.3,46.3,0]]},[approval]),null);
  assert.equal(reviewedOsmItinerary({...r,sourceUrl:'https://www.openstreetmap.org/relation/998'},[approval]),null);
  assert.equal(reviewedOsmItinerary(r,[]),null);
+ const component={...r,name:'Allacc. Anello Deiva - Pian d’Erro'};
+ assert.equal(reviewedOsmItinerary(component,[{...approval,mode:'anello',sourceName:component.name}]),null);
 });
 
 test('approved source identities still match the original repository GPX geometry',()=>{

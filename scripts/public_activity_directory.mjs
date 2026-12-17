@@ -5,9 +5,10 @@ import {createHash} from 'node:crypto';
 const cutover=JSON.parse(readFileSync(new URL('./route_catalog_cutover_v1.json',import.meta.url),'utf8'));
 const c2cTypes=JSON.parse(readFileSync(new URL('./route_catalog_c2c_types_v1.json',import.meta.url),'utf8'));
 const sourceTypes=new Map(c2cTypes.records.map(x=>[x.id,x]));
+const loopComponentName=name=>/\b(?:tappa|allacc\w*|raccord\w*|collegamento|innesto|chiusura dell.anello|bivio)\b|\bda\b.{2,100}\ba\b|\bvariante\b|\banello di besozzo\s*-\s*[^/]+\/[^/]+/i.test(name);
 export function reviewedOsmItinerary(r,reviews=cutover.reviews){
  const approval=reviews.find(x=>x.slug===r.slug);
- if(!approval||(approval.sourceName&&r.name!==approval.sourceName)||r.activity!=='hike'||r.source!=='curated'||r.country!=='Italy'||r.licence!=='ODbL 1.0 · © OpenStreetMap contributors'||r.sourceUrl!=='https://www.openstreetmap.org/relation/'+r.slug.slice(11)||!Array.isArray(r.coordinates)||r.coordinates.length!==approval.pointCount)return null;
+ if(!approval||(approval.sourceName&&approval.mode==='anello'&&loopComponentName(approval.sourceName))||(approval.sourceName&&r.name!==approval.sourceName)||r.activity!=='hike'||r.source!=='curated'||r.country!=='Italy'||r.licence!=='ODbL 1.0 · © OpenStreetMap contributors'||r.sourceUrl!=='https://www.openstreetmap.org/relation/'+r.slug.slice(11)||!Array.isArray(r.coordinates)||r.coordinates.length!==approval.pointCount)return null;
  const shape=[r.coordinates.map(p=>p.slice(0,2))];
  const sha=createHash('sha256').update(JSON.stringify(shape)).digest('hex');
  return sha===approval.xySha256?approval:null;
