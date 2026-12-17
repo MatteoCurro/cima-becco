@@ -4,8 +4,8 @@
  */
 import {readFileSync,writeFileSync,existsSync} from 'node:fs';
 import {join} from 'node:path';
-const routeKinds=new Set(['ski_tour','alpine_route','itinerary']);
-const targetKinds=new Set(['summit','refuge','climbing_crag']);
+const routeKinds=new Set(['ski_tour','alpine_route','itinerary','ferrata']);
+const targetKinds=new Set(['summit','refuge','climbing_crag','bivouac','pass']);
 const safePath=p=>typeof p==='string'&&/^\/[A-Za-z0-9_-]+(?:\/[A-Za-z0-9_-]+)+\/$/.test(p);
 const key=(kind,id)=>kind+':'+id;
 const escape=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -26,12 +26,12 @@ export function resolveVerifiedRouteAssociations(snapshot,catalog,output){
  }
  for(const edge of snapshot.edges){
   const {route_kind,route_id,target_kind,target_id,type}=edge;
-  if(!routeKinds.has(route_kind)||!/^c2c:route:[1-9]\d*$/.test(route_id)||!targetKinds.has(target_kind)||typeof target_id!=='string'||!target_id||!['related_to','destination_summit'].includes(type)||(type==='destination_summit'&&target_kind!=='summit'))throw Error('Invalid C2C source association');
+  if(!routeKinds.has(route_kind)||!(route_kind==='ferrata'?/^cb-ferrata-(?:vf-)?[0-9]+$/.test(route_id):/^c2c:route:[1-9]\d*$/.test(route_id))||!targetKinds.has(target_kind)||typeof target_id!=='string'||!target_id||!['related_to','destination_summit','documented_waypoint'].includes(type)||(type==='destination_summit'&&target_kind!=='summit'))throw Error('Invalid C2C source association');
   const a=key(route_kind,route_id),b=key(target_kind,target_id),pair=a+'|'+b;
   if(unique.has(pair))throw Error('Duplicate C2C source association');unique.add(pair);
   const from=actual.get(a),to=actual.get(b);
   if(!from||!to||ambiguous.has(a)||ambiguous.has(b)||from.path===to.path||!existsSync(join(output,from.path.slice(1),'index.html'))||!existsSync(join(output,to.path.slice(1),'index.html'))){missing++;continue;}
-  const relationType=type==='destination_summit'?'destination_summit':'source_association';
+  const relationType=type==='destination_summit'?'destination_summit':type==='documented_waypoint'?'documented_waypoint':'source_association';
   const outward={type:relationType,direction:'out',name:to.name,path:to.path};
   const inward={type:relationType,direction:'in',name:from.name,path:from.path};
   add(from,outward);add(to,inward);pairs.push({from,to,outward,inward,originalType:type});
@@ -39,7 +39,7 @@ export function resolveVerifiedRouteAssociations(snapshot,catalog,output){
  return {pairs,byPath,missing};
 }
 export function associationLabel(r){
- return r.type==='destination_summit'?(r.direction==='out'?'Cima principale documentata':'Percorso con questa cima principale'):(r.direction==='out'?'Luogo associato dalla fonte':'Percorso associato dalla fonte');
+ return r.type==='destination_summit'?(r.direction==='out'?'Cima principale documentata':'Percorso con questa cima principale'):r.type==='documented_waypoint'?(r.direction==='out'?'Luogo documentato lungo la traccia':'Percorso associato e riscontrato lungo la traccia'):(r.direction==='out'?'Luogo associato dalla fonte':'Percorso associato dalla fonte');
 }
 export function appendAssociationSections(output,byPath){
  for(const [path,relations] of byPath){

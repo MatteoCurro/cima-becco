@@ -1,0 +1,32 @@
+name: Route catalog macro 2 (geometry witnesses, read-only)
+on:
+  pull_request:
+    paths:
+      - 'scripts/audit_route_reconciliation_geometry.py'
+      - 'scripts/reconcile_route_catalog_macro2.py'
+      - 'tests/test_reconcile_route_catalog_macro2.py'
+      - '.github/workflows/route-catalog-macro2.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  witnesses:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test rules
+        run: PYTHONPATH=scripts python tests/test_reconcile_route_catalog_macro2.py
+      - name: Verify source geometry and provenance
+        run: python scripts/audit_route_reconciliation_geometry.py --repo . --out build/route-reconciliation
+      - uses: actions/upload-artifact@v4
+        with:
+          name: route-catalog-macro2-witnesses
+          path: build/route-reconciliation/
+          if-no-files-found: error
+          retention-days: 90

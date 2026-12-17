@@ -1,0 +1,40 @@
+{
+  "schema": "cimabecco.route-catalog-cutover.v1",
+  "reviews": [
+    {
+      "slug": "osm-hiking-20430828",
+      "xySha256": "bcd9cef98cd1feaf8ac10adeb841c9ad114c18409009622e0b59e5ba237e77d2",
+      "pointCount": 178,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_45_9_004.json"
+    },
+    {
+      "slug": "osm-hiking-7766769",
+      "xySha256": "75685c856a1f7236a930dbe4a3fdbebb7e8bdc47aafc43ea5789649d3bdbfa7f",
+      "pointCount": 129,
+      "mode": "traversata",
+      "sourceFile": "public/data/routes-tiles/it_44_11_002.json"
+    },
+    {
+      "slug": "osm-hiking-21092966",
+      "xySha256": "d2fcdc59450280a5c008e3e0dc6894d365edd2a1731271e76cc44650171a2dfa",
+      "pointCount": 83,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_11_001.json"
+    },
+    {
+      "slug": "osm-hiking-7793053",
+      "xySha256": "5c5fcb042494603cab62e699fa335da8ebd515be5582f6ca7ea63c47ddd63e63",
+      "pointCount": 124,
+      "mode": "traversata",
+      "sourceFile": "public/data/routes-tiles/it_44_11_002.json"
+    },
+    {
+      "slug": "osm-hiking-10632339",
+      "xySha256": "79f8e2b85c03c1e0716e53dcbe1bfa778479019edfbaa9252942736c3a86c1d6",
+      "pointCount": 77,
+      "mode": "traversata",
+      "sourceFile": "public/data/routes-tiles/it_44_11_000.json"
+    }
+  ]
+}

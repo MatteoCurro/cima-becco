@@ -47,7 +47,8 @@ test('home: focus reale e navigazione responsive',async({page})=>{
     await page.goto('/');
     await expect(page.locator('.cbv1-home h1.editorialHero')).toBeVisible();
     await expect(page.locator('.cbv1-home-map .cb-atlas-map-wrap')).toBeVisible();
-    await expect(page.locator('.cbv1-home .sideNav a[href="/#routes"]')).toBeVisible();
+    await expect(page.locator('.cbv1-home .sideNav a[href="/itinerari/"]')).toBeVisible();
+    await expect(page.locator('.cbv1-home .sideNav a[href="/#routes"]')).toHaveCount(0);
     expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width+3);
   }
 });
@@ -232,9 +233,12 @@ test('unico selettore: cambia categoria e mostra solo i filtri pertinenti',async
   const sourceFilters=page.locator('.cbv1-rail .filterPanel');
   await expect(sourceFilters).toBeVisible();
   await expect(sourceFilters.locator('select').last()).toBeVisible();
-  await selector.getByRole('tab',{name:'Sentieri'}).click();
-  await expect(page).toHaveURL(/#routes$/);
-  await expect(page.locator('.cb-browse-tabs a.is-active')).toHaveText('Sentieri');
+  await expect(selector.getByRole('tab',{name:'Rete sentieristica'})).toHaveCount(0);
+  await selector.getByRole('tab',{name:'Itinerari',exact:true}).click();
+  await expect(page).toHaveURL(/itinerari\/$/);
+  await expect(page.locator('.cb-browse-tabs a.is-active')).toHaveText('Itinerari');
+  await page.goto('/#routes');
+  await expect(page.locator('.cb-browse-tabs [aria-selected=true]')).toHaveText('Rete sentieristica');
   await expect(page.getByRole('group',{name:'Tipologia di sentiero'})).toBeVisible();
   await expect(page.getByRole('button',{name:'Con recapiti'})).toHaveCount(0);
 });
@@ -564,3 +568,4 @@ test('scheda rifugio: profilo completo CAI, mappa non ridimensionata e sezioni n
     },{width}),{timeout:10000,message:'Larghezza mappa rifugio a '+width+'px'}).toBe(true);
   }
 });
+

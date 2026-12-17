@@ -1,0 +1,11 @@
+# Bonifica percorsi — cutover macro 3
+
+Contratto vincolante: Bibbia, §35 (macro 1), e manifest macro 2 del 17 dicembre 2026. Non si introduce un layout né una nuova fonte di verità. L'atto di classificazione non modifica le geometrie o i permalink.
+
+- Gli indici V1 danno priorità a Itinerari, Ferrate, Trekking, Scialpinismo e Vie alpinistiche. La rete sentieristica mantiene il proprio URL e la consultazione sulla mappa, con voce nel footer.
+- Cinque percorsi OSM già esistenti sono ammessi alla proiezione degli itinerari soltanto se corrispondono identità OSM, licenza, numero di campioni e hash XY del manifest. Nessuna copia di tracce e nessuna nuova scheda duplicata. Gli altri due candidati senza asset canonico restano rete cartografica.
+- Le cinque esperienze C2C con geometria verificata, senza equivalenza forte e con titolo localizzato entrano nell'import batch sigillato `route-catalog-macro3-localized-20261217` e nella coda CMS; la prova SQL mantiene invariati i precedenti quality gate. I tre accessi a parete non diventano itinerari. Per i percorsi a più giorni e di andata, i dati riportati dalla fonte distinguono durata e lunghezza geometrica dal totale dell'escursione. Nessun sentiero viene presentato come percorribile oggi.
+- Conferma diritti data dal titolare del progetto il 17/12/2026: il database conserva licenza CC BY-SA 3.0 e URL di attribuzione di ogni documento. I 11.286 documenti route C2C con questi esatti metadati passano da review a permitted; ciò non equivale ad approvazione geometrica/editoriale.
+- Associazioni C2C: snapshot identitario ampliato, conservando le cime principali già riconciliate. Le associazioni fonte+geometria sono etichettate come tali e reciproche solo per schede realmente pubblicate e risolte univocamente. Le prossimità restano contesto non navigabile, non accessi.
+- Non si sopprimono i record della rete, non si fondono le singole linee attrezzate con la scheda ferrata per sola somiglianza, non si cambia l'entità canonica o il percorso di pubblicazione.
+- Rollback: ripristinare il commit precedente per il frontend; usare il publisher cumulativo e la procedura di rollback release esistente per il batch C2C. I cinque record e i quattro collegamenti hanno identità/evidenze di batch separate. Non eliminare le geometrie di fonte.

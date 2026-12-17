@@ -1,9 +1,10 @@
-import {mkdirSync,writeFileSync} from 'node:fs';
+import {mkdirSync,writeFileSync,readFileSync} from 'node:fs';
 import {join,dirname} from 'node:path';
 import {routeSections,publicRouteRows,validatePublicRoute} from '../supabase/functions/atlas-v2-private-queue-worker/route_catalog.mjs';
 import {activityRows,renderRouteDirectory} from './public_activity_directory.mjs';
 export const gpxPath=r=>'atlas/c2c-route-gpx/c2c-'+r.id.split(':').at(-1)+'.gpx';
 const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&apos;');
+const reviewedModes=JSON.parse(readFileSync(new URL('./route_catalog_c2c_cutover_v1.json',import.meta.url),'utf8'));
 const labels={ski_tour:'Scialpinismo',alpine_route:'Vie alpinistiche',itinerary:'Itinerari escursionistici'};
 const ratings={global_rating:'Difficoltà alpinistica',ski_rating:'Difficoltà sciistica',ski_exposition:'Esposizione sciistica',engagement_rating:'Impegno',equipment_rating:'Attrezzatura',rock_free_rating:'Grado libero',rock_required_rating:'Grado obbligatorio',ice_rating:'Difficoltà su ghiaccio',mixed_rating:'Difficoltà su misto',hiking_rating:'Scala escursionistica'};
 const reportedNumber={route_length:'Lunghezza riportata',height_diff_up:'Dislivello positivo riportato',height_diff_down:'Dislivello negativo riportato',elevation_min:'Quota minima riportata',elevation_max:'Quota massima riportata'};
@@ -32,6 +33,13 @@ export function renderC2cRoutePages({catalog,dist,site,page,crumbs,legacy=[]}){
   const fact=(label,value)=>'<li><strong>'+esc(value)+'</strong>'+esc(label)+'</li>';
   const technical=Object.entries(ratings).filter(([k])=>typeof r.reported[k]==='string'&&r.reported[k].trim()).map(([k,label])=>({label,value:r.reported[k]}));
   const sourceFacts=Object.entries(reportedNumber).filter(([k])=>typeof r.reported[k]==='number'&&Number.isFinite(r.reported[k])&&r.reported[k]>=0).map(([k,label])=>({label,value:mt(r.reported[k])}));
+  const reviewed=reviewedModes[r.id.split(':').at(-1)];
+  if(reviewed){
+   if(reviewed.modes.length===1&&reviewed.modes[0]==='loop')sourceFacts.push({label:'Andamento documentato',value:'Anello'});
+   else if(reviewed.modes.length===1&&reviewed.modes[0]==='return_same_way')sourceFacts.push({label:'Rientro indicato',value:'Stessa via; la lunghezza geometrica riguarda la traccia fornita, non necessariamente il totale'});
+   else if(reviewed.modes.length>1)sourceFacts.push({label:'Andamento',value:'Varianti riportate dalla fonte; la lunghezza si riferisce alla sola traccia fornita'});
+   if(reviewed.days.length)sourceFacts.push({label:'Durata riportata',value:reviewed.days.join('–')+' giorni'});
+  }
   // A compact read-model from the same authorized corpus, not the deduplicated
   // index: old direct URLs remain reachable even if excluded from distribution.
   details.push({id:r.id,name:r.name,path:'/'+path,source:'Camptocamp',gpxPath:'data/'+gpx,

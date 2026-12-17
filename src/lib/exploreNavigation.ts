@@ -6,7 +6,7 @@ export type ExploreKind = ActivityDirectoryKind|'routes'|'ferrate'|'peaks'|'pass
 export const EXPLORE_CATEGORIES: ReadonlyArray<{
   id:ExploreKind;label:string;menuLabel:string;hash:string;enabled:boolean;group:'Percorsi'|'Luoghi'|'Arrampicata'|'Organizzazioni';
 }> = [
-  {id:'routes',label:'Sentieri',menuLabel:'Sentieri ed escursioni',hash:'routes',enabled:true,group:'Percorsi'},
+  {id:'routes',label:'Rete sentieristica',menuLabel:'Rete sentieristica',hash:'routes',enabled:true,group:'Percorsi'},
   {id:'ferrate',label:'Ferrate',menuLabel:'Vie ferrate · dossier verificati',hash:'ferrate',enabled:true,group:'Percorsi'},
   {id:'trekking',label:'Trekking',menuLabel:'Trekking e Alte Vie',hash:'atlante/trekking',enabled:true,group:'Percorsi'},
   {id:'peaks',label:'Cime',menuLabel:'Cime e montagne',hash:'map',enabled:true,group:'Luoghi'},
@@ -28,8 +28,14 @@ export const ACTIVITY_DIRECTORIES = [
 ] as const;
 export const activityDirectoryHref=(path:string)=>homeHref()+path;
 export const isActivityDirectoryKind=(value:string):value is ActivityDirectoryKind=>ACTIVITY_DIRECTORIES.some(category=>category.id===value);
+// The network remains addressable, but is no longer a primary activity.
+export const PRIMARY_EXPLORE_ITEMS = [
+ ...ACTIVITY_DIRECTORIES.filter(c=>c.id==='itinerari').map(c=>({...c,href:activityDirectoryHref(c.path),enabled:true})),
+ ...EXPLORE_CATEGORIES.filter(c=>c.id==='ferrate'||c.id==='trekking').map(c=>({...c,href:homeHref(c.hash)})),
+ ...ACTIVITY_DIRECTORIES.filter(c=>c.id==='sci-alpinismo'||c.id==='vie-alpinistiche').map(c=>({...c,href:activityDirectoryHref(c.path),enabled:true})),
+ ...EXPLORE_CATEGORIES.filter(c=>!['routes','ferrate','trekking'].includes(c.id)).map(c=>({...c,href:homeHref(c.hash)})),
+ ...ACTIVITY_DIRECTORIES.filter(c=>c.id==='alpinisti').map(c=>({...c,href:activityDirectoryHref(c.path),enabled:true})),
+];
 export const exploreGroups = (['Percorsi','Luoghi','Arrampicata','Organizzazioni'] as const).map(title=>({
-  title,items:[...ACTIVITY_DIRECTORIES.filter(category=>category.group===title).map(category=>({label:category.menuLabel,href:activityDirectoryHref(category.path)})),...EXPLORE_CATEGORIES.filter(category=>category.group===title).map(category=>({
-    label:category.menuLabel,href:category.enabled?homeHref(category.hash):null,
-  }))],
+  title,items:PRIMARY_EXPLORE_ITEMS.filter(c=>c.group===title).map(c=>({label:c.menuLabel,href:c.enabled?c.href:null})),
 }));

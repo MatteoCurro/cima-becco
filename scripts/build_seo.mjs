@@ -608,7 +608,7 @@ function placePage({ slug, name, lat, lng, heightM, kind, country, countryCode, 
 <ul class="facts">${heightM ? `<li><strong>${metres(heightM)}</strong>elevation</li>` : ''}<li><strong>${lat.toFixed(4)}, ${lng.toFixed(4)}</strong>coordinates</li>${routesHere.length ? `<li><strong>${routesHere.length}</strong>GPX route${routesHere.length === 1 ? '' : 's'}</li>` : ''}</ul>
 ${image ? `<figure><img src="${escape(image)}" alt="${escape(name)}" loading="lazy"><figcaption>Fotografia del luogo</figcaption></figure>` : ''}
 <p>${escape(description)}</p>
-${routesHere.length ? `<h2>GPX routes here</h2><ul class="list">${routesHere.map((route) => `<li><a href="${SITE}/route/${route.slug}/">${escape(route.name)}</a> · ${km(route.distanceM)}</li>`).join('')}</ul>` : ''}
+${routesHere.length ? `<h2>Rete sentieristica circostante</h2><p>Contesto cartografico, non accessi documentati.</p><ul class="list">${routesHere.map((route) => `<li>${escape(route.name)} · ${km(route.distanceM)}</li>`).join('')}</ul>` : ''}
 <p><a class="cta" href="${appLink(`#venue/${slug}`)}">Open ${escape(name)} on the map</a></p>`,
   });
 }
@@ -1286,7 +1286,7 @@ for (const route of routes) {
       ${route.network ? `<div><dt>Rete</dt><dd>${escape(route.network)}</dd></div>` : ''}
     </dl>
     ${official ? `<p><a href="${escape(official)}" rel="noopener noreferrer" target="_blank">Consulta la scheda del gestore ${SEO_ARROW}</a></p>` : ''}
-    ${passes.length ? `<h2>Cime e luoghi vicini</h2><ul class="list">${passes.map((v) => `<li><a href="${SITE}/place/${v.slug}/">${escape(v.name)}</a></li>`).join('')}</ul>` : ''}
+    ${passes.length ? `<h2>Cime e luoghi vicini (contesto cartografico)</h2><ul class="list">${passes.map((v) => `<li><a href="${SITE}/place/${v.slug}/">${escape(v.name)}</a></li>`).join('')}</ul>` : ''}
     ${route.stops?.length ? `<h2>Rifugi, bivacchi e paesi lungo il percorso</h2><p>Luoghi geograficamente vicini al GPX, non accessi garantiti.</p><ul class="list">${route.stops.slice(0,12).map(s=>{
       const current=alpinePlaceBySlug.get(s.slug);
       const currentKind=current?.kind||s.kind;
@@ -2060,3 +2060,4 @@ if(dossierManagementEnabled){
 }
 
 console.log(`SEO: ${pages.length.toLocaleString('en')} pages, sitemap with ${sitemapReport.totalUrls.toLocaleString('en')} URLs, robots.txt, llms.txt for ${SITE}`);
+

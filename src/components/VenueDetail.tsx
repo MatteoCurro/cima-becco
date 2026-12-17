@@ -746,7 +746,7 @@ function aboutFallback(venue: Venue, typeLabel: string, area: string | null, hei
     return `A ${venue.storeys ?? ''}-storey residential block${where}, climbed by its public stairwell. ${heightText} from the ground floor to the top landing. Check the stairwell is open before you go and keep noise down for residents.`.replace('  ', ' ');
   }
   if (venue.type === 'hill') return `Cima${area ? ' nell’area ' + area : ''}. ${heightText}. Le informazioni sugli accessi e sui punti di appoggio vengono presentate solo quando i dati cartografici permettono collegamenti espliciti o di prossimità.`;
-  const routes = routeCount > 0 ? `${routeCount} percorsi associati al luogo.` : 'Non ci sono ancora percorsi collegati al luogo.';
+  const routes = routeCount > 0 ? `${routeCount} tracce cartografiche nel contesto del luogo.` : 'Non ci sono ancora percorsi collegati al luogo.';
   return `${typeLabel}${where}, ${heightText}. ${routes}`;
 }
 
@@ -901,7 +901,7 @@ function VenueDetailInner({
                 {id:'cb-summit-access',label:'Accessi e ferrate',icon:'route' as const},
                 {id:'cb-summit-support',label:'Rifugi e bivacchi',icon:'house' as const},
               ]:[
-                {id:'cb-venue-routes',label:'Percorsi',icon:'map' as const},
+                {id:'cb-venue-routes',label:'Rete sentieristica',icon:'map' as const},
               ]),
               {id:'cb-venue-planning',label:'Meteo e pianificazione',icon:'route'},
               {id:'reviews',label:'Recensioni'},
@@ -969,7 +969,8 @@ function VenueDetailInner({
             </section>
 
             {!isSummit&&<section id="cb-venue-routes" className="venue-detail-section cb-detail-group venue-routes-section">
-              <h2>Percorsi e itinerari collegati</h2>
+              <h2>Rete sentieristica circostante</h2>
+              <p>Contesto cartografico, non itinerari o accessi documentati al luogo.</p>
               {routes.length > 0 ? (
                   <div className="venue-route-grid">
                     {routes.map((route) => (

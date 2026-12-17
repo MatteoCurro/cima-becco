@@ -129,7 +129,7 @@ function PassDetail({feature}: {feature:NaturalPass}){
       {id:'cb-pass-essential',label:'Dati',icon:'compass'},
       {id:'cb-pass-about',label:'Il luogo',icon:'mountain'},
       {id:'cb-pass-nearby',label:'Dintorni',icon:'location-dot'},
-      {id:'cb-pass-routes',label:'Sentieri',icon:'route'},
+      {id:'cb-pass-routes',label:'Rete sentieristica',icon:'route'},
       ...(water.length?[{id:'cb-pass-water',label:'Acqua',icon:'water' as const}]:[]),
       {id:'cb-pass-weather',label:'Meteo',icon:'compass'},
       {id:'cb-pass-map',label:'Mappa',icon:'map'},

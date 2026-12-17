@@ -1,0 +1,41 @@
+{
+  "1467601": {
+    "modes": [
+      "loop"
+    ],
+    "days": [
+      "3"
+    ]
+  },
+  "1467980": {
+    "modes": [
+      "loop"
+    ],
+    "days": [
+      "3"
+    ]
+  },
+  "1471518": {
+    "modes": [
+      "loop"
+    ],
+    "days": [
+      "5",
+      "6"
+    ]
+  },
+  "1788600": {
+    "modes": [
+      "return_same_way",
+      "loop",
+      "traverse"
+    ],
+    "days": []
+  },
+  "1955684": {
+    "modes": [
+      "return_same_way"
+    ],
+    "days": []
+  }
+}

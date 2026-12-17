@@ -137,8 +137,8 @@ export function RoutesIndexV1({
     {mapNotice&&<p role="status" className="cbv1-route__scope" data-route-view={viewStatus}>{mapNotice}</p>}
     <IndexTemplate
       filters={<>{!savedOnly&&!ranking&&<><PublishedTrailBatch kind="loops"/><PublishedTrailBatch kind="memo"/></>}{filters}</>}
-      title="SENTIERI."
-      description="Percorsi a piedi e tracce georeferenziate. Distanza, dislivello e segnavia sono presentati con il loro livello di evidenza: una linea GPX non certifica la manutenzione o la difficoltà tecnica."
+      title="RETE SENTIERISTICA."
+      description="Rete cartografica di sentieri e tracce georeferenziate, distinta dagli itinerari documentati. Distanza, dislivello e segnavia sono presentati con il loro livello di evidenza: una linea GPX non certifica la manutenzione o la difficoltà tecnica."
       headingSlot={<span className="cbv1-index__eyebrow">ATLANTE / RETE ESCURSIONISTICA</span>}
       items={rows.slice(0,limit)}
       getKey={route=>route.source+':'+route.slug}
