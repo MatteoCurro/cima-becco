@@ -46,6 +46,20 @@ Deno.serve(async req=>{
  try{
  const action=new URL(req.url).searchParams.get('action')??'';
  if(action==='fingerprint')return json(await fingerprint(sql));
+
+ // Identity-only export for the canonical public relation read-model.
+ // The SQL view is private. This endpoint requires trusted GitHub main OIDC.
+ // Never export historical evidence JSON, drafts as public links or source media.
+ if(action==='relations-fingerprint'&&mode==='main'){
+  const [r]=await sql.unsafe("select count(*)::int as count,md5(coalesce(string_agg(from_entity_id::text||':'||to_entity_id::text||':'||relation_type||':'||coalesce(source_path,'')||':'||coalesce(target_path,'')||':'||review_state||':'||coalesce(evidence_method,'')||':'||coalesce(evidence_status,''),',' order by from_entity_id,to_entity_id,relation_type),'')) as digest from cima_atlas_v2_private.relation_reconciliation_v1");
+  return json({schema:'cimabecco.atlas-relations-fingerprint.v1',count:r.count,digest:r.digest});
+ }
+ if(action==='relations-page'&&mode==='main'){
+  const {cursor}=await req.json();
+  if(!cursor||typeof cursor!=='object'||!uuid.test(cursor.from??'')||!uuid.test(cursor.to??'')||typeof cursor.type!=='string'||cursor.type.length>64)return json({error:'cursor'},400);
+  const rows=await sql.unsafe("select v.from_entity_id as source_entity_id,v.to_entity_id as target_entity_id,v.relation_type,v.source_kind,v.target_kind,v.source_path,v.target_path,v.source_publication_state,v.target_publication_state,v.review_state,v.evidence_method,v.evidence_status,a.atlas_id as source_id,b.atlas_id as target_id from cima_atlas_v2_private.relation_reconciliation_v1 v join public.cima_atlas_entities a on a.entity_id=v.from_entity_id join public.cima_atlas_entities b on b.entity_id=v.to_entity_id where (v.from_entity_id,v.to_entity_id,v.relation_type)>($1::uuid,$2::uuid,$3::text) order by v.from_entity_id,v.to_entity_id,v.relation_type limit 500",[cursor.from,cursor.to,cursor.type]);
+  return json({rows});
+ }
  if(action==='release-state'&&mode==='main'){
   const [h]=await sql.unsafe("select active_sha,staged_sha,stage_id,stage_kind from cima_atlas_v2_private.release_head where singleton");
   const [q]=await sql.unsafe("select count(*)::int as pending from cima_atlas_v2_private.publication_queue where state='ready_for_shadow'");

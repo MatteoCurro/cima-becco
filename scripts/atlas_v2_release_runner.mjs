@@ -25,9 +25,58 @@ const action=process.argv[2];
 if(action==='plan'){
  const s=await (await call('release-state')).json();
  const lane=process.env.ATLAS_RELEASE_LANE??(process.env.GITHUB_EVENT_NAME==='push'?'data':'cms');
- const plan=releasePlan(s,lane);
+ let plan=releasePlan(s,lane);
+ // A change to canonical relations must publish even when no CMS content
+ // revision is queued. Compare the private graph fingerprint to the live
+ // public read-model; never export the private graph to the browser.
+ if(lane==='cms'&&!plan.build){
+  const graph=await (await call('relations-fingerprint')).json();
+  if(graph.schema!=='cimabecco.atlas-relations-fingerprint.v1'||!Number.isInteger(graph.count)||graph.count<0||!/^[a-f0-9]{32}$/.test(graph.digest))throw Error('Invalid relation fingerprint');
+  const url='https://www.cimabecco.it/data/atlas/relations-v1/index.json?graph-check='+encodeURIComponent(process.env.GITHUB_RUN_ID??'0');
+  const live=await fetch(url,{headers:{'Cache-Control':'no-cache'},signal:AbortSignal.timeout(30000)});
+  if(live.status!==404&&!live.ok)throw Error('Live relation read model unavailable: '+live.status);
+  const old=live.ok?await live.json():null;
+  if(old&&old.schema!=='cimabecco.atlas-relations-public.v1')throw Error('Invalid live relation read model');
+  if(old?.sourceFingerprint!==graph.digest){
+   plan={...plan,build:true};console.log(JSON.stringify({canonicalRelationsChanged:true,graphCount:graph.count}));
+  }
+ }
  fs.appendFileSync(process.env.GITHUB_OUTPUT,'build='+plan.build+'\nmode='+plan.mode+'\nlane='+plan.lane+'\n');
  console.log(JSON.stringify({...plan,pending:s.pending,staged:Boolean(s.stage_id)}));
+}else if(action==='relations'){
+ // Keyset export under GitHub Actions OIDC. Only the publisher runner sees
+ // the raw canonical UUIDs; the output stays outside public/ and dist/.
+ const first=await (await call('relations-fingerprint')).json();
+ if(first?.schema!=='cimabecco.atlas-relations-fingerprint.v1'||!Number.isInteger(first.count)||first.count<0||first.count>120000||!/^[a-f0-9]{32}$/.test(first.digest))throw Error('Invalid canonical graph fingerprint');
+ const uuid=/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/;
+ let cursor={from:'00000000-0000-0000-0000-000000000000',to:'00000000-0000-0000-0000-000000000000',type:''};
+ const key=x=>[x.source_entity_id,x.target_entity_id,x.relation_type].join('|');
+ const rows=[];
+ for(let page=0;page<=Math.ceil(first.count/500)+1;page++){
+  const result=await (await call('relations-page',{cursor})).json();
+  if(!Array.isArray(result.rows)||result.rows.length>500)throw Error('Invalid relation page');
+  if(!result.rows.length)break;
+  let previous=[cursor.from,cursor.to,cursor.type].join('|');
+  for(const entry of result.rows){
+   const current=key(entry);
+   if(!uuid.test(entry.source_entity_id??'')||!uuid.test(entry.target_entity_id??'')||current<=previous||
+      typeof entry.source_id!=='string'||typeof entry.target_id!=='string'||!entry.relation_type||
+      !['published','draft'].includes(entry.source_publication_state)||
+      !['published','draft'].includes(entry.target_publication_state))throw Error('Out-of-order or invalid relation evidence');
+   previous=current;rows.push(entry);
+  }
+  const last=result.rows.at(-1);
+  cursor={from:last.source_entity_id,to:last.target_entity_id,type:last.relation_type};
+  if(rows.length>first.count)throw Error('Graph page grew during export');
+ }
+ const final=await (await call('relations-fingerprint')).json();
+ if(rows.length!==first.count||final.count!==first.count||final.digest!==first.digest)throw Error('Concurrent relation modification: no publication');
+ fs.mkdirSync(root,{recursive:true});
+ fs.writeFileSync(join(root,'relations-private.json'),JSON.stringify({
+  schema:'cimabecco.atlas-relations-private.v1',sourceFingerprint:first.digest,
+  expectedEdges:first.count,rows
+ })+'\n',{flag:'wx',mode:0o600});
+ console.log(JSON.stringify({canonicalRelationSnapshot:true,count:rows.length,sourceFingerprint:first.digest}));
 }else if(action==='reuse'){
  fs.mkdirSync(root,{recursive:true});
  const s=await (await call('release-state')).json(),target=s.stage_id?s.staged_sha:s.active_sha;

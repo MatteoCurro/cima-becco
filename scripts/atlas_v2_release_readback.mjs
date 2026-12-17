@@ -12,7 +12,8 @@ import {isPublisherDataset} from './atlas_v2_release_delta.mjs';
 
 const origin='https://www.cimabecco.it';
 const manifestPath='atlas/publisher-readback-v1.json';
-const fixed=['atlas/refuges-v1.json','atlas/shelters-v1.json'];
+const fixed=['atlas/refuges-v1.json','atlas/shelters-v1.json','atlas/relations-v1/index.json',
+ ...Array.from({length:32},(_,i)=>'atlas/relations-v1/'+String(i).padStart(2,'0')+'.json')];
 const catalogPath='atlas/editorial-catalog-v1.json';
 const maxPaths=2500;
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
