@@ -31,7 +31,7 @@ import { mergeSettlementsForSeo } from './merge_settlements_for_seo.mjs';
 import { applyRuralStructureEvidence } from '../src/lib/ruralStructureEvidence.js';
 import {routeDataset,publicRouteRows} from '../supabase/functions/atlas-v2-private-queue-worker/route_catalog.mjs';
 import {renderC2cRoutePages} from './c2c_route_pages.mjs';
-import {renderMountaineerDirectory,writeOsmFerrataProjection} from './public_activity_directory.mjs';
+import {renderMountaineerDirectory,selectPublicMountaineers,writeOsmFerrataProjection} from './public_activity_directory.mjs';
 import { c2cSummitRows } from '../src/lib/c2cSummitRelease.mjs';
 import { makeCentralCredits } from './build_source_credits.mjs';
 import { buildClimbingPermalinks } from '../src/lib/climbingPermalinks.mjs';
@@ -320,6 +320,7 @@ const peopleReleasePath=join(DATA,'atlas','people-v1.json');
 const peopleRelease=existsSync(peopleReleasePath)?readJson(peopleReleasePath):null;
 const people=peopleRelease?.releaseChannel==='ALPINE_PEOPLE_LINKS' &&
     Array.isArray(peopleRelease?.entities)?peopleRelease.entities:[];
+ const publishedMountaineersByQid=new Map(selectPublicMountaineers(people).map(person=>[person.qid,person.name]));
 // CAI organizations: verified G1 stays noindex; G2 receives an HTML dossier.
 // Read only an explicitly published release. Incomplete, disputed and G0
 // records can never leak into SEO or the generated sitemap.
@@ -1608,7 +1609,8 @@ for(const e of municipalities) {
      people.map(person=>'<article>'+
        (person.portrait?.url&&person.portrait.portraitCandidate&&person.portrait.subjectVerified&&person.portrait.reuseAllowed?
          '<img src="'+escape(person.portrait.url)+'" width="140" loading="lazy" alt="'+escape('Immagine di '+person.name)+'">':'')+
-       '<strong>'+escape(person.name)+'</strong> · '+
+       '<strong>'+(person.qid&&publishedMountaineersByQid.get(person.qid)===person.name?
+         '<a href="'+SITE+'/alpinisti/#wikidata-'+person.qid.toLowerCase()+'">'+escape(person.name)+'</a>':escape(person.name))+'</strong> · '+
        escape(person.role||'')+' · '+escape(person.relationType==='birthplace_of'?'Nata/o qui':
        person.relationType==='historical_residence_of'?'Residenza storica':'Luogo di attività')+
        (person.birthDate?' · '+escape(person.birthDate):'')+
@@ -2034,7 +2036,7 @@ writeFileSync(
 // New typed dossiers do not displace any existing legacy path in the file-budget calculation.
 console.log('Verified C2C route dossiers:',renderC2cRoutePages({catalog:c2cRouteCatalog,dist:DIST,site:SITE,page,crumbs,legacy:routes}));
 console.log('OSM ferrata source routes:',writeOsmFerrataProjection(routes,DIST));
-console.log('Published legacy mountaineer directory:',renderMountaineerDirectory({people,site:SITE,page,crumbs,dist:DIST}));
+console.log('Published legacy mountaineer directory:',renderMountaineerDirectory({people,municipalities,site:SITE,page,crumbs,dist:DIST}));
 if(editorialCatalogEnabled){
   // Read-only inventory of actual generated public dossiers, not a second dataset.
   // Includes noindex dossiers, but not navigation pages, aliases or raw unrendered records.

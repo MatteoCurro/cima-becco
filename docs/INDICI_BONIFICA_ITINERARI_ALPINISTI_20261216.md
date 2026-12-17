@@ -13,3 +13,36 @@ Gate successivo: validare continuità reale/ordine dei segmenti rispetto ai nodi
 ## Alpinisti
 Archivio storico V9 recuperato byte per byte: artifact 16192143480, run 48112174345, SHA256 72a0ae9895383a76737deb86c2eaff9d9220855195e3ddca1332fc244d5edcd7. 485 persone, 2.853 eventi, 3.353 vie candidate nel report, 10.383 riferimenti, 293 menzioni, 1.030 partecipazioni originali, 1.468 collegamenti fonte; 134 persone prioritarie e 53 media candidati. Non pubblicare registry privato: publicationAllowed=false. Conservato anche in Supabase; incrociare QID e fonti dei candidati, verificare licenze/media e relazioni reali con cime/vie. I quattro lotti originali sono presenti anche nella Library.
 Il catalogo già pubblico people-v1.json contiene 1021 persone, 97 con ruoli alpinista, scialpinista, arrampicatore o guida alpina; 61 biografie, 32 foto candidate verificate. Esponiamo esclusivamente queste identità già pubbliche, filtrando i record G1/linked e le licenze; 11 QID si sovrappongono alle 213 private draft; 86 QID aggiuntivi, unione potenziale 299. Nessuna promozione diretta delle 213 bozze o dei 60 eventi. Prossimo gate: arricchimento per QID, unificazione canonica, 272 persone legacy senza QID e 2793 eventi residui, poi pubblicazione CMS della storia senza dichiarare tutte le ascensioni prime ascensioni.
+
+## Relazioni tra schede — ricognizione 17/12/2026
+Obiettivo: navigazione bidirezionale tra identità realmente pubbliche, senza nuova
+tassonomia, mappa parallela né promozione delle bozze storiche.
+
+- Nei 97 profili di alpinisti già pubblici, **95 nascite documentate** puntano,
+  con ID canonico e fonte Wikidata P19, a **45 comuni distinti** che possiedono
+  una scheda pubblica renderizzabile. La proiezione `activity-alpinisti-v1.json`
+  include ora collegamenti tipizzati (nascita, residenza, lavoro dove verificati),
+  senza coniare nuove identità e senza usare la sola omonimia.
+- Il dossier alpinista usa il modulo comune `DossierTemplate.related`;
+  le card dei personaggi nei comuni rimandano allo stesso permalink
+  `/alpinisti/#wikidata-q...` solo quando quel QID è incluso nella proiezione
+  pubblica, con nome coincidente. Gli altri restano consultabili con le fonti
+  esistenti, senza finti profili.
+- Restano protetti **60 eventi di prima ascensione candidati** (non tutti prime
+  ascensioni certificate), i collegamenti `ascension_of` alle cime e i soli
+  9 `participant_in` attualmente normalizzati; i 2.853 eventi dell'archivio V9
+  vanno riconciliati per fonte, cima, data e persona **prima** di essere
+  navigabili. Non pubblicare `publicationAllowed=false`.
+- Altre relazioni da sfruttare, già presenti nel DB/release: cima ↔ itinerario,
+  scialpinismo ↔ cima principale, vie alpinistiche ↔ cime/rifugi, trekking ↔
+  tappe, falesia ↔ settore ↔ via, oltre a partenza/arrivo e prossimità.
+  La proiezione C2C delle 406 coppie verificate è già descritta in
+  `C2C_VERIFIED_ROUTE_ASSOCIATIONS_20261216.md`: riusarla, non rigenerarla.
+- Semantica UI: **documentato / attraversa / termina / nelle vicinanze**
+  devono avere etichette diverse; non derivare accessibilità da prossimità.
+  Le relazioni reali si presentano in blocchi compatti del dossier condiviso.
+- Mappa: il tracciato della scheda resta protagonista. Gli itinerari collegati,
+  se hanno un GPX indipendente verificato, sono **secondari**, caricati on-demand
+  e visibili solo quando selezionati dal blocco relazioni, con stile attenuato e
+  legenda esplicita. Le ascensioni documentali senza GPX non generano linee
+  immaginarie. Nessun caricamento di decine di tracce in ogni scheda.

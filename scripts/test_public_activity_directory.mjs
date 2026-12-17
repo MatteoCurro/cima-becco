@@ -33,13 +33,19 @@ test('only rendered canonical dossiers and documented complete legacy excursions
 test('mountaineer projection keeps documented people and opens the same SPA, not private draft data',()=>{
  const dist=mkdtempSync(join(tmpdir(),'cb-people-'));
  try{
- const base={id:'person:Q1',qid:'Q1',name:'Persona Test',quality:{gate:'G1'},editorialStatus:'linked',roles:[{label:'alpinista'}],biography:'Test source',textSources:[{text:'Test source',author:'Autore',licence:'CC BY-SA 4.0',sourceUrl:'https://example.test/article'}]};
+ const town={kind:'municipality',id:'municipality:verified-town',slug:'paese-prova',name:'Paese Prova'};
+ const birth={type:'born_in',verified:true,sourceId:'wikidata:Q1:P19',target:{id:town.id,slug:town.slug,name:town.name,kind:town.kind}};
+ const base={id:'person:Q1',qid:'Q1',name:'Persona Test',quality:{gate:'G1'},editorialStatus:'linked',roles:[{label:'alpinista'}],biography:'Test source',textSources:[{text:'Test source',author:'Autore',licence:'CC BY-SA 4.0',sourceUrl:'https://example.test/article'}],
+ relations:[birth,{...birth,target:{...birth.target,id:'municipality:wrong'},sourceId:'wikidata:Q1:P19'},
+ {...birth,type:'participant_in',target:{id:'event:draft',kind:'first_ascent',name:'Ascesa non pubblicata'}}]};
  const candidates=[base,base,{...base,id:'person:Q2',qid:'Q2',roles:[{label:'sciatore alpino'}]},{...base,id:'person:Q3',qid:'Q3',quality:{gate:'G0'}},{...base,id:'person:Q4',qid:'Q4',editorialStatus:'draft'}];
  const rows=selectPublicMountaineers(candidates);assert.equal(rows.length,1);
- const pages=[];assert.equal(renderMountaineerDirectory({people:candidates,site:'https://example.test',page:p=>pages.push(p),crumbs:()=>'',dist}),1);
+ const pages=[];assert.equal(renderMountaineerDirectory({people:candidates,municipalities:[town],site:'https://example.test',page:p=>pages.push(p),crumbs:()=>'',dist}),1);
  assert.equal(pages[0].path,'alpinisti/');assert.notEqual(pages[0].staticOnly,true);assert.match(pages[0].body,/wikidata-q1/);
  const p=JSON.parse(readFileSync(join(dist,'data/atlas/activity-alpinisti-v1.json'),'utf8')).rows[0];
  assert.equal(p.id,'Q1');assert.equal(p.bio.author,'Autore');assert.equal(p.private_note,undefined);
+ assert.deepEqual(p.relations,[{type:'born_in',target:{id:town.id,name:town.name,href:'/comuni/paese-prova/'}}]);
+ assert.equal(p.places.length,1,'legacy name list is retained for compatibility');
  }finally{rmSync(dist,{recursive:true,force:true});}
 });
 

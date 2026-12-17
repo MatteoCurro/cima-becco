@@ -9,7 +9,12 @@ export type RouteIndexEntry = {
 };
 type Portrait={url:string;author:string;licence:string;licenceUrl:string;sourceUrl:string};
 type Biography={text:string;author:string;licence:string;sourceUrl:string;originalLanguage?:string};
-export type PersonIndexEntry={id:string;name:string;roles:string[];places:string[];description?:string;portrait?:Portrait;bio?:Biography;wikidataUrl?:string;wikipediaUrl?:string};
+export type PersonPlaceRelation={
+ type:'born_in'|'resided_in'|'worked_in';
+ target:{id:string;name:string;href:string};
+};
+export type PersonIndexEntry={id:string;name:string;roles:string[];places:string[];
+ relations?:PersonPlaceRelation[];description?:string;portrait?:Portrait;bio?:Biography;wikidataUrl?:string;wikipediaUrl?:string};
 export type ActivityIndexEntry=RouteIndexEntry|PersonIndexEntry;
 export const isRouteEntry=(value:ActivityIndexEntry):value is RouteIndexEntry=>'path' in value;
 const safePoint=(p:unknown):p is [number,number] => Array.isArray(p)&&p.length===2&&Number.isFinite(p[0])&&Number.isFinite(p[1])&&Math.abs(p[0])<=180&&Math.abs(p[1])<=85;
@@ -30,7 +35,12 @@ export function readActivityProjection(value:unknown,kind:ActivityDirectoryKind)
    const p=r as unknown as PersonIndexEntry;
    if(p.portrait&&(!https(p.portrait.url)||!https(p.portrait.licenceUrl)||!https(p.portrait.sourceUrl)||!p.portrait.author||!p.portrait.licence))continue;
    if(p.bio&&(!https(p.bio.sourceUrl)||!p.bio.author||!p.bio.licence||typeof p.bio.text!=='string'))continue;
-   out.push({...p,wikidataUrl:https(p.wikidataUrl)?p.wikidataUrl:undefined,wikipediaUrl:https(p.wikipediaUrl)?p.wikipediaUrl:undefined});
+   const relations=Array.isArray(p.relations)?p.relations.filter(r=>
+    r&&['born_in','resided_in','worked_in'].includes(r.type)&&
+    typeof r.target?.id==='string'&&r.target.id.startsWith('municipality:')&&
+    typeof r.target.name==='string'&&r.target.name.trim()&&
+    typeof r.target.href==='string'&&/^\/comuni\/[a-z0-9]+(?:-[a-z0-9]+)*\/$/.test(r.target.href)):[];
+   out.push({...p,relations,wikidataUrl:https(p.wikidataUrl)?p.wikidataUrl:undefined,wikipediaUrl:https(p.wikipediaUrl)?p.wikipediaUrl:undefined});
   }else{
    if(typeof r.path!=='string'||typeof r.source!=='string'||!safePoint(r.coordinate))continue;
    const parts=r.path.split('/');
