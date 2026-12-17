@@ -31,7 +31,7 @@ import { mergeSettlementsForSeo } from './merge_settlements_for_seo.mjs';
 import { applyRuralStructureEvidence } from '../src/lib/ruralStructureEvidence.js';
 import {routeDataset,publicRouteRows} from '../supabase/functions/atlas-v2-private-queue-worker/route_catalog.mjs';
 import {renderC2cRoutePages} from './c2c_route_pages.mjs';
-import {renderMountaineerDirectory} from './public_activity_directory.mjs';
+import {renderMountaineerDirectory,writeOsmFerrataProjection} from './public_activity_directory.mjs';
 import { c2cSummitRows } from '../src/lib/c2cSummitRelease.mjs';
 import { makeCentralCredits } from './build_source_credits.mjs';
 import { buildClimbingPermalinks } from '../src/lib/climbingPermalinks.mjs';
@@ -2033,6 +2033,7 @@ writeFileSync(
 
 // New typed dossiers do not displace any existing legacy path in the file-budget calculation.
 console.log('Verified C2C route dossiers:',renderC2cRoutePages({catalog:c2cRouteCatalog,dist:DIST,site:SITE,page,crumbs,legacy:routes}));
+console.log('OSM ferrata source routes:',writeOsmFerrataProjection(routes,DIST));
 console.log('Published legacy mountaineer directory:',renderMountaineerDirectory({people,site:SITE,page,crumbs,dist:DIST}));
 if(editorialCatalogEnabled){
   // Read-only inventory of actual generated public dossiers, not a second dataset.

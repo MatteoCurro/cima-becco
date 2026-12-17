@@ -6,7 +6,7 @@ import {join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {renderC2cRoutePages,routeGpx} from './c2c_route_pages.mjs';
 import {routeSlug} from '../supabase/functions/atlas-v2-private-queue-worker/route_catalog.mjs';
-import {reviewedOsmItinerary,activityRows,selectPublicMountaineers,renderRouteDirectory,renderMountaineerDirectory} from './public_activity_directory.mjs';
+import {reviewedOsmItinerary,osmFerrataRows,activityRows,selectPublicMountaineers,renderRouteDirectory,renderMountaineerDirectory} from './public_activity_directory.mjs';
 test('only rendered canonical dossiers and documented complete legacy excursions enter the shared index projection',()=>{
  const dist=mkdtempSync(join(tmpdir(),'cb-directory-'));
  try{
@@ -113,5 +113,18 @@ test('Camptocamp route type is shown only when the source document hash matches'
   const row={id:source.id,kind:'itinerary',slug:'test-route',name:'Percorso',segments:[[[11,46],[11.01,46.01]]],source:{sourceSha256:source.sourceSha256}};
   assert.equal(activityRows('itinerary',[row],[],dist).rows[0].routeType,'out_and_back');
   assert.equal(activityRows('itinerary',[{...row,source:{sourceSha256:'changed'}}],[],dist).rows[0].routeType,undefined);
+ } finally {rmSync(dist,{recursive:true,force:true});}
+});
+
+test('ferrata directory only projects a rendered original source with matching geometry',()=>{
+ const dist=mkdtempSync(join(tmpdir(),'cb-osm-ferrata-'));
+ try {
+  const r={slug:'osm-hiking-999',name:'Via ferrata prova',source:'curated',country:'Italy',licence:'ODbL 1.0 · © OpenStreetMap contributors',sourceUrl:'https://www.openstreetmap.org/relation/999',coordinates:[[11,46],[11.01,46.01]]};
+  const approval={slug:r.slug,pointCount:2,xySha256:createHash('sha256').update(JSON.stringify([r.coordinates])).digest('hex')};
+  assert.equal(osmFerrataRows([r],dist,[approval]).length,0);
+  mkdirSync(join(dist,'route',r.slug),{recursive:true});writeFileSync(join(dist,'route',r.slug,'index.html'),'ok');
+  assert.deepEqual(osmFerrataRows([r,r],dist,[approval]),[{slug:r.slug,name:r.name}]);
+  assert.equal(osmFerrataRows([{...r,coordinates:[[11,46],[11.03,46.03]]}],dist,[approval]).length,0);
+  assert.equal(osmFerrataRows([{...r,sourceUrl:'https://www.openstreetmap.org/relation/998'}],dist,[approval]).length,0);
  } finally {rmSync(dist,{recursive:true,force:true});}
 });

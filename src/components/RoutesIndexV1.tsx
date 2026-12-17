@@ -9,6 +9,8 @@ import { trailTitle, trailArea } from '../lib/routeEditorial';
 import { AtlasShell, IndexResultRow, IndexTemplate, V1Brand, V1Categories, V1FloatingNavigation } from '../cimabecco-v1';
 import { RouteThumb } from './RouteThumb';
 import { AtlasIcon } from './AtlasIcon';
+import { loadReviewedVieferrate, type ReviewedVieferrate } from '../lib/ferrataVieferrateReviewed';
+import { ferrataHref } from '../lib/ferrataRelease';
 import equippedTrails from '../data/equipped-trails-v1.json';
 
 const equippedBySlug:Record<string,{name:string;sourceUrl:string}>=equippedTrails;
@@ -82,6 +84,15 @@ function PublishedTrailBatch({kind}:{kind:keyof typeof publishedTrailBatches}) {
   </details>;
 }
 
+function EquippedDossiers() {
+  const [rows,setRows]=useState<ReviewedVieferrate[]>([]);
+  useEffect(()=>{let active=true;void loadReviewedVieferrate().then(all=>{if(active)setRows(all.filter(x=>x.kind==='equipped_trail'));}).catch(()=>{});return()=>{active=false;};},[]);
+  if(!rows.length)return null;
+  return <details className="cbv1-route__scope"><summary>Sentieri attrezzati documentati ({rows.length})</summary>
+    {rows.map(row=><IndexResultRow key={row.canonicalId} href={ferrataHref(row.slug)} title={row.name} eyebrow="SENTIERO ATTREZZATO" summary={row.editorial.summary} facts={<span><AtlasIcon name="anchor"/> Sentiero attrezzato</span>}/>)}
+  </details>;
+}
+
 function NationalCaiDirectory() {
   const [count,setCount]=useState<number|null>(null);
   useEffect(()=>{
@@ -136,6 +147,7 @@ export function RoutesIndexV1({
     {sidebarPanel}
     {headingActions}
     {!savedOnly&&!ranking&&<NationalCaiDirectory/>}
+    {!savedOnly&&!ranking&&<EquippedDossiers/>}
     {areaPanel&&!savedOnly&&!ranking&&<PublishedTrailBatch kind="loops"/>}
     {areaPanel??<>
     {mapNotice&&<p role="status" className="cbv1-route__scope" data-route-view={viewStatus}>{mapNotice}</p>}

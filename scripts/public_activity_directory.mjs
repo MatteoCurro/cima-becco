@@ -12,6 +12,24 @@ export function reviewedOsmItinerary(r,reviews=cutover.reviews){
  const sha=createHash('sha256').update(JSON.stringify(shape)).digest('hex');
  return sha===approval.xySha256?approval:null;
 }
+const ferrataReview=JSON.parse(readFileSync(new URL('./route_catalog_ferrata_v1.json',import.meta.url),'utf8'));
+/** Source-named OSM ferrate remain original route identities and GPX. */
+export function osmFerrataRows(routes,dist,reviews=ferrataReview){
+ const index=new Map(reviews.map(x=>[x.slug,x]));const rows=[];const seen=new Set();
+ for(const r of routes){
+  const a=index.get(r.slug);
+  if(!a||seen.has(r.slug)||r.source!=='curated'||r.country!=='Italy'||r.licence!=='ODbL 1.0 · © OpenStreetMap contributors'||r.sourceUrl!=='https://www.openstreetmap.org/relation/'+r.slug.slice(11)||!Array.isArray(r.coordinates)||r.coordinates.length!==a.pointCount||!existsSync(join(dist,'route',r.slug,'index.html')))continue;
+  const xy=[r.coordinates.map(p=>p.slice(0,2))];
+  if(createHash('sha256').update(JSON.stringify(xy)).digest('hex')!==a.xySha256)continue;
+  seen.add(r.slug);rows.push({slug:r.slug,name:r.name});
+ }
+ return rows.sort((a,b)=>a.name.localeCompare(b.name,'it'));
+}
+export function writeOsmFerrataProjection(routes,dist){
+ const rows=osmFerrataRows(routes,dist);mkdirSync(join(dist,'data','atlas'),{recursive:true});
+ writeFileSync(join(dist,'data','atlas','ferrate-osm-source-v1.json'),JSON.stringify({schema:'cimabecco.ferrate-osm-source.v1',rows}));
+ return rows.length;
+}
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safeUrl=url=>typeof url==='string'&&/^https:\/\/[^\s@"<>]+$/.test(url);
 const safeSlug=s=>typeof s==='string'&&/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(s);

@@ -311,6 +311,7 @@ function CortinaSourceDetail({entry}:{entry:CortinaSourceDocument}){
 
 export function FerrataPage(){
   const [entries,setEntries]=useState<FerrataDossier[]>([]);
+  const [osmFerrate,setOsmFerrate]=useState<{slug:string;name:string}[]>([]);
   const [reviewed,setReviewed]=useState<ReviewedVieferrate[]>([]);
   const [reviewedPending,setReviewedPending]=useState(true);
   const [reviewedError,setReviewedError]=useState(false);
@@ -331,6 +332,22 @@ export function FerrataPage(){
   usePageTitle(selectedSource?selectedSource.name+' · Fonte Cortina | Cima Becco':
     selected?selected.name+' · Ferrate | Cima Becco':
     selectedReviewed?selectedReviewed.name+' · Ferrate | Cima Becco':'Vie ferrate documentate | Cima Becco');
+  useEffect(()=>{
+    const controller=new AbortController();
+    void fetch(import.meta.env.BASE_URL+'data/atlas/ferrate-osm-source-v1.json',{signal:controller.signal})
+      .then(r=>r.ok?r.json():null).then((value:unknown)=>{
+        if(controller.signal.aborted||!value||typeof value!=='object')return;
+        const projection=value as {schema?:string;rows?:unknown[]};
+        if(projection.schema!=='cimabecco.ferrate-osm-source.v1'||!Array.isArray(projection.rows))return;
+        const rows=projection.rows.filter((x):x is {slug:string;name:string}=>{
+          if(!x||typeof x!=='object')return false;
+          const r=x as {slug?:unknown;name?:unknown};
+          return typeof r.slug==='string'&&/^osm-hiking-[1-9]\d*$/.test(r.slug)&&typeof r.name==='string'&&r.name.trim().length>0;
+        });
+        setOsmFerrate(rows);
+      }).catch(()=>{});
+    return ()=>controller.abort();
+  },[]);
   useEffect(()=>{
     let active=true;
     void loadFerrataDossiers().then(rows=>{if(active)setEntries(rows);})
@@ -355,14 +372,14 @@ export function FerrataPage(){
       .finally(()=>{if(active)setOsmLoading(false);});
     return ()=>{active=false;};
   },[showOsmSource,osmSourceLines.length,osmError]);
-  const availableGrades=useMemo(()=>[...new Set([...entries.map(e=>e.technicalDifficulty.originalValue),...reviewed.map(e=>e.facts.originalGrade||'').filter(Boolean)])].sort((a,b)=>a.localeCompare(b)),[entries,reviewed]);
+  const availableGrades=useMemo(()=>[...new Set([...entries.map(e=>e.technicalDifficulty.originalValue),...reviewed.filter(e=>e.kind==='ferrata').map(e=>e.facts.originalGrade||'').filter(Boolean)])].sort((a,b)=>a.localeCompare(b)),[entries,reviewed]);
   const matches=useMemo(()=>entries.filter(e=>
     (!grade||e.technicalDifficulty.originalValue===grade) &&
     (!query.trim()||[e.name,e.locationLabel,e.shortSummary,...e.aliases.map(a=>a.value)]
       .some(t=>t.toLocaleLowerCase('it-IT').includes(query.trim().toLocaleLowerCase('it-IT'))))
   ),[entries,query,grade]);
   const reviewedMatches=useMemo(()=>reviewed.filter(e=>
-    (!grade||e.facts.originalGrade===grade) &&
+    e.kind==='ferrata' && (!grade||e.facts.originalGrade===grade) &&
     (!query.trim()||[e.name,e.editorial.summary,e.editorial.approach]
       .some(t=>t.toLocaleLowerCase('it-IT').includes(query.trim().toLocaleLowerCase('it-IT'))))
   ),[reviewed,query,grade]);
@@ -421,6 +438,11 @@ export function FerrataPage(){
       facts:'Identità geografica verificata · VieFerrate.it',
       gate:'G2' as const,mapSlug:e.slug,
     })),
+    ...(grade?[]:osmFerrate.filter(e=>!query.trim()||e.name.toLocaleLowerCase('it-IT').includes(query.trim().toLocaleLowerCase('it-IT'))).map(e=>({
+      id:e.slug,href:import.meta.env.BASE_URL+'route/'+e.slug+'/',title:e.name,
+      eyebrow:'VIA FERRATA · TRACCIA OSM',summary:'Tracciato denominato ferrata nella fonte cartografica.',
+      facts:'Geometria di fonte · difficoltà e condizioni non verificate',gate:'G0' as const,
+    }))),
     ...(grade?[]:sourceMatches.map(e=>({
       id:e.id,href:cortinaSourceHref(e.slug),title:e.name,
       eyebrow:'DOCUMENTO CORTINA',
