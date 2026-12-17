@@ -76,3 +76,14 @@ test('macro 3 only promotes an explicitly approved OSM itinerary with the origin
  assert.equal(reviewedOsmItinerary({...r,sourceUrl:'https://www.openstreetmap.org/relation/998'},[approval]),null);
  assert.equal(reviewedOsmItinerary(r,[]),null);
 });
+
+test('all five approved source identities still match the original repository GPX geometry',()=>{
+ const manifest=JSON.parse(readFileSync(new URL('./route_catalog_cutover_v1.json',import.meta.url),'utf8'));
+ assert.equal(manifest.reviews.length,5);
+ for(const approval of manifest.reviews){
+  const source=JSON.parse(readFileSync(new URL('../'+approval.sourceFile,import.meta.url),'utf8'));
+  const r=source.routes.find(row=>row.slug===approval.slug);
+  assert(r,approval.slug+' source missing');
+  assert.equal(reviewedOsmItinerary(r)?.slug,approval.slug);
+ }
+});

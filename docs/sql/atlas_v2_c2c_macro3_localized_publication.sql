@@ -7,8 +7,8 @@ AS $function$
  select jsonb_build_object(
    'locale_index',(i.evidence#>>'{titleLocalization,source_locale_index}')::integer,
    'language',i.evidence#>>'{titleLocalization,original_language}',
-   'prefix_sha256',encode(sha256(convert_to(i.evidence#>>'{titleLocalization,original_title_prefix}','UTF8')),'hex'),
-   'original_sha256',encode(sha256(convert_to(i.evidence#>>'{titleLocalization,original_title}','UTF8')),'hex'),
+   'prefix_sha256',encode(sha256(convert_to(case when b.mapping_version='route-catalog-macro3-localized-20261217' then btrim(i.evidence#>>'{titleLocalization,original_title_prefix}') else i.evidence#>>'{titleLocalization,original_title_prefix}' end,'UTF8')),'hex'),
+   'original_sha256',encode(sha256(convert_to(case when b.mapping_version='route-catalog-macro3-localized-20261217' then btrim(i.evidence#>>'{titleLocalization,original_title}') else i.evidence#>>'{titleLocalization,original_title}' end,'UTF8')),'hex'),
    'localized_sha256',encode(sha256(convert_to(d.payload->>'name','UTF8')),'hex')
  )
  from cima_atlas_v2_private.import_batch_items i
