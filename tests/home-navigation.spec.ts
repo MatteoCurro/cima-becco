@@ -2,9 +2,13 @@ import { test, expect } from '@playwright/test';
 
 test('Home: i collegamenti principali aprono la categoria giusta',async({page})=>{
   await page.goto('/');
-  await page.locator('.cbv1-home .sideNav a[href="/#routes"]').click();
-  await expect(page).toHaveURL(/#routes$/);
-  await expect(page.locator('.cb-browse-tabs a.is-active')).toHaveText('Sentieri',{timeout:30_000});
+  await page.locator('.cbv1-home .sideNav a[href="/itinerari/"]').click();
+  await expect(page).toHaveURL(/itinerari\/$/);
+  await expect(page.locator('.cb-browse-tabs a.is-active')).toHaveText('Itinerari',{timeout:30_000});
+  await expect(page.locator('.cb-browse-tabs a[href="/#routes"]')).toHaveCount(0);
+  // The secondary network URL remains reachable, without being a primary tab.
+  await page.goto('/#routes');
+  await expect(page.locator('.cb-browse-tabs [aria-selected=true]')).toHaveText('Rete sentieristica',{timeout:30_000});
   // Switch within the already mounted MapApp: #map must no longer keep routes.
   await page.evaluate(()=>{window.location.hash='#map';});
   await expect(page.locator('.cb-browse-tabs a.is-active')).toHaveText('Cime',{timeout:30_000});
@@ -52,3 +56,4 @@ test('Ricerca cime: trova una vetta non presente fra le 74 vette in evidenza',as
   await expect(page.locator('.searchbar-results .result-name').filter({hasText:/^Monte Piana$/}).first())
     .toBeVisible({timeout:30_000});
 });
+
