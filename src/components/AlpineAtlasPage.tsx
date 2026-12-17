@@ -1,3 +1,4 @@
+import {AtlasRelationTrackAction} from './AtlasRelated';
 import { AtlasIcon } from './AtlasIcon';
 import { DossierHero } from '../cimabecco-v1/DossierTemplate';
 import { useEffect, useMemo, useState } from 'react';
@@ -614,7 +615,7 @@ function TrekDetail({ trek, onBack }: { trek: TrekProject; onBack: string }) {
                   </p>}
                 <a href={stage.sourceUrl} target="_blank" rel="noopener noreferrer">Scheda dell'ente <AtlasIcon name="arrow-up-right" size={14}/></a>
                 {stage.gpxUrl&&<a href={stage.gpxUrl} target="_blank" rel="noopener noreferrer"> GPX dalla fonte <AtlasIcon name="arrow-up-right" size={14}/></a>}
-                 {stage.geometryPath&&<span className="cb-location-muted-note"> · Traccia GPX verificata e visualizzabile nella scheda</span>}
+                 {stage.geometryPath&&stage.slug&&<div className="cbv1-related--native"><AtlasRelationTrackAction link={{p:'/trekking/'+trek.slug+'/'+stage.slug+'/',n:stage.title,t:'part_of',d:'in',k:'trekking',g:stage.geometryPath}}/></div>}
               </div>)}
               {(trek.documentedVariants??[]).map(stage=>
                 <div key={stage.sourceStageId} className="cb-trek-stage-entry">
@@ -623,6 +624,7 @@ function TrekDetail({ trek, onBack }: { trek: TrekProject; onBack: string }) {
                   </a>:<strong>VARIANTE TAPPA {stage.number} · {stage.variantLabel}</strong>}
                   <a href={stage.sourceUrl} target="_blank" rel="noopener noreferrer">Fonte e variante <AtlasIcon name="arrow-up-right" size={14}/></a>
                   {stage.gpxUrl&&<a href={stage.gpxUrl} target="_blank" rel="noopener noreferrer"> GPX della variante <AtlasIcon name="arrow-up-right" size={14}/></a>}
+                  {stage.geometryPath&&stage.slug&&<div className="cbv1-related--native"><AtlasRelationTrackAction link={{p:'/trekking/'+trek.slug+'/'+stage.slug+'/',n:stage.title,t:'part_of',d:'in',k:'trekking',g:stage.geometryPath}}/></div>}
                 </div>)}
             </div>
           </section>}

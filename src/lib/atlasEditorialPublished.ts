@@ -3,7 +3,7 @@ import {editorialShard} from './atlasEditorialShard.mjs';
 import {editorialCatalogCategory} from './editorialCatalogRegistry.mjs';
 import type {TopoPointV2} from './climbingTopoV2';
 type Photo={url:string;author:string;license:string;caption:string;role:string;routes:{name:string;path:string;points:TopoPointV2[];displayOrder:number}[]};
-type RecordV2={description:string|null;document?:unknown;contacts:Record<string,string>;photos:Photo[];relations:{type:string;direction:string;name:string;path:string}[]};
+type RecordV2={description:string|null;document?:unknown;contacts:Record<string,string>;photos:Photo[];relations:{type:string;direction:string;name:string;path:string;kind?:string;image?:string;territory?:string;geometryPath?:string}[]};
 const safePath=(p:string)=>/^\/[A-Za-z0-9_-]+(?:\/[A-Za-z0-9_-]+)+\/$/.test(p);
 const cache=new Map<string,Promise<Record<string,RecordV2>>>();
 function read(path:string){

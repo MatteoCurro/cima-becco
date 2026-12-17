@@ -18,6 +18,31 @@
 .cbv1-dossier__related { border-top: 1px solid var(--cbv1-line); padding-top: 22px; }
 .cbv1-dossier__related a { display: flex; align-items: center; justify-content: space-between; text-decoration: none; gap: 12px; color: var(--cbv1-green); padding: 17px 0; border-bottom: 1px solid var(--cbv1-line); }
 .cbv1-dossier__related a small { display: block; opacity: .7; margin-top: 3px; }
+/* Canonical relation cards, only in the dossier rail. Existing V1 tokens. */
+.cbv1-related__group { margin-top: 24px; }
+.cbv1-related__group h3 { font: 850 19px/1.15 var(--cbv1-font-display); margin: 0 0 8px; overflow-wrap: anywhere; }
+.cbv1-related__group h3 small { font: 700 13px var(--cbv1-font-body); color: var(--cbv1-green-soft); margin-left: 6px; }
+.cbv1-related__group ul { list-style: none; padding: 0; margin: 0; }
+.cbv1-related__item { border-top: 1px solid var(--cbv1-line); min-width: 0; }
+.cbv1-related__link { display: grid; grid-template-columns: 76px minmax(0,1fr) 18px; align-items: center; gap: 12px; padding: 12px 0; color: var(--cbv1-green); text-decoration: none; }
+.cbv1-related__visual { display: grid; place-items: center; background: var(--cb-sage); color: var(--cbv1-green-soft); width: 76px; aspect-ratio: 1; overflow: hidden; }
+.cbv1-related__visual img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cbv1-related__copy { display: grid; gap: 4px; min-width: 0; overflow-wrap: anywhere; }
+.cbv1-related__copy strong { font: 850 clamp(16px,1.5vw,21px)/1.16 var(--cbv1-font-display); letter-spacing: -.025em; }
+.cbv1-related__copy > small { font: 750 11px/1.3 var(--cbv1-font-body); color: var(--cbv1-green-soft); }
+.cbv1-related__copy > span { font-size: 13px; line-height: 1.35; }
+.cbv1-related__copy .cbv1-related__territory { font-weight: 500; }
+.cbv1-related__link:hover strong { text-decoration: underline; text-decoration-color: var(--cbv1-pink); }
+.cbv1-related__link:focus-visible, .cbv1-related button:focus-visible, .cbv1-related summary:focus-visible { outline: 2px solid var(--cbv1-pink); outline-offset: 3px; }
+.cbv1-related__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding-left: 88px; padding-bottom: 8px; }
+.cbv1-related__actions button { display: inline-flex; gap: 6px; align-items: center; text-align: left; min-height: 44px; padding: 4px 0; border: 0; background: none; color: var(--cbv1-green); font: 750 13px/1.3 var(--cbv1-font-body); cursor: pointer; }
+.cbv1-related--native .cbv1-related__actions { padding-left: 0; }
+.cbv1-related__actions button[aria-pressed=true] { text-decoration: underline; }
+.cbv1-related__actions small { color: var(--cbv1-green-soft); font-size: 12px; }
+.cbv1-related details { border-top: 1px solid var(--cbv1-line); }
+.cbv1-related summary { cursor: pointer; font-weight: 750; padding: 14px 0; min-height: 44px; }
+.cbv1-related__note { font-size: 12px; color: var(--cbv1-green-soft); line-height: 1.5; margin-top: 24px; }
+@media (min-width:731px) { .cbv1-related__link { grid-template-columns: 90px minmax(0,1fr) 18px; } .cbv1-related__visual { width: 90px; } .cbv1-related__actions { padding-left: 102px; } }
 .cbv1-feed__item { padding: 20px 0; border-top: 1px solid var(--cbv1-line); }
 .cbv1-feed__item h3 { font: 800 clamp(18px,1.8vw,27px)/1.08 var(--cbv1-font-display); margin: 10px 0; overflow-wrap: anywhere; }
 .cbv1-feed__item h3 a { text-decoration: none; color: inherit; }

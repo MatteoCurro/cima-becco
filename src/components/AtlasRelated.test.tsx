@@ -1,0 +1,20 @@
+import {render,screen,fireEvent,within,cleanup} from '@testing-library/react';
+import {afterEach,expect,test,vi} from 'vitest';
+import {AtlasRelated} from './AtlasRelated';
+import {type RelationLink} from '../lib/atlasRelations.mjs';
+const mock=vi.hoisted(()=>({links:[] as RelationLink[]}));
+vi.mock('../lib/useAtlasRelations',()=>({useAtlasRelations:()=>mock.links}));
+vi.mock('../lib/atlasRelationPreview',()=>({useRelationPreview:()=>null,canPreviewRelation:()=>false}));
+afterEach(()=>{cleanup();mock.links=[];});
+test('draws one target with semantic groups, existing photo and expandable results',()=>{
+ mock.links=[{p:'/cime/monte/',n:'Monte Test',t:'destination_summit',d:'out',k:'summit',i:'https://images.example.org/monte.jpg'},...Array.from({length:6},(_,i)=>({p:'/trekking/trek/tappa-'+i+'/',n:'Tappa '+i,t:'part_of',d:'in',k:'trekking'}))];
+ render(<AtlasRelated editorial={[{...mock.links[0],t:'related_to',d:'both'}]}/>);
+ expect(screen.getAllByRole('link',{name:/Monte Test/})).toHaveLength(1);
+ expect(screen.getByText('Cima richiamata nel titolo della fonte')).toBeTruthy();
+ expect(screen.getByText('Tappe e itinerari collegati').compareDocumentPosition(screen.getByText('Cime e percorsi'))&Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+ const links=within(screen.getByRole('region',{name:'Collegamenti nell’atlante'}));
+ const image=links.getByRole('link',{name:/Monte Test/}).querySelector('img')!;
+ expect(image.getAttribute('loading')).toBe('lazy');fireEvent.error(image);expect(links.getByRole('link',{name:/Monte Test/}).querySelector('img')).toBeNull();
+ expect(screen.getByText('Mostra altri 2 collegamenti').tagName).toBe('SUMMARY');
+});
+test('no empty heading or card without published links',()=>{const {container}=render(<AtlasRelated/>);expect(container.textContent).toBe('');});

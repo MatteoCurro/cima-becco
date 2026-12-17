@@ -1,6 +1,7 @@
 import { AtlasIcon } from '../components/AtlasIcon';
 import type { ReactNode } from 'react';
 import type { ExploreKind } from '../lib/exploreNavigation';
+import {AtlasRelationPreviewProvider} from '../lib/atlasRelationPreview';
 import { AtlasShell } from './AtlasShell';
 import {AtlasEditorialPublished} from '../components/AtlasEditorialPublished';
 import {CanonicalPublishedNote} from '../components/CanonicalPublishedNote';
@@ -27,7 +28,7 @@ export function DossierPageShell({
   scrollStage?: boolean;
   search?: ReactNode;
 }) {
-  return <AtlasShell
+  return <AtlasRelationPreviewProvider><AtlasShell
     layout="balanced"
     expandStage={!scrollStage}
     className={scrollStage ? "cbv1-dossier-shell cbv1-dossier-shell--scroll-stage" : "cbv1-dossier-shell"}
@@ -40,5 +41,5 @@ export function DossierPageShell({
     stage={stage}
     stageLabel={stageLabel ?? 'Foto, topo o posizione verificata'}
     railLabel={railLabel ?? 'Dossier e informazioni'}
-  >{canonicalFavoritesEnabled()&&<CanonicalFavoriteButton/>}{children}<CanonicalPublishedNote/><AtlasEditorialPublished/></AtlasShell>;
+  >{canonicalFavoritesEnabled()&&<CanonicalFavoriteButton/>}{children}<CanonicalPublishedNote/><AtlasEditorialPublished/></AtlasShell></AtlasRelationPreviewProvider>;
 }

@@ -1,3 +1,4 @@
+import {relationImage} from '../src/lib/atlasRelations.mjs';
 import {createHash} from 'node:crypto';
 import {mkdirSync,writeFileSync,readFileSync,existsSync} from 'node:fs';
 import {join} from 'node:path';
@@ -89,6 +90,14 @@ export function projectEditorialSupplements(plan,records,media,output){
   sourceLink(from,outward);sourceLink(to,inward);sourcePublished++;
  }
  appendAssociationSections(output,sourceByPath);
+ // Enrich relation presentation only with the media and territory already
+ // supplied by the canonical public dossier. No new media or evidence export.
+ const byPath=new Map(catalog.rows.filter(r=>r.identity&&!r.archive).map(r=>[r.path,r]));
+ for(const value of items.values())value.relations=value.relations.map(r=>{
+  const target=byPath.get(r.path);if(!target)return r;
+  const image=relationImage(target.previewImage);
+  return {...r,kind:target.identity.kind,...(image?{image}:{}),...(target.territory?{territory:target.territory}:{}),...(target.geometryPath?{geometryPath:target.geometryPath}:{})};
+ });
  const shards=new Map();
  for(const [path,data] of items){
   const shard=editorialShard(path);if(!shards.has(shard))shards.set(shard,{});

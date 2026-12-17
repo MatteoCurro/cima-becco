@@ -1,3 +1,4 @@
+import {useRelationPreview} from '../lib/atlasRelationPreview';
 import { HomeSatelliteAtmosphere } from '../map/homeSatelliteAtmosphere';
 import type { HomeMapWeather } from '../lib/homeMapWeather';
 import { createAtlasIcon, isAtlasIconName } from './AtlasIcon';
@@ -259,6 +260,32 @@ export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,cont
   const onWaterSelectRef=useRef(onWaterSelect);onWaterSelectRef.current=onWaterSelect;
   const initialized=useRef(false);
   const [ready,setReady]=useState(false);
+  const relatedPreview=useRelationPreview();
+  const registerRelationMap=relatedPreview?.register;
+  const previewSelection=relatedPreview?.selection;
+  const previewWasShown=useRef(false);
+  useEffect(()=>{if(ready&&registerRelationMap)return registerRelationMap();},[ready,registerRelationMap]);
+  useEffect(()=>{
+    const map=mapRef.current;if(!map||!ready||!registerRelationMap)return;
+    function update(){
+      if(!map!.getSource('cb-atlas-relation-preview')){
+        map!.addSource('cb-atlas-relation-preview',{type:'geojson',data:EMPTY_LINE});
+        map!.addLayer({id:'cb-atlas-relation-preview-outline',type:'line',source:'cb-atlas-relation-preview',paint:{'line-color':'#fff','line-width':6,'line-opacity':.95}});
+        map!.addLayer({id:'cb-atlas-relation-preview-line',type:'line',source:'cb-atlas-relation-preview',paint:{'line-color':'#315d4a','line-width':3.5,'line-dasharray':[2,2]}});
+      }
+      (map!.getSource('cb-atlas-relation-preview') as GeoJSONSource).setData(routeGeometry(previewSelection?.tracks??[]));
+    }
+    if(map.getSource('cb-atlas-nearby-routes'))update();map.on('style.load',update);
+    // Explicit user action only; the primary route and its camera key are untouched.
+    if(previewSelection?.status==='ready'){
+      previewWasShown.current=true;
+      const points=previewSelection.tracks.flatMap(r=>r.coordinates);
+      if(points.length){let west=180,east=-180,south=90,north=-90;for(const [x,y] of points){west=Math.min(west,x);east=Math.max(east,x);south=Math.min(south,y);north=Math.max(north,y);}
+      map.fitBounds([[west,south],[east,north]],{padding:42,maxZoom:15,duration:window.matchMedia('(prefers-reduced-motion: reduce)').matches?0:400});}
+    }
+    if(!previewSelection&&previewWasShown.current){previewWasShown.current=false;const primary=frameRef.current;if(primary)navigateToFrame(map,primary,true);}
+    return()=>{map.off('style.load',update);};
+  },[ready,registerRelationMap,previewSelection]);
   const atmosphereRef=useRef<HomeSatelliteAtmosphere|null>(null);
   const usesHomeOptions=presentation==='home'&&controlledHomeBasemap!==undefined;
   const [webglFailed,setWebglFailed]=useState(false);

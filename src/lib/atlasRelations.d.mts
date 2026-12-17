@@ -1,0 +1,12 @@
+export type RelationLink={p:string;n:string;t:string;d:string;k:string;i?:string;a?:string;g?:string};
+export type RelationRule={group:string;label:string;rank:number};
+export type RelationCard=RelationLink&{rule:RelationRule;labels:string[]};
+export const RELATION_SCHEMA:string;
+export const SHARDS:number;
+export const safeRelationPath:(path:unknown)=>path is string;
+export function relationShard(path:string):number;
+export function relationImage(value:unknown):string|undefined;
+export function normalizeRelation(raw:unknown):RelationLink|null;
+export function relationRule(type:string,direction:string):RelationRule|null;
+export function groupRelations(links:readonly unknown[]):{id:string;title:string;cards:RelationCard[]}[];
+export function nativeTrekkingRelation(sourcePath:string,link:RelationLink):boolean;
