@@ -87,12 +87,13 @@ function PublishedTrailBatch({kind}:{kind:keyof typeof publishedTrailBatches}) {
 
 function EquippedDossiers() {
   const [rows,setRows]=useState<ReviewedVieferrate[]>([]);
+  const [open,setOpen]=useState(false);
   useEffect(()=>{let active=true;void loadReviewedVieferrate().then(all=>{if(active)setRows(all.filter(x=>x.kind==='equipped_trail'));}).catch(()=>{});return()=>{active=false;};},[]);
   const documents=cortinaSourceDocuments.filter(x=>x.tourKind==='equipped_trail_g0');
   if(!rows.length&&!documents.length)return null;
-  return <details className="cbv1-route__scope"><summary>Sentieri attrezzati documentati ({rows.length+documents.length})</summary>
-    {rows.map(row=><IndexResultRow key={row.canonicalId} href={ferrataHref(row.slug)} title={row.name} eyebrow="SENTIERO ATTREZZATO" summary={row.editorial.summary} facts={<span><AtlasIcon name="anchor"/> Sentiero attrezzato</span>}/>)}
-    {documents.map(row=><IndexResultRow key={row.id} href={cortinaSourceHref(row.slug)} title={row.name} eyebrow="SENTIERO ATTREZZATO · DOCUMENTO" summary={row.sourceRegionalContext} facts={<span><AtlasIcon name="anchor"/> Posizione e tracciato non verificati</span>}/>)}
+  return <details className="cbv1-route__scope" onToggle={event=>setOpen(event.currentTarget.open)}><summary>Sentieri attrezzati documentati ({rows.length+documents.length})</summary>
+    {open&&rows.map(row=><IndexResultRow key={row.canonicalId} href={ferrataHref(row.slug)} title={row.name} eyebrow="SENTIERO ATTREZZATO" summary={row.editorial.summary} facts={<span><AtlasIcon name="anchor"/> Sentiero attrezzato</span>}/>)}
+    {open&&documents.map(row=><IndexResultRow key={row.id} href={cortinaSourceHref(row.slug)} title={row.name} eyebrow="SENTIERO ATTREZZATO · DOCUMENTO" summary={row.sourceRegionalContext} facts={<span><AtlasIcon name="anchor"/> Posizione e tracciato non verificati</span>}/>)}
   </details>;
 }
 
