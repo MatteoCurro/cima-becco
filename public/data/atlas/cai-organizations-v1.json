@@ -1,6 +1,6 @@
 {
   "schemaVersion": "cai-organizations-g1-g2-v1",
-  "generatedAt": "2026-12-16T17:29:34+00:00",
+  "generatedAt": "2026-12-17T13:33:44+00:00",
   "releaseChannel": "CAI_ORGANIZATIONS_G1_G2",
   "isPublished": true,
   "releaseAudit": {
@@ -15,9 +15,9 @@
     "existingG2ContentPreserved": true,
     "unverifiedFacilityRelationsExcluded": true,
     "nationalDirectoryIsNotFullyPublished": true,
-    "sourceVerifiedFeedsIncluded": 19,
+    "sourceVerifiedFeedsIncluded": 27,
     "newOfficialFeedArticlesAdded": 2,
-    "officialFeedArticlesEverAdded": 39,
+    "officialFeedArticlesEverAdded": 41,
     "feedItemsRemainAnnouncementsNotCalendarEvents": true
   },
   "entities": [
@@ -6656,6 +6656,23 @@
         }
       ],
       "boardItems": [
+        {
+          "id": "board:org:cai:sezione:9216048:422963e604b7aa68bf786a01",
+          "organizerOrganizationId": "org:cai:sezione:9216048",
+          "category": "news",
+          "title": "AUGURI e CONSEGNA RICONOSCIMENTI",
+          "sourceUrl": "https://www.caivimercate.it/2026auguri/",
+          "publishedAt": "2026-12-15T09:19:26+00:00",
+          "publishedOn": null,
+          "datePrecision": "datetime",
+          "startsAt": null,
+          "endsAt": null,
+          "checkedAt": "2026-12-17T13:30:28+00:00",
+          "status": "source_reported_unverified_current",
+          "shortSummary": null,
+          "heroMedia": null,
+          "sourceMethod": "official_feed_metadata"
+        },
         {
           "id": "board:org:cai:sezione:9216048:45cd505f8a6aafd8cee94b78",
           "organizerOrganizationId": "org:cai:sezione:9216048",
@@ -17395,6 +17412,23 @@
         }
       ],
       "boardItems": [
+        {
+          "id": "board:org:cai:sezione:9222006:b9a985f0aea43d44190a919d",
+          "organizerOrganizationId": "org:cai:sezione:9222006",
+          "category": "news",
+          "title": "Iscrizioni aperte all’escursione di domenica 10 gennaio sul Monte Dobratsch",
+          "sourceUrl": "https://caipordenone.it/2026/12/16/iscrizioni-aperte-allescursione-di-domenica-10-gennaio-sul-monte-dobratsch/",
+          "publishedAt": "2026-12-16T13:26:39+00:00",
+          "publishedOn": null,
+          "datePrecision": "datetime",
+          "startsAt": null,
+          "endsAt": null,
+          "checkedAt": "2026-12-17T13:30:06+00:00",
+          "status": "source_reported_unverified_current",
+          "shortSummary": null,
+          "heroMedia": null,
+          "sourceMethod": "official_feed_metadata"
+        },
         {
           "id": "board:org:cai:sezione:9222006:6cc37237040d3b1861dd2aca",
           "organizerOrganizationId": "org:cai:sezione:9222006",
