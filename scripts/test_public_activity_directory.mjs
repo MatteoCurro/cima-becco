@@ -1,11 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
 import {mkdtempSync,mkdirSync,writeFileSync,rmSync,readFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {renderC2cRoutePages,routeGpx} from './c2c_route_pages.mjs';
 import {routeSlug} from '../supabase/functions/atlas-v2-private-queue-worker/route_catalog.mjs';
-import {activityRows,selectPublicMountaineers,renderRouteDirectory,renderMountaineerDirectory} from './public_activity_directory.mjs';
+import {reviewedOsmItinerary,activityRows,selectPublicMountaineers,renderRouteDirectory,renderMountaineerDirectory} from './public_activity_directory.mjs';
 test('only rendered canonical dossiers and documented complete legacy excursions enter the shared index projection',()=>{
  const dist=mkdtempSync(join(tmpdir(),'cb-directory-'));
  try{
@@ -65,4 +66,13 @@ test('single dossier projection uses the same canonical URLs, facts and GPX, eve
   assert.match(page.body,/Scarica GPX originale convertito/);
  }
  }finally{rmSync(dist,{recursive:true,force:true});}
+});
+
+test('macro 3 only promotes an explicitly approved OSM itinerary with the original geometry and source identity',()=>{
+ const r={slug:'osm-hiking-999',activity:'hike',source:'curated',country:'Italy',licence:'ODbL 1.0 · © OpenStreetMap contributors',sourceUrl:'https://www.openstreetmap.org/relation/999',coordinates:[[11.1,46.1,0],[11.2,46.2,0]]};
+ const approval={slug:r.slug,pointCount:r.coordinates.length,xySha256:createHash('sha256').update(JSON.stringify([r.coordinates.map(p=>p.slice(0,2))])).digest('hex'),mode:'traversata'};
+ assert.equal(reviewedOsmItinerary(r,[approval]),approval);
+ assert.equal(reviewedOsmItinerary({...r,coordinates:[[11.1,46.1,0],[11.3,46.3,0]]},[approval]),null);
+ assert.equal(reviewedOsmItinerary({...r,sourceUrl:'https://www.openstreetmap.org/relation/998'},[approval]),null);
+ assert.equal(reviewedOsmItinerary(r,[]),null);
 });

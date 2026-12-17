@@ -121,7 +121,7 @@ function LakeDetail({feature}:{feature:NaturalLake}){
       {id:'cb-lake-data',label:'Dati',icon:'compass'},
       {id:'cb-lake-about',label:'Il lago',icon:'mountain'},
       {id:'cb-lake-nearby',label:'Dintorni',icon:'location-dot'},
-      {id:'cb-lake-routes',label:'Sentieri',icon:'route'},
+      {id:'cb-lake-routes',label:'Rete sentieristica',icon:'route'},
       ...(water.length?[{id:'cb-lake-water',label:'Fonti',icon:'water' as const}]:[]),
       {id:'cb-lake-weather',label:'Meteo',icon:'compass'},
       {id:'cb-lake-map',label:'Mappa',icon:'map'},

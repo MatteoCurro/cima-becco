@@ -130,7 +130,6 @@ export function SiteFooter({ openSourcePill = false }: { openSourcePill?: boolea
           <div>
             <h3>Vai a vedere</h3>
             <a href="/#map">Cime e montagne</a>
-            <a href="/#routes">Escursioni e sentieri</a>
             {ACTIVITY_DIRECTORIES.map(item=><a key={item.id} href={activityDirectoryHref(item.path)}>{item.menuLabel}</a>)}
             <a href="/ferrate/">Vie ferrate verificate</a>
             <a href="/#rifugi">Rifugi</a>
@@ -146,6 +145,7 @@ export function SiteFooter({ openSourcePill = false }: { openSourcePill?: boolea
             <a href="/#atlante/rifugi">Atlante completo</a>
             <a href="/#statistiche">Statistiche del laboratorio</a>
             <a href="/catalogo/">Catalogo completo</a>
+            <a href="/#routes">Rete sentieristica</a>
             <a href="/fonti-e-crediti/">Fonti e crediti</a>
             <a href="/#privacy">Privacy</a>
             <StatisticsPreferencesButton className="site-footer-link" />

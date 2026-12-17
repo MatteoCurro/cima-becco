@@ -3,7 +3,7 @@ import {EditorContentView} from '../lib/editorContentRender';
 import {normalizeDescriptionDocument} from '../lib/cmsRichDescription';
 import {topoSvgSegments} from '../lib/climbingTopoV2';
 const labels:Record<string,string>={related_to:'Collegamento',access_via:'Accesso',located_in:'Località',serves:'Servizio',born_in:'Luogo di nascita',ascension_of:'Ascensione',participant_in:'Partecipazione',ascension_via:'Via di ascensione',first_ascended_by:'Prima ascensione',opened_by:'Apertura'};
-const sourceLabel=(type:string,direction:string)=>type==='destination_summit'?(direction==='out'?'Cima principale documentata':'Percorso con questa cima principale'):type==='source_association'?(direction==='out'?'Luogo associato dalla fonte':'Percorso associato dalla fonte'):null;
+const sourceLabel=(type:string,direction:string)=>type==='destination_summit'?(direction==='out'?'Cima principale documentata':'Percorso con questa cima principale'):type==='documented_waypoint'?(direction==='out'?'Luogo documentato lungo la traccia':'Percorso associato e riscontrato lungo la traccia'):type==='source_association'?(direction==='out'?'Luogo associato dalla fonte':'Percorso associato dalla fonte'):null;
 const safePath=(p:string)=>/^\/[A-Za-z0-9_-]+(?:\/[A-Za-z0-9_-]+)+\/$/.test(p);
 export function AtlasEditorialPublished(){
  const base=import.meta.env.BASE_URL;

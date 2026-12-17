@@ -30,8 +30,9 @@ test('identity-only source links resolve both directions and never resurrect mis
 
 test('import projection contains only unique public identities and verified association types',()=>{
  const snapshot=JSON.parse(readFileSync(new URL('./c2c_verified_route_associations_v1.json',import.meta.url),'utf8'));
- assert.equal(snapshot.edges.length,406);
+ assert.equal(snapshot.edges.length,423);
  assert.equal(snapshot.edges.filter(e=>e.type==='destination_summit').length,78);
- assert.equal(new Set(snapshot.edges.map(e=>e.route_kind+':'+e.route_id+'|'+e.target_kind+':'+e.target_id)).size,406);
+ assert.equal(new Set(snapshot.edges.map(e=>e.route_kind+':'+e.route_id+'|'+e.target_kind+':'+e.target_id)).size,423);
  for(const e of snapshot.edges)assert.deepEqual(Object.keys(e).sort(),['route_id','route_kind','target_id','target_kind','type']);
 });
+

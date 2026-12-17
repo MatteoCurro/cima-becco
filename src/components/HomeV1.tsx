@@ -150,7 +150,7 @@ export function HomeV1({routes}:{routes:Route[]}){
  const categories=<nav className="sideNav cb-row cb-align-center" aria-label="Navigazione rapida">
        <a className="navBtn active" href="/">Il territorio di oggi</a>
        <a className="navBtn" href="/#rifugi">Atlante</a>
-       <a className="navBtn" href="/#routes">Sentieri</a>
+       <a className="navBtn" href="/itinerari/">Itinerari</a>
        <span className="navSpacer"/>
        <a className="navIcon" href="/catalogo/" title="Catalogo completo" aria-label="Catalogo completo"><FaIcon name="book-open" size={17}/></a>
        <a className="navIcon" href="/fonti-e-crediti/" title="Fonti dell'Atlante" aria-label="Fonti dell'Atlante"><AtlasIcon name="info" size={17}/></a>
@@ -186,7 +186,7 @@ export function HomeV1({routes}:{routes:Route[]}){
            I tracciati sono rappresentati soltanto quando il GPX originale è disponibile.</p>
          <div className="homeSecondary">
            <a className="editorialLink cb-row cb-align-center cb-justify-between cb-gap-3" href="/#rifugi">Esplora tutti gli indici <FaIcon name="arrow-right" size={17}/></a>
-           <a className="editorialLink muted cb-row cb-align-center cb-justify-between cb-gap-3" href="/#routes">Scopri i sentieri <FaIcon name="arrow-right" size={17}/></a>
+           <a className="editorialLink muted cb-row cb-align-center cb-justify-between cb-gap-3" href="/itinerari/">Scopri gli itinerari <FaIcon name="arrow-right" size={17}/></a>
          </div>
        </section>;
  const footer=<div className="sideFooter cb-row cb-align-center cb-justify-between"><span>Dati editoriali Cima Becco · fuso Europe/Rome</span>
@@ -230,3 +230,4 @@ export function HomeV1({routes}:{routes:Route[]}){
    stage={stage} stageLabel="Territorio del giorno sulla mappa" railLabel="Territorio del giorno"
    railFooter={footer}>{editorial}</AtlasShell>;
 }
+

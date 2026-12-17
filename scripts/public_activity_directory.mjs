@@ -1,6 +1,15 @@
 /** Public directories: reuse rendered route URLs; never create a second identity. */
-import {existsSync,mkdirSync,writeFileSync} from 'node:fs';
+import {existsSync,mkdirSync,writeFileSync,readFileSync} from 'node:fs';
 import {join} from 'node:path';
+import {createHash} from 'node:crypto';
+const cutover=JSON.parse(readFileSync(new URL('./route_catalog_cutover_v1.json',import.meta.url),'utf8'));
+export function reviewedOsmItinerary(r,reviews=cutover.reviews){
+ const approval=reviews.find(x=>x.slug===r.slug);
+ if(!approval||r.activity!=='hike'||r.source!=='curated'||r.country!=='Italy'||r.licence!=='ODbL 1.0 · © OpenStreetMap contributors'||r.sourceUrl!=='https://www.openstreetmap.org/relation/'+r.slug.slice(11)||!Array.isArray(r.coordinates)||r.coordinates.length!==approval.pointCount)return null;
+ const shape=[r.coordinates.map(p=>p.slice(0,2))];
+ const sha=createHash('sha256').update(JSON.stringify(shape)).digest('hex');
+ return sha===approval.xySha256?approval:null;
+}
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safeUrl=url=>typeof url==='string'&&/^https:\/\/[^\s@"<>]+$/.test(url);
 const safeSlug=s=>typeof s==='string'&&/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(s);
@@ -35,8 +44,9 @@ export function activityRows(kind,c2c,legacy,dist){
   const memo=/^memo-anpi-[1-9]\d*$/.test(r.slug)&&r.licence==='MEMO – ANPI · CC BY 4.0';
   const rpe=/^rpe-piemonte-[a-z0-9]{2,13}$/.test(r.slug)&&r.licence==='Regione Piemonte · CC BY 4.0'&&r.loop===true;
   const proposed=r.proposalKind==='closed-loop'&&r.loop===true&&typeof r.proposalStart?.label==='string'&&safeUrl(r.proposalStart?.source)&&Array.isArray(r.proposalLegs)&&r.proposalLegs.length>=2;
-  if(!memo&&!rpe&&!proposed)continue;
-  add({id:r.slug,legacySlug:r.slug,name:r.name,path:'/route/'+r.slug+'/',source:proposed?'Anello proposto · partenza documentata':memo?'MEMO / ANPI':'Regione Piemonte',distance:r.distanceM,gain:r.elevationAvailable?r.gainM:null,difficulty:r.caiDifficulty??'',kind:proposed?'proposed':'documented',start:proposed?r.proposalStart.label:null},r.coordinates);
+  const reviewed=reviewedOsmItinerary(r);
+  if(!memo&&!rpe&&!proposed&&!reviewed)continue;
+  add({id:r.slug,legacySlug:r.slug,name:r.name,path:'/route/'+r.slug+'/',source:proposed?'Anello proposto · partenza documentata':memo?'MEMO / ANPI':reviewed?'OpenStreetMap · '+(reviewed.mode==='anello'?'anello documentato':'traversata documentata'):'Regione Piemonte',distance:r.distanceM,gain:r.elevationAvailable?r.gainM:null,difficulty:r.caiDifficulty??'',kind:proposed?'proposed':'documented',start:proposed?r.proposalStart.label:null},r.coordinates);
  }
  return {rows:rows.sort((a,b)=>a.name.localeCompare(b.name,'it')),held};
 }

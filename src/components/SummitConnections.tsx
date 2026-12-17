@@ -58,7 +58,7 @@ export function SummitConnections({ venue, connectedRoutes }: SummitConnectionsP
       {routeState==='unavailable'&&<p className="cb-summit-status" role="status">Catalogo dei tracciati temporaneamente non disponibile. I collegamenti già noti restano consultabili.</p>}
       {linked.length>0 ? <>
         <SummitRouteGroup title="Accessi documentati" caption="Solo collegamenti esplicitamente verificati nelle fonti." items={documented}/>
-        <SummitRouteGroup title="Ferrate e percorsi attrezzati" caption="Tipologia e difficoltà tecnica possono richiedere verifica. La vicinanza non prova un collegamento alla vetta." items={ferrate} technical/>
+        <SummitRouteGroup title="Ferrate e percorsi attrezzati nella zona" caption="Tipologia e difficoltà tecnica possono richiedere verifica. La vicinanza non prova un collegamento alla vetta." items={ferrate} technical/>
         <SummitRouteGroup title="Tracce con un’estremità vicino alla cima" caption="Il punto iniziale oppure finale è entro 100 metri dalle coordinate della cima; non è un accesso confermato." items={endpoints}/>
         <SummitRouteGroup title="Sentieri che passano nei pressi" caption="La traccia transita entro circa 160 metri dalla cima. Non è necessariamente una via di salita." items={passes}/>
       </> : routeState!=='loading' ? <p className="cb-summit-status">Nessun tracciato collegabile con sufficiente evidenza nei dati attualmente disponibili. Non significa che la cima non abbia vie di salita.</p> : null}
@@ -100,9 +100,10 @@ function SummitRouteGroup({title,caption,items,technical=false}:{
           item.relation==='passes_near'?'Passa vicino alla cima':
           (category.kind==='attrezzato'?'Percorso attrezzato nell’area':'Possibile ferrata nell’area')+
             ' · '+item.distanceM+' m dalla cima';
-        return <a key={item.route.slug}
+        const Row=item.relation==='documented'?'a':'div';
+        return <Row key={item.route.slug}
           className={technical?'cb-summit-route cb-summit-route--technical':'cb-summit-route'}
-          href={routeDetailHref(item.route.slug,item.route.source)}>
+          href={item.relation==='documented'?routeDetailHref(item.route.slug,item.route.source):undefined}>
           <span className="cb-summit-route-main">
             <strong>{trailTitle(item.route)}</strong>
             <small>{category.label} · {length}{elevation}</small>
@@ -112,7 +113,7 @@ function SummitRouteGroup({title,caption,items,technical=false}:{
             <em>{mood.quip}</em>
             <small>{status}</small>
           </span>
-        </a>;
+        </Row>;
       })}
     </div>
   </div>;
@@ -131,3 +132,4 @@ function SummitSupportRow({item}:{item:SummitSupportPlace}){
     </span>
   </a>;
 }
+
