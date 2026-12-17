@@ -103,3 +103,15 @@ test('named loop retains its source identity and reports an open geometry separa
   assert.equal(result[0].trackClosure,'open_or_unverified');assert.equal(result[0].path,'/route/'+route.slug+'/');
  } finally {rmSync(dist,{recursive:true,force:true});}
 });
+
+test('Camptocamp route type is shown only when the source document hash matches',()=>{
+ const types=JSON.parse(readFileSync(new URL('./route_catalog_c2c_types_v1.json',import.meta.url),'utf8'));
+ const source=types.records.find(x=>x.routeType==='out_and_back');assert(source);
+ const id=source.id.split(':').at(-1);const dist=mkdtempSync(join(tmpdir(),'cb-c2c-type-'));
+ try {
+  const d=join(dist,'itinerari','test-route');mkdirSync(d,{recursive:true});writeFileSync(join(d,'index.html'),'ok');
+  const row={id:source.id,kind:'itinerary',slug:'test-route',name:'Percorso',segments:[[[11,46],[11.01,46.01]]],source:{sourceSha256:source.sourceSha256}};
+  assert.equal(activityRows('itinerary',[row],[],dist).rows[0].routeType,'out_and_back');
+  assert.equal(activityRows('itinerary',[{...row,source:{sourceSha256:'changed'}}],[],dist).rows[0].routeType,undefined);
+ } finally {rmSync(dist,{recursive:true,force:true});}
+});

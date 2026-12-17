@@ -3,6 +3,8 @@ import {existsSync,mkdirSync,writeFileSync,readFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {createHash} from 'node:crypto';
 const cutover=JSON.parse(readFileSync(new URL('./route_catalog_cutover_v1.json',import.meta.url),'utf8'));
+const c2cTypes=JSON.parse(readFileSync(new URL('./route_catalog_c2c_types_v1.json',import.meta.url),'utf8'));
+const sourceTypes=new Map(c2cTypes.records.map(x=>[x.id,x]));
 export function reviewedOsmItinerary(r,reviews=cutover.reviews){
  const approval=reviews.find(x=>x.slug===r.slug);
  if(!approval||r.activity!=='hike'||r.source!=='curated'||r.country!=='Italy'||r.licence!=='ODbL 1.0 · © OpenStreetMap contributors'||r.sourceUrl!=='https://www.openstreetmap.org/relation/'+r.slug.slice(11)||!Array.isArray(r.coordinates)||r.coordinates.length!==approval.pointCount)return null;
@@ -37,7 +39,9 @@ export function activityRows(kind,c2c,legacy,dist){
  for(const r of c2c.filter(r=>r.kind===kind)){
   if(!/^c2c:route:[1-9]\d*$/.test(r.id??''))continue;
   if(kind==='itinerary'&&/\b(mountain?\s?bike|mtb|bicicletta|vtt|velo\s?tout\s?terrain)\b/i.test(normalize(r.name))){held++;continue;}
-  add({id:r.id,name:r.name,path:'/'+prefix+'/'+r.slug+'/',gpxPath:'data/atlas/c2c-route-gpx/c2c-'+r.id.split(':').at(-1)+'.gpx',source:'Camptocamp',distance:r.geometryFacts?.distanceM,gain:r.geometryFacts?.elevationAvailable?r.geometryFacts.gainM:null,difficulty:r.reported?.hiking_rating??r.reported?.ski_rating??r.reported?.global_rating??'',kind},r.segments?.length===1?r.segments[0]:null,r.segments?.[0]?.[0]);
+  const type=kind==='itinerary'?sourceTypes.get(r.id):null;
+  const routeType=type&&type.sourceSha256===r.source?.sourceSha256?type.routeType:undefined;
+  add({id:r.id,name:r.name,...(routeType?{routeType}:{}),path:'/'+prefix+'/'+r.slug+'/',gpxPath:'data/atlas/c2c-route-gpx/c2c-'+r.id.split(':').at(-1)+'.gpx',source:'Camptocamp',distance:r.geometryFacts?.distanceM,gain:r.geometryFacts?.elevationAvailable?r.geometryFacts.gainM:null,difficulty:r.reported?.hiking_rating??r.reported?.ski_rating??r.reported?.global_rating??'',kind},r.segments?.length===1?r.segments[0]:null,r.segments?.[0]?.[0]);
  }
  if(kind==='itinerary')for(const r of legacy){
   if(!safeSlug(r.slug)||r.activity!=='hike'||r.source!=='curated'||!Array.isArray(r.coordinates)||r.coordinates.length<2)continue;
