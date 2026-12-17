@@ -8,6 +8,10 @@ import { routePresentationCategory } from '../lib/routeClassification';
 import { trailTitle, trailArea } from '../lib/routeEditorial';
 import { AtlasShell, IndexResultRow, IndexTemplate, V1Brand, V1Categories, V1FloatingNavigation } from '../cimabecco-v1';
 import { RouteThumb } from './RouteThumb';
+import { AtlasIcon } from './AtlasIcon';
+import equippedTrails from '../data/equipped-trails-v1.json';
+
+const equippedBySlug:Record<string,{name:string;sourceUrl:string}>=equippedTrails;
 import { RouteBookmarkButton } from './RouteBookmarkButton';
 import { downloadRoute } from './VenueCard';
 import { loadRouteManifest } from '../lib/routeTiles';
@@ -161,6 +165,8 @@ export function RoutesIndexV1({
         const signpost=route.trailRef||route.caiTrailNumber;
         if(signpost) metrics.push({ label:'Segnavia',value:signpost });
         if(route.loop) metrics.push({label:'Tipo di percorso',value:'Anello'});
+        const equipped=equippedBySlug[route.slug];
+        const isEquipped=route.source==='curated'&&equipped?.name===route.name&&equipped.sourceUrl===route.sourceUrl;
         const canLink=route.source==='curated';
         return <div className="cbv1-route__row">
           <IndexResultRow
@@ -172,6 +178,7 @@ export function RoutesIndexV1({
               (category.evidence==='inferred'?' · CLASSIFICAZIONE DA VERIFICARE':'')+
               (route.source==='community'?' · COMMUNITY':route.source==='local'?' · SUL DISPOSITIVO':' · GPX')}
             summary={area}
+            facts={isEquipped?<span><AtlasIcon name="anchor"/> Sentiero attrezzato</span>:undefined}
             metrics={metrics}
             media={route.coordinates.length>1?<RouteThumb route={route} animate={false} indexPreview/>:undefined}
             highlighted={route.slug===selectedSlug}
@@ -193,3 +200,4 @@ export function RoutesIndexV1({
     <p className="cbv1-explore__source">Le tracce degli utenti e i GPX pubblicati sono distinti dai censimenti fisici G0 OSM/SAT/PAT. Un way G0 non viene trasformato in itinerario o reso navigabile senza verifiche.</p>
   </AtlasShell>;
 }
+
