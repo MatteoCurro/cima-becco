@@ -271,6 +271,22 @@ jobs:
         if: hashFiles('build/atlas-v2-shadow/approved-delta.json') != ''
         run: node scripts/atlas_v2_materialize_editorial.mjs
 
+      - name: Generate compact bidirectional atlas relations from trusted CMS graph
+        run: |
+          set -euo pipefail
+          node scripts/atlas_v2_release_runner.mjs relations
+          node scripts/atlas_v2_relations_publish.mjs build/atlas-v2-shadow/relations-private.json dist
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {readFileSync,existsSync} from 'node:fs';
+          const index=JSON.parse(readFileSync('dist/data/atlas/relations-v1/index.json','utf8'));
+          assert.equal(index.schema,'cimabecco.atlas-relations-public.v1');
+          assert.equal(index.shards,32);
+          assert.equal(index.projectedPairs>0,true,'No cross-links resolved');
+          for(let i=0;i<32;i++)assert(existsSync('dist/data/atlas/relations-v1/'+String(i).padStart(2,'0')+'.json'));
+          console.log(JSON.stringify({canonicalGraphPublished:true,pairs:index.projectedPairs,publicDossiers:index.affectedDossiers,skipped:index.skipped}));
+          JS
+
       - name: Check uncompressed Pages artifact budget
         run: node scripts/check_pages_artifact_budget.mjs dist
 
