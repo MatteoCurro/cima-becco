@@ -90,3 +90,46 @@ test('A documented mountaineer opens a real V1 dossier at the existing deep link
  await page.getByRole('link',{name:'Tutti gli alpinisti'}).click();
  await expect(page.locator('.cbv1-shell--index')).toBeVisible();
 });
+
+test('Relations use the common dossier rail, exact shard, clear labels and responsive layout',async({page})=>{
+ const {relationShard}=await import('../src/lib/atlasRelations.mjs');
+ const path='/itinerari/qa-relazioni-c2c-900000001/';
+ const secondary='/itinerari/qa-collegato-c2c-900000002/';
+ const make=(path:string,id:number,name:string)=>({path,id:'c2c:route:'+id,name,source:'Camptocamp',coordinate:[11,46],distance:1200,gain:null,loss:null,technical:[],sourceFacts:[],titleAdaptation:false,gpxPath:'data/atlas/c2c-route-gpx/c2c-'+id+'.gpx'});
+ const primary=make(path,900000001,'Percorso sintetico di collaudo');
+ const other=make(secondary,900000002,'Percorso correlato di collaudo');
+ const shell=await (await page.request.get('/itinerari/')).text();
+ await page.route('**'+path,r=>r.fulfill({contentType:'text/html',body:shell}));
+ await page.route('**/data/atlas/activity-dossiers-v1.json',r=>r.fulfill({json:{schema:'cimabecco.activity-dossiers.v1',rows:[primary,other]}}));
+ const gpx='<gpx xmlns="http://www.topografix.com/GPX/1/1"><trk><trkseg><trkpt lat="46" lon="11"/><trkpt lat="46.01" lon="11.01"/></trkseg></trk></gpx>';
+ await page.route('**/'+primary.gpxPath,r=>r.fulfill({contentType:'application/gpx+xml',body:gpx}));
+ let secondaryFetches=0;
+ await page.route('**/'+other.gpxPath,r=>{secondaryFetches++;return r.fulfill({contentType:'application/gpx+xml',body:gpx});});
+ const shard=String(relationShard(path)).padStart(2,'0');
+ const links=[{p:secondary,n:other.name,t:'alternative_to',d:'both',k:'itinerary'},
+  {p:'/cime/qa-relazione/',n:'Cima citata nella fonte',t:'destination_summit',d:'out',k:'summit'},
+  {p:'/cime/qa-relazione/',n:'Cima citata nella fonte',t:'related_to',d:'both',k:'summit'},
+  ...Array.from({length:6},(_,i)=>({p:'/rifugi/qa-rifugio-'+i+'/',n:'Rifugio '+i,t:'serves',d:'out',k:'refuge'}))];
+ await page.route('**/data/atlas/relations-v1/'+shard+'.json',r=>r.fulfill({json:{schema:'cimabecco.atlas-relations-public.v1',entries:{[path]:links}}}));
+ await page.setViewportSize({width:1440,height:850});await page.goto(path);
+ const related=page.getByRole('region',{name:'Collegamenti nell’atlante'});
+ await expect(related).toBeVisible({timeout:30000});
+ await expect(related.getByRole('link',{name:/Cima citata nella fonte/})).toHaveCount(1);
+ await expect(related.getByText('Cima richiamata nel titolo della fonte')).toBeVisible();
+ expect(secondaryFetches).toBe(0);
+ await related.getByText('Mostra altri 2 collegamenti').click();
+ await expect(related.getByRole('link',{name:/Rifugio 5/})).toBeVisible();
+ for(const width of [320,390,768,1024,1440]){
+  await page.setViewportSize({width,height:850});
+  expect(await related.evaluate(el=>el.scrollWidth-el.clientWidth)).toBeLessThanOrEqual(2);
+ }
+ // A real MapLibre stage may fall back on platforms with no WebGL. The
+ // interface must not offer an inert action in that case.
+ const preview=related.getByRole('button',{name:/Mostra traccia sulla mappa:/});
+ if(await preview.count()){
+  await preview.click();await expect(related.getByRole('status')).toContainText('Traccia collegata',{timeout:20000});
+  expect(secondaryFetches).toBe(1);
+  await related.getByRole('button',{name:/Chiudi anteprima:/}).click();
+  await expect(related.getByRole('status')).toHaveCount(0);
+ }
+});

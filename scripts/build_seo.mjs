@@ -462,6 +462,7 @@ footer{max-width:880px;margin:0 auto;padding:20px;border-top:1px solid var(--lin
 .cima-seo-related a{display:grid;gap:5px;padding:15px;border-radius:9px;background:#edf4e9;
   color:#234c33;text-decoration:none;border:1px solid #d7e5d5}
 .cima-seo-related small{color:#658172}
+.cb-atlas-relations .cima-seo-related img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
 .cima-seo-services{display:grid;gap:10px;margin:16px 0}
 .cima-seo-services p{margin:0;padding:12px 14px;background:#f2f8ef;border-left:3px solid #80ae77}
 .cima-seo-photo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -501,7 +502,7 @@ function page({ path, title, description, image, jsonLd, body, noindex = false, 
       const archive=(staticOnly===true&&!typedStatic)||legacyFerrataArchive||/^\/(?:laghi\/(?:censiti|identificati)\/|ferrate\/fonti\/)/.test('/'+path);
       const identity=archive||!atlas?null:catalogIdentity(category,atlas.kind,atlas.id,atlas.aliases??[]);
       editorialCatalog.set('/'+path,{category,name:typeof atlas?.name==='string'&&atlas.name.trim()&&atlas.name.length<=280?atlas.name.trim():name,path:'/'+path,archive,
-        territory:catalogTerritory(atlas?.territory),identity,...(legacyFerrataArchive?{archiveReason:'legacy_ferrata_geometry',legacySourceId:atlas.legacySourceId}:{})});
+        territory:catalogTerritory(atlas?.territory),identity,...(image?{previewImage:image}:{}),...(atlas?.geometryPath?{geometryPath:atlas.geometryPath}:{}),...(legacyFerrataArchive?{archiveReason:'legacy_ferrata_geometry',legacySourceId:atlas.legacySourceId}:{})});
     }
   }
   ({title,description}=buildPageMetadata({path,title,description,jsonLd,seo}));
@@ -1818,7 +1819,7 @@ for (const trek of trekProjects) {
       kms;
     const sourceUrl=stage.sourceUrl||source.url||parentUrl;
     page({
-      atlas:{kind:'trekking',id:'trekking:'+trek.slug+':'+stage.slug,name:stage.title,territory:trek.region},
+      atlas:{kind:'trekking',id:'trekking:'+trek.slug+':'+stage.slug,name:stage.title,territory:trek.region,geometryPath:stage.geometryPath},
       path:currentPath,
       title:stage.title+' · '+trek.title+' | Cima Becco',
       description:(editorial.description||'').slice(0,275),

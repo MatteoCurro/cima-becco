@@ -90,3 +90,28 @@ test('missing, aliased or archived destinations are never invented',()=>{
   assert.equal(result.htmlUpdated,2);
  }finally{rmSync(dist,{recursive:true,force:true});}
 });
+
+test('UI projection retains safe canonical media and precise labels, groups and collapses links',async()=>{
+ const {groupRelations,normalizeRelation,relationImage}=await import('../src/lib/atlasRelations.mjs');
+ const path='/cime/monte-test/';
+ const p={p:path,n:'Monte Test',t:'related_to',d:'both',k:'summit',i:'https://upload.wikimedia.org/example.jpg',a:'Veneto'};
+ const groups=groupRelations([p,{...p,t:'destination_summit',d:'out',i:undefined},{...p,p:'/trekking/trek/tappa-1/',t:'next_stage',d:'out'}, {...p,p:'/../private/'}]);
+ assert.deepEqual(groups.map(g=>g.id),['sequence','destination']);
+ assert.equal(groups[1].cards.length,1);
+ assert.equal(groups[1].cards[0].i,p.i);
+ assert.deepEqual(groups[1].cards[0].labels,['Cima richiamata nel titolo della fonte']);
+ assert.equal(relationImage('https://www.cimabecco.it/og-image.png'),undefined);
+ assert.equal(relationImage('javascript:alert(1)'),undefined);
+ assert.equal(normalizeRelation({...p,t:'unknown'}),null);
+ const {dist,make}=fixture();
+ try{
+  const a=make('/itinerari/itinerario/','Itinerario','itinerary','c2c:route:4');
+  const b={...make(path,'Monte Test','summit','wikidata:Q2'),previewImage:p.i,territory:'Veneto'};
+  const rows=[row(a,b,'destination_summit')];
+  generateRelationReadModel({schema:'cimabecco.atlas-relations-private.v1',sourceFingerprint:'0123456789abcdef0123456789abcdef',expectedEdges:1,rows},{version:1,rows:[a,b]},dist);
+  const links=JSON.parse(readFileSync(join(dist,'data/atlas/relations-v1/'+String(relationShard(a.path)).padStart(2,'0')+'.json'),'utf8')).entries[a.path];
+  assert.equal(links[0].i,p.i);assert.equal(links[0].a,'Veneto');
+  const html=readFileSync(join(dist,a.path.slice(1),'index.html'),'utf8');
+  assert.match(html,/loading="lazy"/);assert.match(html,/Cima richiamata nel titolo della fonte/);
+ }finally{rmSync(dist,{recursive:true,force:true});}
+});

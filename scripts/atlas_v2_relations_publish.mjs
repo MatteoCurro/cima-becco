@@ -12,20 +12,14 @@ import {readFileSync,writeFileSync,mkdirSync,existsSync} from 'node:fs';
 import {join,resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 
-const SCHEMA='cimabecco.atlas-relations-public.v1';
-export const SHARDS=32;
+import {RELATION_SCHEMA as SCHEMA,SHARDS,relationShard,groupRelations,relationImage,nativeTrekkingRelation} from '../src/lib/atlasRelations.mjs';
+export {SHARDS,relationShard};
 const allowed=new Set(['part_of','next_stage','alternative_to','serves','related_to','destination_summit']);
 const symmetric=new Set(['related_to','alternative_to']);
 const safePath=p=>typeof p==='string'&&/^\/[A-Za-z0-9_-]+(?:\/[A-Za-z0-9_-]+)+\/$/.test(p);
 const escape=v=>String(v).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 const start='<!-- atlas-relations-v1:start -->',end='<!-- atlas-relations-v1:end -->';
 
-export function relationShard(path){
- if(!safePath(path))throw Error('Unsafe relation path');
- let hash=2166136261;
- for(const ch of path){hash^=ch.codePointAt(0);hash=Math.imul(hash,16777619)>>>0;}
- return hash%SHARDS;
-}
 function identity(kind,id){return kind+':'+id;}
 function isValidDestination(catalogEntry,kind,id,path,dist){
  return catalogEntry&&!catalogEntry.archive&&catalogEntry.identity?.kind===kind&&
@@ -34,22 +28,17 @@ function isValidDestination(catalogEntry,kind,id,path,dist){
   typeof catalogEntry.name==='string'&&catalogEntry.name.trim()&&
   existsSync(join(dist,path.slice(1),'index.html'));
 }
-function linkLabel(link){
- if(link.t==='part_of')return link.d==='out'?'Fa parte di':'Comprende';
- if(link.t==='next_stage')return link.d==='out'?'Tappa successiva':'Tappa precedente';
- if(link.t==='alternative_to')return 'Percorso alternativo';
- if(link.t==='serves')return link.d==='out'?'Struttura associata al percorso':'Struttura censita in relazione al trekking';
- if(link.t==='destination_summit')return link.d==='out'?'Cima richiamata nel titolo della fonte':'Percorso con possibile riferimento alla cima';
- return 'Associazione nella fonte';
-}
 function renderLinks(links){
- const shown=links.slice(0,40);
+ const row=link=>'<a href="'+escape(link.p)+'">'+(link.i?'<img loading="lazy" decoding="async" alt="" width="96" height="72" src="'+escape(link.i)+'">':'')+'<strong>'+escape(link.n)+'</strong><small>'+escape(link.labels.join(' · '))+'</small>'+(link.a?'<small>'+escape(link.a)+'</small>':'')+'</a>';
  return start+'<section class="cb-atlas-relations" aria-label="Collegamenti del catalogo">'+
-  '<h2>Collegamenti nell’atlante</h2><ul class="list">'+
-  shown.map(link=>'<li><a href="'+escape(link.p)+'">'+escape(link.n)+'</a> · '+escape(linkLabel(link))+'</li>').join('')+
-  '</ul><p>Le associazioni tra luoghi non dimostrano accessibilità, condizioni del percorso o raggiungibilità della meta.</p>'+
-  (links.length>shown.length?'<p>Altri collegamenti disponibili nel catalogo delle relazioni.</p>':'')+
-  '</section>'+end;
+  '<h2>Esplora i collegamenti</h2>'+groupRelations(links).map(group=>'<h3>'+escape(group.title)+'</h3><div class="cima-seo-related">'+
+  group.cards.slice(0,8).map(row).join('')+'</div>'+(group.cards.length>8?'<details><summary>Mostra altri '+(group.cards.length-8)+' collegamenti</summary><div class="cima-seo-related">'+group.cards.slice(8).map(row).join('')+'</div></details>':'')).join('')+
+  '<p>Le associazioni tra luoghi non dimostrano accessibilità, condizioni del percorso o raggiungibilità della meta.</p></section>'+end;
+}
+function presentation(entry){
+ const i=relationImage(entry.previewImage),a=entry.territory,g=entry.geometryPath;
+ return {...(i?{i}:{}),...(typeof a==='string'&&a.length<=280&&a.trim()?{a}:{}),
+ ...(typeof g==='string'&&/^\/data\/trekking-tracks\/[a-z0-9-]+\/[a-z0-9-]+\.json$/.test(g)?{g}:{})};
 }
 export function generateRelationReadModel(snapshot,catalog,dist){
  if(snapshot?.schema!=='cimabecco.atlas-relations-private.v1'||
@@ -93,8 +82,8 @@ export function generateRelationReadModel(snapshot,catalog,dist){
   if(usedPairs.has(pairKey)){skips.duplicate_symmetric++;continue;}
   usedPairs.add(pairKey);pairs++;
   const kind=r.relation_type;
-  add(from.path,{t:kind,d:symmetric.has(kind)?'both':'out',k:r.target_kind,n:to.name,p:to.path});
-  add(to.path,{t:kind,d:symmetric.has(kind)?'both':'in',k:r.source_kind,n:from.name,p:from.path});
+  add(from.path,{t:kind,d:symmetric.has(kind)?'both':'out',k:r.target_kind,n:to.name,p:to.path,...presentation(to)});
+  add(to.path,{t:kind,d:symmetric.has(kind)?'both':'in',k:r.source_kind,n:from.name,p:from.path,...presentation(from)});
  }
  const byShard=Array.from({length:SHARDS},()=>({}));
  let backlinks=0,htmlUpdated=0;
@@ -110,7 +99,8 @@ export function generateRelationReadModel(snapshot,catalog,dist){
   if((from>=0)!==(to>=0))throw Error('Partial pre-existing relations markup: '+path);
   if(from>=0){if(to<=from)throw Error('Broken markup: '+path);html=html.slice(0,from)+html.slice(to+end.length);}
   if(!html.includes('</main>'))throw Error('Canonical dossier has no main element: '+path);
-  writeFileSync(file,html.replace('</main>',renderLinks(links)+'\n</main>'));
+  const display=links.filter(link=>!nativeTrekkingRelation(path,link)||!html.includes(escape(link.p)+'"'));
+  writeFileSync(file,display.length?html.replace('</main>',renderLinks(display)+'\n</main>'):html);
   htmlUpdated++;
  }
  const directory=join(dist,'data','atlas','relations-v1');mkdirSync(directory,{recursive:true});
