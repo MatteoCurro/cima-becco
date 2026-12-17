@@ -110,7 +110,7 @@ export function mountaineerRows(people,municipalities=[]){
  return selectPublicMountaineers(people).map(p=>{
   const portrait=(p.media??[]).find(m=>m.kind==='photo'&&m.personQid===p.qid&&m.subjectVerified&&m.reuseAllowed&&m.portraitCandidate&&m.author&&m.licence&&[m.url,m.sourceUrl,m.licenceUrl].every(safeUrl));
   const bio=(p.textSources??[]).find(x=>x.text===p.biography&&safeUrl(x.sourceUrl)&&x.author&&/^CC BY(?:-SA)? [34]\.0$/.test(x.licence??''));
-  const places=[...new Set((p.relations??[]).filter(r=>r.verified&&typeof r.target?.name==='string').map(r=>r.target.name))];
+  // Only fully resolved public municipality links may be shown as places.
   const relationTypes=new Set(['born_in','resided_in','worked_in']);
   const relations=(p.relations??[]).filter(r=>{
    if(!r.verified||!relationTypes.has(r.type)||r.target?.kind!=='municipality')return false;
@@ -121,6 +121,7 @@ export function mountaineerRows(people,municipalities=[]){
   }).map(r=>({type:r.type,target:{id:r.target.id,name:r.target.name,
    href:'/comuni/'+encodeURIComponent(r.target.slug)+'/'}}));
   const uniqueRelations=[...new Map(relations.map(r=>[r.type+':'+r.target.id,r])).values()];
+  const places=[...new Set(uniqueRelations.map(r=>r.target.name))];
   return {id:p.qid,name:p.name,roles:p.mountaineerRoles,places,relations:uniqueRelations,
    ...(typeof p.description==='string'&&p.descriptionLicence==='CC0'?{description:p.description}:{}),
    ...(portrait?{portrait:{url:portrait.url,author:portrait.author,licence:portrait.licence,licenceUrl:portrait.licenceUrl,sourceUrl:portrait.sourceUrl}}:{}),
