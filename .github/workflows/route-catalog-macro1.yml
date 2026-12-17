@@ -1,0 +1,41 @@
+name: Route catalog macro 1 (read-only classification)
+on:
+  pull_request:
+    paths:
+      - 'scripts/audit_route_catalog_macro1.py'
+      - 'tests/test_audit_route_catalog_macro1.py'
+      - '.github/workflows/route-catalog-macro1.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  classify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test classifier contract
+        run: PYTHONPATH=scripts python tests/test_audit_route_catalog_macro1.py
+      - uses: actions/download-artifact@v4
+        with:
+          name: trail-itinerary-access-audit-g0
+          run-id: 49724150060
+          github-token: ${{ github.token }}
+          path: build/route-topology-source
+      - name: Audit all tracked route geometries
+        run: |
+          python scripts/audit_route_catalog_macro1.py --repo . --topology build/route-topology-source/decisions.json --out build/route-catalog-macro1
+          test -s build/route-catalog-macro1/tracked-summary.json
+          test -s build/route-catalog-macro1/tracked-routes.jsonl
+      - uses: actions/upload-artifact@v4
+        with:
+          name: route-catalog-macro1-tracked
+          path: build/route-catalog-macro1/
+          if-no-files-found: error
+          retention-days: 90
