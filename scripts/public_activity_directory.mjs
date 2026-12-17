@@ -21,7 +21,8 @@ export function osmFerrataRows(routes,dist,reviews=ferrataReview){
   if(!a||(a.sourceName&&r.name!==a.sourceName)||seen.has(r.slug)||r.source!=='curated'||r.country!=='Italy'||r.licence!=='ODbL 1.0 · © OpenStreetMap contributors'||r.sourceUrl!=='https://www.openstreetmap.org/relation/'+r.slug.slice(11)||!Array.isArray(r.coordinates)||r.coordinates.length!==a.pointCount||!existsSync(join(dist,'route',r.slug,'index.html')))continue;
   const xy=[r.coordinates.map(p=>p.slice(0,2))];
   if(createHash('sha256').update(JSON.stringify(xy)).digest('hex')!==a.xySha256)continue;
-  seen.add(r.slug);rows.push({slug:r.slug,name:r.name});
+  const point=r.coordinates[0];if(!Array.isArray(point)||!Number.isFinite(point[0])||!Number.isFinite(point[1])||Math.abs(point[0])>180||Math.abs(point[1])>85)continue;
+  seen.add(r.slug);rows.push({slug:r.slug,name:r.name,coordinate:[point[0],point[1]]});
  }
  return rows.sort((a,b)=>a.name.localeCompare(b.name,'it'));
 }

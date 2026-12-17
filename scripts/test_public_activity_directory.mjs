@@ -123,7 +123,7 @@ test('ferrata directory only projects a rendered original source with matching g
   const approval={slug:r.slug,sourceName:r.name,pointCount:2,xySha256:createHash('sha256').update(JSON.stringify([r.coordinates])).digest('hex')};
   assert.equal(osmFerrataRows([r],dist,[approval]).length,0);
   mkdirSync(join(dist,'route',r.slug),{recursive:true});writeFileSync(join(dist,'route',r.slug,'index.html'),'ok');
-  assert.deepEqual(osmFerrataRows([r,r],dist,[approval]),[{slug:r.slug,name:r.name}]);
+  assert.deepEqual(osmFerrataRows([r,r],dist,[approval]),[{slug:r.slug,name:r.name,coordinate:[11,46]}]);
   assert.equal(osmFerrataRows([{...r,coordinates:[[11,46],[11.03,46.03]]}],dist,[approval]).length,0);
   assert.equal(osmFerrataRows([{...r,sourceUrl:'https://www.openstreetmap.org/relation/998'}],dist,[approval]).length,0);
   assert.equal(osmFerrataRows([{...r,name:'Sentiero di accesso'}],dist,[approval]).length,0);
