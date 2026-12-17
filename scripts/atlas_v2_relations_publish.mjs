@@ -39,7 +39,7 @@ function linkLabel(link){
  if(link.t==='next_stage')return link.d==='out'?'Tappa successiva':'Tappa precedente';
  if(link.t==='alternative_to')return 'Percorso alternativo';
  if(link.t==='serves')return link.d==='out'?'Struttura associata al percorso':'Struttura censita in relazione al trekking';
- if(link.t==='destination_summit')return link.d==='out'?'Cima indicata dalla fonte':'Percorso associato alla cima';
+ if(link.t==='destination_summit')return link.d==='out'?'Cima richiamata nel titolo della fonte':'Percorso con possibile riferimento alla cima';
  return 'Associazione nella fonte';
 }
 function renderLinks(links){
