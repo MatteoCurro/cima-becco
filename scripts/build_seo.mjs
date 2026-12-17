@@ -2034,7 +2034,7 @@ writeFileSync(
 // New typed dossiers do not displace any existing legacy path in the file-budget calculation.
 console.log('Verified C2C route dossiers:',renderC2cRoutePages({catalog:c2cRouteCatalog,dist:DIST,site:SITE,page,crumbs,legacy:routes}));
 console.log('OSM ferrata source routes:',writeOsmFerrataProjection(routes,DIST));
-console.log('Published legacy mountaineer directory:',renderMountaineerDirectory({people,site:SITE,page,crumbs,dist:DIST}));
+console.log('Published legacy mountaineer directory:',renderMountaineerDirectory({people,municipalities,site:SITE,page,crumbs,dist:DIST}));
 if(editorialCatalogEnabled){
   // Read-only inventory of actual generated public dossiers, not a second dataset.
   // Includes noindex dossiers, but not navigation pages, aliases or raw unrendered records.
