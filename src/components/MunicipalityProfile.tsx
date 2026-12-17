@@ -1,6 +1,6 @@
 import {useEffect,useState} from 'react';
 import { AtlasIcon } from './AtlasIcon';
-import {fetchActivityIndex,isRouteEntry} from '../lib/activityIndex';
+import {fetchActivityIndex,isRouteEntry,type PersonIndexEntry} from '../lib/activityIndex';
 import { DossierHero } from '../cimabecco-v1/DossierTemplate';
 import type { Route } from '../types';
 import type { AlpinePlace } from '../lib/alpinePlaces';
@@ -82,19 +82,29 @@ export function MunicipalityProfile({place,routeGroups,loadingRoutes,nearbyPlace
   const website=place.website?.startsWith('https://')?place.website:null;
   const hasAdministration=Boolean(mayor||election||mandate||website);
   const people=(place.connectedPeople||[]).filter(p=>p.verified&&p.personId&&p.name);
-  const mountainPeople=people.filter(p=>p.category==='montagna');
-  const culturalPeople=people.filter(p=>p.category==='cultura_e_ricerca');
-  const [publishedProfiles,setPublishedProfiles]=useState<ReadonlyMap<string,string>>(new Map());
-  const hasMountainPeople=mountainPeople.length>0;
+  const [publishedPeople,setPublishedPeople]=useState<PersonIndexEntry[]>([]);
   useEffect(()=>{
-    if(!hasMountainPeople)return;
     const controller=new AbortController();
     void fetchActivityIndex('alpinisti',controller.signal).then(rows=>{
-      if(!controller.signal.aborted)setPublishedProfiles(new Map(
-        rows.filter(row=>!isRouteEntry(row)).map(row=>[row.id,row.name] as const)));
-    }).catch(()=>{ /* The local page and verified names remain usable if the index is unavailable. */ });
+      if(!controller.signal.aborted)setPublishedPeople(
+        rows.filter((row):row is PersonIndexEntry=>!isRouteEntry(row)));
+    }).catch(()=>{ /* The original people cards remain usable without the public index. */ });
     return ()=>controller.abort();
-  },[hasMountainPeople]);
+  },[]);
+  const publishedProfiles:ReadonlyMap<string,string>=new Map(publishedPeople.map(p=>[p.id,p.name] as const));
+  // Some verified P19 birthplaces were imported into the public mountaineer
+  // index after the municipality's connectedPeople snapshot. Complete the
+  // reverse navigation without changing identities or inventing town matches.
+  const unlistedBirths=publishedPeople.filter(p=>p.relations?.some(r=>
+    r.type==='born_in'&&r.target.id===place.id)&&!people.some(row=>row.qid===p.id));
+  const recoveredBirths:AtlasPersonConnection[]=unlistedBirths.map(p=>({
+    personId:'person:'+p.id,qid:p.id,name:p.name,relationType:'birthplace_of',
+    category:'montagna',role:p.roles.join(' · '),description:p.description,
+    sourceId:'wikidata:'+p.id+':P19',sourceUrl:p.wikidataUrl??'https://www.wikidata.org/wiki/'+p.id,
+    verified:true,quality:'G1',
+  }));
+  const mountainPeople=[...people.filter(p=>p.category==='montagna'),...recoveredBirths];
+  const culturalPeople=people.filter(p=>p.category==='cultura_e_ricerca');
   const historicalMedia=(place.media||[]).filter(m=>m.kind==='historical_photo'&&
     m.subjectVerified&&m.reuseAllowed&&m.licence&&m.author&&m.capturedAt&&m.sourceUrl&&m.url);
   const aliases=(place.aliases||[]).filter(a=>a.value&&a.value!==place.name);
@@ -151,7 +161,7 @@ export function MunicipalityProfile({place,routeGroups,loadingRoutes,nearbyPlace
     <DetailJumpNav items={[
       {id:'cb-municipality-territory',label:'Territorio',icon:'mountain'},
       ...(hasAdministration?[{id:'cb-municipality-admin',label:'Comune',icon:'house' as const}]:[]),
-      ...(people.length?[{id:'cb-municipality-people',label:'Persone',icon:'person-hiking' as const}]:[]),
+      ...(people.length||recoveredBirths.length?[{id:'cb-municipality-people',label:'Persone',icon:'person-hiking' as const}]:[]),
       {id:'cb-place-itineraries',label:'Sentieri',icon:'route'},
       ...(water.length?[{id:'cb-place-water',label:'Acqua',icon:'water' as const}]:[]),
       {id:'cb-place-weather',label:'Meteo',icon:'compass'},
@@ -189,7 +199,7 @@ export function MunicipalityProfile({place,routeGroups,loadingRoutes,nearbyPlace
           <FaIcon name="arrow-up-right-from-square" size={14}/> Visita il sito istituzionale</a>}
       </div>
     </section>}
-    {people.length>0&&<section id="cb-municipality-people" className="cb-detail-group cb-location-section">
+    {(people.length>0||recoveredBirths.length>0)&&<section id="cb-municipality-people" className="cb-detail-group cb-location-section">
       <DetailSectionHeading kicker="03 / STORIE DI PERSONE" title="Chi ha lasciato il segno"
         description="Nati qui, vissuti qui o protagonisti di queste montagne: ogni legame ha la sua storia."/>
       <PersonCards people={mountainPeople} title="Alpinismo e montagna" publishedProfiles={publishedProfiles}/>
