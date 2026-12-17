@@ -6,7 +6,7 @@ import {join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {renderC2cRoutePages,routeGpx} from './c2c_route_pages.mjs';
 import {routeSlug} from '../supabase/functions/atlas-v2-private-queue-worker/route_catalog.mjs';
-import {reviewedOsmItinerary,activityRows,selectPublicMountaineers,renderRouteDirectory,renderMountaineerDirectory} from './public_activity_directory.mjs';
+import {reviewedOsmItinerary,osmFerrataRows,activityRows,selectPublicMountaineers,renderRouteDirectory,renderMountaineerDirectory} from './public_activity_directory.mjs';
 test('only rendered canonical dossiers and documented complete legacy excursions enter the shared index projection',()=>{
  const dist=mkdtempSync(join(tmpdir(),'cb-directory-'));
  try{
@@ -77,13 +77,55 @@ test('macro 3 only promotes an explicitly approved OSM itinerary with the origin
  assert.equal(reviewedOsmItinerary(r,[]),null);
 });
 
-test('all five approved source identities still match the original repository GPX geometry',()=>{
+test('approved source identities still match the original repository GPX geometry',()=>{
  const manifest=JSON.parse(readFileSync(new URL('./route_catalog_cutover_v1.json',import.meta.url),'utf8'));
- assert.equal(manifest.reviews.length,5);
+ assert(manifest.reviews.length >= 5);
+ const files=new Map();
  for(const approval of manifest.reviews){
-  const source=JSON.parse(readFileSync(new URL('../'+approval.sourceFile,import.meta.url),'utf8'));
+  if(!files.has(approval.sourceFile))files.set(approval.sourceFile,JSON.parse(readFileSync(new URL('../'+approval.sourceFile,import.meta.url),'utf8')));
+  const source=files.get(approval.sourceFile);
   const r=source.routes.find(row=>row.slug===approval.slug);
   assert(r,approval.slug+' source missing');
   assert.equal(reviewedOsmItinerary(r)?.slug,approval.slug);
  }
+});
+
+test('named loop retains its source identity and reports an open geometry separately',()=>{
+ const manifest=JSON.parse(readFileSync(new URL('./route_catalog_cutover_v1.json',import.meta.url),'utf8'));
+ const approval=manifest.reviews.find(x=>x.trackClosure==='open_or_unverified');assert(approval);
+ const source=JSON.parse(readFileSync(new URL('../'+approval.sourceFile,import.meta.url),'utf8'));
+ const route=source.routes.find(x=>x.slug===approval.slug);assert(route);
+ const dist=mkdtempSync(join(tmpdir(),'cb-loop-'));
+ try {
+  const dir=join(dist,'route',route.slug);mkdirSync(dir,{recursive:true});writeFileSync(join(dir,'index.html'),'ok');
+  const result=activityRows('itinerary',[],[route],dist).rows;
+  assert.equal(result.length,1);assert.equal(result[0].routeType,'loop');
+  assert.equal(result[0].trackClosure,'open_or_unverified');assert.equal(result[0].path,'/route/'+route.slug+'/');
+ } finally {rmSync(dist,{recursive:true,force:true});}
+});
+
+test('Camptocamp route type is shown only when the source document hash matches',()=>{
+ const types=JSON.parse(readFileSync(new URL('./route_catalog_c2c_types_v1.json',import.meta.url),'utf8'));
+ const source=types.records.find(x=>x.routeType==='out_and_back');assert(source);
+ const id=source.id.split(':').at(-1);const dist=mkdtempSync(join(tmpdir(),'cb-c2c-type-'));
+ try {
+  const d=join(dist,'itinerari','test-route');mkdirSync(d,{recursive:true});writeFileSync(join(d,'index.html'),'ok');
+  const row={id:source.id,kind:'itinerary',slug:'test-route',name:'Percorso',segments:[[[11,46],[11.01,46.01]]],source:{sourceSha256:source.sourceSha256}};
+  assert.equal(activityRows('itinerary',[row],[],dist).rows[0].routeType,'out_and_back');
+  assert.equal(activityRows('itinerary',[{...row,source:{sourceSha256:'changed'}}],[],dist).rows[0].routeType,undefined);
+ } finally {rmSync(dist,{recursive:true,force:true});}
+});
+
+test('ferrata directory only projects a rendered original source with matching geometry',()=>{
+ const dist=mkdtempSync(join(tmpdir(),'cb-osm-ferrata-'));
+ try {
+  const r={slug:'osm-hiking-999',name:'Via ferrata prova',source:'curated',country:'Italy',licence:'ODbL 1.0 · © OpenStreetMap contributors',sourceUrl:'https://www.openstreetmap.org/relation/999',coordinates:[[11,46],[11.01,46.01]]};
+  const approval={slug:r.slug,sourceName:r.name,pointCount:2,xySha256:createHash('sha256').update(JSON.stringify([r.coordinates])).digest('hex')};
+  assert.equal(osmFerrataRows([r],dist,[approval]).length,0);
+  mkdirSync(join(dist,'route',r.slug),{recursive:true});writeFileSync(join(dist,'route',r.slug,'index.html'),'ok');
+  assert.deepEqual(osmFerrataRows([r,r],dist,[approval]),[{slug:r.slug,name:r.name,coordinate:[11,46]}]);
+  assert.equal(osmFerrataRows([{...r,coordinates:[[11,46],[11.03,46.03]]}],dist,[approval]).length,0);
+  assert.equal(osmFerrataRows([{...r,sourceUrl:'https://www.openstreetmap.org/relation/998'}],dist,[approval]).length,0);
+  assert.equal(osmFerrataRows([{...r,name:'Sentiero di accesso'}],dist,[approval]).length,0);
+ } finally {rmSync(dist,{recursive:true,force:true});}
 });

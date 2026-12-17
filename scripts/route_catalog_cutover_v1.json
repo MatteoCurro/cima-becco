@@ -35,6 +35,4246 @@
       "pointCount": 77,
       "mode": "traversata",
       "sourceFile": "public/data/routes-tiles/it_44_11_000.json"
+    },
+    {
+      "slug": "osm-hiking-10057263",
+      "xySha256": "f571ce4381f37181bd8e3928b5b7c6170fbb6251740c9b0be9b07c50add17add",
+      "pointCount": 86,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_9_000.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 820.5,
+      "sourceName": "Anello del Monte Sereno"
+    },
+    {
+      "slug": "osm-hiking-10117867",
+      "xySha256": "396d697febe4bd23e81009b949f3e3f2ea5eb943017370d4c126bbbecdec185b",
+      "pointCount": 75,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_45_9_000.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Anello dei tre campanili"
+    },
+    {
+      "slug": "osm-hiking-10127159",
+      "xySha256": "8aadf6662697d4d585d53d939ac25de01d47b162bd868a38166ddd64d455159a",
+      "pointCount": 52,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_10_000.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Anello di Rocca Galgana"
+    },
+    {
+      "slug": "osm-hiking-10131842",
+      "xySha256": "9ce0812c98d2a43633729f3bb31120c52d51dc37e699555288edde56bab43440",
+      "pointCount": 50,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_10_000.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 485.1,
+      "sourceName": "Anello della Riserva di Campotrera"
+    },
+    {
+      "slug": "osm-hiking-10157078",
+      "xySha256": "3ea30bba1d98d723dd4dbcb424144dbe1eeed11ae30516877e1754c1010e0fd5",
+      "pointCount": 157,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_10_000.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 9.1,
+      "sourceName": "Anello di ca' del Vento"
+    },
+    {
+      "slug": "osm-hiking-10191514",
+      "xySha256": "440a823983620c8b170f3ed6ad79ef27a1c06219d2728184901a5d16a551f837",
+      "pointCount": 51,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_10_000.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Giro delle Salse"
+    },
+    {
+      "slug": "osm-hiking-1019925",
+      "xySha256": "09bd75801bfa2c6f99865bfd5138f45c29a8eca6771c663f2b5bcf4d047a4332",
+      "pointCount": 150,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_9_000.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 886.3,
+      "sourceName": "A10 - Anello del Monte Zatta"
+    },
+    {
+      "slug": "osm-hiking-10410325",
+      "xySha256": "18309f2783d275eb784b6708e75b7bad0b60789d4d27f98671a7d8cbf230b161",
+      "pointCount": 43,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_42_10_000.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Anello del Golfo Stella"
+    },
+    {
+      "slug": "osm-hiking-10410388",
+      "xySha256": "60757f58b65dc31f06c0178f6a8c625d027d71c160d5e81fb949e3f5cf75a9e1",
+      "pointCount": 77,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_42_10_000.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Anello della Calce"
+    },
+    {
+      "slug": "osm-hiking-11064355",
+      "xySha256": "cb9203d01e849ead54e8ce6c27f1646c68a54f96fd2d5c61d534b013e1b73cf2",
+      "pointCount": 94,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_9_000.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Anello del Molinatico"
+    },
+    {
+      "slug": "osm-hiking-11067712",
+      "xySha256": "9359653c35356772d43c9f0ef6a5db92279a456ca9fd2bd1b792a6efcbc5e9b6",
+      "pointCount": 23,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_45_10_000.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 289.3,
+      "sourceName": "Anello del Madergnago"
+    },
+    {
+      "slug": "osm-hiking-11296099",
+      "xySha256": "d4f0a6e740c92d39e04fb388e67081ee36bbb31daf3b1d77b5a9763aa4302a46",
+      "pointCount": 41,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_9_000.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Piccolo Anello dello Chalet del Molinatico"
+    },
+    {
+      "slug": "osm-hiking-11296100",
+      "xySha256": "e5caa7a3c25c72867cbd611e61b8ff7707f064cff2dd7408c69fab446a94b27e",
+      "pointCount": 159,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_9_000.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Grande Anello Del Molinatico"
+    },
+    {
+      "slug": "osm-hiking-1136064",
+      "xySha256": "17e8bd45cbbd683b58bbcbc89f63ccecb667f6736aa4850fd1f9d45fb604e804",
+      "pointCount": 132,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_45_9_000.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Giro dei cinque laghi"
+    },
+    {
+      "slug": "osm-hiking-1144169",
+      "xySha256": "999d0ef88c86b4e2849fa4a0d35bb8856bb714467375f20c4e9bdc10462def14",
+      "pointCount": 57,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_45_11_000.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Anello di Busa Novegno"
+    },
+    {
+      "slug": "osm-hiking-11580492",
+      "xySha256": "01026de57a4307b95fd7265d9ae436a9d4cf1649abcacd75920253bc62443c8a",
+      "pointCount": 125,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_43_11_000.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 29.2,
+      "sourceName": "Anello di Calcinaia"
+    },
+    {
+      "slug": "osm-hiking-11580518",
+      "xySha256": "c00f3552b021164308003ba19992bd546e7ce1cf9581f0062d7bd8435eb47bac",
+      "pointCount": 151,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_43_11_000.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Anello del Principe"
+    },
+    {
+      "slug": "osm-hiking-11580621",
+      "xySha256": "7c0de92b5d446f38aeeb6cf3aaff7cb01f6c2ca5e756a7581b9f61b2421ffeba",
+      "pointCount": 90,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_43_11_000.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 2.1,
+      "sourceName": "Anello di Calzaiolo"
+    },
+    {
+      "slug": "osm-hiking-11580639",
+      "xySha256": "a8fd5f53f7d60057364b7d565d222abe6bd5fab8b5276d68458b43f8f2997111",
+      "pointCount": 144,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_43_11_000.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 1598.1,
+      "sourceName": "Anello del Terzona"
+    },
+    {
+      "slug": "osm-hiking-11591559",
+      "xySha256": "166d3e149d5a972ed9a529673cca0036d8479e8e955ca6e0185e2abf3bec2d5c",
+      "pointCount": 362,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_11_000.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 11401.2,
+      "sourceName": "Sorgenti di Firenze Trekking – Anello Principale: Tappa 11"
+    },
+    {
+      "slug": "osm-hiking-11591596",
+      "xySha256": "50f7e9b5f4a9285628f8d4aa713f1219f8757c13faca3195d2ec3198fd101362",
+      "pointCount": 302,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_11_000.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 8490.6,
+      "sourceName": "Sorgenti di Firenze Trekking – Anello Principale: Tappa 1"
+    },
+    {
+      "slug": "osm-hiking-11591630",
+      "xySha256": "497e5537a096ffa34ff3c81f1555cf4139447d4c99a5e60024930835672a657a",
+      "pointCount": 311,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_43_11_000.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 16146.6,
+      "sourceName": "Sorgenti di Firenze Trekking – Anello Principale: Tappa 2"
+    },
+    {
+      "slug": "osm-hiking-11591646",
+      "xySha256": "d0a8cc81a30c7e85fcd688383828ad187f54945c8004ce58506bbe5c53caf6c1",
+      "pointCount": 174,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_43_11_000.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 3733,
+      "sourceName": "Sorgenti di Firenze Trekking – Anello Principale: Tappa 3"
+    },
+    {
+      "slug": "osm-hiking-11591675",
+      "xySha256": "12fba6a1045363ee8475a4f7ccbe5a86f20d93a9dd6c5e4a4cd00b33c65380bf",
+      "pointCount": 336,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_43_11_000.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 4976.1,
+      "sourceName": "Sorgenti di Firenze Trekking – Anello Principale: Tappa 4"
+    },
+    {
+      "slug": "osm-hiking-11591699",
+      "xySha256": "96de717942924f5eadf6ee885f64270fd4afac1b803a48474ee6c9506fd4711c",
+      "pointCount": 186,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_43_11_000.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 9661.4,
+      "sourceName": "Sorgenti di Firenze Trekking – Anello Principale: Tappa 5"
+    },
+    {
+      "slug": "osm-hiking-11591934",
+      "xySha256": "7ee1e3ebe5f48d106f2f4445842eccef27e14b6b5924ae33034eff9a470e14e7",
+      "pointCount": 333,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_11_000.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 11227.5,
+      "sourceName": "Sorgenti di Firenze Trekking – Anello Principale: Tappa 10"
+    },
+    {
+      "slug": "osm-hiking-11619878",
+      "xySha256": "1538c2e5878680a20bac88766206947cb9d17948b990ead5745db70cccf53df3",
+      "pointCount": 158,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_41_13_000.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 478.1,
+      "sourceName": "Anello Monte Leano"
+    },
+    {
+      "slug": "osm-hiking-1163589",
+      "xySha256": "0182a60d7b34295dd077b49ae73ac8c014ac5570c31c6a3b7552d7a3ca25aa67",
+      "pointCount": 372,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_46_12_000.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 4509.7,
+      "sourceName": "Giro delle malghe"
+    },
+    {
+      "slug": "osm-hiking-11641352",
+      "xySha256": "022d13343ae20fdc70cfd21527f026e446d296d110cda046416ea51e95e31824",
+      "pointCount": 109,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_8_000.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Anello di Paderna"
+    },
+    {
+      "slug": "osm-hiking-11653426",
+      "xySha256": "fa46bcc2042427cd3f1fcba334aae4496e4a35d32c38b4aeb6d3dbffe286591a",
+      "pointCount": 93,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_46_12_000.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 409,
+      "sourceName": "Anello delle portatrici carniche"
+    },
+    {
+      "slug": "osm-hiking-11655202",
+      "xySha256": "d38028916d265de08f3af24a4cb11fe0a953130586376dfc2704cf8df716258e",
+      "pointCount": 222,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_8_000.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 357.3,
+      "sourceName": "Anello del San Vito"
+    },
+    {
+      "slug": "osm-hiking-11698377",
+      "xySha256": "b8d56c753f6a4e2d529706f38631d5a992e3cdf7f4e44a3c557d2f5a70a93c42",
+      "pointCount": 76,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_7_000.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 759.8,
+      "sourceName": "IT01 - Giro della Veuva"
+    },
+    {
+      "slug": "osm-hiking-11730696",
+      "xySha256": "ef8a02c39ba0c10cd6bbf2e26e43011c162f9ccd103a77bb12bee9a6b47ffdad",
+      "pointCount": 104,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_41_14_000.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 555.4,
+      "sourceName": "Anello di Monte Accessola"
+    },
+    {
+      "slug": "osm-hiking-11731540",
+      "xySha256": "4afc9d6e7d70b88fa17518c8b8b1eb624c17129913adce759bfe2faa02800abd",
+      "pointCount": 108,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_41_14_000.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 503.6,
+      "sourceName": "Anello dell'Abetina di Rosello"
+    },
+    {
+      "slug": "osm-hiking-11763514",
+      "xySha256": "a9efdc35d86874d7a4c9e4b4068063dc12d50e4481a7372edacdc70086724640",
+      "pointCount": 111,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_8_000.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Anello Ronco di Maglio"
+    },
+    {
+      "slug": "osm-hiking-11817704",
+      "xySha256": "cf96f734669eff2bf474ea36bae970dec41464695697be9b75cd2e2b60f80fe4",
+      "pointCount": 29,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_46_11_000.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 149.7,
+      "sourceName": "Rundweg St. Magdalena"
+    },
+    {
+      "slug": "osm-hiking-11860650",
+      "xySha256": "ce3112eb0695dda43e11e90a7e9c99ed9421f4c53061216d9cfe4488214b27fa",
+      "pointCount": 52,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_45_10_000.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Giro del Lago di Lucone"
+    },
+    {
+      "slug": "osm-hiking-11982247",
+      "xySha256": "e290b1a1c4ae202fa503808b01cf6566f203e05c0df378f4efb561993eb3aba8",
+      "pointCount": 47,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_10_001.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Anello Canalina 1"
+    },
+    {
+      "slug": "osm-hiking-12042859",
+      "xySha256": "32837077f735812a210204afaef8f1d0d1ef7c2f36f1d82705fd95fa20de23fa",
+      "pointCount": 30,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_46_11_002.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Rundweg Forchwald"
+    },
+    {
+      "slug": "osm-hiking-12157314",
+      "xySha256": "5e49ea30cd8513d52793dd663a01fc7652d37f9867f49ccd6f3d3695d957583d",
+      "pointCount": 74,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_41_13_000.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 394.1,
+      "sourceName": "Anello Ponte San Teodoro"
+    },
+    {
+      "slug": "osm-hiking-12163529",
+      "xySha256": "fa8b1a0b97da5855c3e231360dda41dd3eef625d514341713969a6b52df223fa",
+      "pointCount": 113,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_41_13_000.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 635.5,
+      "sourceName": "Anello Mandra di Riccitiello - Jo Caturo"
+    },
+    {
+      "slug": "osm-hiking-12183019",
+      "xySha256": "4ea28dc698528a223e5935d6186f4bd5a06f252ae35b2530c4ae43e661dd3e60",
+      "pointCount": 121,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_10_001.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Sentiero dei Partigiani - Anello della Battaglia"
+    },
+    {
+      "slug": "osm-hiking-12183135",
+      "xySha256": "adb4620ace4947b37b94adc6aa033e5b4ba19d5a731b0f9a67553bb2f9dd134b",
+      "pointCount": 305,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_10_001.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 8.7,
+      "sourceName": "Sentiero dei Partigiani - Anello lungo"
+    },
+    {
+      "slug": "osm-hiking-12206243",
+      "xySha256": "b0509607ac355f3d83e7cb6c0e462b830d4c7ea2c527a92c6efd3a26840bebd1",
+      "pointCount": 76,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_43_11_000.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Anello di Biserno"
+    },
+    {
+      "slug": "osm-hiking-12215294",
+      "xySha256": "976265c36672b33b940cdf92d837e337678a6018d48c1c69f1f06ca858c248d5",
+      "pointCount": 83,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_45_9_000.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 3.7,
+      "sourceName": "Giro del Pizzo di Cusio"
+    },
+    {
+      "slug": "osm-hiking-12219444",
+      "xySha256": "89c1b9ed056fdda243100a482ff9050dfde1c462b77f69457242ef39b5697d49",
+      "pointCount": 133,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_45_9_000.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Giro delle contrade di Fondra"
+    },
+    {
+      "slug": "osm-hiking-12246381",
+      "xySha256": "5055fa0b5be210344712cca647ad895ac773a1bd2b64908f5bb2544f9e80da5e",
+      "pointCount": 105,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_45_9_000.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 933.2,
+      "sourceName": "Giro del Monte Bue"
+    },
+    {
+      "slug": "osm-hiking-12255790",
+      "xySha256": "93845083f8fed059f4d49f746206212a88f3543374429a822988c7850bc4d4ff",
+      "pointCount": 82,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_46_9_000.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 1622.2,
+      "sourceName": "Giro delle Casere"
+    },
+    {
+      "slug": "osm-hiking-12256373",
+      "xySha256": "6038b3cada89ea0633f8a5d5e7dbfe821a7d39cfef037fb8436505e8f8e0647a",
+      "pointCount": 23,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_46_9_000.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 428.9,
+      "sourceName": "Giro dei laghetti di Caldirolo"
+    },
+    {
+      "slug": "osm-hiking-12271080",
+      "xySha256": "b4f2bf665302bbb9910cf6e1e2a4547600b85ac3ec823b8089ed4e2f71e7c9ba",
+      "pointCount": 44,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_45_9_001.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 904.9,
+      "sourceName": "Giro dell'Alpe Neel"
+    },
+    {
+      "slug": "osm-hiking-12275702",
+      "xySha256": "15353a3fcebba153fd341b609cf580ad611c21b816685f3449af9e1dcaa2d2e0",
+      "pointCount": 47,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_46_9_000.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 1425.6,
+      "sourceName": "Giro dei Laghi"
+    },
+    {
+      "slug": "osm-hiking-12291768",
+      "xySha256": "0ce2787323c5a3b0bdeb64b35296961b27d73835a80170bdd5e7ad90f8471575",
+      "pointCount": 90,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_46_10_000.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 2053.2,
+      "sourceName": "Giro degli Alpeggi"
+    },
+    {
+      "slug": "osm-hiking-12324236",
+      "xySha256": "fb2fff6f7a6b2acff2f2aedd075754be7d755611935ebb655a85404e12f6c33f",
+      "pointCount": 244,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_8_000.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Anello dei Pianazzi"
+    },
+    {
+      "slug": "osm-hiking-12337854",
+      "xySha256": "bbf112512ad4a324a85324984e7a70e231478e35f85d865417fb8054281ceb5a",
+      "pointCount": 90,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_41_13_000.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 232,
+      "sourceName": "Anello di Santo Onofrio"
+    },
+    {
+      "slug": "osm-hiking-12358964",
+      "xySha256": "252c2682e3951e2f721d8fce900dda63399138f47e8fc7cde0bb4322f7ca8fd0",
+      "pointCount": 103,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_8_000.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 69.9,
+      "sourceName": "Anello del Gambera"
+    },
+    {
+      "slug": "osm-hiking-12416800",
+      "xySha256": "ac2be553a4ce52eefafb87a04f596299446d4f37a5d1177a0ba82eb8db3fe48d",
+      "pointCount": 27,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_45_10_000.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 806.7,
+      "sourceName": "Anello della chiesetta degli Alpini"
+    },
+    {
+      "slug": "osm-hiking-12471943",
+      "xySha256": "4869ec72b4aafa94592afcfcdc5abd341e4f24b4195c1ab14952d256122d925d",
+      "pointCount": 75,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_45_10_000.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Anello Monte Covolo"
+    },
+    {
+      "slug": "osm-hiking-12628962",
+      "xySha256": "06b601a3b2e9cc81fff3915623222bd726782a98bc81c4ff40d1b2acb7d95133",
+      "pointCount": 133,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_41_13_001.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 506.3,
+      "sourceName": "Giro Quercia del Monaco-Cima del Monte-Acquaviva"
+    },
+    {
+      "slug": "osm-hiking-12751968",
+      "xySha256": "21f54aa31c65dc1b9ec9c2b227e4aa6c7eb3ddd7bdaf272ec951ef49c90b0182",
+      "pointCount": 64,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_43_10_000.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 1539.7,
+      "sourceName": "Anello Ovest di Montecarlo"
+    },
+    {
+      "slug": "osm-hiking-12752017",
+      "xySha256": "2f6a39fd2522d26a547cddb726b3632a741e4d8a2baa955d0fc7ba33abbd83ef",
+      "pointCount": 68,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_43_10_000.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 741.8,
+      "sourceName": "Anello Est di Montecarlo"
+    },
+    {
+      "slug": "osm-hiking-12832926",
+      "xySha256": "b48ed169afe253bbaa21db579dfb10dd55ace13846f06d41b5f38f605c9d7007",
+      "pointCount": 115,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_45_7_001.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Anello di Tzere"
+    },
+    {
+      "slug": "osm-hiking-12890212",
+      "xySha256": "ffeff2478856c5f750b0d132a9ffe2e9530537a695eb72bcfcb4619fb1f11f49",
+      "pointCount": 53,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_45_7_001.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 19.2,
+      "sourceName": "Anello delle cappelle"
+    },
+    {
+      "slug": "osm-hiking-13262224",
+      "xySha256": "db0f13abc9b7e8811976f5eadf28e3186768eb5512c6f6a816cdde5591409c7d",
+      "pointCount": 211,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_45_10_000.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Giro delle contrade"
+    },
+    {
+      "slug": "osm-hiking-13442719",
+      "xySha256": "23f79931740e3eb4c7b8944e5298d846e52d70d54f02c27bb60cff744cdbcdab",
+      "pointCount": 84,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_43_11_000.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 644.6,
+      "sourceName": "Anello Maggiociondolo"
+    },
+    {
+      "slug": "osm-hiking-13442934",
+      "xySha256": "8ef1612febdd500d640a0de475815abd06aaa230291005cf38b15dc7f156c98d",
+      "pointCount": 93,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_43_11_000.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 44.5,
+      "sourceName": "Anello di San-Romolo"
+    },
+    {
+      "slug": "osm-hiking-13442984",
+      "xySha256": "bced2a6c43808d0e472f9966606ecc8ed61587ea4e8114ac1bd924121ca39a78",
+      "pointCount": 98,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_43_11_000.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 2.1,
+      "sourceName": "Anello di Lecceto"
+    },
+    {
+      "slug": "osm-hiking-13443038",
+      "xySha256": "18f0067e1c9f1d832d77f525e76b487d32ff42f5ca93de739804da432784f3df",
+      "pointCount": 77,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_43_11_000.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Anello della Guerrina"
+    },
+    {
+      "slug": "osm-hiking-13494587",
+      "xySha256": "b306f5e203e1157688379bf41cb5880fb9de2bff61ae98af29609d55373ce829",
+      "pointCount": 26,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_43_9_000.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 703.8,
+      "sourceName": "Anello del Monte Arpagna"
+    },
+    {
+      "slug": "osm-hiking-13500681",
+      "xySha256": "c7d2d2a0dc0674683be411a112cdca3f994dc92ebba13499570c352aa1908d3f",
+      "pointCount": 179,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_9_001.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Giro dei cinque Campanili"
+    },
+    {
+      "slug": "osm-hiking-13503262",
+      "xySha256": "fcd87ef5d66d668c1070619f47766e341511ce0dcc2917d18abfb613fd1a5a17",
+      "pointCount": 129,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_43_12_000.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 1706.2,
+      "sourceName": "Anello di Monte Favalto"
+    },
+    {
+      "slug": "osm-hiking-13534375",
+      "xySha256": "594632f17e8bde806d4300645a570b40a337f30a68512ca09f99a3f7c82027ab",
+      "pointCount": 96,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_45_8_001.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 160.2,
+      "sourceName": "Anello di Cereseto"
+    },
+    {
+      "slug": "osm-hiking-13536605",
+      "xySha256": "d4498436b623cde114dd95e3a0c1c9a654d04240531c2d0f6571a37eb463df92",
+      "pointCount": 144,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_9_001.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "A13 - Anello della Scoglina"
+    },
+    {
+      "slug": "osm-hiking-13540247",
+      "xySha256": "f508a3694824256381eb0e4ed03654d499a36e7f8d98e1fab29d3ed88e1acfb8",
+      "pointCount": 120,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_9_001.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 444.7,
+      "sourceName": "Anello delle Tre Frazioni"
+    },
+    {
+      "slug": "osm-hiking-13568870",
+      "xySha256": "2a08e70dbe2db4200e068b59622a04455f1f9b384c9a50ef8d71901b657f4db7",
+      "pointCount": 100,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_8_000.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Circuito dei Fontanini - Nordic Walking Croce di Vie"
+    },
+    {
+      "slug": "osm-hiking-13568913",
+      "xySha256": "368beeb578a90d51673bd76ea6f468b3a22f1d73ce1a3240f73b382eb5fb4832",
+      "pointCount": 168,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_8_000.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 2247.1,
+      "sourceName": "Circuito della Dominante - Nordic Walking Croce di Vie"
+    },
+    {
+      "slug": "osm-hiking-13572079",
+      "xySha256": "fd8cb7474248f59992a67799b5be266481a0d9785dd6e7f721a23690bbdd2ed0",
+      "pointCount": 81,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_43_10_000.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 289,
+      "sourceName": "Anello di Montemagnoli"
+    },
+    {
+      "slug": "osm-hiking-13572113",
+      "xySha256": "bea8fbf4d9289550c058bf765db01f1fb5a9af46ebcf6436baf21d384889f93b",
+      "pointCount": 88,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_43_10_000.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Anello del Torrino"
+    },
+    {
+      "slug": "osm-hiking-13573114",
+      "xySha256": "e43434b56362b3a8bedaffccf4fb2314622d948d8fde2c35f192f471d1de1023",
+      "pointCount": 89,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_10_002.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 5051.8,
+      "sourceName": "Anello dei Mulini di Felino - da Felino a Poggio di Sant'Ilario Baganza"
+    },
+    {
+      "slug": "osm-hiking-13573425",
+      "xySha256": "a234a2cb8341708f5fb6e410d81e27debeb3709b91c8332442c71d9aff413b01",
+      "pointCount": 46,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_10_002.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 4646.8,
+      "sourceName": "Anello dei Mulini di Felino - da Poggio di Sant'Ilario Baganza a Felino"
+    },
+    {
+      "slug": "osm-hiking-13589766",
+      "xySha256": "dddbee31bd2725562bed565fd18dd5e76cf6a96b25a813bb4c8d022fb368d537",
+      "pointCount": 96,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_8_000.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 661.2,
+      "sourceName": "Giro del Geirato"
+    },
+    {
+      "slug": "osm-hiking-13606132",
+      "xySha256": "dd5a6dd90153073a0a2f335f320f09c09fce0c40ea0c74ef9f77f5950c6115ff",
+      "pointCount": 49,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_8_000.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 1977.6,
+      "sourceName": "Allacc. Anello Deiva (Rocche Turchine) - Passo della Rama - Allacc. Anello Deiva (Sorite del Groppe)"
+    },
+    {
+      "slug": "osm-hiking-13606164",
+      "xySha256": "b482c4999c17d6915b672672c0ffba768447a1d6af535a7ce80a0764e8c00601",
+      "pointCount": 44,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_8_000.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 1745.7,
+      "sourceName": "Allacc. Anello Deiva - Pian d'Erro"
+    },
+    {
+      "slug": "osm-hiking-13606212",
+      "xySha256": "3edf5c820c1dd48fab6b7788fe1c7933ca9305ed3fa0d4543e6676353de9be8f",
+      "pointCount": 42,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_8_000.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 801.3,
+      "sourceName": "Allacc. Castello Bellavista - Lago dei Gulli - Giumenta - Allacc. Anello Deiva"
+    },
+    {
+      "slug": "osm-hiking-13606217",
+      "xySha256": "822d6c9d192931276545a4d5a5429014a22ab6a1085d6bf236cacd654a7cb691",
+      "pointCount": 66,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_8_000.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 1704.9,
+      "sourceName": "Allacc. Castello Bellavista - Lago dei Gulli - Allacc. Anello Deiva - Pian d'Erro"
+    },
+    {
+      "slug": "osm-hiking-13625500",
+      "xySha256": "893871191fb7ed5bb72ea052b727940486bbf44f0c4aa6ac10655ea3dd95b968",
+      "pointCount": 142,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_9_001.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "A1 - Anello del Cereghetto"
+    },
+    {
+      "slug": "osm-hiking-13625521",
+      "xySha256": "50c602a8bc1c8e934b3c3ab1dd09bc358e05905e4834ca5a2f7d232a3add10da",
+      "pointCount": 173,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_9_001.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "A3 - Anello del M. Aiona"
+    },
+    {
+      "slug": "osm-hiking-13625524",
+      "xySha256": "f067c17b7352ac02d9a72899083c7e31e1fec359e415373aa1ef6748254aa0aa",
+      "pointCount": 137,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_9_001.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "A4 - Anello di Prato Mollo"
+    },
+    {
+      "slug": "osm-hiking-13625546",
+      "xySha256": "1c06f86f300f8d928271d7eca854db3bcace34be4c8f0aafdfc6199e592b6e2e",
+      "pointCount": 90,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_9_001.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "A5 - Anello del M. Penna"
+    },
+    {
+      "slug": "osm-hiking-13625564",
+      "xySha256": "acc952430c38b5d7c0bcea14ad86baec1a14b6a4e0e9350cf0c39e6db49ec46c",
+      "pointCount": 205,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_9_001.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Anello delle Moglie"
+    },
+    {
+      "slug": "osm-hiking-13625573",
+      "xySha256": "2adfbfab3faecae20d142395dac8eebaf01df9b4df66c9bae88134ce1a298ef6",
+      "pointCount": 221,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_9_001.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "A8 - Anello della Scaletta"
+    },
+    {
+      "slug": "osm-hiking-13625584",
+      "xySha256": "a7fa60b68de9a98963d7b846a000652a4a5bd1606cac9b1794455695be4e3836",
+      "pointCount": 268,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_9_001.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Anello del Monte Zatta"
+    },
+    {
+      "slug": "osm-hiking-13625595",
+      "xySha256": "86756c0afd12342c151462693e8c52ab44c2d18038e4782c0145d7f1198618bd",
+      "pointCount": 101,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_9_001.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 229,
+      "sourceName": "A12 - Anello del M. Bossea"
+    },
+    {
+      "slug": "osm-hiking-13625601",
+      "xySha256": "de04fa248c377af9db217e16368205830da2833f8c327ff04ae30cf89a421e8a",
+      "pointCount": 128,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_9_001.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "A14 - Anello del Groppo Rosso"
+    },
+    {
+      "slug": "osm-hiking-13625608",
+      "xySha256": "1333fa6f979272a17ba81b37f01337a66d3e686857735907435af99d4d34ce1a",
+      "pointCount": 155,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_9_001.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 573.7,
+      "sourceName": "A15 - Anello di M. Maggiorasca"
+    },
+    {
+      "slug": "osm-hiking-13657899",
+      "xySha256": "4ea8496becfa38bcdd3ebd5429c79543b0f1df8b78422ef9474f248d0937fead",
+      "pointCount": 28,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_41_13_001.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 238.7,
+      "sourceName": "Anello di San Nicola"
+    },
+    {
+      "slug": "osm-hiking-13661743",
+      "xySha256": "7ac9ee8a05f47903cd39c81237c1becb91fcfdccb88c3563f5d2f899ee30fecc",
+      "pointCount": 98,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_43_10_000.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 234.8,
+      "sourceName": "ANELLO 1 - CAPEZZANO - S. LUCIA - CAPEZZANO"
+    },
+    {
+      "slug": "osm-hiking-13661762",
+      "xySha256": "33c2039f75890bdecafc72dae9a4c727336ac2e1e61f894b92e63bb4ffd705c4",
+      "pointCount": 107,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_43_10_000.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "ANELLO 2 - MONTEBELLO - S. LUCIA - MONTEGGIORI - MONTEBELLO"
+    },
+    {
+      "slug": "osm-hiking-13661790",
+      "xySha256": "ec805ad86cdb2d8a1f8052f0a3e861e3545f5b7dfa6d2f4f3d2dc5ac199df11d",
+      "pointCount": 115,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_43_10_000.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 332.9,
+      "sourceName": "ANELLO 3 - GREPPOLUNGO - LA CULLA - ROCCIA DEI PENNATI - GREPPOLUNGO"
+    },
+    {
+      "slug": "osm-hiking-13661842",
+      "xySha256": "6c8c2dea61552ba0fd9e5d53e9de068a2f5a2ab516ae3b844e6283d6b3749189",
+      "pointCount": 86,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_43_10_000.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "ANELLO 4 - VADO - GREPPOLUNGO - MONTEBELLO - VADO"
+    },
+    {
+      "slug": "osm-hiking-13662682",
+      "xySha256": "50f868ff6a5dd5063955504d7d4fad219fc6005acf7356186b97fd1fcc1f498a",
+      "pointCount": 180,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_43_10_000.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 961.2,
+      "sourceName": "ANELLO 6 - CASOLI - FOCE DEL PALLONE - CASOLI"
+    },
+    {
+      "slug": "osm-hiking-13662728",
+      "xySha256": "fe11453e68d9af10faf9987a5f1f45fa73f5e562b8ea4258da43a45de9379699",
+      "pointCount": 191,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_43_10_000.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "ANELLO 8 - CASOLI - BACINO DI SETRIANA - GREPPOLUNGO - CASOLI"
+    },
+    {
+      "slug": "osm-hiking-13664121",
+      "xySha256": "62463203ea6092f4f1628616647dea33c8b76896cea726b19483f9c80ec82f58",
+      "pointCount": 158,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_43_10_000.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "ANELLO 9 - BADIA DI CAMAIORE - PERALLA - PIEVE - BADIA DI CAMAIORE"
+    },
+    {
+      "slug": "osm-hiking-13664141",
+      "xySha256": "c1cb2188a7dd225e97336c89ac867122b94ecd94027bf7c74901ab1b1ebff227",
+      "pointCount": 78,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_45_8_002.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 2129,
+      "sourceName": "630 Anello di Besozzo - Besozzo/Cardana"
+    },
+    {
+      "slug": "osm-hiking-13664146",
+      "xySha256": "18476130e9dcf7f8e581cdbe61b6ce8477b4b575109295a4db865eb192812f5d",
+      "pointCount": 131,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_43_10_000.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "ANELLO 10 - CAMAIORE - PEDONA - CAMAIORE"
+    },
+    {
+      "slug": "osm-hiking-13664166",
+      "xySha256": "e194bb9a36431acccc692b5307472282600b0713fe39ab6c02effdca939cf731",
+      "pointCount": 124,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_43_10_000.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "ANELLO 11 - NOCCHI - GOMBITELLI - MONTEMAGNO - NOCCHI"
+    },
+    {
+      "slug": "osm-hiking-13664200",
+      "xySha256": "414189aee56b666a73ed49d7614dc725c44480bab51e6053960c7e9e0e513c59",
+      "pointCount": 92,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_43_10_000.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "ANELLO 12 - PONTEMAZZORI - MONTEMAGNO - PONTEMAZZORI"
+    },
+    {
+      "slug": "osm-hiking-13664561",
+      "xySha256": "e8245996ec172f5dc3de4cfb411ff68dc4a877fb8db45e6111e3aa57a9f5969a",
+      "pointCount": 119,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_43_10_000.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 188.5,
+      "sourceName": "ANELLO 13 - TORCIGLIANO - PASSO DEL LUCESE - BUCA DEL CORNO - TORCIGLIANO"
+    },
+    {
+      "slug": "osm-hiking-13664620",
+      "xySha256": "0d4956529ed6901549973d85b023708e88226391f015a27a153c7dc69962ce18",
+      "pointCount": 169,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_43_10_000.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "ANELLO 14 - ORBICCIANO - ANTICIANA - FIBBIANO - MIGLIANO - ORBICCIANO"
+    },
+    {
+      "slug": "osm-hiking-13664658",
+      "xySha256": "58376e6a2f157bc0e4d8944668f8972e446a9352e1099bc63fd664b4e6b502c5",
+      "pointCount": 151,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_43_10_000.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "ANELLO 15 - VALPROMARO - GUALDO - FIBBIALLA - VALPROMARO"
+    },
+    {
+      "slug": "osm-hiking-13664662",
+      "xySha256": "55b3943fdbb5401d91b18ed4315f20f40c466cbcd9010f0a486a3ee9655203f6",
+      "pointCount": 61,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_45_8_002.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 1684.3,
+      "sourceName": "Anello di Besozzo - Bogno/Besozzo"
+    },
+    {
+      "slug": "osm-hiking-13664663",
+      "xySha256": "416d3f2ef107e31106ee98bab05afbbdb937caa6fbb942c31558aecff5b3bc25",
+      "pointCount": 49,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_45_8_002.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 2059.9,
+      "sourceName": "Anello di Besozzo - Cardana/Bogno"
+    },
+    {
+      "slug": "osm-hiking-13698410",
+      "xySha256": "2020804eee31f424086f4ff569161eac0dd71085c9ff9fed5d57652615a87c9f",
+      "pointCount": 50,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_9_001.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 1914.3,
+      "sourceName": "Variante al giro delle Cinque Torri fino al Curlo (Chiavari - Leivi)"
+    },
+    {
+      "slug": "osm-hiking-13719523",
+      "xySha256": "6204aac8fc9e1780777f80570da60df1b4de2699b5a2965d892015cf459e72d7",
+      "pointCount": 160,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_8_000.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Anello delle Giutte"
+    },
+    {
+      "slug": "osm-hiking-13728448",
+      "xySha256": "81b59bfd563c88c6a91e9103ee8ef9e697a6dc2825b1b944c627e0c74dcaf809",
+      "pointCount": 112,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_43_12_000.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Anello di Castelfranco"
+    },
+    {
+      "slug": "osm-hiking-13728891",
+      "xySha256": "b369a13bd35de11440eb3eb5fa57e91a32758786748a6244cf3e381658198ad7",
+      "pointCount": 106,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_43_12_000.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Anello del Lupo di Varrea"
+    },
+    {
+      "slug": "osm-hiking-13728970",
+      "xySha256": "0a42a927f6c77b9a332cd717f61728ce7ca5d77400aa0d81bcd4ca0d43ccfcf9",
+      "pointCount": 81,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_43_12_000.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Anello dei Monti del Vento"
+    },
+    {
+      "slug": "osm-hiking-13733156",
+      "xySha256": "e996ddd6794e94cdd0cecf10e65fbc63a74babdda8a120b20f8721cb4750e0d6",
+      "pointCount": 189,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_43_12_000.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 1099.2,
+      "sourceName": "Anello Cospaia (Sentiero del Contrabbandiere)"
+    },
+    {
+      "slug": "osm-hiking-13735725",
+      "xySha256": "cf2924166b5947720ba4d78e52280115f91d6e14ab4d8b2df3d610196da38889",
+      "pointCount": 227,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_43_12_000.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Anello della Metola"
+    },
+    {
+      "slug": "osm-hiking-13742821",
+      "xySha256": "6f9bd9a9981d539cdafdc0ef87271a0420b6ac441a9f4d103a915921294581d2",
+      "pointCount": 214,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_43_12_000.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 617.5,
+      "sourceName": "Anello di Scalocchio"
+    },
+    {
+      "slug": "osm-hiking-13744844",
+      "xySha256": "2e3a7e13acb4f20b567060b7739d56a97dbbfefccd17200cdb493599cf3491f1",
+      "pointCount": 74,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_7_003.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Anello Pietre Bianche"
+    },
+    {
+      "slug": "osm-hiking-13768537",
+      "xySha256": "a74d53eaace9ee20498f7aa64ae84e388a80fdf1d99216c5fd7686760d9f368a",
+      "pointCount": 50,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_9_001.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 600.2,
+      "sourceName": "Anello del Massiccio San Giacomo"
+    },
+    {
+      "slug": "osm-hiking-13810601",
+      "xySha256": "fa9d3ed8694ef32b7b3d115ad783e05c92c2dcd2038fbc93d8d9a7b682c7bc91",
+      "pointCount": 14,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_9_001.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 924.8,
+      "sourceName": "collegamento Nord Bedonia anello BE01"
+    },
+    {
+      "slug": "osm-hiking-13810626",
+      "xySha256": "781b0b485de238afb8f674d9cdddee604ae7f4791269965f46b39837093f9f5c",
+      "pointCount": 37,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_9_001.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 1387.4,
+      "sourceName": "collegamento Sud Bedonia anello BE01"
+    },
+    {
+      "slug": "osm-hiking-13813169",
+      "xySha256": "354a71622525c21859d210dc8901efb7ef8f3371eac6702fcc9821a4369323dc",
+      "pointCount": 168,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_8_001.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Anello di Merana"
+    },
+    {
+      "slug": "osm-hiking-13815334",
+      "xySha256": "e1a2c3c711080ffa2370c2f7f5e7ee97ef0023f6cbf3fb1a6cdf2f20488ec278",
+      "pointCount": 196,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_8_001.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Anello dei Gorrei"
+    },
+    {
+      "slug": "osm-hiking-13816028",
+      "xySha256": "3fc829950120bd48275b5a1b0def8f8199922e308b9230159bdd52c812c8f192",
+      "pointCount": 213,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_8_001.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 688.3,
+      "sourceName": "Anello di Olbicella"
+    },
+    {
+      "slug": "osm-hiking-13816044",
+      "xySha256": "07188fd3d5145a9ea20df6f87cb474a04cbeae22618a6be0f624758da4f9ccb8",
+      "pointCount": 307,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_8_001.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Anello di Bandita"
+    },
+    {
+      "slug": "osm-hiking-13817891",
+      "xySha256": "17d2af03396cc6fc1b1b9cd782ac2e56808cf0f0e0282b90891cd8ccf0aa8e3d",
+      "pointCount": 253,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_8_001.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 17.3,
+      "sourceName": "Anello di Morbello"
+    },
+    {
+      "slug": "osm-hiking-13831029",
+      "xySha256": "c53b0eb2be99e999aa28f6757f906e534025b7f535282dd2613542ec53b5a430",
+      "pointCount": 142,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_8_001.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 1184.4,
+      "sourceName": "Anello di Osiglia"
+    },
+    {
+      "slug": "osm-hiking-13833430",
+      "xySha256": "db9ce43b88200f8b90c449e36991e8b96409a5681ee5b8408ac8a33c8c97bb9f",
+      "pointCount": 62,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_8_001.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Anello del Bric della Feia"
+    },
+    {
+      "slug": "osm-hiking-13834607",
+      "xySha256": "6d7310ad605338b4fffde669bc91007459eda1fa5bbf1170c459d06b7020950b",
+      "pointCount": 35,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_9_001.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 417.4,
+      "sourceName": "Anello del Bosco delle Fate"
+    },
+    {
+      "slug": "osm-hiking-14034993",
+      "xySha256": "94747f855fcd23226519af9012726e7e6199cb4bda99a4acad8324cbe6830f08",
+      "pointCount": 65,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_9_001.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Anello del lago di Giacopiane"
+    },
+    {
+      "slug": "osm-hiking-14039161",
+      "xySha256": "218d8c29c616c563b7a50bb4e73628ba5274c441fd4956d893955382e4481ea8",
+      "pointCount": 149,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_10_002.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 975.6,
+      "sourceName": "Anello di Redicesi"
+    },
+    {
+      "slug": "osm-hiking-14047739",
+      "xySha256": "ef1b04d6218fd6bee3fa79e31e8b13d24406832d43577995207f629230b30d97",
+      "pointCount": 66,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_46_8_002.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 11.8,
+      "sourceName": "121F Giro Panoramico"
+    },
+    {
+      "slug": "osm-hiking-140751",
+      "xySha256": "17f141f6fcf440403449a0d07a0a95a0b778ab83c7a7a44517f2b8e87a38173b",
+      "pointCount": 149,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_46_12_001.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 917,
+      "sourceName": "Anello dell'Avanza"
+    },
+    {
+      "slug": "osm-hiking-14078844",
+      "xySha256": "6072812fef74f8507eacacf2ed725804bf044b89cefc115962c4b50273645145",
+      "pointCount": 58,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_8_001.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Anello delle Neviere"
+    },
+    {
+      "slug": "osm-hiking-14092536",
+      "xySha256": "1729bfddfea7a81977b00cfdac19bd614b284ba219f27a63accc40902b9e5401",
+      "pointCount": 19,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_46_8_002.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 595,
+      "sourceName": "C00e - bivio C00, eliporto Lago di Antrona - bivio Giro Lago - Ronco, bivio C00C"
+    },
+    {
+      "slug": "osm-hiking-14092844",
+      "xySha256": "c78f5e827f250c77389c264c5f5672c6d0aa1999aee9921ebf8c238881b5edc6",
+      "pointCount": 28,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_46_8_002.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 842.1,
+      "sourceName": "C00g - Giro Lago di Antrona"
+    },
+    {
+      "slug": "osm-hiking-14093060",
+      "xySha256": "843530feaa1980774d551df97104b70ec80df95c4e0da33aeb79c09a9e0f87cd",
+      "pointCount": 35,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_46_11_004.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Giro del Dos Paion"
+    },
+    {
+      "slug": "osm-hiking-140957",
+      "xySha256": "080a4ce081796fdcecfd779d3f14e5d5e416e082de56218a34b0588094cdbde0",
+      "pointCount": 172,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_46_12_001.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 4012.9,
+      "sourceName": "Anello del Siera"
+    },
+    {
+      "slug": "osm-hiking-14295514",
+      "xySha256": "9cbfbf9d5a4fdfd80669f7073cb18f75467254c43305edad2313a80d993193a0",
+      "pointCount": 244,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_45_7_002.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 4792,
+      "sourceName": "Anello Ceronda - Tappa 1"
+    },
+    {
+      "slug": "osm-hiking-14295548",
+      "xySha256": "0e0a4d9654682721e0e69292f686bd0a93f1e1ffc43e4e4fff3341386274e1e9",
+      "pointCount": 132,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_45_7_002.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 4148,
+      "sourceName": "Anello Ceronda - Tappa 3"
+    },
+    {
+      "slug": "osm-hiking-14295549",
+      "xySha256": "cb8376882f4ef6cc5a2d70b6e6bc653f469dfa3b40f1a63f0302a226523bcffb",
+      "pointCount": 262,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_45_7_002.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 9797.8,
+      "sourceName": "Anello Ceronda - Tappa 2"
+    },
+    {
+      "slug": "osm-hiking-14295576",
+      "xySha256": "45d60131fbe6d25be25d908eaf8269355e0722d9fc844d84fab90b1fe5e0624d",
+      "pointCount": 271,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_45_7_002.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 7113.4,
+      "sourceName": "Anello Ceronda - Tappa 4"
+    },
+    {
+      "slug": "osm-hiking-14295605",
+      "xySha256": "0e45fccfad5a56826a0794c85335674fbf494aebbfe4e4187de6837853ba71e4",
+      "pointCount": 254,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_45_7_002.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 11085.5,
+      "sourceName": "Anello Ceronda - Tappa 5"
+    },
+    {
+      "slug": "osm-hiking-14519167",
+      "xySha256": "b045762ecd74b87d1d734bad98262cc440d050449746d080954c8571e6fb2e84",
+      "pointCount": 96,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_10_002.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 3759,
+      "sourceName": "Anello dei Poeti del Cinghio - da San Michele di Tiorre a Casatico"
+    },
+    {
+      "slug": "osm-hiking-14520179",
+      "xySha256": "d98e401c17f62e6459c3ca1035adf117c0191a98766e07eb8b548db66051e356",
+      "pointCount": 59,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_10_002.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 3764.9,
+      "sourceName": "Anello dei Poeti del Cinghio"
+    },
+    {
+      "slug": "osm-hiking-14524394",
+      "xySha256": "c6ce086bd01b8b14e40b619eda84b5baeae2c785330f64ccb7e2e8371282b8bc",
+      "pointCount": 36,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_9_001.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 982.9,
+      "sourceName": "Anello del Salto (Versante Ovest)"
+    },
+    {
+      "slug": "osm-hiking-14524395",
+      "xySha256": "bb1f1805c32cd0826f8421a516536aa15ef6df029e7a003435bf60b8a5a24ede",
+      "pointCount": 48,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_9_001.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 2095.5,
+      "sourceName": "Anello del Salto (Versante Est)"
+    },
+    {
+      "slug": "osm-hiking-14634754",
+      "xySha256": "20fae3d7ac063162f55cf48c9967632cefea9884ebc6a8884e8a6645ed7f85bb",
+      "pointCount": 33,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_46_9_001.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 951.4,
+      "sourceName": "Giro Miniere Tappa 3a"
+    },
+    {
+      "slug": "osm-hiking-14634761",
+      "xySha256": "d57b6e32c2e396e986e291952ea41791f0192cecf01b00ad3bf2de9413738322",
+      "pointCount": 26,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_46_9_001.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 652.6,
+      "sourceName": "Giro Miniera tappa 3b"
+    },
+    {
+      "slug": "osm-hiking-14634774",
+      "xySha256": "297ffff5099e68b8b34da5e6040baea36be38e97cddd6550decf0ed451db3f8f",
+      "pointCount": 17,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_46_9_001.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 660.1,
+      "sourceName": "Giro miniere raccordi Tecchio 5"
+    },
+    {
+      "slug": "osm-hiking-14634787",
+      "xySha256": "53b7c97a12417efa216876bb896fca80d780dbb588f4126b349f25eccba1ab8f",
+      "pointCount": 43,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_46_9_001.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 1229.9,
+      "sourceName": "Giro miniere tappa 1"
+    },
+    {
+      "slug": "osm-hiking-14636388",
+      "xySha256": "63c26e3646a6d67ae83c7f8a8a7a5fbdd58546cb89876ffb5522b50ceac78dde",
+      "pointCount": 85,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_46_9_001.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 47.7,
+      "sourceName": "Giro trincee Giovo"
+    },
+    {
+      "slug": "osm-hiking-14637390",
+      "xySha256": "3572a537332c776cac4e6d030e7f9c745d648236985feec566bcd2a420af28b2",
+      "pointCount": 26,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_46_9_001.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 756.6,
+      "sourceName": "Giro monti Montemezzo"
+    },
+    {
+      "slug": "osm-hiking-14659860",
+      "xySha256": "053c63b5be0b833d687c274848fb688513654c1b6b84132e069ee4c681d8e2a3",
+      "pointCount": 40,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_45_7_004.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Anello Area sportiva-Fiernaz-Area sportiva"
+    },
+    {
+      "slug": "osm-hiking-14687396",
+      "xySha256": "c9781011fb3c67ca5800a3c7940c36400d5822ca7f36f40f8cc434d4bd22d334",
+      "pointCount": 56,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_45_7_005.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 1286.5,
+      "sourceName": "Giro della Miniera (variante 2)"
+    },
+    {
+      "slug": "osm-hiking-14687431",
+      "xySha256": "326df6dcf6bb42ffbed13d302e23a09eda386370739281922d174a1686b2b66d",
+      "pointCount": 48,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_45_7_005.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 1273.6,
+      "sourceName": "Giro della Miniera (variante 1)"
+    },
+    {
+      "slug": "osm-hiking-14704089",
+      "xySha256": "08e3599c395f1ca3850d288b4d7fb344933ff42531b203d490369fec3e39f2b4",
+      "pointCount": 167,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_45_7_005.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Anello delle gole del torrente Roesaz"
+    },
+    {
+      "slug": "osm-hiking-14710810",
+      "xySha256": "05c44064d3be8b3a853dc673fda808cd6a400eafb61f967565506b340194fc87",
+      "pointCount": 179,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_45_7_005.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 90.1,
+      "sourceName": "Giro dei villaggi"
+    },
+    {
+      "slug": "osm-hiking-14714192",
+      "xySha256": "b6258bf98fc8b4f753c8ad9bbb4a38ec7d61697949ec1651491e9fb93abeb773",
+      "pointCount": 110,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_45_8_002.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "523 Anello del Rile"
+    },
+    {
+      "slug": "osm-hiking-14714406",
+      "xySha256": "ca8ebc2b1eaa8a1e361af1fa8b4216feed9e30e196bdfe47bd4a0dacfb8e97d0",
+      "pointCount": 21,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_45_8_002.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 6.2,
+      "sourceName": "Anello Storico di Castiglione"
+    },
+    {
+      "slug": "osm-hiking-14714438",
+      "xySha256": "958b3932fd0eda6c2e3ccbbc7c6b58c61ca4eb8129b5400ce3ffdcb7440bb3cd",
+      "pointCount": 42,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_45_8_002.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 174.7,
+      "sourceName": "521 Anello dei Lavatoi"
+    },
+    {
+      "slug": "osm-hiking-14718264",
+      "xySha256": "12f4e09434fb7f0a0949ea3f97f1579e4103637999973e6eeb767e10812c67d4",
+      "pointCount": 147,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_8_001.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Anello di Cimaferle"
+    },
+    {
+      "slug": "osm-hiking-14742554",
+      "xySha256": "91d84171369f02fd67339ae43b5c399b9fd2f466a98ac0c2d562604f03a02e11",
+      "pointCount": 52,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_45_6_001.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Anello del Verrand"
+    },
+    {
+      "slug": "osm-hiking-14761585",
+      "xySha256": "cbd6f2782e68f0b59c1a1936f21eee1fa85807da8dd7193c59fa44fbaec24ca8",
+      "pointCount": 19,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_43_10_000.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 81.5,
+      "sourceName": "Anello della Marruca"
+    },
+    {
+      "slug": "osm-hiking-14918557",
+      "xySha256": "2b7dec70335153f07d03e71f7c61cd596d3d71f382cd9f96de18f6d2ed4d8807",
+      "pointCount": 540,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_8_001.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Anello di Montechiaro"
+    },
+    {
+      "slug": "osm-hiking-14935536",
+      "xySha256": "87fa73fe7a45219f75077b3c86fd13e107fe3412fc38ea8e766df17a7318829e",
+      "pointCount": 52,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_9_001.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 2068.5,
+      "sourceName": "Azaro - Innesto Anello San Giacomo"
+    },
+    {
+      "slug": "osm-hiking-14986320",
+      "xySha256": "43557773f0647f5f2744c3b8c8990fbd1d0463dc31e39a1738dc55d33018914c",
+      "pointCount": 111,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_9_001.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 216,
+      "sourceName": "Anello di S. Vittoria"
+    },
+    {
+      "slug": "osm-hiking-14995885",
+      "xySha256": "9ee403ac650f0b265b3a8c1c0467611f487fdff626a0b805daadcf9bacff9b9d",
+      "pointCount": 43,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_45_10_001.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Giro del Lago Moro"
+    },
+    {
+      "slug": "osm-hiking-15066252",
+      "xySha256": "df0118881c3868961404c3b01b4ee8147b98fa54733b28a9d77213c53011ab71",
+      "pointCount": 119,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_8_002.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "I1 - Anello Maggiore"
+    },
+    {
+      "slug": "osm-hiking-15066277",
+      "xySha256": "0357caeaa1146ac10358f8d2e8e7aca79c312d59392dd587889f0e77ddbfe219",
+      "pointCount": 146,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_8_002.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 1599.6,
+      "sourceName": "I2 - Anello Valbisagno"
+    },
+    {
+      "slug": "osm-hiking-15332812",
+      "xySha256": "a137a3a2295e8d8d12b44026087c6acae10bf57297883ffb7cf0ba5dd2ca36db",
+      "pointCount": 25,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_43_10_000.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Anello del Bufalaio"
+    },
+    {
+      "slug": "osm-hiking-15657276",
+      "xySha256": "05d64e3a3a7a63c1abedc7f9d7f8a7dac316f2a0fa8420396fa0a7fc7fc519cb",
+      "pointCount": 36,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_10_002.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 993.6,
+      "sourceName": "Anello Canali 1"
+    },
+    {
+      "slug": "osm-hiking-15657320",
+      "xySha256": "d82dae10699f9f72426009af5f8461ff1f1c5254cc615494aa4bdfcee0faeb3e",
+      "pointCount": 30,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_10_002.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Anello Canali 2"
+    },
+    {
+      "slug": "osm-hiking-15657377",
+      "xySha256": "a720adfb4a185e95f19f78d43a707a678057e1fb5cf5cd88b5b3f999be325a03",
+      "pointCount": 17,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_10_002.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 54.3,
+      "sourceName": "Anello Canalina 2"
+    },
+    {
+      "slug": "osm-hiking-15690821",
+      "xySha256": "e3b2bc16acfb651241f4516b885a1537571f280c818b3d252c4f368dc7716051",
+      "pointCount": 62,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_10_002.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Anello Rosta Nuova"
+    },
+    {
+      "slug": "osm-hiking-15749743",
+      "xySha256": "4d9629d829446b268942ab729eb5666ee8934a227fc0f522cec17009275f708e",
+      "pointCount": 42,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_10_002.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 1341.5,
+      "sourceName": "Pruglio - Anello del Belvedere"
+    },
+    {
+      "slug": "osm-hiking-15776682",
+      "xySha256": "2e3ec5fb3e9ce0ea68471082a69c4f237d0522210a87ab346a4822cf8a5e50a7",
+      "pointCount": 63,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_10_002.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 1.8,
+      "sourceName": "Anello Alex Langer"
+    },
+    {
+      "slug": "osm-hiking-15824538",
+      "xySha256": "74a3b2417530bd4b952d560e970d1e3fdb9e18dc543f5201b69653409c225ded",
+      "pointCount": 155,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_43_11_001.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 1155.5,
+      "sourceName": "Anello di Ruffoli"
+    },
+    {
+      "slug": "osm-hiking-15824566",
+      "xySha256": "d4c449ccdbe6a2ea269ca333bebe6f62fcec69aa607211794f219b8dbe6121d6",
+      "pointCount": 92,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_43_11_001.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 764.9,
+      "sourceName": "Anello della Pesa da Panzano"
+    },
+    {
+      "slug": "osm-hiking-15824582",
+      "xySha256": "64e27127b71e7a39313bd157db30b3f544cc908cad31addae0992e8ae066dfb0",
+      "pointCount": 107,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_43_11_001.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 576.5,
+      "sourceName": "Anello di Uzzano"
+    },
+    {
+      "slug": "osm-hiking-15824625",
+      "xySha256": "547c7f300c2d9803f1f38e34eb38def26573fae784035efcac7e400000accb01",
+      "pointCount": 106,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_43_11_001.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 96.7,
+      "sourceName": "Anello Montefioralle"
+    },
+    {
+      "slug": "osm-hiking-15824628",
+      "xySha256": "d50ed8cf12f6798291212f141d9db9b24f531387b457432425452a0c54bfdd4f",
+      "pointCount": 111,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_43_11_001.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 1709.7,
+      "sourceName": "Anello della Casa al Monte"
+    },
+    {
+      "slug": "osm-hiking-15868944",
+      "xySha256": "fafc6a0521d06b8b96a5206f595b9811de38cb425854b0ba8485e78590ed0f6f",
+      "pointCount": 93,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_9_002.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 3109.5,
+      "sourceName": "Anello dei Castagni di Albareto - da Albareto alla strada del Passo dei 2 Santi"
+    },
+    {
+      "slug": "osm-hiking-15885905",
+      "xySha256": "7e9320da3ab2f290fb171f4c00f107de69d6182734895f6cbdd26850e163aabf",
+      "pointCount": 94,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_43_10_000.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 638.8,
+      "sourceName": "Anello di Corno al Bufalo"
+    },
+    {
+      "slug": "osm-hiking-15887066",
+      "xySha256": "7c53afaf45900599035cd769b018da57593a45103d4c5b6f5b713af321679f7d",
+      "pointCount": 175,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_43_10_000.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 652.1,
+      "sourceName": "Grande anello escursionistico della gola del Rio"
+    },
+    {
+      "slug": "osm-hiking-15887094",
+      "xySha256": "196c3c8da732c8ca095a11e2e8e327b29269f1ea10010b28d10a259de7b74db1",
+      "pointCount": 89,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_43_10_000.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 327.5,
+      "sourceName": "Giro intorno a Pomarance"
+    },
+    {
+      "slug": "osm-hiking-15913325",
+      "xySha256": "417be23f3668d69972c5a4ef723391a063549add9b85d1f10967106af1e369b1",
+      "pointCount": 74,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_45_9_002.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 683,
+      "sourceName": "Anello Pista Cà di Zocc"
+    },
+    {
+      "slug": "osm-hiking-15913714",
+      "xySha256": "be848dbbcf582312073e900f7288fde4b977e0d3acaf6f2d480738cc55fe2bc6",
+      "pointCount": 75,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_45_9_002.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Anello Pista Conca dell’Alben"
+    },
+    {
+      "slug": "osm-hiking-15925595",
+      "xySha256": "5f62c6ae4356aa4a8d19685d7f07e0c1786d39e8be8c8326466d8e2b11028d65",
+      "pointCount": 104,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_9_002.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 2732.1,
+      "sourceName": "Anello dei Castagni di Albareto - da strada del Passo dei 2 Santi ad Albareto"
+    },
+    {
+      "slug": "osm-hiking-15937816",
+      "xySha256": "17c63d5b408c6a62b46d1b85deb944880fbb16313a92d8979a4b588b17e85ae6",
+      "pointCount": 70,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_45_9_003.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Anello Serina"
+    },
+    {
+      "slug": "osm-hiking-15948715",
+      "xySha256": "451197d278b1fb026bf4b0d57e15e5671965e0085c8d86464795c251bb76c2c8",
+      "pointCount": 267,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_7_005.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 8.4,
+      "sourceName": "Anello Triora"
+    },
+    {
+      "slug": "osm-hiking-15952967",
+      "xySha256": "78970ccb22f0705081acc43c9eb1e0d1faba0fb669126ed3de8370c284daafe7",
+      "pointCount": 82,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_7_005.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Anello degli antichi ponti di Creppo e Drondo"
+    },
+    {
+      "slug": "osm-hiking-15962022",
+      "xySha256": "c005c26a4633507c5d84513a4c8a1b425553c78386d5855567639acc247241a1",
+      "pointCount": 231,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_7_005.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Anello della Giara di Rezzo"
+    },
+    {
+      "slug": "osm-hiking-15962920",
+      "xySha256": "3cf6a2641e1713d31153b7e74c40cb3b8c7548061e19d5a976e314f6271c5a11",
+      "pointCount": 159,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_7_005.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 2528.5,
+      "sourceName": "Anello Rezzo"
+    },
+    {
+      "slug": "osm-hiking-15963777",
+      "xySha256": "8df8a6524a4824b46a89efc10b31d962f6e28ffda2186e116c5c86aaa26fd509",
+      "pointCount": 194,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_7_005.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Anello dei Tecci di Cosio d'Arroscia"
+    },
+    {
+      "slug": "osm-hiking-15964105",
+      "xySha256": "f57286938725ccd4f3246c9843dc2c539250978fe74dbf05f93564b3cd92a2fb",
+      "pointCount": 196,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_7_005.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Anello della Madonna dei Cancelli"
+    },
+    {
+      "slug": "osm-hiking-15964202",
+      "xySha256": "bfbaa283859ad76a79c1ef5aee49acb32a15196e7129768cca5cc1fce7ab7166",
+      "pointCount": 296,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_7_005.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Anello dei Forti di Nava"
+    },
+    {
+      "slug": "osm-hiking-15964288",
+      "xySha256": "5e8133e68e01d05d1324efb317e145c0c1c90f99cfe0e4022111c8512d03f636",
+      "pointCount": 57,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_7_005.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 1763.2,
+      "sourceName": "Variante Anello delle Malghe"
+    },
+    {
+      "slug": "osm-hiking-16151547",
+      "xySha256": "7df846cd3a31a86aea56e568c7d4717572dbf0b766e620f8f71a445ab1967b7a",
+      "pointCount": 116,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_9_002.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Anello di Villa Oneto e del Bocco di Leivi"
+    },
+    {
+      "slug": "osm-hiking-16205327",
+      "xySha256": "20bdfa3125b846a2e5df392b4a120f7b2d5c139b4a5d138f95f03abae77598fa",
+      "pointCount": 67,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_9_002.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 215.2,
+      "sourceName": "Anello del Lago di Val di Noci"
+    },
+    {
+      "slug": "osm-hiking-16216986",
+      "xySha256": "7f534a0fee88d090be13fc0f938cdb99e501632fbfa2b718572677cc279b7771",
+      "pointCount": 24,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_9_002.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Anello Monte Vailera"
+    },
+    {
+      "slug": "osm-hiking-16301966",
+      "xySha256": "40efd7c55aae2e969ea7d59b8bfdb0fddd27ac4bf243f28fec04f4e7bed31e5a",
+      "pointCount": 68,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_8_002.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Anello di San Giuseppe"
+    },
+    {
+      "slug": "osm-hiking-16389001",
+      "xySha256": "2e1b5f4b09d1210ff033c60a571d92bae09eb60001d804b5e23ebee3664d6e1a",
+      "pointCount": 156,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_9_002.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 110.6,
+      "sourceName": "Anello delle fontane di Caldirola"
+    },
+    {
+      "slug": "osm-hiking-16603825",
+      "xySha256": "677d14e2ff7e9cf404f733929fcd0a3c88dff8391df3f29befb63e75f82d6cd7",
+      "pointCount": 29,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_45_9_003.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 614.9,
+      "sourceName": "Giro delle Contrade di Dossena"
+    },
+    {
+      "slug": "osm-hiking-16615728",
+      "xySha256": "5a4e99893e2f271c7036a20cf903de664ac60a9ba5e71fbcfcf971a24830980d",
+      "pointCount": 59,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_10_002.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Anello delle Acque di Pieve Modolena"
+    },
+    {
+      "slug": "osm-hiking-16695336",
+      "xySha256": "6b988d2f05e88b02d5e1824906f0773a6252279a93d322de5f942f3a4bbaeb8c",
+      "pointCount": 181,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_46_12_002.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 5.7,
+      "sourceName": "Anello di Col De Moi"
+    },
+    {
+      "slug": "osm-hiking-16695374",
+      "xySha256": "58497f99fc1084e8cd30192d17fd7a74ffde739b216b7e7cbc4cafb47cc68b7a",
+      "pointCount": 30,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_46_12_002.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 1425.1,
+      "sourceName": "Anello Col De Moi (variante)"
+    },
+    {
+      "slug": "osm-hiking-16717435",
+      "xySha256": "75024f9b6dfee2e69db1c4a8ef06aec8ae4e6950bb720e7ee36e09cba663c8ad",
+      "pointCount": 38,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_45_8_004.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 413.6,
+      "sourceName": "VH6 - Anello basso di San Salvatore"
+    },
+    {
+      "slug": "osm-hiking-16717437",
+      "xySha256": "a49e24b7d126df0bddadc12fea874396614f36768ce63ab14fa4791f8124b412",
+      "pointCount": 26,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_45_8_004.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 678.4,
+      "sourceName": "VH5 - Anello di mezzo di San Salvatore"
+    },
+    {
+      "slug": "osm-hiking-1674945",
+      "xySha256": "b460a47b2d6ac8bee8d3061f9ad48dde24e6cc3fcaf61472b27379e65ed83b32",
+      "pointCount": 254,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_45_9_003.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 9.5,
+      "sourceName": "Anello del Resegone"
+    },
+    {
+      "slug": "osm-hiking-16786893",
+      "xySha256": "e4730501fcb17323bd08a8f45164ede22cda69154e259a89408b5f3506f15418",
+      "pointCount": 43,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_7_005.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Anello dei Borghi di Pieve di Teco"
+    },
+    {
+      "slug": "osm-hiking-16787428",
+      "xySha256": "f291ce6fcdc19b323e6ed7d1e8e7a73a08f7c8e7d1233cd8ee3359e33d345011",
+      "pointCount": 146,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_7_005.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 2850.8,
+      "sourceName": "Anello dei Borghi di Pieve di Teco"
+    },
+    {
+      "slug": "osm-hiking-16787646",
+      "xySha256": "a5f9550de6bb3a66f075abcf6cf1f31d0ae0b7f601445c463d14149b031217f3",
+      "pointCount": 341,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_7_005.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 1975.1,
+      "sourceName": "Anello dei Borghi di Pieve di Teco"
+    },
+    {
+      "slug": "osm-hiking-16825861",
+      "xySha256": "62413497a13b5b476d3e154c99d744e9f21ff9878f24d2ba2f2efabf0e04687b",
+      "pointCount": 328,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_8_003.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Anello dei Balzi Rossi"
+    },
+    {
+      "slug": "osm-hiking-16836247",
+      "xySha256": "ac25775f61f4b7d842fd2037176e264dcd43195970e0e90dc58854739638f96b",
+      "pointCount": 145,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_8_003.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Anello del Rio Nero"
+    },
+    {
+      "slug": "osm-hiking-16841887",
+      "xySha256": "ba48fe0f8735f4085758596b971889f299f5136b1f8139ba83eedee38d04f0c1",
+      "pointCount": 32,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_8_003.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 22.5,
+      "sourceName": "Anello del Castello di Calizzano"
+    },
+    {
+      "slug": "osm-hiking-168515",
+      "xySha256": "cef992f7326d8fd50cd452a30143bef85d2a5c5a232b6c46c1aa35f471ee38ec",
+      "pointCount": 364,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_8_003.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 3340.7,
+      "sourceName": "Anello di Arenzano"
+    },
+    {
+      "slug": "osm-hiking-17000558",
+      "xySha256": "19de8618fc6e976e9a1458b315ee91f677653fef1b64ad24cfd2903de9700f1e",
+      "pointCount": 125,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_8_003.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 710.1,
+      "sourceName": "Anello delle Fonti della Bauda"
+    },
+    {
+      "slug": "osm-hiking-17065388",
+      "xySha256": "8bcc1cc18651961f2c16d958219469dbc924e3b06644c10ab5c500da24bae758",
+      "pointCount": 110,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_8_003.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 149.4,
+      "sourceName": "Anello delle Prè di Mele"
+    },
+    {
+      "slug": "osm-hiking-17079673",
+      "xySha256": "61284b652fe9be1517fb96975a6f335263801fa67754cba09496542c86f41708",
+      "pointCount": 71,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_45_7_006.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 300.7,
+      "sourceName": "Anello di Rivodora"
+    },
+    {
+      "slug": "osm-hiking-17083445",
+      "xySha256": "eb485d970a157386bb1b790762ad3fb8ecff87f1cca3654afdf809b41b2a56da",
+      "pointCount": 246,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_11_001.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Anello blu"
+    },
+    {
+      "slug": "osm-hiking-17137360",
+      "xySha256": "ada02002fd4c0186d08917d145a7ce25dd0bea72fc73b9dda2614ddd7b596a0f",
+      "pointCount": 137,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_8_003.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 975.1,
+      "sourceName": "Anello di Ronco Scrivia"
+    },
+    {
+      "slug": "osm-hiking-17137365",
+      "xySha256": "0a12d96dbece2c21eda6898be5692a38ce333a2f1d5ae7295c3d7d1aa1e1e76f",
+      "pointCount": 19,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_8_003.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 675.8,
+      "sourceName": "Variante Anello di Ronco Scrivia"
+    },
+    {
+      "slug": "osm-hiking-17223553",
+      "xySha256": "828d00a39c4a023c7458895e38afdb037a1e904c550d76f26c720d2864da6397",
+      "pointCount": 16,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_9_002.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 1196.3,
+      "sourceName": "Sentiero Natura - Variante Anello delle faggete del Monte Zatta"
+    },
+    {
+      "slug": "osm-hiking-17225360",
+      "xySha256": "4ced967267a915e40e9a3ff982a6476d563a628e1ed4034e88c27a7ce20cd2f3",
+      "pointCount": 56,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_9_002.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Anello del Monte Comarella"
+    },
+    {
+      "slug": "osm-hiking-17268622",
+      "xySha256": "de1c4864f9301d2c8678d8d489017e48c4d67ff8c06bb76604cde36d08218726",
+      "pointCount": 153,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_11_001.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Anello rosso"
+    },
+    {
+      "slug": "osm-hiking-17352101",
+      "xySha256": "312e04befd9db7a9d18195dbaf8bdf34ef81a66a6772fdb1c123347246b9bb4c",
+      "pointCount": 49,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_43_10_001.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "05 - Anello di Scacciapuce"
+    },
+    {
+      "slug": "osm-hiking-17352557",
+      "xySha256": "430862a4907c81103a3c44ce0abf1c6a603a884f4d5d6b1ba8d0c856978c02de",
+      "pointCount": 130,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_43_10_001.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 574.5,
+      "sourceName": "07 - Anello del Tartufo"
+    },
+    {
+      "slug": "osm-hiking-17359828",
+      "xySha256": "7904fd26780fc3dae42efa624a43bcf4f67aef5233b12cd6350a8288b7c011f6",
+      "pointCount": 110,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_46_12_003.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Anello Monte Frontal del \"Cacciatore\""
+    },
+    {
+      "slug": "osm-hiking-17360687",
+      "xySha256": "9543c4ba1ffb6a7ee545d0aca6a7a42b4baeb902cd421768d22acc05182f925a",
+      "pointCount": 133,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_43_10_001.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 22.2,
+      "sourceName": "03 - Anello della Via Francigena"
+    },
+    {
+      "slug": "osm-hiking-17363544",
+      "xySha256": "eff126be80095037047a86f85b29aaf9543bd2901daf71d041e35ba0901b3fb1",
+      "pointCount": 127,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_46_12_003.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 194.1,
+      "sourceName": "Anello sui luoghi della Resistenza"
+    },
+    {
+      "slug": "osm-hiking-17363616",
+      "xySha256": "7eee6cc5f6728bf9f1a80990d24885e665c0e5b69030e7260f1c1b2d8a4fd0d4",
+      "pointCount": 112,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_46_12_003.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 16.4,
+      "sourceName": "Anello Spelonca di Frontal"
+    },
+    {
+      "slug": "osm-hiking-17364422",
+      "xySha256": "37be46f0a7aa74d74bc0bafd73a4c8ab0c8a74dc57dbbbf8648da1584b913174",
+      "pointCount": 109,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_43_10_001.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 274.2,
+      "sourceName": "06 - Anello di San Genesio"
+    },
+    {
+      "slug": "osm-hiking-17369005",
+      "xySha256": "60feeb4ac77ff6636936cf6d0a8b348de36f95139a25519199d39625a2a82583",
+      "pointCount": 190,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_43_10_001.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "04 - Anello dei Buonaparte"
+    },
+    {
+      "slug": "osm-hiking-17392300",
+      "xySha256": "68f10cc2b38206d73016e2e7518af709f4f3c75f0b60b2c433fb3994c32bafd9",
+      "pointCount": 212,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_43_10_001.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "01 - Anello dei Castelli"
+    },
+    {
+      "slug": "osm-hiking-17392374",
+      "xySha256": "e5e17790521ceb7947e836040c1d086db55a47ffce1251ca7110a178f7fe87e4",
+      "pointCount": 33,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_43_10_001.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 2077.9,
+      "sourceName": "C02 - Collegamento Gran Anello Est"
+    },
+    {
+      "slug": "osm-hiking-17392553",
+      "xySha256": "90045e201985d252bbd5312572618fed08d4672485b10e4b2eba09a9e859a82b",
+      "pointCount": 54,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_43_10_001.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 3277.7,
+      "sourceName": "C03 - Collegamento Gran Anello Ovest"
+    },
+    {
+      "slug": "osm-hiking-17458011",
+      "xySha256": "acb486b0f35b13f2e73d41dbe21e0cee9c22aabff8ac9710beaeacaeb96ebfea",
+      "pointCount": 53,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_10_003.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 325.5,
+      "sourceName": "Anello del Battiferro"
+    },
+    {
+      "slug": "osm-hiking-17501591",
+      "xySha256": "3815566a2ed6cbf6cf70164769637e52611e71030389ed7b30d151e294623bf9",
+      "pointCount": 53,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_45_8_004.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 1900.5,
+      "sourceName": "DID Anello di Cavaria"
+    },
+    {
+      "slug": "osm-hiking-17501593",
+      "xySha256": "ed5be559394ebe0afb3d73d39a27586f3d7b9975a390e347979534a3b6c9ac54",
+      "pointCount": 44,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_45_8_004.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 1106.8,
+      "sourceName": "DID - Anello di Jerago"
+    },
+    {
+      "slug": "osm-hiking-17501594",
+      "xySha256": "9cbd350e278f98dc7bab6679893d0a2185b3fe2e106c85ae81766cb3c1708c47",
+      "pointCount": 25,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_45_8_004.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 1106.8,
+      "sourceName": "DID - Anello di Jerago"
+    },
+    {
+      "slug": "osm-hiking-17507754",
+      "xySha256": "5d287ad946b9fff65955cbe8379be376756ab0d12c921e7c02e1d8adbf3530f1",
+      "pointCount": 91,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_8_003.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 337.8,
+      "sourceName": "Anello di Cassine"
+    },
+    {
+      "slug": "osm-hiking-17515981",
+      "xySha256": "635838b4fff93f91dcf0f863e7c634f1ed7e3297ae6798bd04ca047204f09547",
+      "pointCount": 57,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_9_002.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 1673.8,
+      "sourceName": "Giro delle Mura"
+    },
+    {
+      "slug": "osm-hiking-17519175",
+      "xySha256": "515c759defe262416417a47e1318cd044eba3fb7c5d002a28116b94e938204f1",
+      "pointCount": 61,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_45_8_004.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 568.6,
+      "sourceName": "Piane Viscontee - Anello di Jerago"
+    },
+    {
+      "slug": "osm-hiking-17519186",
+      "xySha256": "15e81366e863314aef3a093deaea46aa4b7540b156495426b6e8cee1b4b0c6a8",
+      "pointCount": 45,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_45_8_004.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 568.6,
+      "sourceName": "Piane Viscontee - Anello di Jerago"
+    },
+    {
+      "slug": "osm-hiking-17544217",
+      "xySha256": "7ece26b9b7d72f9d864d12c0641f173452f8fcce2d59c12bc1cde64de983d9a6",
+      "pointCount": 214,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_9_002.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Anello del Monte Menegosa"
+    },
+    {
+      "slug": "osm-hiking-17544218",
+      "xySha256": "8a5944ca5f56c459962e430cb01b87e3eb5cdd4c9fd002fd02693f9237a49e01",
+      "pointCount": 169,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_9_002.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 1154.2,
+      "sourceName": "Anello di Santa Franca"
+    },
+    {
+      "slug": "osm-hiking-17544219",
+      "xySha256": "8cd1950bfa35da5ebdb7bfe2b7fc398f79bf984f37cacb05bd36506efdcb1eb7",
+      "pointCount": 204,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_9_002.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Anello dell'Archissola"
+    },
+    {
+      "slug": "osm-hiking-17544221",
+      "xySha256": "7e738ea7c42428b5bb04c9688affdb3f97e1ef13be4c4e1e67d1bf988995d8cc",
+      "pointCount": 169,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_9_002.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Anello di crinale e Alta Valchero"
+    },
+    {
+      "slug": "osm-hiking-17544453",
+      "xySha256": "62141a816693ec5e66f87e111ffd17020d71b22974033d9b47f8fc725c45c174",
+      "pointCount": 179,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_9_002.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 31.7,
+      "sourceName": "Anello di Veleia e del Parco Moria"
+    },
+    {
+      "slug": "osm-hiking-17544454",
+      "xySha256": "ef5ebf38679e4bbe647308e2195d7c7832fb4dc347ca0208442cfe635234ba6e",
+      "pointCount": 57,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_9_002.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Anello dell'Abbazia di Tolla"
+    },
+    {
+      "slug": "osm-hiking-17544456",
+      "xySha256": "d80b0c8e9b51b23ec158fcd368ee8bb39956cff4ac011d194e8d79ca948fa930",
+      "pointCount": 125,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_9_002.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 213.3,
+      "sourceName": "Anello dei Casali"
+    },
+    {
+      "slug": "osm-hiking-17544510",
+      "xySha256": "1e827ea138e6e35f288f5f94445c8ceb6c21fa5410b4b8df584f76dbcb500bef",
+      "pointCount": 211,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_9_002.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 2.1,
+      "sourceName": "Anello del Monte Lama"
+    },
+    {
+      "slug": "osm-hiking-17544511",
+      "xySha256": "862ef8ee85345e5e072c95ae6b56db2b29035d0b75c8993214850749837c999b",
+      "pointCount": 76,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_9_002.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Anello dei laghi naturali del Rudo e del Gallo"
+    },
+    {
+      "slug": "osm-hiking-17569192",
+      "xySha256": "38d2e7195185f71205792978aa80c4ec0a4a01668b614fa5108716bff8357b16",
+      "pointCount": 31,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_10_003.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Anello di Gavassa"
+    },
+    {
+      "slug": "osm-hiking-17631726",
+      "xySha256": "0af776216747c5b7b2664784a93043d34685a086da521eca75fd1522ae357e7d",
+      "pointCount": 132,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_11_001.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 179.9,
+      "sourceName": "Anello 059 del Monte Coloreta"
+    },
+    {
+      "slug": "osm-hiking-17683771",
+      "xySha256": "873d694396eaaf63b86b4b81e0c6d81f3b3120628fa7859db1aa4249056197d2",
+      "pointCount": 64,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_9_002.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 16.6,
+      "sourceName": "Anello dei Boioni"
+    },
+    {
+      "slug": "osm-hiking-17866967",
+      "xySha256": "c8a5f84c6b29b34073a295ea8c6bc1909868fac47025cd3e1e1d9944beffb07d",
+      "pointCount": 57,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_45_8_004.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 1309.6,
+      "sourceName": "Piane Viscontee - Anello di Casale Litta"
+    },
+    {
+      "slug": "osm-hiking-17866978",
+      "xySha256": "454869c07a88a3c0dc6d92019492a63050a9e6b392ab4f05235fc764421524d8",
+      "pointCount": 44,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_45_8_004.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 1309.6,
+      "sourceName": "Piane Viscontee - Anello di Casale Litta"
+    },
+    {
+      "slug": "osm-hiking-17962064",
+      "xySha256": "8fa861bc7c9d2d3372dd55bb836ff50a996bda727fa59a146cfc95b3783f518e",
+      "pointCount": 29,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_45_8_004.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 1384.7,
+      "sourceName": "Piane Viscontee - Anello di Daverio"
+    },
+    {
+      "slug": "osm-hiking-17962065",
+      "xySha256": "371407246edec4f2017e5374c8ed5d36e8e8d882e76f77e487382df5114a03f8",
+      "pointCount": 46,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_45_8_004.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 1384.7,
+      "sourceName": "Piane Viscontee - Anello di Daverio"
+    },
+    {
+      "slug": "osm-hiking-17972079",
+      "xySha256": "1e93f95e07f5dd2371a9a306f6c6370af04323e60ac62239ae81cf67bfa39e26",
+      "pointCount": 43,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_45_8_004.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 1030.4,
+      "sourceName": "Piane Viscontee - Anello di Brunello"
+    },
+    {
+      "slug": "osm-hiking-17972080",
+      "xySha256": "1934a507f28f59dbb3133eecca22aa564bb1dda874aba33a18b6bc847f28aff9",
+      "pointCount": 39,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_45_8_004.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 1030.4,
+      "sourceName": "Piane Viscontee - Anello di Brunello"
+    },
+    {
+      "slug": "osm-hiking-17972183",
+      "xySha256": "763785d7c3227b389827d1b5a93432d39c42d3e5d31ae1f7527199cc54578b75",
+      "pointCount": 15,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_45_8_004.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 575.5,
+      "sourceName": "Piane Viscontee - Anello di Crosio della Valle"
+    },
+    {
+      "slug": "osm-hiking-17972416",
+      "xySha256": "e82249fe713235121622802aa4338e2f4028490b64a18bca7587e8c4f5adeac3",
+      "pointCount": 62,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_45_8_004.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 2293.4,
+      "sourceName": "Piane Viscontee - Anello di Mornago"
+    },
+    {
+      "slug": "osm-hiking-17972417",
+      "xySha256": "7d0e9d2cd90885988901c129abbc31801bee912fc09510464e2cd6efc45dd905",
+      "pointCount": 62,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_45_8_004.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 2293.4,
+      "sourceName": "Piane Viscontee - Anello di Mornago"
+    },
+    {
+      "slug": "osm-hiking-17979814",
+      "xySha256": "b8888c6019f4dc7d7c85dbd2e9417ebc6e8aea335761da2a49ebeecd5ccad549",
+      "pointCount": 152,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_45_8_004.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 2182.1,
+      "sourceName": "Piane Viscontee - Anello di Sumirago"
+    },
+    {
+      "slug": "osm-hiking-17999036",
+      "xySha256": "06aa7ed3a13e00c2c2ef4c6e06f9ff65f9698d571a25c1546b45df1c9c62b604",
+      "pointCount": 18,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_9_002.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Anello del Castello di Bardi"
+    },
+    {
+      "slug": "osm-hiking-18035798",
+      "xySha256": "2c38dcad3ad0aef69c50ffc3980a51bc81d3e4f38eb7d73aee45b03a379b6d43",
+      "pointCount": 17,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_10_003.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 18.7,
+      "sourceName": "Sentiero per tutti - Anello Blu"
+    },
+    {
+      "slug": "osm-hiking-18035841",
+      "xySha256": "6613411472e44090bc1aa5ce609b1080610629913d66cce602ee57adb5af622b",
+      "pointCount": 11,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_10_003.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Sentiero per tutti - Anello Rosso"
+    },
+    {
+      "slug": "osm-hiking-18035999",
+      "xySha256": "ff3528df1725e5eed06d785edca9b8012b875df11a58b524f620c335ee84e610",
+      "pointCount": 44,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_10_003.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 544.5,
+      "sourceName": "Anello di Cavazzoli"
+    },
+    {
+      "slug": "osm-hiking-18058573",
+      "xySha256": "b0c13d9c1f7ec0be153300b473b11ff11517dc7402a0a38743a20fdca5cda588",
+      "pointCount": 140,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_43_11_001.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Anello di Lamole"
+    },
+    {
+      "slug": "osm-hiking-18122191",
+      "xySha256": "c0701466082a1c27281392af76c67e6a630a9289ff46c3a0ccb64bce4b24489c",
+      "pointCount": 46,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_45_8_004.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 957.8,
+      "sourceName": "Piane Viscontee - Anello di Azzate"
+    },
+    {
+      "slug": "osm-hiking-18122192",
+      "xySha256": "c018148dfb11c7d4f88214cd39e3162970f28de357a6bc079315a7052b183bc6",
+      "pointCount": 22,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_45_8_004.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 1035.3,
+      "sourceName": "Piane Viscontee - Anello di Azzate"
+    },
+    {
+      "slug": "osm-hiking-18161846",
+      "xySha256": "292942c40eff60486bf176a0de4538fc4474f9d128dff27cae4388d4bf6da9bb",
+      "pointCount": 94,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_40_15_000.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Anello di Acquafredda"
+    },
+    {
+      "slug": "osm-hiking-18263026",
+      "xySha256": "e66e25ec94f32f50cb1234aabc52917eeee7e85184a251ed54676a770bc589be",
+      "pointCount": 120,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_7_005.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 3971,
+      "sourceName": "Giro del Monviso - tappa 02B"
+    },
+    {
+      "slug": "osm-hiking-18263027",
+      "xySha256": "8bb2d017b46bd96f686ba09a1e2a746c6423e3ecfa8f749bdb8b6587e83e7d93",
+      "pointCount": 214,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_7_005.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 4698,
+      "sourceName": "Giro del Monviso - tappa 04"
+    },
+    {
+      "slug": "osm-hiking-18263028",
+      "xySha256": "326016f34a5149d4df2cfcf01e48f41820cf4bc2ca715ddc7f96a8214bc61b27",
+      "pointCount": 274,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_7_005.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 4980.6,
+      "sourceName": "Giro del Monviso - tappa 03B"
+    },
+    {
+      "slug": "osm-hiking-18263029",
+      "xySha256": "c05baef1a7f4210c695518918f00c33a8b2f1495711433308af76a2083ded867",
+      "pointCount": 280,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_7_005.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 3618.3,
+      "sourceName": "Giro del Monviso - tappa 03A"
+    },
+    {
+      "slug": "osm-hiking-18263030",
+      "xySha256": "1fadae8e23c6031ca4650265aaf0ac9a1393f8e8e8d654d7b5e987ec174f9f88",
+      "pointCount": 96,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_7_005.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 3971,
+      "sourceName": "Giro del Monviso - tappa 02A"
+    },
+    {
+      "slug": "osm-hiking-18263031",
+      "xySha256": "c635bd18c7e6be8902cd35ecfb683ace0c45b236d25b67b80e5a6535bc0363ea",
+      "pointCount": 212,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_7_005.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 5127.9,
+      "sourceName": "Giro del Monviso - tappa 01"
+    },
+    {
+      "slug": "osm-hiking-18302359",
+      "xySha256": "21ecb748a0f7b38ef8f1ad3dddc316d342289df4c261d1644d3279b92d5bf538",
+      "pointCount": 155,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_11_001.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 834.1,
+      "sourceName": "Anello del Soprasasso"
+    },
+    {
+      "slug": "osm-hiking-18521630",
+      "xySha256": "3b44c7e2ee84d3bb4dae2ca34fecf0339c62bd27c59ce35e148be919ab447f0a",
+      "pointCount": 32,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_45_8_004.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 1894,
+      "sourceName": "Percorsi del Cuore - Anello di Casorate"
+    },
+    {
+      "slug": "osm-hiking-18521754",
+      "xySha256": "78455400e9d50f63ee80f26396c6e15ca2fd05330e7315e390378527d3150eea",
+      "pointCount": 61,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_45_8_004.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 1435.4,
+      "sourceName": "Percorsi del Cuore - Anello di Arsago Seprio"
+    },
+    {
+      "slug": "osm-hiking-18521809",
+      "xySha256": "44f1e24513f3d5ad124c6a909bbed37a80aaf4b8f60b598fec441d5d3a0958e9",
+      "pointCount": 45,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_45_8_004.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 1732.5,
+      "sourceName": "Percorsi del Cuore - Anello di Besnate"
+    },
+    {
+      "slug": "osm-hiking-18521810",
+      "xySha256": "a2fb1de31d2e048488d87a8c4b9666840e45dffff9fd20fa5e2eb42e10160647",
+      "pointCount": 65,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_45_8_004.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 1732.5,
+      "sourceName": "Percorsi del Cuore - Anello di Besnate"
+    },
+    {
+      "slug": "osm-hiking-18575452",
+      "xySha256": "d647291e1552264c85a00dc07c34e47585e4df81892bd5e8da062036eefabc14",
+      "pointCount": 36,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_45_10_001.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 12.5,
+      "sourceName": "Anello Molinetto di Botticno"
+    },
+    {
+      "slug": "osm-hiking-18616850",
+      "xySha256": "c13b9412edb338f9a37fcf65614b1093e349415119872c7d67c9aef594fa3793",
+      "pointCount": 39,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_45_8_004.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 930,
+      "sourceName": "Percorsi del Cuore - Anello di Oggiona Santo Stefano"
+    },
+    {
+      "slug": "osm-hiking-18616851",
+      "xySha256": "1975432919a7fa8217e2498b5c8546371dacc9e2a5c78861fdfc6c462b64ab4d",
+      "pointCount": 51,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_45_8_004.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 930,
+      "sourceName": "Percorsi del Cuore - Anello di Oggiona Santo Stefano"
+    },
+    {
+      "slug": "osm-hiking-18616979",
+      "xySha256": "a1f02a3a2554cd4bd218a5a066978090d73c6a9faa4c3406ba28de2fb8819a79",
+      "pointCount": 33,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_45_8_004.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 452.3,
+      "sourceName": "Percorsi del Cuore - Anello di Solbiate Arno"
+    },
+    {
+      "slug": "osm-hiking-18616980",
+      "xySha256": "54022282ddbd7519ffa7c7944a2669793d9541a6b3abe8c89df6e5ac4a67952d",
+      "pointCount": 27,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_45_8_004.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 452.3,
+      "sourceName": "Percorsi del Cuore - Anello di Solbiate Arno"
+    },
+    {
+      "slug": "osm-hiking-18722443",
+      "xySha256": "6e2d188c3a3f159f957d7457688a552750a5ab82e18ac7f2edae3e15cf433793",
+      "pointCount": 105,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_46_12_003.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Anello Col dei Gai - Monte Cimone - Posa"
+    },
+    {
+      "slug": "osm-hiking-18818855",
+      "xySha256": "0806459655404491065fbee4d7b733ad63a7ea04c0e1bcbba860483158ec6782",
+      "pointCount": 146,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_45_11_000.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 171.4,
+      "sourceName": "Anello del Buso della Rana (variante lunga)"
+    },
+    {
+      "slug": "osm-hiking-19086460",
+      "xySha256": "958f2f7c12bee93f4b3ded924b35a9e9398af2c7b45f9de19ed5dec6ed875c66",
+      "pointCount": 133,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_41_14_000.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 146.8,
+      "sourceName": "Anello di Monte Fischietto"
+    },
+    {
+      "slug": "osm-hiking-19176964",
+      "xySha256": "2fec1ccacf287a534a844659ae0c131416837d445ae0168c7e5ef3be1845d121",
+      "pointCount": 302,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_46_12_003.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 12.2,
+      "sourceName": "Anello di Castelnovo"
+    },
+    {
+      "slug": "osm-hiking-19258286",
+      "xySha256": "cb125babb0e02a956abc49f8ece102b5ae5ab626f6237275425c20f6a13a2f99",
+      "pointCount": 37,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_41_13_001.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Anello della Cascata"
+    },
+    {
+      "slug": "osm-hiking-19398281",
+      "xySha256": "1788566886be55eb3fb728b401b2792d4e7e776fb06623284ffe65d8d72020a2",
+      "pointCount": 67,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_41_14_000.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 8.1,
+      "sourceName": "Circuito Riccia"
+    },
+    {
+      "slug": "osm-hiking-19515643",
+      "xySha256": "e61e35db158b07843ff2d50930f4ee8960eb74e615719795e368af5b58b997fb",
+      "pointCount": 275,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_11_001.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 3.9,
+      "sourceName": "Anello nero"
+    },
+    {
+      "slug": "osm-hiking-19632985",
+      "xySha256": "851b9db5fb59829a03a385b1bea3dee38fa35c8a9df5a9563b94e7fa8ec54e0c",
+      "pointCount": 160,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_45_11_001.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 105.4,
+      "sourceName": "Anello del Monfenera"
+    },
+    {
+      "slug": "osm-hiking-19687994",
+      "xySha256": "56460b56b887d042d239172f86f4493730442b04bb48413964e034ed6c4c9752",
+      "pointCount": 202,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_43_12_001.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Anello di Vessa"
+    },
+    {
+      "slug": "osm-hiking-19688132",
+      "xySha256": "64e1ca701d38231572e4d53ac36419bbea6d18421151a029a55c8da547ce2f75",
+      "pointCount": 257,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_43_11_002.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 1933.3,
+      "sourceName": "Anello \"Nella valle di Rio Petroso\""
+    },
+    {
+      "slug": "osm-hiking-19688133",
+      "xySha256": "98b3099db2f97ad26fef462567338b1b7cef9730956515a4461a3b3531c7380a",
+      "pointCount": 80,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_43_11_002.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Anello Poggio la Lastra e i suoi \"tesori\""
+    },
+    {
+      "slug": "osm-hiking-19688180",
+      "xySha256": "f195de05c8a08eb82b43f3afccf2eaa5aaa1dd6f16bd6b68e8f4074460abe139",
+      "pointCount": 117,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_43_11_002.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Anello Valle Paganico santuario di Corzano"
+    },
+    {
+      "slug": "osm-hiking-19691414",
+      "xySha256": "13a5946295b42796694eab8d8b9f9d9cf2471cd9f878e522732927e1b47e18e6",
+      "pointCount": 149,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_43_11_002.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 920.1,
+      "sourceName": "Anello di Nasseto"
+    },
+    {
+      "slug": "osm-hiking-19862407",
+      "xySha256": "e312a25dcaa5234daa440350c315a4eb9dde5960d2ce526cfd48089689b50040",
+      "pointCount": 45,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_45_9_003.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Anello Funtanin de Piasc"
+    },
+    {
+      "slug": "osm-hiking-20577526",
+      "xySha256": "15df792821007cd202f72c5c869a7a117314c0531fddca874085dd26d8d26f79",
+      "pointCount": 57,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_9_003.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 783.8,
+      "sourceName": "Anello del Monte Cornua"
+    },
+    {
+      "slug": "osm-hiking-2094291",
+      "xySha256": "85e10b7acec5e08a76f04ec00b4d5043e8b65a4c645b3fc0bfd474a5edcd1271",
+      "pointCount": 176,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_43_11_002.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 17.6,
+      "sourceName": "Anello di Cintoia"
+    },
+    {
+      "slug": "osm-hiking-21084256",
+      "xySha256": "943d09e1c2614a12137faa45d808416ae2426796982835fb5ec4a63acd2f3e08",
+      "pointCount": 174,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_10_003.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 13,
+      "sourceName": "Anello del Monte Rocca (Casoni - Via Vandelli - Roncovecchio - Roccapelago - Casoni) WA08"
+    },
+    {
+      "slug": "osm-hiking-21374440",
+      "xySha256": "25f446222404687f40c2ab60ad1a4827fc234aa58600d892d82e9f4ca37f73f1",
+      "pointCount": 25,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_9_003.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 404.4,
+      "sourceName": "Anello Rocca di Varsi"
+    },
+    {
+      "slug": "osm-hiking-21462508",
+      "xySha256": "335ea59dc81282aab7fb800dff2c7ed4ff2df8ed2bae7edd6cecf26706f1f514",
+      "pointCount": 41,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_41_13_002.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 1676,
+      "sourceName": "Semi -anello Lago di San Giovanni in Carico"
+    },
+    {
+      "slug": "osm-hiking-22047395",
+      "xySha256": "37cdb729ec91335ead37d57ec54f1a5049e73ad301c2768768a081873c92260d",
+      "pointCount": 15,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_41_13_002.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 802.7,
+      "sourceName": "Giro Archeologico Lago di San Giovanni in Carico"
+    },
+    {
+      "slug": "osm-hiking-2736729",
+      "xySha256": "c17b40dd565d3f64328ec328f06d14fd898739b7003c72c5a8055a877a53f695",
+      "pointCount": 144,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_11_001.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Giro dell'Altello"
+    },
+    {
+      "slug": "osm-hiking-2913860",
+      "xySha256": "1cf8123124ad4a6c4e858af99b1b05dab5c036fb3f9f7af71926440311332d84",
+      "pointCount": 189,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_8_003.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Anello di San Luca"
+    },
+    {
+      "slug": "osm-hiking-2916725",
+      "xySha256": "52db6690b7913e671f18da2f716f8e79b2a7a39769460e80d1f1e5d97db3cd14",
+      "pointCount": 126,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_8_003.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 280.9,
+      "sourceName": "Sentiero Aurelio - anello di Bric Berton"
+    },
+    {
+      "slug": "osm-hiking-2917153",
+      "xySha256": "ee2b0a6799e49bd0fcaf6c1567d0988c286f096e0065b037505aa0aaee69b719",
+      "pointCount": 245,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_11_001.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Anello di Campanara"
+    },
+    {
+      "slug": "osm-hiking-2929097",
+      "xySha256": "8e2831ade91da5324dccf959e28b96d2a4f080c36d095f0cc59c008bf9ef47e0",
+      "pointCount": 290,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_9_003.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Anello del Brugneto"
+    },
+    {
+      "slug": "osm-hiking-3162484",
+      "xySha256": "2032df5a5dc8cf298b15810af08db542841d5b830cf98468560fc93f716f6785",
+      "pointCount": 146,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_46_13_004.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Anello dello Strabut"
+    },
+    {
+      "slug": "osm-hiking-3271564",
+      "xySha256": "0a42dcffe484049d8a28992cd74c363621591080b224367539c0517ef3af3005",
+      "pointCount": 54,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_45_10_003.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Anello della Maddalena"
+    },
+    {
+      "slug": "osm-hiking-3323538",
+      "xySha256": "34f6b756cef0b718167a4064c3a86800dffbbce4639c726511ee30e7d34f0f37",
+      "pointCount": 62,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_45_10_003.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Anello delle Pozze"
+    },
+    {
+      "slug": "osm-hiking-3324374",
+      "xySha256": "8514a4ce219caafee0d05b2cef22c046d6811fece9c552606873efbd452f201b",
+      "pointCount": 66,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_45_10_003.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Anello dei Brüsàcc"
+    },
+    {
+      "slug": "osm-hiking-3327155",
+      "xySha256": "373004896edce9450fc4fc72cae4c1866b1090744ba70e9051af21e8482b456e",
+      "pointCount": 162,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_41_12_000.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 849.6,
+      "sourceName": "Circuito delle Fonti di Rocca Priora"
+    },
+    {
+      "slug": "osm-hiking-3328048",
+      "xySha256": "e61d5b708fb2cb761a370123de42b7233d6af7a2f594a8619f2846558bda9e5d",
+      "pointCount": 104,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_41_12_000.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 1446.5,
+      "sourceName": "Circuito delle Faete di Rocca di Papa"
+    },
+    {
+      "slug": "osm-hiking-3409442",
+      "xySha256": "75357af42fb0753b4ff894d3d2b1577bf0ec56a9b8c6a03fda0ada655cd48634",
+      "pointCount": 101,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_8_003.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Anello della Badia di Tiglieto"
+    },
+    {
+      "slug": "osm-hiking-3488598",
+      "xySha256": "80cfe4972c7f7ce3b27dd4083ded39f07a255a3b466b2c1903f530d0d4f03629",
+      "pointCount": 115,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_45_10_003.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 121.7,
+      "sourceName": "Anello di Monte Stino"
+    },
+    {
+      "slug": "osm-hiking-3567833",
+      "xySha256": "f27a1d2152691004d46cb8cb74c119643ed8260053704c46b1a376d8b66d6c18",
+      "pointCount": 86,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_43_10_001.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Anello di Vecchiano"
+    },
+    {
+      "slug": "osm-hiking-3619845",
+      "xySha256": "48c61b6ceb199a773dc9e79910af86b652ff8036adc1da1e4b96b009f7f6e334",
+      "pointCount": 48,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_9_003.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 41.1,
+      "sourceName": "Giro del Monte Castello"
+    },
+    {
+      "slug": "osm-hiking-3985927",
+      "xySha256": "c04b0ebd8d51b3fdc9d098efb033340ab785ab28f00cb74c10fe4b375cf83615",
+      "pointCount": 225,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_46_12_004.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Anello dei Casoni"
+    },
+    {
+      "slug": "osm-hiking-3985980",
+      "xySha256": "7018287136ce3f156137530bd496e157bf0d997211e94885610549ec1511c4c8",
+      "pointCount": 120,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_46_12_004.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Anello del Paradiso"
+    },
+    {
+      "slug": "osm-hiking-4033773",
+      "xySha256": "e7428b824d78de73f801c0ce9dc8b4dd11d06ae4b6b6220ec5d7597b0c6468b1",
+      "pointCount": 191,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_43_11_004.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Anello del Sassello"
+    },
+    {
+      "slug": "osm-hiking-4180414",
+      "xySha256": "14e4a3f6fa00498b23b58856f3d6ac19877cc8e6b443a2503ddd19fabad07467",
+      "pointCount": 166,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_45_11_001.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 582.1,
+      "sourceName": "Giro panoramico del Monte Pian"
+    },
+    {
+      "slug": "osm-hiking-4436169",
+      "xySha256": "bc2fd6ea4c6cf4a466151506e4be6d05747ff0c34562a64a4dfbaeb25d35a265",
+      "pointCount": 91,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_43_10_001.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Anello di San Giuliano Terme"
+    },
+    {
+      "slug": "osm-hiking-4486728",
+      "xySha256": "44022d380ffb57f57eab59cf0d7ff71c13d680a7b76aa58825f80be97e80f45b",
+      "pointCount": 88,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_43_10_001.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 353.2,
+      "sourceName": "Anello di Vorno e Coselli"
+    },
+    {
+      "slug": "osm-hiking-4512872",
+      "xySha256": "38e1b4e07dcd03a96915768aed80d288e3c3a7da255c6e6d3fd2bca6e0759993",
+      "pointCount": 32,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_9_004.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 76.1,
+      "sourceName": "Montemarcello – giro del M. Marana"
+    },
+    {
+      "slug": "osm-hiking-4589575",
+      "xySha256": "36b607aa44b80d36e2811a59eda4ee4cefe7f5d1ec319a8340e6d852a87f55e9",
+      "pointCount": 22,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_9_004.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 354.8,
+      "sourceName": "Anello del benessere di Pignone"
+    },
+    {
+      "slug": "osm-hiking-4591968",
+      "xySha256": "11853e29e959254b2367dc566adfe2023334f5a4c37310a77fe0479c483b1060",
+      "pointCount": 32,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_9_004.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 613.6,
+      "sourceName": "Anello delle Sughere"
+    },
+    {
+      "slug": "osm-hiking-4673501",
+      "xySha256": "e061babb1299710ab34c9f491d4b0f06265dd3f8dc009d26ea4075a1839db374",
+      "pointCount": 73,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_45_9_004.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Anello dei Tre Casott"
+    },
+    {
+      "slug": "osm-hiking-5121841",
+      "xySha256": "21f27bd7a18cf1380840a4de8ad7e749531f375981df77b4bb0791c3c80dc403",
+      "pointCount": 32,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_43_10_002.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 1120.7,
+      "sourceName": "Anello Lago di Santa Luce"
+    },
+    {
+      "slug": "osm-hiking-5123851",
+      "xySha256": "d09913b9919a8a04b95172c142ed88ee2c6e5b7134a12ad88805ab16efc57837",
+      "pointCount": 35,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_9_004.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 708,
+      "sourceName": "Anello Monte Gruzzo"
+    },
+    {
+      "slug": "osm-hiking-5360463",
+      "xySha256": "3e92061623946bd13683c781f1ec4af16a56c0f3076a88bbefdad66eeeadf8ae",
+      "pointCount": 26,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_45_11_001.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 1568.7,
+      "sourceName": "Giro del Pornal"
+    },
+    {
+      "slug": "osm-hiking-5372192",
+      "xySha256": "d9a781482a2aff6b9a846f6369e6adb682d301f2794d2367f5adb2c410554feb",
+      "pointCount": 226,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_45_10_004.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 197.8,
+      "sourceName": "Anello di Monte Bruffione"
+    },
+    {
+      "slug": "osm-hiking-5496737",
+      "xySha256": "474df64794493d90a1c24347a46ec4dd3da42c5a359c1d2002160aba656bf594",
+      "pointCount": 104,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_45_7_008.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Anello dei Villaggi di Antey ( Ruvère, Liesse,Fontaney, Villettaz)"
+    },
+    {
+      "slug": "osm-hiking-5549756",
+      "xySha256": "fcb3634a1c44f7ba217139cf1d775c882583b4f8012199e8c29ec7e977e7e7ce",
+      "pointCount": 96,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_45_10_004.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Giro del Monte Delma"
+    },
+    {
+      "slug": "osm-hiking-5567161",
+      "xySha256": "88586c3ef8b91885574d210b02a82d48795d5535492f1b24d09bf1273353cdbd",
+      "pointCount": 150,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_46_12_004.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Anello di Pinzano"
+    },
+    {
+      "slug": "osm-hiking-5904077",
+      "xySha256": "dc921c98baa79d948ef4b9f990a95e083983c381fcda75e19f74177765cc6764",
+      "pointCount": 91,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_11_002.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Anello di Capanna Marcone"
+    },
+    {
+      "slug": "osm-hiking-5926177",
+      "xySha256": "6423665b159bb308efb81cc2515fc2be6958e359f8bc1b457b9ca64df478ac9e",
+      "pointCount": 168,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_11_002.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Anello 053 di Cornacchiaia"
+    },
+    {
+      "slug": "osm-hiking-6660722",
+      "xySha256": "49b8d1ea337c7678d3f40e4e306459c46e0a5c0343b32fea7aff891839a250f3",
+      "pointCount": 105,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_9_004.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 980.4,
+      "sourceName": "Anello del Monte Brienzone"
+    },
+    {
+      "slug": "osm-hiking-6791374",
+      "xySha256": "07be3f3d7ef2df5f5296e8e9abe430b6bf68f08faf25f3e20976b5d0a7447b68",
+      "pointCount": 205,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_45_10_005.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 168,
+      "sourceName": "Malghe in Rete - Anello 1 - Punta Almana"
+    },
+    {
+      "slug": "osm-hiking-6795016",
+      "xySha256": "c81502f435edd626707c5ef0dbf30669aa9aae8e2a203656887d1fb1e83bfc87",
+      "pointCount": 261,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_45_10_005.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Malghe in Rete - Anello 3 - Tredici Piante"
+    },
+    {
+      "slug": "osm-hiking-6796084",
+      "xySha256": "77b59758e495b48a0dee25b83b140c3692ce1b91f8a074c8a3499f34ac8042fe",
+      "pointCount": 222,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_45_10_005.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Malghe in Rete - Anello 4 - Punta Caravina"
+    },
+    {
+      "slug": "osm-hiking-6796108",
+      "xySha256": "cf29d918beca421170c9e134d7c18347e211c7c09cb52b9bd2b9256bc4fe2445",
+      "pointCount": 196,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_45_10_005.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Malghe in Rete - Anello 5 - Val Palot"
+    },
+    {
+      "slug": "osm-hiking-6818302",
+      "xySha256": "9d435058083d7d08509a48c262b4e67cd06e7ffe01f2198996684e160a3489d0",
+      "pointCount": 60,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_9_005.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 952.1,
+      "sourceName": "Anello panoramico \"delle Grazie\""
+    },
+    {
+      "slug": "osm-hiking-6836748",
+      "xySha256": "01d32e03bc99c32d82ef0265df982371cd754146b18f89d351ab2dffc6575874",
+      "pointCount": 123,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_9_005.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 700.1,
+      "sourceName": "Anello di Monte Telegrafo"
+    },
+    {
+      "slug": "osm-hiking-6877874",
+      "xySha256": "2ed4da974f821e72e83262cecfedbbd19d05104db3ca5299c2d865b8371872bb",
+      "pointCount": 123,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_45_12_000.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "1011 Anello di Mariech"
+    },
+    {
+      "slug": "osm-hiking-7045225",
+      "xySha256": "2e450d9937a94cc6aec39f1b64ea9d45d9855496f51b6a903e4d82c3d8273b40",
+      "pointCount": 125,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_46_11_010.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 1958.5,
+      "sourceName": "Giro del Fausior"
+    },
+    {
+      "slug": "osm-hiking-7067860",
+      "xySha256": "ed53d3385bc14657ef44d40208634b3ebe63f7ca1087fe4af02621958b216a3f",
+      "pointCount": 38,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_45_10_005.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 1630.8,
+      "sourceName": "Giro del Monte Biaina"
+    },
+    {
+      "slug": "osm-hiking-7086961",
+      "xySha256": "d92d6ddc97af03d17d09bdc02a479ffcd9b2082d0625039ea57b8771da1bb621",
+      "pointCount": 65,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_46_11_010.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 1529.2,
+      "sourceName": "Giro del Zimon"
+    },
+    {
+      "slug": "osm-hiking-7258733",
+      "xySha256": "e75a09e16abebda60492d6dca3c97c970b05ea68cf1c3fc605dbe2de426724cb",
+      "pointCount": 48,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_43_12_002.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 242.3,
+      "sourceName": "Giro del Castelliere"
+    },
+    {
+      "slug": "osm-hiking-7298407",
+      "xySha256": "f89a7cf752ecbaecd9584b769d92bd130385cba06ef0f2a1c272eb56ef28a3f0",
+      "pointCount": 159,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_43_12_002.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Anello di Forcatura"
+    },
+    {
+      "slug": "osm-hiking-7343202",
+      "xySha256": "829a02412b00c79ee52de4202707893c69ef79508efabc259c86f1ce447a96cb",
+      "pointCount": 137,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_9_005.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Anello di Coreglia"
+    },
+    {
+      "slug": "osm-hiking-7349467",
+      "xySha256": "552675631ab46dba8abc7b6ef74767bbd900ba03e4aa1be6b727083ce5b878cb",
+      "pointCount": 80,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_9_005.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 220.1,
+      "sourceName": "Anello di Rondanina"
+    },
+    {
+      "slug": "osm-hiking-7349653",
+      "xySha256": "7827770fb2254d630a30958a3e3c42a98f059dedad2c286ae39405fcf369cdec",
+      "pointCount": 24,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_9_005.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 722.6,
+      "sourceName": "Raccordo Anello di Torriglia"
+    },
+    {
+      "slug": "osm-hiking-7350057",
+      "xySha256": "e3d117e0fe031ccfb37594027ef0e0b4b465e4861625d0426edc96369e221bd5",
+      "pointCount": 34,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_9_005.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 1206.2,
+      "sourceName": "Anello del Rifugio"
+    },
+    {
+      "slug": "osm-hiking-7388748",
+      "xySha256": "30512f0dfaf868f0348c10be77a84474f31279417427d649ed073fd7bdd3e4ed",
+      "pointCount": 90,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_46_12_005.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 47.5,
+      "sourceName": "Anello dei Colli"
+    },
+    {
+      "slug": "osm-hiking-7394916",
+      "xySha256": "79ae5126186644c718da1c45734d90f26787339170b84bdc8eeeaa9e3929be20",
+      "pointCount": 32,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_43_12_002.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Anello di S. Silvestro (M. Fano)"
+    },
+    {
+      "slug": "osm-hiking-7397239",
+      "xySha256": "a8e7bfb97f0dec1d5f9c288fc242d18657448853969a52867d2fa8a21c0b6949",
+      "pointCount": 95,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_43_12_002.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 4202.5,
+      "sourceName": "Giro dei Monti"
+    },
+    {
+      "slug": "osm-hiking-7397938",
+      "xySha256": "d48aecd2ac61905bf1e78c5829717ee3df81da70e1db3252eb954e7ded36eaa0",
+      "pointCount": 90,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_43_12_002.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 1624.6,
+      "sourceName": "Anello delle Stradelle"
+    },
+    {
+      "slug": "osm-hiking-7427917",
+      "xySha256": "b1b1aac528a19013c99bc9ba5761d0bf4dd413e681225e86bd5cc9ae513ac31d",
+      "pointCount": 137,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_43_12_003.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 22.7,
+      "sourceName": "Giro del monte Ingino"
+    },
+    {
+      "slug": "osm-hiking-7452633",
+      "xySha256": "8b8b1b3af0c96eab8f4c533fc498fe487e2afb5e68707c272110259467e3de72",
+      "pointCount": 39,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_43_13_000.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 8.2,
+      "sourceName": "Anello di Portonovo"
+    },
+    {
+      "slug": "osm-hiking-7452829",
+      "xySha256": "90548b6dc89f74eb57be275f56e3f5b30b56388a1b48c1735967ab5d119c838a",
+      "pointCount": 83,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_43_13_000.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 430.2,
+      "sourceName": "Anello della Pecorara"
+    },
+    {
+      "slug": "osm-hiking-7480351",
+      "xySha256": "73b52082d83e1b53a562cd8c6183f7b8e563b73f832c0d61d34e7ad51378c403",
+      "pointCount": 249,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_45_9_004.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 10224.6,
+      "sourceName": "Sentiero delle Orobie ad anello - Chiusura dell'anello"
+    },
+    {
+      "slug": "osm-hiking-7502962",
+      "xySha256": "3eb731168536affb6f3c5659f4f49e259baefe96b7e6e2f45e29bd92d2833e0d",
+      "pointCount": 192,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_45_10_005.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Trekking tra malghe e menhir anello 3: Salven - Costone - San Fermo"
+    },
+    {
+      "slug": "osm-hiking-7502963",
+      "xySha256": "172cc34d33a5c811212c23ee5099ce12b1ee412ec907a49e9f6ec764d4eb1364",
+      "pointCount": 127,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_45_10_005.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 152.9,
+      "sourceName": "Trekking tra malghe e menhir anello 1: Salven - Val Sorda - Corvino - Triangolo"
+    },
+    {
+      "slug": "osm-hiking-7529854",
+      "xySha256": "82d2db75523de75a09ec7587e7483973e344824732db44ee0b512548baea9b7d",
+      "pointCount": 153,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_45_9_004.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Anello dei Campelli"
+    },
+    {
+      "slug": "osm-hiking-7534728",
+      "xySha256": "d7b6e5537e35035209b86896be7b619e5a9658c2ac1131e963dd3175ca8e2a64",
+      "pointCount": 185,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_45_10_005.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Trekking tra malghe e menhir anello 4: Borno - Zumella - Moren"
+    },
+    {
+      "slug": "osm-hiking-7538407",
+      "xySha256": "685ad2490f0251388bfad3fc7593b0eed1b46b30c2887e9daeff1bbdb595cb02",
+      "pointCount": 54,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_43_12_004.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 604,
+      "sourceName": "Giro del Monte Burano"
+    },
+    {
+      "slug": "osm-hiking-7545401",
+      "xySha256": "0397d6c73ff4146b242cfa9ab2bf0fd4022a240a45a7ed7bef21ca3c0353cd25",
+      "pointCount": 116,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_46_12_006.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Anello dei Róndoi"
+    },
+    {
+      "slug": "osm-hiking-7546708",
+      "xySha256": "8e604f2ff0a2b4680e9c795922a9e52af2fe579702bf73131a94d94cf2cf3d30",
+      "pointCount": 72,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_46_12_006.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 92,
+      "sourceName": "Anello di Soracrode"
+    },
+    {
+      "slug": "osm-hiking-7547653",
+      "xySha256": "b87d9179983803bd10abec2334a3f0de4ce87d4f46d5b54bda96e2eae6b658c1",
+      "pointCount": 54,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_46_12_006.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 122.7,
+      "sourceName": "Anello dei Forti"
+    },
+    {
+      "slug": "osm-hiking-7547983",
+      "xySha256": "c702bd2e061ddcb9e991420e42832b6fc2e5a32c4ba468407e9fadd2b600ad71",
+      "pointCount": 76,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_46_12_006.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 273.1,
+      "sourceName": "Anello di Valzalina"
+    },
+    {
+      "slug": "osm-hiking-7548118",
+      "xySha256": "541fc4c4951c3488859da0733b46a4609d603085a6d7672f2cf57b669c1efb2f",
+      "pointCount": 28,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_46_12_006.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 30.9,
+      "sourceName": "Anello delle Sorgenti"
+    },
+    {
+      "slug": "osm-hiking-7548201",
+      "xySha256": "fd6636eaa47fd8f4ee199ee9fc454cd80f3006307a90dda4477f891f4bd0a1af",
+      "pointCount": 157,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_46_12_006.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 437.6,
+      "sourceName": "Anello di Ciampeviei"
+    },
+    {
+      "slug": "osm-hiking-7548344",
+      "xySha256": "79582e9c5b5324f9dbfc90e08f4408e424e349933669fc81845d086b08f90496",
+      "pointCount": 51,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_46_12_006.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 74.6,
+      "sourceName": "Anello del Sole"
+    },
+    {
+      "slug": "osm-hiking-7548489",
+      "xySha256": "4cb41b7420ae7a0b125cd882a61415a00ec085faed3cd67553b474da91215f93",
+      "pointCount": 108,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_46_12_006.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 92.9,
+      "sourceName": "Anello dei Faggi"
+    },
+    {
+      "slug": "osm-hiking-7549160",
+      "xySha256": "864618c03c95d3e23b0ba7445dc3bc5936ce18ccf76d17855b635573880520f6",
+      "pointCount": 101,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_46_12_006.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 997.3,
+      "sourceName": "Anello delle Aquile"
+    },
+    {
+      "slug": "osm-hiking-7549783",
+      "xySha256": "441253c6d38d23636dc78b75dbcfef2b9bea58d69490e6025f9a37e73cbb4ccc",
+      "pointCount": 67,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_46_12_006.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 589.6,
+      "sourceName": "Anello del Troi de le Ciaure"
+    },
+    {
+      "slug": "osm-hiking-7557405",
+      "xySha256": "e63797a444cc0e6ddfa7d715eb4f5aded42659877e2ab3ad050430d71237c749",
+      "pointCount": 181,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_45_10_005.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 1446.9,
+      "sourceName": "Trekking tra malghe e menhir anello 6: Mignone - Valicla - Valli Piane"
+    },
+    {
+      "slug": "osm-hiking-7579119",
+      "xySha256": "f20f96338bbfcb6fa634a1c456b8f94e539119181ca054266e1f2ae0a0da06f9",
+      "pointCount": 200,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_8_004.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 661,
+      "sourceName": "Anello Deiva"
+    },
+    {
+      "slug": "osm-hiking-7581460",
+      "xySha256": "6d09ab305da113a5f92f6da1fccbdea302bd4bc29c1cb869cf86367b8e1cca2f",
+      "pointCount": 117,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_8_004.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Anello Sentiero Natura Torbiera del Laione"
+    },
+    {
+      "slug": "osm-hiking-7634020",
+      "xySha256": "a01bfe737f1104a28c28ffbf81be88f320ca9c3cab547a1e940123fe6c91c24c",
+      "pointCount": 49,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_45_10_005.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 959.3,
+      "sourceName": "Giro del Doss alto di Nago"
+    },
+    {
+      "slug": "osm-hiking-7657325",
+      "xySha256": "c441044a28b5c4b1d5dc89a5bda27da7b4c1a808dee88a7e15a2a75c1fffd375",
+      "pointCount": 22,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_9_006.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 230.3,
+      "sourceName": "Anello della Pinetina"
+    },
+    {
+      "slug": "osm-hiking-7657367",
+      "xySha256": "1df6709da3d085a2f37042a525128702b505820091956e851e33e1486503f1c3",
+      "pointCount": 53,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_9_006.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 1264.9,
+      "sourceName": "Anello Tre Fontane"
+    },
+    {
+      "slug": "osm-hiking-7672805",
+      "xySha256": "c27fd9f2cfd5092f8dae61d69108bb9acd06eca6cc09426f4e70462c1a7efbea",
+      "pointCount": 84,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_43_10_002.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Anello di Poggiovecchio"
+    },
+    {
+      "slug": "osm-hiking-7673901",
+      "xySha256": "dc154b96f4140e8688dbe1e165a4753afe7cd36917c6225643bd3d56495019f2",
+      "pointCount": 115,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_43_10_002.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 736.3,
+      "sourceName": "Anello di Poggio Castiglione"
+    },
+    {
+      "slug": "osm-hiking-7723017",
+      "xySha256": "3c57510a8a6619a168f8edb2e193265d40f61c756ad0890b87a0316c0f9f8f48",
+      "pointCount": 137,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_45_11_002.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 511.7,
+      "sourceName": "Anello del Gamonda"
+    },
+    {
+      "slug": "osm-hiking-7729943",
+      "xySha256": "9874fc7e4961497a465006707dd2c454286ad15c087ea1d60cb90ff8ca46248a",
+      "pointCount": 116,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_43_10_002.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "ANELLO 7 - CANDALLA - CASOLI - METATO - CANDALLA"
+    },
+    {
+      "slug": "osm-hiking-7744503",
+      "xySha256": "74f3bc47541609071efd7e160968260a7b0096f26e00f3bd05098a6333cbd790",
+      "pointCount": 87,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_11_002.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Anello di Fontana Moneta"
+    },
+    {
+      "slug": "osm-hiking-7784135",
+      "xySha256": "c1336fe591c0bb9a1cff0b387eea78e0ce8a8e2c2d48630b6c6efc7464028194",
+      "pointCount": 245,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_7_006.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Anello delle Malghe"
+    },
+    {
+      "slug": "osm-hiking-7815303",
+      "xySha256": "c2d8cd1060487daecd28f2f9aeca773eb20c36125add3631cf4e96004953e197",
+      "pointCount": 147,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_41_13_002.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 871.8,
+      "sourceName": "Anello Sant'Ermo-Monte Faggeto"
+    },
+    {
+      "slug": "osm-hiking-7865854",
+      "xySha256": "6f9a809f2a53da8cf210f7f8b5041e834babad07ae85da97a9384c3546748b89",
+      "pointCount": 27,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_43_10_002.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 985.7,
+      "sourceName": "Giro dei Laghi"
+    },
+    {
+      "slug": "osm-hiking-7869005",
+      "xySha256": "0beba6a119e117d96e1a9edfd3f7fcc0c4dd7fe8485ace076d27061f3e30137a",
+      "pointCount": 127,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_46_12_006.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Anello Monte Cimone - Val de Scroa"
+    },
+    {
+      "slug": "osm-hiking-8162394",
+      "xySha256": "a56a4f5638271509995a8753f3dcf76f38dc6d78ce99bd49a4cff830e0847b15",
+      "pointCount": 107,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_43_10_002.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 58.4,
+      "sourceName": "Anello Croci Marliana"
+    },
+    {
+      "slug": "osm-hiking-8412648",
+      "xySha256": "f7aeaed58af2d2294be94890538875cd33426a5c7b88cb92ac1f8743b5a7c86f",
+      "pointCount": 48,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_46_11_012.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Sentiero dei Covoli in Val Lamen (anello breve)"
+    },
+    {
+      "slug": "osm-hiking-8412649",
+      "xySha256": "6d05a5da9bbdbebddaf0640dcfcecd03d2be556fba9053c9ea96f0dc1d6c3f30",
+      "pointCount": 111,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_46_11_012.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Sentiero dei Covoli in Val Lamen (anello completo)"
+    },
+    {
+      "slug": "osm-hiking-8454957",
+      "xySha256": "f6eb5d0399a80e3e0e9b9e858c8cec69bb6c761081b2400236cf2cfa03de5f03",
+      "pointCount": 246,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_45_10_006.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 1845.4,
+      "sourceName": "Giro delle Malghe"
+    },
+    {
+      "slug": "osm-hiking-8463143",
+      "xySha256": "c7d42a52549be617a8d8a387d51aa813e29c7746dda5bd96a2ae6af878f1b0b1",
+      "pointCount": 52,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_45_10_006.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 2418.8,
+      "sourceName": "Giro delle Malghe - variante breve"
+    },
+    {
+      "slug": "osm-hiking-8840354",
+      "xySha256": "fed138523d65c7f1996ebc31baa96bcbb0fd7726fa02659a565daa507dcdac4b",
+      "pointCount": 232,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_8_004.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Anello di Bistagno"
+    },
+    {
+      "slug": "osm-hiking-8896838",
+      "xySha256": "219c05c28810882ac2547e76843198df234a4d5005d3a7d4daeba11731bc5b5f",
+      "pointCount": 241,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_45_8_005.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "289A Anello di Santa Caterina"
+    },
+    {
+      "slug": "osm-hiking-8899374",
+      "xySha256": "7ac72b7acffb8a15899844cfc6d666c70514dd58f010efff39d0e1ddc2051f3f",
+      "pointCount": 163,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_45_8_005.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 5.3,
+      "sourceName": "Anello delle castagne"
+    },
+    {
+      "slug": "osm-hiking-8899522",
+      "xySha256": "b7c13e3551b24779d5e210324b861f05f7353f46ab3a7b641ee45f7851ed31c9",
+      "pointCount": 64,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_45_8_005.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 7.7,
+      "sourceName": "Anello delle fornaci"
+    },
+    {
+      "slug": "osm-hiking-8993508",
+      "xySha256": "61e263ae4ce77d3f9789e51ae1944fa52eb76516a380ee6ae3e8a24dca749be9",
+      "pointCount": 28,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_45_8_006.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 656.2,
+      "sourceName": "R01b Bivio R01 sotto Motto di Unchio - Bivio R01 a Pian di Les (Giro del Motto di Unchio)"
+    },
+    {
+      "slug": "osm-hiking-9049985",
+      "xySha256": "cdf3c6c6d5c486d38fc14b771dc57f78f114ad8ed93022aad1f58343ac644ba0",
+      "pointCount": 116,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_43_12_004.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 124.1,
+      "sourceName": "Anello di Monte Acuto"
+    },
+    {
+      "slug": "osm-hiking-9077144",
+      "xySha256": "a23bdd6c8d823152a62af4786ade2a572c45de7920849949f200832f1c6f3ae5",
+      "pointCount": 133,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_45_8_006.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 173.3,
+      "sourceName": "Anello della Valle di Cellio"
+    },
+    {
+      "slug": "osm-hiking-9096873",
+      "xySha256": "6ae06d20cd99198b60a25957225870ffa855058a19ff3aa966f3663c4b727e92",
+      "pointCount": 85,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_40_15_000.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 3099.2,
+      "sourceName": "Circuito del Monte Rajamagra"
+    },
+    {
+      "slug": "osm-hiking-9099492",
+      "xySha256": "e149e3a3e12e1351329334f5381ddda423f5843c91f45684d563d505902294a0",
+      "pointCount": 63,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_40_15_000.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 4066.5,
+      "sourceName": "Circuito acernese"
+    },
+    {
+      "slug": "osm-hiking-9099498",
+      "xySha256": "be9b8a9546f95abd78390a583fd4f41ff2a5078964738c106db76f35a8750b2b",
+      "pointCount": 54,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_40_15_000.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 2138.3,
+      "sourceName": "Circuito acernese (variante)"
+    },
+    {
+      "slug": "osm-hiking-9224458",
+      "xySha256": "bd31023af50569b7133c231a02913865ee6e0731aa0212c004cb81e99032013e",
+      "pointCount": 123,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_10_006.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Anello Pavullo"
+    },
+    {
+      "slug": "osm-hiking-9224686",
+      "xySha256": "25776ed51041b49355ef193331983bd14de339d7c64ee8aac86f82a191dc5b0f",
+      "pointCount": 95,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_10_006.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Anello Gaiato"
+    },
+    {
+      "slug": "osm-hiking-9224961",
+      "xySha256": "e8c029865203edb53aa2dfb9d50363f8a77fd7f52e396d9941dbfdc8e5ca6566",
+      "pointCount": 101,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_44_10_006.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Anello Verica"
+    },
+    {
+      "slug": "osm-hiking-9251481",
+      "xySha256": "dd335147bb9d28112aea0a262f787290e3065a49b31e5be04682d5654ca7a207",
+      "pointCount": 81,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_41_13_002.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 1517.1,
+      "sourceName": "Anello per Monte Massico"
+    },
+    {
+      "slug": "osm-hiking-9282081",
+      "xySha256": "101cc5aa3efdd44ce296066bf20dbcb27b7e0dd37cc5f9842ec575bfe6618818",
+      "pointCount": 63,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_41_14_001.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Anello Lago Letino"
+    },
+    {
+      "slug": "osm-hiking-9352382",
+      "xySha256": "9607681621de262deb7f04b302e5db077db85c1ed3f362d270a67da95453f82f",
+      "pointCount": 264,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_45_10_006.json",
+      "trackClosure": "open_or_unverified",
+      "endpointDistanceM": 2430.8,
+      "sourceName": "Giro delle Colline"
+    },
+    {
+      "slug": "osm-hiking-9635997",
+      "xySha256": "b95cc17a36bd33ff6d5a1bbdda6eaf24a31a8c1ad3f2bae1e3526a2e9477b28c",
+      "pointCount": 46,
+      "mode": "anello",
+      "sourceFile": "public/data/routes-tiles/it_43_12_004.json",
+      "trackClosure": "closed_near",
+      "endpointDistanceM": 0,
+      "sourceName": "Anello della Pineta di Marischio"
     }
   ]
 }

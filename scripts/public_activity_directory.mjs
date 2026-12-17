@@ -3,12 +3,33 @@ import {existsSync,mkdirSync,writeFileSync,readFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {createHash} from 'node:crypto';
 const cutover=JSON.parse(readFileSync(new URL('./route_catalog_cutover_v1.json',import.meta.url),'utf8'));
+const c2cTypes=JSON.parse(readFileSync(new URL('./route_catalog_c2c_types_v1.json',import.meta.url),'utf8'));
+const sourceTypes=new Map(c2cTypes.records.map(x=>[x.id,x]));
 export function reviewedOsmItinerary(r,reviews=cutover.reviews){
  const approval=reviews.find(x=>x.slug===r.slug);
- if(!approval||r.activity!=='hike'||r.source!=='curated'||r.country!=='Italy'||r.licence!=='ODbL 1.0 · © OpenStreetMap contributors'||r.sourceUrl!=='https://www.openstreetmap.org/relation/'+r.slug.slice(11)||!Array.isArray(r.coordinates)||r.coordinates.length!==approval.pointCount)return null;
+ if(!approval||(approval.sourceName&&r.name!==approval.sourceName)||r.activity!=='hike'||r.source!=='curated'||r.country!=='Italy'||r.licence!=='ODbL 1.0 · © OpenStreetMap contributors'||r.sourceUrl!=='https://www.openstreetmap.org/relation/'+r.slug.slice(11)||!Array.isArray(r.coordinates)||r.coordinates.length!==approval.pointCount)return null;
  const shape=[r.coordinates.map(p=>p.slice(0,2))];
  const sha=createHash('sha256').update(JSON.stringify(shape)).digest('hex');
  return sha===approval.xySha256?approval:null;
+}
+const ferrataReview=JSON.parse(readFileSync(new URL('./route_catalog_ferrata_v1.json',import.meta.url),'utf8'));
+/** Source-named OSM ferrate remain original route identities and GPX. */
+export function osmFerrataRows(routes,dist,reviews=ferrataReview){
+ const index=new Map(reviews.map(x=>[x.slug,x]));const rows=[];const seen=new Set();
+ for(const r of routes){
+  const a=index.get(r.slug);
+  if(!a||(a.sourceName&&r.name!==a.sourceName)||seen.has(r.slug)||r.source!=='curated'||r.country!=='Italy'||r.licence!=='ODbL 1.0 · © OpenStreetMap contributors'||r.sourceUrl!=='https://www.openstreetmap.org/relation/'+r.slug.slice(11)||!Array.isArray(r.coordinates)||r.coordinates.length!==a.pointCount||!existsSync(join(dist,'route',r.slug,'index.html')))continue;
+  const xy=[r.coordinates.map(p=>p.slice(0,2))];
+  if(createHash('sha256').update(JSON.stringify(xy)).digest('hex')!==a.xySha256)continue;
+  const point=r.coordinates[0];if(!Array.isArray(point)||!Number.isFinite(point[0])||!Number.isFinite(point[1])||Math.abs(point[0])>180||Math.abs(point[1])>85)continue;
+  seen.add(r.slug);rows.push({slug:r.slug,name:r.name,coordinate:[point[0],point[1]]});
+ }
+ return rows.sort((a,b)=>a.name.localeCompare(b.name,'it'));
+}
+export function writeOsmFerrataProjection(routes,dist){
+ const rows=osmFerrataRows(routes,dist);mkdirSync(join(dist,'data','atlas'),{recursive:true});
+ writeFileSync(join(dist,'data','atlas','ferrate-osm-source-v1.json'),JSON.stringify({schema:'cimabecco.ferrate-osm-source.v1',rows}));
+ return rows.length;
 }
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safeUrl=url=>typeof url==='string'&&/^https:\/\/[^\s@"<>]+$/.test(url);
@@ -37,7 +58,9 @@ export function activityRows(kind,c2c,legacy,dist){
  for(const r of c2c.filter(r=>r.kind===kind)){
   if(!/^c2c:route:[1-9]\d*$/.test(r.id??''))continue;
   if(kind==='itinerary'&&/\b(mountain?\s?bike|mtb|bicicletta|vtt|velo\s?tout\s?terrain)\b/i.test(normalize(r.name))){held++;continue;}
-  add({id:r.id,name:r.name,path:'/'+prefix+'/'+r.slug+'/',gpxPath:'data/atlas/c2c-route-gpx/c2c-'+r.id.split(':').at(-1)+'.gpx',source:'Camptocamp',distance:r.geometryFacts?.distanceM,gain:r.geometryFacts?.elevationAvailable?r.geometryFacts.gainM:null,difficulty:r.reported?.hiking_rating??r.reported?.ski_rating??r.reported?.global_rating??'',kind},r.segments?.length===1?r.segments[0]:null,r.segments?.[0]?.[0]);
+  const type=kind==='itinerary'?sourceTypes.get(r.id):null;
+  const routeType=type&&type.sourceSha256===r.source?.sourceSha256?type.routeType:undefined;
+  add({id:r.id,name:r.name,...(routeType?{routeType}:{}),path:'/'+prefix+'/'+r.slug+'/',gpxPath:'data/atlas/c2c-route-gpx/c2c-'+r.id.split(':').at(-1)+'.gpx',source:'Camptocamp',distance:r.geometryFacts?.distanceM,gain:r.geometryFacts?.elevationAvailable?r.geometryFacts.gainM:null,difficulty:r.reported?.hiking_rating??r.reported?.ski_rating??r.reported?.global_rating??'',kind},r.segments?.length===1?r.segments[0]:null,r.segments?.[0]?.[0]);
  }
  if(kind==='itinerary')for(const r of legacy){
   if(!safeSlug(r.slug)||r.activity!=='hike'||r.source!=='curated'||!Array.isArray(r.coordinates)||r.coordinates.length<2)continue;
@@ -46,7 +69,7 @@ export function activityRows(kind,c2c,legacy,dist){
   const proposed=r.proposalKind==='closed-loop'&&r.loop===true&&typeof r.proposalStart?.label==='string'&&safeUrl(r.proposalStart?.source)&&Array.isArray(r.proposalLegs)&&r.proposalLegs.length>=2;
   const reviewed=reviewedOsmItinerary(r);
   if(!memo&&!rpe&&!proposed&&!reviewed)continue;
-  add({id:r.slug,legacySlug:r.slug,name:r.name,path:'/route/'+r.slug+'/',source:proposed?'Anello proposto · partenza documentata':memo?'MEMO / ANPI':reviewed?'OpenStreetMap · '+(reviewed.mode==='anello'?'anello documentato':'traversata documentata'):'Regione Piemonte',distance:r.distanceM,gain:r.elevationAvailable?r.gainM:null,difficulty:r.caiDifficulty??'',kind:proposed?'proposed':'documented',start:proposed?r.proposalStart.label:null},r.coordinates);
+  add({id:r.slug,legacySlug:r.slug,name:r.name,path:'/route/'+r.slug+'/',source:proposed?'Anello proposto · partenza documentata':memo?'MEMO / ANPI':reviewed?'OpenStreetMap':'Regione Piemonte',...(reviewed?.mode==='anello'?{routeType:'loop',trackClosure:reviewed.trackClosure??'unknown'}:{}),distance:r.distanceM,gain:r.elevationAvailable?r.gainM:null,difficulty:r.caiDifficulty??'',kind:proposed?'proposed':'documented',start:proposed?r.proposalStart.label:null},r.coordinates);
  }
  return {rows:rows.sort((a,b)=>a.name.localeCompare(b.name,'it')),held};
 }

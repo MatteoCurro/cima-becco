@@ -5,7 +5,7 @@ import { loadRouteBySlug } from './routeTiles';
 export type RouteIndexEntry = {
  id:string; name:string; path:string; source:string; distance?:number; gain?:number;
  difficulty?:string; start?:string; coordinate:[number,number]; preview?:[number,number][];
- gpxPath?:string; legacySlug?:string;
+ gpxPath?:string; legacySlug?:string; routeType?:'loop'|'out_and_back'; trackClosure?:'closed_near'|'open_or_unverified'|'unknown';
 };
 type Portrait={url:string;author:string;licence:string;licenceUrl:string;sourceUrl:string};
 type Biography={text:string;author:string;licence:string;sourceUrl:string;originalLanguage?:string};
