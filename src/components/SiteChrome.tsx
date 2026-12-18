@@ -85,7 +85,7 @@ export function SiteHeader({ center = <SiteSearch />, sticky = false, floating =
                 onClick={()=>{setExploreOpen(false);triggerRef.current?.focus();}}>Chiudi <CloseIcon size={16}/></button>
             </div>
             <h2>Esplora.</h2>
-            {minimal && <div className="cbv1-global-search">{overlaySearch??<SiteSearch />}</div>}
+            <div className="cbv1-global-search">{overlaySearch??<SiteSearch />}</div>
             <div className="megaGroups">
               {exploreGroups.map((group)=><section key={group.title}>
                 <span className="megaHeading">{group.title}</span>

@@ -308,7 +308,6 @@ export function ClimbingCuratedPage(){
           src, alt: cover?.role === 'local-rock-context'
             ? 'Parete nei dintorni: ' + cover.depicted
             : 'Fotografia documentata della falesia ' + site.name,
-          caption: cover ? cover.author + ' · ' + cover.license : 'Foto delle vie documentata',
         } : undefined,
       };
     }),
@@ -438,8 +437,6 @@ export function ClimbingCuratedPage(){
                     {coverUrl&&<span className="cb-curated-photo-badge">
                       {cover?.role==='local-rock-context'?'Parete nei dintorni':cover?'Foto della falesia':'Foto vie'}
                     </span>}
-                    {cover&&<span className="cb-curated-photo-credit" title={cover.sourcePageUrl}>
-                      {cover.author} · {cover.license}</span>}
                   </div>
                 </a>
               </article>;

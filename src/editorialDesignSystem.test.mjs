@@ -10,7 +10,9 @@ const workspace = source('./cimabecco-v1/theme/_editorial-workspace.scss');
 const tokens = source('./cimabecco-v1/theme/_tokens.scss');
 
 function color(name) {
-  const match = tokens.match(new RegExp('--' + name + ':\\s*#([0-9a-f]{3}|[0-9a-f]{6});', 'i'));
+  const alias = tokens.match(new RegExp('--' + name + ':\\s*var\\(--([a-z0-9-]+)\\);', 'i'));
+  if (alias) return color(alias[1]);
+  const match = tokens.match(new RegExp('--' + name + ':\\s*#([0-9a-f]{6}|[0-9a-f]{3});', 'i'));
   if (!match) throw new Error('Missing palette token ' + name);
   return match[1].length === 3 ? [...match[1]].map(c => c + c).join('') : match[1];
 }

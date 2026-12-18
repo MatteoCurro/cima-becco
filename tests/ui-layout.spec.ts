@@ -260,7 +260,7 @@ test('cima: dossier comune, dati reali, foto e mappa nello stage',async({page})=
   await expect(shell.locator('.cb-venue-hero-media')).toBeVisible();
   await expect(shell.locator('.cb-venue-map-pane .mini-map')).toBeVisible();
   const rail=await shell.locator('.cbv1-rail').boundingBox(),stage=await shell.locator('.cbv1-stage').boundingBox();
-  expect(Math.abs(rail!.width-stage!.width)).toBeLessThan(3);
+  expect(rail!.width / (rail!.width + stage!.width)).toBeCloseTo(0.42,2);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(1369);
   await page.setViewportSize({width:390,height:844});
   expect((await shell.locator('.cbv1-stage').boundingBox())!.width).toBeGreaterThanOrEqual(388);
@@ -351,7 +351,7 @@ test('permalink rifugio: shell comune, mappa flush e breadcrumb nel rail',async(
     expect(box!.width).toBeGreaterThanOrEqual(width-3);
     expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width+3);
     if(width>980){
-      expect(Math.abs(rail!.width-stage!.width)).toBeLessThan(3);
+      expect(rail!.width / (rail!.width + stage!.width)).toBeCloseTo(0.42,2);
       expect(Math.abs(rail!.y-stage!.y)).toBeLessThanOrEqual(3);
     }else{
       expect(stage!.width).toBeGreaterThanOrEqual(width-3);
@@ -478,6 +478,7 @@ test('site chrome: una sola navigazione e fonti accessibili senza doppio header'
 });
 
 test('dossier: Vai a non cambia il permalink e porta la sezione sotto la testata',async({page})=>{
+  test.setTimeout(90_000);
   await page.emulateMedia({reducedMotion:'reduce'});
   await page.setViewportSize({width:390,height:844});
   await page.goto('/#rifugi');

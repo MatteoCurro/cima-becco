@@ -237,7 +237,7 @@ export function GymsPage() {
         missingMediaLabel={gym.media.some(item=>item.kind==='photo')
           ? galleryPresentation.loading ? 'Caricamento foto…' : galleryPresentation.unavailable ? 'Galleria non disponibile' : undefined
           : 'Nessuna foto pubblicata'}
-        media={photo && mediaImage(photo, gym.name)} mediaCaption={photo ? [photo.caption, photo.author,photo.license].filter(Boolean).join(' · ') : undefined}
+        media={photo && mediaImage(photo, gym.name)}
         highlighted={selectedGym?.slug === gym.slug} />; }}
     />
   </AtlasShell>;

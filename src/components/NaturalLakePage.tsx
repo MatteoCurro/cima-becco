@@ -400,7 +400,6 @@ export function NaturalLakePage(){
   const [loadingCensus,setLoadingCensus]=useState(true);
   const [query,setQuery]=useState('');
   const [sort,setSort]=useState<'name'|'height'|'surface'>('name');
-  const [providerFilter,setProviderFilter]=useState<'all'|'bolzano_lakes'|'arpav_water_surfaces'>('all');
   const [typeFilter,setTypeFilter]=useState<'all'|'lake'|'reservoir'|'other'|'unclassified'>('all');
   const [visibleLimit,setVisibleLimit]=useState(INITIAL_PAGE);
   const [v1Quality,setV1Quality]=useState<'all'|'G0'|'G1'|'G2'>('all');
@@ -459,7 +458,6 @@ export function NaturalLakePage(){
     .sort((a,b)=>lakeIdentifiedDisplayName(a).localeCompare(lakeIdentifiedDisplayName(b),'it')),
     [identified.entities,q]);
   const shownSource=useMemo(()=>allSources.filter(r=>
-    (providerFilter==='all'||r.provider===providerFilter)&&
     (typeFilter==='all'||sourceType(r)===typeFilter)&&
     sourceSearch(r,q))
     .sort((a,b)=>{
@@ -470,7 +468,7 @@ export function NaturalLakePage(){
         return (b.agencyReportedAreaM2??b.derivedMappedKm2*1000000)-
           (a.agencyReportedAreaM2??a.derivedMappedKm2*1000000);
       return lakeSourceLabel(a).localeCompare(lakeSourceLabel(b),'it');
-    }),[allSources,providerFilter,typeFilter,q,sort]);
+    }),[allSources,typeFilter,q,sort]);
   const polygons=useMemo(()=>[
     ...shownSource.map(sourcePolygon),
     ...shownG1.flatMap(identifiedAsPolygon),
@@ -485,29 +483,21 @@ export function NaturalLakePage(){
     preview?lakeSourceLabel(preview)+' · Censimento':'Laghi e invasi alpini')+' · Cima Becco');
   const v1Enabled=typeof document!=='undefined'&&
     document.documentElement.classList.contains('cb-cimabecco-v1');
-  // One original toolbar, one filter state; G0-only provider/class controls
-  // never masquerade as filters on G1/G2 identities.
+  // One toolbar for identity, feature type and sort; source remains data provenance.
   const lakeFilterToolbar=<>
              <div className="cb-atlas-toolbar cb-lake-census-toolbar">
            <label htmlFor="cb-lake-query">CERCA</label>
            <input id="cb-lake-query" type="search" value={query}
              onChange={e=>{setQuery(e.target.value);setVisibleLimit(INITIAL_PAGE);setSelectedSourceKey(null);}}
              placeholder="Nome del lago o codice ufficiale…" />
-           <label htmlFor="cb-lake-provider">TERRITORIO</label>
-           <select id="cb-lake-provider" value={providerFilter}
-             onChange={e=>{setProviderFilter(e.target.value as typeof providerFilter);setVisibleLimit(INITIAL_PAGE);setSelectedSourceKey(null);}}>
-             <option value="all">Tutte le fonti</option>
-             <option value="bolzano_lakes">Alto Adige</option>
-             <option value="arpav_water_surfaces">Veneto</option>
-           </select>
-           <label htmlFor="cb-lake-type">TIPO FONTE</label>
+           <label htmlFor="cb-lake-type">TIPO DI SPECCHIO D’ACQUA</label>
            <select id="cb-lake-type" value={typeFilter}
              onChange={e=>{setTypeFilter(e.target.value as typeof typeFilter);setVisibleLimit(INITIAL_PAGE);setSelectedSourceKey(null);}}>
              <option value="all">Tutti</option>
-             <option value="lake">Lago (ARPAV)</option>
-             <option value="reservoir">Invaso / bacino (ARPAV)</option>
-             <option value="other">Altri specchi d'acqua (ARPAV)</option>
-             <option value="unclassified">Non classificati (Bolzano)</option>
+             <option value="lake">Lago</option>
+             <option value="reservoir">Invaso / bacino</option>
+             <option value="other">Altri specchi d’acqua</option>
+             <option value="unclassified">Da classificare</option>
            </select>
            <label htmlFor="cb-lake-sort">ORDINA</label>
            <select id="cb-lake-sort" value={sort}
@@ -516,7 +506,7 @@ export function NaturalLakePage(){
              <option value="height">Quota riportata</option>
              <option value="surface">Superficie</option>
            </select>
-           <span>{shownSource.length} record di fonte · {shown.length} dossier</span>
+           <span>{shownSource.length} laghi censiti · {shown.length} schede</span>
          </div>
     {v1Enabled&&<div className="cbv1-lakes__quality-filter">
       <label htmlFor="cb-lake-quality">QUALITÀ DOCUMENTALE</label>
@@ -764,7 +754,7 @@ export function NaturalLakePage(){
                }}/>)}
            </div>:<p className="cb-atlas-loading">
              {loadingCensus?'Caricamento dell’inventario…':
-               q||providerFilter!=='all'||typeFilter!=='all'?'Nessun record per questi filtri.':'Inventario in aggiornamento.'}
+               q||typeFilter!=='all'?'Nessun record per questi filtri.':'Inventario in aggiornamento.'}
            </p>}
            {visibleLimit<shownSource.length&&<button type="button" className="cb-atlas-more"
              onClick={()=>setVisibleLimit(n=>n+INITIAL_PAGE)}>

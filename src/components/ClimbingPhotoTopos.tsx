@@ -182,9 +182,7 @@ export function ClimbingPhotoTopos({catalog,routeIds,openRoute,focusedRouteId,
               :'Fotografia aggiuntiva della falesia: '+extraCover.depicted}/>
           <figcaption>{extraCover.role==='local-rock-context'
             ?'Pareti vicine · immagine ambientale, non la falesia'
-            :'Fotografia aggiuntiva della parete, senza linee verificate'}
-            {' '}· <a href={extraCover.sourcePageUrl} target="_blank" rel="noopener noreferrer">
-              {extraCover.author} · {extraCover.license}</a></figcaption>
+            :'Fotografia aggiuntiva della parete, senza linee verificate'}</figcaption>
         </figure>}
     </div>
   </section>;

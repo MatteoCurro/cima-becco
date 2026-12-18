@@ -27,7 +27,7 @@ test.describe('CimaBecco V1 · trekking documentati e GPX delle singole tappe',(
       await expect(query).toBeVisible();
       await expect(quality).toBeVisible();
       await expect(sort).toBeVisible();
-      await quality.selectOption('source-stages');
+      await quality.selectOption('with-gpx');
       await expect(shell.locator('.cbv1-index__results a.cbv1-row').first()).toBeVisible();
       await expect(map).toHaveAttribute('data-trek-map-instance','stable');
       await quality.selectOption('all');

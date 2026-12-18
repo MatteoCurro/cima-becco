@@ -885,10 +885,10 @@ function VenueDetailInner({
             </div>:undefined}
             media={<div className="cb-venue-hero-media">
           {photos.length===0?<NoPhotos venue={venue} onAdd={()=>setAddingPhotos(true)} actions={iconActions}/>:
-            <PhotoCarousel photos={photos} onAdd={()=>setAddingPhotos(true)} actions={iconActions} centralCreditsOnly={isVerifiedSummit}/>}
+            <PhotoCarousel photos={photos} onAdd={()=>setAddingPhotos(true)} actions={iconActions} centralCreditsOnly/>}
           {photos.length>1&&!narrow&&<details className="cb-venue-gallery-more">
             <summary>Apri tutte le {photos.length} fotografie</summary>
-            <PhotoGrid photos={photos} venueName={venue.name} onAdd={()=>setAddingPhotos(true)} centralCreditsOnly={isVerifiedSummit}/>
+            <PhotoGrid photos={photos} venueName={venue.name} onAdd={()=>setAddingPhotos(true)} centralCreditsOnly/>
           </details>}
         </div>}/>
           <div className="venue-detail-main">
@@ -952,13 +952,6 @@ function VenueDetailInner({
                   <ChevronRightIcon size={12} />
                 </button>
               )}
-              {!isSummit&&<p className="venue-about-source">
-                {generated
-                  ? `Sintesi da: ${generated.sources.join(', ')}`
-                  : wiki
-                    ? <>Testo da <a href={wiki.url} target="_blank" rel="noreferrer">Wikipedia</a>, CC BY-SA</>
-                    : 'Conosci il luogo? Puoi contribuire con una recensione.'}
-              </p>}
             </section>
 
             {isSummit?<SummitGeography venue={venue}/>:<AtlasDossierBlocks record={venue} placement="core"/>}

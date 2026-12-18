@@ -16,11 +16,12 @@ test.describe('CimaBecco V1 — un unico indice laghi senza inventare equivalenz
 
       const quality=shell.locator('#cb-lake-quality');
       const search=shell.locator('#cb-lake-query');
-      const provider=shell.locator('#cb-lake-provider');
+      const type=shell.locator('#cb-lake-type');
       const sort=shell.locator('#cb-lake-sort');
       await expect(quality).toBeVisible();
       await expect(search).toBeVisible();
-      await expect(provider).toBeVisible();
+      await expect(type).toBeVisible();
+      await expect(shell.locator('#cb-lake-provider')).toHaveCount(0);
       await expect(sort).toBeVisible();
 
       // All datasets are loaded under their original strict quality readers.

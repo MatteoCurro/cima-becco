@@ -55,8 +55,6 @@ function PersonCards({people,title,publishedProfiles}:{people:AtlasPersonConnect
             {person.birthDate?.slice(0,4)||'—'}{person.deathDate?' – '+person.deathDate.slice(0,4):''}
           </p>}
           {(person.biography||person.description)&&<p>{(person.biography||person.description)?.slice(0,320)}</p>}
-          {person.wikipediaUrl?.startsWith('https://')&&<a href={person.wikipediaUrl}
-            target="_blank" rel="noopener noreferrer">Leggi la biografia <AtlasIcon name="arrow-up-right" size={14}/></a>}
         </div>
       </article>;
     })}</div>
