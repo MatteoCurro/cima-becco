@@ -77,6 +77,36 @@ class BoardTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             parse_feed("<html><body>Not a feed</body></html>", ID, SITE, FEED, NOW)
 
+
+    def test_calendar_feed_rejected_even_for_past_items(self):
+        for feed in ("https://www.caipadova.it/event/feed/",
+                     "https://www.caipadova.it/events/feed/",
+                     "https://www.caipadova.it/?feed=rss2&post_type=tribe_events"):
+            with self.subTest(feed=feed), self.assertRaisesRegex(ValueError, "Calendar feed"):
+                parse_feed(rss(), ID, SITE, feed, NOW)
+
+    def test_same_site_calendar_self_link_rejected_at_alias(self):
+        xml = rss().replace(b"<channel>", b"""<channel>
+          <atom:link xmlns:atom="http://www.w3.org/2005/Atom"
+            href="https://www.caipadova.it/events/feed/" rel="self"/>
+          """)
+        with self.assertRaisesRegex(ValueError, "Calendar feed"):
+            parse_feed(xml, ID, SITE, FEED, NOW)
+
+    def test_future_publication_not_imported_and_comparison_is_timezone_aware(self):
+        xml = rss().replace(b"Sat, 28 Nov 2026 14:00:00 +0100", b"Sun, 29 Nov 2026 06:06:00 +0100")
+        out = parse_feed(xml, ID, SITE, FEED, NOW)
+        self.assertEqual(len(out["posts"]), 1)
+        self.assertEqual(out["ignored"], 4)
+        later = "2026-11-29T04:07:00-01:00"
+        self.assertEqual(len(parse_feed(xml, ID, SITE, FEED, later)["posts"]), 2)
+
+    def test_editorial_course_category_still_is_only_an_announcement(self):
+        feed = "https://www.caipadova.it/category/corsi/feed/"
+        out = parse_feed(rss(), ID, SITE, feed, NOW)
+        self.assertEqual(out["posts"][0]["category"], "course_announcement")
+        self.assertNotIn("startsAt", out["posts"][0])
+
     def test_feed_from_wrong_site_rejected(self):
         with self.assertRaises(ValueError):
             parse_feed(rss(), ID, SITE, "https://somewhere.com/feed/", NOW)

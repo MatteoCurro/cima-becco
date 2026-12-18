@@ -15,13 +15,14 @@ import json
 from pathlib import Path
 import re
 from urllib.error import HTTPError, URLError
-from urllib.parse import urlparse
+from urllib.parse import parse_qs, urlparse
 from urllib.request import Request, urlopen
 from xml.etree import ElementTree as ET
 
 MAX_BYTES = 1_500_000
 MAX_POSTS = 30
 VERSION = "cai-board-feed-v1"
+ATOM = "{http://www.w3.org/2005/Atom}"
 
 
 def valid_url(value):
@@ -49,6 +50,17 @@ def within_org_site(url, source_site):
             return False
         return p.path.startswith(prefix + "/") or p.path == prefix
     return True
+
+
+def is_calendar_feed_url(value):
+    """Recognize known WordPress event feed routes, not news categories."""
+    if not valid_url(value):
+        return False
+    parsed = urlparse(value)
+    segments = parsed.path.rstrip("/").lower().split("/")
+    query = parse_qs(parsed.query)
+    return (segments[-2:] in (["event", "feed"], ["events", "feed"])
+            or "tribe_events" in query.get("post_type", []))
 
 
 def parse_date(value):
@@ -85,6 +97,10 @@ def parse_feed(raw, organization_id, source_site, feed_url, checked_at, limit=MA
         raise ValueError("Unverified feed ownership")
     if not isinstance(organization_id, str) or not organization_id.startswith("org:cai:"):
         raise ValueError("Invalid CAI organization id")
+    checked = parse_date(checked_at)
+    if not checked:
+        raise ValueError("Timezone-aware feed check time is required")
+    cutoff = datetime.fromisoformat(checked)
     if isinstance(raw, str):
         raw = raw.encode()
     if len(raw) > MAX_BYTES or b"<!DOCTYPE" in raw.upper() or b"<!ENTITY" in raw.upper():
@@ -94,6 +110,16 @@ def parse_feed(raw, organization_id, source_site, feed_url, checked_at, limit=MA
     is_atom = root.tag == "{http://www.w3.org/2005/Atom}feed"
     if not (is_rss or is_atom):
         raise ValueError("Unexpected feed root")
+    # Calendar feeds can put an event's start or registration date in pubDate.
+    # A same-site self link catches feeds served at an alias as well.
+    channel = root.find("channel") if is_rss else root
+    self_urls = [link.get("href") for link in channel.findall(ATOM + "link")
+                 if link.get("rel") == "self"] if channel is not None else []
+    if is_calendar_feed_url(feed_url) or any(
+        within_org_site(url, source_site) and is_calendar_feed_url(url)
+        for url in self_urls
+    ):
+        raise ValueError("Calendar feed is not a CAI news source")
     entries = root.findall("channel/item") if is_rss else root.findall("{http://www.w3.org/2005/Atom}entry")
     if is_rss and not entries and root.tag.endswith("RDF"):
         entries = root.findall("item")
@@ -113,6 +139,11 @@ def parse_feed(raw, organization_id, source_site, feed_url, checked_at, limit=MA
                 published = parse_date(tag_text(node, "{http://www.w3.org/2005/Atom}updated"))
             categories = [(x.get("term") or "").casefold() for x in node.findall("{http://www.w3.org/2005/Atom}category")]
         if not title or not published or not within_org_site(link, source_site):
+            ignored += 1
+            continue
+        # A future publication time is not yet a published item. Do not copy
+        # it to the board or interpret it as the start of a course.
+        if datetime.fromisoformat(published) > cutoff:
             ignored += 1
             continue
         if link in seen:
