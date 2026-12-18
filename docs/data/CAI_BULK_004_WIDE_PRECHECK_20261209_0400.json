@@ -1,0 +1,541 @@
+{
+  "publish": false,
+  "stats": {
+    "ambiguousNamedEnds": 806,
+    "namedNoRoadCue": 576,
+    "outScope": 3943,
+    "alreadyLive": 2246,
+    "roadCue": 28,
+    "alreadyExactPreflight": 156,
+    "alreadyInDraft": 347,
+    "rows": 8102
+  },
+  "method": "SDA4; topology triage candidate; both termini named, at least one with road/access cue; filter live/004/previous exact IDs. No geometry, access, availability, age, reported length or category collision checks beyond ID at this step.",
+  "liveSHA256": "aed24cddaaae5b08ee42e8808729a6d25f58c3d692cb75f3933a9af1162cd7b3",
+  "regions": {
+    "10": [
+      {
+        "osmId": 10402662,
+        "caiId": 12519,
+        "region": "10",
+        "sda": 4,
+        "labels": [
+          "Cimitero Villa d'Aiano",
+          "Pian di Varola"
+        ],
+        "grade": "T",
+        "parts": 2,
+        "rank": [
+          -1,
+          0,
+          2,
+          10402662
+        ]
+      },
+      {
+        "osmId": 11835980,
+        "caiId": 17026,
+        "region": "10",
+        "sda": 4,
+        "labels": [
+          "Cadignano",
+          "Ponte di Cadignano"
+        ],
+        "grade": "E",
+        "parts": 2,
+        "rank": [
+          -1,
+          0,
+          2,
+          11835980
+        ]
+      },
+      {
+        "osmId": 16118237,
+        "caiId": 12506,
+        "region": "10",
+        "sda": 4,
+        "labels": [
+          "SS 722 var, Km 2+000",
+          "Ponte dell'Ariolo"
+        ],
+        "grade": "T",
+        "parts": 2,
+        "rank": [
+          -1,
+          0,
+          2,
+          16118237
+        ]
+      },
+      {
+        "osmId": 16379522,
+        "caiId": 12180,
+        "region": "10",
+        "sda": 4,
+        "labels": [
+          "V. Sassuolo Monteveglio",
+          "Parcheggio San Teodoro (Bivio 205)"
+        ],
+        "grade": "T",
+        "parts": 3,
+        "rank": [
+          -1,
+          0,
+          3,
+          16379522
+        ]
+      }
+    ],
+    "13": [
+      {
+        "osmId": 12721594,
+        "caiId": 21513,
+        "region": "13",
+        "sda": 4,
+        "labels": [
+          "Stazione FFCC San Nicola",
+          "Rifugio \"Carrumanco\""
+        ],
+        "grade": "E",
+        "parts": 6,
+        "rank": [
+          -1,
+          -1,
+          6,
+          12721594
+        ]
+      },
+      {
+        "osmId": 12721466,
+        "caiId": 21521,
+        "region": "13",
+        "sda": 4,
+        "labels": [
+          "Ponte Mellaro",
+          "Vaccarizzo"
+        ],
+        "grade": "T",
+        "parts": 2,
+        "rank": [
+          -1,
+          0,
+          2,
+          12721466
+        ]
+      },
+      {
+        "osmId": 12768433,
+        "caiId": 5307,
+        "region": "13",
+        "sda": 4,
+        "labels": [
+          "Piano di Novacco",
+          "Morano Calabro (Piazza Croce)"
+        ],
+        "grade": "E",
+        "parts": 15,
+        "rank": [
+          -1,
+          0,
+          15,
+          12768433
+        ]
+      }
+    ],
+    "14": [
+      {
+        "osmId": 12464438,
+        "caiId": 16532,
+        "region": "14",
+        "sda": 4,
+        "labels": [
+          "Parcheggio Santuario Mentorella",
+          "Monte Cerella innesto sentiero 500"
+        ],
+        "grade": "E",
+        "parts": 1,
+        "rank": [
+          -1,
+          -2,
+          1,
+          12464438
+        ]
+      },
+      {
+        "osmId": 15023978,
+        "caiId": 17293,
+        "region": "14",
+        "sda": 4,
+        "labels": [
+          "Ponte di Mompeo",
+          "Ruderi Acquedotto"
+        ],
+        "grade": "E",
+        "parts": 1,
+        "rank": [
+          -1,
+          0,
+          1,
+          15023978
+        ]
+      },
+      {
+        "osmId": 13506412,
+        "caiId": 20957,
+        "region": "14",
+        "sda": 4,
+        "labels": [
+          "Area picnic Tevere n° 7",
+          "Parcheggio La Cesa SP40b"
+        ],
+        "grade": "T",
+        "parts": 2,
+        "rank": [
+          -1,
+          0,
+          2,
+          13506412
+        ]
+      },
+      {
+        "osmId": 13895636,
+        "caiId": 8774,
+        "region": "14",
+        "sda": 4,
+        "labels": [
+          "Ponte Maleminto (incrocio 479)",
+          "loc. Canale"
+        ],
+        "grade": "T",
+        "parts": 2,
+        "rank": [
+          -1,
+          0,
+          2,
+          13895636
+        ]
+      },
+      {
+        "osmId": 12459682,
+        "caiId": 809,
+        "region": "14",
+        "sda": 4,
+        "labels": [
+          "Strada Provinciale Settevene - Palo",
+          "Ciclovia dei Boschi"
+        ],
+        "grade": "E",
+        "parts": 4,
+        "rank": [
+          -1,
+          0,
+          4,
+          12459682
+        ]
+      },
+      {
+        "osmId": 11358292,
+        "caiId": 17192,
+        "region": "14",
+        "sda": 4,
+        "labels": [
+          "Ponte della merla",
+          "Archi di Boccalupo"
+        ],
+        "grade": "E",
+        "parts": 7,
+        "rank": [
+          -1,
+          0,
+          7,
+          11358292
+        ]
+      }
+    ],
+    "17": [
+      {
+        "osmId": 11717951,
+        "caiId": 6466,
+        "region": "17",
+        "sda": 4,
+        "labels": [
+          "Ormea, stazione ferroviaria di Eca Nasagò",
+          "Ormea, borgata Santa Libera, bivio CNAA34B, CNAA34C"
+        ],
+        "grade": "E",
+        "parts": 2,
+        "rank": [
+          -1,
+          0,
+          2,
+          11717951
+        ]
+      },
+      {
+        "osmId": 13652330,
+        "caiId": 23420,
+        "region": "17",
+        "sda": 4,
+        "labels": [
+          "Scagnello, bivio SP34-SP143, bivio CNAB34, CNAB38",
+          "Scagnello, ponte Mongia, bivio CNAB33A, CNAB34"
+        ],
+        "grade": "T",
+        "parts": 2,
+        "rank": [
+          -1,
+          0,
+          2,
+          13652330
+        ]
+      },
+      {
+        "osmId": 14865356,
+        "caiId": 22493,
+        "region": "17",
+        "sda": 4,
+        "labels": [
+          "Molare, ponte sul Torrente Orba, bivio ALA555-ALA555A",
+          "Molare, C. Marciazza, bivio ALA555-ALA555A"
+        ],
+        "grade": "T",
+        "parts": 3,
+        "rank": [
+          -1,
+          0,
+          3,
+          14865356
+        ]
+      },
+      {
+        "osmId": 15093024,
+        "caiId": 8574,
+        "region": "17",
+        "sda": 4,
+        "labels": [
+          "Scurzoleno, Strada Comunale Grana, bivio ATN503-ATN503A",
+          "Scurzolenzo, Cascina Veriasca, bivio ATN503A-ATN507A-ATN508"
+        ],
+        "grade": "E",
+        "parts": 3,
+        "rank": [
+          -1,
+          0,
+          3,
+          15093024
+        ]
+      }
+    ],
+    "18": [
+      {
+        "osmId": 4466990,
+        "caiId": 14949,
+        "region": "18",
+        "sda": 4,
+        "labels": [
+          "Ponte di Arcola",
+          "Porcaredda"
+        ],
+        "grade": "E",
+        "parts": 9,
+        "rank": [
+          -1,
+          0,
+          9,
+          4466990
+        ]
+      }
+    ],
+    "20": [
+      {
+        "osmId": 7242498,
+        "caiId": 3588,
+        "region": "20",
+        "sda": 4,
+        "labels": [
+          "Ponte di Piero",
+          "Mulini di Piero"
+        ],
+        "grade": "E",
+        "parts": 2,
+        "rank": [
+          -1,
+          0,
+          2,
+          7242498
+        ]
+      },
+      {
+        "osmId": 18676150,
+        "caiId": 27913,
+        "region": "20",
+        "sda": 4,
+        "labels": [
+          "Cimitero di Croce",
+          "Crocetta"
+        ],
+        "grade": "E",
+        "parts": 5,
+        "rank": [
+          -1,
+          0,
+          5,
+          18676150
+        ]
+      },
+      {
+        "osmId": 14104812,
+        "caiId": 5846,
+        "region": "20",
+        "sda": 4,
+        "labels": [
+          "Ispra Municipio",
+          "ex Cava"
+        ],
+        "grade": "T",
+        "parts": 10,
+        "rank": [
+          -1,
+          0,
+          10,
+          14104812
+        ]
+      }
+    ],
+    "24": [
+      {
+        "osmId": 15803568,
+        "caiId": 15933,
+        "region": "24",
+        "sda": 4,
+        "labels": [
+          "Ponte Acquedotto Romano",
+          "Santuario madonna della Catena"
+        ],
+        "grade": "T",
+        "parts": 2,
+        "rank": [
+          -1,
+          -1,
+          2,
+          15803568
+        ]
+      },
+      {
+        "osmId": 12482255,
+        "caiId": 2185,
+        "region": "24",
+        "sda": 4,
+        "labels": [
+          "Foce Fiumara d'Agrò",
+          "Pizzo Vernà"
+        ],
+        "grade": "T",
+        "parts": 29,
+        "rank": [
+          -1,
+          0,
+          29,
+          12482255
+        ]
+      },
+      {
+        "osmId": 13123919,
+        "caiId": 9201,
+        "region": "24",
+        "sda": 4,
+        "labels": [
+          "Taormina Stazione FF.SS.",
+          "Gallodoro"
+        ],
+        "grade": "T",
+        "parts": 105,
+        "rank": [
+          -1,
+          0,
+          105,
+          13123919
+        ]
+      }
+    ],
+    "25": [
+      {
+        "osmId": 19654046,
+        "caiId": 28882,
+        "region": "25",
+        "sda": 4,
+        "labels": [
+          "Cimitero di Sulmona",
+          "Fonte Ramarozzo"
+        ],
+        "grade": "E",
+        "parts": 16,
+        "rank": [
+          -1,
+          0,
+          16,
+          19654046
+        ]
+      }
+    ],
+    "28": [
+      {
+        "osmId": 2584189,
+        "caiId": 13384,
+        "region": "28",
+        "sda": 4,
+        "labels": [
+          "Stazione superiore Funivia della Rosetta",
+          "Rifugio Rosetta (bivio 702 Parco Paneveggio Pale San Martino - 703 - 707 - 716)"
+        ],
+        "grade": "E",
+        "parts": 3,
+        "rank": [
+          -1,
+          -1,
+          3,
+          2584189
+        ]
+      }
+    ],
+    "9": [
+      {
+        "osmId": 8370369,
+        "caiId": 386,
+        "region": "9",
+        "sda": 4,
+        "labels": [
+          "Diga del Lagastrello a meta' Ponte",
+          "Lago Squincio"
+        ],
+        "grade": "E",
+        "parts": 5,
+        "rank": [
+          -1,
+          -1,
+          5,
+          8370369
+        ]
+      },
+      {
+        "osmId": 8170418,
+        "caiId": 14423,
+        "region": "9",
+        "sda": 4,
+        "labels": [
+          "Casale",
+          "Cimitero San Nicolò"
+        ],
+        "grade": "E",
+        "parts": 2,
+        "rank": [
+          -1,
+          0,
+          2,
+          8170418
+        ]
+      }
+    ]
+  }
+}

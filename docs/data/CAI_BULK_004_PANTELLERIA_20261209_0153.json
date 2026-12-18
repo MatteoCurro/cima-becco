@@ -1,0 +1,297 @@
+{
+  "scope": "draft spatial identity check only, no current opening, no Park source republished",
+  "publicCount": 20270,
+  "publicShards": {},
+  "publicRows": 0,
+  "routes": {
+    "974": {
+      "osmId": 9758906,
+      "version": 17,
+      "caiId": 21628,
+      "caiGrade": "E",
+      "caiDistance": 8.4,
+      "manifestHit": false,
+      "vertices": 515,
+      "roads": [
+        {
+          "node": 443790977,
+          "present": true,
+          "roads": [
+            {
+              "id": 239785256,
+              "version": 11,
+              "highway": "residential",
+              "name": "Via Casideddra",
+              "surface": "concrete"
+            }
+          ]
+        },
+        {
+          "node": 315058951,
+          "present": true,
+          "roads": [
+            {
+              "id": 212458172,
+              "version": 4,
+              "highway": "unclassified",
+              "name": "Via delle Cave",
+              "surface": "asphalt"
+            },
+            {
+              "id": 702092695,
+              "version": 3,
+              "highway": "unclassified",
+              "name": "Via Bugéber",
+              "surface": "paved"
+            },
+            {
+              "id": 702095773,
+              "version": 4,
+              "highway": "unclassified",
+              "name": "Via Bugeber",
+              "surface": "asphalt"
+            }
+          ]
+        }
+      ],
+      "orderedEnds": [
+        443790977,
+        315058951
+      ],
+      "parkComparison": {
+        "lengthM": 8456,
+        "within35Pct": 100,
+        "outside35M": 0,
+        "endpointToLineM": [
+          2.31,
+          0.11
+        ]
+      },
+      "fromCai": {
+        "lengthM": 8456,
+        "within35Pct": 100,
+        "outside35M": 0,
+        "endpointToLineM": [
+          0,
+          0
+        ]
+      },
+      "toCai": {
+        "lengthM": 8456,
+        "within35Pct": 100,
+        "outside35M": 0,
+        "endpointToLineM": [
+          0,
+          0
+        ]
+      },
+      "sampledPublicOverlap": [],
+      "originalSHA": "212ae2d8a036a444f49d29a7095cd0a106750ab2cd3302fe7797269f580da14c",
+      "parkSHA": "def09ffd3d02476314a5c6d1f33ca4c8ebbd2469aef66873c717fae1ad5fee77"
+    },
+    "979": {
+      "osmId": 9759919,
+      "version": 7,
+      "caiId": 21621,
+      "caiGrade": "E",
+      "caiDistance": 8.3,
+      "manifestHit": false,
+      "vertices": 330,
+      "roads": [
+        {
+          "node": 2213716599,
+          "present": true,
+          "roads": [
+            {
+              "id": 389240397,
+              "version": 9,
+              "highway": "residential",
+              "name": "Via Cuddia Rekhale",
+              "surface": "asphalt"
+            },
+            {
+              "id": 389514208,
+              "version": 8,
+              "highway": "tertiary",
+              "name": "Via Rizzo",
+              "surface": "asphalt"
+            }
+          ]
+        },
+        {
+          "node": 2213732915,
+          "present": true,
+          "roads": [
+            {
+              "id": 211364816,
+              "version": 11,
+              "highway": "residential",
+              "name": "Via Coste di Ghirlanda"
+            },
+            {
+              "id": 702107959,
+              "version": 7,
+              "highway": "tertiary",
+              "name": "Via Ghirlanda",
+              "ref": "SB36",
+              "surface": "asphalt"
+            }
+          ]
+        }
+      ],
+      "orderedEnds": [
+        2213716599,
+        2213732915
+      ],
+      "parkComparison": {
+        "lengthM": 8313,
+        "within35Pct": 100,
+        "outside35M": 0,
+        "endpointToLineM": [
+          0.15,
+          0.18
+        ]
+      },
+      "fromCai": {
+        "lengthM": 8313,
+        "within35Pct": 100,
+        "outside35M": 0,
+        "endpointToLineM": [
+          0,
+          0
+        ]
+      },
+      "toCai": {
+        "lengthM": 8313,
+        "within35Pct": 100,
+        "outside35M": 0,
+        "endpointToLineM": [
+          0,
+          0
+        ]
+      },
+      "sampledPublicOverlap": [],
+      "originalSHA": "0a988cafeb66207249e21fbd2b60ab9185a525de188446a8700a979a66850b18",
+      "parkSHA": "3f8d0cc248d7dc03ad5820c0503c6a4fb18f987cd8ec1a1728000902b3a94195"
+    },
+    "978V": {
+      "osmId": 9759918,
+      "version": 9,
+      "caiId": 11381,
+      "caiGrade": "E",
+      "caiDistance": 7.7,
+      "manifestHit": false,
+      "vertices": 457,
+      "roads": [
+        {
+          "node": 5424316894,
+          "present": true,
+          "roads": [
+            {
+              "id": 702095792,
+              "version": 12,
+              "highway": "secondary",
+              "name": "Strada Perimetrale Dietro Isola",
+              "surface": "asphalt"
+            }
+          ]
+        },
+        {
+          "node": 814625126,
+          "present": true,
+          "roads": [
+            {
+              "id": 702095776,
+              "version": 12,
+              "highway": "unclassified",
+              "name": "Via Cuddia Randazzo",
+              "surface": "compacted"
+            },
+            {
+              "id": 764391007,
+              "version": 10,
+              "highway": "unclassified",
+              "name": "Via Cuddia Randazzo"
+            }
+          ]
+        }
+      ],
+      "orderedEnds": [
+        5424316894,
+        814625126
+      ],
+      "parkComparison": {
+        "lengthM": 7732,
+        "within35Pct": 98.98,
+        "outside35M": 79,
+        "endpointToLineM": [
+          1.84,
+          0.26
+        ]
+      },
+      "fromCai": {
+        "lengthM": 7732,
+        "within35Pct": 100,
+        "outside35M": 0,
+        "endpointToLineM": [
+          0,
+          0
+        ]
+      },
+      "toCai": {
+        "lengthM": 7732,
+        "within35Pct": 100,
+        "outside35M": 0,
+        "endpointToLineM": [
+          0,
+          0
+        ]
+      },
+      "sampledPublicOverlap": [],
+      "originalSHA": "aee06c31fe30dd024a5b8b2eed3f07e455e3d74e6f0de9c42d5bb130b6819aea",
+      "parkSHA": "ae3db45fa6595e4b3e4194cdd71d1a2ba89103f427cc31bf7dc405f082ff6d9b",
+      "base978geometricCompare": {
+        "candidate": {
+          "lengthM": 7732,
+          "within35Pct": 5.94,
+          "outside35M": 7272,
+          "endpointToLineM": [
+            86.52,
+            514.71
+          ]
+        },
+        "base": {
+          "lengthM": 6361,
+          "within35Pct": 6.45,
+          "outside35M": 5951,
+          "endpointToLineM": [
+            76.33,
+            765.46
+          ]
+        }
+      }
+    }
+  },
+  "publish": false,
+  "previewStill": 344,
+  "conditionalMax": 346,
+  "conditionalMinimumMissing": 54,
+  "packSha256": "7456357a08abd687356bcb437463420cb4e4d7184aff1ac5caaa4bf5a901b275",
+  "keptExisting": 10,
+  "stagedNew": 2,
+  "prior004Checked": 400,
+  "prior004InRegionalWindow": 0,
+  "publicSpatialScope": "No tile intersected extended Pantelleria bounds; all three IDs absent from public national lookup. Trekking title search across 29 index URLs found no Pantelleria keyword; not a full GPX census of all trekking stages.",
+  "sources": {
+    "974": "https://www.parconazionalepantelleria.it/itinerari-dettaglio.php?id_iti=4670",
+    "978": "https://www.parconazionalepantelleria.it/itinerari-dettaglio.php?id_iti=4675",
+    "979": "https://www.parconazionalepantelleria.it/itinerari-dettaglio.php?id_iti=4678",
+    "978V": "https://www.parconazionalepantelleria.it/itinerari-dettaglio.php?id_iti=4679",
+    "closureContext": "https://www.parconazionalepantelleria.it/news-dettaglio.php?id=85209"
+  },
+  "decision": {
+    "974": "Hold to clarify area around Monte Gibèle. Published restriction names routes 971/977, not 974. The original 974 line comes close to the location named in the notice, but no current perimeter or revocation was verified. Do not infer the 974 closed, nor declare its unaffected access; verify before staging.",
+    "979": "Stage original OSM line, matches Parco and INFOMONT. Both ends on named mapped roads. No statement about opening.",
+    "978V": "Stage labelled as distinct official variant, not 978 duplicate. 5.94% of this path within 35 m of base 978, 6.45% the other direction. Preserve full OSM coordinates. No statement about opening or current signposting."
+  }
+}

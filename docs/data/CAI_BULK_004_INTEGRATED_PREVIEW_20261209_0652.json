@@ -1,0 +1,127 @@
+{
+  "proof": {
+    "stage": "local static build with real route data",
+    "publish": false,
+    "sourceCommit": "16babfe011afc3d17325be3cc4d8f59244b301aa",
+    "liveManifestSha256": "aed24cddaaae5b08ee42e8808729a6d25f58c3d692cb75f3933a9af1162cd7b3",
+    "draftReserveSha256": "6611e5362fd275b8e92afb21bdfb2968226f2d292c6c1280964945ad4a53072c",
+    "nativeManifestRestored": true,
+    "live": 20370,
+    "preview": 20724,
+    "netNew": 354,
+    "shortfall400": 46,
+    "shardsValidated": 85,
+    "shardTitleGeometryLoopMatches": 354,
+    "newInSitemap": 354,
+    "withdrawnAbsent": [
+      "osm-hiking-12459682"
+    ],
+    "added": [
+      "osm-hiking-12330215"
+    ]
+  },
+  "newRoute": {
+    "nodes": 166,
+    "edges": true,
+    "start": [
+      12.1975906,
+      42.0957207
+    ],
+    "parkMarkedStart": [
+      12.191235,
+      42.098103
+    ],
+    "parkMarkerToNativeStart": 587.505,
+    "parkMarkerToNativeLine": 0.987,
+    "length": 1978.018,
+    "gpx": [
+      {
+        "n": 203,
+        "length": 1835.879,
+        "startDist": 587.824,
+        "endDist": 451.077,
+        "endGap": 137.404,
+        "compare": [
+          [
+            100,
+            15.951
+          ],
+          [
+            100,
+            2.507
+          ]
+        ]
+      },
+      {
+        "n": 54,
+        "length": 281.926,
+        "startDist": 257.186,
+        "endDist": 12.531,
+        "endGap": 252.667,
+        "compare": [
+          [
+            7.883,
+            592.66
+          ],
+          [
+            30.496,
+            120.652
+          ]
+        ]
+      }
+    ],
+    "kml": {
+      "n": 149,
+      "length": 2033.303,
+      "startDist": 3.547,
+      "endDist": 46.642,
+      "endGap": 47.493,
+      "compare": [
+        [
+          100,
+          18.507
+        ],
+        [
+          100,
+          29.101
+        ]
+      ]
+    },
+    "kmlAuthorOSM": true,
+    "known": {
+      "260.osm": "872a0bbdfdf95999e157654ae1a770b8e3a03b47910368df102b904ae8756a85",
+      "260.cai": "27440c80cd60b388e7c831f605040d440cf4d2f892c0959f817747e320259543",
+      "260.kml": "79b19cf5e90786360ff248d7c82800a1775d02b4d3dbdf0b28830e1789c92f64",
+      "260.gpx": "7e892f123a0a30c4e2af00eb1de03dfa485f3fa6c2ec1b9dd730cbee111a49f9",
+      "park.html": "1b8d1ded8e7bc70313bc17cbac61a410f73021fc370d7b73176f9c1fa0b58521"
+    },
+    "description": "Official park GPX tracks compared separately; KML derived from OSM."
+  },
+  "comparison": {
+    "withdrawn": "osm-hiking-12459682",
+    "selected": "osm-hiking-12330215",
+    "nearbyShards": 5,
+    "nearbyUnique": 334,
+    "localCandidateComparisons": 0,
+    "overlapTop5": []
+  },
+  "reserveFile": "CAI_BULK_004_RESERVES_STAGED_20261209_0652.json.gz",
+  "supersedesFile": "CAI_BULK_004_RESERVES_STAGED_20261209_0524.json.gz",
+  "holds": [
+    {
+      "slug": "osm-hiking-12459682",
+      "ref": "266C",
+      "source": "https://www.parcobracciano.it/vivere-il-parco/percorsi-e-sentieri/",
+      "noticeDate": "2026-05-29",
+      "reason": "Il Parco segnala non transitabile; non trovata conferma di riapertura. Escluso dal lotto."
+    },
+    {
+      "slug": "osm-hiking-12459726",
+      "ref": "269",
+      "source": "https://comune.trevignanoromano.rm.it/novita/chiusura-temporanea-del-sentiero-cai-269-san-bernardino-di-malpasso",
+      "noticeDate": "2026-06-03",
+      "scope": "Via San Bernardino di Malpasso, località San Bernardino, fino a termine lavori",
+      "reason": "La camminata del Parco non revoca l’avviso e parte dal cimitero; non prova l’intero perimetro."
+    }
+  ]
+}

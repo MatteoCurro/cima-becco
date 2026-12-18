@@ -1,0 +1,827 @@
+{
+  "publish": false,
+  "liveTotal": 20370,
+  "liveSHA256": "aed24cddaaae5b08ee42e8808729a6d25f58c3d692cb75f3933a9af1162cd7b3",
+  "comparedLiveShards": [
+    "routes-tiles/it_36_14_900.json",
+    "routes-tiles/it_37_14_900.json",
+    "routes-tiles/it_41_13_000.json",
+    "routes-tiles/it_41_13_001.json",
+    "routes-tiles/it_41_13_002.json",
+    "routes-tiles/it_41_13_850.json",
+    "routes-tiles/it_41_14_000.json",
+    "routes-tiles/it_41_14_001.json",
+    "routes-tiles/it_41_14_900.json",
+    "routes-tiles/it_42_12_850.json",
+    "routes-tiles/it_42_12_900.json",
+    "routes-tiles/it_42_12_901.json",
+    "routes-tiles/it_42_12_902.json",
+    "routes-tiles/it_42_12_903.json",
+    "routes-tiles/it_42_13_850.json",
+    "routes-tiles/it_42_13_900.json",
+    "routes-tiles/it_42_13_901.json",
+    "routes-tiles/it_42_13_902.json",
+    "routes-tiles/it_42_14_900.json",
+    "routes-tiles/it_43_7_900.json"
+  ],
+  "rows": {
+    "2068875": {
+      "osmId": 2068875,
+      "caiId": 5685,
+      "ref": "305",
+      "region": 14,
+      "sda": 4,
+      "caigrade": "E",
+      "labels": [
+        "Roccagiovine",
+        "Monte Gennaro"
+      ],
+      "reported": {
+        "distanceKm": 9.9,
+        "forwardMinutes": 225.0,
+        "backwardMinutes": 135.0,
+        "gainM": 841.0,
+        "lossM": 132.0,
+        "startAltitudeM": 534.0,
+        "finishAltitudeM": 1242.0
+      },
+      "sourceUrl": "https://osm2cai.cai.it/api/v2/hiking-route/5685",
+      "version": 27,
+      "osmSHA": "514d44513a7c1a4dc30b80a5356b07cb4c618942b8250585cc5e9693145da124",
+      "ends": [
+        4866638615,
+        807080158
+      ],
+      "endCoords": [
+        [
+          12.807004,
+          42.0605462
+        ],
+        [
+          12.8993139,
+          42.0502873
+        ]
+      ],
+      "endTags": [
+        {},
+        {}
+      ],
+      "vertexCount": 677,
+      "lengthM": 9853,
+      "box": [
+        12.807004,
+        42.0501196,
+        12.8993139,
+        42.0629469
+      ],
+      "edgesExact": true,
+      "blocked": [],
+      "barriers": [
+        [
+          676309390,
+          {
+            "barrier": "gate"
+          }
+        ]
+      ],
+      "memberWayNames": {
+        "1131038074": "St. Com. Frassineta",
+        "1131038073": "St. Com. Frassineta",
+        "1278284356": "St. Com. Frassineta",
+        "1278284355": "St. Com. Frassineta",
+        "544527584": "St. Com. Frassineta",
+        "145093515": "Strada Comunale delle Canepine",
+        "53535405": "Strada Comunale delle Canepine",
+        "98148054": "Via Core Tondo",
+        "53535327": "Via Core Tondo"
+      },
+      "liveMatches": [],
+      "documentaryKml": {
+        "within35": [
+          93.21,
+          100.0
+        ],
+        "maxM": [
+          502.46,
+          29.66
+        ],
+        "endsM": [
+          0.0,
+          502.46
+        ]
+      },
+      "result": "hold",
+      "decision": "Parco conferma identità, ma linea KML regionale non raggiunge l’estremo stradale OSM (502 m); cancello 676309390 senza foot/access.",
+      "liveOverlap": {
+        "localCount": 12,
+        "gridOverlaps": [
+          [
+            "osm-hiking-6566170",
+            "Stretta Vallicina · 305A",
+            3.4,
+            20.4
+          ]
+        ]
+      }
+    },
+    "7844247": {
+      "osmId": 7844247,
+      "caiId": 1972,
+      "ref": "707",
+      "region": 24,
+      "sda": 4,
+      "caigrade": "E",
+      "labels": [
+        "Piano Fiera",
+        "Rifugio della Galvarina"
+      ],
+      "reported": {
+        "distanceKm": 5.2,
+        "forwardMinutes": 120.0,
+        "backwardMinutes": 75.0,
+        "gainM": 364.0,
+        "lossM": 40.0,
+        "startAltitudeM": 1543.0,
+        "finishAltitudeM": 1867.0
+      },
+      "sourceUrl": "https://osm2cai.cai.it/api/v2/hiking-route/1972",
+      "version": 14,
+      "osmSHA": "b3d6a1873ff6c0131197385cf4eea256f849596a4cd44185f4ff4bc415f04e88",
+      "ends": [
+        663220278,
+        3902788408
+      ],
+      "endCoords": [
+        [
+          14.9497082,
+          37.7327231
+        ],
+        [
+          14.9204401,
+          37.7259294
+        ]
+      ],
+      "endTags": [
+        {},
+        {}
+      ],
+      "vertexCount": 335,
+      "lengthM": 5212,
+      "box": [
+        14.920343,
+        37.7232586,
+        14.9497082,
+        37.7349641
+      ],
+      "edgesExact": true,
+      "blocked": [],
+      "barriers": [
+        [
+          3089650741,
+          {
+            "barrier": "gate",
+            "access": "yes",
+            "foot": "yes"
+          }
+        ],
+        [
+          625842630,
+          {
+            "barrier": "gate",
+            "foot": "yes"
+          }
+        ]
+      ],
+      "memberWayNames": {},
+      "liveMatches": [],
+      "result": "staged",
+      "name": "707 · Da Piano Fiera al rifugio Galvarina",
+      "documentarySource": "https://unescoparcoetna.it/sentieri/piano-fiera-rifugio-galvarina/",
+      "decision": "Il Parco documenta parcheggio e inizio alla sbarra demaniale; due barriere sono marcate foot=yes. Nodo d’arrivo 663220278 esattamente sul 701 Pista Altomontana nei pressi del rifugio, senza prolungarlo al fabbricato. Ordinanza Adrano n. 115: zone sommitali e possibili fasce di colata a quote inferiori, non un divieto generico sul 707. Nessuna attestazione di apertura corrente.",
+      "liveOverlap": {
+        "localCount": 2,
+        "gridOverlaps": []
+      }
+    },
+    "10645471": {
+      "osmId": 10645471,
+      "caiId": 16489,
+      "ref": "401",
+      "region": 14,
+      "sda": 4,
+      "caigrade": "EE",
+      "labels": [
+        "Località Campoforogna Terminillo",
+        "Rif. A.Sebastiani Terminillo"
+      ],
+      "reported": {
+        "distanceKm": 5.5,
+        "forwardMinutes": 135.0,
+        "backwardMinutes": 150.0,
+        "gainM": 487.0,
+        "lossM": 609.0,
+        "startAltitudeM": 1804.0,
+        "finishAltitudeM": 1682.0
+      },
+      "sourceUrl": "https://osm2cai.cai.it/api/v2/hiking-route/16489",
+      "version": 9,
+      "osmSHA": "575660b66d53cf3f82824618a321250af1261f5b63725db42b494f647e07e278",
+      "ends": [
+        868348553,
+        861391436
+      ],
+      "endCoords": [
+        [
+          13.0100188,
+          42.469802
+        ],
+        [
+          12.9881057,
+          42.4527816
+        ]
+      ],
+      "endTags": [
+        {},
+        {
+          "information": "guidepost",
+          "tourism": "information"
+        }
+      ],
+      "vertexCount": 356,
+      "lengthM": 5455,
+      "box": [
+        12.9844017,
+        42.4527816,
+        13.0100188,
+        42.4733035
+      ],
+      "edgesExact": true,
+      "blocked": [],
+      "barriers": [],
+      "memberWayNames": {},
+      "liveMatches": [],
+      "result": "staged",
+      "name": "401 · Da Campoforogna al rifugio Sebastiani per il Terminillo",
+      "documentarySource": "https://csc.cai.it/wp-content/uploads/2018/01/rinaldi_1.pdf#page=1",
+      "decision": "CAI Rieti descrive l’accesso da Campoforogna; il catalogo CAI Antrodoco riporta arrivo al rifugio e 5.488 m. Nodo SP10 861391436; arrivo su due strade di servizio 501081025/732136971. L’avviso SI O14 riguarda avvicinamento da Micigliano, non attribuito al 401.",
+      "liveOverlap": {
+        "localCount": 4,
+        "gridOverlaps": []
+      }
+    },
+    "11211743": {
+      "osmId": 11211743,
+      "caiId": 14161,
+      "ref": "420",
+      "region": 14,
+      "sda": 4,
+      "caigrade": "E",
+      "labels": [
+        "Poggio Bustone convento Francescano",
+        "Cima D'Arme"
+      ],
+      "reported": {
+        "distanceKm": 5.4,
+        "forwardMinutes": 180.0,
+        "backwardMinutes": 75.0,
+        "gainM": 885.0,
+        "lossM": 63.0,
+        "startAltitudeM": 827.0,
+        "finishAltitudeM": 1649.0
+      },
+      "sourceUrl": "https://osm2cai.cai.it/api/v2/hiking-route/14161",
+      "version": 12,
+      "osmSHA": "fde87f8ced0707ccce8a1d09336012bde704c7d83e557d516ed5bd5b52b62d3e",
+      "ends": [
+        2528101173,
+        1625872976
+      ],
+      "endCoords": [
+        [
+          12.9142655,
+          42.5113555
+        ],
+        [
+          12.8916586,
+          42.504184
+        ]
+      ],
+      "endTags": [
+        {
+          "ele": "1675",
+          "name": "Cima d'Arme",
+          "natural": "peak",
+          "wikidata": "Q55831582",
+          "wikipedia": "it:Cima d'Arme"
+        },
+        {}
+      ],
+      "vertexCount": 219,
+      "lengthM": 5394,
+      "box": [
+        12.8916586,
+        42.5019617,
+        12.9229213,
+        42.5162394
+      ],
+      "edgesExact": true,
+      "blocked": [],
+      "barriers": [],
+      "memberWayNames": {
+        "806093608": "Via Convento San Giacomo"
+      },
+      "liveMatches": [],
+      "result": "staged",
+      "name": "420 · Da Poggio Bustone a Cima d’Arme",
+      "documentarySource": "https://www.cairoma.it/?p=30748",
+      "decision": "Nodo 1625872976 su Via San Giacomo; arrivo sul nodo di vetta 2528101173. CAI Roma documenta il 420 da Cima d’Arme verso Fonte Petrinara; CAI Terni documenta l’accesso al 420 dal santuario, poi usa il 421 nella sua traversata. La traccia qui resta il 420.",
+      "liveOverlap": {
+        "localCount": 5,
+        "gridOverlaps": []
+      }
+    },
+    "12692456": {
+      "osmId": 12692456,
+      "caiId": 6119,
+      "ref": "300B",
+      "region": 12,
+      "sda": 4,
+      "caigrade": "E",
+      "labels": [
+        "Fonte del Campo",
+        "Macera della Morte (innesto301)"
+      ],
+      "reported": {
+        "distanceKm": 12.3,
+        "forwardMinutes": 315.0,
+        "backwardMinutes": 165.0,
+        "gainM": 1369.0,
+        "lossM": 118.0,
+        "startAltitudeM": 744.0,
+        "finishAltitudeM": 1995.0
+      },
+      "sourceUrl": "https://osm2cai.cai.it/api/v2/hiking-route/6119",
+      "version": 7,
+      "osmSHA": "58a99007c8f3e0071524f579876b255bc13610156b350637d902f722a0f1dfc0",
+      "ends": [
+        5017526134,
+        11125432223
+      ],
+      "endCoords": [
+        [
+          13.3577064,
+          42.6942122
+        ],
+        [
+          13.2584688,
+          42.6943053
+        ]
+      ],
+      "endTags": [
+        {},
+        {}
+      ],
+      "vertexCount": 456,
+      "lengthM": 12324,
+      "box": [
+        13.2569746,
+        42.6912919,
+        13.3577064,
+        42.7107731
+      ],
+      "edgesExact": true,
+      "blocked": [],
+      "barriers": [],
+      "memberWayNames": {},
+      "liveMatches": [],
+      "documentaryKml": {
+        "within35": [
+          96.93,
+          99.06
+        ],
+        "maxM": [
+          40.73,
+          39.49
+        ],
+        "endsM": [
+          4.18,
+          27.73
+        ]
+      },
+      "result": "staged",
+      "name": "300B · Da Fonte del Campo alla Macera della Morte",
+      "documentarySource": "https://www.parchilazio.it/schede-18078-300b_fonte_del_campo_ss_4_illica_inversaturo_macera_della_morte_cai",
+      "decision": "Partenza lato Fonte del Campo su nodo stradale 11125432223. Lo Scarpone CAI descrive il 300B da Fonte del Campo via Illica e l’arrivo alla Macera; il KML regionale conferma i due estremi entro 28 m, anche se il riepilogo storico CAI Lazio indicava 9,9 km. Nessuna coordinata copiata.",
+      "liveOverlap": {
+        "localCount": 10,
+        "gridOverlaps": [
+          [
+            "osm-hiking-12498943",
+            "Collalto - Rif. Inversaturo · 374",
+            8.3,
+            14.7
+          ]
+        ]
+      }
+    },
+    "12887106": {
+      "osmId": 12887106,
+      "caiId": 20655,
+      "ref": "210A",
+      "region": 14,
+      "sda": 4,
+      "caigrade": "E",
+      "labels": [
+        "Magliano Romano",
+        "Fontanile Citerna"
+      ],
+      "reported": {
+        "distanceKm": 2.9,
+        "forwardMinutes": 45.0,
+        "backwardMinutes": 45.0,
+        "gainM": 58.0,
+        "lossM": 82.0,
+        "startAltitudeM": 280.0,
+        "finishAltitudeM": 256.0
+      },
+      "sourceUrl": "https://osm2cai.cai.it/api/v2/hiking-route/20655",
+      "version": 5,
+      "osmSHA": "c2df42783ede1f3e7dd519f0b6184dc0d5e25650b356fe8589934f8aec42a105",
+      "ends": [
+        1014804980,
+        4713818330
+      ],
+      "endCoords": [
+        [
+          12.4799188,
+          42.1295357
+        ],
+        [
+          12.4787032,
+          42.1472009
+        ]
+      ],
+      "endTags": [
+        {},
+        {}
+      ],
+      "vertexCount": 195,
+      "lengthM": 2873,
+      "box": [
+        12.4739858,
+        42.1295357,
+        12.4802204,
+        42.1472009
+      ],
+      "edgesExact": true,
+      "blocked": [],
+      "barriers": [],
+      "memberWayNames": {},
+      "liveMatches": [],
+      "documentaryKml": {
+        "within35": [
+          100.0,
+          100.0
+        ],
+        "maxM": [
+          0.0,
+          0.0
+        ],
+        "endsM": [
+          0.0,
+          0.0
+        ]
+      },
+      "result": "hold",
+      "decision": "KML identico; l’avviso ufficiale riguarda il 210 Morlupo–Casalaccio, non dichiara il 210A chiuso. Confermare se l’innesto su 210 collima con tratto interdetto e come si termina in sicurezza.",
+      "liveOverlap": {
+        "localCount": 3,
+        "gridOverlaps": [
+          [
+            "osm-hiking-12887033",
+            "Da Via Campagnanese a Castellaccio · 210B",
+            20.0,
+            23.2
+          ]
+        ]
+      }
+    },
+    "13638891": {
+      "osmId": 13638891,
+      "caiId": 18817,
+      "ref": "842",
+      "region": 24,
+      "sda": 4,
+      "caigrade": "E",
+      "labels": [
+        "C.da S. Marco",
+        "Santuario di Gulfi"
+      ],
+      "reported": {
+        "distanceKm": 5.4,
+        "forwardMinutes": 90.0,
+        "backwardMinutes": 90.0,
+        "gainM": 180.0,
+        "lossM": 92.0,
+        "startAltitudeM": 455.0,
+        "finishAltitudeM": 543.0
+      },
+      "sourceUrl": "https://osm2cai.cai.it/api/v2/hiking-route/18817",
+      "version": 10,
+      "osmSHA": "351b86dbf69cccd8103a88728812db8c6249b087408f519bb97a3f85ffbbcdcd",
+      "ends": [
+        497672325,
+        661008896
+      ],
+      "endCoords": [
+        [
+          14.6906617,
+          37.039475
+        ],
+        [
+          14.6826293,
+          37.0044353
+        ]
+      ],
+      "endTags": [
+        {},
+        {}
+      ],
+      "vertexCount": 208,
+      "lengthM": 5443,
+      "box": [
+        14.6734575,
+        37.0044307,
+        14.6906617,
+        37.0401898
+      ],
+      "edgesExact": true,
+      "blocked": [],
+      "barriers": [],
+      "memberWayNames": {
+        "1018552618": "Strada provinciale Comiso-Chiaramonte",
+        "1018552621": "Viale Santuario Maria Santissima di Gulfi"
+      },
+      "liveMatches": [],
+      "result": "hold",
+      "decision": "Arrivo su Viale Santuario; l’altro estremo con due piste non nominate richiede conferma puntuale Contrada San Marco/accesso.",
+      "liveOverlap": {
+        "localCount": 1,
+        "gridOverlaps": []
+      }
+    },
+    "16704305": {
+      "osmId": 16704305,
+      "caiId": 4195,
+      "ref": "116",
+      "region": 18,
+      "sda": 4,
+      "caigrade": "E",
+      "labels": [
+        null,
+        null
+      ],
+      "reported": {
+        "distanceKm": 5.0,
+        "forwardMinutes": 105.0,
+        "backwardMinutes": 120.0,
+        "gainM": 370.0,
+        "lossM": 380.0,
+        "startAltitudeM": 294.0,
+        "finishAltitudeM": 284.0
+      },
+      "sourceUrl": "https://osm2cai.cai.it/api/v2/hiking-route/4195",
+      "version": 4,
+      "osmSHA": "618448cfdfe17b5a622a36f288c24cd3f5cc64f21ae9934fc0beefa247833c4e",
+      "ends": [
+        384830240,
+        331622279
+      ],
+      "endCoords": [
+        [
+          7.5165386,
+          43.8796171
+        ],
+        [
+          7.5613111,
+          43.8616916
+        ]
+      ],
+      "endTags": [
+        {
+          "crossing": "uncontrolled",
+          "crossing:markings": "zebra",
+          "highway": "crossing"
+        },
+        {}
+      ],
+      "vertexCount": 337,
+      "lengthM": 5029,
+      "box": [
+        7.5165386,
+        43.8616916,
+        7.5613111,
+        43.8796171
+      ],
+      "edgesExact": true,
+      "blocked": [],
+      "barriers": [],
+      "memberWayNames": {
+        "1363670260": "Via Serro",
+        "1363670261": "Via Serro",
+        "30103904": "Via Serro",
+        "229034156": "Viale Emilio Azaretti",
+        "229034155": "Strada delle Fontanelle",
+        "346639610": "Collabassa-Olivetta",
+        "202137677": "Collabassa-Olivetta",
+        "229034157": "Collabassa-Olivetta",
+        "1321627092": "Collabassa-Olivetta"
+      },
+      "liveMatches": [],
+      "result": "hold",
+      "decision": "La Regione conferma Anello del Gramondo GIMA11630PE (5,091 km), non 26 km; il tracciato CAI è aperto fra due strade, non chiude il giro. Stabilire perimetro del percorso regionale prima di presentarlo come anello.",
+      "liveOverlap": {
+        "localCount": 1,
+        "gridOverlaps": []
+      }
+    },
+    "12459682": {
+      "osmId": 12459682,
+      "caiId": 809,
+      "ref": "266C",
+      "region": 14,
+      "sda": 4,
+      "caigrade": "E",
+      "labels": [
+        "Strada Provinciale Settevene - Palo",
+        "Ciclovia dei Boschi"
+      ],
+      "reported": {
+        "distanceKm": 3.9,
+        "forwardMinutes": 60.0,
+        "backwardMinutes": 90.0,
+        "gainM": 14.0,
+        "lossM": 252.0,
+        "startAltitudeM": 416.0,
+        "finishAltitudeM": 178.0
+      },
+      "sourceUrl": "https://osm2cai.cai.it/api/v2/hiking-route/809",
+      "version": 9,
+      "osmSHA": "d6df1bb09a4c16929ac2eba7a259385989f03b2f2ea5756a32caa4d2c8259f7f",
+      "ends": [
+        252555923,
+        1852724354
+      ],
+      "endCoords": [
+        [
+          12.2209363,
+          42.1634548
+        ],
+        [
+          12.2136167,
+          42.1905103
+        ]
+      ],
+      "endTags": [
+        {},
+        {}
+      ],
+      "vertexCount": 127,
+      "lengthM": 3875,
+      "box": [
+        12.2115442,
+        42.1634548,
+        12.2209363,
+        42.1905103
+      ],
+      "edgesExact": true,
+      "blocked": [],
+      "barriers": [],
+      "memberWayNames": {
+        "913957300": "Via Bassano di Sutri",
+        "174612331": "Via Bassano di Sutri",
+        "1089113029": "Via Bassano di Sutri",
+        "447279396": "Strada Valle Ritona"
+      },
+      "liveMatches": [],
+      "documentaryKml": {
+        "within35": [
+          100,
+          100
+        ],
+        "maxM": [
+          12.6,
+          11.18
+        ],
+        "endsM": [
+          2.88,
+          3.42
+        ]
+      },
+      "result": "staged",
+      "name": "266C · Dalla Settevene–Palo ai Covoni",
+      "documentarySource": "https://www.parcobracciano.it/vivere-il-parco/percorsi-e-sentieri/sentiero-266c-diramazione-via-bassano-di-sutri-ciclovia-dei-boschi/",
+      "decision": "Parco e catasto confermano il segmento a piedi via Bassano di Sutri, SP4a e innesto alla Ciclovia dei Boschi presso i Covoni. Nodi 252555923 e 1852724354 sulle rispettive strade. KML regionale 100% entro 35 m in entrambe le direzioni, estremi 2,88/3,42 m.",
+      "liveOverlap": {
+        "localCount": 1,
+        "gridOverlaps": []
+      }
+    },
+    "19654046": {
+      "osmId": 19654046,
+      "caiId": 28882,
+      "ref": "357",
+      "region": 25,
+      "sda": 4,
+      "caigrade": "E",
+      "labels": [
+        "Cimitero di Sulmona",
+        "Fonte Ramarozzo"
+      ],
+      "reported": {
+        "distanceKm": 13.79,
+        "forwardMinutes": 15.0,
+        "backwardMinutes": 15.0,
+        "gainM": 2.0,
+        "lossM": 43.0,
+        "startAltitudeM": 1046.0,
+        "finishAltitudeM": 1005.0,
+        "originalQuarantinedDistanceKm": 0.6
+      },
+      "sourceUrl": "https://osm2cai.cai.it/api/v2/hiking-route/28882",
+      "version": 2,
+      "osmSHA": "4f445329efd928a8ab4807c40dc68e20c7cea579fbb4a6926bf744b8ae6a1883",
+      "ends": [
+        3017013364,
+        768597280
+      ],
+      "endCoords": [
+        [
+          13.9416725,
+          42.0369624
+        ],
+        [
+          14.0414486,
+          41.9933225
+        ]
+      ],
+      "endTags": [
+        {},
+        {}
+      ],
+      "vertexCount": 828,
+      "lengthM": 13742,
+      "box": [
+        13.9412883,
+        41.9933225,
+        14.0414486,
+        42.0369624
+      ],
+      "edgesExact": false,
+      "blocked": [],
+      "barriers": [],
+      "memberWayNames": {
+        "471127128": "Strada Provinciale 55 di Pescocostanzo"
+      },
+      "liveMatches": [],
+      "edgeEquivalence": "All polyline vertices within 0.01 m in both directions; subdivision of one original straight segment, topology and endpoints unchanged. Same full path as CAI Sulmona independently.",
+      "officialGPXComparison": {
+        "within35": [
+          100,
+          100
+        ],
+        "maxM": [
+          14.66,
+          9.28
+        ],
+        "endsM": [
+          14.66,
+          8.36
+        ]
+      },
+      "result": "staged",
+      "name": "357 · Dal cimitero di Sulmona a Fonte Ramarozzo",
+      "documentarySource": "https://caisulmona.it/download-tracce-gps-sentieri/tracce-gps-pietre-rege-colle-mitra/",
+      "decision": "CAI Sulmona documenta l’intero 357 da 13,79 km; OSM 13,742 km, 100% entro 35 m in entrambi i versi rispetto al GPX CAI (massimi 14,66/9,28 m). Innesti su SS487 e piste di Fonte Ramarozzo. Il catasto archiviato dà erroneamente 0,6 km nei metadati a fronte di 16 componenti geografiche, tutte coincidenti col percorso attuale al centesimo di metro. La sola differenza nella lista degli archi è un vertice intermedio collineare OSM, non un raccordo: 825 archi identici, 2 sotto-segmenti sostituiscono 1 del catasto. Niente quota/tempo o lunghezza di componente trasferita. Nessun GPX esterno redistribuito.",
+      "liveOverlap": {
+        "localCount": 8,
+        "gridOverlaps": [
+          [
+            "osm-hiking-11985395",
+            "Da Sent. L a Fonte Pacile · 354",
+            2.9,
+            11.4
+          ]
+        ]
+      }
+    }
+  },
+  "addedReserveIds": [
+    10645471,
+    11211743,
+    12692456,
+    7844247,
+    12459682,
+    19654046
+  ]
+}

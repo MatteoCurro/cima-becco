@@ -1,0 +1,450 @@
+{
+  "checkedAt": "2026-12-09",
+  "publish": false,
+  "scope": "Code/region preflight only. No geometry, access, availability or duplicates by name confirmed. Some identical refs are reused in other local parks; those rows need source scope proof.",
+  "liveManifestSha256": "aed24cddaaae5b08ee42e8808729a6d25f58c3d692cb75f3933a9af1162cd7b3",
+  "counts": {
+    "gpx": 258,
+    "uniqueRef": 166,
+    "live": 142,
+    "ambiguousOrMissing": 91,
+    "filenameUnsupported": 1
+  },
+  "files": [
+    "tracce-gps-mandra-murata-san-benedetto-in-perillis.html",
+    "tracce-gps-valle-del-sagittario.html",
+    "tracce-gps-sentieri-parco-naturale-regionale-sirente-velino.html",
+    "tracce-gps-pietre-rege-colle-mitra.html",
+    "tracce-gps-parco-nazionale-abruzzo-lazio-molise.html",
+    "tracce-gps-morrone.html",
+    "tracce-gps-sentieri-monte-genzana.html"
+  ],
+  "candidates": [
+    {
+      "ref": "571",
+      "id": 16068637,
+      "sda": 3,
+      "start": "Capistrello o Corcumello",
+      "end": "Monte Arezzo o Madonna del Monte",
+      "evidence": [
+        {
+          "file": "tracce-gps-mandra-murata-san-benedetto-in-perillis.html",
+          "url": "https://caisulmona.it/wp-content/uploads/2026/03/A-571.gpx"
+        }
+      ],
+      "existingDraft": false
+    },
+    {
+      "ref": "576",
+      "id": 16068659,
+      "sda": 3,
+      "start": "Petrella Liri - Parcheggio",
+      "end": "Sella Girifalco (Corcumello)",
+      "evidence": [
+        {
+          "file": "tracce-gps-mandra-murata-san-benedetto-in-perillis.html",
+          "url": "https://caisulmona.it/wp-content/uploads/2026/03/A-576.gpx"
+        }
+      ],
+      "existingDraft": false
+    },
+    {
+      "ref": "577",
+      "id": 16647433,
+      "sda": 4,
+      "start": "Camporotondo Via del Palesco",
+      "end": "Piana del Pozzo",
+      "evidence": [
+        {
+          "file": "tracce-gps-mandra-murata-san-benedetto-in-perillis.html",
+          "url": "https://caisulmona.it/wp-content/uploads/2026/03/A-577.gpx"
+        }
+      ],
+      "existingDraft": false
+    },
+    {
+      "ref": "44A",
+      "id": 10490944,
+      "sda": 3,
+      "start": "Sentiero 44",
+      "end": "Balzo della Mira",
+      "evidence": [
+        {
+          "file": "tracce-gps-valle-del-sagittario.html",
+          "url": "https://caisulmona.it/wp-content/uploads/2022/02/SAGITTARIO_44A.gpx"
+        }
+      ],
+      "existingDraft": false
+    },
+    {
+      "ref": "11",
+      "id": 9574532,
+      "sda": 3,
+      "start": "Madonna del Casale",
+      "end": "Monte Genzana",
+      "evidence": [
+        {
+          "file": "tracce-gps-sentieri-parco-naturale-regionale-sirente-velino.html",
+          "url": "https://caisulmona.it/wp-content/uploads/2022/02/SIR_VEL_11.gpx"
+        },
+        {
+          "file": "tracce-gps-sentieri-monte-genzana.html",
+          "url": "https://caisulmona.it/wp-content/uploads/2022/02/Genzana_11.gpx"
+        }
+      ],
+      "existingDraft": false
+    },
+    {
+      "ref": "20",
+      "id": 9587012,
+      "sda": 3,
+      "start": "Castrovalva",
+      "end": "Sorgenti Rufigno",
+      "evidence": [
+        {
+          "file": "tracce-gps-sentieri-parco-naturale-regionale-sirente-velino.html",
+          "url": "https://caisulmona.it/wp-content/uploads/2022/02/SIR_VEL_20.gpx"
+        }
+      ],
+      "existingDraft": false
+    },
+    {
+      "ref": "352",
+      "id": 17329303,
+      "sda": 4,
+      "start": "S.R. 487",
+      "end": "Fonte Sulmontina",
+      "evidence": [
+        {
+          "file": "tracce-gps-pietre-rege-colle-mitra.html",
+          "url": "https://caisulmona.it/wp-content/uploads/2026/03/ColleMitra_352.gpx"
+        }
+      ],
+      "existingDraft": true
+    },
+    {
+      "ref": "353",
+      "id": 11985057,
+      "sda": 3,
+      "start": "Cimitero di Sulmona",
+      "end": "Fonte Sulmontina",
+      "evidence": [
+        {
+          "file": "tracce-gps-pietre-rege-colle-mitra.html",
+          "url": "https://caisulmona.it/wp-content/uploads/2026/03/ColleMitra_353.gpx"
+        }
+      ],
+      "existingDraft": true
+    },
+    {
+      "ref": "353A",
+      "id": 16765070,
+      "sda": 4,
+      "start": "Colle Savente",
+      "end": "Sent. L",
+      "evidence": [
+        {
+          "file": "tracce-gps-pietre-rege-colle-mitra.html",
+          "url": "https://caisulmona.it/wp-content/uploads/2026/03/ColleMitra_353A.gpx"
+        }
+      ],
+      "existingDraft": false
+    },
+    {
+      "ref": "353B",
+      "id": 20197611,
+      "sda": 4,
+      "start": "Sent. 353",
+      "end": "Sent. 353A",
+      "evidence": [
+        {
+          "file": "tracce-gps-pietre-rege-colle-mitra.html",
+          "url": "https://caisulmona.it/wp-content/uploads/2026/03/ColleMitra_353B.gpx"
+        }
+      ],
+      "existingDraft": false
+    },
+    {
+      "ref": "356A",
+      "id": 11986413,
+      "sda": 4,
+      "start": "Pietre Rege",
+      "end": "Sent. 356",
+      "evidence": [
+        {
+          "file": "tracce-gps-pietre-rege-colle-mitra.html",
+          "url": "https://caisulmona.it/wp-content/uploads/2026/03/ColleMitra_356A.gpx"
+        }
+      ],
+      "existingDraft": false
+    },
+    {
+      "ref": "356B",
+      "id": 11986418,
+      "sda": 4,
+      "start": "Sent. n. 356",
+      "end": "Sent. L",
+      "evidence": [
+        {
+          "file": "tracce-gps-pietre-rege-colle-mitra.html",
+          "url": "https://caisulmona.it/wp-content/uploads/2026/03/ColleMitra_356B.gpx"
+        }
+      ],
+      "existingDraft": false
+    },
+    {
+      "ref": "357",
+      "id": 19654046,
+      "sda": 4,
+      "start": "Cimitero di Sulmona",
+      "end": "Fonte Ramarozzo",
+      "evidence": [
+        {
+          "file": "tracce-gps-pietre-rege-colle-mitra.html",
+          "url": "https://caisulmona.it/wp-content/uploads/2026/03/ColleMitra_357.gpx"
+        }
+      ],
+      "existingDraft": true
+    },
+    {
+      "ref": "357A",
+      "id": 19789289,
+      "sda": 4,
+      "start": "Sent. 357",
+      "end": "Sent. 354",
+      "evidence": [
+        {
+          "file": "tracce-gps-pietre-rege-colle-mitra.html",
+          "url": "https://caisulmona.it/wp-content/uploads/2026/03/ColleMitra_357A.gpx"
+        }
+      ],
+      "existingDraft": false
+    },
+    {
+      "ref": "G5",
+      "id": 9678762,
+      "sda": 4,
+      "start": "La Camosciara",
+      "end": "Cascate",
+      "evidence": [
+        {
+          "file": "tracce-gps-parco-nazionale-abruzzo-lazio-molise.html",
+          "url": "https://caisulmona.it/wp-content/uploads/2022/02/PNALM_G5.gpx"
+        }
+      ],
+      "existingDraft": false
+    },
+    {
+      "ref": "G7",
+      "id": 9678763,
+      "sda": 4,
+      "start": "Piana della Corte",
+      "end": "Rocca Tre Monti",
+      "evidence": [
+        {
+          "file": "tracce-gps-parco-nazionale-abruzzo-lazio-molise.html",
+          "url": "https://caisulmona.it/wp-content/uploads/2022/02/PNALM_G7.gpx"
+        }
+      ],
+      "existingDraft": false
+    },
+    {
+      "ref": "H2",
+      "id": 9682056,
+      "sda": 3,
+      "start": "Villetta Barrea",
+      "end": "Lago Pantaniello",
+      "evidence": [
+        {
+          "file": "tracce-gps-parco-nazionale-abruzzo-lazio-molise.html",
+          "url": "https://caisulmona.it/wp-content/uploads/2022/02/PNALM_H2.gpx"
+        }
+      ],
+      "existingDraft": false
+    },
+    {
+      "ref": "K5",
+      "id": 9684207,
+      "sda": 4,
+      "start": "Sentiero K3",
+      "end": "Sentiero K4",
+      "evidence": [
+        {
+          "file": "tracce-gps-parco-nazionale-abruzzo-lazio-molise.html",
+          "url": "https://caisulmona.it/wp-content/uploads/2022/02/PNALM_K5.gpx"
+        }
+      ],
+      "existingDraft": false
+    },
+    {
+      "ref": "V5",
+      "id": 16108549,
+      "sda": 4,
+      "start": "La Vicenna",
+      "end": "Perelle",
+      "evidence": [
+        {
+          "file": "tracce-gps-parco-nazionale-abruzzo-lazio-molise.html",
+          "url": "https://caisulmona.it/wp-content/uploads/2025/03/PNALM_V5.gpx"
+        }
+      ],
+      "existingDraft": false
+    },
+    {
+      "ref": "358",
+      "id": 20260466,
+      "sda": 4,
+      "start": "Vasche di Fonte D'Amore",
+      "end": "Via Cappuccini di Sulmona",
+      "evidence": [
+        {
+          "file": "tracce-gps-morrone.html",
+          "url": "https://caisulmona.it/wp-content/uploads/2026/03/N-358.gpx"
+        }
+      ],
+      "existingDraft": false
+    },
+    {
+      "ref": "358A",
+      "id": 20266023,
+      "sda": 4,
+      "start": "Fraz. Marane",
+      "end": "Sent. 358",
+      "evidence": [
+        {
+          "file": "tracce-gps-morrone.html",
+          "url": "https://caisulmona.it/wp-content/uploads/2026/03/N-358A.gpx"
+        }
+      ],
+      "existingDraft": false
+    },
+    {
+      "ref": "2B",
+      "id": 9587159,
+      "sda": 3,
+      "start": "Rifugio Forca Ristoppia",
+      "end": "La Forchetta",
+      "evidence": [
+        {
+          "file": "tracce-gps-sentieri-monte-genzana.html",
+          "url": "https://caisulmona.it/wp-content/uploads/2022/02/Genzana_2B.gpx"
+        }
+      ],
+      "existingDraft": false
+    },
+    {
+      "ref": "371A",
+      "id": 13442741,
+      "sda": 3,
+      "start": "Fonte dell'Oppio",
+      "end": "Sent. n. 370",
+      "evidence": [
+        {
+          "file": "tracce-gps-sentieri-monte-genzana.html",
+          "url": "https://caisulmona.it/wp-content/uploads/2026/03/Genzana_371A.gpx"
+        }
+      ],
+      "existingDraft": true
+    }
+  ],
+  "parkSample": [
+    {
+      "ref": "G5",
+      "id": 9678762,
+      "gpxPoints": 64,
+      "gpxSegments": 1,
+      "gpxLengthM": 376,
+      "status": "screen only"
+    },
+    {
+      "ref": "G7",
+      "id": 9678763,
+      "gpxPoints": 91,
+      "gpxSegments": 1,
+      "gpxLengthM": 694,
+      "status": "screen only"
+    },
+    {
+      "ref": "H2",
+      "id": 9682056,
+      "gpxPoints": 1776,
+      "gpxSegments": 1,
+      "gpxLengthM": 11990,
+      "status": "screen only"
+    },
+    {
+      "ref": "K5",
+      "id": 9684207,
+      "gpxPoints": 72,
+      "gpxSegments": 1,
+      "gpxLengthM": 432,
+      "status": "screen only"
+    },
+    {
+      "ref": "V5",
+      "id": 16108549,
+      "gpxPoints": 48,
+      "gpxSegments": 1,
+      "gpxLengthM": 593,
+      "status": "screen only"
+    }
+  ],
+  "rejections": {
+    "9587012": "20 selected from URL in Sirente group is a new candidate by filename only: OSM ref describes Castrovalva and Rufigno in Sagittario; do not import.",
+    "16068637": "571: OSM Catasto Capistrello/Corcumello to Monte Arezzo, unrelated to official Vittorito–Lago di San Benedetto. Numeric tag alone is not identity.",
+    "16068659": "576: OSM start Petrella Liri, not official San Benedetto. Region prefix too broad.",
+    "16647433": "577: OSM Camporotondo–Piana del Pozzo, unrelated to Mandra cluster."
+  },
+  "parkSampleOutcome": {
+    "G5": "376m source, short",
+    "G7": "694m source, short",
+    "K5": "432m source, short",
+    "V5": "593m source, short",
+    "H2": {
+      "status": "hold",
+      "sourceCurrentPark": "https://www.parcoabruzzo.it/sentiero.php?id_iti=4200",
+      "sourcePublishedDifficulty": "EE",
+      "osmReportedDifficulty": "E",
+      "osmRelationVersion": 8,
+      "osmTerminalNodes": [
+        1332842512,
+        3602765962,
+        3602770005,
+        6542622341
+      ],
+      "geometryConnectivity": "four terminal nodes, no simple continuous path",
+      "endPairsM": [
+        [
+          1332842512,
+          3602765962,
+          3569.67
+        ],
+        [
+          1332842512,
+          3602770005,
+          3625.82
+        ],
+        [
+          1332842512,
+          6542622341,
+          5272.09
+        ],
+        [
+          3602765962,
+          3602770005,
+          210.56
+        ],
+        [
+          3602765962,
+          6542622341,
+          1781.77
+        ],
+        [
+          3602770005,
+          6542622341,
+          1670.51
+        ]
+      ]
+    }
+  }
+}

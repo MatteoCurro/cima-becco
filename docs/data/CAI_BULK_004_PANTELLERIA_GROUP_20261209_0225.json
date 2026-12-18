@@ -1,0 +1,644 @@
+{
+  "scope": "isolated draft. Park files only compared, not republished. Current opening not asserted.",
+  "publicCount": 20270,
+  "liveManifestSha": "d046fa92b8f26adbb4ada90ea91d1277f0276ed8da10ce6229a91ed87f02cc84",
+  "publicIntersectingIslandShards": 0,
+  "sourceCatalog": "https://www.parconazionalepantelleria.it/itinerari-sentieri.php",
+  "restriction": "https://www.parconazionalepantelleria.it/news-dettaglio.php?id=85209",
+  "routes": {
+    "973": {
+      "oid": 9758842,
+      "version": 14,
+      "endNodes": [
+        1344473763,
+        446296510
+      ],
+      "osmSHA": "9145a114b88d01b66737735f865bb8423b7ec81e15c0a17327ce691f440ed176",
+      "park": "https://www.parconazionalepantelleria.it/itinerari-dettaglio.php?id_iti=4669",
+      "gpx": "https://www.parconazionalepantelleria.it/gpx/siba-bugeber-punta-spadillo.gpx",
+      "gpxSHA": "62f521097e8031552393002d58d862d8ff600a3db8cfd4d4f348d39ef311f8b4",
+      "parkFirst": [
+        12.012304,
+        36.8238957
+      ],
+      "parkLast": [
+        11.9786832,
+        36.7885843
+      ],
+      "osp": {
+        "m": 6942,
+        "pct35": 100,
+        "maxSample": 7.64,
+        "ends": [
+          4.27,
+          2.62
+        ]
+      },
+      "pos": {
+        "m": 6933,
+        "pct35": 100,
+        "maxSample": 7.9,
+        "ends": [
+          4.59,
+          2.61
+        ]
+      },
+      "neighbors": {
+        "971": {
+          "m": 6942,
+          "pct35": 0,
+          "maxSample": 4397.61,
+          "ends": [
+            4399.58,
+            943.44
+          ]
+        },
+        "977": {
+          "m": 6942,
+          "pct35": 0,
+          "maxSample": 4839.31,
+          "ends": [
+            4842.01,
+            3057.07
+          ]
+        },
+        "979": {
+          "m": 6942,
+          "pct35": 0,
+          "maxSample": 5165.98,
+          "ends": [
+            5170.41,
+            4446.8
+          ]
+        },
+        "978V": {
+          "m": 6942,
+          "pct35": 0,
+          "maxSample": 3015.9,
+          "ends": [
+            2924.84,
+            3020.08
+          ]
+        }
+      },
+      "decision": "stage",
+      "reason": "Exact Via Madonna del Rosario and Via Spadillo track; Park matched both termini; orient from Sibà consistent with documentary title.",
+      "caiId": 16146,
+      "sda": 3,
+      "exactUndirectedEdges": true,
+      "CAIGrade": "E",
+      "osmGrade": "E",
+      "caiReported": {
+        "distanceKm": 6.9,
+        "forwardMinutes": 127,
+        "backwardMinutes": 180,
+        "gainM": 47,
+        "lossM": 356,
+        "startAltitudeM": 333,
+        "finishAltitudeM": 24
+      },
+      "vertexCount": 561,
+      "endWays": [
+        [
+          {
+            "id": 119756349,
+            "highway": "track"
+          },
+          {
+            "id": 702150176,
+            "highway": "track",
+            "name": "Via Spadillo"
+          },
+          {
+            "id": 1569773686,
+            "highway": "track"
+          }
+        ],
+        [
+          {
+            "id": 702150190,
+            "highway": "unclassified"
+          },
+          {
+            "id": 723001924,
+            "highway": "unclassified",
+            "name": "Via Madonna del Rosario"
+          },
+          {
+            "id": 764383798,
+            "highway": "unclassified",
+            "name": "Via Madonna del Rosario"
+          }
+        ]
+      ]
+    },
+    "975": {
+      "oid": 9759134,
+      "version": 21,
+      "endNodes": [
+        443799774,
+        1281698239
+      ],
+      "osmSHA": "bdbb9594faaf9f16a427a31448525e3d369bc453b942aaaec75ce66945b682a7",
+      "park": "https://www.parconazionalepantelleria.it/itinerari-dettaglio.php?id_iti=4671",
+      "gpx": "https://www.parconazionalepantelleria.it/gpx/grotta-del-bagno-asciutto-favare-tracino.gpx",
+      "gpxSHA": "d9445b121235cba43b77ff41753678afc08776aab29a270b46113dc9e002fb21",
+      "parkFirst": [
+        12.0385716,
+        36.7912436
+      ],
+      "parkLast": [
+        11.9824367,
+        36.7783497
+      ],
+      "osp": {
+        "m": 8945,
+        "pct35": 100,
+        "maxSample": 12.45,
+        "ends": [
+          0.88,
+          3.27
+        ]
+      },
+      "pos": {
+        "m": 9006,
+        "pct35": 99.87,
+        "maxSample": 39.14,
+        "ends": [
+          0.99,
+          3.97
+        ]
+      },
+      "neighbors": {
+        "971": {
+          "m": 8945,
+          "pct35": 0.67,
+          "maxSample": 2365.25,
+          "ends": [
+            2367.03,
+            0
+          ]
+        },
+        "977": {
+          "m": 8945,
+          "pct35": 1.96,
+          "maxSample": 2554.13,
+          "ends": [
+            2266.29,
+            2556.99
+          ]
+        },
+        "979": {
+          "m": 8945,
+          "pct35": 0.8,
+          "maxSample": 3268.29,
+          "ends": [
+            972.49,
+            3273.08
+          ]
+        },
+        "978V": {
+          "m": 8945,
+          "pct35": 4.32,
+          "maxSample": 3315.65,
+          "ends": [
+            17.93,
+            3299.58
+          ]
+        }
+      },
+      "decision": "hold",
+      "reason": "CAI/OSM matches Park GPX, but finish shares a node with 971 named in Park restriction. Keep reserve on hold pending precise access scope.",
+      "caiId": 9553,
+      "sda": 3,
+      "exactUndirectedEdges": true,
+      "CAIGrade": "E",
+      "osmGrade": "E",
+      "caiReported": {
+        "distanceKm": 8.9,
+        "forwardMinutes": 218,
+        "backwardMinutes": 189,
+        "gainM": 379,
+        "lossM": 209,
+        "startAltitudeM": 192,
+        "finishAltitudeM": 362
+      },
+      "vertexCount": 546,
+      "endWays": [
+        [
+          {
+            "id": 47310714,
+            "highway": "tertiary",
+            "name": "Piazza Perugia"
+          },
+          {
+            "id": 221811600,
+            "highway": "tertiary",
+            "name": "Piazza Perugia"
+          },
+          {
+            "id": 702151344,
+            "highway": "tertiary",
+            "name": "Piazza Perugia",
+            "ref": "SB36"
+          }
+        ],
+        [
+          {
+            "id": 112836191,
+            "highway": "path"
+          },
+          {
+            "id": 702089480,
+            "highway": "path"
+          },
+          {
+            "id": 901769313,
+            "highway": "path"
+          }
+        ]
+      ]
+    },
+    "978": {
+      "oid": 9759911,
+      "version": 19,
+      "endNodes": [
+        1187208505,
+        2223136906
+      ],
+      "osmSHA": "cbbd4705855dfd1819607b46f5dd3f7b0310eebb38c720541ff7734c678fddb2",
+      "park": "https://www.parconazionalepantelleria.it/itinerari-dettaglio.php?id_iti=4675",
+      "gpx": "https://www.parconazionalepantelleria.it/gpx/dietro-isola-tracino-mueggen.gpx",
+      "gpxSHA": "34ef0bb16e49f816d06780fa7845b9c18e61274ce1a60c7fba3f8706ed57e690",
+      "parkFirst": [
+        12.052169,
+        36.7789561
+      ],
+      "parkLast": [
+        12.0037178,
+        36.8015983
+      ],
+      "osp": {
+        "m": 6381,
+        "pct35": 100,
+        "maxSample": 6.99,
+        "ends": [
+          1.15,
+          0.62
+        ]
+      },
+      "pos": {
+        "m": 6360,
+        "pct35": 100,
+        "maxSample": 7.37,
+        "ends": [
+          0.69,
+          3.63
+        ]
+      },
+      "neighbors": {
+        "971": {
+          "m": 6381,
+          "pct35": 0,
+          "maxSample": 3050.85,
+          "ends": [
+            3053.7,
+            1906.48
+          ]
+        },
+        "977": {
+          "m": 6381,
+          "pct35": 0,
+          "maxSample": 3017.64,
+          "ends": [
+            3020.49,
+            2516.36
+          ]
+        },
+        "979": {
+          "m": 6381,
+          "pct35": 0,
+          "maxSample": 3787.49,
+          "ends": [
+            856.47,
+            3776.12
+          ]
+        },
+        "978V": {
+          "m": 6381,
+          "pct35": 6.41,
+          "maxSample": 818.14,
+          "ends": [
+            76.22,
+            765.14
+          ]
+        }
+      },
+      "decision": "stage",
+      "reason": "Exact named Strada Perimetrale and documented Muéggen trail junction shown by official GPX; distinct from 978V.",
+      "caiId": 16484,
+      "sda": 3,
+      "exactUndirectedEdges": true,
+      "CAIGrade": "E",
+      "osmGrade": "E",
+      "caiReported": {
+        "distanceKm": 6.4,
+        "forwardMinutes": 105,
+        "backwardMinutes": 120,
+        "gainM": 186,
+        "lossM": 277,
+        "startAltitudeM": 298,
+        "finishAltitudeM": 208
+      },
+      "vertexCount": 432,
+      "endWays": [
+        [
+          {
+            "id": 94239528,
+            "highway": "residential",
+            "name": "Via Khania Sopra"
+          },
+          {
+            "id": 702095792,
+            "highway": "secondary",
+            "name": "Strada Perimetrale Dietro Isola"
+          }
+        ],
+        [
+          {
+            "id": 212466443,
+            "highway": "path"
+          },
+          {
+            "id": 1571044000,
+            "highway": "path"
+          },
+          {
+            "id": 1571048116,
+            "highway": "path"
+          }
+        ]
+      ]
+    },
+    "980": {
+      "error": "ValueError(('GPX links', []))",
+      "decision": "hold",
+      "reason": "No GPX on official 980 page; three separate lines in KMZ and published web length 0.706km conflicts with CAI/OSM 14.3km. Not staged."
+    },
+    "972V": {
+      "oid": 9758859,
+      "version": 7,
+      "endNodes": [
+        746271788,
+        315058845
+      ],
+      "osmSHA": "6a6d2d9be4037a0a33c7e32e1c169ac78da7148248c7d2ddf54e9b7b147748ea",
+      "park": "https://www.parconazionalepantelleria.it/itinerari-dettaglio.php?id_iti=5002",
+      "gpx": "https://www.parconazionalepantelleria.it/gpx/variante-lungolago.gpx",
+      "gpxSHA": "9d0093ea80ec8480ad44847068446785d3d99161f485b7d42c32f496ef22e522",
+      "parkFirst": [
+        11.9842527,
+        36.8143466
+      ],
+      "parkLast": [
+        11.9876892,
+        36.8186754
+      ],
+      "osp": {
+        "m": 1138,
+        "pct35": 100,
+        "maxSample": 2.06,
+        "ends": [
+          2.46,
+          1.58
+        ]
+      },
+      "pos": {
+        "m": 1138,
+        "pct35": 100,
+        "maxSample": 2.34,
+        "ends": [
+          0.67,
+          3.31
+        ]
+      },
+      "neighbors": {
+        "971": {
+          "m": 1138,
+          "pct35": 0,
+          "maxSample": 3857.5,
+          "ends": [
+            3407.72,
+            3858.59
+          ]
+        },
+        "977": {
+          "m": 1138,
+          "pct35": 0,
+          "maxSample": 4811.59,
+          "ends": [
+            4543.49,
+            4816.16
+          ]
+        },
+        "979": {
+          "m": 1138,
+          "pct35": 0,
+          "maxSample": 6064.19,
+          "ends": [
+            6011.96,
+            6071.77
+          ]
+        },
+        "978V": {
+          "m": 1138,
+          "pct35": 0,
+          "maxSample": 3106.34,
+          "ends": [
+            3005.24,
+            3113.05
+          ]
+        }
+      },
+      "decision": "stage",
+      "reason": "Exact roads Via del Lago at both ends; official Park GPX matches; official Park E differs from CAI cadastral T (retain provenance).",
+      "caiId": 21630,
+      "sda": 3,
+      "exactUndirectedEdges": true,
+      "CAIGrade": "T",
+      "osmGrade": "T",
+      "caiReported": {
+        "distanceKm": 1.1,
+        "forwardMinutes": 21,
+        "backwardMinutes": 20,
+        "gainM": 14,
+        "lossM": 6,
+        "startAltitudeM": 4,
+        "finishAltitudeM": 12
+      },
+      "vertexCount": 48,
+      "endWays": [
+        [
+          {
+            "id": 60040924,
+            "highway": "service",
+            "name": "Via del Lago"
+          },
+          {
+            "id": 389428297,
+            "highway": "path"
+          },
+          {
+            "id": 702095772,
+            "highway": "service",
+            "name": "Via del Lago"
+          },
+          {
+            "id": 1570338008,
+            "highway": "path"
+          }
+        ],
+        [
+          {
+            "id": 389422661,
+            "highway": "unclassified",
+            "name": "Via del Lago"
+          },
+          {
+            "id": 389422664,
+            "highway": "unclassified",
+            "name": "Via del Lago"
+          },
+          {
+            "id": 1569667814,
+            "highway": "path"
+          }
+        ]
+      ]
+    },
+    "976C": {
+      "oid": 9818344,
+      "version": 5,
+      "endNodes": [
+        2261992109,
+        2261992299
+      ],
+      "osmSHA": "7893bd7fbd7a628d00154949eabaacbf80762ff1add5cc157a949125ed57867d",
+      "park": "https://www.parconazionalepantelleria.it/itinerari-dettaglio.php?id_iti=5005",
+      "gpx": "https://www.parconazionalepantelleria.it/gpx/collegamento-976-977.gpx",
+      "gpxSHA": "1da0a63b8df850c3ff6a18fb80761e494275bd5ebbc9a6eaf655001ed29f5167",
+      "parkFirst": [
+        12.0227424,
+        36.7399823
+      ],
+      "parkLast": [
+        12.0358178,
+        36.7458534
+      ],
+      "osp": {
+        "m": 1332,
+        "pct35": 98.67,
+        "maxSample": 40.99,
+        "ends": [
+          2.75,
+          43.87
+        ]
+      },
+      "pos": {
+        "m": 1487,
+        "pct35": 83.95,
+        "maxSample": 260.09,
+        "ends": [
+          2.74,
+          265.87
+        ]
+      },
+      "neighbors": {
+        "971": {
+          "m": 1332,
+          "pct35": 0,
+          "maxSample": 3975.1,
+          "ends": [
+            3963.9,
+            3866.92
+          ]
+        },
+        "977": {
+          "m": 1332,
+          "pct35": 6.14,
+          "maxSample": 441.47,
+          "ends": [
+            441.21,
+            0
+          ]
+        },
+        "979": {
+          "m": 1332,
+          "pct35": 0,
+          "maxSample": 1505.2,
+          "ends": [
+            1250.99,
+            1508
+          ]
+        },
+        "978V": {
+          "m": 1332,
+          "pct35": 0,
+          "maxSample": 4594.39,
+          "ends": [
+            4595.31,
+            3965.92
+          ]
+        }
+      },
+      "decision": "hold",
+      "reason": "Connector to 977 named in Park restriction and Park GPX extends about 266m beyond OSM chain. Not suitable as a new independent trail.",
+      "caiId": 11391,
+      "sda": 3,
+      "exactUndirectedEdges": true,
+      "CAIGrade": "E",
+      "osmGrade": "E",
+      "caiReported": {
+        "distanceKm": 1.3,
+        "forwardMinutes": 45,
+        "backwardMinutes": 30,
+        "gainM": 164,
+        "lossM": 46,
+        "startAltitudeM": 128,
+        "finishAltitudeM": 245
+      },
+      "vertexCount": 90,
+      "endWays": [
+        [
+          {
+            "id": 216876046,
+            "highway": "path"
+          },
+          {
+            "id": 216876849,
+            "highway": "path"
+          },
+          {
+            "id": 702095793,
+            "highway": "path"
+          }
+        ],
+        [
+          {
+            "id": 67240947,
+            "highway": "residential",
+            "name": "Via Balata dei Turchi"
+          },
+          {
+            "id": 216876046,
+            "highway": "path"
+          }
+        ]
+      ]
+    }
+  },
+  "provenNewPreview": 344,
+  "newRoutesStagedNotIntegrated": 5,
+  "conditionalPreview": 349,
+  "conditionalRemainingTo400": 51
+}

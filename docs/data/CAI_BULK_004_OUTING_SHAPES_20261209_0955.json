@@ -1,0 +1,105 @@
+{
+  "scope": "draft geometry only",
+  "inputCount": 438,
+  "liveCount": 20370,
+  "netAudited": 362,
+  "shapeCounts": {
+    "closed_candidate": 5,
+    "near_open_review": 1,
+    "open": 356
+  },
+  "publication": false,
+  "loopFlagMismatches": [],
+  "checkedCandidates": [
+    {
+      "slug": "osm-hiking-19333101",
+      "loop": false,
+      "shape": "open",
+      "gapM": 1066.124,
+      "pointCount": 347,
+      "repeatedEdges": 0,
+      "titleMentionsLoop": true,
+      "geometryDoesNotProveItineraryOrOpening": true
+    },
+    {
+      "slug": "osm-hiking-13438187",
+      "loop": false,
+      "shape": "near_open_review",
+      "gapM": 24.875,
+      "pointCount": 308,
+      "repeatedEdges": 0,
+      "titleMentionsLoop": false,
+      "geometryDoesNotProveItineraryOrOpening": true
+    },
+    {
+      "slug": "osm-hiking-15959428",
+      "loop": true,
+      "shape": "closed_candidate",
+      "gapM": 0.0,
+      "pointCount": 675,
+      "repeatedEdges": 0,
+      "titleMentionsLoop": true,
+      "geometryDoesNotProveItineraryOrOpening": true
+    },
+    {
+      "slug": "osm-hiking-12330215",
+      "loop": true,
+      "shape": "closed_candidate",
+      "gapM": 0.0,
+      "pointCount": 166,
+      "repeatedEdges": 8,
+      "titleMentionsLoop": true,
+      "geometryDoesNotProveItineraryOrOpening": true
+    },
+    {
+      "slug": "osm-hiking-15961323",
+      "loop": true,
+      "shape": "closed_candidate",
+      "gapM": 0.0,
+      "pointCount": 1440,
+      "repeatedEdges": 0,
+      "titleMentionsLoop": true,
+      "geometryDoesNotProveItineraryOrOpening": true
+    },
+    {
+      "slug": "osm-hiking-15959328",
+      "loop": true,
+      "shape": "closed_candidate",
+      "gapM": 0.0,
+      "pointCount": 710,
+      "repeatedEdges": 0,
+      "titleMentionsLoop": true,
+      "geometryDoesNotProveItineraryOrOpening": true
+    },
+    {
+      "slug": "osm-hiking-15961185",
+      "loop": true,
+      "shape": "closed_candidate",
+      "gapM": 0.0,
+      "pointCount": 437,
+      "repeatedEdges": 0,
+      "titleMentionsLoop": true,
+      "geometryDoesNotProveItineraryOrOpening": true
+    },
+    {
+      "slug": "osm-hiking-140259",
+      "loop": false,
+      "shape": "open",
+      "gapM": 550.446,
+      "pointCount": 327,
+      "repeatedEdges": 63,
+      "titleMentionsLoop": false,
+      "geometryDoesNotProveItineraryOrOpening": true
+    },
+    {
+      "slug": "osm-hiking-141481",
+      "loop": false,
+      "shape": "open",
+      "gapM": 4156.673,
+      "pointCount": 870,
+      "repeatedEdges": 81,
+      "titleMentionsLoop": false,
+      "geometryDoesNotProveItineraryOrOpening": true
+    }
+  ]
+}

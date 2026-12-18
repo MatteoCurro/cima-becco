@@ -1,0 +1,8 @@
+# Lotto CAI 004 · triage da sette archivi della sezione Sulmona
+
+Solo preflight, nessuna aggiunta. Il riferimento pubblico resta il manifest con 20.370 elementi. Il conteggio privato non cambia (**351** nuovi, ne mancano 49). Il registro JSON distingue gli indizi dalle corrispondenze verificate.
+
+- [Catalogo CAI Sulmona](https://caisulmona.it/download-tracce-gps-sentieri/): sette gruppi, 258 URL GPX distinti per gruppo; confronto per codice/area con archivio CAI Abruzzo e chiave OSM esplicita sul manifest pubblico. 166 corrispondenze preliminari per gruppo, 142 già online, 23 ID distinti da verificare perché assenti dal pubblico, quattro già in bozza. Alcuni numeri si ripetono per area: quattro incroci sbagliati annotati (per esempio il 571 di Vittorito non è quello di Capistrello).
+- [Rete PNALM](https://www.parcoabruzzo.it/rete-sentieristica.php): 89 dei 94 riscontri preliminari già pubblici. Quattro delle cinque tracce CAI residuali, G5/G7/K5/V5, misurano tra **376 e 694 m**: fuori da questa passata, non «sentieri non validi».
+- [H2 Villetta Barrea–Lago Pantaniello](https://www.parcoabruzzo.it/sentiero.php?id_iti=4200): la scheda del Parco dà grado EE; OSM riporta E e il GPX alternativo CAI è ~11,99 km. La relazione OSM corrente 9682056 v8 non è continua: 12 way e quattro estremi; i due interni più vicini distano **210,56 m**. Non collegare con una retta, non trasferire grado o stato dal Parco e non importare la traccia alternativa come se fosse quella della relazione.
+- **Scelta operativa**: non consumare un'altra passata su sigle corte già coperte in massa. Priorità ai cataloghi con codice territoriale completo, GPX integrale e accesso documentato. Questi risultati non dicono che l'archivio nazionale sia esausto.

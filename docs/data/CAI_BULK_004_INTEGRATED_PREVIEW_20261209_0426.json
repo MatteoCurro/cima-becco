@@ -1,0 +1,44 @@
+{
+  "checkedAt": "2026-12-09",
+  "scope": "static SEO and data build with local shell fixture; no UI/deploy",
+  "publish": false,
+  "liveCommit": "16babfe011afc3d17325be3cc4d8f59244b301aa",
+  "liveManifestSha256": "aed24cddaaae5b08ee42e8808729a6d25f58c3d692cb75f3933a9af1162cd7b3",
+  "liveIds": 20370,
+  "previewIds": 20721,
+  "retainedLiveIds": 20370,
+  "inputCandidateRows": 427,
+  "inputAlreadyLive": 76,
+  "netNew": 351,
+  "shortOf400": 49,
+  "verifiedNewNamesGeometrySitemap": 351,
+  "totalGeometryVerticesChecked": 133393,
+  "reserveCanonicals": 27,
+  "reserveSha256": "216949d5249bee5ae90572c9d9a911cbe0c478c4aef7f51316f067bfc555d61b",
+  "newThisPass": [
+    "osm-hiking-17329303",
+    "osm-hiking-11985057"
+  ],
+  "comparison": {
+    "shards": [
+      "routes-tiles/it_41_13_000.json",
+      "routes-tiles/it_41_13_001.json",
+      "routes-tiles/it_41_13_002.json",
+      "routes-tiles/it_41_13_850.json",
+      "routes-tiles/it_41_14_000.json",
+      "routes-tiles/it_41_14_001.json",
+      "routes-tiles/it_41_14_900.json",
+      "routes-tiles/it_42_13_850.json",
+      "routes-tiles/it_42_13_900.json",
+      "routes-tiles/it_42_13_901.json",
+      "routes-tiles/it_42_13_902.json",
+      "routes-tiles/it_42_14_900.json"
+    ],
+    "rows": 1006,
+    "possibleDuplicates": {
+      "17329303": [],
+      "11985057": [],
+      "16765070": []
+    }
+  }
+}

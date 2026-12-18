@@ -1,0 +1,450 @@
+{
+  "schema": "cai-004-source-crosscheck-v1",
+  "publish": false,
+  "previewNew": 334,
+  "stagedReserveCount": 10,
+  "conditionalMax": 344,
+  "conditionalMissing": 56,
+  "packSha256": "aee5fee7b5ca7bb23d271bde5288314f5222d3f7e0c20f3ead1b42ae7ce098c7",
+  "method": "Read actual OSM nodes and join original relation on shared nodes only; compare at 20 m samples, arc-length weighted points against source segments. No source other than OSM/OSM2CAI used for staged geometry, no inferred joins, no current opening asserted.",
+  "publicManifestSha256": "d046fa92b8f26adbb4ada90ea91d1277f0276ed8da10ce6229a91ed87f02cc84",
+  "publicRoutesRead": 194,
+  "publicShards": {
+    "it_42_10_900.json": "0d87759932750dfa82312e99358e44f748ec9ed2a732f729d78b6f95071e98d2",
+    "it_39_16_900.json": "ebc4eb47a3127bce7027d743fd65478da4eb9cf7ad27ca6c61b047dab37e0338",
+    "it_39_16_901.json": "4908d75ba404a96180d439a670687930ffa0e97e009c8a262cca2805a015ad70",
+    "it_39_15_900.json": "f0baf46647d90777801602b9b9f58673198e1209ea125cadc8e3fee294bc746a"
+  },
+  "sources": {
+    "217": "https://www.caielba.it/percorsi/217/",
+    "224": "https://www.islepark.it/percorsi/percorso-del-santuario-del-monserrato/",
+    "654": "https://organizzazione.cai.it/gr-calabria/wp-content/uploads/sites/34/2025/11/CATASTO-SETTORE-6.pdf#page=4",
+    "806A": "https://organizzazione.cai.it/gr-calabria/wp-content/uploads/sites/34/2025/11/CATASTO-SETTORE-8.pdf#page=1",
+    "SI U26": "https://sentieroitalia.cai.it/track/si-u26/",
+    "SI U27": "https://sentieroitalia.cai.it/track/si-u27/"
+  },
+  "decisions": {
+    "8213280": "stage; section page 4 km label not borne out by original attached GPX, which is 3.244 km and within 35 m along both chain lengths. Use current official CAI 3.1 km stated and original staged 3.089km. No route extension.",
+    "8213496": "stage; 100% within 20 m of original Park loop, rounded endpoint gaps .07/.23 m. Only part of loop, public trails sampled did not duplicate. Reverse original orientation to Travaglio to Monserrato, omit directional elevation and duration.",
+    "12722544": "stage as separate origin/destination; neither SI U26 nor SI U27 matches within 100 m. Do not assert Fontanine connects to either currently released stage. OSM textual grade T and current CAI E conflict: stored separately in evidence, staging derives E only from CAI.",
+    "16318010": "hold; sector 8 reports Timpone Civita to Sangineto and 4 km, this ODbL line is 2.762 km with names absent, exact geometry against INFOMONT alone does not establish its whole extent vs named itinerary.",
+    "16318549": "hold; 654 route carries a number/identity collision: exact chain endpoints cite Via Grotta del Romito and Papasidero streets and 8.725 km, consistent in context with nearby #653/Papasidero–Romito; must disambiguate from 654 labelled Ciagola/Sirio variants, not inferred."
+  },
+  "geometry": {
+    "8213280": {
+      "liveId": false,
+      "vertices": 214,
+      "ref": "217",
+      "caiDifficulty": "E",
+      "sourceUrl": "https://osm2cai.cai.it/api/v2/hiking-route/4016",
+      "caiKm": 3.1,
+      "nodeEnds": [
+        2719502406,
+        5516516744
+      ],
+      "coordsEnds": [
+        [
+          10.4026897,
+          42.7867233
+        ],
+        [
+          10.4016083,
+          42.7767292
+        ]
+      ],
+      "toCai": {
+        "lengthM": 3089.24,
+        "within20mPct": 100,
+        "within35mPct": 100,
+        "within100mPct": 100,
+        "maxSampleM": 0,
+        "endToLineM": [
+          0,
+          0
+        ]
+      },
+      "fromCai": {
+        "lengthM": 3089.24,
+        "within20mPct": 100,
+        "within35mPct": 100,
+        "within100mPct": 100,
+        "maxSampleM": 0,
+        "endToLineM": [
+          0,
+          0
+        ]
+      },
+      "otherPublic": {},
+      "otherOfficial": {},
+      "version": 13
+    },
+    "8213496": {
+      "liveId": false,
+      "vertices": 38,
+      "ref": "224",
+      "caiDifficulty": "T",
+      "sourceUrl": "https://osm2cai.cai.it/api/v2/hiking-route/3995",
+      "caiKm": 1.8,
+      "nodeEnds": [
+        3056191105,
+        266300126
+      ],
+      "coordsEnds": [
+        [
+          10.3975173,
+          42.7799283
+        ],
+        [
+          10.406246,
+          42.7694032
+        ]
+      ],
+      "toCai": {
+        "lengthM": 1476.95,
+        "within20mPct": 100,
+        "within35mPct": 100,
+        "within100mPct": 100,
+        "maxSampleM": 0,
+        "endToLineM": [
+          0,
+          0
+        ]
+      },
+      "fromCai": {
+        "lengthM": 1476.99,
+        "within20mPct": 100,
+        "within35mPct": 100,
+        "within100mPct": 100,
+        "maxSampleM": 0,
+        "endToLineM": [
+          0,
+          0
+        ]
+      },
+      "otherPublic": {},
+      "otherOfficial": {},
+      "version": 10
+    },
+    "12722544": {
+      "liveId": false,
+      "vertices": 277,
+      "ref": "806A",
+      "caiDifficulty": "E",
+      "sourceUrl": "https://osm2cai.cai.it/api/v2/hiking-route/21234",
+      "caiKm": 5.5,
+      "nodeEnds": [
+        2247613078,
+        1214791459
+      ],
+      "coordsEnds": [
+        [
+          16.0127449,
+          39.4848348
+        ],
+        [
+          16.0211351,
+          39.5141787
+        ]
+      ],
+      "toCai": {
+        "lengthM": 5466.94,
+        "within20mPct": 100,
+        "within35mPct": 100,
+        "within100mPct": 100,
+        "maxSampleM": 0,
+        "endToLineM": [
+          0,
+          0
+        ]
+      },
+      "fromCai": {
+        "lengthM": 5466.91,
+        "within20mPct": 100,
+        "within35mPct": 100,
+        "within100mPct": 100,
+        "maxSampleM": 0,
+        "endToLineM": [
+          0,
+          0
+        ]
+      },
+      "otherPublic": {},
+      "otherOfficial": {
+        "u26": {
+          "to": {
+            "lengthM": 5466.94,
+            "within20mPct": 0,
+            "within35mPct": 0,
+            "within100mPct": 0,
+            "maxSampleM": 3996.37,
+            "endToLineM": [
+              4000.56,
+              1965.72
+            ]
+          },
+          "back": {
+            "lengthM": 17084.79,
+            "within20mPct": 0,
+            "within35mPct": 0,
+            "within100mPct": 0,
+            "maxSampleM": 7304.45,
+            "endToLineM": [
+              7309.06,
+              1907.09
+            ]
+          }
+        },
+        "u27": {
+          "to": {
+            "lengthM": 5466.94,
+            "within20mPct": 0,
+            "within35mPct": 0,
+            "within100mPct": 0,
+            "maxSampleM": 4821.39,
+            "endToLineM": [
+              4824.01,
+              1482.62
+            ]
+          },
+          "back": {
+            "lengthM": 20303.41,
+            "within20mPct": 0,
+            "within35mPct": 0,
+            "within100mPct": 0,
+            "maxSampleM": 14648.98,
+            "endToLineM": [
+              1905.98,
+              14646.77
+            ]
+          }
+        }
+      },
+      "version": 3
+    },
+    "16318010": {
+      "liveId": false,
+      "vertices": 110,
+      "ref": "805E",
+      "caiDifficulty": "E",
+      "sourceUrl": "https://osm2cai.cai.it/api/v2/hiking-route/14537",
+      "caiKm": 2.8,
+      "nodeEnds": [
+        3028624641,
+        1029827470
+      ],
+      "coordsEnds": [
+        [
+          15.9114693,
+          39.603858
+        ],
+        [
+          15.8936367,
+          39.6087456
+        ]
+      ],
+      "toCai": {
+        "lengthM": 2762.36,
+        "within20mPct": 100,
+        "within35mPct": 100,
+        "within100mPct": 100,
+        "maxSampleM": 0,
+        "endToLineM": [
+          0,
+          0
+        ]
+      },
+      "fromCai": {
+        "lengthM": 2762.36,
+        "within20mPct": 100,
+        "within35mPct": 100,
+        "within100mPct": 100,
+        "maxSampleM": 0,
+        "endToLineM": [
+          0,
+          0
+        ]
+      },
+      "otherPublic": {},
+      "otherOfficial": {},
+      "version": 1
+    },
+    "16318549": {
+      "liveId": false,
+      "vertices": 447,
+      "ref": "654",
+      "caiDifficulty": "E",
+      "sourceUrl": "https://osm2cai.cai.it/api/v2/hiking-route/14535",
+      "caiKm": 8.7,
+      "nodeEnds": [
+        10128725619,
+        2640288698
+      ],
+      "coordsEnds": [
+        [
+          15.9264855,
+          39.9100968
+        ],
+        [
+          15.9051942,
+          39.8728529
+        ]
+      ],
+      "toCai": {
+        "lengthM": 8725.06,
+        "within20mPct": 100,
+        "within35mPct": 100,
+        "within100mPct": 100,
+        "maxSampleM": 0,
+        "endToLineM": [
+          0,
+          0
+        ]
+      },
+      "fromCai": {
+        "lengthM": 8725.03,
+        "within20mPct": 100,
+        "within35mPct": 100,
+        "within100mPct": 100,
+        "maxSampleM": 0,
+        "endToLineM": [
+          0,
+          0
+        ]
+      },
+      "otherPublic": {},
+      "otherOfficial": {},
+      "version": 1
+    }
+  },
+  "officialComparisons": [
+    {
+      "806a": {
+        "id": 12722544,
+        "relVersion": 3,
+        "ref": "806A",
+        "rawRelationSHA256": "1786503acd5af809179b6bbfea509208a631aa985ac73b9e164bcbb7df285493",
+        "vertices": 277,
+        "firstNode": 2247613078,
+        "lastNode": 1214791459,
+        "first": [
+          16.0127449,
+          39.4848348
+        ],
+        "last": [
+          16.0211351,
+          39.5141787
+        ],
+        "otherSHA256": "e8bd31b6b6ccc280325303254d13c9ccf50a6fe51ab0c2c5e41df99236c87207",
+        "otherSegments": 1,
+        "osmAlongOfficial": {
+          "lengthM": 5466.94,
+          "within20mPct": 0,
+          "within35mPct": 0,
+          "within100mPct": 0,
+          "maxSampleM": 4821.39,
+          "endToLineM": [
+            4824.01,
+            1482.62
+          ]
+        },
+        "officialAlongOSM": {
+          "lengthM": 20303.41,
+          "within20mPct": 0,
+          "within35mPct": 0,
+          "within100mPct": 0,
+          "maxSampleM": 14648.98,
+          "endToLineM": [
+            1905.98,
+            14646.77
+          ]
+        }
+      }
+    },
+    {
+      "224": {
+        "id": 8213496,
+        "relVersion": 10,
+        "ref": "224",
+        "rawRelationSHA256": "cd5babc2b9e37392e8e81d98c4c846942ed0df07be3525eb3dbaf0e19272ecb9",
+        "vertices": 38,
+        "firstNode": 3056191105,
+        "lastNode": 266300126,
+        "first": [
+          10.3975173,
+          42.7799283
+        ],
+        "last": [
+          10.406246,
+          42.7694032
+        ],
+        "otherSHA256": "987a9e9db278f4b3e92e50b51a8e348fd44958ab8ec52666cbbf39f0e39602eb",
+        "otherSegments": 1,
+        "osmAlongOfficial": {
+          "lengthM": 1476.95,
+          "within20mPct": 100,
+          "within35mPct": 100,
+          "within100mPct": 100,
+          "maxSampleM": 2.39,
+          "endToLineM": [
+            0.07,
+            0.23
+          ]
+        },
+        "officialAlongOSM": {
+          "lengthM": 11570.25,
+          "within20mPct": 13.68,
+          "within35mPct": 14.22,
+          "within100mPct": 17.76,
+          "maxSampleM": 1707.65,
+          "endToLineM": [
+            879.98,
+            988.41
+          ]
+        }
+      }
+    },
+    {
+      "217": {
+        "id": 8213280,
+        "relVersion": 13,
+        "ref": "217",
+        "rawRelationSHA256": "b1072395c0c0a17a4413fe08e975ae99072ebe5b6ff10e7441345a5cdd5bbdc9",
+        "vertices": 214,
+        "firstNode": 2719502406,
+        "lastNode": 5516516744,
+        "first": [
+          10.4026897,
+          42.7867233
+        ],
+        "last": [
+          10.4016083,
+          42.7767292
+        ],
+        "otherSHA256": "7fc91136867ef01542c3334f322b261403993e13da9995ff49bcb7601c855d1f",
+        "otherSegments": 1,
+        "osmAlongOfficial": {
+          "lengthM": 3089.24,
+          "within20mPct": 99.21,
+          "within35mPct": 100,
+          "within100mPct": 100,
+          "maxSampleM": 22.4,
+          "endToLineM": [
+            6.6,
+            0.08
+          ]
+        },
+        "officialAlongOSM": {
+          "lengthM": 3244.21,
+          "within20mPct": 100,
+          "within35mPct": 100,
+          "within100mPct": 100,
+          "maxSampleM": 17.5,
+          "endToLineM": [
+            18.43,
+            2.07
+          ]
+        }
+      }
+    }
+  ]
+}

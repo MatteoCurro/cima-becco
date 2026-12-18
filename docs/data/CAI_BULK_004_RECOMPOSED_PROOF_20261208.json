@@ -1,0 +1,767 @@
+{
+  "pack-proof": {
+    "scope": "isolated draft geometry, not publication or availability",
+    "base": "44cd60f7754f26c6007546329f94e8d7a6b0ef7c",
+    "original": "99b077075b8ead1e70ffa602be441d9adcb022ef",
+    "unchangedRows": 370,
+    "replacements": [
+      {
+        "osmId": 7363757,
+        "caiId": 17544,
+        "sda": 4,
+        "start": [
+          12.5628143,
+          42.6384725
+        ],
+        "startNode": 906889961,
+        "end": [
+          12.6641551,
+          42.5901306
+        ],
+        "points": 1010,
+        "distanceM": 17056,
+        "reportedKm": 17.1,
+        "maxGapM": 118.95,
+        "title": "Carsulae–Fontana della Mandola · 670"
+      },
+      {
+        "osmId": 7545357,
+        "caiId": 18844,
+        "sda": 4,
+        "start": [
+          12.7488531,
+          42.8776443
+        ],
+        "startNode": 2463149107,
+        "end": [
+          12.7923506,
+          42.8662594
+        ],
+        "points": 287,
+        "distanceM": 5349,
+        "reportedKm": 5.4,
+        "maxGapM": 142.98,
+        "title": "Trevi–Casetta Ciccaia · 375"
+      },
+      {
+        "osmId": 7587722,
+        "caiId": 9569,
+        "sda": 4,
+        "start": [
+          7.5542628,
+          43.8717957
+        ],
+        "startNode": 8423724316,
+        "end": [
+          7.5375988,
+          43.8889052
+        ],
+        "points": 301,
+        "distanceM": 3821,
+        "reportedKm": 3.8,
+        "maxGapM": 74.27,
+        "title": "Airole–Fanghetto · 111"
+      },
+      {
+        "osmId": 8126182,
+        "caiId": 20972,
+        "sda": 4,
+        "start": [
+          15.9221681,
+          38.0535811
+        ],
+        "startNode": 408448906,
+        "end": [
+          16.0072143,
+          38.090127
+        ],
+        "points": 801,
+        "distanceM": 18152,
+        "reportedKm": 18.2,
+        "maxGapM": 179.95,
+        "title": "Ghorio di Roghudi–Samo (Previtaria) · 113"
+      },
+      {
+        "osmId": 9573302,
+        "caiId": 16995,
+        "sda": 3,
+        "start": [
+          13.9544613,
+          41.9689738
+        ],
+        "startNode": null,
+        "end": [
+          13.8874962,
+          41.9480738
+        ],
+        "points": 367,
+        "distanceM": 7590,
+        "reportedKm": 7.6,
+        "maxGapM": 123.1,
+        "title": "Sentiero 5 · Pettorano sul Gizio – Monte Genzana"
+      },
+      {
+        "osmId": 9574438,
+        "caiId": 16991,
+        "sda": 3,
+        "start": [
+          13.9612232,
+          41.9706778
+        ],
+        "startNode": 736049333,
+        "end": [
+          13.9216309,
+          41.9424277
+        ],
+        "points": 573,
+        "distanceM": 7612,
+        "reportedKm": 7.6,
+        "maxGapM": 72.32,
+        "title": "Sentiero 7 · Pettorano sul Gizio verso il Rifugio La Fascia"
+      },
+      {
+        "osmId": 9812312,
+        "caiId": 2432,
+        "sda": 4,
+        "start": [
+          14.1989465,
+          42.0878566
+        ],
+        "startNode": 533597806,
+        "end": [
+          14.0850053,
+          42.0873544
+        ],
+        "points": 935,
+        "distanceM": 12715,
+        "reportedKm": 12.7,
+        "maxGapM": 54.32,
+        "title": "Fara San Martino–Monte Amaro · H1"
+      },
+      {
+        "osmId": 9814770,
+        "caiId": 2043,
+        "sda": 3,
+        "start": [
+          14.0570011,
+          41.9003626
+        ],
+        "startNode": null,
+        "end": [
+          14.0474546,
+          41.9880448
+        ],
+        "points": 1063,
+        "distanceM": 14558,
+        "reportedKm": 14.6,
+        "maxGapM": 80.7,
+        "title": "O1 · Pescocostanzo – Piano Cerreto"
+      },
+      {
+        "osmId": 11053105,
+        "caiId": 16907,
+        "sda": 3,
+        "start": [
+          8.4483518,
+          46.1403831
+        ],
+        "startNode": 1241421836,
+        "end": [
+          8.4267928,
+          46.1613789
+        ],
+        "points": 204,
+        "distanceM": 4349,
+        "reportedKm": 4.4,
+        "maxGapM": 82.84,
+        "title": "M11 · Buttogno – Monte Mater"
+      },
+      {
+        "osmId": 11098360,
+        "caiId": 4156,
+        "sda": 4,
+        "start": [
+          13.0354871,
+          42.1752861
+        ],
+        "startNode": null,
+        "end": [
+          13.0227333,
+          42.1772692
+        ],
+        "points": 419,
+        "distanceM": 4442,
+        "reportedKm": 4.4,
+        "maxGapM": 65.64,
+        "title": "Collegiove–Monte Cervia · 344"
+      },
+      {
+        "osmId": 11098448,
+        "caiId": 10613,
+        "sda": 4,
+        "start": [
+          13.0341059,
+          42.2035368
+        ],
+        "startNode": 7524320259,
+        "end": [
+          13.0134516,
+          42.198127
+        ],
+        "points": 113,
+        "distanceM": 2218,
+        "reportedKm": 2.2,
+        "maxGapM": 72.02,
+        "title": "Li Coppi–Valle dell’Obito · 339"
+      },
+      {
+        "osmId": 12207735,
+        "caiId": 9608,
+        "sda": 4,
+        "start": [
+          12.9093429,
+          42.0946467
+        ],
+        "startNode": 795824805,
+        "end": [
+          12.9419482,
+          42.078479
+        ],
+        "points": 415,
+        "distanceM": 5407,
+        "reportedKm": 5.4,
+        "maxGapM": 45.06,
+        "title": "Percile–Laghetti di Percile · 307"
+      },
+      {
+        "osmId": 12296368,
+        "caiId": 20724,
+        "sda": 4,
+        "start": [
+          12.6696252,
+          42.3376795
+        ],
+        "startNode": 8394637003,
+        "end": [
+          12.7566264,
+          42.2968205
+        ],
+        "points": 1387,
+        "distanceM": 13873,
+        "reportedKm": 13.9,
+        "maxGapM": 121.21,
+        "title": "Casperia–Piano Forno · 354"
+      },
+      {
+        "osmId": 12311531,
+        "caiId": 11115,
+        "sda": 3,
+        "start": [
+          13.2852341,
+          37.9960843
+        ],
+        "startNode": 962340629,
+        "end": [
+          13.3851308,
+          37.9303339
+        ],
+        "points": 600,
+        "distanceM": 16446,
+        "reportedKm": 16.5,
+        "maxGapM": 179.18,
+        "title": "301 · Piana degli Albanesi – Ponte Arcera"
+      },
+      {
+        "osmId": 12404393,
+        "caiId": 15614,
+        "sda": 4,
+        "start": [
+          15.1367903,
+          37.841905
+        ],
+        "startNode": 1147214338,
+        "end": [
+          15.1174185,
+          37.8317797
+        ],
+        "points": 143,
+        "distanceM": 2953,
+        "reportedKm": 3,
+        "maxGapM": 122.25,
+        "title": "Stazione di Linguaglossa–Contrada Zacchino Pietre · 733A"
+      },
+      {
+        "osmId": 12481840,
+        "caiId": 2200,
+        "sda": 4,
+        "start": [
+          15.3041988,
+          38.0158452
+        ],
+        "startNode": 1721801749,
+        "end": [
+          15.2931986,
+          38.0335518
+        ],
+        "points": 752,
+        "distanceM": 4113,
+        "reportedKm": 4.1,
+        "maxGapM": 34.38,
+        "title": "Mandanici–Sella Fanni (Dorsale dei Peloritani) · 148"
+      },
+      {
+        "osmId": 12596304,
+        "caiId": 15035,
+        "sda": 4,
+        "start": [
+          12.6772291,
+          42.341583
+        ],
+        "startNode": 441103090,
+        "end": [
+          12.7279515,
+          42.3652052
+        ],
+        "points": 676,
+        "distanceM": 10600,
+        "reportedKm": 10.6,
+        "maxGapM": 100.1,
+        "title": "Casperia–Valle Ferrara · 360"
+      },
+      {
+        "osmId": 12681679,
+        "caiId": 16521,
+        "sda": 4,
+        "start": [
+          13.0853924,
+          42.2722195
+        ],
+        "startNode": 6035536884,
+        "end": [
+          13.079125,
+          42.2706537
+        ],
+        "points": 102,
+        "distanceM": 2124,
+        "reportedKm": 2.1,
+        "maxGapM": 73.46,
+        "title": "Mareri–Ara Pacilli · 497A"
+      },
+      {
+        "osmId": 13389836,
+        "caiId": 15777,
+        "sda": 3,
+        "start": [
+          14.9398944,
+          37.12298
+        ],
+        "startNode": null,
+        "end": [
+          15.0172717,
+          37.1331048
+        ],
+        "points": 503,
+        "distanceM": 12396,
+        "reportedKm": 12.4,
+        "maxGapM": 160.71,
+        "title": "922 · Ferla – Sella di Filipporto"
+      },
+      {
+        "osmId": 13847508,
+        "caiId": 20642,
+        "sda": 4,
+        "start": [
+          12.8131101,
+          42.173991
+        ],
+        "startNode": 1741802361,
+        "end": [
+          12.7306654,
+          42.1363988
+        ],
+        "points": 610,
+        "distanceM": 12147,
+        "reportedKm": 12.2,
+        "maxGapM": 141.58,
+        "title": "Ponticelli–Montelibretti · 383"
+      },
+      {
+        "osmId": 13959205,
+        "caiId": 10488,
+        "sda": 4,
+        "start": [
+          13.811553,
+          41.3656736
+        ],
+        "startNode": 8652103467,
+        "end": [
+          13.7777937,
+          41.3461332
+        ],
+        "points": 629,
+        "distanceM": 10739,
+        "reportedKm": 10.7,
+        "maxGapM": 100.18,
+        "title": "Vallemaio–Coreno Ausonio · 975"
+      },
+      {
+        "osmId": 15081979,
+        "caiId": 17038,
+        "sda": 4,
+        "start": [
+          12.9569749,
+          42.9348009
+        ],
+        "startNode": 82601365,
+        "end": [
+          12.9081372,
+          42.9382412
+        ],
+        "points": 354,
+        "distanceM": 12233,
+        "reportedKm": 12.2,
+        "maxGapM": 126.29,
+        "title": "Croce di Roccafranca–Rasenna · 387"
+      },
+      {
+        "osmId": 15345354,
+        "caiId": 2790,
+        "sda": 4,
+        "start": [
+          12.0930756,
+          42.209765
+        ],
+        "startNode": null,
+        "end": [
+          12.0721201,
+          42.2002595
+        ],
+        "points": 81,
+        "distanceM": 2447,
+        "reportedKm": 2.5,
+        "maxGapM": 150.09,
+        "title": "Sant’Orsio (Vejano) · 139E"
+      },
+      {
+        "osmId": 15885822,
+        "caiId": 1414,
+        "sda": 3,
+        "start": [
+          8.512236,
+          39.3013851
+        ],
+        "startNode": null,
+        "end": [
+          8.4372084,
+          39.3119444
+        ],
+        "points": 468,
+        "distanceM": 10092,
+        "reportedKm": 10.1,
+        "maxGapM": 112.34,
+        "title": "313 · Monteponi – Nebida per Monte Scorra"
+      },
+      {
+        "osmId": 16119066,
+        "caiId": 13321,
+        "sda": 3,
+        "start": [
+          15.0921525,
+          37.7741833
+        ],
+        "startNode": null,
+        "end": [
+          15.1045154,
+          37.7804357
+        ],
+        "points": 104,
+        "distanceM": 1678,
+        "reportedKm": 1.7,
+        "maxGapM": 42.5,
+        "title": "Sentiero 729A · Piazzale Giarrita – Serra Buffa"
+      },
+      {
+        "osmId": 16618632,
+        "caiId": 13652,
+        "sda": 4,
+        "start": [
+          13.1809463,
+          42.0720466
+        ],
+        "startNode": 6069243699,
+        "end": [
+          13.162408,
+          42.075865
+        ],
+        "points": 153,
+        "distanceM": 2157,
+        "reportedKm": 2.2,
+        "maxGapM": 55.81,
+        "title": "Marsia–Cippo Giovanni Nazzaro · 516A"
+      },
+      {
+        "osmId": 17445928,
+        "caiId": 4845,
+        "sda": 3,
+        "start": [
+          13.4156484,
+          42.777502
+        ],
+        "startNode": 759938665,
+        "end": [
+          13.4065419,
+          42.7825427
+        ],
+        "points": 216,
+        "distanceM": 1797,
+        "reportedKm": 1.8,
+        "maxGapM": 37.28,
+        "title": "514 · Santa Maria di Acquasanta – Vallesaggia"
+      },
+      {
+        "osmId": 18593549,
+        "caiId": 27848,
+        "sda": 3,
+        "start": [
+          14.4169589,
+          42.0249916
+        ],
+        "startNode": null,
+        "end": [
+          14.3958842,
+          42.0315576
+        ],
+        "points": 655,
+        "distanceM": 8088,
+        "reportedKm": 8.2,
+        "maxGapM": 101.61,
+        "title": "503 · Tornareccio – Mura megalitiche di Monte Pallano"
+      },
+      {
+        "osmId": 18642708,
+        "caiId": 27890,
+        "sda": 3,
+        "start": [
+          14.3219887,
+          41.1885489
+        ],
+        "startNode": null,
+        "end": [
+          14.292847,
+          41.186411
+        ],
+        "points": 306,
+        "distanceM": 3791,
+        "reportedKm": 3.6,
+        "maxGapM": 46.42,
+        "title": "815 · Villa Santa Croce – Vallata"
+      },
+      {
+        "osmId": 19626473,
+        "caiId": 28841,
+        "sda": 3,
+        "start": [
+          13.2429094,
+          42.0555926
+        ],
+        "startNode": null,
+        "end": [
+          13.25514,
+          42.045736
+        ],
+        "points": 634,
+        "distanceM": 3981,
+        "reportedKm": 4.5,
+        "maxGapM": 98.26,
+        "title": "Sentiero 539 · Tagliacozzo – Via della Legna per Monte la Difesa"
+      }
+    ],
+    "orderedSemanticSha256": "45e72e85df0009e75fd3ce350d8b063c3d150fa55160fd2e86fb967995f3832f",
+    "partManifest": {
+      "id": "004",
+      "count": 400,
+      "parts": [
+        {
+          "file": "new-routes-bulk-004-part-01.json.gz",
+          "sha256": "93d523546aaa5d523aea2829c94df3eaf08c50a0d79730f19e10178e5ce139fb",
+          "count": 50
+        },
+        {
+          "file": "new-routes-bulk-004-part-02.json.gz",
+          "sha256": "5b2e4094bc3b17f7f514a70e456961ffed728db203001c5d7f34623353f79b7e",
+          "count": 50
+        },
+        {
+          "file": "new-routes-bulk-004-part-03.json.gz",
+          "sha256": "1c6eedd1bf602d19c35954d8a55760af9fca43eb9371f49c0a941cef2786ae75",
+          "count": 50
+        },
+        {
+          "file": "new-routes-bulk-004-part-04.json.gz",
+          "sha256": "e29b37ce383668473b756b924cc5c4ae8fb79527e388c64994ec68f9a8cc7185",
+          "count": 50
+        },
+        {
+          "file": "new-routes-bulk-004-part-05.json.gz",
+          "sha256": "32cd1329381f9b74aa869707b4ce3468926b7c66ad0ac50420244889e1e5cd45",
+          "count": 50
+        },
+        {
+          "file": "new-routes-bulk-004-part-06.json.gz",
+          "sha256": "0999c79598a4603e80434e1d77ee67173ca9497a6cfe3be7199b0526b3fd7339",
+          "count": 50
+        },
+        {
+          "file": "new-routes-bulk-004-part-07.json.gz",
+          "sha256": "b814ab61352c5aea82155ff8eb73ed484c8b56280374e2e17f2112da5db9ed99",
+          "count": 50
+        },
+        {
+          "file": "new-routes-bulk-004-part-08.json.gz",
+          "sha256": "aa07a8326499b242f5f1c8a5cf1a7703200c526f6d618dba07ee09ddc2dc6554",
+          "count": 50
+        }
+      ]
+    },
+    "rawBaseCount": 42039,
+    "liveBaseline": 19778,
+    "liveManifestSha256": "bb6cada9ae98c635f6d5efcc3a50274dbe7bc636d0fa1cc1c6ef50f0d8225b14",
+    "selectedCount": 400
+  },
+  "build-proof": {
+    "scope": "isolated build proof, not production",
+    "onlineBase": 19778,
+    "builtTotal": 20178,
+    "requested400Found": 400,
+    "missingCandidates": [],
+    "onlineOnly": [],
+    "otherBuildOnly": [],
+    "sitemap": 400,
+    "pages": 400,
+    "geometriesExact": 400,
+    "renderedManifestSha256": "0fdcdef5d1dbc69154a234a03979b2262a831819e4a54419c5d2197590d279f3"
+  },
+  "smoke-proof": {
+    "browser": "Chromium",
+    "viewport": "390×844",
+    "rows": [
+      {
+        "osmId": 11053105,
+        "points": 204,
+        "displayedTitle": "Sentiero M11 · Buttogno – Monte Mater · GPX · Cima Becco",
+        "hasElevation": false,
+        "hasTime": false,
+        "first": [
+          8.448352,
+          46.140383
+        ],
+        "file": "m11-buttogno-monte-mater.gpx"
+      },
+      {
+        "osmId": 15885822,
+        "points": 468,
+        "displayedTitle": "Sentiero 313 · Monteponi – Nebida per Monte Scorra · GPX · Cima Becco",
+        "hasElevation": false,
+        "hasTime": false,
+        "first": [
+          8.512236,
+          39.301385
+        ],
+        "file": "313-monteponi-nebida-per-monte-scorra.gpx"
+      },
+      {
+        "osmId": 19626473,
+        "points": 634,
+        "displayedTitle": "Sentiero 539 · Tagliacozzo – Via della Legna per Monte la Difesa · GPX · Cima Becco",
+        "hasElevation": false,
+        "hasTime": false,
+        "first": [
+          13.242909,
+          42.055593
+        ],
+        "file": "sentiero-539-tagliacozzo-via-della-legna-per-monte-la-difesa.gpx"
+      },
+      {
+        "osmId": 18642708,
+        "points": 306,
+        "displayedTitle": "Sentiero 815 · Villa Santa Croce – Vallata · GPX · Cima Becco",
+        "hasElevation": false,
+        "hasTime": false,
+        "first": [
+          14.321989,
+          41.188549
+        ],
+        "file": "815-villa-santa-croce-vallata.gpx"
+      }
+    ],
+    "externalRequestsBlocked": true
+  },
+  "corrected-ends": {
+    "9574438": [
+      [
+        13.9216309,
+        41.9424277,
+        [
+          1336134207
+        ]
+      ],
+      [
+        13.9612232,
+        41.9706778,
+        [
+          736049333
+        ]
+      ]
+    ],
+    "11053105": [
+      [
+        8.4483518,
+        46.1403831,
+        [
+          1241421836
+        ]
+      ],
+      [
+        8.4267928,
+        46.1613789,
+        [
+          4541973296
+        ]
+      ]
+    ],
+    "12311531": [
+      [
+        13.3851308,
+        37.9303339,
+        [
+          305044734
+        ]
+      ],
+      [
+        13.2852341,
+        37.9960843,
+        [
+          962340629
+        ]
+      ]
+    ],
+    "17445928": [
+      [
+        13.4156484,
+        42.777502,
+        [
+          759938665
+        ]
+      ],
+      [
+        13.4065419,
+        42.7825427,
+        [
+          2266869359
+        ]
+      ]
+    ]
+  },
+  "activeManifestLeftUnchanged": true,
+  "testBase": "44cd60f7754f26c6007546329f94e8d7a6b0ef7c"
+}

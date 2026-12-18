@@ -1,0 +1,1693 @@
+{
+  "publish": false,
+  "publicTotal": 20270,
+  "previewNew": 334,
+  "minimumEffectiveNewRequired": 400,
+  "regions": {
+    "campania": {
+      "scope": "preflight only: one mapped adjacent road does not prove a valid arrival, public pedestrian access or current opening",
+      "pbfMd5": "0f5c043f92ae4bbbbb6330d1fdebe14f",
+      "publicManifestSha256": "d046fa92b8f26adbb4ada90ea91d1277f0276ed8da10ce6229a91ed87f02cc84",
+      "publicTotal": 20270,
+      "regionSourceIds": [
+        3
+      ],
+      "selected": 79,
+      "relFound": 73,
+      "graphPass": 18,
+      "sourceEligibleByRegion": {
+        "3": 80
+      },
+      "results": {
+        "missing_or_branched_or_loop": 55,
+        "exact_source_edges": 2,
+        "gap": 2,
+        "gap_and_length": 2,
+        "length": 12
+      },
+      "overlapHold": [],
+      "elapsedSeconds": 5.3,
+      "exactIds": [
+        9117541,
+        9284011
+      ]
+    },
+    "friuli_venezia_giulia": {
+      "scope": "preflight only: one mapped adjacent road does not prove a valid arrival, public pedestrian access or current opening",
+      "pbfMd5": "9b4517e5212b2eaf8aa9b578b1b657a9",
+      "publicManifestSha256": "d046fa92b8f26adbb4ada90ea91d1277f0276ed8da10ce6229a91ed87f02cc84",
+      "publicTotal": 20270,
+      "regionSourceIds": [
+        5
+      ],
+      "selected": 4,
+      "relFound": 4,
+      "graphPass": 1,
+      "sourceEligibleByRegion": {
+        "5": 4
+      },
+      "results": {
+        "missing_or_branched_or_loop": 3,
+        "gap": 1
+      },
+      "overlapHold": [],
+      "elapsedSeconds": 5,
+      "exactIds": []
+    },
+    "molise": {
+      "scope": "preflight only: one mapped adjacent road does not prove a valid arrival, public pedestrian access or current opening",
+      "pbfMd5": "c0084d5e23e960d13ead9efcb043bb51",
+      "publicManifestSha256": "d046fa92b8f26adbb4ada90ea91d1277f0276ed8da10ce6229a91ed87f02cc84",
+      "publicTotal": 20270,
+      "regionSourceIds": [
+        23
+      ],
+      "selected": 0,
+      "relFound": 0,
+      "graphPass": 0,
+      "sourceEligibleByRegion": {},
+      "results": {},
+      "overlapHold": [],
+      "elapsedSeconds": 1,
+      "exactIds": []
+    },
+    "puglia": {
+      "scope": "preflight only: one mapped adjacent road does not prove a valid arrival, public pedestrian access or current opening",
+      "pbfMd5": "dc8d34a276975df3862ef97ef6259362",
+      "publicManifestSha256": "d046fa92b8f26adbb4ada90ea91d1277f0276ed8da10ce6229a91ed87f02cc84",
+      "publicTotal": 20270,
+      "regionSourceIds": [
+        2
+      ],
+      "selected": 26,
+      "relFound": 26,
+      "graphPass": 22,
+      "sourceEligibleByRegion": {
+        "2": 30
+      },
+      "results": {
+        "missing_or_branched_or_loop": 4,
+        "gap": 16,
+        "exact_source_edges": 1,
+        "gap_and_length": 4,
+        "length": 1
+      },
+      "overlapHold": [],
+      "elapsedSeconds": 6.4,
+      "exactIds": [
+        9298310
+      ]
+    },
+    "trentino_alto_adige": {
+      "scope": "preflight only: one mapped adjacent road does not prove a valid arrival, public pedestrian access or current opening",
+      "pbfMd5": "6cff0267da072c3860af41c528d22e60",
+      "publicManifestSha256": "d046fa92b8f26adbb4ada90ea91d1277f0276ed8da10ce6229a91ed87f02cc84",
+      "publicTotal": 20270,
+      "regionSourceIds": [
+        28
+      ],
+      "selected": 18,
+      "relFound": 9,
+      "graphPass": 2,
+      "sourceEligibleByRegion": {
+        "28": 18
+      },
+      "results": {
+        "missing_or_branched_or_loop": 7,
+        "length": 2
+      },
+      "overlapHold": [],
+      "elapsedSeconds": 4.6,
+      "exactIds": []
+    },
+    "valle_aosta": {
+      "scope": "preflight only: one mapped adjacent road does not prove a valid arrival, public pedestrian access or current opening",
+      "pbfMd5": "c4fcfbe13ca3308a6a3b2efd2ee68594",
+      "publicManifestSha256": "d046fa92b8f26adbb4ada90ea91d1277f0276ed8da10ce6229a91ed87f02cc84",
+      "publicTotal": 20270,
+      "regionSourceIds": [
+        16
+      ],
+      "selected": 84,
+      "relFound": 69,
+      "graphPass": 33,
+      "sourceEligibleByRegion": {
+        "16": 84
+      },
+      "results": {
+        "missing_or_branched_or_loop": 36,
+        "length": 32,
+        "high_overlap_hold": 1
+      },
+      "overlapHold": [
+        {
+          "relationVersion": 17,
+          "osmId": 6432992,
+          "caiId": 5065,
+          "sda": 3,
+          "ref": null,
+          "sourceRegion": 16,
+          "startLabel": "Val Veni",
+          "endLabel": "Courmayeur",
+          "declaredDistanceM": 13000,
+          "totalM": 13005,
+          "maxLegM": 74.74,
+          "sharedEdges": 1336,
+          "osmEdges": 1372,
+          "officialEdges": 1370,
+          "endpoints": [
+            {
+              "node": 354962545,
+              "present": true,
+              "roads": []
+            },
+            {
+              "node": 1728587784,
+              "present": true,
+              "roads": [
+                {
+                  "id": 160843131,
+                  "version": 7,
+                  "highway": "residential",
+                  "name": "Strada del Villair"
+                },
+                {
+                  "id": 432774067,
+                  "version": 8,
+                  "highway": "pedestrian",
+                  "name": "Viale Monte Bianco",
+                  "surface": "paving_stones"
+                },
+                {
+                  "id": 686300151,
+                  "version": 6,
+                  "highway": "pedestrian",
+                  "name": "Via Roma",
+                  "surface": "sett"
+                }
+              ]
+            }
+          ],
+          "maxOfficialVertexToOSMSegmentM": 6.08,
+          "maxOSMVertexToOfficialSegmentM": 5.18
+        }
+      ],
+      "elapsedSeconds": 2.4,
+      "exactIds": []
+    },
+    "veneto": {
+      "scope": "preflight only: one mapped adjacent road does not prove a valid arrival, public pedestrian access or current opening",
+      "pbfMd5": "887e9052db41a43e32388305933b946a",
+      "publicManifestSha256": "d046fa92b8f26adbb4ada90ea91d1277f0276ed8da10ce6229a91ed87f02cc84",
+      "publicTotal": 20270,
+      "regionSourceIds": [
+        6
+      ],
+      "selected": 40,
+      "relFound": 33,
+      "graphPass": 0,
+      "sourceEligibleByRegion": {
+        "6": 40
+      },
+      "results": {
+        "missing_or_branched_or_loop": 33
+      },
+      "overlapHold": [],
+      "elapsedSeconds": 7.2,
+      "exactIds": []
+    }
+  },
+  "uniqueScreened": 246,
+  "exactUnique": 3,
+  "exactWithMappedRoadEither": 1,
+  "exactWithMappedRoadBoth": 1,
+  "exact": [
+    {
+      "relationVersion": 5,
+      "osmId": 9117541,
+      "caiId": 10833,
+      "sda": 4,
+      "ref": "116C",
+      "sourceRegion": 3,
+      "startLabel": "Innesto 116A nel Vallone del Faggeto",
+      "endLabel": "Monte Mai",
+      "declaredDistanceM": 1000,
+      "totalM": 740,
+      "maxLegM": 55.59,
+      "sharedEdges": 30,
+      "osmEdges": 30,
+      "officialEdges": 30,
+      "endpoints": [
+        {
+          "node": 3124465773,
+          "present": true,
+          "roads": []
+        },
+        {
+          "node": 3124343132,
+          "present": true,
+          "roads": []
+        }
+      ],
+      "region": "campania"
+    },
+    {
+      "relationVersion": 1,
+      "osmId": 9284011,
+      "caiId": 22120,
+      "sda": 3,
+      "ref": null,
+      "sourceRegion": 3,
+      "startLabel": null,
+      "endLabel": null,
+      "declaredDistanceM": 1600,
+      "totalM": 1729,
+      "maxLegM": 56.76,
+      "sharedEdges": 63,
+      "osmEdges": 63,
+      "officialEdges": 63,
+      "endpoints": [
+        {
+          "node": 1945677406,
+          "present": true,
+          "roads": []
+        },
+        {
+          "node": 4954880118,
+          "present": true,
+          "roads": []
+        }
+      ],
+      "region": "campania"
+    },
+    {
+      "relationVersion": 29,
+      "osmId": 9298310,
+      "caiId": 29680,
+      "sda": 4,
+      "ref": "SI",
+      "sourceRegion": 2,
+      "startLabel": "Alberona",
+      "endLabel": "San Marco La Catola",
+      "declaredDistanceM": 21500,
+      "totalM": 22124,
+      "maxLegM": 156.69,
+      "sharedEdges": 888,
+      "osmEdges": 888,
+      "officialEdges": 888,
+      "endpoints": [
+        {
+          "node": 1111616314,
+          "present": true,
+          "roads": [
+            {
+              "id": 95968721,
+              "version": 8,
+              "highway": "residential",
+              "name": "C.so Vitt. Emanuele",
+              "surface": "cobblestone"
+            },
+            {
+              "id": 668348789,
+              "version": 3,
+              "highway": "secondary",
+              "ref": "SP130",
+              "surface": "asphalt"
+            },
+            {
+              "id": 668348847,
+              "version": 2,
+              "highway": "secondary",
+              "ref": "SP130",
+              "surface": "asphalt"
+            },
+            {
+              "id": 1108600984,
+              "version": 1,
+              "highway": "residential",
+              "name": "Piazza Civetta",
+              "surface": "pebblestone"
+            }
+          ]
+        },
+        {
+          "node": 513791856,
+          "present": true,
+          "roads": [
+            {
+              "id": 373034781,
+              "version": 3,
+              "highway": "residential"
+            },
+            {
+              "id": 373034783,
+              "version": 2,
+              "highway": "residential"
+            },
+            {
+              "id": 1123915809,
+              "version": 3,
+              "highway": "tertiary",
+              "name": "Viale Aldo Moro",
+              "ref": "SP2",
+              "surface": "asphalt"
+            },
+            {
+              "id": 1328845679,
+              "version": 3,
+              "highway": "tertiary",
+              "name": "Viale Aldo Moro",
+              "ref": "SP2",
+              "surface": "asphalt"
+            }
+          ]
+        }
+      ],
+      "region": "puglia"
+    }
+  ],
+  "documentaryTargets": {
+    "139": {
+      "id": 2461280,
+      "decision": "hold: original relation endpoints 414.61 m apart; official Park loop uses a distinct connection, not inferred automatically",
+      "source": "https://www.islepark.it/percorsi/percorso-di-capo-poro/",
+      "technical": {
+        "relationVersion": 27,
+        "osmId": 2461280,
+        "caiId": 3403,
+        "sda": 4,
+        "ref": "139",
+        "sourceRegion": 9,
+        "startLabel": "Marina di Campo",
+        "endLabel": "Marina di Campo",
+        "declaredDistanceM": 4500,
+        "totalM": 4408,
+        "maxLegM": 96.02,
+        "sharedEdges": 217,
+        "osmEdges": 217,
+        "officialEdges": 217,
+        "endpoints": [
+          {
+            "node": 300665290,
+            "present": true,
+            "roads": [
+              {
+                "id": 125815197,
+                "version": 9,
+                "highway": "residential",
+                "name": "Piazza Sandro Pertini",
+                "surface": "asphalt"
+              },
+              {
+                "id": 125815198,
+                "version": 9,
+                "highway": "residential",
+                "name": "Via degli Albarelli",
+                "surface": "asphalt"
+              },
+              {
+                "id": 549788760,
+                "version": 2,
+                "highway": "residential",
+                "name": "Via degli Albarelli",
+                "surface": "asphalt"
+              }
+            ]
+          },
+          {
+            "node": 319279945,
+            "present": true,
+            "roads": [
+              {
+                "id": 29032644,
+                "version": 18,
+                "highway": "residential",
+                "surface": "asphalt"
+              }
+            ]
+          }
+        ]
+      },
+      "geo": "toscana",
+      "dedup": {
+        "loadedPublicRoutes": 58,
+        "nearby": 2,
+        "physicalOverlap": [
+          {
+            "slug": "osm-hiking-2461279",
+            "name": "Da Colle di Colombaia a Marina di Campo · 138",
+            "candidateWithin35m": 0.06,
+            "otherWithin35m": 0.071
+          }
+        ],
+        "trekkingUrls": 29,
+        "trekkingKeywords": [],
+        "trekkingScope": "index URLs only, not geometric stage audit",
+        "publish": false
+      },
+      "geometrySha256": "63fec7aaab21e097516f254448f7ae7c2732046fc87244817dbc5ec28ea7bc9d"
+    },
+    "266": {
+      "id": 7857758,
+      "decision": "stage original CAI route exact edges supported by Parco; no claim of current opening",
+      "source": "https://www.islepark.it/grande-traversata-elbana-gte/gte-il-percorso/",
+      "technical": {
+        "relationVersion": 17,
+        "osmId": 7857758,
+        "caiId": 3966,
+        "sda": 4,
+        "ref": "266",
+        "sourceRegion": 9,
+        "startLabel": "Colle Reciso",
+        "endLabel": "Le Foci",
+        "declaredDistanceM": 2200,
+        "totalM": 2166,
+        "maxLegM": 109.99,
+        "sharedEdges": 213,
+        "osmEdges": 213,
+        "officialEdges": 213,
+        "endpoints": [
+          {
+            "node": 12526367934,
+            "present": true,
+            "roads": [
+              {
+                "id": 35472433,
+                "version": 11,
+                "highway": "tertiary",
+                "surface": "asphalt"
+              },
+              {
+                "id": 38054101,
+                "version": 7,
+                "highway": "residential",
+                "surface": "asphalt"
+              }
+            ]
+          },
+          {
+            "node": 245026490,
+            "present": true,
+            "roads": [
+              {
+                "id": 68718178,
+                "version": 6,
+                "highway": "secondary",
+                "name": "Via Valle di Lazzaro",
+                "ref": "SP24",
+                "surface": "asphalt"
+              },
+              {
+                "id": 390796116,
+                "version": 3,
+                "highway": "unclassified",
+                "name": "Via Le Foci",
+                "surface": "asphalt"
+              }
+            ]
+          }
+        ]
+      },
+      "geo": "toscana",
+      "dedup": {
+        "loadedPublicRoutes": 58,
+        "nearby": 3,
+        "physicalOverlap": [],
+        "trekkingUrls": 29,
+        "trekkingKeywords": [],
+        "trekkingScope": "index URLs only, not geometric stage audit",
+        "publish": false
+      },
+      "geometrySha256": "d79e3ccded3026fa36e2d7a3637aadbc8818b50f390043cd0a9463ea70e20806"
+    },
+    "706": {
+      "id": 13384071,
+      "decision": "hold: official track distinct by up to 117 m and gap 124 m on CAI line, no inferred closure",
+      "source": "https://www.parcogallipolicognato.it/itinerari-dettaglio.php?id_iti=3052",
+      "technical": {
+        "relationVersion": 12,
+        "osmId": 13384071,
+        "caiId": 1079,
+        "sda": 4,
+        "ref": "706",
+        "sourceRegion": 22,
+        "startLabel": null,
+        "endLabel": null,
+        "declaredDistanceM": 7600,
+        "totalM": 7569,
+        "maxLegM": 72.12,
+        "sharedEdges": 267,
+        "osmEdges": 267,
+        "officialEdges": 267,
+        "endpoints": [
+          {
+            "node": 3138214695,
+            "present": true,
+            "roads": [
+              {
+                "id": 997520651,
+                "version": 2,
+                "highway": "secondary",
+                "surface": "asphalt"
+              },
+              {
+                "id": 997556152,
+                "version": 2,
+                "highway": "secondary",
+                "surface": "asphalt"
+              }
+            ]
+          },
+          {
+            "node": 3138586919,
+            "present": true,
+            "roads": [
+              {
+                "id": 997556152,
+                "version": 2,
+                "highway": "secondary",
+                "surface": "asphalt"
+              }
+            ]
+          }
+        ]
+      },
+      "geo": "basilicata",
+      "dedup": {
+        "loadedPublicRoutes": 13,
+        "nearby": 0,
+        "physicalOverlap": [],
+        "trekkingUrls": 29,
+        "trekkingKeywords": [],
+        "trekkingScope": "index URLs only, not geometric stage audit",
+        "publish": false
+      },
+      "geometrySha256": "9959687f02e2f32478bec080885a9aaef7a9c9bb7380a0044aca202d6a6e267f",
+      "parkComparison": {
+        "OSMClosesByDistanceMeters": 123.54,
+        "osmLengthM": 7569,
+        "officialPage": "https://www.parcogallipolicognato.it/itinerari-dettaglio.php?id_iti=3052",
+        "officialKMZ": "https://www.parcogallipolicognato.it/iti_kmz.php?id=3052",
+        "kmzSha256": "c514ed3a36016bd7ba1939bcd08fc9ebeac48071fb64763227c3cc12881383d3",
+        "originalKMZNotRepublished": true,
+        "osmId": 13384071,
+        "osmVertices": 268,
+        "parkPathCount": 1,
+        "parkVertices": 293,
+        "parkLengthM": 7822,
+        "parkToCai": {
+          "p95M": 61.73,
+          "maxM": 117.06,
+          "verticesWithin20M": 0.922
+        },
+        "caiToPark": {
+          "p95M": 23.04,
+          "maxM": 84.76,
+          "verticesWithin20M": 0.933
+        },
+        "publish": false,
+        "parkTerminalGapM": 146.57,
+        "nearestParkEndpointsM": [
+          16.82,
+          7.21
+        ]
+      }
+    },
+    "717": {
+      "id": 13438187,
+      "decision": "stage exact CAI relation with both road access nodes. Public square connector verified separately; no synthetic merge and no new loop marked automatically",
+      "source": "https://www.parcogallipolicognato.it/itinerari-dettaglio.php?id_iti=4608",
+      "technical": {
+        "relationVersion": 12,
+        "osmId": 13438187,
+        "caiId": 1108,
+        "sda": 4,
+        "ref": "717",
+        "sourceRegion": 22,
+        "startLabel": null,
+        "endLabel": null,
+        "declaredDistanceM": 2900,
+        "totalM": 2921,
+        "maxLegM": 58.92,
+        "sharedEdges": 307,
+        "osmEdges": 307,
+        "officialEdges": 307,
+        "endpoints": [
+          {
+            "node": 9178741775,
+            "present": true,
+            "roads": [
+              {
+                "id": 993078880,
+                "version": 3,
+                "highway": "residential",
+                "name": "Piazza Umberto I"
+              },
+              {
+                "id": 993502625,
+                "version": 1,
+                "highway": "residential"
+              }
+            ]
+          },
+          {
+            "node": 413772875,
+            "present": true,
+            "roads": [
+              {
+                "id": 308785836,
+                "version": 12,
+                "highway": "residential",
+                "name": "Corso Garibaldi",
+                "surface": "cobblestone"
+              },
+              {
+                "id": 308787157,
+                "version": 9,
+                "highway": "residential",
+                "name": "Via Giuseppe Mazzini",
+                "surface": "cobblestone"
+              },
+              {
+                "id": 993078880,
+                "version": 3,
+                "highway": "residential",
+                "name": "Piazza Umberto I"
+              }
+            ]
+          }
+        ]
+      },
+      "geo": "basilicata",
+      "dedup": {
+        "loadedPublicRoutes": 13,
+        "nearby": 0,
+        "physicalOverlap": [],
+        "trekkingUrls": 29,
+        "trekkingKeywords": [],
+        "trekkingScope": "index URLs only, not geometric stage audit",
+        "publish": false
+      },
+      "geometrySha256": "42c4a7d102dd23a510453876494b93bd0e7c9b4677c1da556aabd25e13571500",
+      "parkComparison": {
+        "OSMClosesByDistanceMeters": 24.88,
+        "osmLengthM": 2921,
+        "officialPage": "https://www.parcogallipolicognato.it/itinerari-dettaglio.php?id_iti=4608",
+        "officialKMZ": "https://www.parcogallipolicognato.it/iti_kmz.php?id=4608",
+        "kmzSha256": "f0f6c93ec1d2bf8d647651cacd68400fd648e54e9d12af27ded7e82a669049c2",
+        "originalKMZNotRepublished": true,
+        "osmId": 13438187,
+        "osmVertices": 308,
+        "parkPathCount": 1,
+        "parkVertices": 508,
+        "parkLengthM": 3013,
+        "parkToCai": {
+          "p95M": 12.97,
+          "maxM": 26.84,
+          "verticesWithin20M": 0.986
+        },
+        "caiToPark": {
+          "p95M": 10.49,
+          "maxM": 15.6,
+          "verticesWithin20M": 1
+        },
+        "publish": false,
+        "parkTerminalGapM": 50.41,
+        "nearestParkEndpointsM": [
+          10.09,
+          24.44
+        ]
+      },
+      "squareConnection": {
+        "way": 993078880,
+        "version": 3,
+        "tags": {
+          "highway": "residential",
+          "name": "Piazza Umberto I"
+        },
+        "sharedNodes": [
+          9178741775,
+          9178335211,
+          9178335202,
+          9178741774,
+          413772874,
+          413772875
+        ],
+        "measuredM": 26.19,
+        "geometriesNotJoined": true,
+        "publish": false
+      }
+    },
+    "719": {
+      "id": 13438202,
+      "decision": "hold: park geometry distinct by up to 100 m; park same municipality is not same start/finish, CAI ends 2.1 km apart",
+      "source": "https://www.parcogallipolicognato.it/itinerari-dettaglio.php?id_iti=4610",
+      "technical": {
+        "relationVersion": 11,
+        "osmId": 13438202,
+        "caiId": 1089,
+        "sda": 4,
+        "ref": "719",
+        "sourceRegion": 22,
+        "startLabel": null,
+        "endLabel": null,
+        "declaredDistanceM": 10100,
+        "totalM": 9974,
+        "maxLegM": 161.04,
+        "sharedEdges": 470,
+        "osmEdges": 470,
+        "officialEdges": 470,
+        "endpoints": [
+          {
+            "node": 1080804059,
+            "present": true,
+            "roads": [
+              {
+                "id": 93240731,
+                "version": 24,
+                "highway": "tertiary",
+                "name": "SS277",
+                "ref": "SS277"
+              },
+              {
+                "id": 266724589,
+                "version": 4,
+                "highway": "unclassified"
+              }
+            ]
+          },
+          {
+            "node": 1695344350,
+            "present": true,
+            "roads": [
+              {
+                "id": 157328352,
+                "version": 5,
+                "highway": "unclassified"
+              },
+              {
+                "id": 1037203820,
+                "version": 1,
+                "highway": "unclassified",
+                "name": "Località San Pietro"
+              }
+            ]
+          }
+        ]
+      },
+      "geo": "basilicata",
+      "dedup": {
+        "loadedPublicRoutes": 13,
+        "nearby": 0,
+        "physicalOverlap": [],
+        "trekkingUrls": 29,
+        "trekkingKeywords": [],
+        "trekkingScope": "index URLs only, not geometric stage audit",
+        "publish": false
+      },
+      "geometrySha256": "ebfc5e7263c7756761ffaba2ecc6c4fe79834a98a8a9d26e032a4e701ee18664",
+      "parkComparison": {
+        "OSMClosesByDistanceMeters": 2101.23,
+        "osmLengthM": 9974,
+        "officialPage": "https://www.parcogallipolicognato.it/itinerari-dettaglio.php?id_iti=4610",
+        "officialKMZ": "https://www.parcogallipolicognato.it/iti_kmz.php?id=4610",
+        "kmzSha256": "aa12ad041e11978ea403d9227be85e5ac1eeae909d8200543684c4aac1b87c95",
+        "originalKMZNotRepublished": true,
+        "osmId": 13438202,
+        "osmVertices": 471,
+        "parkPathCount": 1,
+        "parkVertices": 2121,
+        "parkLengthM": 10151,
+        "parkToCai": {
+          "p95M": 19.54,
+          "maxM": 99.6,
+          "verticesWithin20M": 0.952
+        },
+        "caiToPark": {
+          "p95M": 24.97,
+          "maxM": 92.18,
+          "verticesWithin20M": 0.909
+        },
+        "publish": false,
+        "parkTerminalGapM": 2232.41,
+        "nearestParkEndpointsM": [
+          14.33,
+          135.96
+        ]
+      }
+    }
+  },
+  "excluded": [
+    {
+      "osmId": 9298310,
+      "reason": "SI R18 same official endpoints and live canonical; CAI itself states under review, no new route",
+      "source": "https://sentieroitalia.cai.it/track/si-r18/",
+      "live": "https://www.cimabecco.it/trekking/sentiero-italia/tappa-si-r18/"
+    }
+  ],
+  "newStaged": {
+    "count": 7,
+    "routes": [
+      {
+        "caiId": 3966,
+        "osmId": 7857758,
+        "relationVersion": 17,
+        "slug": "osm-hiking-7857758",
+        "name": "266 · Da Colle Reciso alle Foci",
+        "ref": "266",
+        "caiReportedDifficulty": "E",
+        "osmMeasuredDistanceM": 2166,
+        "reportedDistanceM": 2200,
+        "sourceUrl": "https://www.openstreetmap.org/relation/7857758",
+        "licence": "ODbL 1.0 · © Club Alpino Italiano / INFOMONT · © OpenStreetMap contributors",
+        "elevationStatus": "not_included",
+        "currentOpeningStatus": "not_asserted"
+      },
+      {
+        "caiId": 1108,
+        "osmId": 13438187,
+        "relationVersion": 12,
+        "slug": "osm-hiking-13438187",
+        "name": "717 · Le forre di Oliveto Lucano",
+        "ref": "717",
+        "caiReportedDifficulty": "T",
+        "osmMeasuredDistanceM": 2921,
+        "reportedDistanceM": 2900,
+        "sourceUrl": "https://www.openstreetmap.org/relation/13438187",
+        "licence": "ODbL 1.0 · © Club Alpino Italiano / INFOMONT · © OpenStreetMap contributors",
+        "elevationStatus": "not_included",
+        "currentOpeningStatus": "not_asserted"
+      }
+    ],
+    "packSHA256": "4faeffc0db7ed5c8b0c1d6dfe75033cfb01cbfb5440fc44cb51d9065ccc226ba",
+    "conditionalMax": 341,
+    "conditionalRemaining": 59
+  },
+  "inputs": {
+    "skip": [
+      10478710,
+      10479583,
+      10479782,
+      10479817,
+      10482841,
+      10483030,
+      10624396,
+      10645738,
+      10646060,
+      10646063,
+      10646091,
+      10646634,
+      10647044,
+      10647149,
+      10647439,
+      10647757,
+      10704524,
+      10745191,
+      10799725,
+      10799729,
+      10800368,
+      11053105,
+      11098360,
+      11098448,
+      11109162,
+      11117672,
+      11121509,
+      11142733,
+      11142734,
+      11142735,
+      11156460,
+      11156607,
+      11156608,
+      11156609,
+      11178258,
+      11178428,
+      11209407,
+      11209408,
+      11209525,
+      11209580,
+      11211416,
+      11242133,
+      11296030,
+      11594825,
+      11731932,
+      11733214,
+      11734545,
+      11826978,
+      11924888,
+      12074796,
+      12101874,
+      12101877,
+      12116076,
+      12116316,
+      12116786,
+      12117780,
+      12128848,
+      12207735,
+      12211916,
+      12218626,
+      12296368,
+      12311531,
+      12326751,
+      12368412,
+      12374347,
+      12404393,
+      12461019,
+      12463330,
+      12463400,
+      12481840,
+      12512212,
+      12541037,
+      12567865,
+      12596304,
+      12618824,
+      12645985,
+      12660953,
+      12681679,
+      12685368,
+      12696220,
+      12721896,
+      12728298,
+      12732326,
+      12755117,
+      12757220,
+      12842657,
+      12872498,
+      12894332,
+      12894333,
+      12894356,
+      12894357,
+      12894625,
+      12943971,
+      13024262,
+      13125999,
+      13126072,
+      13314187,
+      13389836,
+      13390051,
+      13390054,
+      13439556,
+      13439583,
+      13442741,
+      13447309,
+      13454608,
+      13482682,
+      13571068,
+      13623431,
+      13662987,
+      13666608,
+      13666610,
+      13671013,
+      13674211,
+      13674216,
+      13674217,
+      13680548,
+      13680776,
+      13695053,
+      13695152,
+      13697321,
+      13697676,
+      13699077,
+      13699078,
+      13703169,
+      13781477,
+      13804658,
+      13847508,
+      13887303,
+      14159435,
+      14161276,
+      14187761,
+      14187770,
+      14191480,
+      14191492,
+      14211271,
+      14217047,
+      14308347,
+      14326317,
+      14326383,
+      14330286,
+      14390124,
+      14535819,
+      14568991,
+      14570927,
+      14748074,
+      14751643,
+      14753221,
+      14877223,
+      14894320,
+      14894351,
+      14942372,
+      14965091,
+      14974798,
+      14974799,
+      15009924,
+      15038083,
+      15081979,
+      15091926,
+      15322742,
+      15345354,
+      15414036,
+      15885822,
+      15887263,
+      15898419,
+      15901875,
+      15903302,
+      15949475,
+      15956028,
+      15958535,
+      15965824,
+      15968700,
+      16119066,
+      16136258,
+      16136312,
+      16302434,
+      16344875,
+      16509539,
+      16618632,
+      16641584,
+      16809646,
+      17133490,
+      17169516,
+      17265289,
+      17349923,
+      17360268,
+      17361408,
+      17367022,
+      17445928,
+      17445951,
+      17448406,
+      17448422,
+      17597716,
+      17633881,
+      17667206,
+      17671665,
+      17687583,
+      17693534,
+      17716421,
+      17764951,
+      17970075,
+      18165953,
+      18226206,
+      18339479,
+      18349591,
+      18352756,
+      18593549,
+      18844614,
+      18845272,
+      18850792,
+      18851111,
+      18857071,
+      18871152,
+      18879074,
+      18879200,
+      18880355,
+      18880405,
+      18887016,
+      19007119,
+      19118843,
+      19133262,
+      19264760,
+      19268072,
+      19289902,
+      19289989,
+      19291285,
+      19333101,
+      19337712,
+      19372100,
+      19400454,
+      19437560,
+      19437648,
+      19438034,
+      19449709,
+      19548746,
+      19548772,
+      19552002,
+      19553661,
+      19626473,
+      19879352,
+      19979182,
+      19979209,
+      20048810,
+      20051994,
+      20190185,
+      20190256,
+      20246083,
+      20401546,
+      20630961,
+      21147152,
+      21391439,
+      21811719,
+      21907796,
+      21910963,
+      2346057,
+      2767815,
+      4864783,
+      6116542,
+      6116544,
+      6433448,
+      7300266,
+      7311888,
+      7317304,
+      7333616,
+      7363757,
+      7497053,
+      7545357,
+      7587722,
+      7587737,
+      7591603,
+      7778933,
+      7779405,
+      7792975,
+      7794328,
+      7839956,
+      7844029,
+      7844069,
+      7844265,
+      7844315,
+      7844359,
+      7844572,
+      7847941,
+      7847979,
+      7849005,
+      7849113,
+      7849134,
+      7849210,
+      7849344,
+      7849365,
+      7849440,
+      7849458,
+      7849473,
+      7849525,
+      7877986,
+      8126182,
+      8133143,
+      8360141,
+      8374060,
+      8374061,
+      8376958,
+      8376963,
+      8382307,
+      8385362,
+      8551367,
+      8815990,
+      8900792,
+      9056259,
+      9795100,
+      9800361,
+      9800383,
+      9800390,
+      9800452,
+      9800474,
+      9800603,
+      9800642,
+      9801792,
+      9802093,
+      9804249,
+      9804465,
+      9804633,
+      9811379,
+      9812312,
+      9818803,
+      9820019,
+      9820026,
+      9823069,
+      9823200,
+      9832263,
+      9837461,
+      9856926,
+      9857015,
+      9857079,
+      9857736,
+      9864446,
+      9865091,
+      10484563,
+      10491261,
+      10778835,
+      11628667,
+      11730696,
+      11734554,
+      11734565,
+      11977749,
+      11987272,
+      11987353,
+      12549005,
+      12989736,
+      13465993,
+      13959205,
+      16154934,
+      16165429,
+      16178356,
+      16183966,
+      18213689,
+      18630428,
+      18642708,
+      18669353,
+      19258926,
+      19264841,
+      20374740,
+      22070356,
+      9198799,
+      9246647,
+      9249757,
+      9249780,
+      9249786,
+      9281524,
+      9281577,
+      9281674,
+      9281744,
+      9282073,
+      9573302,
+      9574422,
+      9574438,
+      9586941,
+      9678457,
+      9684463,
+      9797372,
+      9814400,
+      9814506,
+      9814507,
+      9814541,
+      9814555,
+      9814559,
+      9814565,
+      9814582,
+      9814596,
+      9814604,
+      9814613,
+      9814695,
+      9814735,
+      9814743,
+      9814750,
+      9814770,
+      9814777,
+      9814789,
+      9823082,
+      9823089,
+      9823094,
+      9823097,
+      9836842,
+      9857528,
+      14745265,
+      2461274,
+      7857367,
+      11783934,
+      12226505,
+      12883927,
+      14864625,
+      14864778,
+      15350910,
+      7794320,
+      7841573,
+      8374052,
+      9800357,
+      9804158,
+      9804202,
+      9804328,
+      9804369,
+      9804426,
+      9804436,
+      9804455,
+      9818830,
+      9822966,
+      9842818,
+      9856995,
+      9864643,
+      10478815,
+      10479654,
+      10482924,
+      10799738,
+      11162023,
+      11178264,
+      11826979,
+      11987192,
+      12226255,
+      12437841,
+      13314253,
+      13390056,
+      13674215,
+      13680280,
+      13699080,
+      13779693,
+      13917117,
+      14158272,
+      14482371,
+      14895138,
+      15739007,
+      16055819,
+      17921485,
+      18007049,
+      18737046,
+      19289712,
+      19289742,
+      19338246,
+      21002756,
+      8066092,
+      9856832,
+      9856980,
+      9856990,
+      9857790,
+      9857793,
+      9864674,
+      9865082,
+      9870034,
+      9870060,
+      10479824,
+      10482821,
+      17813366,
+      10057704,
+      12675318,
+      12680078,
+      12675345,
+      12591237,
+      12680150,
+      12697414,
+      12697347,
+      12697460,
+      12613540,
+      12697441,
+      14099643,
+      12117393,
+      12237921,
+      11783850,
+      15968882,
+      15968752,
+      19995944,
+      17913385,
+      11373828,
+      13123919,
+      15526844,
+      15527011,
+      14737023,
+      15053823,
+      9818791,
+      17858267,
+      8329851,
+      17853139,
+      15831191,
+      13166456,
+      15831184,
+      15831135,
+      17955175,
+      15831189,
+      17853099,
+      13487585,
+      3578768,
+      10411985,
+      15981646,
+      7857290,
+      15006527,
+      11142730,
+      12373157,
+      12721594,
+      13128804,
+      14161406,
+      18880090,
+      8368334
+    ],
+    "prior": []
+  },
+  "nationalScreen": {
+    "scope": "All 20 available regional PBFs screened across four cohorts. Selected count is observations; exact IDs/ranks are deduplicated. Source data/road junctions are not access verification.",
+    "regions": {
+      "abruzzo": {
+        "selected": 250,
+        "exact": 66
+      },
+      "liguria": {
+        "selected": 68,
+        "exact": 3
+      },
+      "piemonte": {
+        "selected": 11,
+        "exact": 0
+      },
+      "sicilia": {
+        "selected": 123,
+        "exact": 36
+      },
+      "sardegna": {
+        "selected": 105,
+        "exact": 13
+      },
+      "calabria": {
+        "selected": 47,
+        "exact": 17
+      },
+      "basilicata": {
+        "selected": 34,
+        "exact": 7
+      },
+      "toscana": {
+        "selected": 142,
+        "exact": 28
+      },
+      "marche": {
+        "selected": 29,
+        "exact": 2
+      },
+      "lombardia": {
+        "selected": 188,
+        "exact": 0
+      },
+      "emilia_romagna": {
+        "selected": 61,
+        "exact": 1
+      },
+      "umbria": {
+        "selected": 93,
+        "exact": 6
+      },
+      "lazio": {
+        "selected": 152,
+        "exact": 11
+      },
+      "campania": {
+        "selected": 79,
+        "exact": 2
+      },
+      "friuli_venezia_giulia": {
+        "selected": 4,
+        "exact": 0
+      },
+      "molise": {
+        "selected": 0,
+        "exact": 0
+      },
+      "puglia": {
+        "selected": 26,
+        "exact": 1
+      },
+      "trentino_alto_adige": {
+        "selected": 18,
+        "exact": 0
+      },
+      "valle_aosta": {
+        "selected": 84,
+        "exact": 0
+      },
+      "veneto": {
+        "selected": 40,
+        "exact": 0
+      }
+    },
+    "regionalObservations": 1554,
+    "exactUnique": 191,
+    "exactBoth": [
+      2461280,
+      7560640,
+      7781813,
+      7857758,
+      8213280,
+      8213496,
+      8748291,
+      9298310,
+      9758906,
+      9759918,
+      9759919,
+      9837043,
+      9864630,
+      11142736,
+      11295384,
+      12618892,
+      12722544,
+      13384071,
+      13438187,
+      13438202,
+      14973980,
+      15413144,
+      15791915,
+      16318010,
+      16318549,
+      16704305,
+      16740205,
+      17027968,
+      18608596,
+      18651682,
+      18651732,
+      19170030,
+      19170179
+    ],
+    "exactOne": [
+      1143785,
+      2068875,
+      2463539,
+      7331937,
+      7333604,
+      7844247,
+      7847292,
+      7847364,
+      7854147,
+      7857018,
+      8213213,
+      9758842,
+      9758859,
+      9759134,
+      9759911,
+      9818344,
+      9837073,
+      10399544,
+      10410499,
+      10410536,
+      10442843,
+      10599634,
+      10645471,
+      11156610,
+      11211743,
+      12410991,
+      12463633,
+      12692456,
+      12766715,
+      12767022,
+      12887106,
+      13383652,
+      13437033,
+      13482531,
+      13571057,
+      13573639,
+      13573641,
+      13573643,
+      13638891,
+      13658555,
+      13666609,
+      13674210,
+      13680536,
+      13909151,
+      14114194,
+      14675462,
+      14675494,
+      14675951,
+      14965143,
+      14974020,
+      15057415,
+      15262454,
+      15831444,
+      16317746,
+      16317893,
+      16317928,
+      16317966,
+      16318049,
+      16757473,
+      16759179,
+      16759180,
+      16759182,
+      16759183,
+      17064724,
+      17633887,
+      17725758,
+      18608565,
+      18608572,
+      18651779,
+      18666112,
+      19170175,
+      19176313,
+      19552021,
+      21995594
+    ],
+    "exactNoMappedRoad": [
+      2463540,
+      7542460,
+      7847966,
+      8346981,
+      9014815,
+      9014910,
+      9014959,
+      9015122,
+      9015403,
+      9117541,
+      9284011,
+      9818320,
+      10410113,
+      10410500,
+      10410518,
+      10478978,
+      10482907,
+      11156606,
+      11156748,
+      11242130,
+      11242131,
+      11242132,
+      11733213,
+      11734491,
+      11782866,
+      11826977,
+      11954140,
+      11964267,
+      12399726,
+      12451013,
+      12480052,
+      12766703,
+      12767017,
+      12858060,
+      13318102,
+      13383651,
+      13571058,
+      13658556,
+      13909142,
+      14191495,
+      14351823,
+      14755218,
+      14960603,
+      14961077,
+      14965231,
+      15016151,
+      15027373,
+      15057414,
+      15262452,
+      16317777,
+      16317838,
+      16317991,
+      16318075,
+      16740210,
+      16740211,
+      16740215,
+      16740721,
+      16740740,
+      16757472,
+      16757483,
+      16759184,
+      17360765,
+      17408956,
+      17636297,
+      18349762,
+      18657261,
+      18996082,
+      19170031,
+      19170032,
+      19170033,
+      19170091,
+      19174139,
+      19175535,
+      19448732,
+      19734957,
+      20271747,
+      20403637,
+      20994140,
+      21017905,
+      21060563,
+      21147427,
+      21396747,
+      21414390,
+      21993882
+    ],
+    "notPublishableCounts": true
+  }
+}

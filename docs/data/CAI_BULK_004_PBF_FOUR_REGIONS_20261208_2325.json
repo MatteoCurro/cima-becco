@@ -1,0 +1,1589 @@
+{
+  "publish": false,
+  "publicTotal": 20270,
+  "previewNew": 334,
+  "minimumEffectiveNewRequired": 400,
+  "regions": {
+    "lombardia": {
+      "scope": "preflight only: one mapped adjacent road does not prove a valid arrival, public pedestrian access or current opening",
+      "pbfMd5": "b0afea5c42042f732c6f7b96bc053f4f",
+      "publicManifestSha256": "d046fa92b8f26adbb4ada90ea91d1277f0276ed8da10ce6229a91ed87f02cc84",
+      "publicTotal": 20270,
+      "regionSourceIds": [
+        20
+      ],
+      "selected": 188,
+      "relFound": 102,
+      "graphPass": 18,
+      "sourceEligibleByRegion": {
+        "20": 189
+      },
+      "results": {
+        "missing_or_branched_or_loop": 84,
+        "length": 13,
+        "gap": 3,
+        "source_divergence": 2
+      },
+      "overlapHold": [],
+      "elapsedSeconds": 13.8,
+      "exactIds": []
+    },
+    "emilia_romagna": {
+      "scope": "preflight only: one mapped adjacent road does not prove a valid arrival, public pedestrian access or current opening",
+      "pbfMd5": "85b0ffc368896c58af22684c45a362a3",
+      "publicManifestSha256": "d046fa92b8f26adbb4ada90ea91d1277f0276ed8da10ce6229a91ed87f02cc84",
+      "publicTotal": 20270,
+      "regionSourceIds": [
+        10
+      ],
+      "selected": 61,
+      "relFound": 52,
+      "graphPass": 14,
+      "sourceEligibleByRegion": {
+        "10": 61
+      },
+      "results": {
+        "missing_or_branched_or_loop": 38,
+        "gap": 2,
+        "length": 10,
+        "gap_and_length": 1,
+        "exact_source_edges": 1
+      },
+      "overlapHold": [],
+      "elapsedSeconds": 12.0,
+      "exactIds": [
+        20271747
+      ]
+    },
+    "umbria": {
+      "scope": "preflight only: one mapped adjacent road does not prove a valid arrival, public pedestrian access or current opening",
+      "pbfMd5": "823c5468b3ae5a89ae84a86f795b43d1",
+      "publicManifestSha256": "d046fa92b8f26adbb4ada90ea91d1277f0276ed8da10ce6229a91ed87f02cc84",
+      "publicTotal": 20270,
+      "regionSourceIds": [
+        26
+      ],
+      "selected": 93,
+      "relFound": 89,
+      "graphPass": 63,
+      "sourceEligibleByRegion": {
+        "26": 93
+      },
+      "results": {
+        "missing_or_branched_or_loop": 26,
+        "gap": 21,
+        "high_overlap_hold": 1,
+        "exact_source_edges": 6,
+        "source_divergence": 1,
+        "length": 26,
+        "gap_and_length": 8
+      },
+      "overlapHold": [
+        {
+          "relationVersion": 9,
+          "osmId": 7541941,
+          "caiId": 17079,
+          "sda": 4,
+          "ref": "371A",
+          "sourceRegion": 26,
+          "startLabel": null,
+          "endLabel": null,
+          "declaredDistanceM": 4700.0,
+          "totalM": 4719,
+          "maxLegM": 88.37,
+          "sharedEdges": 311,
+          "osmEdges": 313,
+          "officialEdges": 312,
+          "endpoints": [
+            {
+              "node": 2382137890,
+              "present": true,
+              "roads": []
+            },
+            {
+              "node": 5079418628,
+              "present": true,
+              "roads": []
+            }
+          ],
+          "maxOfficialVertexToOSMSegmentM": 0,
+          "maxOSMVertexToOfficialSegmentM": 0.0
+        }
+      ],
+      "elapsedSeconds": 10.0,
+      "exactIds": [
+        7542460,
+        7560640,
+        8346981,
+        11964267,
+        12399726,
+        19552021
+      ]
+    },
+    "lazio": {
+      "scope": "preflight only: one mapped adjacent road does not prove a valid arrival, public pedestrian access or current opening",
+      "pbfMd5": "76ed92b69d7b85e043fa431257be76a6",
+      "publicManifestSha256": "d046fa92b8f26adbb4ada90ea91d1277f0276ed8da10ce6229a91ed87f02cc84",
+      "publicTotal": 20270,
+      "regionSourceIds": [
+        14
+      ],
+      "selected": 152,
+      "relFound": 146,
+      "graphPass": 77,
+      "sourceEligibleByRegion": {
+        "14": 154
+      },
+      "results": {
+        "missing_or_branched_or_loop": 69,
+        "exact_source_edges": 11,
+        "gap_and_length": 4,
+        "length": 29,
+        "gap": 25,
+        "source_divergence": 2,
+        "high_overlap_hold": 6
+      },
+      "overlapHold": [
+        {
+          "relationVersion": 17,
+          "osmId": 11783848,
+          "caiId": 11246,
+          "sda": 4,
+          "ref": "125",
+          "sourceRegion": 14,
+          "startLabel": "Vitorchiano",
+          "endLabel": "Bomarzo",
+          "declaredDistanceM": 14400.0,
+          "totalM": 14185,
+          "maxLegM": 159.44,
+          "sharedEdges": 632,
+          "osmEdges": 636,
+          "officialEdges": 641,
+          "endpoints": [
+            {
+              "node": 264606714,
+              "present": true,
+              "roads": [
+                {
+                  "id": 862974426,
+                  "version": 10,
+                  "highway": "secondary",
+                  "name": "Piazza Umberto I",
+                  "ref": "SP23",
+                  "surface": "asphalt"
+                },
+                {
+                  "id": 975670883,
+                  "version": 7,
+                  "highway": "secondary",
+                  "name": "Via Alessandro Manzoni",
+                  "surface": "asphalt"
+                },
+                {
+                  "id": 1394520861,
+                  "version": 2,
+                  "highway": "secondary",
+                  "name": "Piazza Umberto I",
+                  "surface": "asphalt"
+                }
+              ]
+            },
+            {
+              "node": 878573276,
+              "present": true,
+              "roads": [
+                {
+                  "id": 74317335,
+                  "version": 8,
+                  "highway": "tertiary",
+                  "name": "Via del Lavatoio",
+                  "surface": "asphalt"
+                }
+              ]
+            }
+          ],
+          "maxOfficialVertexToOSMSegmentM": 28.23,
+          "maxOSMVertexToOfficialSegmentM": 4.5
+        },
+        {
+          "relationVersion": 3,
+          "osmId": 12175786,
+          "caiId": 5082,
+          "sda": 4,
+          "ref": "320C",
+          "sourceRegion": 14,
+          "startLabel": "Cineto Romano",
+          "endLabel": "Riofreddo",
+          "declaredDistanceM": 3100.0,
+          "totalM": 3438,
+          "maxLegM": 50.02,
+          "sharedEdges": 256,
+          "osmEdges": 264,
+          "officialEdges": 261,
+          "endpoints": [
+            {
+              "node": 4009404626,
+              "present": true,
+              "roads": [
+                {
+                  "id": 398175666,
+                  "version": 5,
+                  "highway": "residential",
+                  "name": "Via Colle Roberto"
+                },
+                {
+                  "id": 398186398,
+                  "version": 4,
+                  "highway": "tertiary",
+                  "name": "Vallinfreda-Riofreddo",
+                  "ref": "SP38A",
+                  "surface": "asphalt"
+                },
+                {
+                  "id": 452058956,
+                  "version": 7,
+                  "highway": "tertiary",
+                  "name": "Via dei Villini",
+                  "ref": "SP38A",
+                  "surface": "asphalt"
+                }
+              ]
+            },
+            {
+              "node": 1159214444,
+              "present": true,
+              "roads": [
+                {
+                  "id": 100290712,
+                  "version": 5,
+                  "highway": "unclassified"
+                },
+                {
+                  "id": 100290794,
+                  "version": 10,
+                  "highway": "residential"
+                },
+                {
+                  "id": 100297314,
+                  "version": 4,
+                  "highway": "residential"
+                }
+              ]
+            }
+          ],
+          "maxOfficialVertexToOSMSegmentM": 0.29,
+          "maxOSMVertexToOfficialSegmentM": 0.0
+        },
+        {
+          "relationVersion": 6,
+          "osmId": 12313062,
+          "caiId": 16530,
+          "sda": 4,
+          "ref": "309A",
+          "sourceRegion": 14,
+          "startLabel": "Fonte Castello",
+          "endLabel": "Valle Bariletta",
+          "declaredDistanceM": 3400.0,
+          "totalM": 3404,
+          "maxLegM": 69.61,
+          "sharedEdges": 175,
+          "osmEdges": 178,
+          "officialEdges": 176,
+          "endpoints": [
+            {
+              "node": 1736450114,
+              "present": true,
+              "roads": []
+            },
+            {
+              "node": 1861598857,
+              "present": true,
+              "roads": []
+            }
+          ],
+          "maxOfficialVertexToOSMSegmentM": 3.96,
+          "maxOSMVertexToOfficialSegmentM": 7.3
+        },
+        {
+          "relationVersion": 5,
+          "osmId": 12328504,
+          "caiId": 17298,
+          "sda": 4,
+          "ref": "320A",
+          "sourceRegion": 14,
+          "startLabel": "Cineto Romano",
+          "endLabel": "Laghetti di Percile",
+          "declaredDistanceM": 5600.0,
+          "totalM": 5562,
+          "maxLegM": 36.56,
+          "sharedEdges": 562,
+          "osmEdges": 564,
+          "officialEdges": 563,
+          "endpoints": [
+            {
+              "node": 1133891763,
+              "present": true,
+              "roads": []
+            },
+            {
+              "node": 1159214444,
+              "present": true,
+              "roads": [
+                {
+                  "id": 100290712,
+                  "version": 5,
+                  "highway": "unclassified"
+                },
+                {
+                  "id": 100290794,
+                  "version": 10,
+                  "highway": "residential"
+                },
+                {
+                  "id": 100297314,
+                  "version": 4,
+                  "highway": "residential"
+                }
+              ]
+            }
+          ],
+          "maxOfficialVertexToOSMSegmentM": 0,
+          "maxOSMVertexToOfficialSegmentM": 0.0
+        },
+        {
+          "relationVersion": 5,
+          "osmId": 13478548,
+          "caiId": 10507,
+          "sda": 4,
+          "ref": "501",
+          "sourceRegion": 14,
+          "startLabel": "Labro",
+          "endLabel": "Ponte sul Velino (Allaccio con 366)",
+          "declaredDistanceM": 7900.0,
+          "totalM": 7853,
+          "maxLegM": 99.08,
+          "sharedEdges": 530,
+          "osmEdges": 554,
+          "officialEdges": 551,
+          "endpoints": [
+            {
+              "node": 2934050654,
+              "present": true,
+              "roads": [
+                {
+                  "id": 289753531,
+                  "version": 5,
+                  "highway": "pedestrian"
+                }
+              ]
+            },
+            {
+              "node": 8821226952,
+              "present": true,
+              "roads": []
+            }
+          ],
+          "maxOfficialVertexToOSMSegmentM": 5.17,
+          "maxOSMVertexToOfficialSegmentM": 4.77
+        },
+        {
+          "relationVersion": 8,
+          "osmId": 14259893,
+          "caiId": 1711,
+          "sda": 3,
+          "ref": "651",
+          "sourceRegion": 14,
+          "startLabel": "Cervara di Roma",
+          "endLabel": "Fonte del Pozzotello",
+          "declaredDistanceM": 46600.0,
+          "totalM": 46503,
+          "maxLegM": 148.25,
+          "sharedEdges": 2979,
+          "osmEdges": 3061,
+          "officialEdges": 3018,
+          "endpoints": [
+            {
+              "node": 8220270995,
+              "present": true,
+              "roads": [
+                {
+                  "id": 153647489,
+                  "version": 7,
+                  "highway": "tertiary",
+                  "surface": "asphalt"
+                }
+              ]
+            },
+            {
+              "node": 1424086953,
+              "present": true,
+              "roads": []
+            }
+          ],
+          "maxOfficialVertexToOSMSegmentM": 6.01,
+          "maxOSMVertexToOfficialSegmentM": 9.17
+        }
+      ],
+      "elapsedSeconds": 12.9,
+      "exactIds": [
+        2068875,
+        10645471,
+        11211743,
+        11782866,
+        12399726,
+        12410991,
+        12451013,
+        12463633,
+        12692456,
+        12887106,
+        14114194
+      ]
+    }
+  },
+  "uniqueScreened": 482,
+  "exactUnique": 17,
+  "exactWithMappedRoadEither": 10,
+  "exactWithMappedRoadBoth": 1,
+  "exactPriorities": [
+    {
+      "relationVersion": 4,
+      "osmId": 7560640,
+      "caiId": 21098,
+      "sda": 4,
+      "ref": "374A",
+      "sourceRegion": 26,
+      "startLabel": null,
+      "endLabel": null,
+      "declaredDistanceM": 1600.0,
+      "totalM": 1588,
+      "maxLegM": 60.69,
+      "sharedEdges": 86,
+      "osmEdges": 86,
+      "officialEdges": 86,
+      "endpoints": [
+        {
+          "node": 1204777843,
+          "present": true,
+          "roads": [
+            {
+              "id": 521861864,
+              "version": 4,
+              "highway": "unclassified"
+            },
+            {
+              "id": 523230481,
+              "version": 2,
+              "highway": "unclassified"
+            }
+          ]
+        },
+        {
+          "node": 5094257424,
+          "present": true,
+          "roads": [
+            {
+              "id": 521631211,
+              "version": 7,
+              "highway": "secondary",
+              "name": "Strada Regionale 319 Sellanese",
+              "ref": "SR319",
+              "surface": "asphalt"
+            }
+          ]
+        }
+      ],
+      "region": "umbria"
+    },
+    {
+      "relationVersion": 2,
+      "osmId": 19552021,
+      "caiId": 28787,
+      "sda": 3,
+      "ref": "643B",
+      "sourceRegion": 26,
+      "startLabel": null,
+      "endLabel": null,
+      "declaredDistanceM": 1300.0,
+      "totalM": 1269,
+      "maxLegM": 41.48,
+      "sharedEdges": 105,
+      "osmEdges": 105,
+      "officialEdges": 105,
+      "endpoints": [
+        {
+          "node": 1164391066,
+          "present": true,
+          "roads": [
+            {
+              "id": 597870659,
+              "version": 4,
+              "highway": "unclassified",
+              "name": "Via Monte San Pancrazio"
+            }
+          ]
+        },
+        {
+          "node": 2114098614,
+          "present": true,
+          "roads": []
+        }
+      ],
+      "region": "umbria"
+    },
+    {
+      "relationVersion": 27,
+      "osmId": 2068875,
+      "caiId": 5685,
+      "sda": 4,
+      "ref": "305",
+      "sourceRegion": 14,
+      "startLabel": "Roccagiovine",
+      "endLabel": "Monte Gennaro",
+      "declaredDistanceM": 9900.0,
+      "totalM": 9853,
+      "maxLegM": 77.19,
+      "sharedEdges": 676,
+      "osmEdges": 676,
+      "officialEdges": 676,
+      "endpoints": [
+        {
+          "node": 4866638615,
+          "present": true,
+          "roads": []
+        },
+        {
+          "node": 807080158,
+          "present": true,
+          "roads": [
+            {
+              "id": 53535327,
+              "version": 7,
+              "highway": "residential",
+              "name": "Via Core Tondo",
+              "surface": "asphalt"
+            },
+            {
+              "id": 66755033,
+              "version": 8,
+              "highway": "residential",
+              "surface": "sett"
+            }
+          ]
+        }
+      ],
+      "region": "lazio"
+    },
+    {
+      "relationVersion": 9,
+      "osmId": 10645471,
+      "caiId": 16489,
+      "sda": 4,
+      "ref": "401",
+      "sourceRegion": 14,
+      "startLabel": "Località Campoforogna Terminillo",
+      "endLabel": "Rif. A.Sebastiani Terminillo",
+      "declaredDistanceM": 5500.0,
+      "totalM": 5455,
+      "maxLegM": 97.6,
+      "sharedEdges": 355,
+      "osmEdges": 355,
+      "officialEdges": 355,
+      "endpoints": [
+        {
+          "node": 868348553,
+          "present": true,
+          "roads": []
+        },
+        {
+          "node": 861391436,
+          "present": true,
+          "roads": [
+            {
+              "id": 353188872,
+              "version": 8,
+              "highway": "secondary",
+              "name": "Turistica del Terminillo",
+              "ref": "SP10",
+              "surface": "asphalt"
+            }
+          ]
+        }
+      ],
+      "region": "lazio"
+    },
+    {
+      "relationVersion": 12,
+      "osmId": 11211743,
+      "caiId": 14161,
+      "sda": 4,
+      "ref": "420",
+      "sourceRegion": 14,
+      "startLabel": "Poggio Bustone convento Francescano",
+      "endLabel": "Cima D'Arme",
+      "declaredDistanceM": 5400.0,
+      "totalM": 5394,
+      "maxLegM": 72.18,
+      "sharedEdges": 218,
+      "osmEdges": 218,
+      "officialEdges": 218,
+      "endpoints": [
+        {
+          "node": 2528101173,
+          "present": true,
+          "roads": []
+        },
+        {
+          "node": 1625872976,
+          "present": true,
+          "roads": [
+            {
+              "id": 129776341,
+              "version": 8,
+              "highway": "residential",
+              "name": "Via San Giacomo",
+              "surface": "asphalt"
+            },
+            {
+              "id": 545474511,
+              "version": 3,
+              "highway": "residential",
+              "name": "Via San Giacomo",
+              "surface": "asphalt"
+            }
+          ]
+        }
+      ],
+      "region": "lazio"
+    },
+    {
+      "relationVersion": 3,
+      "osmId": 12410991,
+      "caiId": 21703,
+      "sda": 4,
+      "ref": "369B",
+      "sourceRegion": 14,
+      "startLabel": null,
+      "endLabel": null,
+      "declaredDistanceM": 1200.0,
+      "totalM": 1239,
+      "maxLegM": 70.21,
+      "sharedEdges": 79,
+      "osmEdges": 79,
+      "officialEdges": 79,
+      "endpoints": [
+        {
+          "node": 8481021774,
+          "present": true,
+          "roads": []
+        },
+        {
+          "node": 3787886793,
+          "present": true,
+          "roads": [
+            {
+              "id": 912957793,
+              "version": 2,
+              "highway": "unclassified"
+            },
+            {
+              "id": 912957794,
+              "version": 2,
+              "highway": "unclassified"
+            }
+          ]
+        }
+      ],
+      "region": "lazio"
+    },
+    {
+      "relationVersion": 7,
+      "osmId": 12463633,
+      "caiId": 11193,
+      "sda": 4,
+      "ref": "270A",
+      "sourceRegion": 14,
+      "startLabel": "Percorso 270",
+      "endLabel": "Parcheggio Lago di Martignano",
+      "declaredDistanceM": 1000.0,
+      "totalM": 988,
+      "maxLegM": 66.73,
+      "sharedEdges": 48,
+      "osmEdges": 48,
+      "officialEdges": 48,
+      "endpoints": [
+        {
+          "node": 1916142577,
+          "present": true,
+          "roads": [
+            {
+              "id": 34731216,
+              "version": 24,
+              "highway": "unclassified"
+            }
+          ]
+        },
+        {
+          "node": 412445410,
+          "present": true,
+          "roads": []
+        }
+      ],
+      "region": "lazio"
+    },
+    {
+      "relationVersion": 7,
+      "osmId": 12692456,
+      "caiId": 6119,
+      "sda": 4,
+      "ref": "300B",
+      "sourceRegion": 14,
+      "startLabel": "Fonte del Campo",
+      "endLabel": "Macera della Morte (innesto301)",
+      "declaredDistanceM": 12300.0,
+      "totalM": 12324,
+      "maxLegM": 162.31,
+      "sharedEdges": 455,
+      "osmEdges": 455,
+      "officialEdges": 455,
+      "endpoints": [
+        {
+          "node": 5017526134,
+          "present": true,
+          "roads": []
+        },
+        {
+          "node": 11125432223,
+          "present": true,
+          "roads": [
+            {
+              "id": 513236339,
+              "version": 4,
+              "highway": "unclassified",
+              "surface": "asphalt"
+            },
+            {
+              "id": 1226970765,
+              "version": 2,
+              "highway": "unclassified",
+              "surface": "asphalt"
+            }
+          ]
+        }
+      ],
+      "region": "lazio"
+    },
+    {
+      "relationVersion": 5,
+      "osmId": 12887106,
+      "caiId": 20655,
+      "sda": 4,
+      "ref": "210A",
+      "sourceRegion": 14,
+      "startLabel": "Magliano Romano",
+      "endLabel": "Fontanile Citerna",
+      "declaredDistanceM": 2900.0,
+      "totalM": 2873,
+      "maxLegM": 46.05,
+      "sharedEdges": 194,
+      "osmEdges": 194,
+      "officialEdges": 194,
+      "endpoints": [
+        {
+          "node": 1014804980,
+          "present": true,
+          "roads": []
+        },
+        {
+          "node": 4713818330,
+          "present": true,
+          "roads": [
+            {
+              "id": 478123615,
+              "version": 2,
+              "highway": "unclassified"
+            }
+          ]
+        }
+      ],
+      "region": "lazio"
+    },
+    {
+      "relationVersion": 8,
+      "osmId": 14114194,
+      "caiId": 10407,
+      "sda": 3,
+      "ref": "466",
+      "sourceRegion": 14,
+      "startLabel": null,
+      "endLabel": null,
+      "declaredDistanceM": 9800.0,
+      "totalM": 9532,
+      "maxLegM": 121.86,
+      "sharedEdges": 395,
+      "osmEdges": 395,
+      "officialEdges": 395,
+      "endpoints": [
+        {
+          "node": 2356321893,
+          "present": true,
+          "roads": [
+            {
+              "id": 438955472,
+              "version": 1,
+              "highway": "unclassified",
+              "name": "Via Forti"
+            },
+            {
+              "id": 438955487,
+              "version": 1,
+              "highway": "unclassified",
+              "name": "Via Forte Midiella"
+            }
+          ]
+        },
+        {
+          "node": 9721549116,
+          "present": true,
+          "roads": []
+        }
+      ],
+      "region": "lazio"
+    }
+  ],
+  "targeted": {
+    "726": {
+      "relationVersion": 5,
+      "osmId": 12618892,
+      "caiId": 14099,
+      "sda": 4,
+      "ref": "726",
+      "sourceRegion": 13,
+      "startLabel": "SP 43 - Lacina",
+      "endLabel": "Ferdinandea (Stilo)",
+      "declaredDistanceM": 14100.0,
+      "totalM": 14127,
+      "maxLegM": 83.43,
+      "sharedEdges": 854,
+      "osmEdges": 854,
+      "officialEdges": 854,
+      "endpoints": [
+        {
+          "node": 1996207416,
+          "present": true,
+          "roads": [
+            {
+              "id": 1313299225,
+              "version": 4,
+              "highway": "secondary",
+              "ref": "SP43",
+              "surface": "asphalt"
+            }
+          ]
+        },
+        {
+          "node": 2312841496,
+          "present": true,
+          "roads": [
+            {
+              "id": 484283218,
+              "version": 2,
+              "highway": "secondary",
+              "ref": "SS110dir",
+              "surface": "asphalt"
+            },
+            {
+              "id": 665888517,
+              "version": 5,
+              "highway": "secondary",
+              "ref": "SS110dir",
+              "surface": "asphalt"
+            },
+            {
+              "id": 1201885778,
+              "version": 2,
+              "highway": "unclassified",
+              "foot": "yes",
+              "surface": "paved"
+            }
+          ]
+        }
+      ],
+      "geometrySha256": "47c45f351071ad6a5beab21900a9b67b15fba98ce98f3ec9258f7203a6112ffd",
+      "vertices": 855,
+      "sourceFirst": [
+        16.3988049,
+        38.5720092
+      ],
+      "sourceLast": [
+        16.3794803,
+        38.5079635
+      ],
+      "publish": false,
+      "dedup": {
+        "publicTileSha256": {
+          "it_38_16_900.json": "5a6a2943653b4f177536378a6d4f8b7796b2fff1b853172b7c0acb5accd69966"
+        },
+        "loadedPublicRoutes": 30,
+        "nearby": 6,
+        "physicalOverlap": [
+          {
+            "slug": "osm-hiking-7128760",
+            "name": "SI - Mongiana - Serra San Bruno",
+            "candidateWithin35m": 0.789,
+            "otherWithin35m": 0.405
+          },
+          {
+            "slug": "osm-hiking-12618924",
+            "name": "Da Ferdinandea a Cascate del Marmarico · 727",
+            "candidateWithin35m": 0.033,
+            "otherWithin35m": 0.099
+          }
+        ],
+        "trekkingUrls": 29,
+        "trekkingKeywords": [],
+        "trekkingScope": "index URLs only, not geometric stage audit",
+        "publish": false
+      },
+      "caiRegistry": "https://organizzazione.cai.it/gr-calabria/wp-content/uploads/sites/34/2024/12/CATASTO-Sentieri-Settore-7.pdf#page=1",
+      "parco": "https://parcodelleserre.it/sentieri-naturalistici/lacina-ferdinandea/",
+      "decision": "staged as known distinct CAI numbered trail; overlap with SI route is asymmetric and does not create an alternate SI stage; no claim of current opening"
+    },
+    "104": {
+      "relationVersion": 12,
+      "osmId": 17027968,
+      "caiId": 1260,
+      "sda": 3,
+      "ref": "104",
+      "sourceRegion": 7,
+      "startLabel": "Sarcerei",
+      "endLabel": "Lanusei",
+      "declaredDistanceM": 11000.0,
+      "totalM": 11012,
+      "maxLegM": 86.57,
+      "sharedEdges": 535,
+      "osmEdges": 535,
+      "officialEdges": 535,
+      "endpoints": [
+        {
+          "node": 266952175,
+          "present": true,
+          "roads": [
+            {
+              "id": 1097995221,
+              "version": 3,
+              "highway": "primary",
+              "name": "Strada Statale 198 di Seui e Lanusei",
+              "ref": "SS198",
+              "access": "yes",
+              "foot": "yes",
+              "surface": "asphalt"
+            }
+          ]
+        },
+        {
+          "node": 1787910640,
+          "present": true,
+          "roads": [
+            {
+              "id": 62982012,
+              "version": 13,
+              "highway": "secondary",
+              "name": "Viale Unità d'Italia",
+              "ref": "SS390",
+              "access": "yes",
+              "foot": "yes",
+              "surface": "asphalt"
+            },
+            {
+              "id": 1239839438,
+              "version": 6,
+              "highway": "secondary",
+              "name": "Viale Unità d'Italia",
+              "ref": "SS390",
+              "access": "yes",
+              "foot": "yes",
+              "surface": "asphalt"
+            }
+          ]
+        }
+      ],
+      "geometrySha256": "919438d982a8722ffdca13db6615003ba98cccb650d25ee0459e7624f17f2da7",
+      "vertices": 536,
+      "sourceFirst": [
+        9.5139887,
+        39.871959
+      ],
+      "sourceLast": [
+        9.5452936,
+        39.8762834
+      ],
+      "publish": false,
+      "FoReSTAS": {
+        "page": "https://www.sardegnasentieri.it/sentiero/sarcerei-lanusei-c-104",
+        "gpx": "https://www.sardegnasentieri.it/sites/default/files/2023-09/C-104.gpx",
+        "hash": "68f41ab2caba48c1d9ff2c13552c4e701a95a7f813987ef8ea460a4732af72be",
+        "vertices": 543,
+        "measuredLengthM": 11251,
+        "gpxToCai": {
+          "p95M": 11.5,
+          "maxM": 252.19,
+          "verticesWithin20M": 0.963
+        },
+        "caiToGpx": {
+          "p95M": 5.5,
+          "maxM": 21.94,
+          "verticesWithin20M": 0.998
+        },
+        "endpointsM": [
+          15.3,
+          252.19
+        ],
+        "sourceReversed": false,
+        "downloadForComparisonNotRepublished": true
+      },
+      "dedup": {
+        "publicTileSha256": {
+          "it_39_9_875.json": "6bbc4bbf4505583746c8421ba1a12f55e98f294be993f60be5a85de349561db1",
+          "it_39_9_900.json": "01df94bba1b8ce5fa8b8e10d0b24d2fb01cad8d4cf234c4e7ad9d936d361805f"
+        },
+        "loadedPublicRoutes": 35,
+        "nearby": 0,
+        "physicalOverlap": [],
+        "trekkingUrls": 29,
+        "trekkingKeywords": [],
+        "trekkingScope": "index URLs only, not geometric stage audit",
+        "publish": false
+      },
+      "decision": "hold: FoReSTAS finish at Lanusei railway station differs by 252.19 m; do not extend OSM2CAI line artificially or copy FoReSTAS line/transfer availability."
+    }
+  },
+  "inputs": {
+    "skip": [
+      10478710,
+      10479583,
+      10479782,
+      10479817,
+      10482841,
+      10483030,
+      10624396,
+      10645738,
+      10646060,
+      10646063,
+      10646091,
+      10646634,
+      10647044,
+      10647149,
+      10647439,
+      10647757,
+      10704524,
+      10745191,
+      10799725,
+      10799729,
+      10800368,
+      11053105,
+      11098360,
+      11098448,
+      11109162,
+      11117672,
+      11121509,
+      11142733,
+      11142734,
+      11142735,
+      11156460,
+      11156607,
+      11156608,
+      11156609,
+      11178258,
+      11178428,
+      11209407,
+      11209408,
+      11209525,
+      11209580,
+      11211416,
+      11242133,
+      11296030,
+      11594825,
+      11731932,
+      11733214,
+      11734545,
+      11826978,
+      11924888,
+      12074796,
+      12101874,
+      12101877,
+      12116076,
+      12116316,
+      12116786,
+      12117780,
+      12128848,
+      12207735,
+      12211916,
+      12218626,
+      12296368,
+      12311531,
+      12326751,
+      12368412,
+      12374347,
+      12404393,
+      12461019,
+      12463330,
+      12463400,
+      12481840,
+      12512212,
+      12541037,
+      12567865,
+      12596304,
+      12618824,
+      12645985,
+      12660953,
+      12681679,
+      12685368,
+      12696220,
+      12721896,
+      12728298,
+      12732326,
+      12755117,
+      12757220,
+      12842657,
+      12872498,
+      12894332,
+      12894333,
+      12894356,
+      12894357,
+      12894625,
+      12943971,
+      13024262,
+      13125999,
+      13126072,
+      13314187,
+      13389836,
+      13390051,
+      13390054,
+      13439556,
+      13439583,
+      13442741,
+      13447309,
+      13454608,
+      13482682,
+      13571068,
+      13623431,
+      13662987,
+      13666608,
+      13666610,
+      13671013,
+      13674211,
+      13674216,
+      13674217,
+      13680548,
+      13680776,
+      13695053,
+      13695152,
+      13697321,
+      13697676,
+      13699077,
+      13699078,
+      13703169,
+      13781477,
+      13804658,
+      13847508,
+      13887303,
+      14159435,
+      14161276,
+      14187761,
+      14187770,
+      14191480,
+      14191492,
+      14211271,
+      14217047,
+      14308347,
+      14326317,
+      14326383,
+      14330286,
+      14390124,
+      14535819,
+      14568991,
+      14570927,
+      14748074,
+      14751643,
+      14753221,
+      14877223,
+      14894320,
+      14894351,
+      14942372,
+      14965091,
+      14974798,
+      14974799,
+      15009924,
+      15038083,
+      15081979,
+      15091926,
+      15322742,
+      15345354,
+      15414036,
+      15885822,
+      15887263,
+      15898419,
+      15901875,
+      15903302,
+      15949475,
+      15956028,
+      15958535,
+      15965824,
+      15968700,
+      16119066,
+      16136258,
+      16136312,
+      16302434,
+      16344875,
+      16509539,
+      16618632,
+      16641584,
+      16809646,
+      17133490,
+      17169516,
+      17265289,
+      17349923,
+      17360268,
+      17361408,
+      17367022,
+      17445928,
+      17445951,
+      17448406,
+      17448422,
+      17597716,
+      17633881,
+      17667206,
+      17671665,
+      17687583,
+      17693534,
+      17716421,
+      17764951,
+      17970075,
+      18165953,
+      18226206,
+      18339479,
+      18349591,
+      18352756,
+      18593549,
+      18844614,
+      18845272,
+      18850792,
+      18851111,
+      18857071,
+      18871152,
+      18879074,
+      18879200,
+      18880355,
+      18880405,
+      18887016,
+      19007119,
+      19118843,
+      19133262,
+      19264760,
+      19268072,
+      19289902,
+      19289989,
+      19291285,
+      19333101,
+      19337712,
+      19372100,
+      19400454,
+      19437560,
+      19437648,
+      19438034,
+      19449709,
+      19548746,
+      19548772,
+      19552002,
+      19553661,
+      19626473,
+      19879352,
+      19979182,
+      19979209,
+      20048810,
+      20051994,
+      20190185,
+      20190256,
+      20246083,
+      20401546,
+      20630961,
+      21147152,
+      21391439,
+      21811719,
+      21907796,
+      21910963,
+      2346057,
+      2767815,
+      4864783,
+      6116542,
+      6116544,
+      6433448,
+      7300266,
+      7311888,
+      7317304,
+      7333616,
+      7363757,
+      7497053,
+      7545357,
+      7587722,
+      7587737,
+      7591603,
+      7778933,
+      7779405,
+      7792975,
+      7794328,
+      7839956,
+      7844029,
+      7844069,
+      7844265,
+      7844315,
+      7844359,
+      7844572,
+      7847941,
+      7847979,
+      7849005,
+      7849113,
+      7849134,
+      7849210,
+      7849344,
+      7849365,
+      7849440,
+      7849458,
+      7849473,
+      7849525,
+      7877986,
+      8126182,
+      8133143,
+      8360141,
+      8374060,
+      8374061,
+      8376958,
+      8376963,
+      8382307,
+      8385362,
+      8551367,
+      8815990,
+      8900792,
+      9056259,
+      9795100,
+      9800361,
+      9800383,
+      9800390,
+      9800452,
+      9800474,
+      9800603,
+      9800642,
+      9801792,
+      9802093,
+      9804249,
+      9804465,
+      9804633,
+      9811379,
+      9812312,
+      9818803,
+      9820019,
+      9820026,
+      9823069,
+      9823200,
+      9832263,
+      9837461,
+      9856926,
+      9857015,
+      9857079,
+      9857736,
+      9864446,
+      9865091,
+      10484563,
+      10491261,
+      10778835,
+      11628667,
+      11730696,
+      11734554,
+      11734565,
+      11977749,
+      11987272,
+      11987353,
+      12549005,
+      12989736,
+      13465993,
+      13959205,
+      16154934,
+      16165429,
+      16178356,
+      16183966,
+      18213689,
+      18630428,
+      18642708,
+      18669353,
+      19258926,
+      19264841,
+      20374740,
+      22070356,
+      9198799,
+      9246647,
+      9249757,
+      9249780,
+      9249786,
+      9281524,
+      9281577,
+      9281674,
+      9281744,
+      9282073,
+      9573302,
+      9574422,
+      9574438,
+      9586941,
+      9678457,
+      9684463,
+      9797372,
+      9814400,
+      9814506,
+      9814507,
+      9814541,
+      9814555,
+      9814559,
+      9814565,
+      9814582,
+      9814596,
+      9814604,
+      9814613,
+      9814695,
+      9814735,
+      9814743,
+      9814750,
+      9814770,
+      9814777,
+      9814789,
+      9823082,
+      9823089,
+      9823094,
+      9823097,
+      9836842,
+      9857528,
+      14745265,
+      2461274,
+      7857367,
+      11783934,
+      12226505,
+      12883927,
+      14864625,
+      14864778,
+      15350910,
+      7794320,
+      7841573,
+      8374052,
+      9800357,
+      9804158,
+      9804202,
+      9804328,
+      9804369,
+      9804426,
+      9804436,
+      9804455,
+      9818830,
+      9822966,
+      9842818,
+      9856995,
+      9864643,
+      10478815,
+      10479654,
+      10482924,
+      10799738,
+      11162023,
+      11178264,
+      11826979,
+      11987192,
+      12226255,
+      12437841,
+      13314253,
+      13390056,
+      13674215,
+      13680280,
+      13699080,
+      13779693,
+      13917117,
+      14158272,
+      14482371,
+      14895138,
+      15739007,
+      16055819,
+      17921485,
+      18007049,
+      18737046,
+      19289712,
+      19289742,
+      19338246,
+      21002756,
+      8066092,
+      9856832,
+      9856980,
+      9856990,
+      9857790,
+      9857793,
+      9864674,
+      9865082,
+      9870034,
+      9870060,
+      10479824,
+      10482821,
+      17813366,
+      10057704,
+      12675318,
+      12680078,
+      12675345,
+      12591237,
+      12680150,
+      12697414,
+      12697347,
+      12697460,
+      12613540,
+      12697441,
+      14099643,
+      12117393,
+      12237921,
+      11783850,
+      15968882,
+      15968752,
+      19995944,
+      17913385,
+      11373828,
+      13123919,
+      15526844,
+      15527011,
+      14737023,
+      15053823,
+      9818791,
+      17858267,
+      8329851,
+      17853139,
+      15831191,
+      13166456,
+      15831184,
+      15831135,
+      17955175,
+      15831189,
+      17853099,
+      13487585,
+      3578768,
+      10411985,
+      15981646,
+      7857290,
+      15006527,
+      11142730,
+      12373157,
+      12721594,
+      13128804,
+      14161406,
+      18880090,
+      8368334
+    ],
+    "prior": []
+  },
+  "newStaged": {
+    "count": 5,
+    "name": "726 · Dalla Lacina alla Ferdinandea",
+    "packSHA256": "140e8640aeed610525d25121f5339c7e3bb8146fc0887a9947b3c9679e9f91d6",
+    "conditionalMax": 339,
+    "conditionalRemaining": 61
+  }
+}

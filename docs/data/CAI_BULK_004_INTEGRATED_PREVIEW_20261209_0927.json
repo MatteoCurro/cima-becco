@@ -1,0 +1,25 @@
+{
+  "sourceHead": "16babfe011afc3d17325be3cc4d8f59244b301aa",
+  "sourceLiveManifestSha256": "aed24cddaaae5b08ee42e8808729a6d25f58c3d692cb75f3933a9af1162cd7b3",
+  "sourceLiveCount": 20370,
+  "privatePreviewCount": 20732,
+  "netNew": 362,
+  "threshold": 400,
+  "missing": 38,
+  "verifiedShardFiles": 101,
+  "verifiedAllNewExactGeometryTitlesLoopDifficultyElevationSitemap": true,
+  "excluded266C": true,
+  "productionChanged": false,
+  "extra": [
+    {
+      "id": "osm-hiking-140259",
+      "points": 327,
+      "distanceM": 2817
+    },
+    {
+      "id": "osm-hiking-141481",
+      "points": 870,
+      "distanceM": 10322
+    }
+  ]
+}

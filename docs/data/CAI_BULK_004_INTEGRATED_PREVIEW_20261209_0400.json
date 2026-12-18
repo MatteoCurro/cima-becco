@@ -1,0 +1,16 @@
+{
+  "publish": false,
+  "baseCommit": "16babfe011afc3d17325be3cc4d8f59244b301aa",
+  "liveCatalogTotal": 20370,
+  "liveManifestSHA256": "aed24cddaaae5b08ee42e8808729a6d25f58c3d692cb75f3933a9af1162cd7b3",
+  "previewCatalogTotal": 20719,
+  "liveIdsRetained": 20370,
+  "candidateIdsAlreadyLiveNotCounted": 76,
+  "netNewTitlesGeometriesSitemapVerified": 349,
+  "reserveCanonicals": 25,
+  "minNetNewBeforeRelease": 400,
+  "remaining": 51,
+  "buildSeconds": 27.927,
+  "activeManifestRestored": true,
+  "limits": "Private build only. This check preserves all public IDs; current titles and geometry checked here for new entries only. No live deploy or opening assertion."
+}
