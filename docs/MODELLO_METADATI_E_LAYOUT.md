@@ -1,7 +1,7 @@
 # Cima Becco — Dizionario dei metadati, dei contenuti e dei layout
 
 **Versione:** 1.0 · **Data:** 27 novembre 2026 · **Stato:** specifica funzionale canonica per la progettazione futura, non inventario di dati già pubblicati.  
-**Ambito:** montagne, outdoor a piedi, arrampicata e territorio alpino; Italia e aree confinanti.  
+**Ambito:** montagne, outdoor a piedi, arrampicata, sci alpinismo e territorio alpino; Italia e aree confinanti.  
 **Documenti collegati:** [Architettura UI](ARCHITECTURE.md), [fonti escursionistiche](FONTI_ESCURSIONISTICHE.md), [Bibbia Community, Profili e Social](COMMUNITY_PROFILI_E_SOCIAL.md), tassonomia sperimentale della PR #7 e audit delle fonti della PR #8.
 
 > **Regola di progetto:** Cima Becco è un **atlante di conoscenza della montagna**, non un catalogo di tracce. Prima di disegnare una sezione UI bisogna definirne dati, relazioni, fonte, disponibilità e aggiornamento. Un solo motore di ricerca/mappa e un solo sistema visivo; le sezioni delle schede sono modulari.
@@ -24,7 +24,7 @@ I nomi tecnici proposti sono *chiavi canoniche*, non una migrazione già impleme
 | aliases[] / localNames[] | Varianti italiane, tedesche, ladine, denominazioni storiche con lingua e fonte | P1 | H, ricerca |
 | slug / slugAliases[] | URL parlante unico, storico alias e redirect/compatibilità legacy | P0 | SEO |
 | shortSummary | Sommario documentato non generico, distinto da contenuti generati automaticamente | P1 | H |
-| description / history | Testi editoriali con fatti e fonti verificabili; eventuale versione multilingue | P1/P2 | B |
+| description / history | Testi editoriali in italiano; lingua originale e fonte archiviate per campo durante import/bonifica | P1/P2 | B |
 | textSources[] | Riferimenti verificati a testi riutilizzati con autore collettivo/individuale, URL originale, licenza, lingua, data, QID/ID sorgente e distinzione estratto vs testo editoriale originale; vietata attribuzione per sola omonimia | P1 | B, C |
 | geo.point / geo.area | Latitudine, longitudine, eventuale poligono, precisione e metodo | P0 per POI | M |
 | elevationM / elevationMethod | Quota, fonte, datum/precisione quando nota; DEM = stima | P1 | K |
@@ -598,7 +598,7 @@ senza creare layout divergenti e rimanda al repertorio centralizzato
 nuovi campi orientamento/accesso richiedono provenienza verificata e
 **nessun** backfill inventato dei manifest precedenti.
 
-## 17. Via multipitch e via alpinistica
+## 17. Via multipitch sportiva e trad di falesia
 
 Include tutti i campi della via monotiro più:
 
@@ -615,6 +615,55 @@ Include tutti i campi della via monotiro più:
 | topo e immagini parete **con licenza specifica** | P2 | V |
 
 **Layout**: hero della parete, KPI tecnici, **tabella interattiva L1…Ln**, materiale complessivo, storia, accesso/discesa, mappa e fonti. La UI distingue grado max, grado obbligatorio e gradi dei singoli tiri.
+
+### 17.1 Via alpinistica — entità autonoma `alpine_route`
+
+Non è una via di falesia: nessun parent falesia obbligatorio. Anche una via
+multipitch può essere alpinistica; contesto, attività documentata e fonte
+determinano la classificazione, non il numero di tiri. Casi misti in revisione.
+Identità e permalink indipendenti, `/vie-alpinistiche/`.
+
+| Metadati | Priorità | UI |
+|---|---|---|
+| ID, titolo, attività, fonte e attribuzione | P0 | H, C |
+| Avvicinamento, salita, rientro, materiale, storia | P1 | B |
+| Quota, dislivello, sviluppo, difficoltà originale, orientamento, impegno | P1 se documentati | K |
+| Tiri, attacco, topo, traccia originale | P1/P2 se documentati | T, M, V |
+| Cima di destinazione verificata, evento prima ascensione e partecipanti | P1 | M, B |
+
+Relazioni canoniche: `destination_summit` (via → cima effettivamente
+raggiunta, non mera prossimità); `ascension_via` (evento → via),
+`ascension_of` (evento → cima), `participant_in` (persona → evento).
+Non inferire partecipanti dagli autori del documento. Paesi vicini derivati
+geograficamente, non archi persistenti. Una via priva di traccia resta dossier,
+mai itinerario navigabile. Riutilizzare DetailLayout e componenti tecnici.
+
+### 17.2 Sci alpinismo — entità autonoma `ski_tour`
+
+Distinta da escursionismo estivo, ciaspole, ferrata e via alpinistica.
+Attività sorgente skitouring; combinazioni tecniche ambigue in revisione,
+senza duplicare il documento. Permalink `/sci-alpinismo/`.
+
+| Metadati | Priorità | UI |
+|---|---|---|
+| ID, titolo, attività, fonte, attribuzione | P0 | H, C |
+| Avvicinamento, salita, discesa, materiale | P1 | B |
+| Dislivello positivo/negativo, lunghezza, quote, tempi | P1 se documentati | K |
+| Difficoltà sciistica, esposizione, scala originale, orientamento | P1 se documentati | K, F |
+| Traccia originale e distinzione salita/discesa quando disponibile | P0 per navigabilità | M |
+| Cima effettiva di destinazione e rifugi documentati | P1 | B, M |
+
+Nessuna geometria inventata; senza traccia valida solo dossier privato.
+Condizioni nivologiche separate e datate, mai inferite dal testo statico.
+Riutilizzare DetailLayout, altimetria e mappa. Paesi vicini dinamici.
+
+Per entrambe le famiglie e tutti gli import futuri: italiano come unica
+lingua editoriale finale, preferenza per testo italiano per campo,
+registro lingua originale/indice locale/stato traduzione; eliminare copie
+di lavoro estere dopo bonifica conservando fonte privata, licenza e hash.
+UUID batch, giornale delle operazioni, identità canoniche stabili e
+annullamento selettivo; patrimonio precedente punto zero. Prima
+pubblicazione subordinata a riconciliazione, qualità, licenza e adapter.
 
 ## 18. Singolo tiro e singola sosta
 

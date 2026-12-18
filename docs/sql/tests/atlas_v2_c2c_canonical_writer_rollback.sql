@@ -1,0 +1,30 @@
+begin;
+do $$
+declare p record;b uuid;pr uuid;r jsonb;doc jsonb;item uuid;v_entity uuid;cnt bigint;v_summit uuid;point_item uuid;
+begin
+ select count(*) into cnt from public.cima_atlas_entities;
+ select * into p from cima_atlas_v2_private.source_documents where provider='camptocamp' order by external_id limit 1;
+ b:=cima_atlas_v2_private.begin_c2c_import_batch('canonical-writer-test',repeat('3',64),'transaction:test');
+ doc:=jsonb_build_object('sha256',p.content_sha256,'external_id','999999999997','document_kind','route','scope','italy_geometry','family','ski_tour','rights',p.rights,'version','test','retrieved_at',p.retrieved_at,'italian_title','TEST italiano','facts',jsonb_build_object('activities',jsonb_build_array('skitouring')),'geometry',jsonb_build_object('gate','line_candidate','points',100),'languages',jsonb_build_object('title',jsonb_build_object('source_locale_index',0,'original_language','it','status','italian_available')));
+ r:=cima_atlas_v2_private.ingest_c2c_source(b,doc);item:=(r->>'item_id')::uuid;
+ doc:=doc||jsonb_build_object('external_id','999999999996','document_kind','waypoint','family','summit','latitude',46.1,'longitude',11.1,'geometry','{}'::jsonb);
+ r:=cima_atlas_v2_private.ingest_c2c_source(b,doc);point_item:=(r->>'item_id')::uuid;
+ perform cima_atlas_v2_private.seal_c2c_import_batch(b,2);
+ pr:=cima_atlas_v2_private.begin_c2c_import_batch('canonical-promotion-test',repeat('4',64),'transaction:test');
+ r:=cima_atlas_v2_private.promote_c2c_candidate(pr,item,'ski_tour',null,'{"status":"verified_no_equivalence","catalog_checked":true}');
+ if r->>'decision'<>'create_draft' then raise exception 'ski draft failed: %',r;end if;
+ v_entity:=(r->>'canonical_entity_id')::uuid;
+ if not exists(select 1 from public.cima_atlas_entities where entity_id=v_entity and kind='ski_tour' and publication_state='draft') then raise exception 'draft missing';end if;
+ if not exists(select 1 from cima_atlas_v2_private.entity_assets where entity_id=v_entity and role='track') then raise exception 'track missing';end if;
+ if r is distinct from cima_atlas_v2_private.promote_c2c_candidate(pr,item,'ski_tour',null,'{"status":"verified_no_equivalence","catalog_checked":true}') then raise exception 'promotion retry failed';end if;
+ select entity_id into v_summit from public.cima_atlas_entities where kind='summit' and publication_state='published' limit 1;
+ r:=cima_atlas_v2_private.promote_c2c_candidate(pr,point_item,'summit',v_summit,jsonb_build_object('status','verified_equivalence','canonical_entity_id',v_summit,'method','transaction fixture'));
+ if r->>'decision'<>'link_existing' then raise exception 'reconciliation failed';end if;
+ perform cima_atlas_v2_private.seal_c2c_import_batch(pr,2);
+ if jsonb_array_length(cima_atlas_v2_private.undo_import_batch(pr,false)->'conflicts')<>0 then raise exception 'undo preview failed';end if;
+ perform cima_atlas_v2_private.undo_import_batch(pr,true);
+ if (select count(*) from public.cima_atlas_entities)<>cnt then raise exception 'baseline count changed';end if;
+ if exists(select 1 from public.cima_atlas_entities where entity_id=v_entity) then raise exception 'draft undo failed';end if;
+end $$;
+set constraints all immediate;
+rollback;

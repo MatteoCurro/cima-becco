@@ -1,0 +1,113 @@
+name: Camptocamp private transfer (bounded batch)
+on:
+  push:
+    branches: [feat/atlas-v2-c2c-import-batches-20261210]
+    paths:
+      - 'scripts/import_c2c_canonical_batches.py'
+      - 'supabase/functions/atlas-v2-c2c-import/index.ts'
+      - '.github/workflows/atlas-v2-c2c-private-transfer.yml'
+      - 'data/snapshots/c2c-private-transfer-v1.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: atlas-v2-c2c-private-transfer
+  cancel-in-progress: false
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      send: ${{ steps.config.outputs.send }}
+      start: ${{ steps.config.outputs.start }}
+      size: ${{ steps.config.outputs.size }}
+      family: ${{ steps.config.outputs.family }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install 'pyproj==3.7.2'
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.2.12
+      - run: deno check --node-modules-dir=none supabase/functions/atlas-v2-c2c-import/index.ts
+      - run: python scripts/import_c2c_canonical_batches.py --self-test
+      - id: config
+        run: |
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          p=Path('data/snapshots/c2c-private-transfer-v1.json')
+          d=json.loads(p.read_text()) if p.exists() else {'start':0,'size':500,'send':False,'publicationAllowed':False}
+          assert d['publicationAllowed'] is False
+          assert type(d['start']) is int and d['start']>=0
+          assert type(d['size']) is int and 1<=d['size']<=6000
+          assert type(d['send']) is bool
+          family=d.get('family') or ''
+          assert family in ('','ski_tour','alpine_route','itinerary','ferrata','summit','pass','lake','refuge','bivouac','climbing_crag','climbing_route_review','gym','alpine_or_sport_review','ski_alpine_mixed_review','mixed_route_review','route_review','waypoint_review')
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:
+              f.write(f"start={d['start']}\nsize={d['size']}\nsend={str(d['send']).lower()}\nfamily={family}\n")
+          PY
+      - uses: actions/download-artifact@v4
+        with:
+          name: cimabecco-c2c-raw-archive-g0
+          run-id: 48242891291
+          github-token: ${{ github.token }}
+          path: build/c2c-final-source
+      - name: Validate actual bounded manifest without any writes
+        env:
+          START: ${{ steps.config.outputs.start }}
+          SIZE: ${{ steps.config.outputs.size }}
+          FAMILY: ${{ steps.config.outputs.family }}
+        run: |
+          args=()
+          if [ -n "$FAMILY" ]; then args+=(--family "$FAMILY"); fi
+          python scripts/import_c2c_canonical_batches.py --db build/c2c-final-source/archive.sqlite --start "$START" --size "$SIZE" "${args[@]}" --out build/c2c-transfer/report.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: c2c-transfer-dry-run
+          path: build/c2c-transfer/report.json
+          retention-days: 30
+  transfer:
+    if: needs.prepare.outputs.send == 'true'
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    permissions:
+      contents: read
+      actions: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install 'pyproj==3.7.2'
+      - uses: actions/download-artifact@v4
+        with:
+          name: cimabecco-c2c-raw-archive-g0
+          run-id: 48242891291
+          github-token: ${{ github.token }}
+          path: build/c2c-final-source
+      - name: Transfer the selected manifest to private storage and DB
+        env:
+          START: ${{ needs.prepare.outputs.start }}
+          SIZE: ${{ needs.prepare.outputs.size }}
+          FAMILY: ${{ needs.prepare.outputs.family }}
+        run: |
+          args=()
+          if [ -n "$FAMILY" ]; then args+=(--family "$FAMILY"); fi
+          python -u scripts/import_c2c_canonical_batches.py --db build/c2c-final-source/archive.sqlite --start "$START" --size "$SIZE" "${args[@]}" --out build/c2c-transfer/report.json --send
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c2c-private-transfer-report
+          path: build/c2c-transfer/report.json
+          retention-days: 30
+          if-no-files-found: warn
