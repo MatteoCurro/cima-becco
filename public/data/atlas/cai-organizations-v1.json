@@ -1,6 +1,6 @@
 {
   "schemaVersion": "cai-organizations-g1-g2-v1",
-  "generatedAt": "2026-12-17T13:33:44+00:00",
+  "generatedAt": "2026-12-18T13:05:40+00:00",
   "releaseChannel": "CAI_ORGANIZATIONS_G1_G2",
   "isPublished": true,
   "releaseAudit": {
@@ -16,8 +16,8 @@
     "unverifiedFacilityRelationsExcluded": true,
     "nationalDirectoryIsNotFullyPublished": true,
     "sourceVerifiedFeedsIncluded": 27,
-    "newOfficialFeedArticlesAdded": 2,
-    "officialFeedArticlesEverAdded": 41,
+    "newOfficialFeedArticlesAdded": 3,
+    "officialFeedArticlesEverAdded": 44,
     "feedItemsRemainAnnouncementsNotCalendarEvents": true
   },
   "entities": [
@@ -14631,6 +14631,23 @@
       ],
       "boardItems": [
         {
+          "id": "board:org:cai:sezione:9220028:90c89db8233b72622a224a11",
+          "organizerOrganizationId": "org:cai:sezione:9220028",
+          "category": "news",
+          "title": "Il Direttivo della Sezione, invita i soci allo scambio degli auguri natalizi, martedì 22 Dicembre ore 20,30 presso il Circolo Noi – La sede chiude da venerdì 18 Dicembre e riapre m",
+          "sourceUrl": "https://organizzazione.cai.it/sez-montecchio-maggiore/2026/12/il-direttivo-della-sezione-invita-i-soci-allo-scambio-degli-auguri-natalizi-martedi-ore-2030-presso-il-circolo-noi-la-sede-chiude-da-venerdi-18-dicembre-e-riapre-martedi-1/",
+          "publishedAt": "2026-12-17T17:05:40+00:00",
+          "publishedOn": null,
+          "datePrecision": "datetime",
+          "startsAt": null,
+          "endsAt": null,
+          "checkedAt": "2026-12-18T13:03:18+00:00",
+          "status": "source_reported_unverified_current",
+          "shortSummary": null,
+          "heroMedia": null,
+          "sourceMethod": "official_feed_metadata"
+        },
+        {
           "id": "board:org:cai:sezione:9220028:662c1946e03208eea1269d23",
           "organizerOrganizationId": "org:cai:sezione:9220028",
           "category": "news",
@@ -20472,6 +20489,40 @@
         }
       ],
       "boardItems": [
+        {
+          "id": "board:org:cai:sezione:9226001:b4704187389ccafe2091654f",
+          "organizerOrganizationId": "org:cai:sezione:9226001",
+          "category": "course_announcement",
+          "title": "Corso Base di Alpinismo (A1) 2027",
+          "sourceUrl": "https://caifirenze.it/corsi/corso-alpinismo-a1-2027",
+          "publishedAt": "2026-12-18T08:04:09+00:00",
+          "publishedOn": null,
+          "datePrecision": "datetime",
+          "startsAt": null,
+          "endsAt": null,
+          "checkedAt": "2026-12-18T13:02:34+00:00",
+          "status": "source_reported_unverified_current",
+          "shortSummary": null,
+          "heroMedia": null,
+          "sourceMethod": "official_feed_metadata"
+        },
+        {
+          "id": "board:org:cai:sezione:9226001:ceb5fc724c002dacdd5375a3",
+          "organizerOrganizationId": "org:cai:sezione:9226001",
+          "category": "news",
+          "title": "Chiusura Segreteria 24 e 31 dicembre 2026",
+          "sourceUrl": "https://caifirenze.it/notizie/chiusura-segreteria-24-e-31-dicembre-2026",
+          "publishedAt": "2026-12-17T20:34:14+00:00",
+          "publishedOn": null,
+          "datePrecision": "datetime",
+          "startsAt": null,
+          "endsAt": null,
+          "checkedAt": "2026-12-18T13:02:34+00:00",
+          "status": "source_reported_unverified_current",
+          "shortSummary": null,
+          "heroMedia": null,
+          "sourceMethod": "official_feed_metadata"
+        },
         {
           "id": "board:org:cai:sezione:9226001:81c77147ddd7fa6588dff4a4",
           "organizerOrganizationId": "org:cai:sezione:9226001",
