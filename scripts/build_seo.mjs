@@ -349,7 +349,9 @@ const climbingTopos=existsSync(climbingTopoPath)?readJson(climbingTopoPath):null
 if(climbingTopos && (climbingTopos.schema!=='cimabecco.climbing-photo-topos-approved.v1'||
    climbingTopos.qualityGate!=='G1'||climbingTopos.seoIndexable!==false))
   throw Error('Unapproved climbing topo manifest found in public data');
-const centralCredits = makeCentralCredits(alpinePlaces, routes, legacyPeakCredits, TODAY,municipalities,people,[...summits,...c2cSummits],naturalPasses,naturalLakes,lakePointsG1,caiOrganizations,climbingTopos,c2cRoutes);
+const gymsCreditFile=join(DATA,'atlas','climbing-gyms-v1.json');
+const gymsForCredits=existsSync(gymsCreditFile)?readJson(gymsCreditFile).gyms??[]:[];
+const centralCredits = makeCentralCredits(alpinePlaces, routes, legacyPeakCredits, TODAY,municipalities,people,[...summits,...c2cSummits],naturalPasses,naturalLakes,lakePointsG1,caiOrganizations,climbingTopos,c2cRoutes,gymsForCredits);
 mkdirSync(join(DIST,'data','atlas'),{recursive:true});
 writeFileSync(join(DIST,'data','atlas','credits-v1.json'),JSON.stringify(centralCredits));
 // Lightweight, public catalogue observability; regenerate on every deploy from

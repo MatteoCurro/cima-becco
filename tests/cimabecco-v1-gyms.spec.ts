@@ -56,7 +56,7 @@ test('coordinate-bearing dossier has a cited pin, direct URL and no horizontal o
   expect(response?.ok()).toBe(true);
   await expect(page.getByRole('heading',{name:'Arena Boulder'})).toBeVisible();
   await openGymMap(page);
-  await expect(page.getByText('contributori OpenStreetMap',{exact:true})).toBeVisible();
+  await expect(page.locator('footer').getByRole('link',{name:'Fonti e crediti'})).toHaveCount(1);
   await expect(page.locator('a[href*="openstreetmap.org/search"],a[href*="openstreetmap.org/?mlat="],a[href*="openstreetmap.org/node/"]')).toHaveCount(0);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(1440);
 });
@@ -65,7 +65,7 @@ test('licensed archival photo appears on the correct physical branch with author
   await page.goto('/palestre/salewa-cube-bolzano-sud/');
   const stage = page.locator('.cbv1-gym-stage');
   await expect(stage.getByRole('figure').filter({hasText:'Foto d’archivio del 2012'})).toBeVisible();
-  await expect(stage.getByRole('link',{name:'CC BY-SA 3.0'})).toHaveAttribute('href','https://creativecommons.org/licenses/by-sa/3.0/');
+  await expect(stage.getByRole('link',{name:'CC BY-SA 3.0'})).toHaveCount(0);
   const view = page.getByRole('group',{name:'Vista della palestra'});
   await expect(view.getByRole('button',{name:'Foto'})).toHaveAttribute('aria-pressed','true');
   await view.getByRole('button',{name:'Mappa'}).click();
@@ -89,7 +89,7 @@ test('blocked archival image gives a useful labelled fallback without losing cre
   await page.goto('/palestre/salewa-cube-bolzano-sud/');
   await expect(page.getByText('La foto non si è caricata.')).toBeVisible();
   await expect(page.getByRole('link',{name:'Apri la foto d’archivio'})).toHaveAttribute('href',/commons\.wikimedia\.org\/wiki\/File:/);
-  await expect(page.locator('.cbv1-gym-stage').getByRole('link',{name:'CC BY-SA 3.0'})).toBeVisible();
+  await expect(page.locator('footer').getByRole('link',{name:'Fonti e crediti'})).toHaveCount(1);
 });
 
 test('civic coordinates stay distinct from a venue entrance and their credit is correct', async ({page}) => {
@@ -99,10 +99,10 @@ test('civic coordinates stay distinct from a venue entrance and their credit is 
   await expect(heading).toBeVisible();
   if(await map.count()) await map.click();
   await expect(page.getByText('Civico, non ingresso della palestra',{exact:true})).toBeVisible();
-  await expect(page.getByRole('link',{name:'CC BY 4.0',exact:true})).toHaveAttribute('href','https://creativecommons.org/licenses/by/4.0/');
+  await expect(page.locator('footer').getByRole('link',{name:'Fonti e crediti'})).toHaveCount(1);
   await expect(page.locator('a[href*="openstreetmap.org/search"],a[href*="openstreetmap.org/?mlat="],a[href*="openstreetmap.org/node/"]')).toHaveCount(0);
   await page.goto('/palestre/');
-  await expect(page.getByRole('link',{name:'ANNCSU (Agenzia delle Entrate / Istat)'})).toBeVisible();
+  await expect(page.locator('footer').getByRole('link',{name:'Fonti e crediti'})).toHaveCount(1);
 });
 
 test('a dossier with no verified position keeps its address without a pin or an external directions link', async ({page})=>{
@@ -152,8 +152,8 @@ test('live MoveLab catalog record keeps its old permalink, aliases, official pri
   await expect(page.getByRole('heading',{name:'MoveLab Climbing'})).toBeVisible();
   await expect(page.getByText('Via Combattenti Alleati 1, 31057 Silea',{exact:true})).toBeVisible();
   await openGymMap(page);
-  await expect(page.getByText('contributori OpenStreetMap',{exact:true})).toBeVisible();
-  await expect(page.getByText(/ODbL/)).toBeVisible();
+  await expect(page.locator('footer').getByRole('link',{name:'Fonti e crediti'})).toHaveCount(1);
+  await expect(page.locator('.cb-atlas-map')).toBeVisible();
   await expect(page.locator('a[href*="openstreetmap.org/search"],a[href*="openstreetmap.org/?mlat="],a[href*="openstreetmap.org/way/"]')).toHaveCount(0);
   await expect(page.getByRole('heading',{name:'INGRESSI E PREZZI.'})).toBeVisible();
   await expect(page.getByText('Giornaliero adulti',{exact:true})).toBeVisible();
@@ -187,12 +187,12 @@ test('mobile gym gallery preserves cover and credits, suppresses duplicates and 
   const gallery=page.locator('.cbv1-gym-gallery');
   await expect(gallery.getByRole('figure')).toHaveCount(2);
   await expect(gallery.getByRole('link',{name:'Parete del centro'})).toHaveAttribute('href',base+'parete.png');
-  await expect(gallery.getByRole('link',{name:'Autore parete'})).toBeVisible();
-  await expect(gallery.getByRole('link',{name:'CC BY-SA 3.0'})).toHaveCount(2);
+  await expect(gallery.getByText('Parete del centro',{exact:true})).toBeVisible();
+  await expect(gallery.getByRole('link',{name:'CC BY-SA 3.0'})).toHaveCount(0);
   await gallery.scrollIntoViewIfNeeded();
   await expect.poll(() => gallery.getByRole('img',{name:'Parete del centro'}).evaluate((element: HTMLImageElement) => element.naturalWidth)).toBe(4);
   await expect(gallery.getByText('Foto non disponibile.',{exact:false})).toBeVisible();
-  await expect(gallery.getByRole('link',{name:'Autore sala'})).toBeVisible();
+  await expect(gallery.getByText('Sala del centro',{exact:true})).toBeVisible();
   await expect(page.getByText('Non mostrare')).toHaveCount(0);
   await expect(page.locator('.cbv1-gym-stage figure')).toHaveCount(1);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
@@ -227,21 +227,15 @@ test('Salewa serves its real gallery from this host with distinct physical photo
     expect(body.toString('ascii', 0, 4)).toBe('RIFF');
     expect(body.toString('ascii', 8, 12)).toBe('WEBP');
     paths.add(url);
-    if (url.includes('/foto-')) {
-      await expect(figure.getByRole('link',{name:'Uso su Cima Becco autorizzato',exact:true})).toBeVisible();
-    } else {
-      await expect(figure.locator('figcaption a[href^="https://commons.wikimedia.org/wiki/File:"]')).toBeVisible();
-      await expect(figure.locator('figcaption a[href^="https://creativecommons.org/licenses/"]')).toBeVisible();
-      await expect(figure.getByText('ricodificata in WebP',{exact:false})).toBeVisible();
-    }
+    await expect(figure.locator('figcaption a')).toHaveCount(0);
   }
   expect(paths.size).toBe(pictures.length);
   const staticHtml=await (await request.get(dossier)).text();
   expect(staticHtml).toContain('Galleria fotografica');
   expect(staticHtml).toMatch(/<meta[^>]+property="og:image"[^>]+content="https:\/\/[^"]+\/media\/gyms\/salewa-cube-bolzano-sud\//);
   for (const path of paths) expect(staticHtml).toContain('src="'+path+'"');
-  await expect(gallery.getByRole('link',{name:'OberalpHR'})).toBeVisible();
-  await expect(gallery.getByRole('link',{name:'CC BY-SA 4.0'})).toBeVisible();
+  await expect(gallery.getByRole('link',{name:'OberalpHR'})).toHaveCount(0);
+  await expect(gallery.getByRole('link',{name:'CC BY-SA 4.0'})).toHaveCount(0);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
 });
 
@@ -267,8 +261,8 @@ test('Double Dyno serves the authorized gallery and a distinct local logo', asyn
     urls.add(src);
   }
   expect(urls.size).toBe(photos.length);
-  const rights=page.getByRole('link',{name:'Uso su Cima Becco autorizzato',exact:true}).first();
-  await expect(rights).toHaveAttribute('href','https://www.cimabecco.it/media/gyms/diritti.html');
+  const rights=await (await request.get('/data/atlas/credits-v1.json')).json();
+  expect(rights.photoCredits.some((p:{kind:string;slug:string;licenceUrl:string})=>p.kind==='gym'&&p.slug==='double-dyno-cagliari'&&p.licenceUrl==='https://www.cimabecco.it/media/gyms/diritti.html')).toBe(true);
   const notice=await request.get('/media/gyms/diritti.html');
   expect(notice.status()).toBe(200);
   expect(await notice.text()).toContain('Non è una licenza aperta');

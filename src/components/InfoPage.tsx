@@ -18,7 +18,7 @@ const TABS: { id: InfoPageId; label: string }[] = [
 
 type CreditPhoto = {
   kind:string; slug:string; name:string; entityUrl:string; sourceUrl:string;
-  author:string; licence:string; mediaUrl:string|null;
+  author:string; licence:string; mediaUrl:string|null; licenceUrl?:string; changes?:string; caption?:string;
 };
 type TextCredit = {kind:string;slug:string;name:string;entityUrl:string;sourceUrl:string;
   author:string;licence:string;sourceId:string;sourceUpdatedAt:string|null};
@@ -55,7 +55,7 @@ function PhotoCredits() {
         onChange={event=>{setQuery(event.target.value);setVisible(36);}}
         placeholder="Nome, autore, CC BY…" style={{display:'block',maxWidth:'560px',width:'100%',margin:'10px 0 18px',padding:'12px'}}/>
       <ul>{matches.slice(0,visible).map((p,i)=><li key={p.kind+p.slug+p.sourceUrl+i}>
-        <a href={p.entityUrl}>{p.name}</a> · {p.author} · {p.licence}
+        <a href={p.entityUrl}>{p.name}</a> · {p.author} · {p.licenceUrl?<a href={p.licenceUrl} target="_blank" rel="noopener noreferrer">{p.licence}</a>:p.licence}{p.caption&&" · "+p.caption}{p.changes&&" · "+p.changes}
         {' '}<a href={p.sourceUrl} target="_blank" rel="noopener noreferrer">Originale</a>
       </li>)}</ul>
       {!matches.length&&!texts.length&&<p>Nessuna attribuzione corrisponde alla ricerca.</p>}
@@ -89,6 +89,8 @@ function DataSources() {
     <p>La vista satellitare utilizza <a href="https://www.arcgis.com/home/item.html?id=50c23e4987a44de4ab163e1baeab4a46" target="_blank" rel="noopener noreferrer">Esri World Imagery</a> e i relativi fornitori. Prima di un impiego commerciale o su larga scala è necessario verificare i diritti di utilizzo del servizio e le attribuzioni specifiche. <a href="https://openfreemap.org" target="_blank" rel="noopener noreferrer">OpenFreeMap</a> resta il livello cartografico di ripiego. Le quote possono utilizzare <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener noreferrer">AWS Terrain Tiles</a> e sono stime non certificate.</p>
     <p>Le fotografie di rifugi e località sono collegate soltanto quando OSM o Wikidata identificano una specifica immagine <a href="https://commons.wikimedia.org" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>. Ogni foto conserva nome autore, tipo di licenza e pagina sorgente. La presenza della foto non equivale a verifica delle condizioni odierne del luogo.</p>
     <p>Le previsioni attuali, pioggia, neve e vento derivano da <a href="https://open-meteo.com/en/docs" target="_blank" rel="noopener noreferrer">Open-Meteo</a>; le medie stagionali sono ricalcolate dal modello storico giornaliero 2021–2025 e non rappresentano normali climatiche trentennali. Meteo e temperature in quota sono indicativi: per condizioni locali, pericolo valanghe e allerte consultare i bollettini ufficiali.</p>
+    <h2>Palestre</h2>
+    <p>Per le posizioni dei civici utilizziamo <a href="https://www.anncsu.gov.it/it/consultazione-dellarchivio/open-data/">ANNCSU (Agenzia delle Entrate / Istat)</a>, licenza <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Le fotografie e i loghi autorizzati sono elencati nel registro.</p>
     <h2>Software</h2>
     <p>Cima Becco riutilizza codice del progetto open source <a href="https://github.com/StarlightsJourney/HillGPX" target="_blank" rel="noopener noreferrer">HillGPX</a>, distribuito con licenza MIT, mantenendone gli avvisi di copyright. <a href="https://github.com/MatteoCurro/cima-becco/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Leggi la licenza e gli avvisi originali.</a></p>
     <h2>Cataloghi CAI di rifugi, bivacchi e ricoveri</h2>
