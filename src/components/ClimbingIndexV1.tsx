@@ -41,14 +41,14 @@ export function ClimbingIndexV1({
       stage={map}
       stageLabel="Mappa topografica delle falesie"
       railLabel="Indice delle falesie e relativi filtri"
-      railFooter={<p className="cbv1-rail__source"><a href="/fonti-e-crediti/">Fonti e crediti</a></p>}
+
     >
       {status}
       <IndexTemplate
         filters={filters}
-        title="Falesie."
+        title="Falesie"
         description="Pareti, settori e vie dell'Atlante. Filtra le falesie, osserva i punti sulla mappa e apri il dossier verificato."
-        headingSlot={<span className="cbv1-index__eyebrow">ATLANTE / ARRAMPICATA</span>}
+
         items={items}
         getKey={(item) => item.id}
         resultLabel={() => `${items.length.toLocaleString('it-IT')} di ${totalFiltered.toLocaleString('it-IT')} falesie visibili`}

@@ -5,16 +5,22 @@
 - Direzione: minimalismo svizzero, editorialità di montagna, gerarchia forte; Archivo 900 titoli, DM Sans contenuti; accenti limitati a difficoltà/tag e feedback.
 - Evitare bordi decorativi, card replicate, CSS per pagina con `!important`, testi piccoli privi di gerarchia.
 
+## Studio 03/04 — revisione editoriale
+- I due mockup CimaBecco prevalgono sui precedenti rapporti dimensionali. Fondo #F2F2EF, verde #1E4D3B, fucsia #ED2176 solo per selezione e azione primaria; righe e sezioni delimitate da filetti, senza contenitori decorativi.
+- Impaginazione: gutter condiviso, titolo 36–64px, gerarchia di sezione 24–32px, metriche con numeri tabulari e label sopra il valore. Le liste usano un solo IndexResultRow; immagini solo se disponibili. Profilo altimetrico e mappa fino al bordo.
+- Attribuzioni nel registro centrale, raggiungibile dal footer in ciascuna shell. Conservare attribuzioni non ancora coperte dal registro, crediti obbligatori del provider mappa, segnalazioni specifiche di chiusura, rischio e lacune del dato. Le avvertenze generali sono nella sezione Sicurezza.
+- Il refactor non cambia URL, dati, publisher, renderer o gestione della mappa. Niente secondo tema o CSS specifico per entità quando esiste una primitiva comune.
+
 ## Grammatica dei template
 | Template | Layout | Superficie destra | Controlli sinistri |
 | --- | --- | --- | --- |
-| `IndexTemplate` | 39/61 | mappa topografica 2D a tutta altezza | categorie, ricerca, filtri, elenco |
-| `DossierTemplate` | proporzione adattabile | foto-topo prioritario, poi foto/mappa/route; 3D opzionale | breadcrumb, fatti, contenuti, correlati |
-| `OrganizationTemplate` | 50/50 | mappa sede/foto a tutta altezza | identità e feed prima dei dati operativi |
-| `ProfileTemplate` | 50/50 | copertina → GPX al hover/focus/tap → copertina all'uscita | avatar, attività, grafici, progressi, privacy |
+| `IndexTemplate` | 42/58 | mappa topografica 2D a tutta altezza | categorie, ricerca, filtri, elenco |
+| `DossierTemplate` | 42/58 | foto-topo prioritario, poi foto/mappa/route; 3D opzionale | breadcrumb, fatti, contenuti, correlati |
+| `OrganizationTemplate` | 42/58 | mappa sede/foto a tutta altezza | identità e feed prima dei dati operativi |
+| `ProfileTemplate` | 42/58 | copertina → GPX al hover/focus/tap → copertina all'uscita | avatar, attività, grafici, progressi, privacy |
 | `EditorWizard` | shell condivisa | foto-topo/map/selector coerente con scheda | cinque step con controllo bozza/versioni |
-- Stage desktop: `height:100dvh`; mobile mappa prima dei contenuti, altezza iniziale 62dvh ed espansione fino alla viewport disponibile sotto la navbar. Una barra fissa con logo ed Esplora; categorie e filtri nel flusso naturale, senza secondo menu flottante. Gli indici sentieri/cime riusano il comando nativo MapView; le foto-topo scrollabili non vengono tagliate.
-- Floating navigation nell'angolo alto destro dello stage: **riuso dell'Esplora fullscreen esistente**, account quando disponibile. Non coprire tooltip, marker o layer interattivi; overlay con focus management.
+- Stage desktop: altezza disponibile sotto header da 64px; mobile mappa prima dei contenuti, altezza iniziale 62dvh ed espansione fino alla viewport disponibile sotto la navbar. Una barra fissa con logo ed Esplora e accessi diretti mobili a lista/scheda e mappa; categorie e filtri nel flusso naturale, senza secondo menu flottante. Gli indici sentieri/cime riusano il comando nativo MapView; le foto-topo scrollabili non vengono tagliate.
+- Header comune a tutta larghezza, verde su desktop e chiaro su mobile: **riuso dell'Esplora fullscreen esistente**, account quando disponibile. Non coprire tooltip, marker o layer interattivi; overlay con focus management.
 - Una singola origine `EXPLORE_CATEGORIES` e `homeHref`. La categoria non decide shell o stili. URL già pubblicate invarianti.
 
 ## Interazioni

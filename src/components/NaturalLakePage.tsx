@@ -770,7 +770,7 @@ export function NaturalLakePage(){
              onClick={()=>setVisibleLimit(n=>n+INITIAL_PAGE)}>
              MOSTRA ALTRI · {shownSource.length-visibleLimit} RIMASTI
            </button>}
-           <p className="cb-lake-source-caveat">I {census?.geometryPendingReview||0} record con geometria in revisione non compaiono sulla mappa. Le fonti originali, le licenze e gli aggiornamenti sono documentati in <a href={import.meta.env.BASE_URL+'fonti-e-crediti/'}>Fonti e crediti</a>. Nessun contorno certifica accesso alle rive, potabilità o balneabilità.</p>
+           <p className="cb-lake-source-caveat">I {census?.geometryPendingReview||0} record con geometria in revisione non compaiono sulla mappa.</p>
          </section>
        </>}
     </main>

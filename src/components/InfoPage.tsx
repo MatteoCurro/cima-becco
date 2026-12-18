@@ -95,7 +95,11 @@ function DataSources() {
     <p>Le informazioni di <a href="https://rifugi.cai.it/" target="_blank" rel="noopener noreferrer">Unico Rifugi CAI</a> includono rifugi custoditi e incustoditi, bivacchi, capanne sociali e punti d'appoggio. Sono normalizzate per ID della struttura, con la tipologia originale e i singoli campi archiviati insieme alla loro provenienza. La classificazione amministrativa non conferma l'apertura corrente; acqua segnalata non certifica potabilità. I media CAI conservano autore e URL di provenienza.</p>
     <p>Per il territorio trentino utilizziamo inoltre il riferimento all'<a href="https://www.sat.tn.it/elenco-bivacchi/" target="_blank" rel="noopener noreferrer">elenco dei bivacchi SAT</a> e all'<a href="https://www.provincia.tn.it/News/Approfondimenti/Bivacchi" target="_blank" rel="noopener noreferrer">elenco provinciale</a> come fonti ufficiali da riconciliare con coordinate e identità delle strutture, senza deduzioni automatiche dalla sola somiglianza del nome.</p>
     <PhotoCredits />
-    <p className="cima-info-note">Un percorso o un GPX non certifica condizioni, percorribilità e sicurezza della montagna. Prima di partire consulta indicazioni ufficiali, meteo e informazioni aggiornate.</p>
+    <section id="sicurezza" style={{scrollMarginTop:'96px'}} aria-labelledby="sicurezza-titolo">
+      <h2 id="sicurezza-titolo">Sicurezza in montagna</h2>
+      <p>Tracce, mappe, quote, tempi e gradi sono informazioni di orientamento: non certificano la percorribilità attuale. Prima di partire verifica condizioni, accessi, chiusure, meteo, bollettini ufficiali e attrezzatura adatta al percorso.</p>
+      <p>I punti acqua cartografati non certificano disponibilità o potabilità. Le vie tecniche richiedono preparazione e protezioni adeguate.</p>
+    </section>
   </>;
 }
 function Community() {
@@ -145,7 +149,11 @@ function Contact() {
 }
 
 export function InfoPage({ page }: { page: InfoPageId }) {
-  useEffect(() => { window.scrollTo({ top: 0 }); }, [page]);
+  useEffect(() => {
+    if (page === 'data' && new URLSearchParams(location.search).get('sezione') === 'sicurezza') {
+      document.getElementById('sicurezza')?.scrollIntoView();
+    } else window.scrollTo({ top: 0 });
+  }, [page]);
   usePageTitle(TABS.find((tab) => tab.id === page)?.label ?? 'Informazioni');
   return <div className="info-page">
     <SiteHeader sticky center={<SiteSearch />} />

@@ -153,7 +153,6 @@ export function HomeV1({routes}:{routes:Route[]}){
        <a className="navBtn" href="/itinerari/">Itinerari</a>
        <span className="navSpacer"/>
        <a className="navIcon" href="/catalogo/" title="Catalogo completo" aria-label="Catalogo completo"><FaIcon name="book-open" size={17}/></a>
-       <a className="navIcon" href="/fonti-e-crediti/" title="Fonti dell'Atlante" aria-label="Fonti dell'Atlante"><AtlasIcon name="info" size={17}/></a>
      </nav>;
  const editorial=<section className="panelView" aria-label="Focus editoriale quotidiano">
          <div className="eyebrow">{date.label.toLocaleUpperCase('it-IT')} · OGNI GIORNO, UNA ZONA DIVERSA</div>

@@ -123,7 +123,7 @@ test('navbar: comando flottante coerente in home, cataloghi e permalink',async({
       await expect.poll(async()=>{
         const bounds=await nav.boundingBox();
         return !!bounds&&bounds.height<=65&&bounds.x>=-2&&bounds.x+bounds.width<=width+2&&
-          (width<=730 ? bounds.width>=width-2 : bounds.width<=230);
+          bounds.width>=width-2;
       },{timeout:15000,message:'Floating navbar bounds '+url+' at '+width+'px'}).toBe(true);
       expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width+3);
     }
@@ -469,7 +469,8 @@ test('site chrome: una sola navigazione e fonti accessibili senza doppio header'
       await page.locator('.cb-explore-trigger').click();
       const overlay=page.getByRole('dialog',{name:'Esplora Cima Becco'});
       await expect(overlay.getByRole('link',{name:/Carica GPX/})).toBeVisible();
-      await expect(overlay.getByRole('link',{name:/Fonti e crediti/})).toBeVisible();
+      await expect(overlay.getByRole('link',{name:/Fonti e crediti/})).toHaveCount(0);
+      await expect(page.locator('.site-footer').getByRole('link',{name:'Fonti e crediti'})).toHaveCount(1);
       await page.keyboard.press('Escape');
       expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width+3);
     }

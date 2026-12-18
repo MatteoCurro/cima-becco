@@ -45,6 +45,5 @@ export function AtlasRelated({editorial=[]}:{editorial?:readonly RelationLink[]}
    <ul>{group.cards.slice(0,limit).map(card=><RelationRow key={card.p} card={card}/>)}</ul>
    {group.cards.length>limit&&<details><summary>Mostra altri {group.cards.length-limit} collegamenti</summary><ul>{group.cards.slice(limit).map(card=><RelationRow key={card.p} card={card}/>)}</ul></details>}
   </div>)}
-  <p className="cbv1-related__note">I collegamenti descrivono relazioni documentate; non attestano percorribilità, accessibilità o condizioni dei percorsi.</p>
  </section>;
 }

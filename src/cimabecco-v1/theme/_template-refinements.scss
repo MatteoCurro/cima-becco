@@ -8,7 +8,7 @@
 html.cb-cimabecco-v1 .exploreOverlay .cbv1-global-search{position:relative;max-width:640px;margin:0 0 40px;color:var(--cbv1-green)}
 html.cb-cimabecco-v1 .exploreOverlay .cbv1-global-search .searchbar{width:100%;max-width:none}
 @media(max-width:730px){.cbv1-index > .cbv1-rail__filters{padding-inline:0}}
-@media(max-width:375px){.cbv1-shell{--cbv1-gutter:17px}.cbv1-rail__body{padding-block:20px 42px}.cbv1-index__title{font-size:clamp(44px,11.2vw,58px)}}
+@media(max-width:375px){.cbv1-shell{--cbv1-gutter:16px}}
 
 /* Demo 00 — one geographic/editorial hero and shared dossier primitives. */
 .cbv1-dossier__eyebrow > *{color:inherit;background:transparent;border:0;padding:0;box-shadow:none;font:inherit;letter-spacing:inherit}
@@ -17,24 +17,17 @@ html.cb-cimabecco-v1 .exploreOverlay .cbv1-global-search .searchbar{width:100%;m
 .cbv1-dossier__media :is(.cb-location-hero-media,.cb-refuge-hero-media){margin:0;width:100%;min-width:0;order:0}
 .cbv1-dossier__media :is(.cb-location-hero-media,.cb-refuge-hero-media) figcaption{padding:0}
 .cbv1-dossier__media img{max-width:100%}
-html.cb-cimabecco-v1 .cbv1-metrics.cb-detail-metrics{display:grid;width:100%;min-width:0;grid-template-columns:repeat(auto-fit,minmax(min(100%,95px),1fr));gap:var(--cb-space-2);border-top:2px solid var(--ink);border-bottom:1px solid var(--line);padding:var(--cb-space-4) 0;margin:var(--cb-space-4) 0;background:none;box-shadow:none;border-radius:0}
-html.cb-cimabecco-v1 .cbv1-metrics .cbv1-metric.cb-detail-metric{min-width:0;border:0;padding:0;margin:0;background:none;box-shadow:none;border-radius:0}
-html.cb-cimabecco-v1 .cbv1-metrics .cbv1-metric strong{display:block;color:var(--ink);font:900 clamp(18px,5vw,25px)/1.08 var(--head);letter-spacing:-.05em;overflow-wrap:anywhere}
-html.cb-cimabecco-v1 .cbv1-metrics .cbv1-metric span{display:block;font:750 10px/1.35 var(--body);color:var(--muted);margin-top:var(--cb-space-2)}
+html.cb-cimabecco-v1 .cbv1-metrics.cb-detail-metrics{display:grid;width:100%;min-width:0;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border-block:1px solid var(--ink);padding:0;margin:var(--cb-space-4) 0;box-shadow:none;border-radius:0}
+html.cb-cimabecco-v1 .cbv1-metrics .cbv1-metric.cb-detail-metric{min-width:0;border:0;padding:var(--cb-space-3);margin:0;background:var(--cbv1-surface);box-shadow:none;border-radius:0}
+html.cb-cimabecco-v1 .cbv1-metrics .cbv1-metric strong{display:block;color:var(--ink);font:850 clamp(22px,5vw,30px)/1.1 var(--head);font-variant-numeric:tabular-nums;letter-spacing:-.025em;overflow-wrap:anywhere}
+html.cb-cimabecco-v1 .cbv1-metrics .cbv1-metric span{display:block;font:650 12px/1.35 var(--body);color:var(--muted);margin-bottom:var(--cb-space-1)}
 html.cb-cimabecco-v1 .cbv1-facts.cb-detail-facts{display:block;margin:16px 0;background:none}
 html.cb-cimabecco-v1 .cbv1-facts.cb-detail-facts>div{display:flex;justify-content:space-between;align-items:start;gap:15px;padding:12px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;box-shadow:none;font:500 14px/1.5 var(--body)}
 html.cb-cimabecco-v1 .cbv1-facts.cb-detail-facts dt{color:var(--muted);font:inherit}
 html.cb-cimabecco-v1 .cbv1-facts.cb-detail-facts dd{margin:0;text-align:right;font:800 14px/1.5 var(--body);color:var(--ink);overflow-wrap:anywhere;min-width:0}
-html.cb-cimabecco-v1 .cbv1-section-heading.cb-detail-section-heading>span{display:block;font:850 11px/1.35 var(--body);letter-spacing:.11em;text-transform:uppercase;color:#6d826f}
-html.cb-cimabecco-v1 .cbv1-section-heading.cb-detail-section-heading h2{font:900 28px/1.1 var(--head);letter-spacing:-.055em;margin:8px 0 16px;color:var(--ink)}
+html.cb-cimabecco-v1 .cbv1-section-heading.cb-detail-section-heading h2{font:850 var(--cbv1-section-title)/1.12 var(--head);letter-spacing:-.035em;margin:0 0 var(--cb-space-4);color:var(--ink)}
 html.cb-cimabecco-v1 .cbv1-section-heading.cb-detail-section-heading>p{font:500 15px/1.7 var(--body);color:var(--muted);max-width:56ch}
-@media(min-width:731px){html.cb-cimabecco-v1 .cbv1-metrics.cb-detail-metrics{gap:var(--cb-space-4);padding:var(--cb-space-5) 0;grid-template-columns:repeat(auto-fit,minmax(min(100%,125px),1fr))}html.cb-cimabecco-v1 .cbv1-metrics .cbv1-metric strong{font-size:clamp(21px,2.2vw,34px)}html.cb-cimabecco-v1 .cbv1-metrics .cbv1-metric span{font-size:11px}}
-
-/* Demo 03: just account + divider + Explore on the map; utilities in the fullscreen menu. */
-.cbv1-floating-nav-root .cbv1-floating-divider{height:21px;width:1px;background:#60836d;flex:none}
-html.cb-cimabecco-v1 .cbv1-floating-nav-root .site-header-right{min-width:0;gap:0;flex-wrap:nowrap}
-html.cb-cimabecco-v1 .cbv1-floating-nav-root .site-header-right .cb-explore-trigger{white-space:nowrap;gap:var(--cb-space-2);text-transform:uppercase}
-.cbv1-floating-nav-root .account-btn{width:43px;max-width:43px;padding:0;min-width:0}
+@media(min-width:731px){html.cb-cimabecco-v1 .cbv1-metrics.cb-detail-metrics{grid-template-columns:repeat(auto-fit,minmax(min(100%,115px),1fr))}html.cb-cimabecco-v1 .cbv1-metrics .cbv1-metric strong{font-size:clamp(22px,2vw,32px)}html.cb-cimabecco-v1 .cbv1-metrics .cbv1-metric span{font-size:12px}}
 
 /* GPX and summit dossiers now mount the same canonical shell, not a second grid. */
 .cbv1-route-document{min-width:0;width:100%;height:auto}
@@ -46,7 +39,7 @@ html.cb-cimabecco-v1 .cbv1-route-document .route-panel.in-sidebar.is-full-detail
 .cbv1-route-document .route-panel .gpx-panel-head{display:flex;flex-wrap:wrap;gap:12px;padding:0;background:none;border:0}
 .cbv1-route-document .route-panel.is-full-detail .route-panel-title{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:12px;flex:1 1 100%;min-width:0}
 .cbv1-route-document .route-panel.is-full-detail .route-panel-title .info-tip{margin-block-start:.65rem}
-html.cb-cimabecco-v1 .cbv1-route-document .route-panel .route-title-heading{font:900 clamp(48px,4.7vw,77px)/1.1 var(--head);letter-spacing:-.045em;color:var(--ink);white-space:normal;overflow-wrap:anywhere;margin:0}
+html.cb-cimabecco-v1 .cbv1-route-document .route-panel .route-title-heading{font:900 var(--cbv1-title)/1.02 var(--head);letter-spacing:-.045em;color:var(--ink);white-space:normal;overflow-wrap:anywhere;margin:0}
 .cbv1-route-document .route-panel .gpx-panel-actions{margin:0 0 15px;min-width:0}
 .cbv1-route-document .cb-route-hero{border-radius:0;margin:18px 0 24px}
 .cbv1-venue-overlay{z-index:40;overflow-y:auto}
@@ -56,7 +49,7 @@ html.cb-cimabecco-v1 .cbv1-route-document .route-panel .route-title-heading{font
 html.cb-cimabecco-v1 .cbv1-venue-overlay .venue-detail-side{display:block;position:relative;inset:auto;top:auto;width:100%;height:100%;min-width:0;min-height:0;margin:0;padding:0}
 .cbv1-venue-overlay .cb-venue-map-pane{width:100%;height:100%;min-height:0}
 .cbv1-venue-content .cb-venue-hero-media{margin:0;width:100%;max-width:none}
-@media(max-width:730px){html.cb-cimabecco-v1 .cbv1-route-document .route-panel .route-title-heading{font-size:clamp(30px,9vw,54px)}.cbv1-venue-content{padding-bottom:72px}}
+@media(max-width:730px){html.cb-cimabecco-v1 .cbv1-route-document .route-panel .route-title-heading{font-size:var(--cbv1-title)}.cbv1-venue-content{padding-bottom:72px}}
 
 /* Dossier navigation: full-width search in the fullscreen overlay and one scroll. */
 .cbv1-global-search .home-search,.cbv1-global-search .header-search{width:100%;max-width:none;min-width:0}
@@ -71,17 +64,17 @@ html.cb-cimabecco-v1 .modal-root{z-index:1300}
 .cbv1-account-flow{display:flex;flex-direction:column;gap:26px;min-width:0}
 .cbv1-account-flow .ac-identity{position:relative;inset:auto;width:100%;min-width:0;max-width:none;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;padding:0 0 25px}
 .cbv1-account-flow .ac-identity-art{display:none}
-.cbv1-account-flow .ac-name{font:900 clamp(48px,4.7vw,77px)/.98 var(--head);letter-spacing:-.086em;color:var(--ink);overflow-wrap:anywhere}
+.cbv1-account-flow .ac-name{font:900 var(--cbv1-title)/1.02 var(--head);letter-spacing:-.086em;color:var(--ink);overflow-wrap:anywhere}
 .cbv1-account-flow .ac-content{width:100%;min-width:0}
 .cbv1-account-flow .ac-card{border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:none;background:none}
 .cbv1-account-flow .ac-h2{font:900 28px/1.1 var(--head);letter-spacing:-.055em}
 .cbv1-account-flow .ac-nav a,.cbv1-account-flow .ac-btn,.cbv1-account-flow .ac-primary{border-radius:0}
 .cbv1-account-content .ac-signed-out{margin:0;max-width:none;text-align:left;background:none;box-shadow:none}
-@media(max-width:730px){.cbv1-floating-nav-root .account-btn.cbv1-account-labelled{min-height:43px;padding:0 8px;font-size:10px}.cbv1-account-flow .ac-name{font-size:clamp(42px,12vw,66px)}}
+@media(max-width:730px){.cbv1-floating-nav-root .account-btn.cbv1-account-labelled{min-height:43px;padding:0 8px;font-size:10px}.cbv1-account-flow .ac-name{font-size:var(--cbv1-title)}}
 
 /* Shared component essentials, replacing the retired global polish/system/workspace layers. */
 .cb-document-page { width: 100%; min-width: 0; max-width: none; }
-.cb-location-body { display: grid; grid-template-columns: minmax(0, 42%) minmax(0, 58%); align-items: start; }
+.cb-location-body { display: grid; grid-template-columns: minmax(0, var(--cbv1-rail-width)) minmax(0, 1fr); align-items: start; }
 .cb-location-content { min-width: 0; width: 100%; overflow-wrap: break-word; }
 .cb-location-sidebar { position: sticky; top: 0; height: 100dvh; min-width: 0; overflow: hidden; }
 .cb-atlas-map-wrap { position: relative; }
@@ -108,3 +101,10 @@ html.cb-cimabecco-v1 .modal-root{z-index:1300}
   .cbv1-stage__expand-label { display: none; }
   .cb-venue-hero-media :is(.venue-detail-hero,.venue-detail-empty-photo) { height: clamp(205px,53vw,315px); }
 }
+
+/* Elevation is data, not a card; align its plot with the edge of the rail. */
+.cbv1-dossier-shell :is(.cb-route-elevation-section,#altimetria) .profile-chart{margin-inline:calc(-1 * var(--cbv1-gutter));width:calc(100% + 2 * var(--cbv1-gutter))}
+/* Primary actions share one typographic treatment. */
+.cbv1-action-primary{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:48px;padding:12px 20px;background:var(--cbv1-pink);color:#171717;font:750 16px/1.2 var(--cbv1-font-body);text-decoration:none;border:0;border-radius:0;cursor:pointer}
+.cbv1-action-primary:focus-visible{outline:2px solid var(--cbv1-green);outline-offset:3px}
+.cbv1-route-document .gpx-panel-actions .cbv1-action-primary{order:-1}

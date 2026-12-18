@@ -156,14 +156,14 @@ export function SummitsIndexV1({
     floatingNavigation={<V1FloatingNavigation/>}
     railLabel="Indice delle cime: dossier pubblicati G2 e sorgente GeoNames G0"
     stageLabel="Mappa MapLibre con i punti GeoNames già caricati a vista"
-    railFooter={<p className="cbv1-rail__source">Punto georeferenziato ≠ accesso alla vetta. Dati e licenze in <a href="/fonti-e-crediti/">Fonti e crediti</a>.</p>}
+
     stage={<div className="cbv1-route__map">
       <div className="map-wrap cbv1-route__map-wrap">{map}</div>
     </div>}
   >
     <IndexTemplate
       filters={<div className="cbv1-summits__filter-stack">{filters}{qualityFilters}</div>}
-      title="CIME."
+      title="Cime"
       description="Le cime documentate hanno una propria scheda. I punti geografici ancora da riconciliare restano consultabili sulla carta, senza attestazioni sulla percorribilità."
       headingSlot={<div className="cbv1-summits__counts">
         <span>ATLANTE / GEOGRAFIA / VETTE</span>

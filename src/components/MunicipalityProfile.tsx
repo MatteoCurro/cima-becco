@@ -213,7 +213,7 @@ export function MunicipalityProfile({place,routeGroups,loadingRoutes,nearbyPlace
         <AtlasRouteGroup title="Arrivano qui" items={routeGroups.arrivals}/>
         <AtlasRouteGroup title="Passano nelle vicinanze" items={routeGroups.passes}/>
         <AtlasRouteGroup title="Altri itinerari nella zona" items={routeGroups.around}/>
-        {!hasRoutes&&<p className="cb-location-muted-note">Nessuna traccia indicizzata nelle immediate vicinanze. Non significa che non esistano sentieri.</p>}
+        {!hasRoutes&&<p className="cb-location-muted-note">Nessuna traccia indicizzata nelle immediate vicinanze. </p>}
       </>}
     </section>
     {(nearbyPlaces.length>0||hasRelations)&&<section id="cb-municipality-nearby" className="cb-detail-group cb-location-section">
@@ -245,6 +245,5 @@ export function MunicipalityProfile({place,routeGroups,loadingRoutes,nearbyPlace
       </details>
     </section>}
     <AtlasDossierBlocks record={{...place,media:[]}} placement="media"/>
-    <footer className="cb-location-credits">Un atlante in evoluzione. <a href="/fonti-e-crediti/">Fonti e crediti</a>.</footer>
   </div>;
 }

@@ -405,11 +405,6 @@ export function ClimbingCensusPage(){
               {route.sourceLocationLabels.state_province&&<small>{route.sourceLocationLabels.state_province}</small>}
             </li>)}</ul>
           </details>}
-          <p className="cb-explore-source">
-            Informazioni di provenienza conservate per ciascun record. Crediti e licenze nella
-            pagina centralizzata <a href={import.meta.env.BASE_URL+'fonti-e-crediti/'}>Fonti e crediti</a>.
-            Nessuna via, sosta, chiodatura o stato di apertura viene dedotto dal censimento.
-          </p>
         </section>
         <section className="cb-explore-map-panel" aria-label="Mappa falesie e aree">
           <MapContextLabel kicker="ATLANTE · ARRAMPICATA" title={browseMode==='routes'?'VIE.':'FALESIE.'}

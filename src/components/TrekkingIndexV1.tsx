@@ -122,7 +122,7 @@ export function TrekkingIndexV1({
     floatingNavigation={<V1FloatingNavigation/>}
     railLabel="Indice unico delle Alte Vie e dei trekking a tappe documentati"
     stageLabel="Cartografia 2D di una singola tappa GPS verificata, quando disponibile"
-    railFooter={<p className="cbv1-rail__source">Tappe pubblicate e segmenti OSM sono archivi distinti · <a href="/fonti-e-crediti/">Fonti e crediti</a></p>}
+
     stage={<div className="cbv1-trek__stage">
       <AlpineAtlasMap places={NO_PLACES} kind="borgo" routes={previewRoutes}
         height="100%" presentation="index" pitch={0} initialBasemap="topo"
@@ -157,7 +157,7 @@ export function TrekkingIndexV1({
   >
     <IndexTemplate
       filters={filters}
-      title="TREKKING."
+      title="Trekking"
       description="Alte Vie, cammini e percorsi a tappe. Le tappe identificate dalle fonti sono distinte dai segmenti OpenStreetMap candidati: niente collegamenti GPX, tempi o pernottamenti inventati."
       headingSlot={<div className="cbv1-trek__counts">
         <span>ATLANTE / PERCORSI / LUNGA DISTANZA</span>

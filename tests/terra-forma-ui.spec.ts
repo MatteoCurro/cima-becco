@@ -18,8 +18,8 @@ for(const width of [320,390,768,1024,1440]) {
     expect(left).not.toBeNull();expect(right).not.toBeNull();
     if(width>730){
       expect(Math.abs(left!.x+left!.width-right!.x)).toBeLessThan(3);
-      expect(right!.height).toBeGreaterThan(850);
-      if(width>980)expect(Math.abs(left!.width/width-.39)).toBeLessThan(.02);
+      expect(right!.height).toBeGreaterThan(800);
+      if(width>980)expect(Math.abs(left!.width/width-.42)).toBeLessThan(.02);
     }else{
       expect(right!.y+right!.height).toBeLessThanOrEqual(left!.y+3);
       const brand=page.locator('.cbv1-floating-nav-root .cbv1-mobile-brand');
@@ -39,7 +39,7 @@ for(const width of [320,390,768,1024,1440]) {
     await page.locator('.cb-explore-trigger').click();
     const menu=page.getByRole('dialog',{name:'Esplora Cima Becco'});
     await expect(menu).toBeVisible();
-    await expect(menu.getByRole('heading')).toContainText('Fuori.');
+    await expect(menu.getByRole('heading')).toContainText('Esplora.');
     await expect(menu.getByRole('link',{name:/Falesie/})).toBeVisible();
     await page.keyboard.press('Escape');
     await expect(menu).toHaveCount(0);
@@ -69,7 +69,7 @@ test('Indice: gerarchia e tipografia della demo 00',async({page})=>{
     return {font:css.fontFamily,size:parseFloat(css.fontSize),weight:css.fontWeight};
   });
   expect(typography.font).toContain('Archivo');
-  expect(typography.size).toBeCloseTo(75.6,0);
+  expect(typography.size).toBeCloseTo(64,0);
   expect(typography.weight).toBe('900');
   const heading=await index.locator('.cbv1-index__heading').boundingBox();
   const filters=await index.locator('.cbv1-rail__filters').boundingBox();

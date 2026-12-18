@@ -55,7 +55,7 @@ export function AlpineExploreIndexV1({
     floatingNavigation={<V1FloatingNavigation />}
     railLabel={'Indice e filtri: ' + section}
     stageLabel={'Mappa topografica: ' + section}
-    railFooter={<p className="cbv1-rail__source">Schede documentate, fonti dichiarate · <a href="/fonti-e-crediti/">Fonti e crediti</a></p>}
+
     stage={<div className="cbv1-explore__map">
       <AlpineAtlasMap places={mapPlaces}
         kind={kind} selected={selectedPlace} height="100%"
@@ -73,7 +73,7 @@ export function AlpineExploreIndexV1({
       filters={filters}
       title={title}
       description={description}
-      headingSlot={<span className="cbv1-index__eyebrow">ATLANTE / ESPLORAZIONE</span>}
+
       items={items}
       getKey={item => item.slug}
       emptyMessage={loaded ? `Nessun ${singular} corrisponde ai filtri. Modifica la ricerca per vedere altre schede documentate.` : 'Caricamento delle schede…'}

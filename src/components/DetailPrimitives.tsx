@@ -8,22 +8,24 @@ export type DetailFact = { label: string; value: ReactNode; icon?:AtlasIconName 
 
 /** Gli stessi elementi informativi per rifugi, bivacchi, paesi, trekking e percorsi. */
 export function DetailMetrics({ items, label }: { items: readonly DetailMetric[]; label?: string }) {
+  if (!items.length) return null;
   return <div className="cbv1-metrics cb-detail-metrics" aria-label={label}>
     {items.map(item => <div className="cbv1-metric cb-detail-metric" key={item.label} title={item.title}>
-      <strong>{item.value}</strong><span>{item.icon&&<AtlasIcon name={item.icon} size={14}/>} {item.label}</span>
+      <span>{item.label}</span><strong>{item.value}</strong>
     </div>)}
   </div>;
 }
 
 export function DetailFacts({ rows }: { rows: readonly DetailFact[] }) {
+  if (!rows.length) return null;
   return <dl className="cbv1-facts cb-detail-facts">{rows.map(row =>
     <div key={row.label}><dt>{row.icon&&<AtlasIcon name={row.icon} size={14}/>} {row.label}</dt><dd>{row.value}</dd></div>
   )}</dl>;
 }
 
-export function DetailSectionHeading({ kicker, title, description, id }: { kicker: string; title: string; description?: string; id?: string }) {
+export function DetailSectionHeading({ title, description, id }: { kicker?: string; title: string; description?: string; id?: string }) {
   return <div className="cbv1-section-heading cb-detail-section-heading">
-    <span>{kicker}</span><h2 id={id}>{title}</h2>{description && <p>{description}</p>}
+    <h2 id={id}>{title}</h2>{description && <p>{description}</p>}
   </div>;
 }
 

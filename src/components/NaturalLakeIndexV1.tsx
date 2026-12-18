@@ -53,7 +53,7 @@ export function NaturalLakeIndexV1({
     floatingNavigation={<V1FloatingNavigation/>}
     railLabel="Indice dei laghi"
     stageLabel="Mappa dei laghi"
-    railFooter={<p className="cbv1-rail__source"><a href="/fonti-e-crediti/">Fonti e crediti</a></p>}
+
     stage={<div className="cbv1-explore__map cbv1-lakes__stage">
       <AlpineAtlasMap places={NO_PLACES} kind="borgo" naturalPolygons={polygons}
         naturalPoints={g1Points}
@@ -84,7 +84,7 @@ export function NaturalLakeIndexV1({
       </div></details>
     <IndexTemplate
       filters={filters}
-      title="LAGHI."
+      title="Laghi"
       description="Laghi alpini, invasi e specchi d'acqua, da esplorare sulla mappa."
       headingSlot={<div className="cbv1-lakes__counts">
         <span>ATLANTE / GEOGRAFIA / ACQUA</span>

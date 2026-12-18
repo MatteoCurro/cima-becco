@@ -201,7 +201,6 @@ export function GymsPage() {
   ).sort((a,b) => a.name.localeCompare(b.name,'it')), [gyms, region, discipline, query]);
   const points = useMemo(() => filtered.flatMap(gymMapPoint), [filtered]);
   const selectedGym = filtered.find(x => x.slug === selected);
-  const usesAnncsu = filtered.some(gym => gym.position?.provider === 'anncsu');
   const detail = gyms?.find(x => x.slug === slug);
   const galleryPresentation = useGymGalleryPresentation(PANEL_ENABLED ? (slug ? detail?.id : '*') : undefined);
   if (detail) return <GymDossier key={detail.id} gym={detail}
@@ -221,13 +220,13 @@ export function GymsPage() {
   </div> : <div className="cbv1-org__stage-fallback"><strong>POSIZIONI DOCUMENTATE.</strong><p>Nessun punto verificato per i risultati attuali.</p></div>;
   return <AtlasShell layout="index" brand={<V1Brand />} categories={<V1Categories active="palestre" />}
     floatingNavigation={<V1FloatingNavigation />} railLabel="Indice delle palestre di arrampicata" stageLabel="Mappa delle palestre"
-    stage={stage} railFooter={<p className="cbv1-rail__source">Repertorio in ampliamento · <a href="https://www.openstreetmap.org/copyright">© contributori OpenStreetMap</a>{usesAnncsu && <> · Posizioni dei civici: <AnncsuCredit /></>}</p>}>
+    stage={stage}>
     {galleryPresentation.unavailable&&!galleryPresentation.loading&&<p role="status">Le foto delle palestre non sono disponibili in questo momento.{' '}
       <button type="button" className="btn btn-light" onClick={galleryPresentation.retry}>Riprova a caricare le foto</button>
     </p>}
     <IndexTemplate
-      title="PALESTRE." description="Arrampicata e boulder in Italia. Il repertorio è in ampliamento."
-      headingSlot={<span className="cbv1-index__eyebrow">ATLANTE / ARRAMPICATA</span>}
+      title="Palestre" description="Arrampicata e boulder in Italia. Il repertorio è in ampliamento."
+
       filters={<div className="cbv1-cai__filters">
         <label>Cerca palestra o città<input type="search" value={query} onChange={event => setQuery(event.target.value)} /></label>
         <label>Regione<select value={region} onChange={event => setRegion(event.target.value)}>

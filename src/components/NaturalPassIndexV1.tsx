@@ -27,7 +27,7 @@ export function NaturalPassIndexV1({items,allPoints,total,loaded,filters,onLoadM
     floatingNavigation={<V1FloatingNavigation />}
     railLabel="Indice dei passi e valichi verificati"
     stageLabel="Carta topografica dei valichi documentati"
-    railFooter={<p className="cbv1-rail__source">Identità e posizione da fonti riconciliate · <a href="/fonti-e-crediti/">Fonti e crediti</a></p>}
+
     stage={<div className="cbv1-explore__map">
       <AlpineAtlasMap places={NO_PLACES} kind="borgo" naturalPoints={allPoints}
         highlightedNaturalSlug={hovered}
@@ -38,9 +38,9 @@ export function NaturalPassIndexV1({items,allPoints,total,loaded,filters,onLoadM
   >
     <IndexTemplate
       filters={filters}
-      title="PASSI E VALICHI."
+      title="Passi e valichi"
       description="I passi alpini verificati, con quote documentate e denominazioni locali. La carta non certifica l'apertura dei collegamenti o la percorribilità dei sentieri."
-      headingSlot={<span className="cbv1-index__eyebrow">ATLANTE / GEOGRAFIA / VALICHI</span>}
+
       items={items}
       getKey={feature=>feature.id}
       emptyMessage={loaded?'Nessun valico corrisponde alla ricerca.':'Caricamento dei passi documentati…'}

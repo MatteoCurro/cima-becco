@@ -163,7 +163,7 @@ function FerrataDetail({entry}:{entry:FerrataDossier}){
         <section className="cb-location-section">
           <DetailSectionHeading kicker="05 / SICUREZZA" title="Prima di metterti in marcia"/>
           <p>{entry.planning}</p>
-          <p>Fonte descrittiva e metrica: <a href={source.url} target="_blank" rel="noopener noreferrer">{source.provider}</a>. Per attribuzioni e provenienza consulta <a href={import.meta.env.BASE_URL+'fonti-e-crediti/'}>Fonti e crediti</a>.</p>
+          <p>Fonte descrittiva e metrica: <a href={source.url} target="_blank" rel="noopener noreferrer">{source.provider}</a>.</p>
         </section>
       </ThemedDetailLayout>
     </main>
@@ -230,7 +230,7 @@ function ReviewedFerrataDetail({entry}:{entry:ReviewedVieferrate}){
           <DetailSectionHeading kicker="04 / PREPARAZIONE" title="Informazioni per pianificare"/>
           {planning&&<p>{planning}</p>}
           <p>Fonte storica: <a href={entry.sourceUrl} target="_blank" rel="noopener noreferrer">VieFerrate.it</a>.
-            Per attribuzioni e licenze consulta <a href={import.meta.env.BASE_URL+'fonti-e-crediti/'}>Fonti e crediti</a>.</p>
+            </p>
         </section>
       </ThemedDetailLayout>
     </main>
@@ -300,8 +300,7 @@ function CortinaSourceDetail({entry}:{entry:CortinaSourceDocument}){
             geografico verificato né una scheda tecnica completa: mancano posizione fisica del tracciato,
             verifica delle relazioni e, quando non presente, grado tecnico nella relativa scala.</p>
           <p>Fonte: <a href={entry.sourceUrl} target="_blank" rel="noopener noreferrer">
-            Cortina Marketing · articolo originale</a>. <a href={import.meta.env.BASE_URL+'fonti-e-crediti/'}>
-            Fonti e crediti</a>.</p>
+            Cortina Marketing · articolo originale</a>.</p>
         </section>
       </ThemedDetailLayout>
     </main>

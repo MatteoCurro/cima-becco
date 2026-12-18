@@ -16,7 +16,7 @@ import { SiteSearch } from './SearchBar';
 /** Marchio condiviso: segno brutalista e tipografia già in uso nel sito. */
 export function Wordmark({ size = 36, href = '/#', negative = false }: { size?: number; href?: string; negative?: boolean }) {
   return (
-    <a className={negative?'wordmark wordmark--negative':'wordmark'} href={href} aria-label="Cima Becco — home" title="Non è un cervo. Grazie.">
+    <a className={negative?'wordmark wordmark--negative':'wordmark'} href={href} aria-label="Cima Becco — home">
       <span className="brandShape" aria-hidden="true"><svg viewBox="0 0 42 42" fill="none" width={size} height={size}>
             <path d="M8 37L21 8 34 37" stroke="currentColor" strokeWidth="4.2"/>
             <path d="M5 4v5c0 6 6 8 10 13l6 8 6-8C31 17 37 15 37 9V4" stroke="currentColor" strokeWidth="4.2"/>
@@ -62,7 +62,7 @@ export function SiteHeader({ center = <SiteSearch />, sticky = false, floating =
         <div className={`site-header-left${floating ? ' cbv1-mobile-brand' : ''}`}><Wordmark /></div>
         <div className="site-header-center">{center}</div>
         <div className="site-header-right">
-          {minimal&&COMMUNITY_ACCOUNTS_READY&&<AccountMenu labelled={!compact}/>} 
+          {minimal&&COMMUNITY_ACCOUNTS_READY&&<AccountMenu labelled={!compact}/>}
           {minimal&&COMMUNITY_ACCOUNTS_READY&&<span className="cbv1-floating-divider" aria-hidden="true"/>}
           <button type="button" className="site-header-cta cb-explore-trigger" ref={triggerRef} aria-controls="cb-explore-menu" aria-expanded={exploreOpen} onClick={() => setExploreOpen(v => !v)}>Esplora <MenuIcon size={19}/></button>
           {!minimal&&<><a className="site-header-cta cb-plan-link" href="/#pianifica" aria-label="Pianifica un percorso"><FaIcon name="route" size={14}/> Pianifica</a>
@@ -78,16 +78,15 @@ export function SiteHeader({ center = <SiteSearch />, sticky = false, floating =
         <div id="cb-explore-menu" className="exploreOverlay" role="dialog" aria-modal="true" aria-label="Esplora Cima Becco">
           <div className="exploreInner">
             <div className="exploreTop">
-              <span className="brandOverline">CIMA BECCO / L'ATLANTE DELLA MONTAGNA</span>
+              <Wordmark negative/>
               <button type="button" className="overlayClose" aria-label="Chiudi Esplora"
                 onClick={()=>{setExploreOpen(false);triggerRef.current?.focus();}}>Chiudi <CloseIcon size={16}/></button>
             </div>
-            <h2>Fuori.<br/><em>Dentro.</em><br/>Ovunque.</h2>
-            <p className="exploreIntro">Scegli una direzione. La mappa ti porta lì.</p>
+            <h2>Esplora.</h2>
             {minimal && <div className="cbv1-global-search">{overlaySearch??<SiteSearch />}</div>}
             <div className="megaGroups">
-              {exploreGroups.map((group,index)=><section key={group.title}>
-                <span className="megaHeading">{String(index+1).padStart(2,'0')} / {group.title.toLocaleUpperCase('it-IT')}</span>
+              {exploreGroups.map((group)=><section key={group.title}>
+                <span className="megaHeading">{group.title}</span>
                 {group.items.map(item=>item.href
                   ?<a key={item.label} href={item.href} onClick={()=>setExploreOpen(false)}>
                     {item.label}<ExternalLinkIcon size={20}/></a>
@@ -96,11 +95,9 @@ export function SiteHeader({ center = <SiteSearch />, sticky = false, floating =
               <section className="megaSpecial">
                 <span className="megaHeading">IL FOCUS DEL GIORNO</span>
                 <a href="/" onClick={()=>setExploreOpen(false)}>Scopri la zona di oggi <ExternalLinkIcon size={20}/></a>
-                <p>Un territorio diverso ogni giorno. Le connessioni sono quelle documentate nell'Atlante.</p>
                 <a href="/#pianifica" onClick={()=>setExploreOpen(false)}>Pianifica un percorso <ExternalLinkIcon size={20}/></a>
                 <a href="/#import" onClick={event=>{setExploreOpen(false);openImportHere(event);}}>Carica GPX <ExternalLinkIcon size={20}/></a>
                 {COMMUNITY_ACCOUNTS_READY&&<a href="/#account" onClick={()=>setExploreOpen(false)}>Il mio Becco <ExternalLinkIcon size={20}/></a>}
-                <a href="/fonti-e-crediti/" onClick={()=>setExploreOpen(false)}>Fonti e crediti <ExternalLinkIcon size={20}/></a>
                 <StatisticsPreferencesButton className="cb-statistics-menu-link" onOpen={() => setExploreOpen(false)} />
               </section>
             </div>
@@ -114,7 +111,7 @@ export function SiteHeader({ center = <SiteSearch />, sticky = false, floating =
  * The same footer on every page. On the map it sits at the end of the list,
  * so it only shows once you have scrolled past the results.
  */
-export function SiteFooter({ openSourcePill = false }: { openSourcePill?: boolean }) {
+export function SiteFooter({ openSourcePill = false, compact = false }: { openSourcePill?: boolean; compact?: boolean }) {
   const [coverageOpen, setCoverageOpen] = useState(false);
   const [beccoClicks, setBeccoClicks] = useState(0);
   const beccoLines = [
@@ -123,6 +120,13 @@ export function SiteFooter({ openSourcePill = false }: { openSourcePill?: boolea
     'Se cercavi la discesa, lui non è il tipo giusto.',
     'Do veto more? Chiedilo al becco.',
   ];
+  if (compact) return <footer className="site-footer site-footer--compact">
+    <a href="/fonti-e-crediti/">Fonti e crediti</a>
+    <a href="/fonti-e-crediti/?sezione=sicurezza">Sicurezza</a>
+    <a href="/#privacy">Privacy</a>
+    <a href="/#contact">Contatti</a>
+    <StatisticsPreferencesButton className="site-footer-link" />
+  </footer>;
   return (
     <footer className={`site-footer${openSourcePill ? ' site-footer--featured' : ''}`}>
       <div className="site-footer-inner">
@@ -147,6 +151,7 @@ export function SiteFooter({ openSourcePill = false }: { openSourcePill?: boolea
             <a href="/catalogo/">Catalogo completo</a>
             <a href="/#routes">Rete sentieristica</a>
             <a href="/fonti-e-crediti/">Fonti e crediti</a>
+            <a href="/fonti-e-crediti/?sezione=sicurezza">Sicurezza</a>
             <a href="/#privacy">Privacy</a>
             <StatisticsPreferencesButton className="site-footer-link" />
             <a href="/#contact">Contatti</a>
@@ -160,7 +165,7 @@ export function SiteFooter({ openSourcePill = false }: { openSourcePill?: boolea
         </div>
         <div className="site-footer-base">
           <span>© Cima Becco · Ogni cima, un nuovo percorso.</span>
-          <span>Un progetto sperimentale. <a href="/fonti-e-crediti/">Fonti, attribuzioni e licenze</a></span>
+
           <div className="cb-footer-egg" data-awake={beccoClicks > 0}>
             <button type="button" className="cb-footer-egg-trigger" onClick={() => setBeccoClicks(n => n + 1)}
               aria-label="Stuzzica lo stambecco. Sblocca una battuta." title="Sì, il logo si può stuzzicare.">

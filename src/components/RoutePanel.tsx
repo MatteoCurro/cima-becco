@@ -477,6 +477,13 @@ export function RoutePanel({ placement = 'map', onToggleDock, fullDetail = false
   const km = totalDistanceM(route.coordinates) / 1000 || 1;
   const unavailable = elevation.pending ? 'Calcolo…' : 'Non disponibile';
 
+  const mainMetrics=<DetailMetrics label="Dati principali del percorso" items={[
+        { label: 'Distanza', value: units.distance(route.distanceM) },
+        { label: 'Dislivello positivo', icon: 'elevation-up', value: hasElevation ? units.height(elevation.gainM) : unavailable },
+        { label: 'Dislivello negativo', icon: 'elevation-down', value: hasElevation ? units.height(elevation.lossM) : unavailable },
+        { label: 'Tempo stimato', value: formatEstimate(estimate.minutes * 60), title: estimate.caption },
+        ...(route.downloads !== undefined ? [{ label: 'Download', value: String(route.downloads) }] : []),
+      ]}/>;
   return (
     <section className={`gpx-panel route-panel ${expanded ? 'expanded' : 'compact'}${folded ? ' folded' : ''}${sidebar ? ' in-sidebar' : ''}${fullDetail ? ' is-full-detail' : ''}`} aria-label={`Route: ${route.name}`} key={route.slug}>
       {sidebar ? (!fullDetail&&
@@ -491,7 +498,7 @@ export function RoutePanel({ placement = 'map', onToggleDock, fullDetail = false
       {folded && (
         <button type="button" className="route-panel-unfold" onClick={onUnfold} aria-label={`Show details for ${route.name}`} />
       )}
-      
+
       <header className="gpx-panel-head">
         <div className="route-panel-title">
           {fullDetail
@@ -507,6 +514,7 @@ export function RoutePanel({ placement = 'map', onToggleDock, fullDetail = false
             </button>
           </InfoTip>
         </div>
+        {fullDetail&&!editMode&&mainMetrics}
         <div className="gpx-panel-actions">
           {mine && !editMode && (
             <button
@@ -528,8 +536,8 @@ export function RoutePanel({ placement = 'map', onToggleDock, fullDetail = false
               <ShareIcon size={15} />
             </button>
           )}
-          <button type="button" className="gpx-icon-btn" onClick={() => downloadRoute(route)} aria-label="Download GPX" data-tip="Download GPX">
-            <DownloadIcon size={15} />
+          <button type="button" className={fullDetail?"cbv1-action-primary":"gpx-icon-btn"} onClick={() => downloadRoute(route)} aria-label="Download GPX" data-tip="Download GPX">
+            {fullDetail?"Scarica GPX":<DownloadIcon size={15} />}
           </button>
           {!sidebar && (
             <button type="button" className="gpx-close" onClick={onClose} aria-label="Close route">
@@ -538,11 +546,11 @@ export function RoutePanel({ placement = 'map', onToggleDock, fullDetail = false
           )}
         </div>
       </header>
-      {fullDetail&&<figure className="cb-route-hero">
+      {fullDetail&&route.photos?.[0]&&<figure className="cb-route-hero">
         {route.photos?.[0]?<img src={route.photos[0].url} loading="lazy" alt={route.photos[0].caption||displayTitle}/>:
           <div className="cb-route-hero-fallback" role="img" aria-label="Illustrazione topografica del sentiero: fotografia non disponibile"/>}
         <figcaption><span>{routeKind.kind==='ferrata'?(routeKind.evidence==='inferred'?'POSSIBILE VIA FERRATA':'VIA FERRATA'):routeKind.kind==='attrezzato'?'ITINERARIO ATTREZZATO · DA VERIFICARE':'SENTIERO / ESCURSIONE'}</span>
-          {route.photos?.[0]?<small>Foto: {route.photos[0].author||'Wikimedia Commons'} · {route.photos[0].license||'Licenza nella fonte'}</small>:<small>Foto da documentare</small>}</figcaption>
+          </figcaption>
       </figure>}
       {fullDetail&&<DetailJumpNav items={[
         {id:'cb-route-summary',label:'In breve',icon:'route'},
@@ -579,12 +587,11 @@ export function RoutePanel({ placement = 'map', onToggleDock, fullDetail = false
         <>
       {fullDetail&&<AtlasDossierBlocks record={route} placement="alerts"/>}
       {(routeKind.kind==='ferrata'||routeKind.kind==='attrezzato')&&<div className="cb-route-equipment-warning" role="note">
-        <strong>{routeKind.evidence==='inferred'?'TIPOLOGIA TECNICA DA CONFERMARE':'ATTENZIONE: PERCORSO ATTREZZATO'}</strong>
-        <p>{routeKind.reason}. Un GPX non documenta protezioni, esposizione, condizioni degli infissi né chiusure.
-          {routeKind.kind==='ferrata'?' Per affrontare una ferrata occorrono preparazione e dispositivi di protezione specifici; verifica una relazione tecnica aggiornata.':' Verifica con una fonte qualificata se occorre il kit da ferrata.'}</p>
+        <strong>{routeKind.evidence==='inferred'?'TIPOLOGIA TECNICA DA CONFERMARE':'PERCORSO ATTREZZATO'}</strong>
+        <p>{routeKind.reason}</p>
       </div>}
       <div id={fullDetail?'cb-route-summary':undefined} className="cima-trail-mood">
-        <strong className={`cima-mood-pill cima-mood-pill--${mood.level}`} title={mood.basis}>{mood.quip}</strong>
+        {!fullDetail&&<strong className={`cima-mood-pill cima-mood-pill--${mood.level}`} title={mood.basis}>{mood.quip}</strong>}
         <span className="cima-mood-technical">{mood.label}</span>
         <span className="cima-trail-area">{region}{route.loop ? ' · Anello' : ''}</span>
       </div>
@@ -593,19 +600,13 @@ export function RoutePanel({ placement = 'map', onToggleDock, fullDetail = false
         routeKind.kind==='ferrata'&&routeKind.evidence==='catalogued'?'ferrata':'trail'
       } entityId={route.slug} name={route.name}/>}
 
-      {(fullDetail||expanded)&&<div className="cb-route-effort-explanation">
-        <strong>Perché questa etichetta?</strong>
+      {(!fullDetail&&expanded)&&<div className="cb-route-effort-explanation">
         <p>{mood.explanation}</p>
       </div>}
-      <DetailMetrics label="Dati principali del percorso" items={[
-        { label: 'Distanza', value: units.distance(route.distanceM) },
-        { label: 'Dislivello positivo', icon: 'elevation-up', value: hasElevation ? units.height(elevation.gainM) : unavailable },
-        { label: 'Dislivello negativo', icon: 'elevation-down', value: hasElevation ? units.height(elevation.lossM) : unavailable },
-        { label: 'Tempo stimato', value: formatEstimate(estimate.minutes * 60), title: estimate.caption },
-        ...(route.downloads !== undefined ? [{ label: 'Download', value: String(route.downloads) }] : []),
-      ]}/>
+      {!fullDetail&&mainMetrics}
 
       <div id={fullDetail?'cb-route-elevation':undefined} className={fullDetail?'cb-detail-group cb-route-elevation-section':undefined}>
+        {fullDetail&&<DetailSectionHeading title="Profilo altimetrico"/>}
         {hasElevation ? (
           <ElevationProfile points={elevation.points} height={sidebar ? 132 : 72} hoverIndex={hoverIndex} onHoverIndex={onHoverIndex} />
         ) : (
@@ -615,12 +616,11 @@ export function RoutePanel({ placement = 'map', onToggleDock, fullDetail = false
 
       {!fullDetail && route.photos?.[0] && <figure className="cima-route-cover">
         <img src={route.photos[0].url} alt={route.photos[0].caption || displayTitle} loading="lazy" />
-        <small>Fotografia: {route.photos[0].author || 'Wikimedia Commons'} · {route.photos[0].license || 'licenza nella fonte'}</small>
       </figure>}
       {route.stops && route.stops.length > 0 && (
         <section id={fullDetail?'cb-route-destinations':undefined} className={fullDetail?'cb-route-destinations cb-detail-group':'cb-route-destinations'} aria-label="Rifugi e località vicine alla traccia">
-          <h3>RIFUGI &amp; POSTI DOVE FINIRE</h3>
-          <p>Questi luoghi sono stati trovati vicino alla traccia. Il sentiero non garantisce accesso diretto.</p>
+          <h3>Rifugi e località vicine</h3>
+          <p>Località nei pressi della traccia.</p>
           <div className="cb-route-destination-list">
             {route.stops.slice(0, 7).map((stop) => (
               <a key={stop.slug} href={alpinePlaceLink({kind:stop.kind,slug:stop.slug})}>
@@ -633,7 +633,7 @@ export function RoutePanel({ placement = 'map', onToggleDock, fullDetail = false
       )}
       {route.waterSources && route.waterSources.length>0 && (
         <section id={fullDetail?'cb-route-water':undefined} className={fullDetail?'cb-route-water cb-detail-group':'cb-route-water'} aria-label="Punti acqua nei pressi del GPX">
-          <strong>QUA L'ACQUA NON LA PORTA LO SHERPA.</strong>
+          <strong>Punti acqua</strong>
           <p>Nei dati cartografici risultano <b>{route.waterSources.length}</b> punti acqua entro 120 metri dalla traccia.
             {' '}{route.waterSources.filter(w=>w.potable==='yes').length} con indicazione OSM di potabilità; per gli altri non darla per scontata.</p>
           <div className="cb-route-water-points">
@@ -644,7 +644,6 @@ export function RoutePanel({ placement = 'map', onToggleDock, fullDetail = false
               </a>
             ))}
           </div>
-          <small>Prossimità geometrica ≠ accesso, disponibilità o sicurezza dell’acqua. Verifica sul posto.</small>
         </section>
       )}
       {reviewable && !reviewsState.error && (
@@ -698,7 +697,6 @@ export function RoutePanel({ placement = 'map', onToggleDock, fullDetail = false
                   route.operator ? `Gestore: ${route.operator}` : null,
                 ].filter(Boolean).join(' · ')}
               </p>
-              {(routeKind.kind === 'ferrata'||routeKind.kind==='attrezzato') && <p className="route-meta muted">{routeKind.label}: la sola traccia GPX non certifica condizioni, difficoltà tecnica, protezioni o accessibilità. Consulta una relazione e una fonte aggiornata.</p>}
             </section>
           )}
           <RouteSATSourceFacts routeSlug={route.slug} source={route.source} enabled={expanded} />
@@ -739,21 +737,10 @@ export function RoutePanel({ placement = 'map', onToggleDock, fullDetail = false
           <div id={fullDetail?'cb-route-photos':undefined} className={fullDetail?'route-photos cb-detail-group':'route-photos'}>
             <strong>Fotografie lungo il percorso</strong>
             {(route.photos ?? []).map((photo) => (
-              <a key={`${photo.url}-${photo.sourceUrl}`} className="route-photo-thumb" href={photo.sourceUrl} target="_blank" rel="noopener noreferrer" title={[photo.caption, photo.author, photo.license].filter(Boolean).join(' · ')}>
+              <a key={`${photo.url}-${photo.sourceUrl}`} className="route-photo-thumb" href={photo.url} target="_blank" rel="noopener noreferrer" title={photo.caption}>
                 <img src={photo.url} alt={photo.caption || `Fotografia associata a ${route.name}`} loading="lazy" />
               </a>
             ))}
-            {(route.photos ?? []).length > 0 && (
-              <p className="photo-credit small muted">
-                Fonti: {(route.photos ?? []).map((photo, i) => (
-                  <span key={photo.sourceUrl}>
-                    {i > 0 ? ' · ' : ''}
-                    <a href={photo.sourceUrl} target="_blank" rel="noopener noreferrer">{photo.author || 'Wikimedia Commons'}</a>
-                    {photo.license ? ` (${photo.license})` : ''}
-                  </span>
-                ))}
-              </p>
-            )}
             {routePhotos.map((photo) => (
               <button type="button" key={photo.id} className={`route-photo-thumb ${photo.kind}`} onClick={() => onFocusPhoto(photo)} title={photo.caption || (photo.kind === 'hazard' ? 'Hazard' : 'Photo')}>
                 <img src={photo.url} alt="" loading="lazy" />

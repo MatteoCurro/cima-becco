@@ -465,7 +465,6 @@ export function ClimbingCuratedPage(){
             {filteredSites.length===0&&!communityVisible.length&&<p className="cb-curated-empty">Nessuna falesia corrisponde ai filtri selezionati.</p>}
             {siteLimit<filteredSites.length&&<button className="cb-curated-loadmore" type="button"
               onClick={()=>setSiteLimit(n=>n+16)}>Carica altre falesie ({count(filteredSites.length-siteLimit)} rimanenti)</button>}
-            <p className="cb-curated-credits">Le foto associate alle vie sono pubblicate solo dopo la verifica della licenza e dell'identità. Tutte le fonti sono raccolte in <a href="/fonti-e-crediti/">Fonti e crediti</a>.</p>
           </section>
           <section className="cb-curated-map" aria-label="Mappa delle falesie">
             <div className="cb-curated-map-head"><h2>Falesie sulla mappa</h2>

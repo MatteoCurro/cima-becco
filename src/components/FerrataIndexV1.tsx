@@ -49,7 +49,7 @@ export function FerrataIndexV1({
     floatingNavigation={<V1FloatingNavigation />}
     railLabel="Indice delle vie ferrate e degli articoli documentali"
     stageLabel="Mappa delle ferrate"
-    railFooter={<p className="cbv1-rail__source"><a href="/fonti-e-crediti/">Fonti e crediti</a></p>}
+
     stage={<div className="cbv1-explore__map">
       <AlpineAtlasMap places={[]} kind="borgo" naturalPoints={mapPoints}
         naturalSourceLines={osmSourceLines}
@@ -70,9 +70,9 @@ export function FerrataIndexV1({
     {status}
     <IndexTemplate
       filters={filters}
-      title="FERRATE."
+      title="Ferrate"
       description="Vie ferrate documentate e tracciati cartografici, con dati e difficoltà quando disponibili."
-      headingSlot={<span className="cbv1-index__eyebrow">ATLANTE / PERCORSI ATTREZZATI</span>}
+
       items={items}
       getKey={item => item.id}
       emptyMessage={pending ? 'Caricamento delle schede…' : 'Nessuna ferrata corrisponde ai filtri.'}
