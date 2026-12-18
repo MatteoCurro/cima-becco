@@ -1,0 +1,77 @@
+{
+  "files": 283,
+  "compared_ids": 368,
+  "endpoint_counts": {
+    "at_most_1m": 339,
+    "1_to_25m": 21,
+    "more_than_150m": 4,
+    "25_to_150m": 4
+  },
+  "examples": {
+    "at_most_1m": {
+      "slug": "osm-hiking-13501072",
+      "endpointsMaxM": 1.0,
+      "versions": [
+        {
+          "digest": "c9c0eeafa09f3f029ab8124f7b6cfa780a860ace16df26f88dc970f7fd95882a",
+          "file": "public/data/routes-tiles/it_41_13_001.json",
+          "pointCount": 56
+        },
+        {
+          "digest": "5b2d06a2504905f0e76d9a134e203a470e211a18cd406fe58903a7d6059228b9",
+          "file": "data/osm2cai/new-routes-bulk-003-part-16.json.gz",
+          "pointCount": 243
+        }
+      ]
+    },
+    "1_to_25m": {
+      "slug": "osm-hiking-12148058",
+      "endpointsMaxM": 21.32,
+      "versions": [
+        {
+          "digest": "df50d6411ab9ab8d21bce9ca1d5f5ea95239e015588b62e6b528a20fd10df087",
+          "file": "public/data/routes-tiles/it_41_13_000.json",
+          "pointCount": 115
+        },
+        {
+          "digest": "70fe92bdb684201322447ea83358b7f444a12c408c18c20a3c84b357a9cf38ab",
+          "file": "data/osm2cai/new-routes-bulk-003-part-17.json.gz",
+          "pointCount": 892
+        }
+      ]
+    },
+    "more_than_150m": {
+      "slug": "osm-hiking-9298380",
+      "endpointsMaxM": 4048.21,
+      "versions": [
+        {
+          "digest": "173b6aba9c334fb1046191dff3b29d89134c3c77a082059e16d97dfb1da8235d",
+          "file": "public/data/routes-tiles/it_41_14_001.json",
+          "pointCount": 114
+        },
+        {
+          "digest": "ac869baf4b791f9cd8b2f25df3d3c47c244151f413144a5a64feb5090f2d6a26",
+          "file": "data/osm2cai/new-routes-bulk-003-part-01.json.gz",
+          "pointCount": 539
+        }
+      ]
+    },
+    "25_to_150m": {
+      "slug": "osm-hiking-12576169",
+      "endpointsMaxM": 75.0,
+      "versions": [
+        {
+          "digest": "b0dc3668246de4ca7e75b28fc09d92ce5e6c4794b23e80aba0d9cebfa2bc3fc5",
+          "file": "public/data/routes-tiles/it_41_13_001.json",
+          "pointCount": 85
+        },
+        {
+          "digest": "91c0f20ab7ecc8bca0de47c403740756c923066e278db5649be217bb94fe5621",
+          "file": "data/osm2cai/new-routes-bulk-003-part-16.json.gz",
+          "pointCount": 556
+        }
+      ]
+    }
+  },
+  "publicationAllowed": false
+}

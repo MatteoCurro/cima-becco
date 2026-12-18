@@ -1,0 +1,68 @@
+{
+  "schemaVersion": "CAI_PUBLIC_CONTACT_CANDIDATES_V1",
+  "reviewOnly": true,
+  "publishableDataset": false,
+  "checkedDate": "2026-12-08",
+  "sourcePolicy": "Telefono fisso indicato esplicitamente come recapito di sede o segreteria sul sito ufficiale della sezione. Non aggiungere telefoni personali, attribuiti a un ruolo individuale o a un rifugio.",
+  "stats": {
+    "profiles": 533,
+    "completeBaseline": 129,
+    "completeIfApplied": 133,
+    "existingTelephoneOverwrites": 0,
+    "changedContacts": 4
+  },
+  "rows": [
+    {
+      "organizationId": "org:cai:sezione:9210001",
+      "name": "Ligure-Genova",
+      "onlyWhenNoPublishedTelephone": true,
+      "scope": "Segreteria della sezione, Galleria Mazzini 7/3.",
+      "contact": {
+        "type": "telefono",
+        "value": "+39010592122",
+        "sourceId": "cai:sezione:9210001",
+        "sourceUrl": "https://www.cailiguregenova.it/contatti/",
+        "checkedAt": "2026-12-08"
+      }
+    },
+    {
+      "organizationId": "org:cai:sezione:9212068",
+      "name": "Ovada",
+      "onlyWhenNoPublishedTelephone": true,
+      "scope": "Contatti della sezione, Via XXV Aprile 10.",
+      "contact": {
+        "type": "telefono",
+        "value": "+390143822578",
+        "sourceId": "cai:sezione:9212068",
+        "sourceUrl": "https://www.caiovada.it/la-sede/",
+        "checkedAt": "2026-12-08"
+      }
+    },
+    {
+      "organizationId": "org:cai:sezione:9216022",
+      "name": "Legnano",
+      "onlyWhenNoPublishedTelephone": true,
+      "scope": "Telefono/fax della sezione, Via Roma 11/13. Non modificare la sede da questo lotto.",
+      "contact": {
+        "type": "telefono",
+        "value": "+390331598757",
+        "sourceId": "cai:sezione:9216022",
+        "sourceUrl": "https://www.cailegnano.it/",
+        "checkedAt": "2026-12-08"
+      }
+    },
+    {
+      "organizationId": "org:cai:sezione:9220028",
+      "name": "Montecchio Maggiore",
+      "onlyWhenNoPublishedTelephone": true,
+      "scope": "Telefono/fax della sede; la pagina usa Piazza e Via Duomo 1. Nessuna modifica all'indirizzo.",
+      "contact": {
+        "type": "telefono",
+        "value": "+390444491505",
+        "sourceId": "cai:sezione:9220028",
+        "sourceUrl": "https://organizzazione.cai.it/sez-montecchio-maggiore/contatti/",
+        "checkedAt": "2026-12-08"
+      }
+    }
+  ]
+}

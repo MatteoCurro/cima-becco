@@ -1,0 +1,28 @@
+{
+  "metadataCandidates": 401,
+  "afterNewHolds": 397,
+  "additionsFromRoadProofs": 6,
+  "heldAfterAudit": [
+    {
+      "osmId": 11178264,
+      "startLabel": "Cima La Rocchetta",
+      "reason": "apexAsStart"
+    },
+    {
+      "osmId": 12989804,
+      "startLabel": "Bv. sentiero 541",
+      "reason": "startLabelMissingOrGeneric"
+    },
+    {
+      "osmId": 13314253,
+      "startLabel": "Sentiero S",
+      "reason": "startLabelMissingOrGeneric"
+    },
+    {
+      "osmId": 16055819,
+      "startLabel": "Bv. Sentiero 507",
+      "reason": "startLabelMissingOrGeneric"
+    }
+  ],
+  "publishable": false
+}

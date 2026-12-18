@@ -1,0 +1,229 @@
+{
+  "scope": "published route geometry, not canonical CMS DB parity; pair audit only",
+  "source": "run 48266264814 matching artifact 16266090991, raw checkpoint 16263133008",
+  "published_manifest_sha256": "aed24cddaaae5b08ee42e8808729a6d25f58c3d692cb75f3933a9af1162cd7b3",
+  "published_count": 20370,
+  "equivalent_source_documents": 11,
+  "equivalent_pairs": 11,
+  "counts": {
+    "possible_equivalent_review": 10,
+    "not_in_public_manifest": 1
+  },
+  "pairs": [
+    {
+      "c2cId": 245170,
+      "publicSlug": "osm-hiking-14734488",
+      "original": {
+        "trail_id": "osm-hiking-14734488",
+        "relation_candidate": "possible_equivalent_review",
+        "itinerary_coverage": 1,
+        "trail_coverage": 0.9922,
+        "endpoint_difference_m": 57.5
+      },
+      "public": {
+        "relation_candidate": "possible_equivalent_review",
+        "itinerary_coverage": 1,
+        "trail_coverage": 0.9922,
+        "endpoint_difference_m": 57.5
+      },
+      "publicRecordPresent": true,
+      "publish": false,
+      "publicShapeSHA256": "ccc131825bab64a7699f1c1abad514d85fc41a91f6c13b05cce076fd6107c143"
+    },
+    {
+      "c2cId": 301340,
+      "publicSlug": "osm-hiking-9744527",
+      "original": {
+        "trail_id": "osm-hiking-9744527",
+        "relation_candidate": "possible_equivalent_review",
+        "itinerary_coverage": 0.9889,
+        "trail_coverage": 1,
+        "endpoint_difference_m": 84.2
+      },
+      "public": {
+        "relation_candidate": "possible_equivalent_review",
+        "itinerary_coverage": 0.9889,
+        "trail_coverage": 1,
+        "endpoint_difference_m": 84.2
+      },
+      "publicRecordPresent": true,
+      "publish": false,
+      "publicShapeSHA256": "9fe06573496353fbb356410a040194a0070cfd3d26b5a7c4aa885cca57ac66e5"
+    },
+    {
+      "c2cId": 371022,
+      "publicSlug": "osm-hiking-4156821",
+      "original": {
+        "trail_id": "osm-hiking-4156821",
+        "relation_candidate": "possible_equivalent_review",
+        "itinerary_coverage": 1,
+        "trail_coverage": 1,
+        "endpoint_difference_m": 29.7
+      },
+      "public": {
+        "relation_candidate": "possible_equivalent_review",
+        "itinerary_coverage": 1,
+        "trail_coverage": 1,
+        "endpoint_difference_m": 29.7
+      },
+      "publicRecordPresent": true,
+      "publish": false,
+      "publicShapeSHA256": "2e257c0c858d3cc836441c823f2d789589a9e9a78d3f5d5c6df28fe6563a7f63"
+    },
+    {
+      "c2cId": 701259,
+      "publicSlug": "osm-hiking-14452369",
+      "original": {
+        "trail_id": "osm-hiking-14452369",
+        "relation_candidate": "possible_equivalent_review",
+        "itinerary_coverage": 0.9954,
+        "trail_coverage": 1,
+        "endpoint_difference_m": 70.6
+      },
+      "public": {
+        "relation_candidate": "possible_equivalent_review",
+        "itinerary_coverage": 0.9954,
+        "trail_coverage": 1,
+        "endpoint_difference_m": 70.6
+      },
+      "publicRecordPresent": true,
+      "publish": false,
+      "publicShapeSHA256": "1745d586cbe892d01250960f40ba6b62457de8ad547dcfed67c5673291d41ab9"
+    },
+    {
+      "c2cId": 779994,
+      "publicSlug": "osm-hiking-9898858",
+      "original": {
+        "trail_id": "osm-hiking-9898858",
+        "relation_candidate": "possible_equivalent_review",
+        "itinerary_coverage": 0.9543,
+        "trail_coverage": 0.9529,
+        "endpoint_difference_m": 81.9
+      },
+      "public": {
+        "relation_candidate": "possible_equivalent_review",
+        "itinerary_coverage": 0.9543,
+        "trail_coverage": 0.9529,
+        "endpoint_difference_m": 81.9
+      },
+      "publicRecordPresent": true,
+      "publish": false,
+      "publicShapeSHA256": "c6bc495de469de6fa828b8afe5beb02f8dd8d6da7954f838500feb7ab6fa1331"
+    },
+    {
+      "c2cId": 923326,
+      "publicSlug": "osm-hiking-1983025",
+      "original": {
+        "trail_id": "osm-hiking-1983025",
+        "relation_candidate": "possible_equivalent_review",
+        "itinerary_coverage": 1,
+        "trail_coverage": 1,
+        "endpoint_difference_m": 11.1
+      },
+      "public": {
+        "relation_candidate": "possible_equivalent_review",
+        "itinerary_coverage": 1,
+        "trail_coverage": 1,
+        "endpoint_difference_m": 11.1
+      },
+      "publicRecordPresent": true,
+      "publish": false,
+      "publicShapeSHA256": "37cd7ef67249ea6b533693069a6ccd126441cd18b3c69b166f5db50cc67f9fc5"
+    },
+    {
+      "c2cId": 974503,
+      "publicSlug": "osm-hiking-13565368",
+      "original": {
+        "trail_id": "osm-hiking-13565368",
+        "relation_candidate": "possible_equivalent_review",
+        "itinerary_coverage": 0.9842,
+        "trail_coverage": 1,
+        "endpoint_difference_m": 55.4
+      },
+      "public": {
+        "relation_candidate": "possible_equivalent_review",
+        "itinerary_coverage": 0.9842,
+        "trail_coverage": 1,
+        "endpoint_difference_m": 55.4
+      },
+      "publicRecordPresent": true,
+      "publish": false,
+      "publicShapeSHA256": "664556c94afccc6626c1f9a5681b8b59c7c336a6f729566fbc561340b59d8e16"
+    },
+    {
+      "c2cId": 1033704,
+      "publicSlug": "osm-hiking-12314484",
+      "original": {
+        "trail_id": "osm-hiking-12314484",
+        "relation_candidate": "possible_equivalent_review",
+        "itinerary_coverage": 1,
+        "trail_coverage": 1,
+        "endpoint_difference_m": 8.6
+      },
+      "public": {
+        "relation_candidate": "possible_equivalent_review",
+        "itinerary_coverage": 1,
+        "trail_coverage": 1,
+        "endpoint_difference_m": 8.6
+      },
+      "publicRecordPresent": true,
+      "publish": false,
+      "publicShapeSHA256": "f50df311957adc633f56f4a04508b02459caabde629899243cf6a8cc469538a5"
+    },
+    {
+      "c2cId": 1131323,
+      "publicSlug": "osm-hiking-2382351",
+      "original": {
+        "trail_id": "osm-hiking-2382351",
+        "relation_candidate": "possible_equivalent_review",
+        "itinerary_coverage": 1,
+        "trail_coverage": 1,
+        "endpoint_difference_m": 2.9
+      },
+      "public": null,
+      "publicRecordPresent": false,
+      "publish": false
+    },
+    {
+      "c2cId": 1556516,
+      "publicSlug": "osm-hiking-12794030",
+      "original": {
+        "trail_id": "osm-hiking-12794030",
+        "relation_candidate": "possible_equivalent_review",
+        "itinerary_coverage": 1,
+        "trail_coverage": 0.9868,
+        "endpoint_difference_m": 105.5
+      },
+      "public": {
+        "relation_candidate": "possible_equivalent_review",
+        "itinerary_coverage": 1,
+        "trail_coverage": 0.9868,
+        "endpoint_difference_m": 105.5
+      },
+      "publicRecordPresent": true,
+      "publish": false,
+      "publicShapeSHA256": "78df0f11c58dfb5bd3e215510beb0524daa3f301d38eeda2658edb0eb9740b9f"
+    },
+    {
+      "c2cId": 1670610,
+      "publicSlug": "osm-hiking-14214875",
+      "original": {
+        "trail_id": "osm-hiking-14214875",
+        "relation_candidate": "possible_equivalent_review",
+        "itinerary_coverage": 0.9702,
+        "trail_coverage": 1,
+        "endpoint_difference_m": 5.1
+      },
+      "public": {
+        "relation_candidate": "possible_equivalent_review",
+        "itinerary_coverage": 0.9702,
+        "trail_coverage": 1,
+        "endpoint_difference_m": 5.1
+      },
+      "publicRecordPresent": true,
+      "publish": false,
+      "publicShapeSHA256": "3c61ab138b9007ae878fb74529017de057d07b05f43fd02f57b1b0ec7eb7af83"
+    }
+  ],
+  "publicationAllowed": false
+}

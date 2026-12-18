@@ -1,0 +1,773 @@
+{
+  "scope": "Technical proof, no route payload or statement of opening",
+  "publicTotal": 19778,
+  "priorSignedCAI": 19537,
+  "screen": {
+    "scope": "lead screen only: no route payload, availability inference or publication",
+    "signedInputIds": 3329,
+    "publicTotal": 19778,
+    "shardsFetched": 42,
+    "counts": {
+      "passingMetadataGeometry": 34,
+      "possibleDuplicates": 2,
+      "publicExactDuplicates": 1
+    },
+    "rows": [
+      {
+        "osmId": 3578768,
+        "caiId": 406,
+        "ref": "301",
+        "from": "Buggerru",
+        "to": "Buggerru",
+        "lengthM": 11672,
+        "publicRowsCompared": 47,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      },
+      {
+        "osmId": 8329851,
+        "caiId": 5637,
+        "ref": "657",
+        "from": "Intersezione percorso 649",
+        "to": "Intersezione percorso 658",
+        "lengthM": 5352,
+        "publicRowsCompared": 334,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      },
+      {
+        "osmId": 9818791,
+        "caiId": 22274,
+        "ref": "Q5",
+        "from": "Volta degli Asini",
+        "to": "Sentiero Q6",
+        "lengthM": 4348,
+        "publicRowsCompared": 272,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      },
+      {
+        "osmId": 10057704,
+        "caiId": 13088,
+        "ref": "811C",
+        "from": "Piano Dell'Arato",
+        "to": "Piano Dell'Arato",
+        "lengthM": 4297,
+        "publicRowsCompared": 1362,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      },
+      {
+        "osmId": 11098448,
+        "caiId": 10613,
+        "ref": "339",
+        "from": "Li Coppi (Incrocio percorso 342)",
+        "to": "Valle dell'Obito",
+        "lengthM": 2218,
+        "publicRowsCompared": 560,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      },
+      {
+        "osmId": 11783850,
+        "caiId": 5965,
+        "ref": "198",
+        "from": "ORTE",
+        "to": "PERCORSO 103 ORTE SCALO",
+        "lengthM": 5876,
+        "publicRowsCompared": 334,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      },
+      {
+        "osmId": 12117393,
+        "caiId": 3578,
+        "ref": "494C",
+        "from": "Colle Mazzolino",
+        "to": "Colle Mazzolino",
+        "lengthM": 1471,
+        "publicRowsCompared": 226,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      },
+      {
+        "osmId": 12237921,
+        "caiId": 21777,
+        "ref": "439A",
+        "from": "Bivio sentiero 439",
+        "to": "Bivio sentiero 438",
+        "lengthM": 1094,
+        "publicRowsCompared": 334,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      },
+      {
+        "osmId": 12574565,
+        "caiId": 10624,
+        "ref": "962",
+        "from": "CAI 962B (Loc. La Valliera)",
+        "to": "Immissioni in CAI 915",
+        "lengthM": 1544,
+        "publicRowsCompared": 242,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      },
+      {
+        "osmId": 12591237,
+        "caiId": 9548,
+        "ref": "103",
+        "from": "Serro Schiavo",
+        "to": "San Luca",
+        "lengthM": 38995,
+        "publicRowsCompared": 113,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      },
+      {
+        "osmId": 12613540,
+        "caiId": 21614,
+        "ref": "734C",
+        "from": "Piano della Salute",
+        "to": "Fontana Speranza",
+        "lengthM": 3883,
+        "publicRowsCompared": 30,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      },
+      {
+        "osmId": 12675345,
+        "caiId": 21527,
+        "ref": "315",
+        "from": "Scutello",
+        "to": "Maru",
+        "lengthM": 4122,
+        "publicRowsCompared": 118,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      },
+      {
+        "osmId": 12680150,
+        "caiId": 4356,
+        "ref": "313E",
+        "from": "Fosso del Baraccone",
+        "to": "Fosso del Baraccone",
+        "lengthM": 1850,
+        "publicRowsCompared": 118,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      },
+      {
+        "osmId": 12697347,
+        "caiId": 21553,
+        "ref": "417",
+        "from": "Incrocio sentiero 416A",
+        "to": "Passaturo del Melillo",
+        "lengthM": 8076,
+        "publicRowsCompared": 118,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      },
+      {
+        "osmId": 12697414,
+        "caiId": 21525,
+        "ref": "401",
+        "from": "Caporosa",
+        "to": "Lorica",
+        "lengthM": 15859,
+        "publicRowsCompared": 118,
+        "draftRowsCompared": 400,
+        "matches": [
+          {
+            "scope": "live",
+            "slug": "osm-hiking-7159128",
+            "sameEdges": false
+          }
+        ],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": true
+      },
+      {
+        "osmId": 12697460,
+        "caiId": 21551,
+        "ref": "413",
+        "from": "Serra le Differenze",
+        "to": "Timpone Grillo",
+        "lengthM": 6822,
+        "publicRowsCompared": 118,
+        "draftRowsCompared": 400,
+        "matches": [
+          {
+            "scope": "live",
+            "slug": "osm-hiking-12721647",
+            "sameEdges": true
+          }
+        ],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": true
+      },
+      {
+        "osmId": 13166456,
+        "caiId": 19341,
+        "ref": "729B",
+        "from": "Intersezione percorso 729",
+        "to": "Intersezione percorso 743",
+        "lengthM": 2217,
+        "publicRowsCompared": 334,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      },
+      {
+        "osmId": 13487585,
+        "caiId": 1315,
+        "ref": "814",
+        "from": "Sa Coa de Is Mastinaxus",
+        "to": "Maidopis (Mai Topis)",
+        "lengthM": 5672,
+        "publicRowsCompared": 35,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      },
+      {
+        "osmId": 13959205,
+        "caiId": 10488,
+        "ref": "975",
+        "from": "Valle Maio",
+        "to": "Coreno Ausonio",
+        "lengthM": 10739,
+        "publicRowsCompared": 242,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      },
+      {
+        "osmId": 14099643,
+        "caiId": 837,
+        "ref": "103",
+        "from": "Lago di Vico sentiero 120D",
+        "to": "La Botte - Vetralla",
+        "lengthM": 10417,
+        "publicRowsCompared": 334,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      },
+      {
+        "osmId": 14259970,
+        "caiId": 16677,
+        "ref": "654",
+        "from": "Fonte della Moscosa - Incrocio sentiero 651",
+        "to": "Serra Magliano - Incrocio Sentiero 610",
+        "lengthM": 9069,
+        "publicRowsCompared": 242,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      },
+      {
+        "osmId": 15081979,
+        "caiId": 17038,
+        "ref": "387",
+        "from": "Croce di Roccafranca",
+        "to": "Rasenna",
+        "lengthM": 12233,
+        "publicRowsCompared": 560,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      },
+      {
+        "osmId": 15831135,
+        "caiId": 10457,
+        "ref": "654A",
+        "from": "Intersezione percorso 654",
+        "to": "Intersezione percorso 640",
+        "lengthM": 2180,
+        "publicRowsCompared": 334,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      },
+      {
+        "osmId": 15831184,
+        "caiId": 10459,
+        "ref": "654B",
+        "from": "Intersezione percorso 654",
+        "to": "Intersezione percorso 640",
+        "lengthM": 1736,
+        "publicRowsCompared": 334,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      },
+      {
+        "osmId": 15831189,
+        "caiId": 15804,
+        "ref": "654C",
+        "from": "Intersezione percorso 654",
+        "to": "Intersezione percorso 654B",
+        "lengthM": 1701,
+        "publicRowsCompared": 334,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      },
+      {
+        "osmId": 15831191,
+        "caiId": 15798,
+        "ref": "654D",
+        "from": "Intersezione percorso 654",
+        "to": "Intersezione percorso 640",
+        "lengthM": 1387,
+        "publicRowsCompared": 334,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      },
+      {
+        "osmId": 15968752,
+        "caiId": 12224,
+        "ref": "230V",
+        "from": "bivio sentiero 230",
+        "to": "Barbarasa",
+        "lengthM": 1901,
+        "publicRowsCompared": 19,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      },
+      {
+        "osmId": 15981646,
+        "caiId": 4521,
+        "ref": "805",
+        "from": "incrocio sentiero 804",
+        "to": "incrocio sentiero 802",
+        "lengthM": 11156,
+        "publicRowsCompared": 27,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      },
+      {
+        "osmId": 16618632,
+        "caiId": 13652,
+        "ref": "516A",
+        "from": "Marsia",
+        "to": "Cippo Giovanni Nazzaro",
+        "lengthM": 2157,
+        "publicRowsCompared": 226,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      },
+      {
+        "osmId": 17853099,
+        "caiId": 6074,
+        "ref": "650A",
+        "from": "Intersezione percorso 650",
+        "to": "Intersezione percorso 740",
+        "lengthM": 2126,
+        "publicRowsCompared": 334,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      },
+      {
+        "osmId": 17853139,
+        "caiId": 6071,
+        "ref": "652A",
+        "from": "Intersezione percorso 652",
+        "to": "Intersezione percorso 740",
+        "lengthM": 1645,
+        "publicRowsCompared": 334,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      },
+      {
+        "osmId": 17858267,
+        "caiId": 4727,
+        "ref": "651B",
+        "from": "Intersezione percorso 651A",
+        "to": "Intersezione percorso 652D",
+        "lengthM": 1159,
+        "publicRowsCompared": 334,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      },
+      {
+        "osmId": 17955175,
+        "caiId": 4640,
+        "ref": "659C",
+        "from": "Intersezione percorso 659",
+        "to": "Intersezione percorso 652C",
+        "lengthM": 1662,
+        "publicRowsCompared": 334,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      },
+      {
+        "osmId": 19995944,
+        "caiId": 30578,
+        "ref": "689P",
+        "from": "Rifugio Menaggio",
+        "to": "Monte Grona",
+        "lengthM": 1468,
+        "publicRowsCompared": 482,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      }
+    ]
+  },
+  "screenTestsPassed": 12,
+  "caiSourceAuditRegression": {
+    "osmId": 13123919,
+    "osmWay": 917545954,
+    "hazard": "landslide",
+    "d3HasNoTaggedHazardDespiteOrdinance": true
+  },
+  "nextGroupedResults": [
+    {
+      "osmId": 13959205,
+      "caiId": 10488,
+      "originalExact": true,
+      "ends": [
+        [
+          13.7777937,
+          41.3461332
+        ],
+        [
+          13.811553,
+          41.3656736
+        ]
+      ],
+      "fromLabel": "Valle Maio",
+      "toLabel": "Coreno Ausonio",
+      "lengthKm": 10.7,
+      "updatedAt": "2025-10-27 13:49:44",
+      "sourceHash": "b27ccf5808c2297fbebf601709f783ed78e0d822026d71549fed5823ea8cee0b",
+      "maxLateralM": [
+        1.848,
+        1.414
+      ],
+      "sourceFlags": [],
+      "maxGapM": 100.18,
+      "proofSources": [
+        "https://cailazio.org/wp-content/uploads/2019/06/Riepilogo-generale-pubblicazione-AREE.pdf#page=45"
+      ],
+      "editorialDisposition": "reserve",
+      "notes": "CAI Lazio identifies both towns and 10.7 km. Current CAI and regional snapshot have the same edges; zero near-duplicates and exact road access at Vallemaio (other end Coreno on Via Municipio/Via IV Novembre). No inference of open status.",
+      "startNode": 8652103467,
+      "sourceUrl": "https://osm2cai.cai.it/api/v2/hiking-route/10488",
+      "lengthM": 10739,
+      "publicRowsCompared": 242,
+      "draftRowsCompared": 400,
+      "identityMatches": []
+    },
+    {
+      "osmId": 15081979,
+      "caiId": 17038,
+      "originalExact": true,
+      "ends": [
+        [
+          12.9081372,
+          42.9382412
+        ],
+        [
+          12.9569749,
+          42.9348009
+        ]
+      ],
+      "fromLabel": "Croce di Roccafranca",
+      "toLabel": "Rasenna",
+      "lengthKm": 12.2,
+      "updatedAt": "2025-10-27 13:44:04",
+      "sourceHash": "e748c56d52914663b5b9af87c21debef8e27073419f20f8a0f2b664aa9dbe8ac",
+      "maxLateralM": [
+        6.554,
+        6.707
+      ],
+      "sourceFlags": [],
+      "maxGapM": 126.29,
+      "proofSources": [
+        "https://www.montagneaperte.it/itinerarieluoghi/croce-di-roccafranca-sellano/",
+        "https://www.sibilliniguide.com/sentieri/sentiero-387/"
+      ],
+      "editorialDisposition": "reserve",
+      "notes": "CAI register current geometry exactly matches snapshot; same ends on municipal road at Croce di Roccafranca and track junction at Rasenna. The Roccafranca–Sellano reference corroborates access only; never use its geometry or label the 387 route as ending in Sellano.",
+      "startNode": 82601365,
+      "sourceUrl": "https://osm2cai.cai.it/api/v2/hiking-route/17038",
+      "lengthM": 12233,
+      "publicRowsCompared": 560,
+      "draftRowsCompared": 400,
+      "identityMatches": []
+    },
+    {
+      "osmId": 12613540,
+      "caiId": 21614,
+      "originalExact": true,
+      "ends": [
+        [
+          16.2268071,
+          38.5262491
+        ],
+        [
+          16.2490507,
+          38.5175475
+        ]
+      ],
+      "fromLabel": "Piano della Salute",
+      "toLabel": "Fontana Speranza",
+      "lengthKm": 3.9,
+      "updatedAt": "2025-10-27 13:47:27",
+      "sourceHash": "5fe6e00a470c9fd6af7bce9f51a7cd37b283b8feda1745a6c083307c89fbc7ab",
+      "maxLateralM": [
+        8.691,
+        6.678
+      ],
+      "sourceFlags": [],
+      "maxGapM": 90.49,
+      "proofSources": [],
+      "editorialDisposition": "held",
+      "notes": "Both exact ends are track junctions; no confirmed public road access or distinct access evidence from park or town.",
+      "startNode": null,
+      "sourceUrl": "https://osm2cai.cai.it/api/v2/hiking-route/21614",
+      "lengthM": 3883,
+      "publicRowsCompared": 30,
+      "draftRowsCompared": 400,
+      "identityMatches": []
+    },
+    {
+      "osmId": 11783850,
+      "caiId": 5965,
+      "originalExact": true,
+      "ends": [
+        [
+          12.3804191,
+          42.4605178
+        ],
+        [
+          12.4022449,
+          42.4394478
+        ]
+      ],
+      "fromLabel": "ORTE",
+      "toLabel": "PERCORSO 103 ORTE SCALO",
+      "lengthKm": 5.9,
+      "updatedAt": "2025-10-27 13:49:29",
+      "sourceHash": "d53ed50ae7145642d1e2e7b30337f8afdcfae8d67c3071c87580b9180d9d851f",
+      "maxLateralM": [
+        31.321,
+        2.591
+      ],
+      "sourceFlags": [
+        [
+          1447530019,
+          {
+            "access": "yes",
+            "barrier": "gate",
+            "foot": "yes"
+          }
+        ],
+        [
+          7826745108,
+          {
+            "barrier": "gate",
+            "foot": "yes"
+          }
+        ]
+      ],
+      "maxGapM": 121.46,
+      "proofSources": [
+        "https://caiviterbo.it/index.php/sentiericai/track/nuovo-198"
+      ],
+      "editorialDisposition": "held",
+      "notes": "Official endpoint is junction of 103 from Orte Scalo, not the station. Actual current start at Via della Rocca shifted from historical CAI start; exact access has not been reconciled.",
+      "startNode": null,
+      "sourceUrl": "https://osm2cai.cai.it/api/v2/hiking-route/5965",
+      "lengthM": 5876,
+      "publicRowsCompared": 334,
+      "draftRowsCompared": 400,
+      "identityMatches": []
+    },
+    {
+      "osmId": 14099643,
+      "caiId": 837,
+      "originalExact": true,
+      "ends": [
+        [
+          12.0906972,
+          42.3012918
+        ],
+        [
+          12.1380008,
+          42.3556395
+        ]
+      ],
+      "fromLabel": "Lago di Vico sentiero 120D",
+      "toLabel": "La Botte - Vetralla",
+      "lengthKm": 10.4,
+      "updatedAt": "2025-10-27 13:42:49",
+      "sourceHash": "1be18d320cbabc4174632665ae56fcaacc944d6949b74199c72f6798dcc3facd",
+      "maxLateralM": [
+        93.919,
+        350.38
+      ],
+      "sourceFlags": [
+        [
+          870549641,
+          {
+            "foot": "yes"
+          }
+        ]
+      ],
+      "maxGapM": 153.06,
+      "proofSources": [
+        "https://camminotuscia103.it/index.php/tracce/track/4-san-martino-al-cimino-la-botte"
+      ],
+      "editorialDisposition": "held",
+      "notes": "CAI variant is stable in the two sources, but the live OSM comparison diverges up to 350m and both shape and an end need reconciliation; do not extend to town by analogy.",
+      "startNode": null,
+      "sourceUrl": "https://osm2cai.cai.it/api/v2/hiking-route/837",
+      "lengthM": 10417,
+      "publicRowsCompared": 334,
+      "draftRowsCompared": 400,
+      "identityMatches": []
+    }
+  ],
+  "roadNodeHistoryReserve": {
+    "osmId": 15345354,
+    "caiId": 2790,
+    "sourceGeometryMatches": true,
+    "ref": "139E",
+    "node": 1319156447,
+    "nodeOldVersion": 3,
+    "nodeNewVersion": 4,
+    "nodeUpdatedAt": "2026-04-11T15:14:33Z",
+    "nodeDeltaM": 1.098,
+    "sameRoadWays": [
+      459222317,
+      1028108138
+    ],
+    "localChapter": "https://www.caiviterbo.it/index.php/sentiericai/track/139e-santorsio-139",
+    "startHistoricalCoordinate": [
+      12.0930756,
+      42.209765
+    ],
+    "oppositeEndpoint": [
+      12.0721201,
+      42.2002595
+    ],
+    "lengthM": 2447,
+    "maxStepM": 150.09,
+    "currentOsmVsCaiMaxM": 5.925,
+    "caiVsCurrentOsmMaxM": 6.389,
+    "osmTagsReview": [],
+    "liveCompared": 334,
+    "draftCompared": 400,
+    "duplicates": [],
+    "caiIssuesStatus": "percorribile",
+    "caiIssuesLastUpdate": "2024-02-20T23:00:00.000000Z",
+    "currentOpenClaim": false,
+    "sourceHash": "52e19319a7d0044910c91cf0be6a0527bdf2963dfce68e7f72580a63fb34411e",
+    "osmHistoryHash": "31599022d826ecc63a228129a79a43f82258c4d4127098aec7d4d957c7560623",
+    "sourceStatusNotFresh": true,
+    "historicalRoadCoordinatesAreUnmodified": true
+  },
+  "knownCatalogueDuplicate": {
+    "osmId": 12697460,
+    "publicSlug": "osm-hiking-12721647",
+    "sameEdges": true,
+    "ref": "413"
+  },
+  "operatorHold": {
+    "osmId": 9842818,
+    "ref": "D3",
+    "start": "Abbazia San Liberatore",
+    "end": "Roccamontepiano",
+    "latestOrderDate": "2026-10-19",
+    "orderNumber": 15,
+    "parkOrderUrl": "https://www.parcomajella.it/chiusura-sentiero-d3-2.htm",
+    "parkIdentificationUrl": "https://www.parcomajella.it/D3-da-San-Liberatore-a-Majella-a-area-picnic-Montepiano.htm",
+    "earlierReopeningDate": "2026-07-20",
+    "currentRevocationFound": false,
+    "originalStageAndOsmExactEdges": 246,
+    "osmResponseSha256": "4f75a316b112405f77d0a1016e613cb6f5914e9c94203a6a08ccf2ae8e69ff03"
+  },
+  "reserveIds": [
+    15345354,
+    13959205,
+    15081979
+  ],
+  "documentedReservesOverall": 16,
+  "upperBounds": {
+    "remainingAmbiguities": 6,
+    "allAmbiguitiesResolved": 391,
+    "keepAllAmbiguitiesAside": 385
+  },
+  "isolatedGpxMergeTree": {
+    "main": "44cd60f7754f26c6007546329f94e8d7a6b0ef7c",
+    "gpxHead": "6c89f10b2e97a7913ce2ec9fc681d58f24e4f4b2",
+    "base": "66a5d5271016451ef4d502ce2b4d7adb15ea6a0f",
+    "mergeTree": "fb0a8d520663c42ab58da3b60e5df6966301838c",
+    "conflicts": 0,
+    "merged": false,
+    "runtimeFeatureOn": false
+  },
+  "buggerruWarningLead": {
+    "osmId": 3578768,
+    "ref": "301",
+    "status": "held; need extent and disposition of rockfall warning",
+    "source": "https://www.sardegnasentieri.it/news/attenzione-sul-sentiero-301-cala-domestica-segnalati-alcuni-distacchi-dalla-parete-rocciosa"
+  }
+}

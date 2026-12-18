@@ -1,0 +1,736 @@
+{
+  "scope": "Riserva tecnica, nessuna asserzione campo/apertura, nessuna pubblicazione",
+  "time": "2026-12-08T08:24:00+01:00",
+  "rows": [
+    {
+      "relationId": 9573302,
+      "caiId": 16995,
+      "endpoints": [
+        [
+          13.9544613,
+          41.9689738
+        ],
+        [
+          13.8874962,
+          41.9480738
+        ]
+      ],
+      "caiLengthM": 7589.92,
+      "maxLegM": 123.1,
+      "caiEdges": 366,
+      "properties": {
+        "ref": "5",
+        "from": "Pettorano Sul Gizio",
+        "to": "Monte Genzana",
+        "issues_status": "sconosciuto",
+        "source": "survey:CAI",
+        "sda": 3,
+        "distance": 7.6
+      },
+      "osmEdges": 373,
+      "sharedEdges": 359,
+      "nearestNodes": [
+        [
+          1342146642,
+          0,
+          {}
+        ],
+        [
+          6460072568,
+          0,
+          {}
+        ]
+      ],
+      "wayHazards": [],
+      "archiveEdgesIdentical": true,
+      "osmVersusCaiVertexP95MaxMeters": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "connectedWays": [
+        [
+          {
+            "highway": "track",
+            "id": 119443072
+          },
+          {
+            "highway": "unclassified",
+            "id": 119443074
+          }
+        ],
+        [
+          {
+            "highway": "path",
+            "id": 127389563
+          },
+          {
+            "highway": "path",
+            "id": 688753175
+          },
+          {
+            "highway": "path",
+            "id": 688756022
+          }
+        ]
+      ],
+      "disposition": "reserve",
+      "display": "Sentiero 5 · Pettorano sul Gizio – Monte Genzana",
+      "source": "https://www.riservagenzana.it/sentiero.php?id_iti=6045",
+      "note": "Riserva conferma accesso da sorgente Gizio, la pendenza, estremi e specifiche di terreno. Non sostituire classificazione CAI EE, non confermare apertura.",
+      "screen": {
+        "osmId": 9573302,
+        "caiId": 16995,
+        "sda": 3,
+        "ref": "5",
+        "from": "Pettorano Sul Gizio",
+        "to": "Monte Genzana",
+        "lengthM": 7590,
+        "publicRowsCompared": 242,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      }
+    },
+    {
+      "relationId": 8368334,
+      "caiId": 20999,
+      "endpoints": [
+        [
+          12.6982388,
+          42.6185203
+        ],
+        [
+          12.7114342,
+          42.6105997
+        ]
+      ],
+      "caiLengthM": 8120.09,
+      "maxLegM": 161.47,
+      "caiEdges": 386,
+      "properties": {
+        "ref": "688",
+        "from": "Battiferro",
+        "to": "Strada Statale Flaminia",
+        "issues_status": "sconosciuto",
+        "source": "survey:CAI",
+        "sda": 3,
+        "distance": 8.1
+      },
+      "osmEdges": 390,
+      "sharedEdges": 376,
+      "nearestNodes": [
+        [
+          704729244,
+          0,
+          {}
+        ],
+        [
+          704729758,
+          0,
+          {}
+        ]
+      ],
+      "wayHazards": [],
+      "archiveEdgesIdentical": true,
+      "osmVersusCaiVertexP95MaxMeters": [
+        [
+          0,
+          1.78
+        ],
+        [
+          0,
+          1.78
+        ]
+      ],
+      "connectedWays": [
+        [
+          {
+            "highway": "tertiary",
+            "name": "Strada di Battiferro",
+            "id": 595895234
+          },
+          {
+            "highway": "track",
+            "id": 595899678
+          },
+          {
+            "highway": "tertiary",
+            "name": "Strada di Battiferro",
+            "id": 595899684
+          },
+          {
+            "highway": "unclassified",
+            "id": 595899685
+          }
+        ],
+        [
+          {
+            "highway": "tertiary",
+            "name": "Strada La Castagna",
+            "id": 56681722
+          },
+          {
+            "highway": "unclassified",
+            "name": "Vocabolo Cecalocco",
+            "id": 277071225
+          },
+          {
+            "highway": "tertiary",
+            "name": "Strada di Battiferro",
+            "id": 595899679
+          }
+        ]
+      ],
+      "ferrataOrderEndpointsDistancesM": [
+        1679.92,
+        1712.02
+      ],
+      "disposition": "hold",
+      "source": "https://gruppolavorosentiericaiterni.blogspot.com/p/blog-page_46.html",
+      "operatorDescription": "https://leterredeiborghiverdi.it/borghi-verdi/terni/il-borgo/",
+      "restriction": "https://organizzazione.cai.it/sez-terni/2021/11/ordinanza-contingibile-ed-urgente-a-tutela-della-pubblica-incolumita-ai-sensi-dellart-54-comma-4-del-d-lgs-267-2000-percorso-via-ferrata-di-val-di-serra-distacco-ancoraggi-porta-fu/",
+      "note": "Il divieto ferrata non si applica ai sentieri non attrezzati e gli estremi sono distanti. Estremo Castagna è su strada di Battiferro e strada La Castagna ma non è nodo SS3; verificare se titolo CAI indica località/innesto o un segmento mancante.",
+      "screen": {
+        "osmId": 8368334,
+        "caiId": 20999,
+        "sda": 3,
+        "ref": "688",
+        "from": "Battiferro",
+        "to": "Strada Statale Flaminia",
+        "lengthM": 8120,
+        "publicRowsCompared": 334,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      }
+    },
+    {
+      "relationId": 9251373,
+      "caiId": 22157,
+      "endpoints": [
+        [
+          14.2542448,
+          41.1912994
+        ],
+        [
+          14.2599737,
+          41.2283882
+        ]
+      ],
+      "caiLengthM": 5721.72,
+      "maxLegM": 85.95,
+      "caiEdges": 293,
+      "properties": {
+        "ref": "812",
+        "from": "Pontelatone",
+        "to": "Treglia - Trebula Baliensis",
+        "issues_status": "sconosciuto",
+        "source": "survey:CAI",
+        "sda": 3,
+        "distance": 5.7
+      },
+      "osmEdges": 264,
+      "sharedEdges": 247,
+      "nearestNodes": [
+        [
+          638947322,
+          0,
+          {}
+        ],
+        [
+          4011725825,
+          0,
+          {}
+        ]
+      ],
+      "wayHazards": [],
+      "archiveEdgesIdentical": true,
+      "osmVersusCaiVertexP95MaxMeters": [
+        [
+          25.29,
+          92.69
+        ],
+        [
+          220.65,
+          355.12
+        ]
+      ],
+      "connectedWays": [
+        [
+          {
+            "highway": "path",
+            "id": 665872024
+          },
+          {
+            "highway": "tertiary",
+            "name": "Strada Provinciale Barignano Liberi",
+            "ref": "SP189",
+            "id": 665872025
+          },
+          {
+            "highway": "tertiary",
+            "name": "Strada Provinciale Barignano Liberi",
+            "ref": "SP189",
+            "id": 1493660806
+          }
+        ],
+        [
+          {
+            "highway": "residential",
+            "id": 398411872
+          },
+          {
+            "highway": "path",
+            "id": 1493921373
+          },
+          {
+            "highway": "residential",
+            "id": 1493921374
+          }
+        ]
+      ],
+      "disposition": "hold",
+      "source": "https://www.caicaserta.it/escursioni/Pontelatone.pdf#page=1",
+      "note": "Capitolo CAI cita 812 nell'escursione, non è un riscontro completo: linea OSM attuale differisce fino a 355,12 m. Revoca sul ponte di Via Roma non copre il tema geometria; nessuna deviazione inventata.",
+      "screen": {
+        "osmId": 9251373,
+        "caiId": 22157,
+        "sda": 3,
+        "ref": "812",
+        "from": "Pontelatone",
+        "to": "Treglia - Trebula Baliensis",
+        "lengthM": 5722,
+        "publicRowsCompared": 34,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      }
+    },
+    {
+      "relationId": 9574438,
+      "caiId": 16991,
+      "endpoints": [
+        [
+          13.9619727,
+          41.9693839
+        ],
+        [
+          13.917186,
+          41.9401823
+        ]
+      ],
+      "caiLengthM": 7611.73,
+      "maxLegM": 72.32,
+      "caiEdges": 572,
+      "properties": {
+        "ref": "7",
+        "from": "Pettorano sul Gizio",
+        "to": "Rifugio La Fascia",
+        "issues_status": "sconosciuto",
+        "source": "survey:CAI",
+        "sda": 3,
+        "distance": 7.6
+      },
+      "osmEdges": 589,
+      "sharedEdges": 555,
+      "nearestNodes": [
+        [
+          736049371,
+          0,
+          {}
+        ],
+        [
+          1336134167,
+          0,
+          {}
+        ]
+      ],
+      "wayHazards": [],
+      "archiveEdgesIdentical": true,
+      "osmVersusCaiVertexP95MaxMeters": [
+        [
+          0,
+          0.01
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "connectedWays": [
+        [
+          {
+            "highway": "track",
+            "name": "Napoleonica",
+            "id": 491752035
+          },
+          {
+            "highway": "unclassified",
+            "id": 688874992
+          }
+        ],
+        [
+          {
+            "highway": "track",
+            "id": 118876105
+          },
+          {
+            "highway": "path",
+            "id": 302816084
+          },
+          {
+            "highway": "path",
+            "id": 302816091
+          },
+          {
+            "highway": "track",
+            "id": 688874989
+          }
+        ]
+      ],
+      "disposition": "reserve",
+      "display": "Sentiero 7 · Pettorano sul Gizio – Rifugio La Fascia",
+      "source": "https://www.riservagenzana.it/sentiero.php?id_iti=6042",
+      "note": "La Riserva indica 7,7 km e accesso Napoleonica. Riporta E, il catasto CAI corrente EE: conservare scala CAI EE e provenienze, non livellare la differenza.",
+      "screen": {
+        "osmId": 9574438,
+        "caiId": 16991,
+        "sda": 3,
+        "ref": "7",
+        "from": "Pettorano sul Gizio",
+        "to": "Rifugio La Fascia",
+        "lengthM": 7612,
+        "publicRowsCompared": 242,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      }
+    },
+    {
+      "relationId": 16119066,
+      "caiId": 13321,
+      "endpoints": [
+        [
+          15.0921525,
+          37.7741833
+        ],
+        [
+          15.1045154,
+          37.7804357
+        ]
+      ],
+      "caiLengthM": 1678.34,
+      "maxLegM": 42.5,
+      "caiEdges": 103,
+      "properties": {
+        "ref": "729A",
+        "from": "Piazzale Giarrita",
+        "to": "Serra Buffa",
+        "issues_status": "sconosciuto",
+        "source": "survey:CAI",
+        "sda": 3,
+        "distance": 1.7
+      },
+      "osmEdges": 103,
+      "sharedEdges": 72,
+      "nearestNodes": [
+        [
+          4826112759,
+          0,
+          {}
+        ],
+        [
+          665735897,
+          0,
+          {}
+        ]
+      ],
+      "wayHazards": [],
+      "archiveEdgesIdentical": true,
+      "osmVersusCaiVertexP95MaxMeters": [
+        [
+          3.92,
+          8.37
+        ],
+        [
+          4.14,
+          8.78
+        ]
+      ],
+      "connectedWays": [
+        [
+          {
+            "highway": "track",
+            "id": 52328477
+          },
+          {
+            "highway": "service",
+            "id": 490428983
+          }
+        ],
+        [
+          {
+            "highway": "track",
+            "id": 52328477
+          },
+          {
+            "highway": "track",
+            "foot": "yes",
+            "motor_vehicle": "forestry",
+            "id": 549123802
+          },
+          {
+            "highway": "track",
+            "id": 549721844
+          }
+        ]
+      ],
+      "disposition": "reserve",
+      "display": "Sentiero 729A · Piazzale Giarrita – Serra Buffa",
+      "source": "https://organizzazione.cai.it/sez-catania/wp-content/uploads/sites/16/2025/04/CAI-Catania-libretto-attivita-2025.pdf#page=76",
+      "operatorPlace": "https://unescoparcoetna.it/sentieri/case-bevacqua-contrada-giarrita/",
+      "note": "CAI Catania conferma numero e rifugio, Parco conferma contesto ma il suo dossier 729 descrive altro itinerario. Nodo d'accesso esatto sulla corsia di servizio, confermato da way 490428983. Non equivale a verifica di apertura o permessi per area sommitale.",
+      "screen": {
+        "osmId": 16119066,
+        "caiId": 13321,
+        "sda": 3,
+        "ref": "729A",
+        "from": "Piazzale Giarrita",
+        "to": "Serra Buffa",
+        "lengthM": 1678,
+        "publicRowsCompared": 30,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      }
+    },
+    {
+      "relationId": 9758811,
+      "caiId": 9552,
+      "endpoints": [
+        [
+          11.9744049,
+          36.7740738
+        ],
+        [
+          12.0179102,
+          36.7778333
+        ]
+      ],
+      "caiLengthM": 8148.64,
+      "maxLegM": 70.47,
+      "caiEdges": 879,
+      "properties": {
+        "ref": "971",
+        "from": "Zighidi",
+        "to": "Monte Gibéle",
+        "issues_status": "sconosciuto",
+        "source": "survey:CAI",
+        "sda": 3,
+        "distance": 8.1
+      },
+      "osmEdges": 886,
+      "sharedEdges": 739,
+      "nearestNodes": [
+        [
+          5424316993,
+          0,
+          {}
+        ],
+        [
+          2213657569,
+          0,
+          {}
+        ]
+      ],
+      "wayHazards": [],
+      "archiveEdgesIdentical": true,
+      "osmVersusCaiVertexP95MaxMeters": [
+        [
+          4.22,
+          10.67
+        ],
+        [
+          4.33,
+          8.92
+        ]
+      ],
+      "connectedWays": [
+        [
+          {
+            "highway": "path",
+            "id": 562709045
+          },
+          {
+            "highway": "unclassified",
+            "name": "Via Zighidì",
+            "id": 702150191
+          }
+        ],
+        [
+          {
+            "highway": "path",
+            "id": 211355997
+          },
+          {
+            "highway": "path",
+            "id": 212473112
+          },
+          {
+            "highway": "path",
+            "id": 702089500
+          }
+        ]
+      ],
+      "operatorClosureEndpointsDistanceToCaiM": [
+        5.12,
+        57.09
+      ],
+      "disposition": "exclude-candidate-not-in-held-lot",
+      "source": "https://www.parconazionalepantelleria.it/news-dettaglio.php?id=85209",
+      "note": "971 tocca area di interdizione Monte Gibéle. Divieto specifico già sufficiente per non aggiungere, revoca non trovata. Non aggiungere a esclusioni del lotto 004 perché non era nel lotto.",
+      "screen": {
+        "osmId": 9758811,
+        "caiId": 9552,
+        "sda": 3,
+        "ref": "971",
+        "from": "Zighidi",
+        "to": "Monte Gibéle",
+        "lengthM": 8149,
+        "publicRowsCompared": 0,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      }
+    },
+    {
+      "relationId": 19626473,
+      "caiId": 28841,
+      "endpoints": [
+        [
+          13.25514,
+          42.045736
+        ],
+        [
+          13.2429094,
+          42.0555926
+        ]
+      ],
+      "caiLengthM": 3981.26,
+      "maxLegM": 98.26,
+      "caiEdges": 633,
+      "properties": {
+        "ref": "539",
+        "from": "Piccola Svizzera - Tagliacozzo",
+        "to": "Via della Legna passando per Monte la Difesa",
+        "issues_status": "sconosciuto",
+        "source": "survey:CAI",
+        "sda": 3,
+        "distance": 4.5
+      },
+      "osmEdges": 500,
+      "sharedEdges": 464,
+      "nearestNodes": [
+        [
+          10276424379,
+          0,
+          {}
+        ],
+        [
+          5963647829,
+          0,
+          {}
+        ]
+      ],
+      "wayHazards": [],
+      "archiveEdgesIdentical": true,
+      "osmVersusCaiVertexP95MaxMeters": [
+        [
+          0,
+          8.46
+        ],
+        [
+          1.21,
+          7.55
+        ]
+      ],
+      "connectedWays": [
+        [
+          {
+            "highway": "path",
+            "id": 1123711238
+          },
+          {
+            "highway": "path",
+            "name": "Via della Legna",
+            "id": 1125025578
+          },
+          {
+            "highway": "path",
+            "id": 1125025582
+          }
+        ],
+        [
+          {
+            "highway": "track",
+            "name": "Via la Croce",
+            "service": "driveway",
+            "id": 631507359
+          },
+          {
+            "highway": "secondary",
+            "name": "Via Cappadocia",
+            "ref": "SP23",
+            "id": 1123696712
+          }
+        ]
+      ],
+      "disposition": "reserve",
+      "display": "Sentiero 539 · Tagliacozzo – Via della Legna per Monte la Difesa",
+      "source": "https://www.camminodisantommaso.org/il-progetto/percorso-a-piedi/tappa-7-camporotondo-tagliacozzo/",
+      "note": "Accesso effettivo lato Tagliacozzo da Via Cappadocia/SP23. Invertire solo verso di presentazione/GPX con lo stesso insieme di archi, non i metadati asimmetrici; 3,981 km misurati contro 4,5 dichiarati rimangono distinti, differenza 11,53% entro gate. Non usare l'inaugurazione del diverso 537-513-577C come prova.",
+      "screen": {
+        "osmId": 19626473,
+        "caiId": 28841,
+        "sda": 3,
+        "ref": "539",
+        "from": "Piccola Svizzera - Tagliacozzo",
+        "to": "Via della Legna passando per Monte la Difesa",
+        "lengthM": 3981,
+        "publicRowsCompared": 226,
+        "draftRowsCompared": 400,
+        "matches": [],
+        "exactPeerIds": [],
+        "needsManualIdentityReview": false
+      }
+    }
+  ],
+  "documentedReserveTotal": 22,
+  "upper": 394,
+  "upperWithoutTwoAmbiguous": 392,
+  "originalExclusions": 25,
+  "alreadyLive": 3,
+  "independent": {
+    "recapiti416": {
+      "head": "360502ab403618101f8a8e3f245f0f347e5a4744",
+      "mergeable": true,
+      "draft": true,
+      "sql": false,
+      "deployed": false
+    },
+    "gymThumbsManifestHttp": 404,
+    "kingRockHttp": 200
+  }
+}

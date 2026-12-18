@@ -1,0 +1,182 @@
+[
+  {
+    "osmId": 11156460,
+    "title": "SP52 - Monte Capitone · 451",
+    "caiId": 20205,
+    "sourceSda": 3,
+    "reverse": false,
+    "oldFirst": [
+      13.5541356,
+      42.7378051,
+      0
+    ],
+    "oldLast": [
+      13.5242181,
+      42.7659362,
+      0
+    ],
+    "first": [
+      13.5541356,
+      42.7378051,
+      0
+    ],
+    "last": [
+      13.5242181,
+      42.7659362,
+      0
+    ],
+    "startNodeId": 1459237426,
+    "elevationAvailable": false,
+    "nVertices": 305
+  },
+  {
+    "osmId": 15009924,
+    "title": "SR5 - Fonte Molanova · 517D",
+    "caiId": 2784,
+    "sourceSda": 3,
+    "reverse": true,
+    "oldFirst": [
+      13.2381997,
+      42.0651266,
+      0
+    ],
+    "oldLast": [
+      13.2213374,
+      42.0737448,
+      0
+    ],
+    "first": [
+      13.2213374,
+      42.0737448,
+      0
+    ],
+    "last": [
+      13.2381997,
+      42.0651266,
+      0
+    ],
+    "startNodeId": 2317268109,
+    "elevationAvailable": false,
+    "nVertices": 123
+  },
+  {
+    "osmId": 17271273,
+    "title": "S.P. 226 - Gamberale · M4",
+    "caiId": 23506,
+    "sourceSda": 3,
+    "reverse": true,
+    "oldFirst": [
+      14.2058224,
+      41.9050707,
+      0
+    ],
+    "oldLast": [
+      14.2122663,
+      41.8994148,
+      0
+    ],
+    "first": [
+      14.2122663,
+      41.8994148,
+      0
+    ],
+    "last": [
+      14.2058224,
+      41.9050707,
+      0
+    ],
+    "startNodeId": 11665287804,
+    "elevationAvailable": false,
+    "nVertices": 223
+  },
+  {
+    "osmId": 18165953,
+    "title": "SP50 - Su Semper Viu (incrocio 201-210)",
+    "caiId": 3830,
+    "sourceSda": 3,
+    "reverse": false,
+    "oldFirst": [
+      9.4100824,
+      40.5715767,
+      0
+    ],
+    "oldLast": [
+      9.419867,
+      40.6258425,
+      0
+    ],
+    "first": [
+      9.4100824,
+      40.5715767,
+      0
+    ],
+    "last": [
+      9.419867,
+      40.6258425,
+      0
+    ],
+    "startNodeId": 1640749836,
+    "elevationAvailable": false,
+    "nVertices": 345
+  },
+  {
+    "osmId": 19337712,
+    "title": "SP53 - Laghetto dei Tritoni · 407",
+    "caiId": 28566,
+    "sourceSda": 3,
+    "reverse": false,
+    "oldFirst": [
+      13.5955621,
+      42.7928557,
+      0
+    ],
+    "oldLast": [
+      13.5843243,
+      42.7927098,
+      0
+    ],
+    "first": [
+      13.5955621,
+      42.7928557,
+      0
+    ],
+    "last": [
+      13.5843243,
+      42.7927098,
+      0
+    ],
+    "startNodeId": 11163206493,
+    "elevationAvailable": false,
+    "nVertices": 73
+  },
+  {
+    "osmId": 21811719,
+    "title": "Valico Monte Salviano · 453",
+    "caiId": 31308,
+    "sourceSda": 3,
+    "reverse": false,
+    "oldFirst": [
+      13.4066652,
+      42.0377495,
+      0
+    ],
+    "oldLast": [
+      13.404433,
+      42.0173931,
+      0
+    ],
+    "first": [
+      13.4066652,
+      42.0377495,
+      0
+    ],
+    "last": [
+      13.404433,
+      42.0173931,
+      0
+    ],
+    "startNodeId": 14332800149,
+    "elevationAvailable": false,
+    "nVertices": 223
+  }
+]

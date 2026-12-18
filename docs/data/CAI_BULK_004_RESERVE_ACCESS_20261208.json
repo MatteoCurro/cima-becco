@@ -1,0 +1,708 @@
+{
+  "scope": "reserve metadata and topology; no approval/opening",
+  "rows": [
+    {
+      "osmId": 7363757,
+      "ref": "670",
+      "start": "Area archeologica di Carsulae",
+      "end": "Fontana della Mandola",
+      "distanceM": 17062,
+      "evidence": {
+        "startNode": 906889961,
+        "endNode": 937161625,
+        "url": "https://www.lifeimagine.eu/wp-content/uploads/2023/05/A7_D-3-Libro-bianco-sul-turismo-nelle-aree-Natura-2000-in-Umbria.pdf#page=91",
+        "finding": "Exact OSM identity linked by regional project; starts on service road at site, verify public access through site"
+      },
+      "nearbyLive": 334,
+      "comparedDraft": 400,
+      "exactLiveId": false,
+      "nearDuplicates": [],
+      "sharedNodeWays": {
+        "start": [
+          {
+            "id": 77013290,
+            "highway": "service",
+            "name": null,
+            "foot": null,
+            "access": null,
+            "accessConditional": null,
+            "footConditional": null
+          },
+          {
+            "id": 885088793,
+            "highway": "service",
+            "name": null,
+            "foot": null,
+            "access": null,
+            "accessConditional": null,
+            "footConditional": null
+          },
+          {
+            "id": 1167434401,
+            "highway": "path",
+            "name": null,
+            "foot": null,
+            "access": null,
+            "accessConditional": null,
+            "footConditional": null
+          }
+        ],
+        "end": [
+          {
+            "id": 595881538,
+            "highway": "unclassified",
+            "name": "Strada Fontana della Mandorla",
+            "foot": null,
+            "access": null,
+            "accessConditional": null,
+            "footConditional": null
+          },
+          {
+            "id": 595881539,
+            "highway": "unclassified",
+            "name": "Strada Fontana della Mandorla",
+            "foot": null,
+            "access": null,
+            "accessConditional": null,
+            "footConditional": null
+          }
+        ]
+      },
+      "disposition": "documentedReserve",
+      "proposedTitle": "Carsulae – Fontana della Mandola · 670",
+      "decision": "Exact route confirmed by CAI Terni and linked in regional Life project; CAI Perugia documents north parking access and node shares two mapped parking aisles. No current opening claim.",
+      "additionalSource": "https://www.caiperugia.it/index.php/seniores2/4519-"
+    },
+    {
+      "osmId": 7587722,
+      "ref": "111",
+      "start": "Airole",
+      "end": "Fanghetto",
+      "distanceM": 3822,
+      "evidence": {
+        "startNode": 8423724316,
+        "endNode": 2104845145,
+        "url": "https://www.regione.liguria.it/components/com_publiccompetitions/includes/download.php?id=44772%3Aall-a-elenco-percorsi-dgr-1153-2014.pdf#page=1",
+        "finding": "Named ends and REL code; start exact node on public pedestrian square, regional use-public evidence historical"
+      },
+      "nearbyLive": 19,
+      "comparedDraft": 400,
+      "exactLiveId": false,
+      "nearDuplicates": [],
+      "sharedNodeWays": {
+        "start": [
+          {
+            "id": 503557973,
+            "highway": "footway",
+            "name": "Via Garibaldi",
+            "foot": null,
+            "access": null,
+            "accessConditional": null,
+            "footConditional": null
+          },
+          {
+            "id": 907156377,
+            "highway": "pedestrian",
+            "name": "Via Repubblica",
+            "foot": null,
+            "access": null,
+            "accessConditional": null,
+            "footConditional": null
+          },
+          {
+            "id": 1085565576,
+            "highway": "pedestrian",
+            "name": "Via Giacomo Matteotti",
+            "foot": null,
+            "access": null,
+            "accessConditional": null,
+            "footConditional": null
+          }
+        ],
+        "end": [
+          {
+            "id": 228964731,
+            "highway": "track",
+            "name": "Via Libri",
+            "foot": null,
+            "access": null,
+            "accessConditional": null,
+            "footConditional": null
+          },
+          {
+            "id": 503331952,
+            "highway": "track",
+            "name": "Via del Campo",
+            "foot": null,
+            "access": null,
+            "accessConditional": null,
+            "footConditional": null
+          }
+        ]
+      },
+      "disposition": "documentedReserve",
+      "proposedTitle": "Airole – Fanghetto · 111",
+      "decision": "Same regional code GIMA11111PF, CAI T and exact village pedestrian start. Official public-use listing historical, does not certify current opening.",
+      "additionalSource": "https://www.regione.liguria.it/components/com_publiccompetitions/includes/download.php?id=44772%3Aall-a-elenco-percorsi-dgr-1153-2014.pdf#page=1"
+    },
+    {
+      "osmId": 14737023,
+      "ref": "685D",
+      "start": "Contrada Cisternola",
+      "end": "Portella Anzini",
+      "distanceM": 1805,
+      "evidence": {
+        "startNode": 3993614921,
+        "endNode": 309142207,
+        "finding": "Start connected to track; no corroborated public approach for this alignment"
+      },
+      "nearbyLive": 39,
+      "comparedDraft": 400,
+      "exactLiveId": false,
+      "nearDuplicates": [],
+      "sharedNodeWays": {
+        "start": [
+          {
+            "id": 396549452,
+            "highway": "track",
+            "name": null,
+            "foot": null,
+            "access": null,
+            "accessConditional": null,
+            "footConditional": null
+          },
+          {
+            "id": 1105557805,
+            "highway": "track",
+            "name": null,
+            "foot": null,
+            "access": null,
+            "accessConditional": null,
+            "footConditional": null
+          }
+        ],
+        "end": [
+          {
+            "id": 28146253,
+            "highway": "path",
+            "name": null,
+            "foot": null,
+            "access": null,
+            "accessConditional": null,
+            "footConditional": null
+          },
+          {
+            "id": 106365479,
+            "highway": "path",
+            "name": null,
+            "foot": null,
+            "access": null,
+            "accessConditional": null,
+            "footConditional": null
+          },
+          {
+            "id": 1105559413,
+            "highway": "path",
+            "name": null,
+            "foot": null,
+            "access": null,
+            "accessConditional": null,
+            "footConditional": null
+          }
+        ]
+      },
+      "disposition": "hold",
+      "decision": "Current related OSM record calls this an M685 variant; start is track, not enough to promote it as a full separate outing."
+    },
+    {
+      "osmId": 17913385,
+      "ref": "664",
+      "start": "Fardella",
+      "end": "Chiaromonte",
+      "distanceM": 4267,
+      "evidence": {
+        "startNode": 9452149775,
+        "endNode": 3902661027,
+        "url": "https://www.regione.basilicata.it/wp-content/uploads/giunta/docs/DOCUMENT_FILE_2981204.pdf#page=2",
+        "finding": "Two town road endpoints; historic route 5.7 km under different code vs 4.27 km, verify source variant"
+      },
+      "nearbyLive": 13,
+      "comparedDraft": 400,
+      "exactLiveId": false,
+      "nearDuplicates": [],
+      "sharedNodeWays": {
+        "start": [
+          {
+            "id": 1025120058,
+            "highway": "residential",
+            "name": "Via Mario Pagano",
+            "foot": null,
+            "access": null,
+            "accessConditional": null,
+            "footConditional": null
+          },
+          {
+            "id": 1305946466,
+            "highway": "service",
+            "name": null,
+            "foot": null,
+            "access": null,
+            "accessConditional": null,
+            "footConditional": null
+          },
+          {
+            "id": 1305946467,
+            "highway": "residential",
+            "name": null,
+            "foot": null,
+            "access": null,
+            "accessConditional": null,
+            "footConditional": null
+          }
+        ],
+        "end": [
+          {
+            "id": 1305963600,
+            "highway": "tertiary",
+            "name": "Corso Giuseppe Garibaldi",
+            "foot": null,
+            "access": null,
+            "accessConditional": null,
+            "footConditional": null
+          },
+          {
+            "id": 1306302701,
+            "highway": "tertiary",
+            "name": "Corso Giuseppe Garibaldi",
+            "foot": null,
+            "access": null,
+            "accessConditional": null,
+            "footConditional": null
+          }
+        ]
+      },
+      "disposition": "hold",
+      "decision": "Both urban roads match towns, but historic local report uses 2M-100 and 5.7 km, recent alternate sources describe 6.8 km vs 4.27 km. Keep variant unresolved."
+    },
+    {
+      "osmId": 21167134,
+      "ref": "823",
+      "start": "La Sbarra",
+      "end": "Pozzacone",
+      "distanceM": 3346,
+      "evidence": {
+        "startNode": 1360575606,
+        "endNode": 5943395926,
+        "url": "https://lnx.cainapoli.it/wordpress/wp-content/uploads/2023/01/Gole-della-Melfa-Monte-Cairo.pdf#page=39",
+        "finding": "Road node exists but reference T2 covers a different itinerary; endpoint altitude across sources disagrees"
+      },
+      "nearbyLive": 242,
+      "comparedDraft": 400,
+      "exactLiveId": false,
+      "nearDuplicates": [],
+      "sharedNodeWays": {
+        "start": [
+          {
+            "id": 121556801,
+            "highway": "residential",
+            "name": null,
+            "foot": null,
+            "access": null,
+            "accessConditional": null,
+            "footConditional": null
+          },
+          {
+            "id": 219433154,
+            "highway": "unclassified",
+            "name": null,
+            "foot": null,
+            "access": null,
+            "accessConditional": null,
+            "footConditional": null
+          },
+          {
+            "id": 626204459,
+            "highway": "track",
+            "name": null,
+            "foot": null,
+            "access": "yes",
+            "accessConditional": null,
+            "footConditional": null
+          }
+        ],
+        "end": [
+          {
+            "id": 629550708,
+            "highway": "path",
+            "name": null,
+            "foot": null,
+            "access": null,
+            "accessConditional": null,
+            "footConditional": null
+          },
+          {
+            "id": 1512715501,
+            "highway": "path",
+            "name": null,
+            "foot": null,
+            "access": null,
+            "accessConditional": null,
+            "footConditional": null
+          },
+          {
+            "id": 1546078447,
+            "highway": "path",
+            "name": null,
+            "foot": null,
+            "access": null,
+            "accessConditional": null,
+            "footConditional": null
+          }
+        ]
+      },
+      "disposition": "hold",
+      "decision": "Local guide T2 is not exact identity, and original altitudes 1283→1655 differ from roughly 1279 m of Pozzacone."
+    },
+    {
+      "osmId": 7545357,
+      "ref": "375",
+      "start": "Trevi",
+      "end": "Casetta Ciccaia",
+      "distanceM": 5351,
+      "evidence": {
+        "startNode": 2463149107,
+        "endNode": 2382137979,
+        "url": "https://caifoligno.it/wp-content/uploads/2020/09/Adotta_un_sentiero-Elenco_Sentieri.pdf#page=1",
+        "finding": "CAI section verifies both terminals, code and 5.33 km (material difference 21 m)."
+      },
+      "nearbyLive": 334,
+      "comparedDraft": 400,
+      "exactLiveId": false,
+      "nearDuplicates": [],
+      "sharedNodeWays": {
+        "start": [
+          {
+            "id": 238482335,
+            "highway": "residential",
+            "name": "Piazza Giuseppe Garibaldi",
+            "foot": null,
+            "access": null,
+            "accessConditional": null,
+            "footConditional": null
+          },
+          {
+            "id": 238482336,
+            "highway": "residential",
+            "name": "Piazza Giuseppe Garibaldi",
+            "foot": null,
+            "access": null,
+            "accessConditional": null,
+            "footConditional": null
+          },
+          {
+            "id": 451335048,
+            "highway": "residential",
+            "name": "Via Roma",
+            "foot": null,
+            "access": null,
+            "accessConditional": null,
+            "footConditional": null
+          },
+          {
+            "id": 1149448314,
+            "highway": "residential",
+            "name": "Piazza Giuseppe Garibaldi",
+            "foot": null,
+            "access": null,
+            "accessConditional": null,
+            "footConditional": null
+          }
+        ],
+        "end": [
+          {
+            "id": 229646233,
+            "highway": "track",
+            "name": null,
+            "foot": null,
+            "access": null,
+            "accessConditional": null,
+            "footConditional": null
+          },
+          {
+            "id": 521303565,
+            "highway": "track",
+            "name": null,
+            "foot": null,
+            "access": null,
+            "accessConditional": null,
+            "footConditional": null
+          },
+          {
+            "id": 521349282,
+            "highway": "track",
+            "name": null,
+            "foot": null,
+            "access": null,
+            "accessConditional": null,
+            "footConditional": null
+          }
+        ]
+      },
+      "disposition": "documentedReserve",
+      "proposedTitle": "Trevi – Casetta Ciccaia · 375",
+      "decision": "CAI Foligno confirms endpoints and 5.33 km; exact start at Piazza Giuseppe Garibaldi in Trevi.",
+      "additionalSource": "https://caifoligno.it/wp-content/uploads/2020/09/Adotta_un_sentiero-Elenco_Sentieri.pdf#page=1"
+    },
+    {
+      "osmId": 12296368,
+      "ref": "354",
+      "start": "Casperia (Porta Romana)",
+      "end": "Piano Forno",
+      "distanceM": 13947,
+      "evidence": {
+        "startNode": 8394637003,
+        "endNode": 2122846889,
+        "url": "https://cailazio.org/wp-content/uploads/2019/06/Riepilogo-generale-pubblicazione-AREE.pdf#page=26",
+        "finding": "CAI Lazio identifies Porta Romana and Piano Forno; 14.0 km vs 13.95 km."
+      },
+      "nearbyLive": 334,
+      "comparedDraft": 400,
+      "exactLiveId": false,
+      "nearDuplicates": [],
+      "sharedNodeWays": {
+        "start": [
+          {
+            "id": 267967540,
+            "highway": "unclassified",
+            "name": "via Rivellini",
+            "foot": null,
+            "access": null,
+            "accessConditional": null,
+            "footConditional": null
+          },
+          {
+            "id": 903897405,
+            "highway": "unclassified",
+            "name": "via Rivellini",
+            "foot": null,
+            "access": null,
+            "accessConditional": null,
+            "footConditional": null
+          }
+        ],
+        "end": [
+          {
+            "id": 202316926,
+            "highway": "track",
+            "name": null,
+            "foot": null,
+            "access": null,
+            "accessConditional": null,
+            "footConditional": null
+          },
+          {
+            "id": 901765914,
+            "highway": "track",
+            "name": null,
+            "foot": null,
+            "access": null,
+            "accessConditional": null,
+            "footConditional": null
+          },
+          {
+            "id": 901797921,
+            "highway": "path",
+            "name": null,
+            "foot": null,
+            "access": null,
+            "accessConditional": null,
+            "footConditional": null
+          },
+          {
+            "id": 901798363,
+            "highway": "path",
+            "name": null,
+            "foot": null,
+            "access": null,
+            "accessConditional": null,
+            "footConditional": null
+          }
+        ]
+      },
+      "disposition": "documentedReserve",
+      "proposedTitle": "Casperia – Piano Forno · 354",
+      "decision": "CAI Lazio identifies Porta Romana locality, Piano Forno and 14.0 km; starting node connects to Via Rivellini in Casperia.",
+      "additionalSource": "https://cailazio.org/wp-content/uploads/2019/06/Riepilogo-generale-pubblicazione-AREE.pdf#page=26"
+    },
+    {
+      "osmId": 13315077,
+      "ref": "563",
+      "start": "Cerreto Laziale",
+      "end": "Saracinesco",
+      "distanceM": 7657,
+      "evidence": {
+        "startNode": 8712581017,
+        "endNode": 4882958407,
+        "url": "https://cailazio.org/wp-content/uploads/2019/06/Riepilogo-generale-pubblicazione-AREE.pdf#page=32",
+        "finding": "Historical CAI Lazio 563 ends at Forca Travella, candidate at Saracinesco; hold for scope. Node orientation follows place names rather than way ordering."
+      },
+      "nearbyLive": 643,
+      "comparedDraft": 400,
+      "exactLiveId": false,
+      "nearDuplicates": [],
+      "sharedNodeWays": {
+        "start": [
+          {
+            "id": 940765411,
+            "highway": "residential",
+            "name": "Piazza Monte Ruffo",
+            "foot": null,
+            "access": null,
+            "accessConditional": null,
+            "footConditional": null
+          },
+          {
+            "id": 940765413,
+            "highway": "residential",
+            "name": "Piazza Monte Ruffo",
+            "foot": null,
+            "access": null,
+            "accessConditional": null,
+            "footConditional": null
+          },
+          {
+            "id": 990497039,
+            "highway": "residential",
+            "name": "Piazza Monte Ruffo",
+            "foot": null,
+            "access": null,
+            "accessConditional": null,
+            "footConditional": null
+          }
+        ],
+        "end": [
+          {
+            "id": 41932400,
+            "highway": "tertiary",
+            "name": null,
+            "foot": null,
+            "access": null,
+            "accessConditional": null,
+            "footConditional": null
+          },
+          {
+            "id": 496605034,
+            "highway": "residential",
+            "name": null,
+            "foot": null,
+            "access": null,
+            "accessConditional": null,
+            "footConditional": null
+          },
+          {
+            "id": 1068258580,
+            "highway": "unclassified",
+            "name": null,
+            "foot": null,
+            "access": null,
+            "accessConditional": null,
+            "footConditional": null
+          }
+        ]
+      },
+      "disposition": "hold",
+      "decision": "Identical code but official 563 endpoints differ. Also source order may not follow the two towns; hold."
+    },
+    {
+      "osmId": 13847508,
+      "ref": "383",
+      "start": "PONTICELLI incrocio Via S. Maria del Colle - Via della Chiesa",
+      "end": "MONTELIBRETTI incrocio Via Roma - Via Vignacce",
+      "distanceM": 12148,
+      "evidence": {
+        "startNode": 1741802361,
+        "endNode": 3847354597,
+        "url": "https://organizzazione.cai.it/sez-monterotondo/il-territorio/i-sentieri/via-francigena-di-s-francesco/",
+        "finding": "CAI identifies town pair and Via di Francesco context; check near-duplicate stage and discrepancy 13.0 vs 12.15 km."
+      },
+      "nearbyLive": 334,
+      "comparedDraft": 400,
+      "exactLiveId": false,
+      "nearDuplicates": [],
+      "sharedNodeWays": {
+        "start": [
+          {
+            "id": 162261043,
+            "highway": "service",
+            "name": null,
+            "foot": null,
+            "access": null,
+            "accessConditional": null,
+            "footConditional": null
+          },
+          {
+            "id": 544338858,
+            "highway": "tertiary",
+            "name": null,
+            "foot": null,
+            "access": null,
+            "accessConditional": null,
+            "footConditional": null
+          },
+          {
+            "id": 544338859,
+            "highway": "tertiary",
+            "name": null,
+            "foot": null,
+            "access": null,
+            "accessConditional": null,
+            "footConditional": null
+          }
+        ],
+        "end": [
+          {
+            "id": 381532231,
+            "highway": "unclassified",
+            "name": null,
+            "foot": null,
+            "access": null,
+            "accessConditional": null,
+            "footConditional": null
+          },
+          {
+            "id": 381543797,
+            "highway": "unclassified",
+            "name": null,
+            "foot": null,
+            "access": null,
+            "accessConditional": null,
+            "footConditional": null
+          },
+          {
+            "id": 381543803,
+            "highway": "unclassified",
+            "name": "Via delle Terre Sabine",
+            "foot": null,
+            "access": null,
+            "accessConditional": null,
+            "footConditional": null
+          }
+        ]
+      },
+      "disposition": "hold",
+      "decision": "CAI office corroborates identity and names; same Via di Francesco stage so check canonical trekking catalogue too, not only nearby hiking geometries."
+    }
+  ],
+  "checkedOn": "2026-12-08",
+  "previousReserve": 12207735,
+  "additionalDocumentedReserves": [
+    7363757,
+    7587722,
+    7545357,
+    12296368
+  ],
+  "combinedDocumentedReserveCount": 5,
+  "draftLimitAfterOnlyConfirmedHolds": 387,
+  "arithmeticUpperBoundIncludingReserves": 392,
+  "productionUpdated": false
+}
