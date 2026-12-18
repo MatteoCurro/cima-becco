@@ -1,0 +1,68 @@
+{
+  "schemaVersion": "CAI_PUBLIC_CONTACT_CANDIDATES_V1",
+  "reviewOnly": true,
+  "publishableDataset": false,
+  "checkedDate": "2026-12-09",
+  "sourcePolicy": "Telefono fisso indicato esplicitamente come recapito di sede o segreteria sul sito ufficiale della sezione. Non aggiungere telefoni personali, attribuiti a un ruolo individuale o a un rifugio.",
+  "stats": {
+    "profiles": 533,
+    "completeBaseline": 129,
+    "completeIfApplied": 133,
+    "existingTelephoneOverwrites": 0,
+    "changedContacts": 4
+  },
+  "rows": [
+    {
+      "organizationId": "org:cai:sezione:9210002",
+      "name": "Imperia",
+      "onlyWhenNoPublishedTelephone": true,
+      "scope": "Telefono e fax della sede, Piazza Ulisse Calvi 8.",
+      "contact": {
+        "type": "telefono",
+        "value": "+390183273509",
+        "sourceId": "cai:sezione:9210002",
+        "sourceUrl": "https://www.caiimperia.com/index.php/contatti",
+        "checkedAt": "2026-12-09"
+      }
+    },
+    {
+      "organizationId": "org:cai:sezione:9224010",
+      "name": "Carpi",
+      "onlyWhenNoPublishedTelephone": true,
+      "scope": "Numero di sede riportato a pagina 2, Via Cuneo 51. Il Comune lo indica ancora come recapito dell’associazione in una scheda evento.",
+      "contact": {
+        "type": "telefono",
+        "value": "+39059696808",
+        "sourceId": "cai:sezione:9224010",
+        "sourceUrl": "https://www.caicarpi.it/wp/wp-content/uploads/2024/12/notiziario-inverno-2024-2025.pdf#page=2",
+        "checkedAt": "2026-12-09"
+      }
+    },
+    {
+      "organizationId": "org:cai:sezione:9216012",
+      "name": "Pavia",
+      "onlyWhenNoPublishedTelephone": true,
+      "scope": "Recapito di sede nella testata della comunicazione 2026, Via Cosimo Colesino 16, non un contatto dell’escursione.",
+      "contact": {
+        "type": "telefono",
+        "value": "+390382460450",
+        "sourceId": "cai:sezione:9216012",
+        "sourceUrl": "https://www.caipavia.it/doc/2026/Locandina%20Rifugio%20San%20Fermo.pdf#page=1",
+        "checkedAt": "2026-12-09"
+      }
+    },
+    {
+      "organizationId": "org:cai:sezione:9220009",
+      "name": "Treviso",
+      "onlyWhenNoPublishedTelephone": true,
+      "scope": "Numero di sezione nella comunicazione ufficiale 2026. Non confondere Via del Mozzato 9 (sede legale) con la sede operativa a Villa Letizia.",
+      "contact": {
+        "type": "telefono",
+        "value": "+390422540855",
+        "sourceId": "cai:sezione:9220009",
+        "sourceUrl": "https://www.caitreviso.it/wp-content/uploads/2026/02/2026-Invito-Assemblea-Soci-CAI-TV-30-marzo-2.pdf#page=1",
+        "checkedAt": "2026-12-09"
+      }
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "schemaVersion": "CAI_PUBLIC_CONTACT_CANDIDATES_V1",
+  "reviewOnly": true,
+  "publishableDataset": false,
+  "checkedDate": "2026-12-09",
+  "sourcePolicy": "Telefono fisso indicato esplicitamente come recapito di sede o segreteria sul sito ufficiale della sezione. Non aggiungere telefoni personali, attribuiti a un ruolo individuale o a un rifugio.",
+  "stats": {
+    "profiles": 533,
+    "completeBaseline": 129,
+    "completeIfApplied": 135,
+    "existingTelephoneOverwrites": 0,
+    "changedContacts": 6
+  },
+  "rows": [
+    {
+      "organizationId": "org:cai:sezione:9216025",
+      "name": "Mantova",
+      "onlyWhenNoPublishedTelephone": true,
+      "scope": "Sede della sezione, Via A. Luzio 9.",
+      "contact": {
+        "type": "telefono",
+        "value": "+390376328728",
+        "sourceId": "cai:sezione:9216025",
+        "sourceUrl": "https://organizzazione.cai.it/sez-mantova/contatti/",
+        "checkedAt": "2026-12-09"
+      }
+    },
+    {
+      "organizationId": "org:cai:sezione:9222005",
+      "name": "Gorizia",
+      "onlyWhenNoPublishedTelephone": true,
+      "scope": "Telefono e fax della sede, Via Rossini 13.",
+      "contact": {
+        "type": "telefono",
+        "value": "+39048182505",
+        "sourceId": "cai:sezione:9222005",
+        "sourceUrl": "https://www.caigorizia.it/contatti",
+        "checkedAt": "2026-12-09"
+      }
+    },
+    {
+      "organizationId": "org:cai:sezione:9230004",
+      "name": "Foligno",
+      "onlyWhenNoPublishedTelephone": true,
+      "scope": "Telefono e fax della sede, Via Bolletta 18. Le coordinate sorgente non fanno parte di questo intervento.",
+      "contact": {
+        "type": "telefono",
+        "value": "+39074222921",
+        "sourceId": "cai:sezione:9230004",
+        "sourceUrl": "https://caifoligno.it/contatti/",
+        "checkedAt": "2026-12-09"
+      }
+    },
+    {
+      "organizationId": "org:cai:sezione:9216009",
+      "name": "Varese",
+      "onlyWhenNoPublishedTelephone": true,
+      "scope": "Telefono e fax della sede, Via Speri della Chiesa 12.",
+      "contact": {
+        "type": "telefono",
+        "value": "+390332289267",
+        "sourceId": "cai:sezione:9216009",
+        "sourceUrl": "https://www.caivarese.it/dove-siamo/",
+        "checkedAt": "2026-12-09"
+      }
+    },
+    {
+      "organizationId": "org:cai:sezione:9220003",
+      "name": "Verona",
+      "onlyWhenNoPublishedTelephone": true,
+      "scope": "Nuovo telefono annunciato con il trasferimento della sede, Via Porto San Pancrazio 83. Non usare il numero del volontario citato separatamente.",
+      "contact": {
+        "type": "telefono",
+        "value": "+390459036976",
+        "sourceId": "cai:sezione:9220003",
+        "sourceUrl": "https://www.caiverona.it/news/e-ufficiale-il-cai-verona-e-nella-nuova-sede/",
+        "checkedAt": "2026-12-09"
+      }
+    },
+    {
+      "organizationId": "org:cai:sezione:9228008",
+      "name": "Macerata",
+      "onlyWhenNoPublishedTelephone": true,
+      "scope": "Numero sotto Contatti della sezione, non i recapiti del consiglio, Via Luigi Bartolini 37.",
+      "contact": {
+        "type": "telefono",
+        "value": "+390733260704",
+        "sourceId": "cai:sezione:9228008",
+        "sourceUrl": "https://caimacerata.com/sezione",
+        "checkedAt": "2026-12-09"
+      }
+    }
+  ]
+}
