@@ -1,0 +1,5 @@
+# Soulane — fonte da valutare dopo Camptocamp
+
+Richiesta utente 8 dicembre 2026: annotare Soulane come potenziale fonte per Cima Becco, dopo l'acquisizione Camptocamp. Nessuna acquisizione Soulane in questa fase.
+
+Verificare sito, repository, API/export pubblici, dati originali rispetto a Camptocamp, licenze di dati e media, attribuzioni, eventuali accordi e limiti di accesso; non presumere che l'accordo di Soulane con Camptocamp si estenda a Cima Becco. Valutare geometrie, fotografie, metadati e spunti tecnici; acquisire solo contributi aggiuntivi autorizzati con ID fonte e crosswalk per non duplicare C2C. Perimetro Italia e cime immediatamente prossime al confine alpino, itinerari documentati. Nessun merge/deploy o avvio di raccolta Soulane prima della revisione Camptocamp e dell'autorizzazione pertinente.

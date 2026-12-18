@@ -1,0 +1,36 @@
+name: Camptocamp G0 inventory pilot
+on:
+  pull_request:
+    paths:
+      - 'scripts/import_camptocamp_inventory_g0_v1.py'
+      - 'tests/test_import_camptocamp_inventory_g0_v1.py'
+      - '.github/workflows/camptocamp-inventory-g0-v1.yml'
+  workflow_dispatch:
+    inputs:
+      live_pilot:
+        description: 'Run bounded public API smoke test (not mass import)'
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: camptocamp-g0-inventory
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -p test_import_camptocamp_inventory_g0_v1.py
+      - if: github.event_name == 'workflow_dispatch' && inputs.live_pilot
+        run: python scripts/import_camptocamp_inventory_g0_v1.py --live-pilot
+      - if: always() && github.event_name == 'workflow_dispatch' && inputs.live_pilot
+        uses: actions/upload-artifact@v4
+        with:
+          name: camptocamp-g0-pilot
+          path: build/camptocamp-g0/
+          if-no-files-found: warn
