@@ -66,6 +66,5 @@ export function NaturalPassIndexV1({items,allPoints,total,loaded,filters,onLoadM
     {onLoadMore&&remaining>0&&<button className="cbv1-index__more" onClick={onLoadMore} type="button">
       Carica altri valichi ({remaining.toLocaleString('it-IT')} rimanenti)
     </button>}
-    <p className="cbv1-explore__source">La mappa mostra tutti i valichi G2 verificati; ricerca e ordinamento agiscono sull'elenco senza ricreare la camera.</p>
   </AtlasShell>;
 }

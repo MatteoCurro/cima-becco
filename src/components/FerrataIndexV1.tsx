@@ -90,7 +90,6 @@ export function FerrataIndexV1({
     {onLoadMore && remaining > 0 && <button className="cbv1-index__more" type="button" onClick={onLoadMore}>
       Mostra altri risultati ({remaining.toLocaleString('it-IT')} rimanenti)
     </button>}
-    <details className="cbv1-explore__source"><summary>Fonti e sicurezza</summary><p>I punti sono riferimenti documentali, non indicazioni di attacco. I tratti OSM non attestano un itinerario continuo o la percorribilità. Verifica le condizioni prima della partenza.</p></details>
   </AtlasShell>;
 }
 

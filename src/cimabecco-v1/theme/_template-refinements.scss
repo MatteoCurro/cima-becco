@@ -103,7 +103,7 @@ html.cb-cimabecco-v1 .modal-root{z-index:1300}
 }
 
 /* Elevation is data, not a card; align its plot with the edge of the rail. */
-.cbv1-dossier-shell :is(.cb-route-elevation-section,#altimetria) .profile-chart{margin-inline:calc(-1 * var(--cbv1-gutter));width:calc(100% + 2 * var(--cbv1-gutter))}
+.cbv1-dossier-shell :is(.cb-route-elevation-section,#altimetria) .profile{margin-inline:calc(-1 * var(--cbv1-gutter));width:calc(100% + 2 * var(--cbv1-gutter));max-width:none}
 /* Primary actions share one typographic treatment. */
 .cbv1-action-primary{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:48px;padding:12px 20px;background:var(--cbv1-pink);color:#171717;font:750 16px/1.2 var(--cbv1-font-body);text-decoration:none;border:0;border-radius:0;cursor:pointer}
 .cbv1-action-primary:focus-visible{outline:2px solid var(--cbv1-green);outline-offset:3px}

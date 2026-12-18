@@ -60,7 +60,7 @@ test.describe('CimaBecco V1 — un unico indice sui cataloghi reali', () => {
         });
         expect(dimensions.overflow).toBeLessThanOrEqual(3);
         if (width > 730) {
-          expect(dimensions.stageHeight).toBeGreaterThanOrEqual(840);
+          expect(dimensions.stageHeight).toBeGreaterThanOrEqual(780);
         } else {
           expect(dimensions.stageTop).toBeLessThan(dimensions.railTop);
         }

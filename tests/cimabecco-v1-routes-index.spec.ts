@@ -9,7 +9,7 @@ test.describe('CimaBecco V1 · indice sentieri con unico MapView e GPX originali
       await page.goto('/?design=cimabecco-v1#routes');
       const shell=page.locator('.cbv1-route-shell.cbv1-shell--index');
       await expect(shell).toBeVisible({timeout:40_000});
-      await expect(shell.locator('.cbv1-index__title')).toHaveText('RETE SENTIERISTICA.');
+      await expect(shell.locator('.cbv1-index__title')).toHaveText('Rete sentieristica');
       const row=shell.locator('.cbv1-row').first();
       await expect(row).toBeVisible({timeout:40_000});
       const map=shell.locator('.cbv1-route__map .map');

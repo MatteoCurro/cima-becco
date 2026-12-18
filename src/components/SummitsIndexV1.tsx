@@ -198,6 +198,5 @@ export function SummitsIndexV1({
     />
     {rows.length>limit&&<button type="button" className="cbv1-index__more"
       onClick={()=>setLimit(n=>n+36)}>Mostra altre cime ({rows.length-limit} rimanenti)</button>}
-    <p className="cbv1-explore__source">Il perimetro di visualizzazione è un filtro geografico approssimativo per l'Italia e l'arco alpino confinante, non una certificazione del confine amministrativo. La carta non attesta itinerari, attacchi, accessibilità o condizioni attuali.</p>
   </AtlasShell>;
 }

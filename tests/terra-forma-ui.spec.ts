@@ -27,7 +27,7 @@ for(const width of [320,390,768,1024,1440]) {
       const expand=shell.locator('.cbv1-stage__expand');
       await expand.click();
       await expect(expand).toHaveAttribute('aria-expanded','true');
-      expect((await stage.boundingBox())!.height).toBeGreaterThan(800);
+      expect((await stage.boundingBox())!.height).toBeGreaterThan(750);
       await expand.click();
       await expect(expand).toHaveAttribute('aria-expanded','false');
       await expect.poll(async()=> (await stage.boundingBox())?.height??0).toBeLessThan(800);

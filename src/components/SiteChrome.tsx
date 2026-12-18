@@ -60,7 +60,9 @@ export function SiteHeader({ center = <SiteSearch />, sticky = false, floating =
     <header ref={headerRef} className={`site-header${sticky ? ' sticky' : ''}${floating ? ' cbv1-header--floating' : ''}${compact ? ' cbv1-header--compact' : ''}`}>
       <div className="site-header-row">
         <div className={`site-header-left${floating ? ' cbv1-mobile-brand' : ''}`}><Wordmark /></div>
-        <div className="site-header-center">{center}</div>
+        <div className="site-header-center">{floating?<nav className="cbv1-header-links" aria-label="Navigazione principale">
+          <a href="/#map">Mappa</a><a href="/itinerari/">Itinerari</a><a href="/#rifugi">Rifugi</a>
+        </nav>:center}</div>
         <div className="site-header-right">
           {minimal&&COMMUNITY_ACCOUNTS_READY&&<AccountMenu labelled={!compact}/>}
           {minimal&&COMMUNITY_ACCOUNTS_READY&&<span className="cbv1-floating-divider" aria-hidden="true"/>}
@@ -122,6 +124,7 @@ export function SiteFooter({ openSourcePill = false, compact = false }: { openSo
   ];
   if (compact) return <footer className="site-footer site-footer--compact">
     <a href="/fonti-e-crediti/">Fonti e crediti</a>
+    <a href="/#routes">Rete sentieristica</a>
     <a href="/fonti-e-crediti/?sezione=sicurezza">Sicurezza</a>
     <a href="/#privacy">Privacy</a>
     <a href="/#contact">Contatti</a>

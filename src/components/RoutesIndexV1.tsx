@@ -213,7 +213,6 @@ export function RoutesIndexV1({
     {rows.length===0&&!pending&&!savedOnly&&<button type="button"
       className="cbv1-index__more" onClick={onImport}>Importa GPX</button>}
     </>}
-    <p className="cbv1-explore__source">Le tracce degli utenti e i GPX pubblicati sono distinti dai censimenti fisici G0 OSM/SAT/PAT. Un way G0 non viene trasformato in itinerario o reso navigabile senza verifiche.</p>
   </AtlasShell>;
 }
 

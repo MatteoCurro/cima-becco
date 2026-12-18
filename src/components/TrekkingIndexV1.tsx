@@ -224,6 +224,5 @@ export function TrekkingIndexV1({
       onClick={()=>setLimit(n=>n+36)}>
       Mostra altri trekking ({rows.length-limit} rimanenti)
     </button>}
-    <p className="cbv1-explore__source">Le tracce GPX originali delle singole tappe, quando esistono, non attestano apertura, sicurezza, condizioni attuali né disponibilità dei pernottamenti. Le relazioni OSM non sono automaticamente tappe ufficiali.</p>
   </AtlasShell>;
 }

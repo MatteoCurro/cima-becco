@@ -32,7 +32,7 @@ test('Palestre direct index lists real entries and filters consistently', async 
   });
   const response = await page.goto('/palestre/');
   expect(response?.ok()).toBe(true);
-  await expect(page.getByRole('heading',{name:'PALESTRE.'})).toBeVisible();
+  await expect(page.getByRole('heading',{name:'Palestre'})).toBeVisible();
   await page.getByLabel('Cerca palestra o città').fill('cagliari');
   await expect(page.getByRole('link',{name:/Double Dyno/})).toBeVisible();
   await expect(page.getByRole('link',{name:/Arena Boulder/})).toHaveCount(0);

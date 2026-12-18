@@ -24,7 +24,7 @@
 .cbv1-stage__navigation { position: absolute; z-index: 24; top: 17px; right: 15px; max-width: calc(100% - 32px); pointer-events: none; }
 .cbv1-stage__navigation > * { pointer-events: auto; }
 .cbv1-stage__controls { position: absolute; z-index: 20; top: 74px; right: 15px; max-width: calc(100% - 32px); }
-.cbv1-shell--stage-expanded .cbv1-stage { height: calc(100dvh - var(--cbv1-mobile-header) - env(safe-area-inset-top, 0px)); }
+.cbv1-shell--stage-expanded .cbv1-stage { height: calc(100dvh - var(--cbv1-mobile-header) - 48px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)); }
 .cbv1-mobile-views{display:none}
 .cbv1-stage__expand { display: inline-flex; align-items: center; gap: var(--cb-space-2); position: absolute; z-index: 19; top: 10px; left: 10px; min-height: 44px; padding: 0 var(--cb-space-3); border: 0; border-radius: 0; color: white; background: var(--cbv1-green); font: 800 12px var(--cbv1-font-body); cursor: pointer; }
 .cbv1-shell--stage-expanded .cbv1-stage__expand-icon { transform: rotate(180deg); }

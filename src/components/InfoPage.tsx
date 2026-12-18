@@ -98,7 +98,7 @@ function DataSources() {
     <section id="sicurezza" style={{scrollMarginTop:'96px'}} aria-labelledby="sicurezza-titolo">
       <h2 id="sicurezza-titolo">Sicurezza in montagna</h2>
       <p>Tracce, mappe, quote, tempi e gradi sono informazioni di orientamento: non certificano la percorribilità attuale. Prima di partire verifica condizioni, accessi, chiusure, meteo, bollettini ufficiali e attrezzatura adatta al percorso.</p>
-      <p>I punti acqua cartografati non certificano disponibilità o potabilità. Le vie tecniche richiedono preparazione e protezioni adeguate.</p>
+      <p>I riferimenti cartografici delle ferrate non sono necessariamente gli attacchi, e i singoli tratti non garantiscono continuità. I punti acqua cartografati non certificano disponibilità o potabilità. Le vie tecniche richiedono preparazione e protezioni adeguate.</p>
     </section>
   </>;
 }

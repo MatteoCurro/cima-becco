@@ -69,7 +69,7 @@ export function AtlasShell({
       </section>
       <nav className="cbv1-mobile-views" aria-label="Vista della pagina">
         <button type="button" onClick={()=>railRef.current?.scrollIntoView({block:'start'})}>{layout==='index'?'Lista':'Scheda'}</button>
-        <button type="button" onClick={()=>stageRef.current?.scrollIntoView({block:'start'})}>{/foto|topo|ritratto|copertina/i.test(stageLabel)&&!/mappa|posizione|cartografica/i.test(stageLabel)?'Foto':'Mappa'}</button>
+        <button type="button" onClick={()=>stageRef.current?.scrollIntoView({block:'start'})}>{/mappa|topografic|cartografic|territorio|posizione|traccia/i.test(stageLabel)?'Mappa':/foto|topo|ritratto|copertina/i.test(stageLabel)?'Foto':'Vista'}</button>
       </nav>
     </div>
   );

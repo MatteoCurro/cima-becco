@@ -155,18 +155,14 @@ export function HomeV1({routes}:{routes:Route[]}){
        <a className="navIcon" href="/catalogo/" title="Catalogo completo" aria-label="Catalogo completo"><FaIcon name="book-open" size={17}/></a>
      </nav>;
  const editorial=<section className="panelView" aria-label="Focus editoriale quotidiano">
-         <div className="eyebrow">{date.label.toLocaleUpperCase('it-IT')} · OGNI GIORNO, UNA ZONA DIVERSA</div>
+         <div className="eyebrow">{date.label.toLocaleUpperCase('it-IT')}</div>
          <h1 className="editorialHero">{territory?territory.title:<>La montagna,<em> in primo piano.</em></>}</h1>
          <p className="lead">{territory
            ?'Una traccia, un paese e i luoghi documentati del territorio di '+territory.location+'.'
            :'Un territorio alla volta. Un percorso, un rifugio, una cima e i loro legami verificati.'}</p>
-         <div className="introNote cb-row cb-align-center cb-gap-3 cb-wrap"><span className="tiltTag">NON SPIANA</span>
-           <span>{territory?'Il focus reale del giorno · relazioni editoriali verificate':
-             loaded?'Focus momentaneamente non disponibile':'Caricamento delle relazioni editoriali…'}</span>
-         </div>
          <div className="sectionHead cb-row cb-align-center cb-justify-between cb-gap-2"><span className="eyebrow">
            IN QUESTO TERRITORIO / {focusItems.length||'—'}</span>
-           <span className="topFigure">01 —</span></div>
+           </div>
          <div className="featuredList">
            {focusItems.map(item=><a key={item.slug} className="featuredItem"
              href={item.href} onMouseEnter={()=>setHovered(item.slug)}
@@ -180,15 +176,12 @@ export function HomeV1({routes}:{routes:Route[]}){
            {loaded&&!focusItems.length&&<p className="homeFoot">
              La selezione editoriale è temporaneamente indisponibile. Gli indici del sito restano consultabili.</p>}
          </div>
-         <p className="homeFoot"><strong>Il territorio non è una lista casuale.</strong>
-           {' '}La mappa mostra solo i punti effettivamente collegati dal focus.
-           I tracciati sono rappresentati soltanto quando il GPX originale è disponibile.</p>
          <div className="homeSecondary">
            <a className="editorialLink cb-row cb-align-center cb-justify-between cb-gap-3" href="/#rifugi">Esplora tutti gli indici <FaIcon name="arrow-right" size={17}/></a>
            <a className="editorialLink muted cb-row cb-align-center cb-justify-between cb-gap-3" href="/itinerari/">Scopri gli itinerari <FaIcon name="arrow-right" size={17}/></a>
          </div>
        </section>;
- const footer=<div className="sideFooter cb-row cb-align-center cb-justify-between"><span>Dati editoriali Cima Becco · fuso Europe/Rome</span>
+ const footer=<div className="sideFooter cb-row cb-align-center cb-justify-between">
        <a className="footerAction" href="/#import"><AtlasIcon name="plus" size={13}/> Importa GPX</a></div>;
  const stage=<div className="cbv1-home-map" aria-label="Territorio del giorno sulla mappa">
      <AlpineAtlasMap places={NO_PLACES} kind="borgo" presentation="home" naturalPoints={focusPoints}
