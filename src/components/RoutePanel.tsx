@@ -670,7 +670,7 @@ export function RoutePanel({ placement = 'map', onToggleDock, fullDetail = false
           <ol>{route.proposalLegs.map((leg,i)=><li key={leg.slug}>
             <a href={routeDetailHref(leg.slug,'curated')}>{i===0?'Andata':'Ritorno'} · {leg.code}</a>{leg.orientation==='source-reverse'?' (in verso inverso)':''}
           </li>)}</ol>
-          {route.officialDescriptionUrl&&<a href={route.officialDescriptionUrl}>Condizioni e informazioni del gestore</a>}
+          {route.officialDescriptionUrl&&!/^https:\/\/[^/]*wikipedia\.org\//i.test(route.officialDescriptionUrl)&&<a href={route.officialDescriptionUrl}>Informazioni del gestore</a>}
         </section>
       )}
       {directionsHref && (

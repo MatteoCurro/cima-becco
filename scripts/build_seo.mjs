@@ -1244,7 +1244,9 @@ for (const route of routes) {
   const passes = (route.venueSlugs ?? []).map((slug) => venues.find((venue) => venue.slug === slug)).filter(Boolean);
   const image = route.photos?.[0] || null;
   const original = route.sourceUrl?.startsWith('https://') ? route.sourceUrl : null;
-  const official = route.officialDescriptionUrl?.startsWith('https://') && (new URL(route.officialDescriptionUrl)).pathname.split('/').filter(Boolean).length >= 2 ? route.officialDescriptionUrl : null;
+  const official = route.officialDescriptionUrl?.startsWith('https://') &&
+    !/^https:\/\/[^/]*wikipedia\.org\//i.test(route.officialDescriptionUrl) &&
+    (new URL(route.officialDescriptionUrl)).pathname.split('/').filter(Boolean).length >= 2 ? route.officialDescriptionUrl : null;
   const stats = [
     ['Distanza', km(route.distanceM)],
     ['Dislivello positivo', route.elevationAvailable !== false ? metres(route.gainM) + ' (stima)' : 'In elaborazione'],
@@ -1618,7 +1620,6 @@ for(const e of municipalities) {
        person.relationType==='historical_residence_of'?'Residenza storica':'Luogo di attività')+
        (person.birthDate?' · '+escape(person.birthDate):'')+
        (person.description?'<p>'+escape(person.description)+'</p>':'')+
-       (person.wikipediaUrl?'<a href="'+escape(person.wikipediaUrl)+'">Biografia documentata</a>':'')+
        '</article>').join('')+'</section>':'';
   const linkedHtml=linked.length?'<section class="cima-seo-related"><h2>Rifugi e bivacchi nei dintorni</h2>'+
     linked.map(r=>'<a href="'+SITE+'/'+(r.target.kind==='refuge'?'rifugi':'bivacchi')+'/'+
