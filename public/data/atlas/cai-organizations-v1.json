@@ -1,6 +1,6 @@
 {
   "schemaVersion": "cai-organizations-g1-g2-v1",
-  "generatedAt": "2026-12-18T13:05:40+00:00",
+  "generatedAt": "2026-12-19T12:36:48+00:00",
   "releaseChannel": "CAI_ORGANIZATIONS_G1_G2",
   "isPublished": true,
   "releaseAudit": {
@@ -16,8 +16,8 @@
     "unverifiedFacilityRelationsExcluded": true,
     "nationalDirectoryIsNotFullyPublished": true,
     "sourceVerifiedFeedsIncluded": 27,
-    "newOfficialFeedArticlesAdded": 3,
-    "officialFeedArticlesEverAdded": 44,
+    "newOfficialFeedArticlesAdded": 4,
+    "officialFeedArticlesEverAdded": 48,
     "feedItemsRemainAnnouncementsNotCalendarEvents": true
   },
   "entities": [
@@ -6656,6 +6656,23 @@
         }
       ],
       "boardItems": [
+        {
+          "id": "board:org:cai:sezione:9216048:529703671cad0e12ca48c630",
+          "organizerOrganizationId": "org:cai:sezione:9216048",
+          "category": "news",
+          "title": "BENEMERENZA CIVICA al CLUB ALPINO ITALIANO Sezione di Vimercate",
+          "sourceUrl": "https://www.caivimercate.it/2026benemcomune/",
+          "publishedAt": "2026-12-18T14:04:40+00:00",
+          "publishedOn": null,
+          "datePrecision": "datetime",
+          "startsAt": null,
+          "endsAt": null,
+          "checkedAt": "2026-12-19T12:33:52+00:00",
+          "status": "source_reported_unverified_current",
+          "shortSummary": null,
+          "heroMedia": null,
+          "sourceMethod": "official_feed_metadata"
+        },
         {
           "id": "board:org:cai:sezione:9216048:422963e604b7aa68bf786a01",
           "organizerOrganizationId": "org:cai:sezione:9216048",
@@ -23089,6 +23106,40 @@
           "sourceMethod": "official_feed_metadata"
         },
         {
+          "id": "board:org:cai:sezione:9230003:dffeeee8a6848e0399f18504",
+          "organizerOrganizationId": "org:cai:sezione:9230003",
+          "category": "news",
+          "title": "CAPODANNO AL MONTE LA CROCE",
+          "sourceUrl": "https://organizzazione.cai.it/sez-terni/2026/11/capodanno-al-monte-la-croce/",
+          "publishedAt": "2026-11-20T11:02:45+00:00",
+          "publishedOn": null,
+          "datePrecision": "datetime",
+          "startsAt": null,
+          "endsAt": null,
+          "checkedAt": "2026-12-19T12:33:58+00:00",
+          "status": "source_reported_unverified_current",
+          "shortSummary": null,
+          "heroMedia": null,
+          "sourceMethod": "official_feed_metadata"
+        },
+        {
+          "id": "board:org:cai:sezione:9230003:58c9577add6c10620dec30e0",
+          "organizerOrganizationId": "org:cai:sezione:9230003",
+          "category": "news",
+          "title": "IL SENTIERO DEI PRESEPI",
+          "sourceUrl": "https://organizzazione.cai.it/sez-terni/2026/11/il-sentiero-dei-presepi/",
+          "publishedAt": "2026-11-19T11:11:13+00:00",
+          "publishedOn": null,
+          "datePrecision": "datetime",
+          "startsAt": null,
+          "endsAt": null,
+          "checkedAt": "2026-12-19T12:33:58+00:00",
+          "status": "source_reported_unverified_current",
+          "shortSummary": null,
+          "heroMedia": null,
+          "sourceMethod": "official_feed_metadata"
+        },
+        {
           "id": "board:org:cai:sezione:9230003:cc5251d311fc3e4acf1f4db5",
           "organizerOrganizationId": "org:cai:sezione:9230003",
           "category": "news",
@@ -23134,6 +23185,23 @@
           "startsAt": null,
           "endsAt": null,
           "checkedAt": "2026-12-04T15:06:28+00:00",
+          "status": "source_reported_unverified_current",
+          "shortSummary": null,
+          "heroMedia": null,
+          "sourceMethod": "official_feed_metadata"
+        },
+        {
+          "id": "board:org:cai:sezione:9230003:cc0845df6da3b633079876c1",
+          "organizerOrganizationId": "org:cai:sezione:9230003",
+          "category": "news",
+          "title": "CIASPOLATA AL MONTE ROTONDO – Monti Reatini",
+          "sourceUrl": "https://organizzazione.cai.it/sez-terni/2026/11/ciaspolata-al-monte-rotondo-monti-reatini/",
+          "publishedAt": "2026-11-15T11:37:50+00:00",
+          "publishedOn": null,
+          "datePrecision": "datetime",
+          "startsAt": null,
+          "endsAt": null,
+          "checkedAt": "2026-12-19T12:33:58+00:00",
           "status": "source_reported_unverified_current",
           "shortSummary": null,
           "heroMedia": null,
