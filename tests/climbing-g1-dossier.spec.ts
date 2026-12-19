@@ -78,8 +78,8 @@ test('G1 photographed lines appear only for approved Commons evidence',async({pa
   await expect(page.locator('.cb-climb-map-frame')).toHaveCount(0);
   await expect(gallery).toBeVisible();
   await expect(gallery.locator('svg.cb-photo-topo-overlay line').first()).toBeAttached();
-  await expect(gallery.getByRole('link',{name:photo.media.author}).first()).toBeVisible();
-  await expect(gallery.getByRole('link',{name:photo.media.license}).first()).toBeVisible();
+  await expect(gallery.getByRole('link',{name:photo.media.author})).toHaveCount(0);
+  await expect(gallery.getByRole('link',{name:photo.media.license})).toHaveCount(0);
   await expect(gallery.locator('polyline[role="button"]').first()).toBeAttached();
   // The SVG draws the selected path last to keep it on top: DOM order is
   // intentionally different from the manifest order. Select the named route.

@@ -24,11 +24,6 @@ type GymPosition = { lat: number; lng: number; source: string } & (
   | { provider?: 'osm'; license: 'ODbL' }
   | { provider: 'anncsu'; precision: 'address'; license: 'CC BY 4.0'; release: string; accessId: string; surveyMethod: number }
 );
-const ANNCSU_DATA = 'https://www.anncsu.gov.it/it/consultazione-dellarchivio/open-data/';
-const ANNCSU_LICENSE = 'https://creativecommons.org/licenses/by/4.0/';
-function AnncsuCredit() {
-  return <><a href={ANNCSU_DATA}>ANNCSU (Agenzia delle Entrate / Istat)</a> · <a href={ANNCSU_LICENSE}>CC BY 4.0</a></>;
-}
 type AdmissionPriceType = 'single' | 'reduced' | 'student' | 'child' | 'family' | 'multi-entry' | 'subscription' | 'first-visit';
 type AdmissionPrices = {
   currency: 'EUR'; checkedOn: string; source: string;
@@ -70,16 +65,13 @@ function mediaUrl(media: GymMedia) {
 function mediaImage(media: GymMedia, alt: string) {
   return <img src={mediaUrl(media)} alt={alt} loading="lazy" decoding="async" />;
 }
-function mediaCredit(media: GymMedia) {
-  return <>{media.caption && media.caption + ' · '}<a href={media.source} rel="noopener noreferrer">{media.author}</a> · <a href={media.licenseUrl} rel="noopener noreferrer">{media.license}</a>{media.changes && <small className="cbv1-gym-photo-change"> · {media.changes}</small>}</>;
-}
 function GymGalleryPhoto({ media, gymName, number }: { media: GymMedia; gymName: string; number: number }) {
   const [failed, setFailed] = useState(false);
   return <figure className="cbv1-gym-gallery__item">
     {failed ? <p className="cbv1-gym-gallery__unavailable">Foto non disponibile. <a href={media.source} rel="noopener noreferrer">Apri l’originale</a></p> :
       <a href={mediaUrl(media)} className="cbv1-gym-gallery__photo"><img src={mediaUrl(media)} alt={media.caption || ('Foto ' + number + ' di ' + gymName)}
         loading="lazy" decoding="async" onError={() => setFailed(true)} /></a>}
-    <figcaption>{mediaCredit(media)}</figcaption>
+    {media.caption&&<figcaption>{media.caption}</figcaption>}
   </figure>;
 }
 function gymMapPoint(gym: Gym): NaturalMapPoint[] {
@@ -116,7 +108,7 @@ function GymDossier({ gym, presentation, galleryLoading, galleryUnavailable }: {
         <p>La foto non si è caricata.</p>
         <a href={photo.source} rel="noopener noreferrer">Apri la foto d’archivio <ExternalLinkIcon size={16}/></a>
       </div> : <img src={mediaUrl(photo)} alt={gym.name} decoding="async" onError={() => setFailedPhotoUrl(photo.url)} />}
-      <figcaption>{mediaCredit(photo)}</figcaption>
+      {photo.caption&&<figcaption>{photo.caption}</figcaption>}
     </figure> : map}
     {photo && position && <div className="cbv1-gym-stage__controls" role="group" aria-label="Vista della palestra">
       <button type="button" aria-pressed={stageView === 'photo'} onClick={() => setStageView('photo')}>Foto</button>
@@ -163,12 +155,6 @@ function GymDossier({ gym, presentation, galleryLoading, galleryUnavailable }: {
         {gym.email && <a href={'mailto:' + gym.email}>{gym.email}</a>}
       </div> }] : []),
     ]}
-    sourceLinks={(logo || position) && <>
-      {logo && <p>Logo: {mediaCredit(logo)}</p>}
-      {position?.provider === 'anncsu'
-        ? <p>Posizione del civico: <AnncsuCredit /></p>
-        : position && <p>Posizione: © <a href="https://www.openstreetmap.org/copyright">contributori OpenStreetMap</a> · {position.license}</p>}
-    </>}
   />;
 }
 
@@ -201,7 +187,6 @@ export function GymsPage() {
   ).sort((a,b) => a.name.localeCompare(b.name,'it')), [gyms, region, discipline, query]);
   const points = useMemo(() => filtered.flatMap(gymMapPoint), [filtered]);
   const selectedGym = filtered.find(x => x.slug === selected);
-  const usesAnncsu = filtered.some(gym => gym.position?.provider === 'anncsu');
   const detail = gyms?.find(x => x.slug === slug);
   const galleryPresentation = useGymGalleryPresentation(PANEL_ENABLED ? (slug ? detail?.id : '*') : undefined);
   if (detail) return <GymDossier key={detail.id} gym={detail}
@@ -221,13 +206,13 @@ export function GymsPage() {
   </div> : <div className="cbv1-org__stage-fallback"><strong>POSIZIONI DOCUMENTATE.</strong><p>Nessun punto verificato per i risultati attuali.</p></div>;
   return <AtlasShell layout="index" brand={<V1Brand />} categories={<V1Categories active="palestre" />}
     floatingNavigation={<V1FloatingNavigation />} railLabel="Indice delle palestre di arrampicata" stageLabel="Mappa delle palestre"
-    stage={stage} railFooter={<p className="cbv1-rail__source">Repertorio in ampliamento · <a href="https://www.openstreetmap.org/copyright">© contributori OpenStreetMap</a>{usesAnncsu && <> · Posizioni dei civici: <AnncsuCredit /></>}</p>}>
+    stage={stage}>
     {galleryPresentation.unavailable&&!galleryPresentation.loading&&<p role="status">Le foto delle palestre non sono disponibili in questo momento.{' '}
       <button type="button" className="btn btn-light" onClick={galleryPresentation.retry}>Riprova a caricare le foto</button>
     </p>}
     <IndexTemplate
-      title="PALESTRE." description="Arrampicata e boulder in Italia. Il repertorio è in ampliamento."
-      headingSlot={<span className="cbv1-index__eyebrow">ATLANTE / ARRAMPICATA</span>}
+      title="Palestre" description="Arrampicata e boulder in Italia. Il repertorio è in ampliamento."
+
       filters={<div className="cbv1-cai__filters">
         <label>Cerca palestra o città<input type="search" value={query} onChange={event => setQuery(event.target.value)} /></label>
         <label>Regione<select value={region} onChange={event => setRegion(event.target.value)}>
@@ -252,7 +237,7 @@ export function GymsPage() {
         missingMediaLabel={gym.media.some(item=>item.kind==='photo')
           ? galleryPresentation.loading ? 'Caricamento foto…' : galleryPresentation.unavailable ? 'Galleria non disponibile' : undefined
           : 'Nessuna foto pubblicata'}
-        media={photo && mediaImage(photo, gym.name)} mediaCaption={photo ? [photo.caption, photo.author,photo.license].filter(Boolean).join(' · ') : undefined}
+        media={photo && mediaImage(photo, gym.name)}
         highlighted={selectedGym?.slug === gym.slug} />; }}
     />
   </AtlasShell>;

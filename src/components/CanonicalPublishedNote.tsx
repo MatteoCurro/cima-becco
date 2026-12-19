@@ -29,5 +29,5 @@ export function CanonicalPublishedNote(){
    return()=>{clearTimeout(timeout);c.abort();};
  },[path]);
  if(!path||snapshot?.path!==path||published?.description?.trim())return null;
- return <section className="cbv1-dossier__section" aria-label="Nota redazionale"><h2>Nota redazionale</h2>{snapshot.document?<div className="cb-news-rich-body"><EditorContentView value={snapshot.document}/></div>:<p>{snapshot.description}</p>}</section>;
+ return <section className="cbv1-dossier__section" aria-label="Descrizione"><h2>Descrizione</h2>{snapshot.document?<div className="cb-news-rich-body"><EditorContentView value={snapshot.document}/></div>:<p>{snapshot.description}</p>}</section>;
 }

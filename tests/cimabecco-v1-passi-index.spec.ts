@@ -8,7 +8,7 @@ test.describe('CimaBecco V1 · valichi G2 sul template unico',()=>{
       await page.goto('/passi/?design=cimabecco-v1');
       const shell=page.locator('.cbv1-shell--index');
       await expect(shell).toBeVisible({timeout:30_000});
-      await expect(shell.locator('.cbv1-index__title')).toHaveText('PASSI E VALICHI.');
+      await expect(shell.locator('.cbv1-index__title')).toHaveText('Passi e valichi');
       const first=shell.locator('a.cbv1-row').first();
       await expect(first).toBeVisible({timeout:30_000});
       expect(await first.getAttribute('href')).toMatch(/^\/passi\/[a-z0-9-]+\/$/);

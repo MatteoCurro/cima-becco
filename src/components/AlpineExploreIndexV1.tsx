@@ -39,7 +39,6 @@ function facts(place: AlpinePlace): string {
   return [
     ...(place.elevationM != null ? [place.elevationM.toLocaleString('it-IT') + ' m s.l.m.'] : []),
     ...(place.capacity != null ? [place.capacity.toLocaleString('it-IT') + ' posti dichiarati'] : []),
-    ...(place.quality?.gate ? [place.quality.gate] : []),
   ].join(' · ');
 }
 
@@ -55,7 +54,7 @@ export function AlpineExploreIndexV1({
     floatingNavigation={<V1FloatingNavigation />}
     railLabel={'Indice e filtri: ' + section}
     stageLabel={'Mappa topografica: ' + section}
-    railFooter={<p className="cbv1-rail__source">Schede documentate, fonti dichiarate · <a href="/fonti-e-crediti/">Fonti e crediti</a></p>}
+
     stage={<div className="cbv1-explore__map">
       <AlpineAtlasMap places={mapPlaces}
         kind={kind} selected={selectedPlace} height="100%"
@@ -73,7 +72,7 @@ export function AlpineExploreIndexV1({
       filters={filters}
       title={title}
       description={description}
-      headingSlot={<span className="cbv1-index__eyebrow">ATLANTE / ESPLORAZIONE</span>}
+
       items={items}
       getKey={item => item.slug}
       emptyMessage={loaded ? `Nessun ${singular} corrisponde ai filtri. Modifica la ricerca per vedere altre schede documentate.` : 'Caricamento delle schede…'}
@@ -86,14 +85,12 @@ export function AlpineExploreIndexV1({
         eyebrow={categoryLabel(place)}
         summary={place.operator || place.address || undefined}
         facts={facts(place)}
-        media={<AlpinePlaceVisual place={place} compact />}
-        mediaCaption={place.photo ? [place.photo.author, place.photo.license].filter(Boolean).join(' · ') : undefined}
+        media={place.photo?<AlpinePlaceVisual place={place} compact />:undefined}
         highlighted={selectedPlace?.slug === place.slug || hoveredSlug === place.slug}
         onHighlight={active => setHoveredSlug(active ? place.slug : null)}
       />}
     />
     {remaining > 0 && onLoadMore && <button className="cbv1-index__more" type="button"
       onClick={onLoadMore}>Mostra altri {Math.min(24, remaining).toLocaleString('it-IT')} risultati · {remaining.toLocaleString('it-IT')} rimanenti</button>}
-    <p className="cbv1-explore__source">I punti rappresentano le posizioni documentate, non ingressi o accessi garantiti. Le fotografie sono attribuite alle fonti disponibili.</p>
   </AtlasShell>;
 }

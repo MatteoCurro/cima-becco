@@ -9,18 +9,19 @@ test.describe('CimaBecco V1 — un unico indice laghi senza inventare equivalenz
       await page.goto('/laghi/?design=cimabecco-v1');
       const shell=page.locator('.cbv1-shell--index');
       await expect(shell).toBeVisible({timeout:30_000});
-      await expect(shell.locator('.cbv1-index__title')).toHaveText('LAGHI.');
+      await expect(shell.locator('.cbv1-index__title')).toHaveText('Laghi');
       const map=shell.locator('.cbv1-lakes__stage .cb-atlas-map');
       await expect(map).toBeVisible({timeout:30_000});
       await map.evaluate(el=>el.setAttribute('data-lakes-map-instance','stable'));
 
       const quality=shell.locator('#cb-lake-quality');
       const search=shell.locator('#cb-lake-query');
-      const provider=shell.locator('#cb-lake-provider');
+      const type=shell.locator('#cb-lake-type');
       const sort=shell.locator('#cb-lake-sort');
       await expect(quality).toBeVisible();
       await expect(search).toBeVisible();
-      await expect(provider).toBeVisible();
+      await expect(type).toBeVisible();
+      await expect(shell.locator('#cb-lake-provider')).toHaveCount(0);
       await expect(sort).toBeVisible();
 
       // All datasets are loaded under their original strict quality readers.

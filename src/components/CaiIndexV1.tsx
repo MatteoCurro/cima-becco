@@ -33,7 +33,7 @@ export function CaiIndexV1({
     floatingNavigation={<V1FloatingNavigation />}
     railLabel="Indice delle sezioni e sottosezioni CAI"
     stageLabel="Repertorio nazionale CAI, senza geolocalizzazioni inventate"
-    railFooter={<p className="cbv1-rail__source">Fonte istituzionale CAI · <a href="/fonti-e-crediti/">Fonti e crediti</a></p>}
+
     stage={<div className="cbv1-cai__stage">
       <span className="cbv1-cai__stage-eyebrow">01 / CLUB ALPINO ITALIANO</span>
       <strong>LA MONTAGNA SI FA INSIEME.</strong>
@@ -42,9 +42,9 @@ export function CaiIndexV1({
   >
     <IndexTemplate
       filters={filters}
-      title="SEZIONI CAI."
+      title="Sezioni CAI"
       description="Repertorio nazionale delle sezioni e sottosezioni del Club Alpino Italiano."
-      headingSlot={<span className="cbv1-index__eyebrow">ATLANTE / COMUNITÀ / CAI</span>}
+
       items={items}
       getKey={item => item.id}
       emptyMessage={loaded ? 'Nessuna sezione corrisponde alla ricerca.' : 'Caricamento del repertorio CAI…'}

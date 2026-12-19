@@ -53,14 +53,13 @@ export function DossierTemplate({
         identityMedia={identityMedia} metrics={metrics} actions={actions}/>
       {sections.map((section) => (
         <section key={section.id} id={section.id} className="cbv1-dossier__section">
-          {section.eyebrow && <span className="cbv1-dossier__eyebrow">{section.eyebrow}</span>}
           <h2>{section.title}</h2>
           <div className="cbv1-dossier__section-body">{section.content}</div>
         </section>
       ))}
       {related.length > 0 && (
         <nav className="cbv1-dossier__related" aria-label="Luoghi e pagine collegate">
-          <span className="cbv1-dossier__eyebrow">COLLEGAMENTI VERIFICATI</span>
+          <h2>Collegamenti</h2>
           {related.map((link) => (
             <a key={link.id} href={link.href}>
               <span><strong>{link.label}</strong>{link.description && <small>{link.description}</small>}</span>

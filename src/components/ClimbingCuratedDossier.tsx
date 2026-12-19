@@ -60,7 +60,7 @@ function ClimbingSourceFact({fact,communityValue,limit,unit=''}:{
     <strong>{String(value)}{unit}</strong>
     <small>{origin}{fact.source&&!community?' · '+provider:''}
       {limit?' · '+limit:''}
-      {' '}<a href="/fonti-e-crediti/" aria-label="Consulta le fonti e i crediti">Fonti</a>
+
     </small>
   </span>;
 }
@@ -697,7 +697,7 @@ export function ClimbingCuratedDossier({catalog,selected:baseSelected,links,topo
       </section>
       <p className="cb-climb-detail-credits">Gradi e valori sono dati descrittivi, non verifiche della sicurezza.
         Fotografie con licenza controllata e altre fonti sono raccolte in
-        {' '}<a href="/fonti-e-crediti/">Fonti e crediti</a>.</p>
+        </p>
   </>);
   return <div className="cb-climb-dossier-g1">
     <DossierPageShell category="falesie" scrollStage={showPhotoTopos} backHref="/falesie/" backLabel="Tutte le falesie"

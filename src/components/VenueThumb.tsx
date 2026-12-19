@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { TypeGlyph } from './TypeGlyph';
 import { FadeImage } from './FadeImage';
-import type { Venue, VenuePhoto } from '../types';
+import type { Venue } from '../types';
 import { photoSrc, venuePhotos } from '../lib/venues';
 import { ChevronLeftIcon, ChevronRightIcon } from './icons';
 
@@ -111,49 +111,5 @@ export function PlaceArt({ venue }: { venue: Venue }) {
         <path className="near" d="M0 100 L0 82 L18 74 L34 84 L52 70 L68 80 L84 72 L100 80 L100 100 Z" />
       </svg>
     </span>
-  );
-}
-
-/** Attribution line required wherever a published photo is shown. */
-export function PhotoCredit({ photo }: { photo: VenuePhoto }) {
-  if (!photo.file) return null;
-  const { credit, license, licenseUrl, source, sourceUrl } = photo;
-
-  if (source) {
-    return (
-      <p className="photo-credit small muted">
-        {credit ? `Photo by ${credit}` : 'Photo'}
-        {source && (
-          <>
-            {' · '}
-            {sourceUrl ? (
-              <a href={sourceUrl} target="_blank" rel="noreferrer">
-                {source}
-              </a>
-            ) : source}
-          </>
-        )}
-        {license && (
-          <>
-            {' · '}
-            {licenseUrl ? (
-              <a href={licenseUrl} target="_blank" rel="noreferrer">
-                {license}
-              </a>
-            ) : license}
-          </>
-        )}
-      </p>
-    );
-  }
-
-  return (
-    <p className="photo-credit small muted">
-      Photo{credit ? ` by ${credit}` : ''} ·{' '}
-      <a href="https://www.mapillary.com" target="_blank" rel="noreferrer">
-        Mapillary
-      </a>
-      , CC BY-SA
-    </p>
   );
 }

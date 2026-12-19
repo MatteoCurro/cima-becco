@@ -9,7 +9,7 @@ test.describe('CimaBecco V1 · cime G2 verificate e GeoNames G0 non promossi',()
       await page.goto('/cime/?design=cimabecco-v1');
       const shell=page.locator('.cbv1-summit-shell.cbv1-shell--index');
       await expect(shell).toBeVisible({timeout:40_000});
-      await expect(shell.locator('.cbv1-index__title')).toHaveText('CIME.');
+      await expect(shell.locator('.cbv1-index__title')).toHaveText('Cime');
       const g2=shell.locator('a.cbv1-row').first();
       await expect(g2).toBeVisible({timeout:40_000});
       expect(await g2.getAttribute('href')).toMatch(/^\/cime\/[a-z0-9-]+\/$/);

@@ -8,7 +8,7 @@ import type { Route } from '../types';
 import type { TrekProject, TrekSourceStage } from './AlpineAtlasPage';
 
 const NO_PLACES:AlpinePlace[]=[];
-type Filter='all'|'source-stages'|'with-gpx';
+type Filter='all'|'with-gpx';
 type Sort='name'|'stages';
 
 /** Separate official source stages and documented variants from OSM candidates. */
@@ -33,7 +33,6 @@ export function TrekkingIndexV1({
   const rows=useMemo(()=>{
     const q=query.trim().toLocaleLowerCase('it-IT');
     return projects.filter(project=>{
-      if(filter==='source-stages'&&!(project.documentedStages?.length))return false;
       if(filter==='with-gpx'&&!stageOptions(project)
         .some(stage=>Boolean(stage.geometryPath)))return false;
       return !q||[project.title,project.region,project.slogan,
@@ -69,9 +68,8 @@ export function TrekkingIndexV1({
       <select id="cbv1-trek-quality" value={filter} onChange={event=>{
         setFilter(event.target.value as Filter);setLimit(36);
       }}>
-        <option value="all">Tutti · catalogo fonte</option>
-        <option value="source-stages">Con tappe pubblicate dalla fonte</option>
-        <option value="with-gpx">Con geometrie tappa disponibili</option>
+        <option value="all">Tutti</option>
+        <option value="with-gpx">Con tracciato GPX</option>
       </select>
     </label>
     <label htmlFor="cbv1-trek-sort">ORDINA
@@ -122,7 +120,7 @@ export function TrekkingIndexV1({
     floatingNavigation={<V1FloatingNavigation/>}
     railLabel="Indice unico delle Alte Vie e dei trekking a tappe documentati"
     stageLabel="Cartografia 2D di una singola tappa GPS verificata, quando disponibile"
-    railFooter={<p className="cbv1-rail__source">Tappe pubblicate e segmenti OSM sono archivi distinti · <a href="/fonti-e-crediti/">Fonti e crediti</a></p>}
+
     stage={<div className="cbv1-trek__stage">
       <AlpineAtlasMap places={NO_PLACES} kind="borgo" routes={previewRoutes}
         height="100%" presentation="index" pitch={0} initialBasemap="topo"
@@ -157,7 +155,7 @@ export function TrekkingIndexV1({
   >
     <IndexTemplate
       filters={filters}
-      title="TREKKING."
+      title="Trekking"
       description="Alte Vie, cammini e percorsi a tappe. Le tappe identificate dalle fonti sono distinte dai segmenti OpenStreetMap candidati: niente collegamenti GPX, tempi o pernottamenti inventati."
       headingSlot={<div className="cbv1-trek__counts">
         <span>ATLANTE / PERCORSI / LUNGA DISTANZA</span>
@@ -224,6 +222,5 @@ export function TrekkingIndexV1({
       onClick={()=>setLimit(n=>n+36)}>
       Mostra altri trekking ({rows.length-limit} rimanenti)
     </button>}
-    <p className="cbv1-explore__source">Le tracce GPX originali delle singole tappe, quando esistono, non attestano apertura, sicurezza, condizioni attuali né disponibilità dei pernottamenti. Le relazioni OSM non sono automaticamente tappe ufficiali.</p>
   </AtlasShell>;
 }

@@ -8,7 +8,7 @@ test.describe('CimaBecco V1 · un solo indice ferrate per G2 verificati e G0 Cor
       await page.goto('/ferrate/?design=cimabecco-v1');
       const shell=page.locator('.cbv1-shell--index');
       await expect(shell).toBeVisible({timeout:30_000});
-      await expect(shell.locator('.cbv1-index__title')).toHaveText('FERRATE.');
+      await expect(shell.locator('.cbv1-index__title')).toHaveText('Ferrate');
       await expect(shell.locator('.cbv1-index__results a.cbv1-row').first()).toBeVisible({timeout:30_000});
 
       const mapped=shell.locator('.cbv1-explore__map .cb-atlas-map');
@@ -36,9 +36,8 @@ test.describe('CimaBecco V1 · un solo indice ferrate per G2 verificati e G0 Cor
       await expect(source).toBeVisible({timeout:30_000});
       expect(await source.getAttribute('href')).toMatch(/^\/ferrate\/fonti\/cortina\/[a-z0-9-]+\/$/);
       await expect(shell.locator('.cbv1-ferrata__stage-note')).toHaveCount(0);
-      const note=shell.getByText('Fonti e sicurezza',{exact:true});
-      await note.click();
-      await expect(shell.getByText(/non indicazioni di attacco/)).toBeVisible();
+      await expect(shell.locator('footer').getByRole('link',{name:'Sicurezza'})).toHaveCount(1);
+      await expect(shell.getByText('Fonti e sicurezza',{exact:true})).toHaveCount(0);
       const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-window.innerWidth);
       expect(overflow).toBeLessThanOrEqual(3);
     });

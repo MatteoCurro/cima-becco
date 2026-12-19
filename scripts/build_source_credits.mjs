@@ -1,4 +1,5 @@
 /** Central credits manifest. Provenance remains in its originating records. */
+import {selectGymMedia} from "../src/lib/gymMedia.mjs";
 export const SOURCE_PROVIDERS = Object.freeze([
   {id:'camptocamp-routes',name:'Camptocamp',category:'Escursionismo, scialpinismo e alpinismo: geometrie originali convertite e dati tecnici',url:'https://www.camptocamp.org/',licence:'CC BY-SA 3.0'},
   {id:'camptocamp-summits',name:'Camptocamp',category:'Cime: denominazioni, quote e punti geografici documentati',url:'https://www.camptocamp.org/',licence:'CC BY-SA 3.0'},
@@ -52,10 +53,10 @@ export const SOURCE_PROVIDERS = Object.freeze([
    url:'https://github.com/StarlightsJourney/HillGPX',licence:'MIT e altre licenze nelle dipendenze'},
 ]);
 
-export function makeCentralCredits(places=[],routes=[],peakPhotos={}, generatedAt='',municipalities=[],people=[],summits=[],naturalPasses=[],naturalLakes=[],lakePointsG1=[],caiOrganizations=[],climbingTopos=null,c2cRoutes=[]) {
+export function makeCentralCredits(places=[],routes=[],peakPhotos={}, generatedAt='',municipalities=[],people=[],summits=[],naturalPasses=[],naturalLakes=[],lakePointsG1=[],caiOrganizations=[],climbingTopos=null,c2cRoutes=[],gyms=[]) {
   const records=[];
   const dedup=new Set();
-  const add=(kind,slug,name,src,author,licence,mediaUrl)=>{
+  const add=(kind,slug,name,src,author,licence,mediaUrl,details={})=>{
     if (typeof src!=='string'||!src.startsWith('https://') ||
         typeof licence!=='string'||!licence ||
         typeof author!=='string'||!author.trim()) return;
@@ -63,13 +64,13 @@ export function makeCentralCredits(places=[],routes=[],peakPhotos={}, generatedA
     // SAME detail page: uniqueness must include each individual media URL.
     const key=[kind,slug,src,mediaUrl||''].join('\x1f');
     if(dedup.has(key))return; dedup.add(key);
-    const path=kind==='person'?'fonti-e-crediti':kind==='route'?'route':kind==='peak'?'place':kind==='summit'?'cime':kind==='natural_pass'?'passi':kind==='natural_lake'?'laghi':kind==='natural_lake_g1'?'laghi/identificati':kind==='municipality'?'comuni':kind==='cai_organization'?'sezioni-cai':kind==='climbing_topo'?'falesie':
+    const path=kind==='person'?'fonti-e-crediti':kind==='route'?'route':kind==='peak'?'place':kind==='summit'?'cime':kind==='natural_pass'?'passi':kind==='natural_lake'?'laghi':kind==='natural_lake_g1'?'laghi/identificati':kind==='municipality'?'comuni':kind==='cai_organization'?'sezioni-cai':kind==='climbing_topo'?'falesie':kind==='gym'?'palestre':
       kind==='rifugio'?'rifugi':kind==='bivacco'?'bivacchi':'borghi';
     records.push({
       kind,slug,name:String(name||slug).slice(0,180),
       entityUrl:kind==='person'?'/fonti-e-crediti/':kind==='climbing_topo'?'/falesie/?record='+encodeURIComponent(slug):'/'+path+'/'+encodeURIComponent(slug)+'/',
       sourceUrl:src,author:author.trim().slice(0,240),
-      licence:licence.slice(0,150),mediaUrl:mediaUrl||null,
+      licence:licence.slice(0,150),mediaUrl:mediaUrl||null,...details,
     });
   };
   const textCredits=[];
@@ -235,6 +236,12 @@ export function makeCentralCredits(places=[],routes=[],peakPhotos={}, generatedA
           licence:t.licence,sourceId:t.sourceId,
           sourceUpdatedAt:t.sourceUpdatedAt||null});
     }
+  }
+  for(const gym of gyms) {
+    for(const kind of ['photo','logo'])
+      for(const m of selectGymMedia(gym.media,gym.slug,kind))
+        add('gym',gym.slug,gym.name,m.source,m.author,m.license,m.url,
+          {licenceUrl:m.licenseUrl,changes:m.changes,caption:m.caption});
   }
   for(const r of routes) {
     if(!r?.slug)continue;
