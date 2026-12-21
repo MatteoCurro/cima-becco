@@ -61,7 +61,7 @@ function RouteDossierContents({entry,kind}:{entry:RouteDossier;kind:ActivityDire
  if(entry.sourceFacts.length)sections.push({id:'dati-riportati',title:'Dati dichiarati',content:<DetailFacts rows={entry.sourceFacts}/>});
  const profile=tracks.filter(t=>t.elevationAvailable);
  if(profile.length)sections.unshift({id:'altimetria',title:'Profilo altimetrico',content:<>{tracks.length>1&&<p>Segmenti separati: nessun collegamento artificiale tra le parti.</p>}{tracks.map((track,i)=>track.elevationAvailable?<section key={track.slug}>{tracks.length>1&&<h3>Segmento {i+1}</h3>}<ElevationProfile points={track.coordinates} onHoverIndex={index=>{const p=index===null?null:track.coordinates[index];setCursor(p?[p[0],p[1]]:null);}}/></section>:null)}</>});
- if(status!=='ready'||entry.gain===null)sections.push({id:'tracciato',title:'Tracciato GPX',content:<>{status!=='ready'&&<p>{status==='loading'?'Caricamento della traccia…':status==='missing'?'Anteprima cartografica non disponibile.':''}</p>}{entry.gain===null&&<p>Quote originali incomplete: il dislivello geometrico complessivo non è disponibile.</p>}</>});
+ if(status==='loading'||status==='missing')sections.push({id:'tracciato',title:'Tracciato GPX',content:<p>{status==='loading'?'Caricamento della traccia…':'Anteprima cartografica non disponibile.'}</p>});
  return <DossierPageShell category={kind} backHref={directoryHref('/'+kind+'/')} backLabel={'Tutti i percorsi · '+sectionTitle(kind)} stageLabel="Traccia cartografica" railLabel="Dossier del percorso"
   stage={<div className="cbv1-detail-map"><MapContextLabel kicker="MAPPA DEL PERCORSO" title={entry.name}/>
    <AlpineAtlasMap places={NO_PLACES} kind="borgo" presentation="detail" initialBasemap="topo"

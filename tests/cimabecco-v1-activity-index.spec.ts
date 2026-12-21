@@ -10,7 +10,7 @@ for(const kind of sections){
   expect(data.kind).toBe(kind);
   await page.goto('/'+kind+'/');
   await expect(page.locator('.cbv1-shell--index')).toBeVisible({timeout:30000});
-  await expect(page.locator('.cbv1-rail__categories [aria-selected=true]')).toHaveAttribute('href','/'+kind+'/');
+  await expect(page.locator('.cbv1-rail__categories')).toHaveCount(0);
   await expect(page.locator('.cbv1-floating-nav-root .cb-explore-trigger')).toBeVisible();
   await expect(page.locator('.cbv1-rail__filters input[type=search]')).toBeVisible();
   await expect(page.locator('.cima-directory')).toHaveCount(0);

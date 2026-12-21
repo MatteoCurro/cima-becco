@@ -38,12 +38,9 @@ function Technical({ technical }: { technical: AtlasTechnical }) {
   return <Section kicker="ARRAMPICATA / DATI TECNICI" title="Vie, gradi e protezioni">
     <dl className="cb-dossier-facts">{values.map(item =>
       <div className="cb-dossier-fact" key={item.name}><dt>{item.name}</dt><dd>{item.value ?? 'Non disponibile'}</dd></div>)}</dl>
-    <p className="cb-dossier-note">Dati tecnici documentali: non attestano lo stato degli ancoraggi né la sicurezza della via. Spit e rinvii non vengono dedotti l'uno dall'altro.</p>
   </Section>;
 }
 function RelationItem({ relation }: { relation: AtlasRelation }) {
-  const suffix = relation.type === 'near' || relation.type === 'passes_near'
-    ? ' · prossimità geografica, non prova di accesso' : '';
   return <li className="cb-dossier-relation">
     <span>{ATLAS_RELATION_LABELS[relation.type]}</span>
     <strong>{relation.target.href
@@ -51,7 +48,6 @@ function RelationItem({ relation }: { relation: AtlasRelation }) {
       : relation.target.name}</strong>
     {relation.straightLineKm != null && relation.type === 'near' &&
       <small>{relation.straightLineKm.toLocaleString('it-IT', {maximumFractionDigits:1})} km in linea d'aria</small>}
-    {suffix && <small>{suffix.replace(/^ · /, '')}</small>}
 
   </li>;
 }

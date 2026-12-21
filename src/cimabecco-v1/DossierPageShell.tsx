@@ -7,7 +7,7 @@ import {AtlasEditorialPublished} from '../components/AtlasEditorialPublished';
 import {CanonicalPublishedNote} from '../components/CanonicalPublishedNote';
 import {CanonicalFavoriteButton} from '../components/CanonicalFavorite';
 import {canonicalFavoritesEnabled} from '../lib/canonicalFavorites';
-import { V1Brand, V1Categories, V1FloatingNavigation } from './V1Navigation';
+import { V1Brand, V1FloatingNavigation } from './V1Navigation';
 
 /**
  * Unica cornice dei dossier V1: CAI, falesie e futuri adapter geografici.
@@ -16,7 +16,7 @@ import { V1Brand, V1Categories, V1FloatingNavigation } from './V1Navigation';
  * indipendente sul desktop, ma non viene tagliato sul telefono.
  */
 export function DossierPageShell({
-  category, stage, children, backHref, backLabel, stageLabel, railLabel, scrollStage = false, search,
+  stage, children, backHref, backLabel, stageLabel, railLabel, scrollStage = false, search,
 }: {
   category: ExploreKind;
   stage: ReactNode;
@@ -33,7 +33,6 @@ export function DossierPageShell({
     expandStage={!scrollStage}
     className={scrollStage ? "cbv1-dossier-shell cbv1-dossier-shell--scroll-stage" : "cbv1-dossier-shell"}
     brand={<V1Brand />}
-    categories={<V1Categories active={category} />}
     floatingNavigation={<V1FloatingNavigation search={search}/>}
     railHeading={backHref ? <a className="cbv1-dossier__back" href={backHref}>
       <span aria-hidden="true"><AtlasIcon name="arrow-left" size={14}/></span> {backLabel ?? 'Torna all’indice'}

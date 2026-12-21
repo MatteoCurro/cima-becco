@@ -269,7 +269,6 @@ export function GpxPanel({
               ))}
             </div>
           </div>
-          {activity === 'ferrata' && <p className="photo-note">Per una via ferrata verifica sempre difficoltà CAI, attrezzatura necessaria, condizioni e tempi ufficiali: un GPX non certifica la sicurezza del tracciato.</p>}
           {user && (
             <CreditChips username={user.username} anonymous={anonymous} onChange={setAnonymous}>
               {anonymous && <span className="photo-note">Credited as anonymous — still in My uploads, so you can delete it later.</span>}

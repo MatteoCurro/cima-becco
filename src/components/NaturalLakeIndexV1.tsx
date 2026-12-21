@@ -1,6 +1,6 @@
 import { AtlasIcon } from './AtlasIcon';
 import { useState, type ReactNode } from 'react';
-import { AtlasShell, IndexResultRow, IndexTemplate, V1Brand, V1Categories, V1FloatingNavigation } from '../cimabecco-v1';
+import { AtlasShell, IndexResultRow, IndexTemplate, V1Brand, V1FloatingNavigation } from '../cimabecco-v1';
 import { AlpineAtlasMap, type NaturalMapPoint, type NaturalWaterPolygon } from './AlpineAtlasMap';
 import type { AlpinePlace } from '../lib/alpinePlaces';
 import type { LakeSourceCensusRecord } from '../lib/naturalLakeCensus';
@@ -49,7 +49,6 @@ export function NaturalLakeIndexV1({
   return <AtlasShell
     layout="index"
     brand={<V1Brand />}
-    categories={<V1Categories active="laghi"/>}
     floatingNavigation={<V1FloatingNavigation/>}
     railLabel="Indice dei laghi"
     stageLabel="Mappa dei laghi"
@@ -70,7 +69,6 @@ export function NaturalLakeIndexV1({
         <small>PERIMETRO DOCUMENTALE</small>
         <strong>{lakeSourceLabel(selectedSource)}</strong>
         <p>{lakeSourceProvider(selectedSource.provider)} · {selectedSource.sourceFeatureId}</p>
-        <p>Identità fra archivi non verificata. Il contorno non identifica accessi, potabilità o balneabilità.</p>
         {lakeSourcePreviewHref(selectedSource)&&<a href={lakeSourcePreviewHref(selectedSource)!}>
           Consulta la scheda di fonte</a>}
       </aside>}
@@ -110,6 +108,5 @@ export function NaturalLakeIndexV1({
     {onLoadMore&&remaining>0&&<button type="button" className="cbv1-index__more" onClick={onLoadMore}>
       Carica altri record ({remaining.toLocaleString('it-IT')} rimanenti)
     </button>}
-    <p className="cbv1-explore__source">Una sovrapposizione di geometrie regionali, GeoNames e OpenStreetMap non certifica che due record siano lo stesso lago.</p>
   </AtlasShell>;
 }

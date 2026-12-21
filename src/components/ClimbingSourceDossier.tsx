@@ -71,9 +71,6 @@ function NearPlaces({lat,lng,places}:{lat:number;lng:number;places:readonly Alpi
     })}
     {!near.length&&<p className="cb-climb-muted">Nessun rifugio, bivacco o paese presente
       nel catalogo entro 25 km dal punto sorgente. Questo non esclude luoghi o servizi reali.</p>}
-    <p className="cb-climb-muted">Vicinanza non significa collegamento escursionistico,
-      accesso consentito, partenza o raggiungibilità. Il paese più vicino
-      non coincide necessariamente con il comune amministrativo.</p>
   </ClimbingSection>;
 }
 function OsmBody({r,data,scene,places,onMapFocus}:{
@@ -165,9 +162,6 @@ function OsmBody({r,data,scene,places,onMapFocus}:{
     </ClimbingSection>
     {hazards.length>0&&<ClimbingSection id="cb-climb-hazards" kicker="ATTENZIONE / OSM"
       title="Segnalazioni tecniche nella fonte" icon="triangle-exclamation">
-      <p className="cb-climb-warning">Attenzione: sono tag OpenStreetMap di fonte,
-        non avvisi ufficiali aggiornati né una valutazione della sicurezza.
-        Verificare sempre condizioni e limitazioni presso enti e gestori.</p>
       <ul className="cb-climb-links">{hazards.map(h=><li key={h.tag}>
         <strong>{h.label}</strong>
         <small>{h.reported} · {h.tag}</small>
@@ -177,8 +171,6 @@ function OsmBody({r,data,scene,places,onMapFocus}:{
       kicker="CONDIZIONI DI ACCESSO" title="Accesso e limitazioni riportate" icon="location-dot">
       {sourceAccess&&<p><strong>Tag di accesso:</strong> {sourceAccess}</p>}
       {sourceRestriction&&<p><strong>Restrizione dichiarata:</strong> {sourceRestriction}</p>}
-      <p className="cb-climb-warning">Questi tag non attestano apertura, praticabilità,
-        autorizzazioni o sicurezza attuali. Consultare i gestori e gli avvisi ufficiali.</p>
     </ClimbingSection>}
     {parents.length>0&&<ClimbingSection id="cb-climb-parents" kicker="GERARCHIA OSM"
       title="Falesia, parete e area di appartenenza" icon="mountain">
@@ -274,10 +266,6 @@ function OpenBetaBody({r,places}:{r:ClimbingOpenBetaRoute;places:readonly Alpine
         {label:'Corda consigliata',value:'Non disponibile'},
       ]}/>
       <p>Località indicate dalla fonte: {Object.values(r.sourceLocationLabels).filter(Boolean).join(' · ')||'Non disponibili'}</p>
-      {r.safetyClassificationReported&&<p className="cb-climb-warning">
-        La classificazione delle protezioni è una segnalazione storica della fonte;
-        non conferma l'attuale presenza o sicurezza di spit, soste, ancoraggi o accessi.
-      </p>}
     </ClimbingSection>
     {r.point&&<NearPlaces lat={r.point.lat} lng={r.point.lng} places={places}/>}
     <ClimbingSection id="cb-climb-source" kicker="PROVENIENZA"

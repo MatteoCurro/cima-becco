@@ -234,7 +234,6 @@ export function RefugeProfile({place:basePlace,routes,loadingRoutes,nearbyPlaces
     <DetailJumpNav items={items}/>
     <RefugeBlock id="cb-refuge-stay" kicker="PRIMA DI SALIRE"
       title={isRuralSupportPoint?'Malga: accesso, ristoro e uso d’emergenza':isRuralUnverified?'Tipologia e servizi in verifica':isShelter?'Accesso, capienza e regole d’uso':'Ospitalità e informazioni pratiche'} icon={isShelter?'tent':'bed'}>
-      {isRuralSupportPoint&&<p className="cb-refuge-disclaimer">Ristoro stagionale documentato, ma operatività attuale non verificata. Non utilizzare questa scheda per programmare un pernottamento o presumere la disponibilità di un ricovero.</p>}
       {isShelter&&hasRules&&<div className="cb-refuge-subsection"><h3>Regole e accesso</h3>
         <FactLines place={place} keys={SHELTER_RULES}/></div>}
       {!isShelter&&hasOpen&&<div className="cb-refuge-subsection"><h3><FaIcon name="clock" size={14}/> Apertura dichiarata</h3>
@@ -274,7 +273,6 @@ export function RefugeProfile({place:basePlace,routes,loadingRoutes,nearbyPlaces
         <div className="cb-refuge-route-list">{inArea.slice(0,14).map(route=><RouteLine key={route.slug} route={route}/>)}</div></details>}
       {loadingRoutes&&<p className="cb-refuge-disclaimer">Caricamento dei percorsi cartografati…</p>}
       {!loadingRoutes&&!routes.length&&<p className="cb-refuge-disclaimer">Nessuna traccia indicizzata nelle immediate vicinanze; questo non significa che non esistano sentieri di accesso.</p>}
-      <p className="cb-refuge-disclaimer">La vicinanza al tracciato non dimostra un accesso diretto né la percorribilità.</p>
       <button type="button" className="cb-refuge-map-link" onClick={()=>scrollToDetailSection('cb-place-map')}><FaIcon name="map" size={14}/> Vedi sulla mappa</button>
     </RefugeBlock>
     {(hasTerritory||hasHistory)&&<RefugeBlock id="cb-refuge-story" kicker="LUOGHI, NOMI E MEMORIA"

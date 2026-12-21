@@ -4,7 +4,7 @@ import { lazy, Suspense } from 'react';
 import { usePublishedDescription } from '../lib/descriptionPublication';
 import {PublishedRichDescription} from './PublishedRichDescription';
 import { useEffect, useMemo, useState } from 'react';
-import { AtlasShell, IndexResultRow, IndexTemplate, OrganizationTemplate, V1Brand, V1Categories, V1FloatingNavigation } from '../cimabecco-v1';
+import { AtlasShell, IndexResultRow, IndexTemplate, OrganizationTemplate, V1Brand, V1FloatingNavigation } from '../cimabecco-v1';
 import { CloseIcon, ExternalLinkIcon, MapIcon } from './icons';
 import { useGymGalleryPresentation } from '../lib/gymGalleryPresentation';
 import { gymPhotoId, selectGymMedia, selectPresentedGymPhotos, type GymMedia, type GymPhotoPresentation } from '../lib/gymMedia.mjs';
@@ -204,7 +204,7 @@ export function GymsPage() {
       <strong>{selectedGym.name}</strong>{selectedGym.position?.provider === 'anncsu' && <span>Posizione del civico</span>}<a href={href(selectedGym)}>Apri scheda</a>
     </aside>}
   </div> : <div className="cbv1-org__stage-fallback"><strong>POSIZIONI DOCUMENTATE.</strong><p>Nessun punto verificato per i risultati attuali.</p></div>;
-  return <AtlasShell layout="index" brand={<V1Brand />} categories={<V1Categories active="palestre" />}
+  return <AtlasShell layout="index" brand={<V1Brand />}
     floatingNavigation={<V1FloatingNavigation />} railLabel="Indice delle palestre di arrampicata" stageLabel="Mappa delle palestre"
     stage={stage}>
     {galleryPresentation.unavailable&&!galleryPresentation.loading&&<p role="status">Le foto delle palestre non sono disponibili in questo momento.{' '}

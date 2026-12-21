@@ -1,6 +1,6 @@
 import { AtlasIcon } from './AtlasIcon';
 import { useEffect, useMemo, useState } from 'react';
-import { AtlasShell, IndexResultRow, IndexTemplate, V1Brand, V1Categories, V1FloatingNavigation } from '../cimabecco-v1';
+import { AtlasShell, IndexResultRow, IndexTemplate, V1Brand, V1FloatingNavigation } from '../cimabecco-v1';
 import { loadTrekkingStageTrack } from '../lib/trekkingStageGeometry';
 import { AlpineAtlasMap } from './AlpineAtlasMap';
 import type { AlpinePlace } from '../lib/alpinePlaces';
@@ -116,7 +116,6 @@ export function TrekkingIndexV1({
     layout="index"
     className="cbv1-trekking-shell"
     brand={<V1Brand/>}
-    categories={<V1Categories active="trekking"/>}
     floatingNavigation={<V1FloatingNavigation/>}
     railLabel="Indice unico delle Alte Vie e dei trekking a tappe documentati"
     stageLabel="Cartografia 2D di una singola tappa GPS verificata, quando disponibile"

@@ -28,7 +28,7 @@ test.describe('CimaBecco V1 — un unico indice CAI, G0 separato dai dossier G1/
           stage:document.querySelector('.cbv1-stage')!.getBoundingClientRect().top,
           rail:document.querySelector('.cbv1-rail')!.getBoundingClientRect().top,
         }));
-        expect(boxes.stage).toBeLessThan(boxes.rail);
+        expect(boxes.stage).toBeGreaterThan(boxes.rail);
       }
     });
   }

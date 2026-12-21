@@ -19,7 +19,7 @@ type Section = 'rifugi' | 'bivacchi' | 'paesi';
 type Sort = 'richness' | 'altitude' | 'capacity' | 'name';
 const CONFIG: Record<Section,{kind:AlpinePlace['kind'];title:string;lead:string;kicker:string;singular:string}> = {
   rifugi:{kind:'rifugio',title:'RIFUGI.',lead:'Un tetto sopra la testa, qualche metro sotto i piedi. Cerca una struttura e scopri dove si trova davvero.',kicker:'RIPARO · SOSTA · ACCESSI',singular:'rifugio'},
-  bivacchi:{kind:'bivacco',title:'BIVACCHI E RICOVERI.',lead:'Bivacchi fissi, capanne sociali e punti d’appoggio: quote, posti e dotazioni dichiarate, senza promesse di apertura o sicurezza.',kicker:'BIVACCHI · CAPANNE · RICOVERI',singular:'bivacco o ricovero'},
+  bivacchi:{kind:'bivacco',title:'BIVACCHI E RICOVERI.',lead:'Bivacchi fissi, capanne sociali e punti d’appoggio: quote, posti e dotazioni.',kicker:'BIVACCHI · CAPANNE · RICOVERI',singular:'bivacco o ricovero'},
   paesi:{kind:'borgo',title:'PAESI.',lead:'Le avventure partono da un posto preciso. Trova la località da cui esplorare i sentieri della zona.',kicker:'LOCALITÀ · PUNTI DI PARTENZA',singular:'paese'},
 };
 function fromHash(){

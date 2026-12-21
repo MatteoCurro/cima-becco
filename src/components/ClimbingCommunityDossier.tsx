@@ -36,8 +36,6 @@ export function ClimbingCommunityDossier({state}:{state:ClimbingState}){
        onCoordinatePick={picking?newPoint=>{setPoint(newPoint);setPicking(false);}:undefined}
        caption="Punto di nuova falesia approvato dalla community" height="min(66vh,640px)"/>:
        <p>Coordinate non disponibili.</p>}
-      <p className="cb-climb-map-note">Coordinate inserite dalla community e revisionate.
-        Non attestano l'accesso, la sicurezza o la posizione di ogni via.</p>
     </section>
    </div>}>
    <nav className="cb-climb-trail"><a href="/falesie/">Falesie</a> / {selected.name}</nav>

@@ -160,11 +160,6 @@ function FerrataDetail({entry}:{entry:FerrataDossier}){
                   Consulta il giro alternativo ufficiale {t.sourceTourId} <AtlasIcon name="arrow-up-right" size={14}/></a></p>)}
             </div>}
         </section>
-        <section className="cb-location-section">
-          <DetailSectionHeading kicker="05 / SICUREZZA" title="Prima di metterti in marcia"/>
-          <p>{entry.planning}</p>
-          <p>Fonte descrittiva e metrica: <a href={source.url} target="_blank" rel="noopener noreferrer">{source.provider}</a>.</p>
-        </section>
       </ThemedDetailLayout>
     </main>
     {!v1Design&&<SiteFooter/>}

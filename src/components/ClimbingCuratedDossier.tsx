@@ -32,7 +32,7 @@ import type {Venue} from '../types';
 import {straightLineKm} from '../lib/nearbyAtlas';
 import {sectorColor,verifiedSectorEnvelope,type VerifiedRoutePoint} from '../lib/climbingSectorEnvelopes';
 import {verifiedRouteGeoForSite,type VerifiedClimbingRouteGeoCatalog} from '../lib/climbingRouteGeo';
-import {resolveCuratedClimbingFact,climbingContextHint,
+import {resolveCuratedClimbingFact,
   type ResolvedClimbingFact} from '../lib/climbingFactContext';
 import {approvedApproachesForSite,type ClimbingApproachesCatalog} from '../lib/climbingApproachGeometry';
 import './climbingCuratedDossier.css';
@@ -42,27 +42,12 @@ type Props={catalog:CuratedClimbingCatalog;selected:CuratedClimbingRow;links:Lin
   topos:ApprovedTopoCatalog|null;routeGeo:VerifiedClimbingRouteGeoCatalog|null;
   approaches?:ClimbingApproachesCatalog|null;cover?:ApprovedClimbingCover};
 const NO_DETAIL_PLACES:AlpinePlace[]=[];
-/** Compact per-field provenance, not a second bibliography. */
-function ClimbingSourceFact({fact,communityValue,limit,unit=''}:{
-  fact:ResolvedClimbingFact;communityValue?:string|null;limit?:string;unit?:string;
+function ClimbingSourceFact({fact,communityValue,unit=''}:{
+  fact:ResolvedClimbingFact;communityValue?:string|null;unit?:string;
 }){
   const value=communityValue??fact.value;
   if(value===null)return null;
-  const community=communityValue!=null;
-  const origin=community?'Revisione community approvata':
-    climbingContextHint(fact);
-  const provider=community?'Community':
-    fact.source?.sourceProvider==='osm'?'OpenStreetMap':
-    fact.source?.sourceProvider==='cragguide'?'CragGuide':
-    fact.source?.sourceProvider==='cimabecco'?'Cima Becco · revisione editoriale':
-    fact.source?.sourceProvider||'Fonte documentata';
-  return <span className="cb-climb-fact-provenance">
-    <strong>{String(value)}{unit}</strong>
-    <small>{origin}{fact.source&&!community?' · '+provider:''}
-      {limit?' · '+limit:''}
-
-    </small>
-  </span>;
+  return <strong>{String(value)}{unit}</strong>;
 }
 const fmt=(n:number)=>n.toLocaleString('it-IT');
 function Grade({value,scale,displayScale=null}:{value:string|null|undefined;
@@ -171,7 +156,6 @@ function Nearby({point,towns,refuges,summits}:{point:{lat:number;lng:number}|nul
     {summits.length>0&&<p>Tra le cime vicine: {summits.map((x,i)=><span key={x.slug}>
       {i?', ':''}{x.name}</span>)}.</p>}
     {nearest.length===0&&summits.length===0&&<p>Nessun luogo vicino verificato nel catalogo corrente.</p>}
-    <small className="cb-climb-detail-footnote">Le distanze sono in linea d'aria, non certificano la presenza di sentieri di accesso.</small>
   </div>;
 }
 export function ClimbingCuratedDossier({catalog,selected:baseSelected,links,topos,routeGeo,approaches=null,cover}:Props){
@@ -485,6 +469,9 @@ export function ClimbingCuratedDossier({catalog,selected:baseSelected,links,topo
         {parent&&parent.id!==site?.id&&<span> / <a href={links.byRecord.get(parent.id)?.path}>{parent.name}</a></span>}
         <span> / {selected.name}</span>
       </nav>
+      <DossierTemplate eyebrow={dossierEyebrow} title={selected.name}
+        summary={editorial} metrics={dossierMetrics}
+        actions={dossierActions} sections={[]}/>
       <div className="cb-climb-dossier-cover" aria-label={'Copertina di '+selected.name}>
         <ClimbingVectorCover/>
         {!heroImageBroken&&(cover||heroPhoto)&&<img
@@ -493,16 +480,7 @@ export function ClimbingCuratedDossier({catalog,selected:baseSelected,links,topo
             ?'Pareti vicine documentate: '+cover.depicted
             :'Fotografia della parete di '+(site?.name||selected.name)}
           onError={()=>setHeroImageBroken(true)} loading="eager"/>}
-        <small>{!heroImageBroken&&cover?
-          <> {cover.role==='local-rock-context'?'Parete nei dintorni (non la falesia)':'Fotografia verificata'}:
-            {' '}<a href={cover.sourcePageUrl} target="_blank" rel="noopener noreferrer">
-              {cover.author} · {cover.license}</a></>:
-          !heroImageBroken&&heroPhoto?'Foto-topo Commons · crediti nella galleria':
-          'ILLUSTRAZIONE VETTORIALE · CIMA BECCO'}</small>
       </div>
-      <DossierTemplate eyebrow={dossierEyebrow} title={selected.name}
-        summary={editorial} metrics={dossierMetrics}
-        actions={dossierActions} sections={[]}/>
       <DetailJumpNav items={[
         {id:'cb-climb-facts',label:'Dati'},
         ...(selected.kind!=='route'&&routes.length?[{id:'cb-climb-distribution',label:'Difficoltà'},
@@ -512,21 +490,6 @@ export function ClimbingCuratedDossier({catalog,selected:baseSelected,links,topo
       ]}/>
       <section className="cb-climb-detail-section" id="cb-climb-facts">
         <DetailSectionHeading kicker="INFORMAZIONI TECNICHE" title={selected.kind==='route'?'Scheda tecnica della via':'La parete, in breve'}/>
-        <details className="cb-climb-map-provenance">
-          <summary>Coordinate, accessi e fonti cartografiche</summary>
-          <p className="cb-climb-map-note">
-              {siteApproaches.length?
-                <>In turchese tratteggiato: {siteApproaches.length} accessi geometrici
-                  documentati da OSM, senza garanzia di percorribilità o apertura attuale. </>:
-                <>Nessuna geometria d'accesso espressamente verificata per questa falesia. </>}
-              {geoPoints.length>0?
-              <>Sono visibili {fmt(geoPoints.length)} punti di vie da nodi OSM riconciliati; le aree colorate dei settori sono indicative e non delimitano la parete. </>:
-              <>Non sono ancora disponibili coordinate individuali verificate per le vie di questa scheda. </>}
-              Le coordinate community revisionate sono distinte dai punti OSM accertati. Mostriamo solo coordinate con provenienza:
-              {selected.kind==='route'?' il segnaposto indica la falesia, non l’attacco della via.':
-                ' il punto del sito non equivale alla posizione di ogni via.'}
-              {' '}Settori e vie senza coordinate individuali si consultano attraverso elenco e topo fotografici.</p>
-        </details>
          <label className="cb-climb-route-search">Visualizza i gradi nella scala
            <select aria-label="Scala dei gradi da visualizzare" value={displayScale??'source'}
              onChange={event=>setDisplayScale(event.target.value==='source'?null:
@@ -559,14 +522,14 @@ export function ClimbingCuratedDossier({catalog,selected:baseSelected,links,topo
             label:'Spit riportati',icon:'anchor' as const,value:<ClimbingSourceFact fact={boltCountFact}
               communityValue={approvedState?.facts.boltsCountReported!=null?
                 String(approvedState.facts.boltsCountReported):null}
-              limit="Non equivale ai rinvii consigliati"/>,
+              />,
           }]:[]),
           ...(selected.kind!=='route'&&bolts?[{
             label:boltingFact.status==='inherited_context'?
               'Chiodatura nel contesto della zona':'Chiodatura',
             value:<ClimbingSourceFact fact={boltingFact}
               communityValue={reviewedBolting!=null?String(reviewedBolting):null}
-              limit="Non certifica lo stato delle protezioni"/>,
+              />,
           }]:[]),
           ...(orientationFact.value!==null||reviewedOrientation!=null?[{
             label:orientationFact.status==='inherited_context'&&reviewedOrientation==null?
@@ -577,7 +540,7 @@ export function ClimbingCuratedDossier({catalog,selected:baseSelected,links,topo
           ...(accessFact.value!==null||reviewedAccess!=null?[{label:'Accesso riportato',
             value:<ClimbingSourceFact fact={accessFact}
               communityValue={reviewedAccess!=null?String(reviewedAccess):null}
-              limit="Non garantisce accesso consentito o percorribile"/> }]:[]),
+              /> }]:[]),
           ...(selected.kind!=='route'&&length?[{label:'Lunghezza media',icon:'ruler' as const,value:length.average+' m ('+length.measured+' vie misurate)'}]:[]),
           ...(site&&site.id!==selected.id?[{label:'Falesia',value:<a href={links.byRecord.get(site.id)?.path}>{site.name}</a>}]:[]),
           ...(parent&&parent.id!==site?.id?[{label:'Settore',value:<a href={links.byRecord.get(parent.id)?.path}>{parent.name}</a>}]:[]),
@@ -695,9 +658,6 @@ export function ClimbingCuratedDossier({catalog,selected:baseSelected,links,topo
         <Nearby point={sitePoint} towns={nearby.towns} refuges={nearby.refuges} summits={nearby.summits}/>
         <NearbyClimbingTrails point={sitePoint}/>
       </section>
-      <p className="cb-climb-detail-credits">Gradi e valori sono dati descrittivi, non verifiche della sicurezza.
-        Fotografie con licenza controllata e altre fonti sono raccolte in
-        </p>
   </>);
   return <div className="cb-climb-dossier-g1">
     <DossierPageShell category="falesie" scrollStage={showPhotoTopos} backHref="/falesie/" backLabel="Tutte le falesie"

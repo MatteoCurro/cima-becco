@@ -1,5 +1,5 @@
 import { useMemo, useState, type ReactNode } from 'react';
-import { AtlasShell, IndexTemplate, IndexResultRow, V1Brand, V1Categories, V1FloatingNavigation } from '../cimabecco-v1';
+import { AtlasShell, IndexTemplate, IndexResultRow, V1Brand, V1FloatingNavigation } from '../cimabecco-v1';
 import { AlpineAtlasMap, type NaturalMapPoint } from './AlpineAtlasMap';
 import { naturalPassUrl, naturalPassLabel, type NaturalPass } from '../lib/naturalPassRelease';
 import type { AlpinePlace } from '../lib/alpinePlaces';
@@ -23,7 +23,6 @@ export function NaturalPassIndexV1({items,allPoints,total,loaded,filters,onLoadM
   return <AtlasShell
     layout="index"
     brand={<V1Brand />}
-    categories={<V1Categories active="passi" />}
     floatingNavigation={<V1FloatingNavigation />}
     railLabel="Indice dei passi e valichi verificati"
     stageLabel="Carta topografica dei valichi documentati"
@@ -39,7 +38,7 @@ export function NaturalPassIndexV1({items,allPoints,total,loaded,filters,onLoadM
     <IndexTemplate
       filters={filters}
       title="Passi e valichi"
-      description="I passi alpini verificati, con quote documentate e denominazioni locali. La carta non certifica l'apertura dei collegamenti o la percorribilità dei sentieri."
+      description="Passi alpini con quote documentate e denominazioni locali."
 
       items={items}
       getKey={feature=>feature.id}

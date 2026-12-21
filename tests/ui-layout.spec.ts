@@ -10,14 +10,12 @@ for (const item of categories) {
   test('esplorazione '+item.heading+' desktop, mappa e risultati nello stesso viewport', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/'+item.hash);
-    await expect(page.locator('.cb-browse-tabs a.is-active')).toHaveText(item.heading.replace('.','')==='PAESI'?'Paesi':item.heading==='RIFUGI.'?'Rifugi':'Bivacchi');
-    const bar = await page.locator('.cb-browse-bar').boundingBox();
+    await expect(page.locator('.cbv1-rail__categories')).toHaveCount(0);
     const work = await page.locator('.cbv1-shell').boundingBox();
     const list = await page.locator('.cbv1-rail').boundingBox();
     const map = await page.locator('.cbv1-stage').boundingBox();
-    expect(bar).not.toBeNull();expect(work).not.toBeNull();
+    expect(work).not.toBeNull();
     expect(list).not.toBeNull();expect(map).not.toBeNull();
-    expect(bar!.height).toBeLessThan(120);
     expect(work!.height).toBeGreaterThan(650);
     expect(Math.abs((work!.y + work!.height)-900)).toBeLessThan(4);
     expect(Math.abs((list!.x + list!.width)-map!.x)).toBeLessThan(3);
@@ -26,16 +24,16 @@ for (const item of categories) {
   });
 }
 
-test('mobile: mappa prima del rail, filtri accessibili senza overflow', async ({page})=>{
+test('mobile: risultati e filtri prima della mappa, senza overflow', async ({page})=>{
   await page.setViewportSize({width:390,height:844});
   await page.goto('/#rifugi');
-  await expect(page.locator('.cb-browse-tabs a.is-active')).toHaveText('Rifugi');
+  await expect(page.locator('.cbv1-index__title')).toHaveText('RIFUGI.');
   const shell=page.locator('.cbv1-shell--index');
   await expect(shell).toBeVisible();
   const map=await shell.locator('.cbv1-stage').boundingBox();
   const rail=await shell.locator('.cbv1-rail').boundingBox();
   expect(map!.width).toBeGreaterThanOrEqual(388);
-  expect(map!.y+map!.height).toBeLessThanOrEqual(rail!.y+3);
+  expect(rail!.y+rail!.height).toBeLessThanOrEqual(map!.y+3);
   await expect(shell.locator('.cbv1-rail__filters')).toBeVisible();
   await expect(shell.locator('.cbv1-index__results')).toBeVisible({timeout:30000});
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(393);
@@ -266,30 +264,25 @@ test('cima: dossier comune, dati reali, foto e mappa nello stage',async({page})=
   expect((await shell.locator('.cbv1-stage').boundingBox())!.width).toBeGreaterThanOrEqual(388);
 });
 
-test('navigazione senza overflow: filtri nel loro pannello, non sovrapposti alla mappa',async({page})=>{
+test('navigazione senza overflow: il menu globale non invade filtri e mappa',async({page})=>{
   test.setTimeout(150_000);
   for(const width of [1024,1440]){
     await page.setViewportSize({width,height:900});
-    for(const path of ['/#routes','/#map','/#rifugi','/#paesi']){
+    for(const path of ['/#routes','/#rifugi','/#paesi']){
       await page.goto(path);
       await expect(page.locator('.site-header')).toBeVisible({timeout:20000});
-      const nav=page.getByRole('navigation',{name:'Esplora e filtra le risorse'});
-      await expect(nav).toBeVisible({timeout:20000});
-      // Nei cataloghi geografici Esplora appartiene al rail; nella mappa
-      // centrale appartiene alla toolbar. I tab eccedenti scorrono dentro
-      // il proprio pannello, senza allargare la pagina o invadere la mappa.
+      await expect(page.locator('.cbv1-floating-nav-root .cb-explore-trigger')).toBeVisible({timeout:20000});
+      // I cataloghi condividono la testata globale, senza una seconda barra
+      // orizzontale che rubi spazio al rail.
       await expect.poll(async()=>page.evaluate(()=>{
         const header=document.querySelector('.site-header')?.getBoundingClientRect();
-        const nav=document.querySelector('.cb-browse-bar')?.getBoundingClientRect();
-        const tabs=document.querySelector('.cb-browse-tabs');
-        const leftRail=document.querySelector('.cbv1-rail')?.getBoundingClientRect();
-        const context=leftRail??document.querySelector('.map-top')?.getBoundingClientRect();
-        if(!header||!nav||!tabs||!context)return false;
+        const rail=document.querySelector('.cbv1-rail')?.getBoundingClientRect();
+        const stage=document.querySelector('.cbv1-stage')?.getBoundingClientRect();
+        if(!header||!rail||!stage)return false;
         const tolerance=3;
         return header.left>=-tolerance&&header.right<=innerWidth+tolerance&&
-          nav.width>100&&nav.left>=context.left-tolerance&&
-          nav.right<=context.right+tolerance&&
-          tabs.getBoundingClientRect().right<=context.right+tolerance&&
+          Math.abs(rail.right-stage.left)<=tolerance&&
+          !document.querySelector('.cbv1-rail__categories')&&
           document.documentElement.scrollWidth<=innerWidth+tolerance;
       }),{timeout:20000,message:'Navigazione dentro il rail/toolbar '+path+' a '+width+'px'}).toBe(true);
     }
@@ -355,7 +348,7 @@ test('permalink rifugio: shell comune, mappa flush e breadcrumb nel rail',async(
       expect(Math.abs(rail!.y-stage!.y)).toBeLessThanOrEqual(3);
     }else{
       expect(stage!.width).toBeGreaterThanOrEqual(width-3);
-      expect(stage!.y+stage!.height).toBeLessThanOrEqual(rail!.y+3);
+      expect(rail!.y+rail!.height).toBeLessThanOrEqual(stage!.y+3);
     }
   }
 });
@@ -445,15 +438,13 @@ test('catalogo rifugi: filtri quota e posti non allargano il documento',async({p
   await expect(altitude).toHaveValue('');
 });
 
-test('catalogo trekking: categorie contenute nel rail a ogni larghezza',async({page})=>{
+test('catalogo trekking: un solo menu e rail senza overflow a ogni larghezza',async({page})=>{
   for(const width of [390,1024,1440]){
     await page.setViewportSize({width,height:900});
     await page.goto('/#atlante/trekking');
-    const rail=page.locator('.cbv1-rail'),nav=rail.locator('.cb-browse-bar');
-    await expect(nav).toBeVisible();
-    const r=await rail.boundingBox(),n=await nav.boundingBox();
-    expect(n!.x).toBeGreaterThanOrEqual(r!.x-2);
-    expect(n!.x+n!.width).toBeLessThanOrEqual(r!.x+r!.width+2);
+    const rail=page.locator('.cbv1-rail');
+    await expect(page.locator('.cbv1-floating-nav-root .cb-explore-trigger')).toBeVisible();
+    await expect(rail.locator('.cbv1-rail__categories')).toHaveCount(0);
     expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width+3);
   }
 });
@@ -491,7 +482,7 @@ test('dossier: Vai a non cambia il permalink e porta la sezione sotto la testata
   await nav.getByRole('button',{name:/Ospitalità/}).click();
   expect(page.url()).toBe(original);
   const top=await page.locator('#cb-refuge-stay').evaluate(el=>el.getBoundingClientRect().top);
-  const header=await page.locator('.cbv1-rail__categories').evaluate(el=>el.getBoundingClientRect().height);
+  const header=await page.locator('.site-header').evaluate(el=>el.getBoundingClientRect().height);
   expect(top).toBeGreaterThanOrEqual(header-2);
   expect(top).toBeLessThan(header+60);
   await nav.getByRole('button',{name:/Mappa/}).click();
@@ -527,7 +518,7 @@ test('scheda bivacco: dossier coerente, accesso e mappa responsive',async({page}
   await first.click();
   await expect(page.locator('.cb-refuge-profile--bivacco h1')).toBeVisible({timeout:30_000});
   await expect(page.locator('.cb-refuge-gallery')).toBeVisible();
-  await expect(page.locator('.cb-hut-safety-notice')).toBeVisible();
+  await expect(page.locator('.cb-hut-safety-notice')).toHaveCount(0);
   await expect(page.locator('#cb-refuge-stay')).toBeAttached();
   await expect(page.locator('#cb-place-map')).toBeAttached();
   await expect(page.locator('.cb-refuge-profile')).not.toContainText('Il luogo, secondo le fonti');
@@ -556,7 +547,7 @@ test('scheda rifugio: profilo completo CAI, mappa non ridimensionata e sezioni n
   await nav.getByRole('button',{name:/Ospitalità/}).click();
   expect(page.url()).toBe(original);
   const top=await page.locator('#cb-refuge-stay').evaluate(el=>el.getBoundingClientRect().top);
-  const header=await page.locator('.cbv1-rail__categories').evaluate(el=>el.getBoundingClientRect().height);
+  const header=await page.locator('.site-header').evaluate(el=>el.getBoundingClientRect().height);
   expect(top).toBeGreaterThanOrEqual(header-4);
   expect(top).toBeLessThan(header+80);
   for(const width of [320,390,768,1280]){

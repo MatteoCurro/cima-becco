@@ -144,8 +144,7 @@ function PassDetail({feature}: {feature:NaturalPass}){
       <p className="cb-location-story">{lead}</p>
     </section>
     {linked.length>0&&<section id="cb-pass-nearby" className="cb-detail-group cb-location-section">
-      <DetailSectionHeading kicker="03 / LUOGHI COLLEGATI" title="NEI DINTORNI."
-        description="Relazioni geografiche basate sulla distanza in linea d’aria: non attestano un passaggio o un accesso."/>
+      <DetailSectionHeading kicker="03 / LUOGHI COLLEGATI" title="NEI DINTORNI."/>
       <div className="cb-atlas-grid">
         {linked.slice(0,8).map(r=><div className="cb-atlas-card" key={r.target.id+':'+r.type}>
           <strong>{r.target.name}</strong>
