@@ -38,7 +38,8 @@ for(const width of [320,390,1440]){
     await expect(row).not.toContainText('↗');
     const ctas=home.locator('.homeSecondary a');
     await expect(ctas.locator('svg')).toHaveCount(2);
-    await expect(home.getByRole('link',{name:"Fonti dell'Atlante"}).locator('svg')).toHaveCount(1);
+    await expect(home.getByRole('link',{name:"Fonti dell'Atlante"})).toHaveCount(0);
+    await expect(page.locator('.site-footer').getByRole('link',{name:'Fonti e crediti'})).toHaveCount(1);
     const overlaps=await home.locator('.featuredItem').evaluateAll(rows=>rows.some(item=>{
       const copy=item.querySelector('.featuredCopy')?.getBoundingClientRect();
       const arrow=item.querySelector('.featuredArrow')?.getBoundingClientRect();

@@ -116,47 +116,8 @@ html.cb-cimabecco-v1 .maplibregl-popup:has(.cbv1-map-preview) .maplibregl-popup-
   outline:3px solid var(--cbv1-pink); outline-offset:3px;
 }
 .cbv1-ferrata__source-toggle p { padding:4px 0; margin:0; font:500 12px/1.4 var(--cbv1-font-body); }
-/* Navigazione desktop condivisa, sovrapposta allo stage. */
-html.cb-cimabecco-v1 .cbv1-floating-nav-root {
-  width:max-content; max-width:calc(100vw - 24px);
-}
-html.cb-cimabecco-v1 .cbv1-floating-nav-root .site-header.cbv1-header--floating {
-  position:static; top:auto; inset:auto; display:inline-flex; align-items:center;
-  width:max-content; max-width:100%; min-width:0;
-  height:auto; min-height:0; padding:0; margin:0;
-  background:#153e30; color:#fff; border:0;
-  box-shadow:0 12px 35px #0e2b1f38;
-}
-html.cb-cimabecco-v1 .cbv1-floating-nav-root .site-header-row {
-  display:inline-flex; align-items:center; justify-content:center;
-  width:auto; max-width:100%; min-width:0;
-  height:50px; min-height:50px; padding:0 14px;
-  margin:0; gap:0; background:transparent; border:0; box-shadow:none;
-}
-html.cb-cimabecco-v1 .cbv1-floating-nav-root .site-header-right {
-  display:inline-flex; width:auto; min-width:0; margin:0; padding:0;
-}
-html.cb-cimabecco-v1 .cbv1-floating-nav-root .site-header-right .cb-explore-trigger {
-  display:inline-flex; align-items:center; gap:12px;
-  min-height:48px; margin:0; padding:0 3px; border:0;
-  background:transparent; color:#fff; white-space:nowrap;
-  font:800 15px/1 var(--cbv1-font-body,'DM Sans',Arial,sans-serif);
-}
-html.cb-cimabecco-v1 .cbv1-floating-nav-root .site-header-right .cb-explore-trigger:hover {
-  color:#e2f49b;
-}
-html.cb-cimabecco-v1 .cbv1-floating-nav-root .site-header-right .cb-explore-trigger:focus-visible {
-  outline:3px solid #e92a79; outline-offset:3px;
-}
-/* Non sovrapporre TOPO/SAT e selettore provider al comando Esplora. */
-html.cb-cimabecco-v1 .cbv1-stage .cb-atlas-map-wrap .maplibregl-ctrl-top-right {
-  top:calc(clamp(22px,2.4vw,36px) + 54px + 16px); right:clamp(22px,2.4vw,36px);
-}
-@media(max-width:730px){
-  html.cb-cimabecco-v1 .cbv1-stage .cb-atlas-map-wrap .maplibregl-ctrl-top-right {
-    top:8px; right:9px;
-  }
-}
+/* Controlli della mappa autonomi rispetto all’header. */
+.cbv1-stage .cb-atlas-map-wrap .maplibregl-ctrl-top-right { top: 8px; right: 12px; }
 
 /* Indicizzazione unificata delle acque: G0 non deve fingere un permalink.
    Le righe di fonte senza pagina attivano un vero pulsante per il perimetro. */

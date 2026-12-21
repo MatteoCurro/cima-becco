@@ -365,7 +365,6 @@ export function PlaceDetail({ place, onBack }: { place: AlpinePlace; onBack: str
               <h3>{p.name}</h3><p className="cb-person-role">{p.role}</p>
               {(p.birthDate||p.deathDate)&&<p className="cb-person-dates">{[p.birthDate,p.deathDate].filter(Boolean).join(' – ')}</p>}
               {(p.biography||p.description)&&<p>{(p.biography||p.description)?.slice(0,280)}</p>}
-              {p.wikipediaUrl&&<a href={p.wikipediaUrl} target="_blank" rel="noopener noreferrer">Biografia documentata <AtlasIcon name="arrow-up-right" size={14}/></a>}
             </article>)}
           </div>
           {place.connectedPeople!.some(p=>p.verified&&p.category==='cultura_e_ricerca')&&<>
@@ -377,7 +376,6 @@ export function PlaceDetail({ place, onBack }: { place: AlpinePlace; onBack: str
               <h3>{p.name}</h3><p className="cb-person-role">{p.role}</p>
                 {(p.birthDate||p.deathDate)&&<p className="cb-person-dates">{[p.birthDate,p.deathDate].filter(Boolean).join(' – ')}</p>}
                 {(p.biography||p.description)&&<p>{(p.biography||p.description)?.slice(0,280)}</p>}
-                {p.wikipediaUrl&&<a href={p.wikipediaUrl} target="_blank" rel="noopener noreferrer">Approfondimento biografico <AtlasIcon name="arrow-up-right" size={14}/></a>}
               </article>)}
             </div>
           </>}

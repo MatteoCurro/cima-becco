@@ -50,12 +50,12 @@ html.cb-cimabecco-v1 .cbv1-home .focusPhotoCard {
 .cbv1-dossier-shell .cbv1-rail__body :is(
   .cb-location-hero h1,.cb-refuge-hero h1,.cb-municipality-hero h1
 ){
-  font:900 clamp(37px,4.2vw,76px)/.98 var(--cbv1-font-display);
+  font:900 var(--cbv1-title)/.98 var(--cbv1-font-display);
   letter-spacing:-.055em;color:var(--cbv1-green);
   max-width:100%;overflow-wrap:break-word;
 }
 .cbv1-dossier-shell .cbv1-rail__body .cb-detail-section-heading h2 {
-  font:900 clamp(27px,2.7vw,39px)/1.08 var(--cbv1-font-display);
+  font:900 var(--cbv1-section-title)/1.08 var(--cbv1-font-display);
   letter-spacing:-.045em;overflow-wrap:break-word;
 }
 .cbv1-dossier-shell .cbv1-rail__body :is(.cb-location-lead,.cb-refuge-intro,.cb-municipality-intro) {
@@ -71,7 +71,7 @@ html.cb-cimabecco-v1 .cbv1-home .focusPhotoCard {
 @media (max-width:730px) {
   .cbv1-dossier-shell .cbv1-rail__body :is(
     .cb-location-hero h1,.cb-refuge-hero h1,.cb-municipality-hero h1
-  ) { font-size:clamp(34px,10.5vw,55px); }
+  ) { font-size:var(--cbv1-title); }
   .cbv1-dossier-shell .cbv1-rail__body { line-height:1.55; }
 }
 
@@ -142,13 +142,6 @@ html.cb-cimabecco-v1 .wordmark--negative{--cb-wordmark-ink:var(--cbv1-surface);-
 .cbv1-rail__categories .cb-browse-tabs>a,.cbv1-rail__categories .cb-browse-tabs>.is-upcoming{background:transparent;color:#668072;font:800 12px var(--body);position:relative;white-space:nowrap;flex:none;padding:0;border:0;border-radius:0}
 .cbv1-rail__categories .cb-browse-tabs>a.is-active{color:var(--ink);background:transparent}
 .cbv1-rail__categories .cb-browse-tabs>a.is-active:after{content:'';position:absolute;bottom:0;left:0;right:0;height:4px;background:var(--accent)}
-html.cb-cimabecco-v1 .cbv1-floating-nav-root{top:clamp(22px,2.4vw,36px);right:clamp(22px,2.4vw,36px)}
-html.cb-cimabecco-v1 .cbv1-floating-nav-root .site-header-row{height:54px;min-height:54px;padding:0}
-html.cb-cimabecco-v1 .cbv1-floating-nav-root .site-header-right{gap:0}
-html.cb-cimabecco-v1 .cbv1-floating-nav-root .site-header-cta{background:transparent;color:inherit;min-height:54px;padding:0 17px;border:0;border-radius:0;box-shadow:none;font:850 12px/1 var(--body);letter-spacing:.015em}
-html.cb-cimabecco-v1 .cbv1-floating-nav-root .site-header-right .cb-explore-trigger{min-height:54px;font:900 13px/1 var(--body);padding:0 19px}
-html.cb-cimabecco-v1 .cbv1-floating-nav-root .cb-explore-trigger svg{display:block;color:var(--accent);flex:none}
-html.cb-cimabecco-v1 .cbv1-floating-nav-root .site-header-cta:hover{background:#315c45;color:#e5f49e}
 html.cb-cimabecco-v1 .exploreOverlay{position:fixed;inset:0;z-index:1200;background:#143b2b;color:white;overflow-y:auto;padding:clamp(26px,5vw,75px);width:100%;height:100dvh}
 html.cb-cimabecco-v1 .exploreInner{max-width:none;padding:0;min-height:100%}
 html.cb-cimabecco-v1 .exploreTop{display:flex;justify-content:space-between;align-items:center;gap:20px}
@@ -173,16 +166,6 @@ html.cb-cimabecco-v1 .cbv1-unavailable{display:block;color:#afcbbb;padding:9px 0
 .cbv1-home .focusPhotoCard{text-decoration:none}
 @media(max-width:730px){
  .cbv1-index__description{font-size:17px;margin-bottom:24px}
- /* One persistent mobile bar. Account and other actions are inside Esplora. */
- html.cb-cimabecco-v1 .cbv1-floating-nav-root{top:0;left:0;right:0;width:100%;max-width:none;padding-top:env(safe-area-inset-top,0px);background:white;z-index:980}
- html.cb-cimabecco-v1 .cbv1-floating-nav-root .site-header.cbv1-header--floating{display:block;width:100%;max-width:none;min-height:var(--cbv1-mobile-header);background:white;color:var(--ink);border-bottom:1px solid var(--line);box-shadow:none}
- html.cb-cimabecco-v1 .cbv1-floating-nav-root .site-header-row{display:flex;justify-content:space-between;width:100%;height:var(--cbv1-mobile-header);min-height:var(--cbv1-mobile-header);padding:0 var(--cb-space-4);gap:var(--cb-space-3)}
- .cbv1-floating-nav-root .site-header .cbv1-mobile-brand{display:flex;min-width:0}
- html.cb-cimabecco-v1 .cbv1-mobile-brand .wordmark{gap:5px}
- html.cb-cimabecco-v1 .cbv1-mobile-brand .wordmark-text{font-size:clamp(18px,5.2vw,24px)}
- html.cb-cimabecco-v1 .cbv1-mobile-brand .brandShape,.cbv1-mobile-brand .brandShape svg{width:27px;height:27px}
- html.cb-cimabecco-v1 .cbv1-floating-nav-root .site-header-right .cb-explore-trigger{min-height:44px;font-size:12px;padding:0 12px;background:var(--cbv1-green);color:white}
- html.cb-cimabecco-v1 .cbv1-floating-nav-root .site-header-right>.account,html.cb-cimabecco-v1 .cbv1-floating-nav-root .cbv1-floating-divider{display:none}
  html.cb-cimabecco-v1 .megaGroups{grid-template-columns:1fr;gap:25px}
  /* Leave more of the mobile rail to names, without shrinking their type. */
  .cbv1-home .featuredItem{grid-template-columns:20px minmax(0,1fr) 18px;gap:8px}
@@ -192,7 +175,7 @@ html.cb-cimabecco-v1 .cbv1-unavailable{display:block;color:#afcbbb;padding:9px 0
 
 /* Keep the one shared disclosure clear of the weather chip and photo. */
 .cbv1-home .cbv1-home-map-options{
- top:calc(clamp(22px,2.4vw,36px) + 54px + 16px);left:var(--cb-space-4);bottom:auto;
+ top:16px;left:var(--cb-space-4);bottom:auto;
 }
 .cbv1-home .cbv1-home-map-options .cb-map-layer-options{bottom:auto;top:calc(100% + var(--cb-space-1))}
 @media(max-width:700px){.cbv1-home .cbv1-home-map-options{top:60px;left:10px}}

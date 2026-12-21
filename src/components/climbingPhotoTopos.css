@@ -31,8 +31,6 @@
 .cb-photo-topo-draft-code{display:block;font-size:12px;font-weight:700;margin:12px 0}
 .cb-photo-topo-draft-code textarea{display:block;resize:vertical;margin:7px 0;width:100%;box-sizing:border-box;min-height:68px;font:12px/1.5 monospace}
 
-.cb-photo-topo-attribution{font-size:11px;line-height:1.6;color:#54695b;margin:0;overflow-wrap:anywhere}
-.cb-photo-topo-attribution a{color:#14543d;text-decoration:underline;text-underline-offset:2px}
 
 /* Editor shares the same photographic stage and controls as the published topo. */
 .cb-climb-authoring{display:grid;gap:8px;border-top:1px solid #dce6df;padding-top:11px}

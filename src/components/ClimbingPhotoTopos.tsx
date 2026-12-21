@@ -139,14 +139,8 @@ function PhotoTopo({photo,openRoute,focusedRouteId,availableRoutes,userId,onSign
         </button>}
       </div>
       {!userId&&availableRoutes&&onSignIn&&<small>Registrati o accedi per proporre una nuova linea sulla fotografia.</small>}
-      <p className="cb-photo-topo-attribution">
-        Foto: <a href={photo.media.sourcePageUrl} target="_blank" rel="noopener noreferrer">{photo.media.author}</a>
-        {' '}· <a href={photo.media.licenseUrl} target="_blank" rel="noopener noreferrer">{photo.media.license}</a>
-        {' '}· Tracciati: <a href="https://www.openstreetmap.org/copyright"
-          target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors (ODbL)</a>
-      </p>
-      <small>Le linee e i marcatori OSM non sono un rilievo GPS né una verifica della chiodatura.
-        {' '}Crediti completi nella pagina Fonti e crediti.</small>
+      <small>Topo illustrativo: posizione e chiodatura non rilevate.
+        </small>
       {active?.points.some(p=>p.marker)&&<ul className="sr-only">
         {active.points.filter(p=>p.marker).map((p,i)=><li key={i}>{markerTitle[p.marker!]}</li>)}
       </ul>}
@@ -188,9 +182,7 @@ export function ClimbingPhotoTopos({catalog,routeIds,openRoute,focusedRouteId,
               :'Fotografia aggiuntiva della falesia: '+extraCover.depicted}/>
           <figcaption>{extraCover.role==='local-rock-context'
             ?'Pareti vicine · immagine ambientale, non la falesia'
-            :'Fotografia aggiuntiva della parete, senza linee verificate'}
-            {' '}· <a href={extraCover.sourcePageUrl} target="_blank" rel="noopener noreferrer">
-              {extraCover.author} · {extraCover.license}</a></figcaption>
+            :'Fotografia aggiuntiva della parete, senza linee verificate'}</figcaption>
         </figure>}
     </div>
   </section>;

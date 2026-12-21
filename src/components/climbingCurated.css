@@ -67,7 +67,6 @@
 .cb-curated-photo-badge{z-index:2}
 .cb-curated-site-photo.is-placeholder{background:#dfe8d7}
 
-.cb-curated-photo-credit{position:absolute;z-index:2;right:5px;bottom:5px;max-width:60%;padding:4px 5px;border-radius:4px;background:#193c2dcf;color:white;font-size:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 /* M2: one focus state for keyboard navigation, list hover and map pin hover. */
 .cb-curated-site.is-map-focused,.cb-curated-site:focus-within{

@@ -18,7 +18,7 @@ const TABS: { id: InfoPageId; label: string }[] = [
 
 type CreditPhoto = {
   kind:string; slug:string; name:string; entityUrl:string; sourceUrl:string;
-  author:string; licence:string; mediaUrl:string|null;
+  author:string; licence:string; mediaUrl:string|null; licenceUrl?:string; changes?:string; caption?:string;
 };
 type TextCredit = {kind:string;slug:string;name:string;entityUrl:string;sourceUrl:string;
   author:string;licence:string;sourceId:string;sourceUpdatedAt:string|null};
@@ -55,7 +55,7 @@ function PhotoCredits() {
         onChange={event=>{setQuery(event.target.value);setVisible(36);}}
         placeholder="Nome, autore, CC BY…" style={{display:'block',maxWidth:'560px',width:'100%',margin:'10px 0 18px',padding:'12px'}}/>
       <ul>{matches.slice(0,visible).map((p,i)=><li key={p.kind+p.slug+p.sourceUrl+i}>
-        <a href={p.entityUrl}>{p.name}</a> · {p.author} · {p.licence}
+        <a href={p.entityUrl}>{p.name}</a> · {p.author} · {p.licenceUrl?<a href={p.licenceUrl} target="_blank" rel="noopener noreferrer">{p.licence}</a>:p.licence}{p.caption&&" · "+p.caption}{p.changes&&" · "+p.changes}
         {' '}<a href={p.sourceUrl} target="_blank" rel="noopener noreferrer">Originale</a>
       </li>)}</ul>
       {!matches.length&&!texts.length&&<p>Nessuna attribuzione corrisponde alla ricerca.</p>}
@@ -81,7 +81,7 @@ function DataSources() {
     <p>Le tracce escursionistiche importate automaticamente provengono da <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> e dai suoi contributori, con licenza <a href="https://opendatacommons.org/licenses/odbl/" target="_blank" rel="noopener noreferrer">ODbL 1.0</a>. Le schede mantengono il collegamento alla relazione di provenienza. Geometrie, classificazioni e quote possono essere incomplete o obsolete.</p>
     {caiTrailRelease.enabled?<p>Il catalogo Sentieri confronta le relazioni escursionistiche con il repertorio <a href="https://infomont.cai.it/" target="_blank" rel="noopener noreferrer">© Club Alpino Italiano / INFOMONT</a> e <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a>, con licenza <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener noreferrer">ODbL 1.0</a>. <a href="/data/cai-trail-scope-v1.json">Elenco delle identità CAI usate nel confronto</a>. Un riscontro non certifica l’accesso, l’apertura o la percorribilità attuale. I tratti legacy non riscontrati non compaiono nell’indice.</p>:null}
     <p>Rifugi, località, fonti e fontanelle sono registrati su <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>, con identificativi puntuali, metadata OSM e collegamenti alle tracce per prossimità geografica. Una fonte marcata potabile nei dati OSM non costituisce una certificazione dell’acqua; la disponibilità stagionale può cambiare.</p>
-    <p>Toponimi e cime sono arricchiti da <a href="https://www.geonames.org" target="_blank" rel="noopener noreferrer">GeoNames</a> (CC BY 4.0), <a href="https://www.wikidata.org" target="_blank" rel="noopener noreferrer">Wikidata</a> e, quando presente, <a href="https://it.wikipedia.org" target="_blank" rel="noopener noreferrer">Wikipedia</a>.</p>
+    <p>Toponimi e cime sono arricchiti da <a href="https://www.geonames.org" target="_blank" rel="noopener noreferrer">GeoNames</a> (CC BY 4.0), <a href="https://www.wikidata.org" target="_blank" rel="noopener noreferrer">Wikidata</a> e, quando presente, Wikipedia. I collegamenti alle versioni originali dei testi riutilizzati sono raccolti nel registro dei crediti.</p>
     <h2>Comuni e documentazione istituzionale</h2>
     <p>L’anagrafe comunale, i codici e le gerarchie territoriali provengono da <a href="https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/" target="_blank" rel="noopener noreferrer">ISTAT</a>; i titolari delle cariche sono riportati dal <a href="https://dait.interno.gov.it/" target="_blank" rel="noopener noreferrer">Ministero dell’Interno / DAIT</a> con data di estrazione. Il sindaco non è un attributo automatico di frazioni e borghi. I testi territoriali, quando presenti, sono estratti attribuiti di Wikipedia CC BY-SA 4.0 collegati a una specifica identità Wikidata P635: non sono contenuti originali né descrizioni inventate.</p>
     <h2>Mappe, quote e immagini</h2>
@@ -89,13 +89,19 @@ function DataSources() {
     <p>La vista satellitare utilizza <a href="https://www.arcgis.com/home/item.html?id=50c23e4987a44de4ab163e1baeab4a46" target="_blank" rel="noopener noreferrer">Esri World Imagery</a> e i relativi fornitori. Prima di un impiego commerciale o su larga scala è necessario verificare i diritti di utilizzo del servizio e le attribuzioni specifiche. <a href="https://openfreemap.org" target="_blank" rel="noopener noreferrer">OpenFreeMap</a> resta il livello cartografico di ripiego. Le quote possono utilizzare <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener noreferrer">AWS Terrain Tiles</a> e sono stime non certificate.</p>
     <p>Le fotografie di rifugi e località sono collegate soltanto quando OSM o Wikidata identificano una specifica immagine <a href="https://commons.wikimedia.org" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>. Ogni foto conserva nome autore, tipo di licenza e pagina sorgente. La presenza della foto non equivale a verifica delle condizioni odierne del luogo.</p>
     <p>Le previsioni attuali, pioggia, neve e vento derivano da <a href="https://open-meteo.com/en/docs" target="_blank" rel="noopener noreferrer">Open-Meteo</a>; le medie stagionali sono ricalcolate dal modello storico giornaliero 2021–2025 e non rappresentano normali climatiche trentennali. Meteo e temperature in quota sono indicativi: per condizioni locali, pericolo valanghe e allerte consultare i bollettini ufficiali.</p>
+    <h2>Palestre</h2>
+    <p>Per le posizioni dei civici utilizziamo <a href="https://www.anncsu.gov.it/it/consultazione-dellarchivio/open-data/">ANNCSU (Agenzia delle Entrate / Istat)</a>, licenza <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Le fotografie e i loghi autorizzati sono elencati nel registro.</p>
     <h2>Software</h2>
     <p>Cima Becco riutilizza codice del progetto open source <a href="https://github.com/StarlightsJourney/HillGPX" target="_blank" rel="noopener noreferrer">HillGPX</a>, distribuito con licenza MIT, mantenendone gli avvisi di copyright. <a href="https://github.com/MatteoCurro/cima-becco/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Leggi la licenza e gli avvisi originali.</a></p>
     <h2>Cataloghi CAI di rifugi, bivacchi e ricoveri</h2>
     <p>Le informazioni di <a href="https://rifugi.cai.it/" target="_blank" rel="noopener noreferrer">Unico Rifugi CAI</a> includono rifugi custoditi e incustoditi, bivacchi, capanne sociali e punti d'appoggio. Sono normalizzate per ID della struttura, con la tipologia originale e i singoli campi archiviati insieme alla loro provenienza. La classificazione amministrativa non conferma l'apertura corrente; acqua segnalata non certifica potabilità. I media CAI conservano autore e URL di provenienza.</p>
     <p>Per il territorio trentino utilizziamo inoltre il riferimento all'<a href="https://www.sat.tn.it/elenco-bivacchi/" target="_blank" rel="noopener noreferrer">elenco dei bivacchi SAT</a> e all'<a href="https://www.provincia.tn.it/News/Approfondimenti/Bivacchi" target="_blank" rel="noopener noreferrer">elenco provinciale</a> come fonti ufficiali da riconciliare con coordinate e identità delle strutture, senza deduzioni automatiche dalla sola somiglianza del nome.</p>
     <PhotoCredits />
-    <p className="cima-info-note">Un percorso o un GPX non certifica condizioni, percorribilità e sicurezza della montagna. Prima di partire consulta indicazioni ufficiali, meteo e informazioni aggiornate.</p>
+    <section id="sicurezza" style={{scrollMarginTop:'96px'}} aria-labelledby="sicurezza-titolo">
+      <h2 id="sicurezza-titolo">Sicurezza in montagna</h2>
+      <p>Tracce, mappe, quote, tempi e gradi sono informazioni di orientamento: non certificano la percorribilità attuale. Prima di partire verifica condizioni, accessi, chiusure, meteo, bollettini ufficiali e attrezzatura adatta al percorso.</p>
+      <p>I riferimenti cartografici delle ferrate non sono necessariamente gli attacchi, e i singoli tratti non garantiscono continuità. I punti acqua cartografati non certificano disponibilità o potabilità. Le vie tecniche richiedono preparazione e protezioni adeguate.</p>
+    </section>
   </>;
 }
 function Community() {
@@ -145,7 +151,11 @@ function Contact() {
 }
 
 export function InfoPage({ page }: { page: InfoPageId }) {
-  useEffect(() => { window.scrollTo({ top: 0 }); }, [page]);
+  useEffect(() => {
+    if (page === 'data' && new URLSearchParams(location.search).get('sezione') === 'sicurezza') {
+      document.getElementById('sicurezza')?.scrollIntoView();
+    } else window.scrollTo({ top: 0 });
+  }, [page]);
   usePageTitle(TABS.find((tab) => tab.id === page)?.label ?? 'Informazioni');
   return <div className="info-page">
     <SiteHeader sticky center={<SiteSearch />} />

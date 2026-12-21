@@ -108,6 +108,5 @@ export function AlpineWeatherPanel({lat,lng,name}:Props) {
         </div>)}
       </div>:<p className="cb-meteo-loading">{historicalError?'Temperature storiche non disponibili.':'Recupero le temperature stagionali…'}</p>}
     </div>
-    <p className="cb-meteo-legal">Le previsioni non sostituiscono osservazioni locali, valutazione del terreno e bollettino valanghe. Fonte: <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a>.</p>
   </section>;
 }

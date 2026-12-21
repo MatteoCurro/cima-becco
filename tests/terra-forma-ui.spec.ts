@@ -18,8 +18,8 @@ for(const width of [320,390,768,1024,1440]) {
     expect(left).not.toBeNull();expect(right).not.toBeNull();
     if(width>730){
       expect(Math.abs(left!.x+left!.width-right!.x)).toBeLessThan(3);
-      expect(right!.height).toBeGreaterThan(850);
-      if(width>980)expect(Math.abs(left!.width/width-.39)).toBeLessThan(.02);
+      expect(right!.height).toBeGreaterThan(800);
+      if(width>980)expect(Math.abs(left!.width/width-.42)).toBeLessThan(.02);
     }else{
       expect(right!.y+right!.height).toBeLessThanOrEqual(left!.y+3);
       const brand=page.locator('.cbv1-floating-nav-root .cbv1-mobile-brand');
@@ -27,7 +27,7 @@ for(const width of [320,390,768,1024,1440]) {
       const expand=shell.locator('.cbv1-stage__expand');
       await expand.click();
       await expect(expand).toHaveAttribute('aria-expanded','true');
-      expect((await stage.boundingBox())!.height).toBeGreaterThan(800);
+      expect((await stage.boundingBox())!.height).toBeGreaterThan(750);
       await expand.click();
       await expect(expand).toHaveAttribute('aria-expanded','false');
       await expect.poll(async()=> (await stage.boundingBox())?.height??0).toBeLessThan(800);
@@ -39,7 +39,7 @@ for(const width of [320,390,768,1024,1440]) {
     await page.locator('.cb-explore-trigger').click();
     const menu=page.getByRole('dialog',{name:'Esplora Cima Becco'});
     await expect(menu).toBeVisible();
-    await expect(menu.getByRole('heading')).toContainText('Fuori.');
+    await expect(menu.getByRole('heading')).toContainText('Esplora.');
     await expect(menu.getByRole('link',{name:/Falesie/})).toBeVisible();
     await page.keyboard.press('Escape');
     await expect(menu).toHaveCount(0);

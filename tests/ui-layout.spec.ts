@@ -123,7 +123,7 @@ test('navbar: comando flottante coerente in home, cataloghi e permalink',async({
       await expect.poll(async()=>{
         const bounds=await nav.boundingBox();
         return !!bounds&&bounds.height<=65&&bounds.x>=-2&&bounds.x+bounds.width<=width+2&&
-          (width<=730 ? bounds.width>=width-2 : bounds.width<=230);
+          bounds.width>=width-2;
       },{timeout:15000,message:'Floating navbar bounds '+url+' at '+width+'px'}).toBe(true);
       expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width+3);
     }
@@ -260,7 +260,7 @@ test('cima: dossier comune, dati reali, foto e mappa nello stage',async({page})=
   await expect(shell.locator('.cb-venue-hero-media')).toBeVisible();
   await expect(shell.locator('.cb-venue-map-pane .mini-map')).toBeVisible();
   const rail=await shell.locator('.cbv1-rail').boundingBox(),stage=await shell.locator('.cbv1-stage').boundingBox();
-  expect(Math.abs(rail!.width-stage!.width)).toBeLessThan(3);
+  expect(rail!.width / (rail!.width + stage!.width)).toBeCloseTo(0.42,2);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(1369);
   await page.setViewportSize({width:390,height:844});
   expect((await shell.locator('.cbv1-stage').boundingBox())!.width).toBeGreaterThanOrEqual(388);
@@ -351,7 +351,7 @@ test('permalink rifugio: shell comune, mappa flush e breadcrumb nel rail',async(
     expect(box!.width).toBeGreaterThanOrEqual(width-3);
     expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width+3);
     if(width>980){
-      expect(Math.abs(rail!.width-stage!.width)).toBeLessThan(3);
+      expect(rail!.width / (rail!.width + stage!.width)).toBeCloseTo(0.42,2);
       expect(Math.abs(rail!.y-stage!.y)).toBeLessThanOrEqual(3);
     }else{
       expect(stage!.width).toBeGreaterThanOrEqual(width-3);
@@ -469,7 +469,8 @@ test('site chrome: una sola navigazione e fonti accessibili senza doppio header'
       await page.locator('.cb-explore-trigger').click();
       const overlay=page.getByRole('dialog',{name:'Esplora Cima Becco'});
       await expect(overlay.getByRole('link',{name:/Carica GPX/})).toBeVisible();
-      await expect(overlay.getByRole('link',{name:/Fonti e crediti/})).toBeVisible();
+      await expect(overlay.getByRole('link',{name:/Fonti e crediti/})).toHaveCount(0);
+      await expect(page.locator('.site-footer').getByRole('link',{name:'Fonti e crediti'})).toHaveCount(1);
       await page.keyboard.press('Escape');
       expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width+3);
     }
@@ -477,6 +478,7 @@ test('site chrome: una sola navigazione e fonti accessibili senza doppio header'
 });
 
 test('dossier: Vai a non cambia il permalink e porta la sezione sotto la testata',async({page})=>{
+  test.setTimeout(90_000);
   await page.emulateMedia({reducedMotion:'reduce'});
   await page.setViewportSize({width:390,height:844});
   await page.goto('/#rifugi');

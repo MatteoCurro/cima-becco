@@ -349,7 +349,9 @@ const climbingTopos=existsSync(climbingTopoPath)?readJson(climbingTopoPath):null
 if(climbingTopos && (climbingTopos.schema!=='cimabecco.climbing-photo-topos-approved.v1'||
    climbingTopos.qualityGate!=='G1'||climbingTopos.seoIndexable!==false))
   throw Error('Unapproved climbing topo manifest found in public data');
-const centralCredits = makeCentralCredits(alpinePlaces, routes, legacyPeakCredits, TODAY,municipalities,people,[...summits,...c2cSummits],naturalPasses,naturalLakes,lakePointsG1,caiOrganizations,climbingTopos,c2cRoutes);
+const gymsCreditFile=join(DATA,'atlas','climbing-gyms-v1.json');
+const gymsForCredits=existsSync(gymsCreditFile)?readJson(gymsCreditFile).gyms??[]:[];
+const centralCredits = makeCentralCredits(alpinePlaces, routes, legacyPeakCredits, TODAY,municipalities,people,[...summits,...c2cSummits],naturalPasses,naturalLakes,lakePointsG1,caiOrganizations,climbingTopos,c2cRoutes,gymsForCredits);
 mkdirSync(join(DIST,'data','atlas'),{recursive:true});
 writeFileSync(join(DIST,'data','atlas','credits-v1.json'),JSON.stringify(centralCredits));
 // Lightweight, public catalogue observability; regenerate on every deploy from
@@ -1242,7 +1244,9 @@ for (const route of routes) {
   const passes = (route.venueSlugs ?? []).map((slug) => venues.find((venue) => venue.slug === slug)).filter(Boolean);
   const image = route.photos?.[0] || null;
   const original = route.sourceUrl?.startsWith('https://') ? route.sourceUrl : null;
-  const official = route.officialDescriptionUrl?.startsWith('https://') && (new URL(route.officialDescriptionUrl)).pathname.split('/').filter(Boolean).length >= 2 ? route.officialDescriptionUrl : null;
+  const official = route.officialDescriptionUrl?.startsWith('https://') &&
+    !/^https:\/\/[^/]*wikipedia\.org\//i.test(route.officialDescriptionUrl) &&
+    (new URL(route.officialDescriptionUrl)).pathname.split('/').filter(Boolean).length >= 2 ? route.officialDescriptionUrl : null;
   const stats = [
     ['Distanza', km(route.distanceM)],
     ['Dislivello positivo', route.elevationAvailable !== false ? metres(route.gainM) + ' (stima)' : 'In elaborazione'],
@@ -1616,7 +1620,6 @@ for(const e of municipalities) {
        person.relationType==='historical_residence_of'?'Residenza storica':'Luogo di attività')+
        (person.birthDate?' · '+escape(person.birthDate):'')+
        (person.description?'<p>'+escape(person.description)+'</p>':'')+
-       (person.wikipediaUrl?'<a href="'+escape(person.wikipediaUrl)+'">Biografia documentata</a>':'')+
        '</article>').join('')+'</section>':'';
   const linkedHtml=linked.length?'<section class="cima-seo-related"><h2>Rifugi e bivacchi nei dintorni</h2>'+
     linked.map(r=>'<a href="'+SITE+'/'+(r.target.kind==='refuge'?'rifugi':'bivacchi')+'/'+

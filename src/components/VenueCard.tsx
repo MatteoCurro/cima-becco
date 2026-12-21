@@ -1,8 +1,8 @@
 import { track } from '../lib/analytics';
 import { recordRouteDownload } from '../lib/api';
 import type { Route, Venue } from '../types';
-import { HEIGHT_LABEL, townName, venueHeight, venueKindLabel, venuePhotos } from '../lib/venues';
-import { PhotoCredit, VenueThumb } from './VenueThumb';
+import { HEIGHT_LABEL, townName, venueHeight, venueKindLabel } from '../lib/venues';
+import { VenueThumb } from './VenueThumb';
 import { useUnits } from './UnitsContext';
 import { RatingLabel } from './ResultsList';
 import { ChevronRightIcon, CloseIcon, HeartIcon, ShareIcon } from './icons';
@@ -40,7 +40,6 @@ export function VenueCard({
   const height = venueHeight(venue);
   const [sharing, setSharing] = useState(false);
   const units = useUnits();
-  const cover = venuePhotos(venue)[0];
   const detail = [
     venueKindLabel(venue),
     venue.storeys != null ? `${venue.storeys} piani` : null,
@@ -111,7 +110,6 @@ export function VenueCard({
         <span>Apri scheda</span>
         <ChevronRightIcon size={13} />
       </a>
-      {cover && <PhotoCredit photo={cover} />}
       {sharing && (
         <ShareDialog
           title="Share this place"

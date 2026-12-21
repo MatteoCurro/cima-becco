@@ -13,8 +13,8 @@ const NO_TRACKS:Route[]=[];
 const normalize=(s:string)=>s.normalize('NFD').replace(/\p{Diacritic}/gu,'').toLocaleLowerCase('it-IT').trim();
 const descriptions:Record<ActivityDirectoryKind,string>={
  itinerari:'Escursioni documentate con traccia GPX, distinte dalla rete dei singoli sentieri.',
- 'sci-alpinismo':'Percorsi di scialpinismo con geometria originale e difficoltà riportata dalla fonte.',
- 'vie-alpinistiche':'Vie alpinistiche con geometria originale e dati tecnici di fonte.',
+ 'sci-alpinismo':'Percorsi di scialpinismo.',
+ 'vie-alpinistiche':'Vie e itinerari di alpinismo.',
  alpinisti:'Alpinisti, guide alpine, arrampicatori e scialpinisti con identità e ruoli documentati.',
 };
 type Sort='name'|'distance'|'gain';
@@ -23,7 +23,7 @@ function metricRows(row:RouteIndexEntry){
  const metrics:{label:string;value:string}[]=[];
  if(numeric(row.distance)&&row.distance>0)metrics.push({label:'Distanza',value:(row.distance/1000).toLocaleString('it-IT',{maximumFractionDigits:1})+' km'});
  if(numeric(row.gain))metrics.push({label:'Dislivello +',value:Math.round(row.gain).toLocaleString('it-IT')+' m'});
- if(row.difficulty)metrics.push({label:'Difficoltà di fonte',value:row.difficulty});
+ if(row.difficulty)metrics.push({label:'Difficoltà',value:row.difficulty});
  return metrics;
 }
 /** Only the data adapter is new: the shell, filters, rows, map, thumbnails,
@@ -60,12 +60,12 @@ export function ActivityIndexPage({kind}:{kind:ActivityDirectoryKind}){
   }).catch(()=>{if(!controller.signal.aborted)setTrackStatus('missing');});
   return ()=>controller.abort();
  },[selectedRoute]);
- const categories=useMemo(()=>[...new Set(all.flatMap(x=>isRouteEntry(x)?[x.source]:x.roles))].sort((a,b)=>a.localeCompare(b,'it')),[all]);
+ const categories=useMemo(()=>[...new Set(all.flatMap(x=>isRouteEntry(x)?(x.difficulty?[x.difficulty]:[]):x.roles))].sort((a,b)=>a.localeCompare(b,'it')),[all]);
  const filtered=useMemo(()=>{
   const q=normalize(query);
   return all.filter(x=>{
    const tokens=isRouteEntry(x)?[x.name,x.source,x.start,x.difficulty]:[x.name,...x.roles,...x.places,x.description];
-   return (!source||(isRouteEntry(x)?x.source===source:x.roles.includes(source)))&&(!q||normalize(tokens.filter(Boolean).join(' ')).includes(q));
+   return (!source||(isRouteEntry(x)?x.difficulty===source:x.roles.includes(source)))&&(!q||normalize(tokens.filter(Boolean).join(' ')).includes(q));
   }).sort((a,b)=>{
    if(sort!=='name'&&isRouteEntry(a)&&isRouteEntry(b)){
     const av=numeric(a[sort])?a[sort]!:Infinity,bv=numeric(b[sort])?b[sort]!:Infinity;
@@ -81,12 +81,12 @@ export function ActivityIndexPage({kind}:{kind:ActivityDirectoryKind}){
  const mapPins=selectedRoute&&activeTrack.length?[]:pins;
  const filters=<div className="cbv1-filters">
   <label>CERCA {people?'ALPINISTA':'PERCORSO'}<input type="search" value={query} onChange={e=>resetFilters(()=>setQuery(e.target.value))} placeholder={people?'Nome o luogo documentato':'Nome, luogo o difficoltà'}/></label>
-  {categories.length>0&&<label>{people?'RUOLO':'FONTE'}<select value={source} onChange={e=>resetFilters(()=>setSource(e.target.value))}><option value="">Tutti</option>{categories.map(c=><option key={c} value={c}>{c}</option>)}</select></label>}
+  {categories.length>0&&<label>{people?'RUOLO':'DIFFICOLTÀ'}<select value={source} onChange={e=>resetFilters(()=>setSource(e.target.value))}><option value="">Tutti</option>{categories.map(c=><option key={c} value={c}>{c}</option>)}</select></label>}
   {!people&&<label>ORDINA<select value={sort} onChange={e=>resetFilters(()=>setSort(e.target.value as Sort))}><option value="name">Nome A–Z</option><option value="distance">Distanza crescente</option><option value="gain">Dislivello crescente</option></select></label>}
  </div>;
  return <AtlasShell layout="index" brand={<V1Brand/>} categories={<V1Categories active={kind}/>}
   floatingNavigation={<V1FloatingNavigation/>} railLabel={'Indice e filtri: '+title} stageLabel={people?'Repertorio biografico':'Mappa topografica dei percorsi documentati'}
-  railFooter={<p className="cbv1-rail__source">Fonti documentate · <a href={import.meta.env.BASE_URL+'fonti-e-crediti/'}>Fonti e crediti</a></p>}
+
   stage={people?<div className="cbv1-cai__stage">
    <span className="cbv1-cai__stage-eyebrow">ATLANTE / PERSONE</span><strong>ALPINISTI.</strong>
    <p>{all.length.toLocaleString('it-IT')+' identità con ruoli documentati.'}</p>
@@ -101,8 +101,7 @@ export function ActivityIndexPage({kind}:{kind:ActivityDirectoryKind}){
     <strong>{selectedRoute.name}</strong><a href={directoryHref(selectedRoute.path)}>Apri scheda completa</a>
    </aside>}
   </div>}>
-  <IndexTemplate title={title.toLocaleUpperCase('it-IT')+'.'} description={descriptions[kind]} filters={filters}
-   headingSlot={<span className="cbv1-index__eyebrow">ATLANTE / {people?'PERSONE':'PERCORSI'}</span>}
+  <IndexTemplate title={title} description={descriptions[kind]} filters={filters}
    items={filtered.slice(0,limit)} getKey={row=>row.id}
    emptyMessage={status==='loading'?'Caricamento delle schede…':status==='error'?'Indice non disponibile. Ricarica la pagina.':'Nessuna scheda corrisponde alla ricerca.'}
    resultLabel={count=>status==='ready'?count.toLocaleString('it-IT')+' di '+filtered.length.toLocaleString('it-IT')+' risultati':status==='loading'?'Caricamento…':''}
@@ -110,11 +109,11 @@ export function ActivityIndexPage({kind}:{kind:ActivityDirectoryKind}){
     if(isRouteEntry(row)){
      const thumb=activityThumbnail(row);
      return <div className="cbv1-trek__row">
-      <IndexResultRow href={directoryHref(row.path)} title={row.name} eyebrow={row.source.toLocaleUpperCase('it-IT')+' · GPX'}
-       metrics={metricRows(row)} facts={row.routeType?<span><AtlasIcon name={row.routeType==='loop'?'refresh':'swap'}/> {row.routeType==='loop'?'Anello':'Andata e ritorno'}{row.routeType==='loop'&&row.trackClosure==='open_or_unverified'?' · traccia non chiusa':''}</span>:undefined} summary={row.start?'Partenza documentata: '+row.start:undefined}
+      <IndexResultRow href={directoryHref(row.path)} title={row.name}
+       metrics={metricRows(row)} facts={row.routeType?<span><AtlasIcon name={row.routeType==='loop'?'refresh':'swap'}/> {row.routeType==='loop'?'Anello':'Andata e ritorno'}{row.routeType==='loop'&&row.trackClosure==='open_or_unverified'?' · traccia non chiusa':''}</span>:undefined} summary={row.start?row.start:undefined}
        media={thumb?<RouteThumb route={thumb} schematicOnly animate={false} indexPreview/>:undefined} missingMediaLabel="Traccia GPX disponibile"
        highlighted={hovered===row.id||selectedId===row.id} onHighlight={a=>setHovered(a?row.id:null)}/>
-      <button className="cbv1-trek__preview" type="button" onClick={()=>setSelectedId(row.id)} aria-label={'Mostra sulla mappa: '+row.name}>Mostra GPX sulla mappa</button>
+      <button className="cbv1-trek__preview" type="button" onClick={()=>setSelectedId(row.id)} aria-label={'Mostra sulla mappa: '+row.name}>Mostra sulla mappa</button>
      </div>;
     }
     return <div id={'wikidata-'+row.id.toLowerCase()}>
@@ -125,6 +124,5 @@ export function ActivityIndexPage({kind}:{kind:ActivityDirectoryKind}){
     </div>;
    }}/>
   {filtered.length>limit&&<button className="cbv1-index__more" type="button" onClick={()=>setLimit(n=>n+24)}>Mostra altri risultati ({filtered.length-limit} rimanenti)</button>}
-  {!people&&<p className="cbv1-explore__source">I punti rappresentano l’inizio della geometria di fonte, non attestano un accesso legale o la percorribilità attuale. Le difficoltà sono nelle scale originali.</p>}
  </AtlasShell>;
 }

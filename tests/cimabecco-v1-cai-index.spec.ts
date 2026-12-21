@@ -8,7 +8,7 @@ test.describe('CimaBecco V1 — un unico indice CAI, G0 separato dai dossier G1/
       await page.goto('/sezioni-cai/?design=cimabecco-v1');
       const shell=page.locator('.cbv1-shell--index');
       await expect(shell).toBeVisible({timeout:25_000});
-      await expect(shell.locator('.cbv1-index__title')).toHaveText('SEZIONI CAI.');
+      await expect(shell.locator('.cbv1-index__title')).toHaveText('Sezioni CAI');
       const search=shell.locator('.cbv1-rail__filters #cai-search');
       await expect(search).toBeVisible();
       const first=shell.locator('a.cbv1-row').first();

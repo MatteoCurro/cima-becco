@@ -3,6 +3,7 @@
 import assert from 'node:assert/strict';
 import {existsSync,readFileSync} from 'node:fs';
 import {join} from 'node:path';
+import {selectGymMedia} from '../src/lib/gymMedia.mjs';
 
 const root = new URL('../dist/',import.meta.url).pathname;
 const read = path => JSON.parse(readFileSync(join(root,path),'utf8'));
@@ -21,6 +22,12 @@ assert.equal(missing.length,0,String(missing.length)+' fotografie pubblicate sen
 const links = credits.photoCredits.filter(p=>p.sourceUrl && p.author && p.licence &&
   p.entityUrl.startsWith('/'));
 assert.equal(links.length,credits.counts.total);
+const gymFile=join(root,'data','atlas','climbing-gyms-v1.json');
+if(existsSync(gymFile)) for(const gym of read('data/atlas/climbing-gyms-v1.json').gyms)
+  for(const kind of ['photo','logo']) for(const media of selectGymMedia(gym.media,gym.slug,kind))
+    assert.ok(credits.photoCredits.some(c=>c.kind==='gym'&&c.slug===gym.slug&&c.mediaUrl===media.url&&
+      c.author===media.author&&c.licence===media.license&&c.licenceUrl===media.licenseUrl),
+      gym.slug+' media senza attribuzione centrale');
 const municipalityFile=join(root,'data','atlas','municipalities-v1.json');
 if(existsSync(municipalityFile)){
   const communes=read('data/atlas/municipalities-v1.json').entities;

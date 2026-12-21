@@ -37,7 +37,7 @@ test('P18 verificata compare solo nella scheda G1 del giusto lago',async({page,r
 test('la lista laghi include G1 ma non confonde i due dossier G2',async({page,request})=>{
   const data=await (await request.get('/data/atlas/natural-lake-points-g1-v1.json')).json();
   await page.goto('/laghi/');
-  await expect(page.locator('.cbv1-index__title')).toHaveText('LAGHI.');
+  await expect(page.locator('.cbv1-index__title')).toHaveText('Laghi');
   await page.locator('#cb-lake-quality').selectOption('G1');
   const links=page.locator('a.cbv1-row[href*="/laghi/identificati/"]');
   await expect(links.first()).toBeVisible({timeout:30000});

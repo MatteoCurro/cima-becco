@@ -323,9 +323,5 @@ export function RefugeProfile({place:basePlace,routes,loadingRoutes,nearbyPlaces
       <p>Se rappresenti la struttura, puoi richiedere la gestione della scheda e proporre aggiornamenti.</p>
       <HutClaimRequest place={place}/>
     </RefugeBlock>}
-    <div className="cb-refuge-credits">
-      <p>Informazioni documentate e soggette ad aggiornamento. Apertura, disponibilità e condizioni dei sentieri vanno verificate prima di partire.</p>
-      <a href={import.meta.env.BASE_URL+'fonti-e-crediti/'}>Fonti e crediti del progetto</a>
-    </div>
   </div>;
 }

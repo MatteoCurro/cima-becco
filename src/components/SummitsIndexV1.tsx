@@ -156,14 +156,14 @@ export function SummitsIndexV1({
     floatingNavigation={<V1FloatingNavigation/>}
     railLabel="Indice delle cime: dossier pubblicati G2 e sorgente GeoNames G0"
     stageLabel="Mappa MapLibre con i punti GeoNames già caricati a vista"
-    railFooter={<p className="cbv1-rail__source">Punto georeferenziato ≠ accesso alla vetta. Dati e licenze in <a href="/fonti-e-crediti/">Fonti e crediti</a>.</p>}
+
     stage={<div className="cbv1-route__map">
       <div className="map-wrap cbv1-route__map-wrap">{map}</div>
     </div>}
   >
     <IndexTemplate
       filters={<div className="cbv1-summits__filter-stack">{filters}{qualityFilters}</div>}
-      title="CIME."
+      title="Cime"
       description="Le cime documentate hanno una propria scheda. I punti geografici ancora da riconciliare restano consultabili sulla carta, senza attestazioni sulla percorribilità."
       headingSlot={<div className="cbv1-summits__counts">
         <span>ATLANTE / GEOGRAFIA / VETTE</span>
@@ -198,6 +198,5 @@ export function SummitsIndexV1({
     />
     {rows.length>limit&&<button type="button" className="cbv1-index__more"
       onClick={()=>setLimit(n=>n+36)}>Mostra altre cime ({rows.length-limit} rimanenti)</button>}
-    <p className="cbv1-explore__source">Il perimetro di visualizzazione è un filtro geografico approssimativo per l'Italia e l'arco alpino confinante, non una certificazione del confine amministrativo. La carta non attesta itinerari, attacchi, accessibilità o condizioni attuali.</p>
   </AtlasShell>;
 }

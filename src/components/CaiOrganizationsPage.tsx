@@ -297,7 +297,6 @@ function Profile({ organization }: { organization: CaiOrganization }) {
         {' · '}{r.fromId || r.targetId || 'Identità verificata'}
       </li>)}</ul>
     </section>}
-    <p className="cb-location-muted-note">Questa pagina non certifica la percorribilità dei sentieri o l’apertura dei rifugi. I dati istituzionali possono cambiare: verifica prima di recarti in sede.</p>
   </DetailLayout>;
 }
 export function CaiOrganizationsPage() {
@@ -470,7 +469,7 @@ export function CaiOrganizationsPage() {
                 <span className="cb-atlas-card-count">{String(i + 1).padStart(2, '0')}</span>
                 <span className="cb-atlas-kind">
                   {o.subtype === 'cai_subsection' ? 'SOTTOSEZIONE CAI' : 'SEZIONE CAI'}
-                  
+
                 </span>
                 {verifiedVisuals(o.verified.media).find(m => m.kind === 'institutional_logo')?.url &&
                   <img className="cb-atlas-card-photo"

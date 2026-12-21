@@ -136,7 +136,7 @@ export function RoutesIndexV1({
     floatingNavigation={<V1FloatingNavigation/>}
     railLabel="Indice dei sentieri e dei tracciati GPX documentati"
     stageLabel="Mappa MapLibre con le geometrie originali dei percorsi"
-    railFooter={<p className="cbv1-rail__source">Tracce GPX e categorie riportate dalla fonte; non sono indicazioni di percorribilità attuale · <a href="/fonti-e-crediti/">Fonti e crediti</a></p>}
+
     stage={<div className="cbv1-route__map">
       <div className="map-wrap cbv1-route__map-wrap">
         {map}
@@ -157,9 +157,9 @@ export function RoutesIndexV1({
     {mapNotice&&<p role="status" className="cbv1-route__scope" data-route-view={viewStatus}>{mapNotice}</p>}
     <IndexTemplate
       filters={<>{!savedOnly&&!ranking&&<><PublishedTrailBatch kind="loops"/><PublishedTrailBatch kind="memo"/></>}{filters}</>}
-      title="RETE SENTIERISTICA."
+      title="Rete sentieristica"
       description="Rete cartografica di sentieri e tracce georeferenziate, distinta dagli itinerari documentati. Distanza, dislivello e segnavia sono presentati con il loro livello di evidenza: una linea GPX non certifica la manutenzione o la difficoltà tecnica."
-      headingSlot={<span className="cbv1-index__eyebrow">ATLANTE / RETE ESCURSIONISTICA</span>}
+
       items={rows.slice(0,limit)}
       getKey={route=>route.source+':'+route.slug}
       emptyMessage={viewStatus==='map-unavailable' ? '' : mapNotice ? (viewStatus==='zoom' ? 'Scegli una zona più piccola.' : 'Nessun altro risultato da mostrare per ora.') : pending ? 'Caricamento dei percorsi documentati…' :
@@ -213,7 +213,6 @@ export function RoutesIndexV1({
     {rows.length===0&&!pending&&!savedOnly&&<button type="button"
       className="cbv1-index__more" onClick={onImport}>Importa GPX</button>}
     </>}
-    <p className="cbv1-explore__source">Le tracce degli utenti e i GPX pubblicati sono distinti dai censimenti fisici G0 OSM/SAT/PAT. Un way G0 non viene trasformato in itinerario o reso navigabile senza verifiche.</p>
   </AtlasShell>;
 }
 

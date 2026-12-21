@@ -45,7 +45,6 @@ export function ClimbingCensusPage(){
   const [kind,setKind]=useState<'all'|ClimbingSourceKind>('all');
   const [browseMode,setBrowseMode]=useState<'places'|'routes'>(()=>
     new URLSearchParams(window.location.search).get('view')==='vie'?'routes':'places');
-  const [provider,setProvider]=useState<'all'|'osm'|'openbeta'>('all');
   const [selectedId,setSelectedId]=useState<string|null>(null);
   const [mobileTab,setMobileTab]=useState<'list'|'map'>('list');
   const [limit,setLimit]=useState(32);
@@ -128,18 +127,16 @@ export function ClimbingCensusPage(){
     [rich.inventory,rich.openbeta]);
   const visibleRoutes=useMemo(()=>{
     const needle=query.trim().toLocaleLowerCase('it-IT');
-    return routeCatalogue.filter(r=>(provider==='all'||provider===r.provider)&&
-      (!needle||r.searchText.includes(needle)));
-  },[routeCatalogue,query,provider]);
+    return routeCatalogue.filter(r=>!needle||r.searchText.includes(needle));
+  },[routeCatalogue,query]);
   const visible=useMemo(()=>{
     const needle=query.trim().toLocaleLowerCase('it-IT');
     return combined.filter(r=>
       (kind==='all'||r.kind===kind)&&
-      (provider==='all'||r.sourceProvider===provider)&&
       (!needle||r.name.toLocaleLowerCase('it-IT').includes(needle)||
         (inventoryGraph.byParent.get(r.id)?.linked.some(v=>v.name?.toLocaleLowerCase('it-IT').includes(needle))??false))
     ).sort((a,b)=>a.name.localeCompare(b.name,'it-IT')||a.id.localeCompare(b.id));
-  },[combined,query,kind,provider,inventoryGraph]);
+  },[combined,query,kind,inventoryGraph]);
   const browseCount=browseMode==='routes'?visibleRoutes.length:visible.length;
   const browseReady=browseMode==='routes'?richLoaded:loaded;
   const mapPoints=useMemo<NaturalMapPoint[]>(()=>browseMode==='routes'
@@ -154,7 +151,7 @@ export function ClimbingCensusPage(){
     :selectedRoute?.lat!=null&&selectedRoute.lng!=null
       ? {lat:selectedRoute.lat,lng:selectedRoute.lng,name:selectedRoute.name,icon:'mountain'}:null;
   useEffect(()=>{setLimit(browseMode==='routes'?96:32);setUnresolvedLimit(40);setSelectedId(null);},
-    [query,kind,provider,browseMode]);
+    [query,kind,browseMode]);
   const choose=(r:ClimbingSourcePoint)=>{setSelectedId(r.id);setMobileTab('map');};
   if(detailQuery)return <ClimbingSourceDossier data={rich} kind={detailQuery.kind}
     id={detailQuery.id} loading={!richLoaded}/>;
@@ -170,13 +167,6 @@ export function ClimbingCensusPage(){
           className={browseMode==='places'&&kind===f.id?'cb-facet-active':''}
           aria-pressed={browseMode==='places'&&kind===f.id}
           onClick={()=>{setBrowseMode('places');setKind(f.id);}}>{f.label}</button>)}
-        <label className="cb-browse-sort">Fonte
-          <select aria-label="Fonte dati" value={provider} onChange={e=>setProvider(e.target.value as typeof provider)}>
-            <option value="all">Tutte le fonti</option>
-            <option value="osm">OpenStreetMap</option>
-            <option value="openbeta">OpenBeta</option>
-          </select>
-        </label>
         <span className="cb-browse-count">{browseReady?fmt(browseCount):'…'} in catalogo</span>
       </ExploreNavigation>
       <main className={'cb-explore-workspace cb-explore-mobile-'+mobileTab}>
@@ -219,8 +209,8 @@ export function ClimbingCensusPage(){
           </div>}
           {browseReady&&!richError&&(!error||browseMode==='routes')&&browseCount===0&&<div className="cb-explore-empty">
             <strong>Nessun record trovato</strong>
-            <p>Modifica i filtri oppure torna all’elenco completo.</p>
-            <button type="button" onClick={()=>{setQuery('');setKind('all');setProvider('all');}}>Mostra tutti</button>
+            <p>Modifica la ricerca oppure torna all’elenco completo.</p>
+            <button type="button" onClick={()=>{setQuery('');setKind('all');}}>Mostra tutti</button>
           </div>}
           <ul className="cb-explore-grid">
             {browseMode==='places'&&visible.slice(0,limit).map(r=>{
@@ -243,7 +233,6 @@ export function ClimbingCensusPage(){
                 <span className="cb-explore-card-body">
                   <span className="cb-explore-card-kicker">{climbingSourceKindLabel(r.kind).toUpperCase()}</span>
                   <strong className="cb-explore-card-name">{r.name}</strong>
-                  <span className="cb-explore-card-meta">Fonte: {climbingSourceProviderLabel(r.sourceProvider)}</span>
                   <span className="cb-explore-card-facts">
                     {r.rockReported&&<span><strong>{r.rockReported}</strong><small>Roccia (fonte)</small></span>}
                     {r.routesCountReported!=null&&<span><strong>{fmt(r.routesCountReported)}</strong><small>Vie dichiarate</small></span>}
@@ -405,11 +394,6 @@ export function ClimbingCensusPage(){
               {route.sourceLocationLabels.state_province&&<small>{route.sourceLocationLabels.state_province}</small>}
             </li>)}</ul>
           </details>}
-          <p className="cb-explore-source">
-            Informazioni di provenienza conservate per ciascun record. Crediti e licenze nella
-            pagina centralizzata <a href={import.meta.env.BASE_URL+'fonti-e-crediti/'}>Fonti e crediti</a>.
-            Nessuna via, sosta, chiodatura o stato di apertura viene dedotto dal censimento.
-          </p>
         </section>
         <section className="cb-explore-map-panel" aria-label="Mappa falesie e aree">
           <MapContextLabel kicker="ATLANTE · ARRAMPICATA" title={browseMode==='routes'?'VIE.':'FALESIE.'}

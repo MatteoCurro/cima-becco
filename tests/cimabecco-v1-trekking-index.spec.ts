@@ -9,7 +9,7 @@ test.describe('CimaBecco V1 · trekking documentati e GPX delle singole tappe',(
       await page.goto('/?design=cimabecco-v1#atlante/trekking');
       const shell=page.locator('.cbv1-trekking-shell.cbv1-shell--index');
       await expect(shell).toBeVisible({timeout:35_000});
-      await expect(shell.locator('.cbv1-index__title')).toHaveText('TREKKING.');
+      await expect(shell.locator('.cbv1-index__title')).toHaveText('Trekking');
       const first=shell.locator('a.cbv1-row').first();
       await expect(first).toBeVisible({timeout:35_000});
       expect(await first.getAttribute('href')).toMatch(/^\/trekking\/[a-z0-9-]+\/$/);
@@ -27,7 +27,7 @@ test.describe('CimaBecco V1 · trekking documentati e GPX delle singole tappe',(
       await expect(query).toBeVisible();
       await expect(quality).toBeVisible();
       await expect(sort).toBeVisible();
-      await quality.selectOption('source-stages');
+      await quality.selectOption('with-gpx');
       await expect(shell.locator('.cbv1-index__results a.cbv1-row').first()).toBeVisible();
       await expect(map).toHaveAttribute('data-trek-map-instance','stable');
       await quality.selectOption('all');

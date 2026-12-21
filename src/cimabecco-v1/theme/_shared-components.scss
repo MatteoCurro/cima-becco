@@ -1,16 +1,16 @@
 /* Moduli editoriali e bacheca, identici per ciascun verticale. */
 .cbv1-dossier, .cbv1-dossier__header { width: 100%; }
 .cbv1-dossier__header { padding-bottom: var(--cb-space-6); }
-.cbv1-dossier__eyebrow { font: 850 11px/1.3 var(--cbv1-font-body); letter-spacing: .075em; text-transform: uppercase; color: var(--cbv1-green-soft); }
+.cbv1-dossier__eyebrow { font: 750 12px/1.3 var(--cbv1-font-body); letter-spacing: .075em; text-transform: uppercase; color: var(--cbv1-green-soft); }
 .cbv1-dossier__identity { gap: var(--cb-space-3); }
 .cbv1-dossier__intro { min-width: 0; flex: 1 1 auto; }
-.cbv1-dossier__title { color:var(--cbv1-text); font:900 clamp(42px,12vw,66px)/.98 var(--cbv1-font-display); overflow-wrap: anywhere; letter-spacing:-.086em;margin:15px 0 21px; }
+.cbv1-dossier__title { color:var(--cbv1-text); font:900 var(--cbv1-title)/1.02 var(--cbv1-font-display); overflow-wrap: anywhere; letter-spacing:-.05em;margin:var(--cb-space-4) 0; }
 /* Shared dossier typography also wins over the older category-specific hero styles. */
 .cbv1-dossier__identity-media { flex: 0 0 min(27%,130px); }
 .cbv1-dossier__metrics, .cbv1-dossier__actions { width: 100%; min-width: 0; margin-top: var(--cb-space-4); }
-.cbv1-dossier__section { padding: 28px 0; border-top: 1px solid var(--cbv1-line); }
-.cbv1-dossier__section h2 { font: 900 clamp(27px,2.4vw,48px)/.99 var(--cbv1-font-display); margin: 12px 0 18px; letter-spacing: -.035em; overflow-wrap: anywhere; }
-.cbv1-dossier__section-body { min-width: 0; line-height: 1.5; overflow-wrap: break-word; }
+.cbv1-dossier__section { padding: var(--cb-space-6) 0; border-top: 1px solid var(--cbv1-line); }
+.cbv1-dossier__section h2 { font: 850 var(--cbv1-section-title)/1.12 var(--cbv1-font-display); margin: 0 0 var(--cb-space-4); letter-spacing: -.035em; overflow-wrap: anywhere; }
+.cbv1-dossier__section-body { min-width: 0; font-size: 16px; line-height: 1.65; overflow-wrap: break-word; }
 .cbv1-dossier__section-body p, .cbv1-dossier__summary p { margin: 0 0 1em; }
 .cbv1-dossier__section-body > :last-child, .cbv1-dossier__summary > :last-child { margin-bottom: 0; }
 .cbv1-dossier__intro, .cbv1-index__heading { text-align: left; }
@@ -41,7 +41,6 @@
 .cbv1-related__actions small { color: var(--cbv1-green-soft); font-size: 12px; }
 .cbv1-related details { border-top: 1px solid var(--cbv1-line); }
 .cbv1-related summary { cursor: pointer; font-weight: 750; padding: 14px 0; min-height: 44px; }
-.cbv1-related__note { font-size: 12px; color: var(--cbv1-green-soft); line-height: 1.5; margin-top: 24px; }
 @media (min-width:731px) { .cbv1-related__link { grid-template-columns: 90px minmax(0,1fr) 18px; } .cbv1-related__visual { width: 90px; } .cbv1-related__actions { padding-left: 102px; } }
 .cbv1-feed__item { padding: 20px 0; border-top: 1px solid var(--cbv1-line); }
 .cbv1-feed__item h3 { font: 800 clamp(18px,1.8vw,27px)/1.08 var(--cbv1-font-display); margin: 10px 0; overflow-wrap: anywhere; }
@@ -56,38 +55,29 @@
 .cbv1-wizard__body { padding: 22px 0; }
 .cbv1-wizard__actions button { min-height: 44px; cursor: pointer; border: 0; padding: 11px 20px; background: var(--cbv1-green); color: #fff; font: 800 13px var(--cbv1-font-body); }
 .cbv1-wizard__actions button:disabled { opacity: .4; cursor: not-allowed; }
-@media (min-width:731px) { .cbv1-dossier__title { font-size: clamp(48px,4.7vw,77px); } .cbv1-dossier__identity { gap: var(--cb-space-5); } }
+@media (min-width:731px) { .cbv1-dossier__identity { gap: var(--cb-space-5); } }
 
 /* La stessa riga editoriale viene istanziata da ogni adapter dell'indice. */
-.cbv1-row { position: relative; gap: clamp(12px,1.4vw,25px);
-  padding: clamp(17px,2vw,28px) 0;
-  min-width: 0;
-  color: inherit; text-decoration: none; min-height: 120px; }
-.cbv1-row__copy { width: 100%; min-width: 0; padding-right: 42px; box-sizing: border-box; }
-.cbv1-row__eyebrow, .cbv1-index__eyebrow { font-size: 11px; font-weight: 850; letter-spacing: .075em; color: var(--cbv1-green-soft); }
-.cbv1-row__title { font: 850 clamp(20px,2vw,32px)/1.08 var(--cbv1-font-display); letter-spacing: -.035em; margin: 8px 0; overflow-wrap: anywhere; }
-.cbv1-row__summary { font-size: 13px; line-height: 1.4; margin: 10px 0 0; }
-.cbv1-row__facts { font-size: 12px; font-weight: 750; line-height: 1.4; margin: 9px 0 0; }
-.cbv1-row__metrics { display:flex; flex-wrap:wrap; gap:8px 18px; margin:9px 0 0; }
-.cbv1-row__metrics > div { max-width:100%; min-width:64px; }
-.cbv1-row__metrics dt { color:var(--cbv1-green-soft); font-size:11px; font-weight:700; line-height:1.3; }
-.cbv1-row__metrics dd { margin:2px 0 0; font-size:14px; font-weight:800; line-height:1.3; overflow-wrap:anywhere; }
-.cbv1-row__media { margin: 0; align-self: stretch; min-width: 0; background: #d7e5d7; }
-.cbv1-row__visual { height: clamp(112px, 35vw, 178px); overflow: hidden; }
-.cbv1-row__visual > * { width: 100%; height: 100%; }
-.cbv1-row__media img { width: 100%; height: 100%; object-fit: cover; display: block; min-height: 92px; }
-.cbv1-row__media-placeholder { min-height: 92px; height: 100%; background: #e4ece4; color: var(--cbv1-green-soft); text-align: center; }
-.cbv1-row__media-placeholder span { font: 900 39px/1 var(--cbv1-font-display); }
-.cbv1-row__media-placeholder small { font: 800 9px/1.3 var(--cbv1-font-body); letter-spacing: .04em; max-width: 90%; }
-
-.cbv1-row__media figcaption { font-size: 10px; padding: 3px 4px; background: white; }
-.cbv1-row__arrow { position:absolute; right:0; top:20px; display:grid; place-items:center; width:34px; height:34px;
-  color:var(--cbv1-green); background:#e9eee9; font-weight:700; pointer-events:none; }
+.cbv1-row {
+  position: relative; display: flex; align-items: center; gap: var(--cb-space-3);
+  padding: var(--cb-space-4) 0; min-width: 0; color: inherit; text-decoration: none;
+}
+.cbv1-row__copy { flex: 1 1 0; min-width: 0; }
+.cbv1-row__eyebrow, .cbv1-index__eyebrow { font-size: 12px; font-weight: 650; color: var(--muted); }
+.cbv1-row__title { font: 800 clamp(18px,1.5vw,22px)/1.18 var(--head); letter-spacing: -.025em; margin: var(--cb-space-1) 0; overflow-wrap: anywhere; }
+.cbv1-row__summary, .cbv1-row__facts, .cbv1-row__metrics { font-size: 13px; line-height: 1.45; color: var(--muted); margin: var(--cb-space-2) 0 0; }
+.cbv1-row__metrics { display: flex; flex-wrap: wrap; gap: var(--cb-space-1) var(--cb-space-3); }
+.cbv1-row__metrics > div { display: flex; flex-wrap: wrap; gap: 4px; min-width: 0; }
+.cbv1-row__metrics dt { font-weight: 500; }
+.cbv1-row__metrics dd { margin: 0; font-weight: 750; color: var(--ink); overflow-wrap: anywhere; }
+.cbv1-row__media { flex: 0 0 clamp(64px, 9vw, 96px); min-width: 0; margin: 0; }
+.cbv1-row__visual { aspect-ratio: 1; overflow: hidden; background: var(--soft); }
+.cbv1-row__visual > *, .cbv1-row__media img { width: 100%; height: 100%; }
+.cbv1-row__media img { display: block; object-fit: cover; }
+.cbv1-row__arrow { flex: none; color: var(--ink); pointer-events: none; display: grid; place-items: center; }
 .cbv1-row:hover .cbv1-row__title, .cbv1-row:focus-visible .cbv1-row__title, .cbv1-row.is-highlighted .cbv1-row__title { color: var(--cbv1-pink); }
 .cbv1-row:focus-visible { outline: 3px solid var(--cbv1-pink); outline-offset: -3px; }
 .cbv1-index__more { width: 100%; font: 800 13px var(--cbv1-font-body); border: none; background: var(--cbv1-green); color: white; margin: 20px 0; padding: 15px; cursor: pointer; min-height: 44px; }
-.cbv1-rail__source { font-size: 11px; line-height: 1.4; opacity: .8; }
-.cbv1-rail__source a { color: inherit; }
 .cbv1-shell .cb-curated-tools { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; border: 0; box-shadow: none; padding: 0; background: transparent; }
 .cbv1-shell .cb-curated-tools > label, .cbv1-shell .cb-curated-tools > .cb-curated-filters { min-width: 0; }
 .cbv1-shell .cb-curated-tools label { display: grid; flex: 1 1 130px; gap: 5px; font-size: 12px; font-weight: 750; }
@@ -98,9 +88,6 @@
 .cbv1-shell .cb-curated-filters button[aria-pressed=true] { color: #fff; background: var(--cbv1-green); }
 .cbv1-shell .cbv1-stage__media > .cb-alpine-map,
 .cbv1-shell .cbv1-stage__media > .cb-alpine-map-wrapper { height: 100%; }
-@media (max-width:730px) {
-  .cbv1-rail__source { display: none; }
-}
 
 /* CimaBecco V1 · stage veritiero per organizzazioni senza coordinate documentate. */
 .cbv1-org__stage-fallback { display:flex; flex-direction:column; justify-content:flex-end; padding:clamp(28px,5vw,86px);
