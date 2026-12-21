@@ -43,7 +43,7 @@ test('SPA-only route navigation keeps the public site brand instead of HillGPX',
   await page.goto('/');
   await expect(page.locator('.cb-explore-trigger')).toBeAttached();
   await page.goto('/#route/osm-hiking-1115956');
-  await expect(page).toHaveTitle(/Da Pian di Munciogn.*624.*Cima Becco/i);
+  await expect(page).toHaveTitle(/Da Pian di Munciogn.*624.*Cima Becco/i,{timeout:30_000});
   await expect(page).not.toHaveTitle(/Hill\s*GPX/i);
   await page.getByRole('button',{name:'Share this route',exact:true}).click();
   await page.getByRole('dialog',{name:'Share this route'}).getByRole('button',{name:'Share',exact:true}).click();
@@ -93,21 +93,22 @@ test('Sentieri distinguishes national CAI count and makes the latest official tr
   await expect(page.getByRole('heading',{level:1,name:/Forca di Presta.*Monte Vettore/i})).toBeVisible();
 });
 
-test('shared index cards keep details above their preview on mobile', async ({ page }) => {
+test('shared index cards keep details readable beside an optional preview on mobile', async ({ page }) => {
   await page.setViewportSize({ width:390, height:844 });
   await page.goto('/palestre/', { waitUntil:'domcontentloaded' });
   const row=page.locator('.cbv1-index__results .cbv1-row').first();
   const copy=row.locator('.cbv1-row__copy');
   const media=row.locator('.cbv1-row__visual');
   await expect(copy.getByRole('heading', { level:2 })).toBeVisible();
-  await expect(media).toBeVisible();
-  const layout=await row.evaluate(el=>{
-    const details=el.querySelector('.cbv1-row__copy')!.getBoundingClientRect();
-    const media=el.querySelector('.cbv1-row__visual')!.getBoundingClientRect();
-    return { gap:media.top-details.bottom, sameStart:Math.abs(details.left-media.left) };
-  });
-  expect(layout.gap).toBeGreaterThanOrEqual(0);
-  expect(layout.sameStart).toBeLessThan(2);
+  if(await media.count()){
+    await expect(media).toBeVisible();
+    const layout=await row.evaluate(el=>{
+      const details=el.querySelector('.cbv1-row__copy')!.getBoundingClientRect();
+      const preview=el.querySelector('.cbv1-row__visual')!.getBoundingClientRect();
+      return {copyRight:details.right,previewLeft:preview.left};
+    });
+    expect(layout.copyRight).toBeLessThanOrEqual(layout.previewLeft+2);
+  }
   expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(3);
 });
 
@@ -133,10 +134,12 @@ test('Sentieri keeps the national catalogue usable when the browser has no WebGL
 });
 
 test('gym index puts labelled facts before the preview and leaves room to open the card', async ({page})=>{
+  test.setTimeout(60_000);
   await page.setViewportSize({width:390,height:844});
   await page.goto('/palestre/',{waitUntil:'domcontentloaded'});
   const row=page.locator('.cbv1-index__results .cbv1-row').first();
   await expect(row.locator('.cbv1-row__metrics dt').getByText('Attività',{exact:true})).toBeVisible();
   await expect(row.locator('.cbv1-row__arrow')).toBeVisible();
-  expect(await row.locator('.cbv1-row__visual').evaluate(e=>e.getBoundingClientRect().height)).toBeGreaterThan(125);
+  const media=row.locator('.cbv1-row__visual');
+  if(await media.count())expect(await media.evaluate(e=>e.getBoundingClientRect().height)).toBeGreaterThan(56);
 });

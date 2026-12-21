@@ -68,7 +68,7 @@ for(const kind of sections.filter(k=>k!=='alpinisti')){
   await expect(page.locator('.cbv1-dossier__title')).toHaveText(item.name);
   await expect(page.locator('.cbv1-metrics')).toBeVisible();
   await expect(page.locator('.cb-atlas-map-wrap[data-presentation=detail]')).toBeVisible();
-  await expect(page.getByRole('link',{name:'Scarica GPX originale convertito'})).toHaveAttribute('href','/'+item.gpxPath);
+  await expect(page.getByRole('link',{name:'Scarica GPX'})).toHaveAttribute('href','/'+item.gpxPath);
   await expect(page.locator('meta[name=robots]')).toHaveAttribute('content','noindex,follow');
   await page.setViewportSize({width:390,height:850});
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(393);

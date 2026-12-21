@@ -31,7 +31,7 @@
 
 /* Demo 00 — one editorial type scale for the home and every index. */
 .cbv1-index__heading { margin: 0 0 20px; }
-.cbv1-index__title, .cbv1-home .editorialHero { font: 900 var(--cbv1-title)/1.02 var(--cbv1-font-display); letter-spacing: -.05em; overflow-wrap: anywhere; word-break: normal; margin: 0 0 var(--cb-space-4); max-width: 100%; color: var(--cbv1-green); }
+.cbv1-index__title, .cbv1-home .editorialHero { font: 900 var(--cbv1-title)/.98 var(--cbv1-font-display); letter-spacing: -.086em; overflow-wrap: anywhere; word-break: normal; margin: 0 0 var(--cb-space-4); max-width: 100%; color: var(--cbv1-green); }
 .cbv1-index__description, .cbv1-home .lead, .cbv1-dossier__lead, .cbv1-dossier__summary { font-size: 17px; line-height: 1.48; font-weight: 500; letter-spacing: -.025em; color: var(--muted); max-width: 520px; margin: 0 0 var(--cb-space-5); }
 .cbv1-index__count { margin: 24px 0 5px; font-size: 11px; font-weight: 850; letter-spacing: .07em; text-transform: uppercase; }
 .cbv1-index__results { list-style: none; padding: 0; margin: 0; }
@@ -52,6 +52,10 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .cbv1-shell *, .cbv1-shell *::before, .cbv1-shell *::after { animation-duration: .01ms !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}
+
+@media (max-width: 730px) {
+  .cbv1-index__title { line-height: 1.01; }
 }
 
 
