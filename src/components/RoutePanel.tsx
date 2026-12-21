@@ -475,7 +475,7 @@ export function RoutePanel({ placement = 'map', onToggleDock, fullDetail = false
     .map((slug) => venuesBySlug.get(slug))
     .filter((venue): venue is Venue => Boolean(venue));
   const km = totalDistanceM(route.coordinates) / 1000 || 1;
-  const unavailable = elevation.pending ? 'Calcolo…' : 'Non disponibile';
+  const unavailable = '—';
 
   const mainMetrics=<DetailMetrics label="Dati principali del percorso" items={[
         { label: 'Distanza', value: units.distance(route.distanceM) },
@@ -586,10 +586,6 @@ export function RoutePanel({ placement = 'map', onToggleDock, fullDetail = false
       ) : (
         <>
       {fullDetail&&<AtlasDossierBlocks record={route} placement="alerts"/>}
-      {(routeKind.kind==='ferrata'||routeKind.kind==='attrezzato')&&<div className="cb-route-equipment-warning" role="note">
-        <strong>{routeKind.evidence==='inferred'?'TIPOLOGIA TECNICA DA CONFERMARE':'PERCORSO ATTREZZATO'}</strong>
-        <p>{routeKind.reason}</p>
-      </div>}
       <div id={fullDetail?'cb-route-summary':undefined} className="cima-trail-mood">
         {!fullDetail&&<strong className={`cima-mood-pill cima-mood-pill--${mood.level}`} title={mood.basis}>{mood.quip}</strong>}
         <span className="cima-mood-technical">{mood.label}</span>

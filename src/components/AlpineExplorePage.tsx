@@ -98,36 +98,39 @@ export function AlpineExplorePage(){
   const filterToolbar = (
     <div className="cbv1-explore__filters">
       <div className="cb-explore-list-head">
-                  <label className="cb-explore-search"><span>Cerca per nome</span>
-                    <input type="search" placeholder={'Cerca un '+config.singular+'…'} value={query} onChange={e=>setQuery(e.target.value)} />
-                  </label>
-                </div>
-                <div className="filterTop"><strong>Filtra</strong>
-                  <button type="button" className="textBtn" onClick={()=>{resetFacets();setQuery('');}}>Rimuovi filtri <AtlasIcon name="arrow-up-right" size={14}/></button>
-                </div>
-                <div className="cb-browse-facets filterPanel">
-                  {hasPhotoData&&<button type="button" className={onlyPhoto?'cb-facet-active':''} aria-pressed={onlyPhoto} onClick={()=>setOnlyPhoto(v=>!v)}>Con foto</button>}
-              {hasContactData&&<button type="button" className={onlyContacts?'cb-facet-active':''} aria-pressed={onlyContacts} onClick={()=>setOnlyContacts(v=>!v)}>Con recapiti</button>}
-              {availableFacets.map(facet=><button key={facet.id} type="button" className={selectedFacets.includes(facet.id)?'cb-facet-active':''}
-                aria-pressed={selectedFacets.includes(facet.id)} onClick={()=>setSelectedFacets(current=>current.includes(facet.id)?current.filter(id=>id!==facet.id):[...current,facet.id])}>{facet.label}</button>)}
-              {hasElevationData&&<label className="cb-browse-sort">Quota
-                <select aria-label="Quota minima" value={minAltitude??''} onChange={e=>setMinAltitude(e.target.value===''?null:Number(e.target.value))}>
-                  <option value="">Tutte le quote</option><option value="1000">Da 1.000 m</option><option value="1500">Da 1.500 m</option><option value="2000">Da 2.000 m</option><option value="2500">Da 2.500 m</option>
-                </select>
-              </label>}
-              {hasBedData&&<label className="cb-browse-sort">Posti
-                <select aria-label="Numero minimo di posti" value={minBeds??''} onChange={e=>setMinBeds(e.target.value===''?null:Number(e.target.value))}>
-                  <option value="">Tutti</option><option value="10">Almeno 10</option><option value="25">Almeno 25</option><option value="50">Almeno 50</option>
-                </select>
-              </label>}
-              {activeFacets>0&&<button type="button" className="cb-facet-reset" onClick={resetFacets}>Azzera filtri ({activeFacets})</button>}
-              <label className="cb-browse-sort">Ordina
-                <select value={sort} onChange={event=>setSort(event.target.value as Sort)}>
-                  <option value="richness">Più documentati</option><option value="altitude">Quota più alta</option>{hasBedData&&<option value="capacity">Più posti</option>}<option value="name">Nome A–Z</option>
-                </select>
-              </label>
-              <span className="cb-browse-count">{loaded?count:'…'} {nav.section}</span>
-                </div>
+        <label className="cb-explore-search"><span>Cerca per nome</span>
+          <input type="search" placeholder={'Cerca un '+config.singular+'…'} value={query} onChange={e=>setQuery(e.target.value)}/>
+        </label>
+      </div>
+      <div className="filterTop"><strong>Filtra</strong>
+        <button type="button" className="textBtn" onClick={()=>{resetFacets();setQuery('');}}>Rimuovi filtri <AtlasIcon name="arrow-up-right" size={14}/></button>
+      </div>
+      <div className="cb-browse-facets filterPanel">
+        <div className="cb-browse-toggles">
+          {hasPhotoData&&<button type="button" className={onlyPhoto?'cb-facet-active':''} aria-pressed={onlyPhoto} onClick={()=>setOnlyPhoto(v=>!v)}>Con foto</button>}
+          {hasContactData&&<button type="button" className={onlyContacts?'cb-facet-active':''} aria-pressed={onlyContacts} onClick={()=>setOnlyContacts(v=>!v)}>Con recapiti</button>}
+          {availableFacets.map(facet=><button key={facet.id} type="button" className={selectedFacets.includes(facet.id)?'cb-facet-active':''}
+            aria-pressed={selectedFacets.includes(facet.id)} onClick={()=>setSelectedFacets(current=>current.includes(facet.id)?current.filter(id=>id!==facet.id):[...current,facet.id])}>{facet.label}</button>)}
+          {activeFacets>0&&<button type="button" className="cb-facet-reset" onClick={resetFacets}>Azzera filtri ({activeFacets})</button>}
+        </div>
+        <div className="cb-browse-selects">
+          {hasElevationData&&<label className="cb-browse-sort">Quota
+            <select aria-label="Quota minima" value={minAltitude??''} onChange={e=>setMinAltitude(e.target.value===''?null:Number(e.target.value))}>
+              <option value="">Tutte le quote</option><option value="1000">Da 1.000 m</option><option value="1500">Da 1.500 m</option><option value="2000">Da 2.000 m</option><option value="2500">Da 2.500 m</option>
+            </select>
+          </label>}
+          {hasBedData&&<label className="cb-browse-sort">Posti
+            <select aria-label="Numero minimo di posti" value={minBeds??''} onChange={e=>setMinBeds(e.target.value===''?null:Number(e.target.value))}>
+              <option value="">Tutti</option><option value="10">Almeno 10</option><option value="25">Almeno 25</option><option value="50">Almeno 50</option>
+            </select>
+          </label>}
+          <label className="cb-browse-sort">Ordina
+            <select value={sort} onChange={event=>setSort(event.target.value as Sort)}>
+              <option value="richness">Più documentati</option><option value="altitude">Quota più alta</option>{hasBedData&&<option value="capacity">Più posti</option>}<option value="name">Nome A–Z</option>
+            </select>
+          </label>
+        </div>
+      </div>
     </div>
   );
   const v1Enabled = typeof document !== 'undefined' &&

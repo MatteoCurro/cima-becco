@@ -224,19 +224,18 @@ test('permalink borgo privo di metadati: pagina vera e mappa locale',async({page
 test('unico selettore: cambia categoria e mostra solo i filtri pertinenti',async({page})=>{
   await page.setViewportSize({width:1280,height:850});
   await page.goto('/#rifugi');
-  const selector=page.getByRole('navigation',{name:'Esplora e filtra le risorse'});
-  await expect(selector.getByRole('tab',{name:'Rifugi'})).toHaveAttribute('aria-selected','true');
+  await expect(page.locator('.cbv1-index__title')).toHaveText('RIFUGI.');
   // Le faccette appaiono solo se supportate dai dati: non imporre il filtro
   // «Con recapiti» quando nessun rifugio pubblicato ne dispone.
   const sourceFilters=page.locator('.cbv1-rail .filterPanel');
   await expect(sourceFilters).toBeVisible();
   await expect(sourceFilters.locator('select').last()).toBeVisible();
-  await expect(selector.getByRole('tab',{name:'Rete sentieristica'})).toHaveCount(0);
-  await selector.getByRole('tab',{name:'Itinerari',exact:true}).click();
+  await page.locator('.cb-explore-trigger').click();
+  await page.getByRole('dialog',{name:'Esplora Cima Becco'}).getByRole('link',{name:'Itinerari',exact:true}).click();
   await expect(page).toHaveURL(/itinerari\/$/);
-  await expect(page.locator('.cb-browse-tabs a.is-active')).toHaveText('Itinerari');
+  await expect(page.locator('.cbv1-index__title')).toHaveText('Itinerari');
   await page.goto('/#routes');
-  await expect(page.locator('.cb-browse-tabs [aria-selected=true]')).toHaveText('Rete sentieristica');
+  await expect(page.locator('.cbv1-index__title')).toHaveText('Rete sentieristica');
   await expect(page.getByRole('group',{name:'Tipologia di sentiero'})).toBeVisible();
   await expect(page.getByRole('button',{name:'Con recapiti'})).toHaveCount(0);
 });

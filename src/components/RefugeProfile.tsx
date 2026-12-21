@@ -212,10 +212,6 @@ export function RefugeProfile({place:basePlace,routes,loadingRoutes,nearbyPlaces
           </details>}
         </div>}
         <PublishedRichDescription kind={isShelter?'bivouac':'refuge'} atlasId={editorialScope?.atlasId} className="cbv1-dossier__lead" description={fullDescription||(isShelter?(place.shortSummary||shelterOverview(place)):refugeOverview(place))}/>
-        {isShelter&&<p className="cb-hut-safety-notice">{isRuralSupportPoint?
-          "Malga e punto di ristoro, non struttura per il pernottamento ordinario. L'eventuale ricovero d'emergenza e i servizi stagionali non sono garantiti: verifica apertura e condizioni prima della salita.":
-          isRuralUnverified?"Struttura rurale censita da OSM, ma non ancora verificata come rifugio, bivacco o luogo di ristoro. Non sono attestati pernottamento, apertura o accessibilità.":
-          "Ricovero non necessariamente custodito: accesso, dotazioni e utilizzabilità possono cambiare. Verifica prima della salita."}</p>}
         <DetailMetrics label="Riepilogo della struttura" items={[
           ...(typeof elevation==='number'&&elevation>0?[{label:'Quota dichiarata',value:elevation.toLocaleString('it-IT')+' m'}]:[]),
           ...(typeof beds==='number'&&beds>0?[{label:isShelter?'Posti indicati':'Posti letto indicati',value:beds}]:[]),
@@ -235,6 +231,7 @@ export function RefugeProfile({place:basePlace,routes,loadingRoutes,nearbyPlaces
     <RefugeBlock id="cb-refuge-stay" kicker="PRIMA DI SALIRE"
       title={isRuralSupportPoint?'Malga: accesso, ristoro e uso d’emergenza':isRuralUnverified?'Tipologia e servizi in verifica':isShelter?'Accesso, capienza e regole d’uso':'Ospitalità e informazioni pratiche'} icon={isShelter?'tent':'bed'}>
       {isRuralSupportPoint&&<p className="cb-refuge-disclaimer">Ristoro stagionale; pernottamento non documentato.</p>}
+      {isRuralUnverified&&<p className="cb-refuge-disclaimer">Tipologia e pernottamento non verificati.</p>}
       {isShelter&&hasRules&&<div className="cb-refuge-subsection"><h3>Regole e accesso</h3>
         <FactLines place={place} keys={SHELTER_RULES}/></div>}
       {!isShelter&&hasOpen&&<div className="cb-refuge-subsection"><h3><FaIcon name="clock" size={14}/> Apertura dichiarata</h3>

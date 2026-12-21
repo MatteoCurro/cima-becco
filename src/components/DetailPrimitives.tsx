@@ -9,7 +9,7 @@ export type DetailFact = { label: string; value: ReactNode; icon?:AtlasIconName 
 /** Gli stessi elementi informativi per rifugi, bivacchi, paesi, trekking e percorsi. */
 export function DetailMetrics({ items, label }: { items: readonly DetailMetric[]; label?: string }) {
   if (!items.length) return null;
-  return <div className="cbv1-metrics cb-detail-metrics" aria-label={label}>
+  return <div className={`cbv1-metrics cb-detail-metrics${items.length===1?' cb-detail-metrics--single':''}`} aria-label={label}>
     {items.map(item => <div className="cbv1-metric cb-detail-metric" key={item.label} title={item.title}>
       <span>{item.label}</span><strong>{item.value}</strong>
     </div>)}

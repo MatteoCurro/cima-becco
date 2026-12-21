@@ -26,13 +26,16 @@ for (const { name, path } of pages) {
         const stage = box('.cbv1-stage');
         const heading = box('.cbv1-rail h1');
         const filters = box('.cbv1-rail__filters');
-        const scroller = box('.cbv1-rail__scroll');
+        const toggles = box('.cb-browse-toggles');
+        const selects = box('.cb-browse-selects');
+        const results = box('.cbv1-index__results');
         const footer = box(':scope > .site-footer');
         const header = document.querySelector('.cbv1-floating-nav-root .site-header')?.getBoundingClientRect();
         return { rail: rail && { x: rail.x, y: rail.y, width: rail.width, right: rail.right, bottom: rail.bottom },
           stage: stage && { x: stage.x, y: stage.y, width: stage.width, bottom: stage.bottom },
           heading: heading && { x: heading.x, y: heading.y, right: heading.right },
-          filtersBottom: filters?.bottom, scrollerTop: scroller?.top, footerTop: footer?.top,
+          filtersBottom: filters?.bottom, resultsTop: results?.top, footerTop: footer?.top,
+          togglesBottom: toggles?.bottom, selectsTop: selects?.top,
           headerBottom: header?.bottom, documentWidth: document.documentElement.scrollWidth };
       });
       expect(bounds.rail).not.toBeNull();
@@ -41,8 +44,11 @@ for (const { name, path } of pages) {
       expect(bounds.documentWidth).toBeLessThanOrEqual(width + 3);
       expect(bounds.heading!.x).toBeGreaterThanOrEqual(bounds.rail!.x - 2);
       expect(bounds.heading!.right).toBeLessThanOrEqual(bounds.rail!.right + 2);
-      if (bounds.filtersBottom && bounds.scrollerTop) {
-        expect(bounds.filtersBottom).toBeLessThanOrEqual(bounds.scrollerTop + 2);
+      if (bounds.filtersBottom && bounds.resultsTop) {
+        expect(bounds.filtersBottom).toBeLessThanOrEqual(bounds.resultsTop + 2);
+      }
+      if (bounds.togglesBottom && bounds.selectsTop) {
+        expect(bounds.togglesBottom).toBeLessThanOrEqual(bounds.selectsTop + 2);
       }
       if (width > 730) {
         expect(Math.abs(bounds.rail!.right - bounds.stage!.x)).toBeLessThanOrEqual(3);
