@@ -21,8 +21,9 @@ describe('descrizioni editoriali, con fatti verificati',()=>{
     const unknownScale=climbingNarrative({...base,gradeSystemReported:'UIAA'});
     expect(unknownScale).not.toMatch(/gradualità|lavorando su gradi|alta difficoltà/);
   });
-  it('non deduce che nove spit corrispondano a nove rinvii da portare',()=>{
-    expect(climbingNarrative(base)).toContain('non coincide necessariamente');
+  it('riporta gli spit senza dedurre attrezzatura da portare',()=>{
+    expect(climbingNarrative(base)).toContain('9 spit indicati');
+    expect(climbingNarrative(base)).not.toMatch(/rinvii|portare/);
   });
   it('crea descrizioni diverse tra entità e coerenti con il tipo',()=>{
     const site=climbingNarrative({id:'site:a',kind:'site',name:'Rocca Alta',routeCount:18,sectorCount:2,
@@ -51,6 +52,7 @@ describe('descrizioni editoriali, con fatti verificati',()=>{
     expect(walk).toContain('450');
     expect(ferrata).toContain('Brenta');
     expect(ferrata).toContain('C');
-    expect(ferrata).toMatch(/attrezzatura|relazione aggiornata/);
+    expect(ferrata).toContain('Difficoltà riportata: C');
+    expect(ferrata).not.toMatch(/attrezzatura|relazione aggiornata/);
   });
 });

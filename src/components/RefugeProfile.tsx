@@ -170,6 +170,7 @@ export function RefugeProfile({place:basePlace,routes,loadingRoutes,nearbyPlaces
   const hasTerritory=TERRITORY.some(key=>value(place,key)!==null);
   const hasHistory=HISTORY.some(key=>value(place,key)!==null)||Boolean(place.history&&place.historySourceUrl);
   const hasContact=Boolean(place.phone||place.email||officialWebsite||bookingHref);
+  const hasPractical=isRuralSupportPoint||isRuralUnverified||hasStay||hasOpen||hasRules||hasContact||hasManager||hasPrice;
   const hasSpecial=SPECIAL.some(key=>value(place,key)!==null);
   const others=Object.fromEntries(Object.entries(facts)
     .filter(([key,entry])=>!COVERED.has(key)&&!/^iso\d+/i.test(key)&&entry?.value!==null&&entry?.value!==undefined)
@@ -182,7 +183,7 @@ export function RefugeProfile({place:basePlace,routes,loadingRoutes,nearbyPlaces
   const galleryLogo=place.media?.find(m=>m.kind==='logo'&&m.reuseAllowed&&m.subjectVerified&&m.url&&m.sourceUrl&&m.licence);
   const logo=place.logo?.url||galleryLogo?.url;
   const items:DetailJumpItem[]=[
-    {id:'cb-refuge-stay',label:isShelter?'Utilizzo':'Ospitalità',icon:'bed'},
+    ...(hasPractical?[{id:'cb-refuge-stay',label:isShelter?'Utilizzo':'Ospitalità',icon:'bed' as const}]:[]),
     ...(hasServices?[{id:'cb-refuge-services',label:'Servizi',icon:'wifi' as const}]:[]),
     ...(water.length?[{id:'cb-refuge-water',label:'Acqua',icon:'water' as const}]:[]),
     {id:'cb-refuge-access',label:'Sentieri',icon:'route'},
@@ -228,20 +229,20 @@ export function RefugeProfile({place:basePlace,routes,loadingRoutes,nearbyPlaces
       </DossierHero>
     <AtlasDossierBlocks record={place} placement="alerts"/>
     <DetailJumpNav items={items}/>
-    <RefugeBlock id="cb-refuge-stay" kicker="PRIMA DI SALIRE"
+    {hasPractical&&<RefugeBlock id="cb-refuge-stay" kicker="OSPITALITÀ"
       title={isRuralSupportPoint?'Malga: accesso, ristoro e uso d’emergenza':isRuralUnverified?'Tipologia e servizi in verifica':isShelter?'Accesso, capienza e regole d’uso':'Ospitalità e informazioni pratiche'} icon={isShelter?'tent':'bed'}>
       {isRuralSupportPoint&&<p className="cb-refuge-disclaimer">Ristoro stagionale; pernottamento non documentato.</p>}
       {isRuralUnverified&&<p className="cb-refuge-disclaimer">Tipologia e pernottamento non verificati.</p>}
       {isShelter&&hasRules&&<div className="cb-refuge-subsection"><h3>Regole e accesso</h3>
         <FactLines place={place} keys={SHELTER_RULES}/></div>}
       {!isShelter&&hasOpen&&<div className="cb-refuge-subsection"><h3><FaIcon name="clock" size={14}/> Apertura dichiarata</h3>
-        <FactLines place={place} keys={OPEN}/><p className="cb-refuge-disclaimer">Gli orari pubblicati non indicano l'apertura in tempo reale.</p></div>}
+        <FactLines place={place} keys={OPEN}/></div>}
       {hasStay&&<div className="cb-refuge-subsection"><h3><FaIcon name="bed" size={14}/> {isShelter?'Posti e ricovero':'Pernottamento e capienza'}</h3>
         <FactLines place={place} keys={isShelter?SHELTER_STAY:STAY}/></div>}
       {hasPrice&&<div className="cb-refuge-subsection"><h3><FaIcon name="coins" size={14}/> Tariffe</h3>
         <FactLines place={place} keys={PRICES}/>
         {place.fee&&!PRICES.some(key=>value(place,key)!==null)&&<p>Tariffa indicata: {place.fee}</p>}
-        <p className="cb-refuge-disclaimer">Verifica importi e disponibilità prima di prenotare.</p></div>}
+      </div>}
       {(hasContact||hasManager)&&<div className="cb-refuge-subsection"><h3><FaIcon name="phone" size={14}/> {isShelter?'Riferimenti e manutenzione':'Contatti e gestione'}</h3>
         {hasContact&&<div className="cb-refuge-contact-links">
           {place.phone&&<a href={'tel:'+place.phone.replace(/[^+\d]/g,'')}><FaIcon name="phone" size={13}/>{place.phone}</a>}
@@ -250,9 +251,7 @@ export function RefugeProfile({place:basePlace,routes,loadingRoutes,nearbyPlaces
           {!isShelter&&bookingHref&&<a href={bookingHref} target="_blank" rel="noopener noreferrer"><FaIcon name="calendar-days" size={13}/>Prenotazione ufficiale</a>}
         </div>}
         {hasManager&&<FactLines place={place} keys={isShelter?SHELTER_MANAGER:MANAGEMENT}/>}</div>}
-      {!hasStay&&!hasOpen&&!hasRules&&!hasContact&&!hasManager&&!hasPrice&&
-        <p className="cb-refuge-disclaimer">Informazioni pratiche non ancora disponibili. Verifica accesso e condizioni prima di salire.</p>}
-    </RefugeBlock>
+    </RefugeBlock>}
     {hasServices&&<RefugeBlock id="cb-refuge-services" kicker={isShelter?'DENTRO IL RICOVERO':'VITA IN RIFUGIO'}
       title={isShelter?'Dotazioni del bivacco':'Cosa trovi una volta arrivato'}>
       <HutServices place={place}/>

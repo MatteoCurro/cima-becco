@@ -686,7 +686,6 @@ export function NaturalLakePage(){
                <p>{viewSurface(selectedSource)}
                  {selectedSource.agencyReportedElevationM!==null?' · Quota ente '+meters(selectedSource.agencyReportedElevationM):''}</p>
                {lakeSourcePreviewHref(selectedSource)&&<p><a className="cb-lake-profile-link" href={lakeSourcePreviewHref(selectedSource)!}>APRI LA SCHEDA DI CENSIMENTO <AtlasIcon name="arrow-up-right" size={14}/></a></p>}
-               <small>ID della fonte: {selectedSource.sourceFeatureId}. Identità fra archivi non ancora accertata; nessuna indicazione di accessibilità o balneabilità.</small>
              </div>
              <button type="button" onClick={()=>setSelectedSourceKey(null)}>Chiudi dettagli</button>
            </div>}

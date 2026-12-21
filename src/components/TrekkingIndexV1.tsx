@@ -199,7 +199,6 @@ export function TrekkingIndexV1({
           {expandedProject===project.slug&&<section id={'cbv1-trek-stages-'+project.slug}
             className="cbv1-trek__stage-picker" aria-label={'Tappe e varianti di '+project.title}>
             <h3>TAPPE DOCUMENTATE.</h3>
-            <p>Identificativi e relazioni di fonte: le geometrie GPX sono disponibili solo dove dichiarate.</p>
             {(project.documentedStages??[]).length>0&&<ol className="cbv1-trek__stage-list">
               {project.documentedStages!.map(stage=>renderStage(project,stage))}
             </ol>}

@@ -291,7 +291,6 @@ export function ClimbingCuratedDossier({catalog,selected:baseSelected,links,topo
  const rangeFloor=rangeOptions.find(b=>b.key===rangeMin)?.sortScore??null;
  const rangeCeiling=rangeOptions.find(b=>b.key===rangeMax)?.sortScore??null;
   const photoTopos=useMemo(()=>approvedToposForRoutes(topos,routes.map(r=>r.id)),[topos,routes]);
-  const photoRouteCount=photoTopos.reduce((n,photo)=>n+photo.routes.length,0);
   const showPhotoTopos = photoTopos.length>0 && !coordinatePicking;
   const topoRouteIds=useMemo(()=>new Set(photoTopos.flatMap(photo=>photo.routes.map(route=>route.curatedRouteId))),[photoTopos]);
   const heroPhoto=photoTopos[0]?.commonsFile;
@@ -421,11 +420,6 @@ export function ClimbingCuratedDossier({catalog,selected:baseSelected,links,topo
   // Stesso template e stessi dati per stage mappa e foto-topo.
   const dossierStage=(
     <div className={'cb-climb-map-column cb-column'+(showPhotoTopos?'':' cb-climb-map-column--map')} id="cb-climb-map" ref={sidebarRef}>
-        {showPhotoTopos&&<div className="cb-climb-sidebar-header">
-          <span className="cb-climb-label">FALESIA / VIE SULLA ROCCIA</span>
-          <strong>{fmt(photoRouteCount)} linee tracciate sulle fotografie</strong>
-          <p>Esplora le fotografie della parete e seleziona un tracciato per vedere la via corrispondente. Ogni linea è abbinata alla sua immagine originale.</p>
-        </div>}
         {showPhotoTopos?
           <div id="cb-climb-topo-panel" role="tabpanel" aria-label="Vie tracciate sulla fotografia">
             <ClimbingPhotoTopos catalog={topos} routeIds={routes.map(r=>r.id)}
@@ -463,12 +457,11 @@ export function ClimbingCuratedDossier({catalog,selected:baseSelected,links,topo
       </div>
   );
   const dossierContent=(<>
-      <nav className="cb-climb-trail" aria-label="Percorso">
-        <a href="/falesie/">Falesie</a>
-        {site&&site.id!==selected.id&&<span> / <a href={links.byRecord.get(site.id)?.path}>{site.name}</a></span>}
-        {parent&&parent.id!==site?.id&&<span> / <a href={links.byRecord.get(parent.id)?.path}>{parent.name}</a></span>}
-        <span> / {selected.name}</span>
-      </nav>
+      {(site?.id!==selected.id&&site||parent&&parent.id!==site?.id)&&
+        <nav className="cb-climb-trail" aria-label="Luogo di appartenenza">
+          {site&&site.id!==selected.id&&<a href={links.byRecord.get(site.id)?.path}>{site.name}</a>}
+          {parent&&parent.id!==site?.id&&<a href={links.byRecord.get(parent.id)?.path}>{parent.name}</a>}
+        </nav>}
       <DossierTemplate eyebrow={dossierEyebrow} title={selected.name}
         summary={editorial} metrics={dossierMetrics}
         actions={dossierActions} sections={[]}/>

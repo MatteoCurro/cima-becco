@@ -405,10 +405,6 @@ export function PlaceDetail({ place, onBack }: { place: AlpinePlace; onBack: str
         <NearbyAtlasPlaces items={nearbyPlaces}/>
         <AtlasDossierBlocks record={place} placement="connections"/>
         <AtlasDossierBlocks record={place} placement="media"/>
-        <footer className="cb-location-credits">
-          Informazioni indicative e aggiornabili: verificare le condizioni reali sul territorio.
-        </footer>
-        <p className="cb-location-safety"><strong>IN MONTAGNA SERVE LA TESTA.</strong> Posizione, meteo, apertura e condizioni possono cambiare. Verifica con le fonti ufficiali prima di partire.</p>
     </>}
   </ThemedDetailLayout>;
 }

@@ -231,7 +231,7 @@ test('unico selettore: cambia categoria e mostra solo i filtri pertinenti',async
   await expect(sourceFilters).toBeVisible();
   await expect(sourceFilters.locator('select').last()).toBeVisible();
   await page.locator('.cb-explore-trigger').click();
-  await page.getByRole('dialog',{name:'Esplora Cima Becco'}).getByRole('link',{name:'Itinerari',exact:true}).click();
+  await page.getByRole('dialog',{name:'Esplora Cima Becco'}).getByRole('link',{name:'Itinerari escursionistici'}).click();
   await expect(page).toHaveURL(/itinerari\/$/);
   await expect(page.locator('.cbv1-index__title')).toHaveText('Itinerari');
   await page.goto('/#routes');
@@ -420,7 +420,7 @@ test('hero rifugio: emblema dentro la foto e attribuzione leggibile',async({page
       const a=await logo.boundingBox(),b=await credit.boundingBox();
       expect(a).not.toBeNull();expect(b).not.toBeNull();
       expect(a!.y+a!.height).toBeLessThan(b!.y);
-    }else await expect(hero.locator('.cb-place-visual')).toBeVisible();
+    }else await expect(gallery.locator('img').first()).toBeVisible();
   }
 });
 
@@ -488,7 +488,7 @@ test('dossier: Vai a non cambia il permalink e porta la sezione sotto la testata
   expect(page.url()).toBe(original);
   const map=await page.locator('#cb-place-map').boundingBox();
   expect(map?.y ?? 0).toBeGreaterThanOrEqual(-3);
-  expect(map?.y ?? 10000).toBeLessThan(120);
+  expect(map?.y ?? 10000).toBeLessThan(header+100);
 });
 
 test('Font Awesome: simboli inline SVG, nessun emoji di fallback nelle schede',async({page})=>{
@@ -555,9 +555,10 @@ test('scheda rifugio: profilo completo CAI, mappa non ridimensionata e sezioni n
     // after the layout has settled, rather than sampling a transient column.
     await expect.poll(async()=>page.evaluate(({width})=>{
       const map=document.querySelector('.cbv1-stage__media');
-      return Boolean(map&&document.documentElement.scrollWidth<=width+2&&
-        map.getBoundingClientRect().width>(width>730?width*.48:width-3));
-    },{width}),{timeout:10000,message:'Larghezza mappa rifugio a '+width+'px'}).toBe(true);
+      const mapWidth=map?.getBoundingClientRect().width??0;
+      const scrollWidth=document.documentElement.scrollWidth;
+      return {valid:scrollWidth<=width+2&&mapWidth>(width>730?width*.48:width-3),mapWidth,scrollWidth};
+    },{width}),{timeout:10000,message:'Larghezza mappa rifugio a '+width+'px'}).toMatchObject({valid:true});
   }
 });
 
