@@ -53,7 +53,8 @@ checkImports(path('src/'));
 
 // All activity indexes are application routes using the one canonical shell.
 const activityIndex=read('src/components/ActivityIndexPage.tsx');
-for(const primitive of ['AtlasShell','IndexTemplate','IndexResultRow','V1Categories','V1FloatingNavigation'])if(!activityIndex.includes('<'+primitive))throw Error('Missing canonical activity index primitive: '+primitive);
+for(const primitive of ['AtlasShell','IndexTemplate','IndexResultRow','V1FloatingNavigation'])if(!activityIndex.includes('<'+primitive))throw Error('Missing canonical activity index primitive: '+primitive);
+if(activityIndex.includes('<V1Categories')||read('src/cimabecco-v1/DossierPageShell.tsx').includes('<V1Categories'))throw Error('Duplicate category navigation returned to an internal template');
 if(existsSync(path('public/assets/cb-directory-v1.js'))||read('scripts/public_activity_directory.mjs').includes('staticOnly:true')||read('scripts/build_seo.mjs').includes('.cima-directory-nav'))throw Error('A separate activity directory presentation has returned');
 
 const activityDossier=read('src/components/ActivityDossierPage.tsx');
