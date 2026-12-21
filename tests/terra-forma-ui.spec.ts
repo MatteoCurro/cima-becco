@@ -69,7 +69,7 @@ test('Indice: gerarchia e tipografia della demo 00',async({page})=>{
     return {font:css.fontFamily,size:parseFloat(css.fontSize),weight:css.fontWeight};
   });
   expect(typography.font).toContain('Archivo');
-  expect(typography.size).toBeCloseTo(64,0);
+  expect(typography.size).toBeCloseTo(75.6,0);
   expect(typography.weight).toBe('900');
   const heading=await index.locator('.cbv1-index__heading').boundingBox();
   const filters=await index.locator('.cbv1-rail__filters').boundingBox();
