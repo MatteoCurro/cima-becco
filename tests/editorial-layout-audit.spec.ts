@@ -27,11 +27,12 @@ for (const { name, path } of pages) {
         const heading = box('.cbv1-rail h1');
         const filters = box('.cbv1-rail__filters');
         const scroller = box('.cbv1-rail__scroll');
+        const footer = box(':scope > .site-footer');
         const header = document.querySelector('.cbv1-floating-nav-root .site-header')?.getBoundingClientRect();
         return { rail: rail && { x: rail.x, y: rail.y, width: rail.width, right: rail.right, bottom: rail.bottom },
           stage: stage && { x: stage.x, y: stage.y, width: stage.width, bottom: stage.bottom },
           heading: heading && { x: heading.x, y: heading.y, right: heading.right },
-          filtersBottom: filters?.bottom, scrollerTop: scroller?.top,
+          filtersBottom: filters?.bottom, scrollerTop: scroller?.top, footerTop: footer?.top,
           headerBottom: header?.bottom, documentWidth: document.documentElement.scrollWidth };
       });
       expect(bounds.rail).not.toBeNull();
@@ -50,6 +51,7 @@ for (const { name, path } of pages) {
       } else {
         expect(bounds.rail!.y).toBeGreaterThanOrEqual((bounds.headerBottom ?? 64) - 3);
         expect(bounds.stage!.y).toBeGreaterThanOrEqual(bounds.rail!.bottom - 3);
+        expect(bounds.footerTop).toBeGreaterThanOrEqual(bounds.stage!.bottom - 3);
         expect(bounds.heading!.y).toBeLessThan(900);
       }
       if (browserName === 'chromium') {

@@ -54,7 +54,6 @@ export function AtlasShell({
         <div className="cbv1-rail__scroll">
           {railHeading && <div className="cbv1-rail__heading">{railHeading}</div>}
           <div className="cbv1-rail__body">{children}</div>
-          <SiteFooter compact/>
         </div>
         {railFooter && <div className="cbv1-rail__footer">{railFooter}</div>}
       </section>
@@ -67,6 +66,7 @@ export function AtlasShell({
         <div className="cbv1-stage__navigation">{floatingNavigation}</div>
         {stageControls && <div className="cbv1-stage__controls">{stageControls}</div>}
       </section>
+      <SiteFooter compact/>
       <nav className="cbv1-mobile-views" aria-label="Vista della pagina">
         <button type="button" onClick={()=>railRef.current?.scrollIntoView({block:'start'})}>{layout==='index'?'Lista':'Scheda'}</button>
         <button type="button" onClick={()=>stageRef.current?.scrollIntoView({block:'start'})}>{/mappa|topografic|cartografic|territorio|posizione|traccia/i.test(stageLabel)?'Mappa':/foto|topo|ritratto|copertina/i.test(stageLabel)?'Foto':'Vista'}</button>

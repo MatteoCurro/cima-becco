@@ -234,6 +234,7 @@ export function RefugeProfile({place:basePlace,routes,loadingRoutes,nearbyPlaces
     <DetailJumpNav items={items}/>
     <RefugeBlock id="cb-refuge-stay" kicker="PRIMA DI SALIRE"
       title={isRuralSupportPoint?'Malga: accesso, ristoro e uso d’emergenza':isRuralUnverified?'Tipologia e servizi in verifica':isShelter?'Accesso, capienza e regole d’uso':'Ospitalità e informazioni pratiche'} icon={isShelter?'tent':'bed'}>
+      {isRuralSupportPoint&&<p className="cb-refuge-disclaimer">Ristoro stagionale; pernottamento non documentato.</p>}
       {isShelter&&hasRules&&<div className="cb-refuge-subsection"><h3>Regole e accesso</h3>
         <FactLines place={place} keys={SHELTER_RULES}/></div>}
       {!isShelter&&hasOpen&&<div className="cb-refuge-subsection"><h3><FaIcon name="clock" size={14}/> Apertura dichiarata</h3>
