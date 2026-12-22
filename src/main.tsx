@@ -18,6 +18,10 @@ document.documentElement.dataset.cbDesign = 'cimabecco-v1';
 const container = document.getElementById('root');
 if (!container) throw new Error('#root missing from index.html');
 
+// The prerender stylesheet belongs to the static HTML only; it targets generic
+// header, main and footer elements and must not style the mounted app.
+document.querySelector('link[href*="/seo-prerender-"]')?.remove();
+
 initAnalytics();
 initStatisticsConsent();
 

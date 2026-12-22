@@ -17,6 +17,19 @@ for (const { name, path } of pages) {
       await page.goto(path, { waitUntil: 'domcontentloaded' });
       const shell = page.locator('.cbv1-shell').first();
       await expect(shell.locator('h1').first()).toBeVisible({ timeout: 40_000 });
+      await expect(page.locator('link[href*="/seo-prerender-"]')).toHaveCount(0);
+      if (name.endsWith('index')) {
+        const heading = shell.locator('.cbv1-index__heading');
+        const title = heading.locator('h1');
+        const layout = await heading.evaluate(el => ({
+          display: getComputedStyle(el).display,
+          width: el.getBoundingClientRect().width,
+          titleWidth: el.querySelector('h1')!.getBoundingClientRect().width,
+        }));
+        expect(layout.display).not.toBe('flex');
+        expect(layout.titleWidth).toBeGreaterThan(layout.width * .7);
+        await expect(title).toBeVisible();
+      }
       await expect(shell.locator('.cbv1-rail__categories')).toHaveCount(0);
       await expect(page.locator('.cbv1-floating-nav-root .cb-explore-trigger')).toBeVisible();
 
