@@ -129,7 +129,6 @@ export function SiteFooter({ openSourcePill = false, compact = false }: { openSo
         <a href="/#privacy">Privacy</a>
         <a href="/#terms">Contributi</a>
         <a href="/#contact">Contatti</a>
-        <StatisticsPreferencesButton className="site-footer-link" />
       </nav>
     </div>
   </footer>;
