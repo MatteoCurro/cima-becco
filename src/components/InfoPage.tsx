@@ -1,8 +1,8 @@
 import caiTrailRelease from '../../data/osm2cai/public-release-v1.json';
 import { StatisticsPreferencesButton } from './StatisticsConsent';
 import { useEffect, useMemo, useState } from 'react';
-import { SiteFooter, SiteHeader } from './SiteChrome';
-import { SiteSearch } from './SearchBar';
+import { AtlasShell } from '../cimabecco-v1/AtlasShell';
+import { V1Brand, V1FloatingNavigation } from '../cimabecco-v1/V1Navigation';
 import { usePageTitle } from '../lib/pageTitle';
 import { ContactForm } from './ContactForm';
 import { CONTACT_EMAIL } from '../lib/contribute';
@@ -53,7 +53,7 @@ function PhotoCredits() {
       <label htmlFor="cb-credits-search">Cerca per luogo, autore o licenza</label>
       <input id="cb-credits-search" type="search" value={query}
         onChange={event=>{setQuery(event.target.value);setVisible(36);}}
-        placeholder="Nome, autore, CC BY…" style={{display:'block',maxWidth:'560px',width:'100%',margin:'10px 0 18px',padding:'12px'}}/>
+        placeholder="Nome, autore, CC BY…" className="cbv1-info__search"/>
       <ul>{matches.slice(0,visible).map((p,i)=><li key={p.kind+p.slug+p.sourceUrl+i}>
         <a href={p.entityUrl}>{p.name}</a> · {p.author} · {p.licenceUrl?<a href={p.licenceUrl} target="_blank" rel="noopener noreferrer">{p.licence}</a>:p.licence}{p.caption&&" · "+p.caption}{p.changes&&" · "+p.changes}
         {' '}<a href={p.sourceUrl} target="_blank" rel="noopener noreferrer">Originale</a>
@@ -63,7 +63,7 @@ function PhotoCredits() {
         <p>Gli estratti di Wikipedia sono contenuti riutilizzati con licenza CC BY-SA, non testi originali di Cima Becco. Gli autori e le licenze restano identificati per singola scheda.</p>
         <ul>{texts.slice(0,visible).map((t,i)=><li key={t.sourceId+t.slug+i}>
           <a href={t.entityUrl}>{t.name}</a> · {t.author} · {t.licence}
-          {' '}<a href={t.sourceUrl} target="_blank" rel="noopener noreferrer">Voce originale</a>
+          {!t.sourceUrl.includes('wikipedia.org')&&<> {' '}<a href={t.sourceUrl} target="_blank" rel="noopener noreferrer">Voce originale</a></>}
         </li>)}</ul>
       </>}
       {matches.length>visible&&<button type="button" onClick={()=>setVisible(n=>n+48)}>
@@ -76,7 +76,7 @@ function PhotoCredits() {
 function DataSources() {
   return <>
     <h1>Fonti e crediti</h1>
-    <p className="info-lead">Dietro ogni sentiero ci sono cartografi, volontari, escursionisti e tanti dati aperti. Qui trovi le fonti usate da Cima Becco, senza trasformare la mappa in una pagina di note a piè di pagina.</p>
+    <p className="cbv1-info__lead">Dietro ogni sentiero ci sono cartografi, volontari, escursionisti e tanti dati aperti. Qui trovi le fonti usate da Cima Becco, senza trasformare la mappa in una pagina di note a piè di pagina.</p>
     <h2>Sentieri e geografia</h2>
     <p>Le tracce escursionistiche importate automaticamente provengono da <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> e dai suoi contributori, con licenza <a href="https://opendatacommons.org/licenses/odbl/" target="_blank" rel="noopener noreferrer">ODbL 1.0</a>. Le schede mantengono il collegamento alla relazione di provenienza. Geometrie, classificazioni e quote possono essere incomplete o obsolete.</p>
     {caiTrailRelease.enabled?<p>Il catalogo Sentieri confronta le relazioni escursionistiche con il repertorio <a href="https://infomont.cai.it/" target="_blank" rel="noopener noreferrer">© Club Alpino Italiano / INFOMONT</a> e <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a>, con licenza <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener noreferrer">ODbL 1.0</a>. <a href="/data/cai-trail-scope-v1.json">Elenco delle identità CAI usate nel confronto</a>. Un riscontro non certifica l’accesso, l’apertura o la percorribilità attuale. I tratti legacy non riscontrati non compaiono nell’indice.</p>:null}
@@ -97,7 +97,7 @@ function DataSources() {
     <p>Le informazioni di <a href="https://rifugi.cai.it/" target="_blank" rel="noopener noreferrer">Unico Rifugi CAI</a> includono rifugi custoditi e incustoditi, bivacchi, capanne sociali e punti d'appoggio. Sono normalizzate per ID della struttura, con la tipologia originale e i singoli campi archiviati insieme alla loro provenienza. La classificazione amministrativa non conferma l'apertura corrente; acqua segnalata non certifica potabilità. I media CAI conservano autore e URL di provenienza.</p>
     <p>Per il territorio trentino utilizziamo inoltre il riferimento all'<a href="https://www.sat.tn.it/elenco-bivacchi/" target="_blank" rel="noopener noreferrer">elenco dei bivacchi SAT</a> e all'<a href="https://www.provincia.tn.it/News/Approfondimenti/Bivacchi" target="_blank" rel="noopener noreferrer">elenco provinciale</a> come fonti ufficiali da riconciliare con coordinate e identità delle strutture, senza deduzioni automatiche dalla sola somiglianza del nome.</p>
     <PhotoCredits />
-    <section id="sicurezza" style={{scrollMarginTop:'96px'}} aria-labelledby="sicurezza-titolo">
+    <section id="sicurezza" className="cbv1-info__anchor" aria-labelledby="sicurezza-titolo">
       <h2 id="sicurezza-titolo">Sicurezza in montagna</h2>
       <p>Tracce, mappe, quote, tempi e gradi sono informazioni di orientamento: non certificano la percorribilità attuale. Prima di partire verifica condizioni, accessi, chiusure, meteo, bollettini ufficiali e attrezzatura adatta al percorso.</p>
       <p>I riferimenti cartografici delle ferrate non sono necessariamente gli attacchi, e i singoli tratti non garantiscono continuità. I punti acqua cartografati non certificano disponibilità o potabilità. Le vie tecniche richiedono preparazione e protezioni adeguate.</p>
@@ -107,7 +107,7 @@ function DataSources() {
 function Community() {
   return <>
     <h1>Cima Becco</h1>
-    <p className="info-lead">Ogni cima, un nuovo percorso. Un atlante escursionistico italiano per trovare una gita, capire dove porta un sentiero e portarsi a casa una traccia GPX.</p>
+    <p className="cbv1-info__lead">Ogni cima, un nuovo percorso. Un atlante escursionistico italiano per trovare una gita, capire dove porta un sentiero e portarsi a casa una traccia GPX.</p>
     <h2>Cosa c'è già</h2>
     <p>Una mappa delle cime e dei sentieri, un atlante dedicato a rifugi e borghi con mappe, punti acqua e meteo, un pianificatore di itinerari e un primo cruscotto di statistiche del browser. Le raccolte geografiche vengono aggiornate automaticamente a lotti.</p>
     <h2>Cosa stiamo migliorando</h2>
@@ -118,7 +118,7 @@ function Community() {
 function Privacy() {
   return <>
     <h1>Privacy</h1>
-    <p className="info-lead">Il catalogo di Cima Becco è consultabile anche senza account.</p>
+    <p className="cbv1-info__lead">Il catalogo di Cima Becco è consultabile anche senza account.</p>
     <p>Il sito statico è distribuito attraverso GitHub Pages. Il browser contatta anche fornitori esterni per mappe, quote, immagini, previsioni Open-Meteo e caratteri, che ricevono i dati tecnici necessari alla connessione. I preferiti possono essere salvati nel browser.</p>
     <p>La pagina Statistiche del laboratorio mostra eventi di uso conservati soltanto nel browser tramite localStorage. Non è un conteggio dei visitatori complessivi e non comunica al sito uno storico dei tuoi spostamenti.</p>
     <h2>Cookie e statistiche facoltative</h2>
@@ -136,7 +136,7 @@ function Privacy() {
 function Terms() {
   return <>
     <h1>Contributi</h1>
-    <p className="info-lead">GPX, fotografie e segnalazioni possono provenire da fonti diverse: ciò che è pubblicamente accessibile non è automaticamente riutilizzabile senza condizioni.</p>
+    <p className="cbv1-info__lead">GPX, fotografie e segnalazioni possono provenire da fonti diverse: ciò che è pubblicamente accessibile non è automaticamente riutilizzabile senza condizioni.</p>
     <p>Le tracce OSM sono soggette alla licenza ODbL. I contenuti condivisi dalle persone mantengono le condizioni e le attribuzioni dichiarate dai rispettivi autori. Per le fotografie rispettiamo la licenza specifica del file.</p>
     <p>Una traccia può contenere errori: la valutazione delle condizioni e dell'attrezzatura necessaria spetta a chi percorre l'itinerario.</p>
   </>;
@@ -144,11 +144,19 @@ function Terms() {
 function Contact() {
   return <>
     <h1>Contatti e correzioni</h1>
-    <p className="info-lead">Hai trovato una cima sbagliata, un'immagine fuori luogo o un sentiero da rivedere? Puoi segnalarlo.</p>
+    <p className="cbv1-info__lead">Hai trovato una cima sbagliata, un'immagine fuori luogo o un sentiero da rivedere? Puoi segnalarlo.</p>
     {CONTACT_EMAIL && <p>Scrivici a <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>}
     <ContactForm />
   </>;
 }
+
+const INFO_STAGE: Record<InfoPageId,{kicker:string;title:string;copy:string}> = {
+  community:{kicker:'CIMA BECCO',title:'Un atlante da usare.',copy:'Dati leggibili, mappe al centro e contributi revisionati.'},
+  data:{kicker:'METODO',title:'Fonti, in un solo punto.',copy:'Le attribuzioni restano qui. Le schede restano pulite.'},
+  privacy:{kicker:'PRIVACY',title:'Pubblico solo per scelta.',copy:'L’Atlante è aperto; profilo e contenuti personali no.'},
+  terms:{kicker:'CONTRIBUTI',title:'Ogni modifica ha una storia.',copy:'Proposte versionate, fonti conservate e pubblicazione revisionata.'},
+  contact:{kicker:'CONTATTI',title:'Segnala. Correggi. Costruisci.',copy:'Un canale unico per errori, immagini e nuove schede.'},
+};
 
 export function InfoPage({ page }: { page: InfoPageId }) {
   useEffect(() => {
@@ -157,16 +165,21 @@ export function InfoPage({ page }: { page: InfoPageId }) {
     } else window.scrollTo({ top: 0 });
   }, [page]);
   usePageTitle(TABS.find((tab) => tab.id === page)?.label ?? 'Informazioni');
-  return <div className="info-page">
-    <SiteHeader sticky center={<SiteSearch />} />
-    <main className="info-page-body">
-      <nav className="info-tabs" aria-label="Informazioni Cima Becco">
-        {TABS.map((tab) => <a key={tab.id} href={tab.id==='data'?'/fonti-e-crediti/':`/#${tab.id}`} aria-current={tab.id === page ? 'page' : undefined}>{tab.label}</a>)}
-      </nav>
-      <article className="info-article">
-        {page === 'data' ? <DataSources /> : page === 'community' ? <Community /> : page === 'privacy' ? <Privacy /> : page === 'terms' ? <Terms /> : <Contact />}
-      </article>
-    </main>
-    <SiteFooter />
-  </div>;
+  const stage=INFO_STAGE[page];
+  return <AtlasShell layout="balanced" expandStage={false}
+    className="cbv1-info-shell" brand={<V1Brand/>}
+    floatingNavigation={<V1FloatingNavigation/>}
+    railLabel="Informazioni Cima Becco" stageLabel={stage.title}
+    railHeading={<nav className="cbv1-info__tabs" aria-label="Informazioni Cima Becco">
+      {TABS.map(tab=><a key={tab.id}
+        href={tab.id==='data'?'/fonti-e-crediti/':`/#${tab.id}`}
+        aria-current={tab.id===page?'page':undefined}>{tab.label}</a>)}
+    </nav>}
+    stage={<div className="cbv1-info__stage">
+      <span>{stage.kicker}</span><strong>{stage.title}</strong><p>{stage.copy}</p>
+    </div>}>
+    <article className="cbv1-info">
+      {page === 'data' ? <DataSources /> : page === 'community' ? <Community /> : page === 'privacy' ? <Privacy /> : page === 'terms' ? <Terms /> : <Contact />}
+    </article>
+  </AtlasShell>;
 }

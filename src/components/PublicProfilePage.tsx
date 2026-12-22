@@ -1,4 +1,3 @@
-import { AtlasIcon } from './AtlasIcon';
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { SUPABASE_CONFIGURED, supabase, fetchCommunityRoutes } from '../lib/api';
 import { loadRouteManifest } from '../lib/routeTiles';
@@ -7,12 +6,12 @@ import { ProfileCoverImage,PROFILE_COVER_ENABLED } from './ProfileCover';
 import {canonicalFavoritesEnabled,readPublicCanonicalFavorites,canonicalEntityHref,canonicalKindLabel} from '../lib/canonicalFavorites';
 import { routeLink } from '../lib/routes';
 import { useHash } from '../lib/accountRoute';
-import { SiteFooter, SiteHeader } from './SiteChrome';
 import { usePageTitle } from '../lib/pageTitle';
 import type { Route } from '../types';
-import '../alpineAtlas.css';
 import {ClimbingContributionHistory} from './ClimbingContributionHistory';
 import {ProfileTemplate, type PublicProfileActivity} from '../cimabecco-v1/ProfileTemplate';
+import {DossierPageShell} from '../cimabecco-v1/DossierPageShell';
+import {DossierTemplate} from '../cimabecco-v1/DossierTemplate';
 const AtlasRoutePreview = lazy(() => import('./AtlasRoutePreview'));
 
 /** Public nickname and bio projection; privacy opt-out remains authoritative.
@@ -44,8 +43,43 @@ function handleFromHash(hash: string): string | null {
 }
 
 export function PublicProfilePage() {
-  const username = handleFromHash(useHash());
-  return <PublicProfileView key={username ?? ''} username={username} />;
+  const hash=useHash();
+  if(hash==='#profilo'||hash==='#profilo/')return <PublicProfilesLanding/>;
+  const username=handleFromHash(hash);
+  return <PublicProfileView key={username ?? ''} username={username}/>;
+}
+
+function PublicProfileStage({kicker,title,copy}:{kicker:string;title:string;copy:string}){
+  return <div className="cbv1-profile__stage"><span className="cbv1-profile__stage-kicker">{kicker}</span>
+    <strong>{title}</strong><p>{copy}</p></div>;
+}
+function PublicProfilesLanding(){
+  usePageTitle('Il mio Becco');
+  return <div className="cbv1-profile-state"><DossierPageShell category="routes"
+    backHref="/#map" backLabel="Torna all’Atlante" railLabel="Il mio Becco"
+    stageLabel="Presentazione di Il mio Becco"
+    stage={<PublicProfileStage kicker="COMMUNITY / CIMA BECCO" title="La montagna, come la vivi tu."
+      copy="Salva ciò che vuoi ritrovare. Pubblica soltanto ciò che scegli."/>}>
+    <DossierTemplate eyebrow="IL MIO BECCO" title="Il tuo spazio. Senza rumore."
+      summary="Attività, preferiti e contributi in un’unica interfaccia. Il diario rimane privato; il profilo pubblico è una scelta separata."
+      actions={<div className="cbv1-profile-landing__actions"><a href="/#account">Apri Il mio Becco</a><a href="/#settings/profile">Gestisci profilo pubblico</a></div>}
+      sections={[
+        {id:'profilo-pubblico',eyebrow:'PROFILO PUBBLICO',title:'MOSTRA SOLO QUELLO CHE SCEGLI.',content:<p>Nickname, biografia, contributi approvati e preferiti condivisi. Nessuna attività o traccia privata viene pubblicata automaticamente.</p>},
+        {id:'diario-privato',eyebrow:'DIARIO',title:'IL RESTO RIMANE TUO.',content:<p>Registrazioni, statistiche e GPX personali restano nell’area privata del tuo account.</p>},
+      ]}/>
+  </DossierPageShell></div>;
+}
+function PublicProfileState({loading=false}:{loading?:boolean}){
+  const title=loading?'Caricamento del profilo…':'QUI NON C’È NESSUNO. ANCORA.';
+  const copy=loading?'Stiamo leggendo la proiezione pubblica autorizzata.':'Il profilo non esiste oppure il proprietario ha scelto di mantenerlo privato.';
+  return <div className="cbv1-profile-state"><DossierPageShell category="routes"
+    backHref="/#profilo" backLabel="Il mio Becco" railLabel={title}
+    stageLabel="Stato del profilo pubblico"
+    stage={<PublicProfileStage kicker="PROFILO PUBBLICO" title={loading?'Un momento.':'Nessun dato esposto.'} copy={copy}/>}>
+    <DossierTemplate eyebrow="COMMUNITY / PROFILO PUBBLICO" title={title} summary={copy}
+      actions={!loading?<div className="cbv1-profile-landing__actions"><a href="/#profilo">Scopri Il mio Becco</a><a href="/#routes">Esplora i percorsi</a></div>:undefined}
+      sections={[]}/>
+  </DossierPageShell></div>;
 }
 
 function PublicProfileView({username}: {username: string | null}) {
@@ -129,11 +163,7 @@ function PublicProfileView({username}: {username: string | null}) {
     return () => { active = false; };
   }, [username]);
 
-  // Solo la proiezione pubblica gia' autorizzata dalla query sopra entra nel
-  // nuovo tema: non richiedere nuove tabelle o GPS dei visitatori.
-  const v1Design=typeof document!=='undefined'&&
-    document.documentElement.classList.contains('cb-cimabecco-v1');
-  if(v1Design&&profile){
+  if(profile){
     return <div className="cbv1-public-profile-page">
       <ProfileTemplate title={profile.username}
         cover={PROFILE_COVER_ENABLED&&profile.coverPath?<ProfileCoverImage ownerId={profile.userId} path={profile.coverPath}/>:undefined}
@@ -145,44 +175,6 @@ function PublicProfileView({username}: {username: string | null}) {
         </Suspense> : null}/>
     </div>;
   }
-  return (
-    <div className="cb-atlas-page">
-      <SiteHeader center={null} compact sticky />
-      <main className="cb-atlas-shell cb-public-profile-page">
-        <div className="cb-atlas-overline">CIMA BECCO / PROFILI PUBBLICI</div>
-        {loading ? <p>Carico il profilo pubblico…</p> : profile ? (
-          <>
-            <h1>{profile.username}</h1>
-            <p className="cb-atlas-lead">{profile.bio || 'Il profilo è pubblico; il diario e le attività restano privati salvo scelta dell’utente.'}</p>
-            {profile.userId&&<ClimbingContributionHistory userId={profile.userId!} publicOnly/>}
-            {profile.saved.length > 0 && (
-              <section className="cb-atlas-nearby">
-                <h2>PERCORSI SALVATI E CONDIVISI <span>{profile.saved.length}</span></h2>
-                <div className="cb-atlas-routes">
-                  {profile.saved.map(item=>item.href
-                    ? <a key={item.id} href={item.href}>
-                        <strong>{item.name}</strong>
-                        <span>{item.detail} <AtlasIcon name="arrow-up-right" size={14}/></span>
-                      </a>
-                    : <div key={item.id}><strong>{item.name}</strong> <span>{item.detail}</span></div>)}
-                </div>
-              </section>
-            )}
-          </>
-        ) : (
-          <div className="cb-atlas-empty">
-            <h1>QUI NON C’È NESSUNO. ANCORA.</h1>
-            <p>{SUPABASE_CONFIGURED
-              ? 'Il profilo non esiste o è stato impostato come privato dal proprietario.'
-              : 'I profili sono in preparazione. Nessun dato personale è pubblicato senza consenso.'}</p>
-            <a href="#routes">Esplora i sentieri <AtlasIcon name="arrow-up-right" size={14}/></a>
-          </div>
-        )}
-        {missing && SUPABASE_CONFIGURED && (
-          <p className="cb-atlas-sourcing">I contenuti privati non sono accessibili pubblicamente.</p>
-        )}
-      </main>
-      <SiteFooter />
-    </div>
-  );
+  return <PublicProfileState loading={loading}/>;
+
 }

@@ -1,0 +1,55 @@
+/* Falesie: solo adattamento di dominio sopra la shell e i primitivi condivisi. */
+.cb-climb-dossier-g1{min-height:100dvh;background:var(--cbv1-surface);color:var(--cbv1-text)}
+.cb-climb-trail{display:flex;flex-wrap:wrap;gap:.45rem;margin:0 0 var(--cb-space-5);font-size:.78rem}
+.cb-climb-trail a{color:var(--cbv1-green-soft);text-underline-offset:3px}
+.cb-climb-trail a+a::before{content:'·';margin-right:.45rem}
+.cb-climb-dossier-cover{position:relative;width:calc(100% + 2 * var(--cb-detail-gutter,0px));height:clamp(230px,24vw,365px);margin:0 calc(-1 * var(--cb-detail-gutter,0px)) var(--cb-space-5);overflow:hidden;background:var(--soft)}
+.cb-climb-dossier-cover>:is(img,.cb-crag-vector-cover){position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cb-climb-dossier-cover>small{position:absolute;inset:auto 12px 12px;z-index:2;width:max-content;max-width:calc(100% - 24px);padding:5px 8px;background:var(--cbv1-green);color:#fff;font-size:.7rem}
+.cb-climb-label,.cb-climb-sector-heading>span{font-size:.68rem;font-weight:850;letter-spacing:.1em;text-transform:uppercase;color:var(--cbv1-green-soft)}
+.cb-climb-detail-section{min-width:0;padding:var(--cb-space-6) 0;border-top:1px solid var(--cbv1-line);scroll-margin-top:90px}
+.cb-climb-detail-section .cb-detail-section-heading h2{font:850 clamp(1.45rem,2.5vw,2rem)/1.08 var(--cbv1-font-display);letter-spacing:-.035em}
+.cb-climb-route-search{display:grid;gap:6px;margin:14px 0;font-size:.76rem;font-weight:750;color:var(--cbv1-green-soft)}
+.cb-climb-route-search :is(input,select){width:100%;min-height:44px;padding:9px 10px;border:0;border-bottom:1px solid var(--cbv1-green);border-radius:0;background:var(--cbv1-surface);font:inherit;color:var(--cbv1-text)}
+.cb-climb-grade{display:inline-flex;align-items:center;flex:none;min-height:28px;padding:3px 8px;border:1px solid currentColor;border-radius:0;font-size:.73rem;font-weight:850;line-height:1;white-space:nowrap}
+.cb-climb-grade-easy{color:#2e6947}.cb-climb-grade-medium{color:#80570d}.cb-climb-grade-hard{color:#913929}.cb-climb-grade-unknown{color:var(--cbv1-green-soft)}
+.cb-climb-grade-chart{margin:16px 0;padding:18px 0 10px;border-block:1px solid var(--cbv1-line)}
+.cb-climb-grade-bars{display:flex;align-items:stretch;gap:6px;min-height:165px;padding-bottom:12px;overflow-x:auto}
+.cb-climb-grade-bar{display:flex;flex:1 0 32px;min-width:32px;max-width:72px;flex-direction:column;align-items:center;gap:4px}
+.cb-climb-grade-bar>span,.cb-climb-grade-bar small{font-size:.66rem;font-weight:800;text-align:center}.cb-climb-grade-bar>div{display:flex;align-items:flex-end;width:100%;max-width:48px;height:100px}
+.cb-climb-grade-bar b{display:block;width:100%;min-height:4px;background:var(--cbv1-green)}
+.cb-climb-grade-chart>small,.cb-climb-detail-footnote,.cb-climb-result-count{display:block;color:var(--cbv1-green-soft);font-size:.73rem;line-height:1.55}
+.cb-climb-grade-reading{margin:12px 0;padding:14px 0;border-block:1px solid var(--cbv1-line);color:var(--cbv1-green-soft);font-size:.88rem;line-height:1.65}
+.cb-climb-grade-filter{display:flex;align-items:center;gap:6px;max-width:100%;padding:6px 0 12px;overflow-x:auto}
+.cb-climb-grade-filter>button{display:flex;align-items:center;gap:6px;min-height:44px;padding:6px 9px;border:1px solid var(--cbv1-line);border-radius:0;background:var(--cbv1-surface);color:var(--cbv1-green);font-weight:750;white-space:nowrap;cursor:pointer}
+.cb-climb-grade-filter>button[aria-pressed=true]{border-color:var(--cbv1-green);box-shadow:inset 0 -3px var(--cbv1-pink)}
+.cb-climb-grade-filter>button small{font-size:.66rem;color:var(--cbv1-green-soft)}
+.cb-climb-sector-group{margin:0;border-top:1px solid var(--cbv1-line);background:var(--cbv1-surface)}
+.cb-climb-sector-group:last-of-type{border-bottom:1px solid var(--cbv1-line)}
+.cb-climb-sector-group>h3,.cb-climb-sector-heading{margin:0;padding:16px 0}.cb-climb-sector-heading{border-left:0!important}
+.cb-climb-sector-heading h3{margin:4px 0;font:850 clamp(1.25rem,2vw,1.55rem)/1.12 var(--cbv1-font-display);letter-spacing:-.025em}
+.cb-climb-sector-heading h3 a,.cb-climb-route-row>a{color:inherit;text-decoration:none}.cb-climb-sector-heading small{color:var(--cbv1-green-soft);font-size:.72rem}
+.cb-climb-sector-group ul{list-style:none;margin:0;padding:0}
+.cb-climb-route-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;min-width:0;padding:12px 0;border-top:1px solid var(--cbv1-line)}
+.cb-climb-route-row>a{grid-column:1/-1;min-width:0;overflow-wrap:anywhere;font:750 .9rem/1.35 var(--cbv1-font-body)}
+.cb-climb-route-row:hover,.cb-climb-route-row:focus-within{box-shadow:inset 3px 0 var(--cbv1-pink);padding-left:10px}
+.cb-climb-route-row-meta{min-width:0;gap:8px}.cb-climb-route-row-meta>span:not(.cb-climb-grade){display:inline-flex;align-items:center;gap:4px;color:var(--cbv1-green-soft);font-size:.7rem;white-space:nowrap}
+.cb-climb-route-row>.cb-climb-tick{justify-self:end}
+.cb-climb-tick{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;padding:6px 9px;border:1px solid var(--cbv1-line);border-radius:0;background:transparent;color:var(--cbv1-green);font:800 .7rem var(--cbv1-font-body);cursor:pointer}
+.cb-climb-tick.is-done{border-color:var(--cbv1-green);background:var(--cbv1-green);color:#fff}
+.cb-climb-map-column{box-sizing:border-box;width:100%;gap:var(--cb-space-3);padding:0 0 var(--cb-space-5)}
+.cb-climb-map-column>*{min-width:0;max-width:100%}.cb-climb-map-column--map{height:100%;min-height:0;padding:0;gap:0}
+.cb-climb-map-frame{border:0;overflow:hidden;background:var(--cbv1-surface);scroll-margin-top:80px}.cb-climb-map-column--map>.cb-climb-map-frame{display:flex;flex:1;min-height:0;flex-direction:column}
+.cb-climb-map-column--map .cb-atlas-map-wrap{flex:1;min-height:0}.cb-climb-dossier-g1 .cb-atlas-map-wrap{border-radius:0}
+.cb-climb-empty{padding:18px 0;border-block:1px solid var(--cbv1-line);color:var(--cbv1-green-soft)}
+.cb-climb-showmore{min-height:44px;padding:9px 0;border:0;border-bottom:2px solid currentColor;border-radius:0;background:transparent;color:var(--cbv1-green);font-weight:800;cursor:pointer}
+.cb-climb-route-actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:12px 0 18px}.cb-climb-route-actions small{color:var(--cbv1-green-soft);font-size:.72rem}
+.cb-climb-sector-topo-link{display:inline-flex;align-items:center;gap:7px;margin-top:8px;color:var(--cbv1-green);font-size:.75rem;font-weight:750;text-underline-offset:3px}
+.cb-climb-nearby-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:0;margin:12px 0 16px;border-top:1px solid var(--cbv1-line)}
+.cb-climb-nearby-card{display:flex;align-items:stretch;gap:11px;min-width:0;padding:10px 0;border-bottom:1px solid var(--cbv1-line);color:inherit;text-decoration:none}
+.cb-climb-nearby-thumbnail{display:grid;place-items:center;flex:0 0 78px;height:76px;overflow:hidden;background:var(--soft);color:var(--cbv1-green-soft)}
+.cb-climb-nearby-thumbnail img{width:100%;height:100%;object-fit:cover}.cb-climb-nearby-text{display:flex;min-width:0;flex-direction:column;justify-content:center;gap:4px}
+.cb-climb-nearby-text strong{font:850 1rem/1.18 var(--cbv1-font-display)}.cb-climb-nearby-text small,.cb-climb-nearby-text>span,.cb-climb-nearby-copy>p{color:var(--cbv1-green-soft);font-size:.72rem;line-height:1.5}
+.cb-climb-nearby-trails{margin:18px 0 8px;padding-top:16px;border-top:1px solid var(--cbv1-line)}.cb-climb-nearby-trails h3{margin:0 0 8px;font:850 1.25rem var(--cbv1-font-display)}
+.cb-climb-community-approved{padding:16px 0;border-block:1px solid var(--cbv1-line)}
+@media(min-width:981px){.cb-climb-route-row{grid-template-columns:minmax(0,1fr) auto auto}.cb-climb-route-row>a{grid-column:auto}}
