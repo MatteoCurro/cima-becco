@@ -1018,14 +1018,14 @@ export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,cont
   const fallbackRoutePoint=routes.find(route=>route.coordinates.length)?.coordinates[0];
   const fallbackLat=fallbackTarget?.lat??fallbackRoutePoint?.[1]??46.62;
   const fallbackLng=fallbackTarget?.lng??fallbackRoutePoint?.[0]??12.05;
-  const fallbackSpan=.018;
-  const fallbackBbox=[
-    fallbackLng-fallbackSpan,fallbackLat-fallbackSpan,
-    fallbackLng+fallbackSpan,fallbackLat+fallbackSpan,
-  ].join(',');
-  const fallbackUrl='https://www.openstreetmap.org/export/embed.html?'+new URLSearchParams({
-    bbox:fallbackBbox,layer:'mapnik',...(!ferrataTrack?{marker:fallbackLat+','+fallbackLng}:{}),
-  }).toString();
+  const fallbackZoom=12;
+  const fallbackScale=2**fallbackZoom;
+  const fallbackX=(fallbackLng+180)/360*fallbackScale;
+  const fallbackLatitude=Math.max(-85.05112878,Math.min(85.05112878,fallbackLat));
+  const fallbackY=(1-Math.asinh(Math.tan(fallbackLatitude*Math.PI/180))/Math.PI)/2*fallbackScale;
+  const rasterTiles=[-1,0,1].flatMap(dy=>[-1,0,1].map(dx=>({
+    x:Math.floor(fallbackX)+dx,y:Math.floor(fallbackY)+dy,
+  })));
   return <div className="cb-atlas-map-wrap" data-presentation={presentation} data-dem-eligible={!webglFailed&&(presentation==='home'||pitch>0)} data-coordinate-pick={Boolean(onCoordinatePick)} data-route-cursor={hoverPoint?hoverPoint.join(","):"none"} data-cursor-ready={ready&&onRouteHover?"true":"false"}>
     <details className={'cb-map-layer-switches'+(usesHomeOptions?' cbv1-home-map-options':'')} onKeyDown={event=>{
       if(event.key!=='Escape'||!event.currentTarget.open)return;
@@ -1069,15 +1069,22 @@ export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,cont
         <span>La mappa resta navigabile. Puoi provare SAT {usesHomeOptions||usesDetailOptions?'nelle opzioni della mappa':'dai controlli in alto a destra'}.</span>
       </div>}
     {webglFailed
-      ? <div className="cb-atlas-map cb-atlas-raster-fallback" style={{height}}>
-          <iframe title={'Mappa semplificata di '+(caption||targetName||'Cima Becco')}
-            loading="lazy" src={fallbackUrl} referrerPolicy="no-referrer" />
-          <p>Vista 2D semplificata · I tracciati interattivi richiedono WebGL.
-            {' '}<a target="_blank" rel="noopener noreferrer"
-              href={'https://www.openstreetmap.org/?mlat='+fallbackLat+'&mlon='+fallbackLng+'#map=13/'+fallbackLat+'/'+fallbackLng}>
-              Apri la mappa completa
-            </a>
-          </p>
+      ? <div className="cb-atlas-map cb-atlas-raster-fallback" style={{height}}
+          data-center={fallbackLat+','+fallbackLng}>
+          <div className="cb-atlas-raster-tiles" role="img"
+            aria-label={'Carta 2D di '+(caption||targetName||'Cima Becco')}>
+            {rasterTiles.map(tile=><img key={tile.x+'-'+tile.y} alt="" loading="lazy"
+              src={`https://tile.openstreetmap.org/${fallbackZoom}/${tile.x}/${tile.y}.png`}
+              style={{left:`calc(50% + ${Math.round((tile.x-fallbackX)*640)}px)`,
+                top:`calc(50% + ${Math.round((tile.y-fallbackY)*640)}px)`}}/>)}
+            <span className="cb-atlas-raster-pin" aria-hidden="true"/>
+          </div>
+          <div className="cb-atlas-raster-credit">
+            <a href={'https://www.openstreetmap.org/?mlat='+fallbackLat+'&mlon='+fallbackLng+'#map='+fallbackZoom+'/'+fallbackLat+'/'+fallbackLng}
+              target="_blank" rel="noopener noreferrer">Apri OpenStreetMap</a>
+            <a href="https://www.openstreetmap.org/copyright"
+              target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a>
+          </div>
         </div>
       : <div ref={container} className="cb-atlas-map" style={{height}} role="application"
           aria-label={caption ? `Mappa topografica: ${caption}` : selected||selectedPoint ? `Mappa topografica di ${(selected??selectedPoint)!.name} con sentieri vicini` : naturalPoints.length ? 'Mappa topografica dei passi con punti documentati' : naturalPolygons.length ? 'Mappa topografica dei laghi con perimetri verificati' : `Mappa topografica dedicata a ${kind==='rifugio'?'rifugi':kind==='bivacco'?'bivacchi':'paesi di montagna'}`}/>}

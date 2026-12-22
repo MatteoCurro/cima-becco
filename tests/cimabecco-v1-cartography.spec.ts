@@ -599,12 +599,12 @@ test.describe('CimaBecco V1 — riconciliazione cartografica PR251', () => {
     await expect(home.getByRole('button',{name:'2D',exact:true})).toHaveAttribute('aria-pressed','true');
     await expect(home.locator('.cbv1-home-atmosphere')).toHaveCount(0);
     await expect(home.locator('#weatherValue')).toContainText('4° · Sereno',{timeout:22_000});
-    const iframe=home.locator('.cb-atlas-raster-fallback iframe');
-    const fallbackCenter=()=>{
-      const src=iframe.getAttribute('src');
-      return src.then(value=>new URL(value!).searchParams.get('marker')!.split(',')
-        .map(n=>Math.round(Number(n)*20)/20).join(','));
-    };
+    const fallback=home.locator('.cb-atlas-raster-fallback');
+    await expect(fallback.locator('img[src^="https://tile.openstreetmap.org/"]')).toHaveCount(9);
+    await expect(fallback.locator('iframe')).toHaveCount(0);
+    await expect(fallback.getByRole('link',{name:'© OpenStreetMap contributors'})).toBeVisible();
+    const fallbackCenter=()=>fallback.getAttribute('data-center').then(value=>
+      value!.split(',').map(n=>Math.round(Number(n)*20)/20).join(','));
     await expect.poll(async()=>requestedCenter===await fallbackCenter()).toBe(true);
     await expect(home.locator('.weatherLocalTime')).toHaveText('09:00 locale');
   });

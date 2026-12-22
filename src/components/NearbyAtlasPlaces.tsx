@@ -12,7 +12,7 @@ export function NearbyAtlasPlaces({ items, embedded=false }: { items: readonly N
     aria-label={embedded?"Luoghi geograficamente vicini":undefined}
     aria-labelledby={embedded?undefined:"cb-place-nearby-title"}>
     {!embedded&&<DetailSectionHeading kicker="ATLANTE / LUOGHI COLLEGATI" title="ALTRI LUOGHI NEI DINTORNI."
-      id="cb-place-nearby-title" description="Distanze geografiche in linea d’aria. Vicinanza non significa accessibilità, collegamento diretto o percorso verificato."/>}
+      id="cb-place-nearby-title"/>}
     <div className="cb-nearby-entities-grid">
       {items.map(({ place, distanceKm })=><a key={place.kind+':'+place.slug}
         className="cb-nearby-entity" href={alpinePlaceLink(place)}>

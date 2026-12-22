@@ -266,10 +266,10 @@ export function RefugeProfile({place:basePlace,routes,loadingRoutes,nearbyPlaces
       {hasAccessDetails&&<FactLines place={place} keys={['accessTrailRef','accessDifficultyOfficial','accessDurationOfficial']}/>}
       {arrival.length>0&&<div className="cb-refuge-route-list"><h3>Itinerari con relazione di partenza o arrivo</h3>{arrival.slice(0,12).map(route=><RouteLine key={route.slug} route={route}/>)}</div>}
       {pass.length>0&&<div className="cb-refuge-route-list"><h3>Altri itinerari collegati al luogo</h3>{pass.slice(0,8).map(route=><RouteLine key={route.slug} route={route}/>)}</div>}
-      {inArea.length>0&&<details className="cb-refuge-more"><summary>Tracce vicine (non accessi verificati) · {inArea.length}</summary>
+      {inArea.length>0&&<details className="cb-refuge-more"><summary>Tracce vicine · {inArea.length}</summary>
         <div className="cb-refuge-route-list">{inArea.slice(0,14).map(route=><RouteLine key={route.slug} route={route}/>)}</div></details>}
       {loadingRoutes&&<p className="cb-refuge-disclaimer">Caricamento dei percorsi cartografati…</p>}
-      {!loadingRoutes&&!routes.length&&<p className="cb-refuge-disclaimer">Nessuna traccia indicizzata nelle immediate vicinanze; questo non significa che non esistano sentieri di accesso.</p>}
+      {!loadingRoutes&&!routes.length&&<p className="cb-refuge-disclaimer">Nessuna traccia nelle vicinanze.</p>}
       <button type="button" className="cb-refuge-map-link" onClick={()=>scrollToDetailSection('cb-place-map')}><FaIcon name="map" size={14}/> Vedi sulla mappa</button>
     </RefugeBlock>
     {(hasTerritory||hasHistory)&&<RefugeBlock id="cb-refuge-story" kicker="LUOGHI, NOMI E MEMORIA"
