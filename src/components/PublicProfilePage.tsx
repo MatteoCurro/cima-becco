@@ -85,18 +85,15 @@ function PublicProfileState({loading=false}:{loading?:boolean}){
 function PublicProfileView({username}: {username: string | null}) {
   const [profile, setProfile] = useState<PublicProfile | null>(null);
   const [loading, setLoading] = useState(true);
-  const [missing, setMissing] = useState(false);
   usePageTitle(username ? 'Profilo di ' + username : 'Profili Cima Becco');
 
   useEffect(() => {
     let active = true;
     setLoading(true);
-    setMissing(false);
     setProfile(null);
 
     if (!SUPABASE_CONFIGURED || !username) {
       setLoading(false);
-      setMissing(true);
       return;
     }
 
@@ -157,7 +154,7 @@ function PublicProfileView({username}: {username: string | null}) {
         coverPath:data.cover_path??null,
       });
     })()
-      .catch(() => { if (active) setMissing(true); })
+      .catch(() => undefined)
       .finally(() => { if (active) setLoading(false); });
 
     return () => { active = false; };
