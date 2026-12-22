@@ -1,6 +1,6 @@
 {
   "schemaVersion": "cai-organizations-g1-g2-v1",
-  "generatedAt": "2026-12-21T15:52:11+00:00",
+  "generatedAt": "2026-12-22T14:26:21+00:00",
   "releaseChannel": "CAI_ORGANIZATIONS_G1_G2",
   "isPublished": true,
   "releaseAudit": {
@@ -17,7 +17,7 @@
     "nationalDirectoryIsNotFullyPublished": true,
     "sourceVerifiedFeedsIncluded": 27,
     "newOfficialFeedArticlesAdded": 1,
-    "officialFeedArticlesEverAdded": 51,
+    "officialFeedArticlesEverAdded": 52,
     "feedItemsRemainAnnouncementsNotCalendarEvents": true
   },
   "entities": [
@@ -16012,6 +16012,23 @@
         }
       ],
       "boardItems": [
+        {
+          "id": "board:org:cai:sezione:9220038:6833d5be19b5dea4230c1f8a",
+          "organizerOrganizationId": "org:cai:sezione:9220038",
+          "category": "news",
+          "title": "Sabato 6 e Domenica 7 febbraio 2027 -Ciaspolata al Monte Campioncino – Val di Scalve",
+          "sourceUrl": "https://organizzazione.cai.it/sez-lendinara/2026/12/sabato-6-e-domenica-7-febbraio-2027-ciaspolata-al-monte-campioncino-val-di-scalve/",
+          "publishedAt": "2026-12-22T10:57:35+00:00",
+          "publishedOn": null,
+          "datePrecision": "datetime",
+          "startsAt": null,
+          "endsAt": null,
+          "checkedAt": "2026-12-22T14:23:13+00:00",
+          "status": "source_reported_unverified_current",
+          "shortSummary": null,
+          "heroMedia": null,
+          "sourceMethod": "official_feed_metadata"
+        },
         {
           "id": "board:org:cai:sezione:9220038:c8bc8a2e5b90bb3ee2e25e31",
           "organizerOrganizationId": "org:cai:sezione:9220038",
