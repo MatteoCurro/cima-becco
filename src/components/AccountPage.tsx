@@ -90,9 +90,10 @@ export function AccountPage() {
           <div className="ac-signed-out">
             <h1 className="cbv1-dossier__title">Il mio Becco.</h1>
             <p>Accedi per consultare i tuoi percorsi, le statistiche e i luoghi salvati.</p>
-            <button type="button" className="ac-btn primary" onClick={() => setAuthOpen(true)}>
-              Accedi
-            </button>
+            <div className="cbv1-profile-landing__actions">
+              <button type="button" className="ac-btn primary" onClick={() => setAuthOpen(true)}>Accedi</button>
+              <a href="/#profilo">Scopri Il mio Becco</a>
+            </div>
           </div>
         )}
     </PrivateAccountFrame>

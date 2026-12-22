@@ -1,5 +1,4 @@
 import {FaIcon} from './FaIcon';
-import './climbingCuratedDossier.css';
 
 /** One clear, accessible tick control on route details and listing rows. */
 export function ClimbingTickButton({routeName,done,busy,signedIn,onToggle,onSignIn}:{

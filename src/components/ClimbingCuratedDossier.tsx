@@ -35,7 +35,6 @@ import {verifiedRouteGeoForSite,type VerifiedClimbingRouteGeoCatalog} from '../l
 import {resolveCuratedClimbingFact,
   type ResolvedClimbingFact} from '../lib/climbingFactContext';
 import {approvedApproachesForSite,type ClimbingApproachesCatalog} from '../lib/climbingApproachGeometry';
-import './climbingCuratedDossier.css';
 
 type Links=ReturnType<typeof buildClimbingPermalinks>;
 type Props={catalog:CuratedClimbingCatalog;selected:CuratedClimbingRow;links:Links;

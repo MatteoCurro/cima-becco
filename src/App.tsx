@@ -158,7 +158,7 @@ function viewFromHash(): View {
   if (hash === '#atlante' || hash.startsWith('#atlante/')) return 'atlas';
   if (/^#(rifugi|bivacchi|paesi)(\/|$)/.test(hash)) return 'explore';
   if (hash === '#statistiche') return 'insights';
-  if (hash.startsWith('#profilo/')) return 'public_profile';
+  if (hash === '#profilo' || hash === '#profilo/' || hash.startsWith('#profilo/')) return 'public_profile';
   if (hash === '#map' || hash === '#routes' || hash === '#import' || hash.startsWith('#map/') || hash.startsWith('#venue/') || hash.startsWith('#route/')) return 'map';
   if (hash === '#training') return 'training';
   const account = parseAccountHash(hash);

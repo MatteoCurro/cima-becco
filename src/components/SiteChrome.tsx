@@ -4,13 +4,12 @@ import './siteChrome.css';
 import './brandMark.css';
 import './fontAwesome.css';
 import { FaIcon } from './FaIcon';
-import { openImportHere, requestAddPlace } from '../lib/contribute';
+import { openImportHere } from '../lib/contribute';
 import { AccountMenu } from './AccountMenu';
 import { COMMUNITY_ACCOUNTS_READY } from '../lib/communityAccess';
 import { HeaderControls } from './HeaderControls';
-import { CoverageModal, useCoverage } from './Coverage';
-import { Mark, ExternalLinkIcon, MenuIcon, CloseIcon } from './icons';
-import { exploreGroups, ACTIVITY_DIRECTORIES, activityDirectoryHref } from '../lib/exploreNavigation';
+import { ExternalLinkIcon, MenuIcon, CloseIcon } from './icons';
+import { exploreGroups } from '../lib/exploreNavigation';
 import { SiteSearch } from './SearchBar';
 
 /** Marchio condiviso: segno brutalista e tipografia già in uso nel sito. */
@@ -114,79 +113,24 @@ export function SiteHeader({ center = <SiteSearch />, sticky = false, floating =
  * so it only shows once you have scrolled past the results.
  */
 export function SiteFooter({ openSourcePill = false, compact = false }: { openSourcePill?: boolean; compact?: boolean }) {
-  const [coverageOpen, setCoverageOpen] = useState(false);
-  const [beccoClicks, setBeccoClicks] = useState(0);
-  const beccoLines = [
-    'Non è un cervo. E non accetta reclami.',
-    'Stambecco sbloccato. Polpacci venduti separatamente.',
-    'Se cercavi la discesa, lui non è il tipo giusto.',
-    'Do veto more? Chiedilo al becco.',
-  ];
-  if (compact) return <footer className="site-footer site-footer--compact">
-    <a href="/fonti-e-crediti/">Fonti e crediti</a>
-    <a href="/#routes">Rete sentieristica</a>
-    <a href="/fonti-e-crediti/?sezione=sicurezza">Sicurezza</a>
-    <a href="/#privacy">Privacy</a>
-    <a href="/#contact">Contatti</a>
-    <StatisticsPreferencesButton className="site-footer-link" />
+  return <footer className={['site-footer',compact?'site-footer--compact':'',openSourcePill?'site-footer--featured':''].filter(Boolean).join(' ')}>
+    {!compact&&<nav className="site-footer__primary" aria-label="Esplora Cima Becco">
+      <a href="/#map">Atlante</a>
+      <a href="/itinerari/">Itinerari</a>
+      <a href="/#rifugi">Rifugi</a>
+      <a href="/falesie/">Falesie</a>
+      <a href="/#profilo">Il mio Becco</a>
+    </nav>}
+    <div className="site-footer__meta">
+      <span>© Cima Becco · Ogni cima, un nuovo percorso.</span>
+      <nav aria-label="Informazioni">
+        <a href="/#routes">Rete sentieristica</a>
+        <a href="/fonti-e-crediti/">Fonti e crediti</a>
+        <a href="/fonti-e-crediti/?sezione=sicurezza">Sicurezza</a>
+        <a href="/#privacy">Privacy</a>
+        <a href="/#terms">Contributi</a>
+        <a href="/#contact">Contatti</a>
+      </nav>
+    </div>
   </footer>;
-  return (
-    <footer className={`site-footer${openSourcePill ? ' site-footer--featured' : ''}`}>
-      <div className="site-footer-inner">
-        <div className="site-footer-cols">
-          <div>
-            <h3>Vai a vedere</h3>
-            <a href="/#map">Cime e montagne</a>
-            {ACTIVITY_DIRECTORIES.map(item=><a key={item.id} href={activityDirectoryHref(item.path)}>{item.menuLabel}</a>)}
-            <a href="/ferrate/">Vie ferrate verificate</a>
-            <a href="/#rifugi">Rifugi</a>
-            <a href="/#bivacchi">Bivacchi</a>
-            <a href="/#paesi">Paesi di montagna</a>
-            <a href="/#atlante/trekking">Alte Vie e Sentiero Italia</a>
-            <a href="/#pianifica">Pianifica un percorso</a>
-            <button type="button" className="site-footer-link" aria-haspopup="dialog" onClick={() => setCoverageOpen(true)}>Cosa c'è nella mappa</button>
-          </div>
-          <div>
-            <h3>Cima Becco</h3>
-            <a href="/#community">Il progetto</a>
-            <a href="/#atlante/rifugi">Atlante completo</a>
-            <a href="/#statistiche">Statistiche del laboratorio</a>
-            <a href="/catalogo/">Catalogo completo</a>
-            <a href="/#routes">Rete sentieristica</a>
-            <a href="/fonti-e-crediti/">Fonti e crediti</a>
-            <a href="/fonti-e-crediti/?sezione=sicurezza">Sicurezza</a>
-            <a href="/#privacy">Privacy</a>
-            <StatisticsPreferencesButton className="site-footer-link" />
-            <a href="/#contact">Contatti</a>
-          </div>
-          <div>
-            <h3>Un sentiero in più</h3>
-            <a href="/#import" onClick={openImportHere}>Importa un GPX</a>
-            <button type="button" className="site-footer-link" onClick={requestAddPlace}>Segnala una cima mancante</button>
-            <a href="/#terms">Contributi e licenze</a>
-          </div>
-        </div>
-        <div className="site-footer-base">
-          <span>© Cima Becco · Ogni cima, un nuovo percorso.</span>
-
-          <div className="cb-footer-egg" data-awake={beccoClicks > 0}>
-            <button type="button" className="cb-footer-egg-trigger" onClick={() => setBeccoClicks(n => n + 1)}
-              aria-label="Stuzzica lo stambecco. Sblocca una battuta." title="Sì, il logo si può stuzzicare.">
-              <Mark size={32} />
-            </button>
-            <span className="cb-footer-egg-copy" aria-live="polite">
-              {beccoClicks > 0 ? beccoLines[(beccoClicks - 1) % beccoLines.length] : 'Non stuzzicare lo stambecco.'}
-            </span>
-          </div>
-        </div>
-      </div>
-      {coverageOpen && <FooterCoverage onClose={() => setCoverageOpen(false)} />}
-    </footer>
-  );
-}
-
-/** "What's mapped", opened from the footer; the numbers load only once it is asked for. */
-function FooterCoverage({ onClose }: { onClose: () => void }) {
-  const coverage = useCoverage();
-  return coverage ? <CoverageModal coverage={coverage} onClose={onClose} /> : null;
 }

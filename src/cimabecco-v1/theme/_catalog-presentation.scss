@@ -2343,107 +2343,6 @@
   }
 }
 
-/* ─── Privacy, contributions and contact (InfoPage.tsx) ──────────────────
-   A quiet reading page: tabs across the top, one column of text. */
-.info-page {
-  display: flex;
-  flex-direction: column;
-  min-height: 100dvh;
-  background: #fff;
-}
-.info-page-body {
-  flex: 1;
-  width: 100%;
-  max-width: 720px;
-  margin: 0 auto;
-  padding: 32px 20px 64px;
-}
-.info-tabs {
-  display: flex;
-  gap: 4px;
-  margin-bottom: 32px;
-  overflow-x: auto;
-  border-bottom: 1px solid var(--hairline);
-  scrollbar-width: none;
-}
-.info-tabs a {
-  flex: none;
-  padding: 12px 14px;
-  border-bottom: 2px solid transparent;
-  color: var(--muted);
-  font-size: 14px;
-  font-weight: 600;
-  text-decoration: none;
-  white-space: nowrap;
-}
-.info-tabs a:hover {
-  color: var(--ink);
-}
-.info-tabs a[aria-current='page'] {
-  border-bottom-color: var(--ink);
-  color: var(--ink);
-}
-.info-article h1 {
-  margin: 0 0 8px;
-  font-size: 30px;
-  letter-spacing: -0.02em;
-}
-.info-article .info-lead {
-  margin: 0 0 28px;
-  color: var(--muted);
-  font-size: 17px;
-}
-.info-article h2 {
-  margin: 28px 0 8px;
-  font-size: 18px;
-}
-.info-article p,
-.info-article li {
-  color: var(--ink-2);
-  font-size: 15px;
-  line-height: 1.6;
-}
-.info-article ul {
-  margin: 0;
-  padding-left: 20px;
-}
-.info-article li + li {
-  margin-top: 6px;
-}
-.info-article a {
-  color: var(--ink);
-  font-weight: 600;
-}
-.info-article .info-contact {
-  display: grid;
-  gap: 12px;
-  padding: 0;
-  list-style: none;
-}
-.info-contact li {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 6px;
-  margin: 0;
-  padding: 20px;
-  border: 1px solid var(--hairline);
-  border-radius: 16px;
-}
-.info-contact strong {
-  color: var(--ink);
-  font-size: 16px;
-}
-.info-contact .btn {
-  height: 42px;
-  margin-top: 6px;
-  font-size: 14px;
-  font-weight: 600;
-}
-.info-contact .btn-dark {
-  color: #fff;
-}
-
 /* Switching Climbs and Routes swaps the icon row: each category pops in a
    beat after the one before, then Filters. */
 
@@ -4325,9 +4224,6 @@ html:has(.ac) {
 
 
 /* Active route and map components. Geometry and interaction remain unchanged. */
-.info-page-body { max-width:1100px; }
-.info-article { line-height:1.75; }
-.info-article a { color:var(--cbv1-green-soft); text-underline-offset:3px; }
 .cima-info-note { background:var(--soft); border-left:3px solid var(--cbv1-green-soft); padding:var(--cb-space-4); }
 .result-item.route-item { position:relative; overflow:visible; }
 .route-item .result-card-top { align-items:flex-start; }
