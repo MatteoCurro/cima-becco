@@ -160,9 +160,13 @@ const INFO_STAGE: Record<InfoPageId,{kicker:string;title:string;copy:string}> = 
 
 export function InfoPage({ page }: { page: InfoPageId }) {
   useEffect(() => {
-    if (page === 'data' && new URLSearchParams(location.search).get('sezione') === 'sicurezza') {
-      document.getElementById('sicurezza')?.scrollIntoView();
-    } else window.scrollTo({ top: 0 });
+    const safetySection = page === 'data' && new URLSearchParams(location.search).get('sezione') === 'sicurezza';
+    const frame = window.requestAnimationFrame(() => {
+      document.querySelector<HTMLElement>('.cbv1-info-shell .cbv1-rail__scroll')?.scrollTo({ top: 0 });
+      window.scrollTo({ top: 0 });
+      if (safetySection) document.getElementById('sicurezza')?.scrollIntoView();
+    });
+    return () => window.cancelAnimationFrame(frame);
   }, [page]);
   usePageTitle(TABS.find((tab) => tab.id === page)?.label ?? 'Informazioni');
   const stage=INFO_STAGE[page];

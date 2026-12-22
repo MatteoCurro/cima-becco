@@ -124,6 +124,7 @@ export function SiteFooter({ openSourcePill = false, compact = false }: { openSo
     <div className="site-footer__meta">
       <span>© Cima Becco · Ogni cima, un nuovo percorso.</span>
       <nav aria-label="Informazioni">
+        <a href="/#routes">Rete sentieristica</a>
         <a href="/fonti-e-crediti/">Fonti e crediti</a>
         <a href="/fonti-e-crediti/?sezione=sicurezza">Sicurezza</a>
         <a href="/#privacy">Privacy</a>
