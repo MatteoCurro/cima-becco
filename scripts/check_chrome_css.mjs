@@ -54,7 +54,7 @@ for(const path of cssFiles){
   }
 }
 const chrome=read(owner);
-for(const required of ['.site-header','.site-header-row','.site-footer','.site-footer-inner','.wordmark','.cb-explore-menu']){
+for(const required of ['.site-header','.site-header-row','.site-footer','.site-footer__meta','.wordmark','.cbv1-floating-nav-root']){
   if(!chrome.includes(required))errors.push('Chrome missing ownership of '+required);
 }
 if(chrome.includes('!important'))errors.push('Chrome owner must not rely on !important');
