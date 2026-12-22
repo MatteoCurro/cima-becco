@@ -100,16 +100,6 @@ export function loadSeasonalMeans(lat:number,lng:number):Promise<SeasonalWeather
   });
 }
 
-export function weatherPhrase(weather:MountainWeather):{title:string;description:string;level:'ok'|'caution'|'warning'}{
-  const today=weather.next[0],now=weather.current;
-  if((today?.snowCm||0)>=8)return {title:'DO VETO MORE? (NEVICA)',description:'Neve prevista: verifica condizioni, bollettino nivometeorologico e pericolo valanghe.',level:'warning'};
-  if((today?.rainMm||0)>=15||now.precipitation>=2)return {title:'PIOVE A SECCHIATE, GENIO.',description:'Precipitazioni importanti: valuta i rischi del percorso e cerca aggiornamenti ufficiali.',level:'warning'};
-  if(now.wind>=50)return {title:'IL VENTO HA ALTRI PIANI.',description:'Raffiche e vento forte sono critici in quota, specie in cresta.',level:'warning'};
-  if(now.temp<=-7)return {title:'SURGELATI MA CON STILE.',description:'Temperature molto basse: verifica gelo e condizioni del terreno.',level:'caution'};
-  if(now.temp>=28)return {title:'GRIGLIATA DI POLPACCI.',description:'Caldo in montagna: acqua, ombra e orari contano.',level:'caution'};
-  if((today?.precipitationChance||0)>=65)return {title:'IL K-WAY NON È DECORATIVO.',description:'Alta probabilità di pioggia: controlla le previsioni prima della partenza.',level:'caution'};
-  return {title:'IL METEO NON HA SCUSE.',description:'Previsione indicativa: in quota cambia rapidamente. Controlla sempre il bollettino locale.',level:'ok'};
-}
 export function weatherLabel(code:number):string{
   if([0,1].includes(code))return 'Sereno o quasi';
   if([2,3].includes(code))return 'Nuvoloso';

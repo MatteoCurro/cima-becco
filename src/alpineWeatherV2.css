@@ -13,10 +13,6 @@
 .cb-meteo-current-facts span{font:850 9px/1.4 'Space Grotesk',sans-serif;letter-spacing:.04em;color:#57705a}
 .cb-meteo-current-facts strong{font:850 clamp(17px,2.2vw,22px)/1.1 'Bricolage Grotesque',sans-serif;color:#1b4935}
 .cb-meteo-current-facts small{font:700 11px 'Space Grotesk',sans-serif}
-.cb-meteo-mood{padding:13px 16px;margin-bottom:20px;border-radius:8px;border-left:4px solid #3d7752;background:#f0f6e8}
-.cb-meteo-mood--caution{border-color:#c28c34;background:#fff4df}.cb-meteo-mood--warning{border-color:#c90053;background:#ffe6ec}
-.cb-meteo-mood strong{font:850 18px/1.2 'Bricolage Grotesque',sans-serif;letter-spacing:-.03em;color:#204332}
-.cb-meteo-mood p{font:550 12px/1.5 'Space Grotesk',sans-serif;color:#486152;margin:5px 0 0}
 .cb-meteo-trend{margin:24px 0}
 .cb-meteo-mini-heading{display:flex;justify-content:space-between;gap:10px;align-items:center}
 .cb-meteo-mini-heading strong{font:850 12px 'Space Grotesk',sans-serif;letter-spacing:.05em;color:#28503a}

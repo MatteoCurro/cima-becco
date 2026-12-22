@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { loadMountainWeather, loadSeasonalMeans, weatherLabel, weatherPhrase, type MountainWeather, type SeasonalWeather } from '../lib/alpineWeather';
+import { loadMountainWeather, loadSeasonalMeans, weatherLabel, type MountainWeather, type SeasonalWeather } from '../lib/alpineWeather';
 import '../alpineWeatherV2.css';
 
 interface Props {lat:number;lng:number;name:string}
@@ -58,13 +58,12 @@ export function AlpineWeatherPanel({lat,lng,name}:Props) {
     void loadSeasonalMeans(lat,lng).then(d=>{if(active)setSeasonal(d);}).catch(()=>{if(active)setHistoricalError(true);});
     return ()=>{active=false;};
   },[lat,lng]);
-  const mood=weather?weatherPhrase(weather):null;
+
   const valid=seasonal?.seasons.filter(s=>Number.isFinite(s.averageC))||[];
   const minimum=valid.length?Math.min(...valid.map(s=>s.averageC)):0;
   const maximum=valid.length?Math.max(...valid.map(s=>s.averageC)):1;
   return <section className="cb-meteo-panel" aria-label={'Meteo e clima per '+name}>
-    <div className="cb-location-section-heading"><span>METEO / CONDIZIONI LOCALI</span><h2>CHE ARIA TIRA?</h2>
-      <p>Previsioni e temperature per la zona.</p>
+    <div className="cb-location-section-heading"><span>METEO / CONDIZIONI LOCALI</span><h2>METEO.</h2>
     </div>
     {weather ? <>
       <div className="cb-meteo-current">
@@ -81,7 +80,7 @@ export function AlpineWeatherPanel({lat,lng,name}:Props) {
           <div><span>PRECIPITAZIONE ORA</span><strong>{weather.current.precipitation.toLocaleString('it-IT',{maximumFractionDigits:1})} <small>mm</small></strong></div>
         </div>
       </div>
-      {mood&&<div className={'cb-meteo-mood cb-meteo-mood--'+mood.level}><strong>{mood.title}</strong><p>{mood.description}</p></div>}
+
       <TempTrend days={weather.next}/>
       <div className="cb-meteo-forecast-heading"><h3>NEI PROSSIMI GIORNI</h3><span>MODELLO / {weather.next.length} GIORNI</span></div>
       <div className="cb-meteo-forecast">
@@ -100,7 +99,7 @@ export function AlpineWeatherPanel({lat,lng,name}:Props) {
     </> : <p className="cb-meteo-loading" role="status">{error?'Meteo temporaneamente non disponibile.':'Caricamento delle previsioni…'}</p>}
     <div className="cb-meteo-seasons">
       <div className="cb-meteo-forecast-heading"><h3>COME CAMBIA NELLE STAGIONI?</h3><span>MEDIE 2021–2025</span></div>
-      <p>Temperature medie da dati storici modellati, non normali climatiche trentennali.</p>
+
       {seasonal?<div className="cb-meteo-season-grid">
         {seasonal.seasons.map(season=><div key={season.season} className="cb-meteo-season">
           <span>{season.season.toUpperCase()}</span><strong>{Number.isFinite(season.averageC)?season.averageC.toLocaleString('it-IT',{maximumFractionDigits:1})+'°C':'n.d.'}</strong>

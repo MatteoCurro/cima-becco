@@ -13,10 +13,12 @@
 .cb-water-map-popover a{color:#af0056;text-decoration:underline;font-size:11px;font-weight:750}
 
 /* Fallback cartografico 2D quando il browser non riesce a inizializzare WebGL. */
-.cb-atlas-raster-fallback{display:flex;flex-direction:column;min-height:300px;background:#dfeadf;overflow:hidden}
-.cb-atlas-raster-fallback iframe{display:block;border:0;width:100%;flex:1;min-height:210px}
-.cb-atlas-raster-fallback p{margin:0;padding:10px 14px;background:#fff;color:#254938;font:600 12px/1.5 'Space Grotesk',sans-serif;overflow-wrap:anywhere}
-.cb-atlas-raster-fallback a{color:#14503a;font-weight:800;text-decoration:underline;text-underline-offset:2px}
+.cb-atlas-raster-fallback{position:relative;min-height:300px;background:#dfeadf;overflow:hidden}
+.cb-atlas-raster-tiles{position:absolute;inset:0;overflow:hidden}
+.cb-atlas-raster-tiles img{position:absolute;width:640px;height:640px;max-width:none}
+.cb-atlas-raster-pin{position:absolute;left:50%;top:50%;width:18px;height:18px;transform:translate(-50%,-50%);border:3px solid #fff;border-radius:50%;background:#e72178;box-shadow:0 0 0 1px #e72178}
+.cb-atlas-raster-credit{position:absolute;right:12px;bottom:12px;display:flex;flex-wrap:wrap;gap:8px;padding:7px 9px;background:#fffffff0;font:600 11px/1.4 'Space Grotesk',sans-serif}
+.cb-atlas-raster-credit a{color:#14503a;text-decoration:underline;text-underline-offset:2px}
 
 /* Genuine MapLibre tile delays: a discreet notice, never a fabricated map. */
 .cb-atlas-render-notice {
