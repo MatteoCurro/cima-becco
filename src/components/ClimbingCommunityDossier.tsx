@@ -7,7 +7,6 @@ import {AuthModal} from './AuthModal';
 import {ClimbingVectorCover} from './ClimbingVectorCover';
 import {ClimbingContributionPanel} from './ClimbingContributionPanel';
 import {CLIMBING_FIELDS,type ClimbingState} from '../lib/climbingContributions';
-import './climbingCuratedDossier.css';
 
 export function ClimbingCommunityDossier({state}:{state:ClimbingState}){
  const [picking,setPicking]=useState(false);
