@@ -5,7 +5,7 @@ export function scrollToDetailSection(id:string,behavior?:ScrollBehavior):boolea
   const target=document.getElementById(id);
   if(!target)return false;
   const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const mode=behavior??(reduceMotion?'auto':'smooth');
+  const mode=behavior??(reduceMotion?'instant':'smooth');
 
   // La mappa è già visibile a destra sul desktop: navigare significa focalizzarla.
   if(window.innerWidth>730 && (id.endsWith('-map')||id.endsWith('-map-pane'))){

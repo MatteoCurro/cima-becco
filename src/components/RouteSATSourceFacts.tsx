@@ -77,12 +77,6 @@ export function RouteSATSourceFacts({
         { label: 'Quota massima', value: metres('elevationMaxReportedM') },
       ]} />
       <p className="route-meta muted">
-        Il riferimento condiviso non certifica percorribilità, continuità geometrica, accessi a rifugi o cime,
-        condizioni e attrezzature attuali.
-        {sat.quality.osmRelationMembershipIncomplete &&
-          ' Nel campione OSM non sono presenti tutti i tratti della relazione.'}
-      </p>
-      <p className="route-meta muted">
         <a href={sat.sourceReference.sourceUrl} target="_blank" rel="noopener noreferrer">Catasto e cartografia SAT</a>
         {' · '}
         <a href={sat.identityEvidence.osmSourceUrl} target="_blank" rel="noopener noreferrer">Relazione OSM originale</a>

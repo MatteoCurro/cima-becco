@@ -160,11 +160,6 @@ function FerrataDetail({entry}:{entry:FerrataDossier}){
                   Consulta il giro alternativo ufficiale {t.sourceTourId} <AtlasIcon name="arrow-up-right" size={14}/></a></p>)}
             </div>}
         </section>
-        <section className="cb-location-section">
-          <DetailSectionHeading kicker="05 / SICUREZZA" title="Prima di metterti in marcia"/>
-          <p>{entry.planning}</p>
-          <p>Fonte descrittiva e metrica: <a href={source.url} target="_blank" rel="noopener noreferrer">{source.provider}</a>.</p>
-        </section>
       </ThemedDetailLayout>
     </main>
     {!v1Design&&<SiteFooter/>}
@@ -293,14 +288,6 @@ function CortinaSourceDetail({entry}:{entry:CortinaSourceDocument}){
             <ul className="cb-ferrata-places">{entry.namedPlaceMentions
               .filter(p=>p.role==='source_named_support_place').map((p,i)=>
                 <li key={p.name+i}><strong>{p.name}</strong><span>Luogo d'appoggio citato</span></li>)}</ul>}
-        </section>
-        <section className="cb-location-section">
-          <DetailSectionHeading kicker="03 / QUALITÀ" title="Verifiche ancora necessarie"/>
-          <p>Documento originale riconciliato con l'indice della fonte. Non è ancora un dossier
-            geografico verificato né una scheda tecnica completa: mancano posizione fisica del tracciato,
-            verifica delle relazioni e, quando non presente, grado tecnico nella relativa scala.</p>
-          <p>Fonte: <a href={entry.sourceUrl} target="_blank" rel="noopener noreferrer">
-            Cortina Marketing · articolo originale</a>.</p>
         </section>
       </ThemedDetailLayout>
     </main>

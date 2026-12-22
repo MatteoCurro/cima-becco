@@ -64,7 +64,7 @@ export function AlpineWeatherPanel({lat,lng,name}:Props) {
   const maximum=valid.length?Math.max(...valid.map(s=>s.averageC)):1;
   return <section className="cb-meteo-panel" aria-label={'Meteo e clima per '+name}>
     <div className="cb-location-section-heading"><span>METEO / CONDIZIONI LOCALI</span><h2>CHE ARIA TIRA?</h2>
-      <p>Previsioni e temperature modellate per la zona. Verifica sempre il bollettino locale prima di partire.</p>
+      <p>Previsioni e temperature per la zona.</p>
     </div>
     {weather ? <>
       <div className="cb-meteo-current">
@@ -96,8 +96,8 @@ export function AlpineWeatherPanel({lat,lng,name}:Props) {
             <span>Neve <b>{day.snowCm.toLocaleString('it-IT',{maximumFractionDigits:1})} cm</b></span></div>
         </div>)}
       </div>
-      <p className="cb-meteo-timestamp">Previsioni Open-Meteo aggiornate: {weather.updated||'orario non disponibile'}. Modello, non misurazione presso la struttura.</p>
-    </> : <p className="cb-meteo-loading" role="status">{error?'Meteo temporaneamente non disponibile: consulta un bollettino locale.':'Caricamento delle previsioni…'}</p>}
+      <p className="cb-meteo-timestamp">Aggiornato: {weather.updated||'orario non disponibile'}</p>
+    </> : <p className="cb-meteo-loading" role="status">{error?'Meteo temporaneamente non disponibile.':'Caricamento delle previsioni…'}</p>}
     <div className="cb-meteo-seasons">
       <div className="cb-meteo-forecast-heading"><h3>COME CAMBIA NELLE STAGIONI?</h3><span>MEDIE 2021–2025</span></div>
       <p>Temperature medie da dati storici modellati, non normali climatiche trentennali.</p>

@@ -52,8 +52,7 @@ export function SummitConnections({ venue, connectedRoutes }: SummitConnectionsP
     <section className="venue-detail-section cb-detail-group cb-summit-section" id="cb-summit-access">
       <p className="cb-summit-kicker">ITINERARI, FERRATE E ACCESSI</p>
       <h2>Come si arriva lassù?</h2>
-      <p className="cb-summit-lead">Le tracce sono associate alla cima attraverso la loro geometria, non per somiglianza del nome.
-        Una linea GPX nei pressi della vetta non certifica che un sentiero sia praticabile o che raggiunga esattamente la cima.</p>
+      <p className="cb-summit-lead">Itinerari e tracce nei dintorni della cima.</p>
       {routeState==='loading'&&<p className="cb-summit-status" role="status">Cerco i tracciati cartografati attorno alla cima…</p>}
       {routeState==='unavailable'&&<p className="cb-summit-status" role="status">Catalogo dei tracciati temporaneamente non disponibile. I collegamenti già noti restano consultabili.</p>}
       {linked.length>0 ? <>
@@ -62,19 +61,17 @@ export function SummitConnections({ venue, connectedRoutes }: SummitConnectionsP
         <SummitRouteGroup title="Tracce con un’estremità vicino alla cima" caption="Il punto iniziale oppure finale è entro 100 metri dalle coordinate della cima; non è un accesso confermato." items={endpoints}/>
         <SummitRouteGroup title="Sentieri che passano nei pressi" caption="La traccia transita entro circa 160 metri dalla cima. Non è necessariamente una via di salita." items={passes}/>
       </> : routeState!=='loading' ? <p className="cb-summit-status">Nessun tracciato collegabile con sufficiente evidenza nei dati attualmente disponibili. Non significa che la cima non abbia vie di salita.</p> : null}
-      <p className="cb-summit-method">I tracciati OSM o GPX non sono relazioni tecniche di ascensione e non indicano lo stato di attrezzature, nevai, esposizione o chiusure.</p>
     </section>
     <section className="venue-detail-section cb-detail-group cb-summit-section" id="cb-summit-support">
       <p className="cb-summit-kicker">LOGISTICA IN MONTAGNA</p>
       <h2>Rifugi e bivacchi nei dintorni.</h2>
-      <p className="cb-summit-lead">Possibili riferimenti per organizzare un’escursione, non punti di partenza o appoggio certificati. Le distanze indicate sono sempre in linea d’aria.</p>
+      <p className="cb-summit-lead">Strutture vicine alla cima, con distanze in linea d’aria.</p>
       {placeState==='loading'&&<p className="cb-summit-status" role="status">Individuo rifugi e bivacchi censiti nella zona…</p>}
       {placeState==='unavailable'&&<p className="cb-summit-status">Archivio delle strutture temporaneamente non disponibile.</p>}
       {support.length>0&&<div className="cb-summit-support-list">
         {support.map(item=><SummitSupportRow key={item.place.slug} item={item}/>)}
       </div>}
       {placeState==='ready'&&!support.length&&<p className="cb-summit-status">Non risultano strutture censite entro 9 km; la copertura degli archivi è ancora in espansione.</p>}
-      <p className="cb-summit-method">La presenza di una struttura lungo o vicino a una traccia non garantisce accessibilità, disponibilità di posti, apertura né un itinerario sicuro fino alla cima.</p>
     </section>
   </>;
 }

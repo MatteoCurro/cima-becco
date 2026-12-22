@@ -214,7 +214,6 @@ function ProfileV1({ organization }: { organization: CaiOrganization }) {
     sourceLinks={<><h3>Canali ufficiali</h3>
       <div className="cbv1-org__links">{links.map(link =>
         <a key={link.url + link.name} href={link.url} rel="noopener noreferrer" target="_blank">{link.name} <AtlasIcon name="arrow-up-right" size={14}/></a>)}</div>
-      <p>La data di una notizia non certifica l'apertura delle iscrizioni o lo svolgimento di un evento.</p>
       {PANEL_ENABLED && <ContextualEditorialAdminLink kind="cai" atlasId={organization.organizationId} />}
       {OrganizationClaimRequest && <Suspense fallback={null}><OrganizationClaimRequest kind="cai" atlasId={organization.organizationId}/></Suspense>}
     </>}

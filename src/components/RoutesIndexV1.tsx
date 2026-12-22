@@ -6,7 +6,7 @@ import type { Bounds } from '../lib/venues';
 import { routeDetailHref } from '../lib/navigation';
 import { routePresentationCategory } from '../lib/routeClassification';
 import { trailTitle, trailArea } from '../lib/routeEditorial';
-import { AtlasShell, IndexResultRow, IndexTemplate, V1Brand, V1Categories, V1FloatingNavigation } from '../cimabecco-v1';
+import { AtlasShell, IndexResultRow, IndexTemplate, V1Brand, V1FloatingNavigation } from '../cimabecco-v1';
 import { RouteThumb } from './RouteThumb';
 import { AtlasIcon } from './AtlasIcon';
 import { loadReviewedVieferrate, type ReviewedVieferrate } from '../lib/ferrataVieferrateReviewed';
@@ -132,7 +132,6 @@ export function RoutesIndexV1({
     expandStage={false}
     className={expanded?'cbv1-route-shell is-expanded':'cbv1-route-shell'}
     brand={<V1Brand/>}
-    categories={<V1Categories active="routes"/>}
     floatingNavigation={<V1FloatingNavigation/>}
     railLabel="Indice dei sentieri e dei tracciati GPX documentati"
     stageLabel="Mappa MapLibre con le geometrie originali dei percorsi"
@@ -158,7 +157,7 @@ export function RoutesIndexV1({
     <IndexTemplate
       filters={<>{!savedOnly&&!ranking&&<><PublishedTrailBatch kind="loops"/><PublishedTrailBatch kind="memo"/></>}{filters}</>}
       title="Rete sentieristica"
-      description="Rete cartografica di sentieri e tracce georeferenziate, distinta dagli itinerari documentati. Distanza, dislivello e segnavia sono presentati con il loro livello di evidenza: una linea GPX non certifica la manutenzione o la difficoltà tecnica."
+      description="Rete cartografica di sentieri e tracce georeferenziate, distinta dagli itinerari documentati."
 
       items={rows.slice(0,limit)}
       getKey={route=>route.source+':'+route.slug}

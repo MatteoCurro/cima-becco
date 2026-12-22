@@ -193,14 +193,6 @@ export function ClimbingCensusPage(){
                   : null}</>}.
             </p>
           </div>
-          <p className="cb-climbing-census-disclaimer">
-            <strong>Censimento delle fonti.</strong> Una localizzazione sulla mappa non dimostra accessibilità,
-            condizioni della roccia o sicurezza delle vie. Record OpenStreetMap e OpenBeta
-            possono descrivere lo stesso luogo: non sono sommati come siti fisici unici.
-            Anche una via senza grado o senza nome rimane censita con il proprio ID OSM.
-            Il numero di vie riportato è sempre quello della fonte o delle vie effettivamente censite,
-            non un totale dedotto dai soli gradi disponibili.
-          </p>
           {browseMode==='routes'&&richError&&<div className="cb-explore-empty" role="status">
             <strong>Vie non disponibili</strong><p>{richError}</p>
           </div>}
@@ -258,9 +250,6 @@ export function ClimbingCensusPage(){
                 <summary>Vie e organizzazione OSM: {fmt(linked.length)} collegate
                   {possible.length>0&&<> · {fmt(possible.length)} da verificare</>}
                 </summary>
-                <p>Elenco completo delle vie attribuite da relazioni OSM esplicite, anche prive di
-                  nome o grado. Gli ID rimangono stabili per successivi arricchimenti.
-                  Grado assente non significa via facile; il censimento non certifica accesso o sicurezza.</p>
                 {children.length>0&&<div className="cb-climbing-child-crags">
                   <strong>{r.kind==='area'
                     ? 'Falesie collegate alla zona nelle relazioni OSM'

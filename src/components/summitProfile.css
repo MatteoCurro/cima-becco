@@ -22,9 +22,6 @@
 .cb-summit-route--technical{border-left:3px solid #bb6a23;padding-left:11px}
 .cb-summit-technical-tag{font:900 9px/1.2 var(--body);letter-spacing:.07em;color:#915219}
 .cb-summit-method{font-size:11px;line-height:1.6;color:#7d8a7e;margin:18px 0 0}
-.cb-route-equipment-warning{padding:12px 16px;border-left:3px solid #b46126;background:#fff8ee;color:#5e421f;margin:10px 0 20px}
-.cb-route-equipment-warning>strong{font:900 11px/1.3 var(--body);letter-spacing:.07em}
-.cb-route-equipment-warning p{font-size:12px;line-height:1.65;margin:7px 0 0}
 .cb-route-effort-explanation{margin:9px 0 17px;padding:0 0 12px;border-bottom:1px solid #dce5d8}
 .cb-route-effort-explanation strong{font:800 12px/1.4 var(--body);color:#22543b}
 .cb-route-effort-explanation p{font-size:12px;line-height:1.7;color:#607567;margin:4px 0 0}

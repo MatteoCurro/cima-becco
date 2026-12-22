@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { AtlasShell, IndexResultRow, IndexTemplate, V1Brand, V1Categories, V1FloatingNavigation } from '../cimabecco-v1';
+import { AtlasShell, IndexResultRow, IndexTemplate, V1Brand, V1FloatingNavigation } from '../cimabecco-v1';
 import { AlpineAtlasMap, type NaturalMapPoint } from './AlpineAtlasMap';
 import { RouteThumb } from './RouteThumb';
 import { AtlasIcon } from './AtlasIcon';
@@ -84,7 +84,7 @@ export function ActivityIndexPage({kind}:{kind:ActivityDirectoryKind}){
   {categories.length>0&&<label>{people?'RUOLO':'DIFFICOLTÀ'}<select value={source} onChange={e=>resetFilters(()=>setSource(e.target.value))}><option value="">Tutti</option>{categories.map(c=><option key={c} value={c}>{c}</option>)}</select></label>}
   {!people&&<label>ORDINA<select value={sort} onChange={e=>resetFilters(()=>setSort(e.target.value as Sort))}><option value="name">Nome A–Z</option><option value="distance">Distanza crescente</option><option value="gain">Dislivello crescente</option></select></label>}
  </div>;
- return <AtlasShell layout="index" brand={<V1Brand/>} categories={<V1Categories active={kind}/>}
+ return <AtlasShell layout="index" brand={<V1Brand/>}
   floatingNavigation={<V1FloatingNavigation/>} railLabel={'Indice e filtri: '+title} stageLabel={people?'Repertorio biografico':'Mappa topografica dei percorsi documentati'}
 
   stage={people?<div className="cbv1-cai__stage">
@@ -110,7 +110,7 @@ export function ActivityIndexPage({kind}:{kind:ActivityDirectoryKind}){
      const thumb=activityThumbnail(row);
      return <div className="cbv1-trek__row">
       <IndexResultRow href={directoryHref(row.path)} title={row.name}
-       metrics={metricRows(row)} facts={row.routeType?<span><AtlasIcon name={row.routeType==='loop'?'refresh':'swap'}/> {row.routeType==='loop'?'Anello':'Andata e ritorno'}{row.routeType==='loop'&&row.trackClosure==='open_or_unverified'?' · traccia non chiusa':''}</span>:undefined} summary={row.start?row.start:undefined}
+       metrics={metricRows(row)} facts={row.routeType?<span><AtlasIcon name={row.routeType==='loop'?'refresh':'swap'}/> {row.routeType==='loop'?'Anello':'Andata e ritorno'}</span>:undefined} summary={row.start?row.start:undefined}
        media={thumb?<RouteThumb route={thumb} schematicOnly animate={false} indexPreview/>:undefined} missingMediaLabel="Traccia GPX disponibile"
        highlighted={hovered===row.id||selectedId===row.id} onHighlight={a=>setHovered(a?row.id:null)}/>
       <button className="cbv1-trek__preview" type="button" onClick={()=>setSelectedId(row.id)} aria-label={'Mostra sulla mappa: '+row.name}>Mostra sulla mappa</button>

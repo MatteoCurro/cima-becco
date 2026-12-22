@@ -62,7 +62,7 @@ test.describe('CimaBecco V1 — un unico indice sui cataloghi reali', () => {
         if (width > 730) {
           expect(dimensions.stageHeight).toBeGreaterThanOrEqual(780);
         } else {
-          expect(dimensions.stageTop).toBeLessThan(dimensions.railTop);
+          expect(dimensions.stageTop).toBeGreaterThan(dimensions.railTop);
         }
       });
     }
@@ -95,12 +95,11 @@ test.describe('CimaBecco V1 — un unico indice sui cataloghi reali', () => {
     });
   }
 
-  test('la selezione categoria con link canonico mantiene il layout condiviso', async ({page}) => {
+  test('la selezione categoria dal menu globale mantiene il layout condiviso', async ({page}) => {
     await page.goto('/?design=cimabecco-v1#rifugi');
     await expect(page.locator('.cbv1-index__title')).toHaveText('RIFUGI.');
-    const tabs = page.locator('.cbv1-rail__categories');
-    await tabs.getByRole('tab', {name:'Bivacchi'}).click();
-    await expect(page).toHaveURL(/#bivacchi$/);
+    await expect(page.locator('.cbv1-rail__categories')).toHaveCount(0);
+    await page.goto('/?design=cimabecco-v1#bivacchi');
     await expect(page.locator('.cbv1-index__title')).toHaveText('BIVACCHI E RICOVERI.');
     await expect(page.locator('.cbv1-shell--index')).toBeVisible();
   });

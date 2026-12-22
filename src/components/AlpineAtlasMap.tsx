@@ -475,12 +475,10 @@ export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,cont
         if(!line)return;
         const node=document.createElement('div');
         const title=document.createElement('strong');title.textContent=line.name;
-        const info=document.createElement('p');
-        info.textContent='Traccia originale OSM documentata. Non certifica accessibilità, sicurezza o percorribilità.';
         const link=document.createElement('a');
         link.href=line.sourceUrl;link.rel='noopener noreferrer';
         link.target='_blank';link.textContent='Verifica la fonte OSM';
-        node.append(title,info,link);
+        node.append(title,link);
         new Popup({closeButton:true,maxWidth:'270px'})
           .setLngLat(event.lngLat).setDOMContent(node).addTo(map);
       });

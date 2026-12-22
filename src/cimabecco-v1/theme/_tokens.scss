@@ -11,7 +11,7 @@
   --cbv1-mobile-header: 64px;
   --cbv1-gutter: 24px;
   --cbv1-rail-width: 42%;
-  --cbv1-title: clamp(51px, 5.25vw, 91px);
+  --cbv1-title: clamp(46px, 4.4vw, 70px);
   --cbv1-section-title: clamp(24px, 2.2vw, 32px);
   /* Compatibility aliases for domain components; no second palette or type scale. */
   --cb-ink: var(--cbv1-green); --cb-muted: var(--muted); --cb-paper: var(--cbv1-surface);
@@ -70,5 +70,5 @@
   color-scheme: light;
 }
 @media (max-width: 730px) {
-  :root { --cbv1-title: clamp(44px, 12vw, 58px); }
+  :root { --cbv1-title: clamp(42px, 11vw, 54px); }
 }

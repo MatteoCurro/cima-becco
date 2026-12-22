@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { AtlasShell, IndexTemplate, IndexResultRow, V1Brand, V1Categories, V1FloatingNavigation } from '../cimabecco-v1';
+import { AtlasShell, IndexTemplate, IndexResultRow, V1Brand, V1FloatingNavigation } from '../cimabecco-v1';
 
 /**
  * Adapter di sola presentazione: i dati, filtri, map hover, coordinate e link
@@ -36,7 +36,6 @@ export function ClimbingIndexV1({
     <AtlasShell
       layout="index"
       brand={<V1Brand />}
-      categories={<V1Categories active="falesie" />}
       floatingNavigation={<V1FloatingNavigation />}
       stage={map}
       stageLabel="Mappa topografica delle falesie"

@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { AtlasShell, IndexResultRow, IndexTemplate, V1Brand, V1Categories, V1FloatingNavigation } from '../cimabecco-v1';
+import { AtlasShell, IndexResultRow, IndexTemplate, V1Brand, V1FloatingNavigation } from '../cimabecco-v1';
 
 /** Rappresentazione del censimento CAI già pubblicato: nessuna nuova anagrafica. */
 export type CaiIndexItemV1 = {
@@ -29,7 +29,6 @@ export function CaiIndexV1({
   return <AtlasShell
     layout="index"
     brand={<V1Brand />}
-    categories={<V1Categories active="sezioni-cai" />}
     floatingNavigation={<V1FloatingNavigation />}
     railLabel="Indice delle sezioni e sottosezioni CAI"
     stageLabel="Repertorio nazionale CAI, senza geolocalizzazioni inventate"

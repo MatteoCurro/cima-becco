@@ -64,9 +64,9 @@ export function RefugeGallery({place}:{place:AlpinePlace}){
       </>}
       {selected.historical&&<span className="cb-refuge-gallery-historical">FOTO STORICA</span>}
     </div> : <AlpinePlaceVisual place={place}/>}
-    {selected&&<figcaption className="cb-refuge-gallery-caption">
-      <span>{selected.caption || (selected.historical?'Immagine storica del luogo':'La struttura in fotografia')}
-        {selected.capturedAt?' · '+selected.capturedAt:''}</span>
+    {selected&&(selected.caption||selected.historical||selected.capturedAt)&&<figcaption className="cb-refuge-gallery-caption">
+      <span>{selected.caption || (selected.historical?'Immagine storica':'')}
+        {selected.capturedAt?(selected.caption||selected.historical?' · ':'')+selected.capturedAt:''}</span>
 
     </figcaption>}
     {valid.length>1&&<div className="cb-refuge-gallery-thumbs" role="group" aria-label="Scegli una fotografia">

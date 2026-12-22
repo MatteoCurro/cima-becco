@@ -80,21 +80,11 @@
   font:750 12px/1.4 var(--body);color:#174a35;
   text-decoration:underline;text-underline-offset:3px;
 }
-.cb-climb-sidebar-header{
-  display:grid;gap:7px;min-width:0;padding:18px clamp(16px,2vw,32px);
-  border:0;border-radius:0;background:transparent;
-}
-.cb-climb-sidebar-header>strong{
-  font:850 clamp(18px,1.8vw,25px)/1.18 var(--head);
-  color:#173f31;overflow-wrap:anywhere;
-}
-.cb-climb-sidebar-header>p{margin:0 0 5px;font-size:12px;line-height:1.5;color:#526c5c}
 .cb-climb-dossier-g1 [role=tabpanel]{min-width:0;width:100%}
 @media(max-width:900px){
   .cb-climb-dossier-g1 .cb-climb-route-row{align-items:flex-start}
 }
 @media(max-width:520px){
-  .cb-climb-sidebar-header{padding:16px clamp(14px,4vw,28px)}
   .cb-climb-dossier-g1 .cb-photo-topo-routes button{max-width:100%;overflow-wrap:anywhere}
 }
 

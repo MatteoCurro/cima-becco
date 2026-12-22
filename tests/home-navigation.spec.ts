@@ -4,14 +4,14 @@ test('Home: i collegamenti principali aprono la categoria giusta',async({page})=
   await page.goto('/');
   await page.locator('.cbv1-home .sideNav a[href="/itinerari/"]').click();
   await expect(page).toHaveURL(/itinerari\/$/);
-  await expect(page.locator('.cb-browse-tabs a.is-active')).toHaveText('Itinerari',{timeout:30_000});
-  await expect(page.locator('.cb-browse-tabs a[href="/#routes"]')).toHaveCount(0);
+  await expect(page.locator('.cbv1-index__title')).toHaveText('Itinerari',{timeout:30_000});
+  await expect(page.locator('.cbv1-rail__categories')).toHaveCount(0);
   // The secondary network URL remains reachable, without being a primary tab.
   await page.goto('/#routes');
-  await expect(page.locator('.cb-browse-tabs [aria-selected=true]')).toHaveText('Rete sentieristica',{timeout:30_000});
+  await expect(page.locator('.cbv1-index__title')).toHaveText('Rete sentieristica',{timeout:30_000});
   // Switch within the already mounted MapApp: #map must no longer keep routes.
   await page.evaluate(()=>{window.location.hash='#map';});
-  await expect(page.locator('.cb-browse-tabs a.is-active')).toHaveText('Cime',{timeout:30_000});
+  await expect(page.locator('.cbv1-index__title')).toHaveText('Cime',{timeout:30_000});
 });
 
 test('Home: un click su Cime ignora la precedente modalità Sentieri',async({page})=>{
@@ -20,7 +20,7 @@ test('Home: un click su Cime ignora la precedente modalità Sentieri',async({pag
   await page.locator('.cb-explore-trigger').click();
   await page.getByRole('dialog',{name:'Esplora Cima Becco'}).getByRole('link',{name:/Cime/}).first().click();
   await expect(page).toHaveURL(/#map$/);
-  await expect(page.locator('.cb-browse-tabs a.is-active')).toHaveText('Cime',{timeout:30_000});
+  await expect(page.locator('.cbv1-index__title')).toHaveText('Cime',{timeout:30_000});
 });
 
 test('Menu Esplora: chiusura con Escape e comando esplicito',async({page})=>{

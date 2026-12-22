@@ -30,9 +30,8 @@ test('individual climbing route loads without a generated GPS attack pin',async(
     await expect(page.locator('.cb-photo-topo-section')).toBeVisible();
     await expect(page.locator('.cb-climb-map-frame')).toHaveCount(0);
   }else{
-    await page.locator('.cb-climb-map-provenance summary').click();
-    await expect(page.locator('.cb-climb-map-note')).toBeVisible();
-    await expect(page.locator('.cb-climb-map-note')).toContainText('non l’attacco della via');
+    await expect(page.locator('.cb-climb-map-frame')).toBeVisible();
+    await expect(page.getByText('Attacco della via',{exact:true})).toHaveCount(0);
   }
 });
 test('grade filter removes nonmatching sector groups',async({page})=>{
@@ -348,5 +347,5 @@ test('Climbing metadata uses accessible SVG for length and bolts, not printed gl
   const bolts=facts.locator('dt').filter({hasText:'Spit riportati'}).locator('svg[data-atlas-icon="anchor"]');
   await expect(length).toHaveAttribute('aria-hidden','true');
   await expect(bolts).toHaveAttribute('aria-hidden','true');
-  await expect(facts.getByText('Non equivale ai rinvii consigliati',{exact:false})).toBeVisible();
+  await expect(facts.getByText('Non equivale ai rinvii consigliati',{exact:false})).toHaveCount(0);
 });

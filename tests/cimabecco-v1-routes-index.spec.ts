@@ -72,7 +72,7 @@ test.describe('CimaBecco V1 · indice sentieri con unico MapView e GPX originali
       const href=await row.getAttribute('href');
       if(href)expect(href).toMatch(/^\/route\/[a-zA-Z0-9_-]+\/$/);
     }
-    await expect(shell.locator('.cbv1-index__description')).toContainText('non certifica');
+    await expect(shell.locator('.cbv1-index__description')).toBeVisible();
   });
 
   test('parametro storico inerte non perde filtri, mappa e accesso ai GPX',async({page})=>{

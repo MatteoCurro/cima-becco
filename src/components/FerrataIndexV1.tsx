@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react';
-import { AtlasShell, IndexResultRow, IndexTemplate, V1Brand, V1Categories, V1FloatingNavigation } from '../cimabecco-v1';
+import { AtlasShell, IndexResultRow, IndexTemplate, V1Brand, V1FloatingNavigation } from '../cimabecco-v1';
 import { AlpineAtlasMap, type NaturalMapPoint } from './AlpineAtlasMap';
 import { ChevronRightIcon, CloseIcon } from './icons';
 import type { FerrataOsmSourceLine } from '../lib/ferrataOsmSource';
@@ -45,7 +45,6 @@ export function FerrataIndexV1({
   return <AtlasShell
     layout="index"
     brand={<V1Brand />}
-    categories={<V1Categories active="ferrate" />}
     floatingNavigation={<V1FloatingNavigation />}
     railLabel="Indice delle vie ferrate e degli articoli documentali"
     stageLabel="Mappa delle ferrate"

@@ -1,6 +1,6 @@
 import { AtlasIcon } from './AtlasIcon';
 import { useState, type ReactNode } from 'react';
-import { AtlasShell, IndexResultRow, IndexTemplate, V1Brand, V1Categories, V1FloatingNavigation } from '../cimabecco-v1';
+import { AtlasShell, IndexResultRow, IndexTemplate, V1Brand, V1FloatingNavigation } from '../cimabecco-v1';
 import { AlpineAtlasMap } from './AlpineAtlasMap';
 import { AlpinePlaceVisual } from './AlpinePlaceVisual';
 import { alpinePlaceLink, type AlpinePlace } from '../lib/alpinePlaces';
@@ -50,7 +50,6 @@ export function AlpineExploreIndexV1({
   return <AtlasShell
     layout="index"
     brand={<V1Brand />}
-    categories={<V1Categories active={section} />}
     floatingNavigation={<V1FloatingNavigation />}
     railLabel={'Indice e filtri: ' + section}
     stageLabel={'Mappa topografica: ' + section}

@@ -156,24 +156,19 @@ function LakeDetail({feature}:{feature:NaturalLake}){
       </div>
     </section>}
     <section id="cb-lake-routes" className="cb-detail-group cb-location-section">
-      <DetailSectionHeading kicker="04 / ESCURSIONI" title="SENTIERI NELLA ZONA."
-        description="Tracce geometricamente vicine al punto GeoNames: non attestano un accesso al lago né la percorribilità della riva."/>
+      <DetailSectionHeading kicker="04 / ESCURSIONI" title="SENTIERI NELLA ZONA."/>
       {loadingRoutes?<p className="cb-atlas-loading">Verifico i sentieri cartografati…</p>:
         routes.length?<AtlasRouteGroup title="TRACCE DISPONIBILI IN ZONA" items={routes}/>:
           <p className="cb-location-muted-note">Nessuna traccia indicizzata nelle immediate vicinanze. Non significa che non esistano sentieri.</p>}
     </section>
     {water.length>0&&<section id="cb-lake-water" className="cb-detail-group cb-location-section cb-location-water">
-      <DetailSectionHeading kicker="05 / FONTI E FONTANELLE" title="ACQUA NEI DINTORNI."
-        description="Catalogo delle fonti potabili e non potabili separato dai laghi. Prossimità non significa disponibilità, accesso o potabilità."/>
+      <DetailSectionHeading kicker="05 / FONTI E FONTANELLE" title="ACQUA NEI DINTORNI."/>
       <WaterNearbyList points={water} selectedSlug={waterSlug}
         onSelect={slug=>{setWaterSlug(slug);scrollToDetailSection('cb-lake-map');}}/>
     </section>}
     <section id="cb-lake-weather" className="cb-detail-group cb-location-section">
       <AlpineWeatherPanel lat={point.lat} lng={point.lng} name={feature.name}/>
     </section>
-    <footer className="cb-location-credits">
-      La geometria visualizzata rappresenta il contorno mappato in OpenStreetMap e non certifica superficie ufficiale, balneabilità, accesso alle rive, qualità dell'acqua o condizioni di sicurezza.
-    </footer>
   </ThemedDetailLayout>;
 }
 
@@ -691,7 +686,6 @@ export function NaturalLakePage(){
                <p>{viewSurface(selectedSource)}
                  {selectedSource.agencyReportedElevationM!==null?' · Quota ente '+meters(selectedSource.agencyReportedElevationM):''}</p>
                {lakeSourcePreviewHref(selectedSource)&&<p><a className="cb-lake-profile-link" href={lakeSourcePreviewHref(selectedSource)!}>APRI LA SCHEDA DI CENSIMENTO <AtlasIcon name="arrow-up-right" size={14}/></a></p>}
-               <small>ID della fonte: {selectedSource.sourceFeatureId}. Identità fra archivi non ancora accertata; nessuna indicazione di accessibilità o balneabilità.</small>
              </div>
              <button type="button" onClick={()=>setSelectedSourceKey(null)}>Chiudi dettagli</button>
            </div>}

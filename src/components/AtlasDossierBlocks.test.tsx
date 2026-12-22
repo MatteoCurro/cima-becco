@@ -8,12 +8,12 @@ describe('dossier condizionale',()=>{
     expect(renderToStaticMarkup(<AtlasDossierBlocks record={{}} placement="connections"/>)).toBe('');
     expect(renderToStaticMarkup(<AtlasDossierBlocks record={{}} placement="media"/>)).toBe('');
   });
-  it('distingue prossimità da accesso e stampa fonte documentata',()=>{
+  it('distingue la vicinanza geometrica da un accesso documentato',()=>{
     const html=renderToStaticMarkup(<AtlasDossierBlocks placement="connections" record={{relations:[
       {type:'near',target:{id:'x',kind:'rifugio',name:'Rifugio X',href:'/rifugi/x/'},straightLineKm:1.2,method:'haversine',sourceUrl:'https://example.org'},
     ]}}/>);
     expect(html).toContain('Rifugio X');
-    expect(html).toContain('prossimità geografica');
+    expect(html).toContain('Nelle vicinanze');
     expect(html).toContain('in linea d');
     expect(html).toContain('/rifugi/x/');
   });

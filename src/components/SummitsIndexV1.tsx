@@ -3,7 +3,7 @@ import type { Venue } from '../types';
 import type { PublishedSummit } from '../lib/summitRelease';
 import { isWorldPeakSlug } from '../lib/worldPeaks';
 import { venueHeight, type VenueFilters } from '../lib/venues';
-import { AtlasShell, IndexResultRow, IndexTemplate, V1Brand, V1Categories, V1FloatingNavigation } from '../cimabecco-v1';
+import { AtlasShell, IndexResultRow, IndexTemplate, V1Brand, V1FloatingNavigation } from '../cimabecco-v1';
 
 /**
  * A bbox is a *display guard*, never a claim of national identity. It covers
@@ -152,7 +152,6 @@ export function SummitsIndexV1({
     expandStage={false}
     className={expanded?'cbv1-summit-shell is-expanded':'cbv1-summit-shell'}
     brand={<V1Brand/>}
-    categories={<V1Categories active="peaks"/>}
     floatingNavigation={<V1FloatingNavigation/>}
     railLabel="Indice delle cime: dossier pubblicati G2 e sorgente GeoNames G0"
     stageLabel="Mappa MapLibre con i punti GeoNames già caricati a vista"
@@ -164,7 +163,7 @@ export function SummitsIndexV1({
     <IndexTemplate
       filters={<div className="cbv1-summits__filter-stack">{filters}{qualityFilters}</div>}
       title="Cime"
-      description="Le cime documentate hanno una propria scheda. I punti geografici ancora da riconciliare restano consultabili sulla carta, senza attestazioni sulla percorribilità."
+      description="Cime documentate e punti geografici da esplorare sulla carta."
       headingSlot={<div className="cbv1-summits__counts">
         <span>ATLANTE / GEOGRAFIA / VETTE</span>
         <p>{counts.g2.toLocaleString('it-IT')} dossier G2 · {counts.g1.toLocaleString('it-IT')} schede G1 · {counts.g0.toLocaleString('it-IT')} punti G0 caricati nella zona</p>

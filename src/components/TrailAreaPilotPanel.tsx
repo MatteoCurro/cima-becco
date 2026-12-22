@@ -69,7 +69,6 @@ export function TrailAreaPilotPanel({center,result,error,preview,onPreview,onUse
         {row.networkSource?null:row.role?<a className="btn btn-light" href={pilotResultHref(row)!}>Apri scheda ferrata</a>:
           /^[a-z0-9-]{1,160}$/.test(row.slug)&&<a className="btn btn-light" href={routeLink(row.slug,false)}>Apri traccia</a>}
       </div>}/>
-    {regionalActive&&regionalCurrent?.value&&<small>Fonte: <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> (ODbL)</small>}
     {mode!=='starts'&&found.length>limit&&<button className="cbv1-index__more" type="button" onClick={()=>setLimit(n=>n+18)}>Mostra altri risultati</button>}
   </section>;
 }

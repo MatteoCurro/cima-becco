@@ -256,7 +256,7 @@ test.describe('CimaBecco V1 — riconciliazione cartografica PR251', () => {
     ];
     const snapshot=()=>page.locator('.cb-atlas-map[role="application"]').first().evaluate((node,layerIds)=>{
       type Camera = { getLayer:(id:string)=>unknown;getLayoutProperty:(id:string,key:string)=>string|undefined;
-        getTerrain:()=>unknown;getPitch:()=>number;getStyle:()=>{sources:Record<string,{attribution?:string}>}; };
+        getTerrain:()=>unknown;getPitch:()=>number;getStyle:()=>{sources:Record<string,{attribution?:string}>}|undefined; };
       type Hook={memoizedState?:{current?:Camera};next?:Hook};
       type Fiber={memoizedState?:Hook;return?:Fiber};
       const host=node as unknown as Record<string,Fiber>;
@@ -268,7 +268,7 @@ test.describe('CimaBecco V1 — riconciliazione cartografica PR251', () => {
           if(typeof map?.getTerrain!=='function')continue;
           const layers=Object.fromEntries(layerIds.map(id=>[id,map.getLayer(id)?map.getLayoutProperty(id,'visibility')??'visible':null]));
           return {layers,terrain:Boolean(map.getTerrain()),pitch:map.getPitch(),
-            imageryCredit:map.getStyle().sources['cb-satellite-tiles']?.attribution??null};
+            imageryCredit:map.getStyle()?.sources?.['cb-satellite-tiles']?.attribution??null};
         }
         fiber=fiber.return;
       }
@@ -318,8 +318,10 @@ test.describe('CimaBecco V1 — riconciliazione cartografica PR251', () => {
     await page.goto('/rifugi/abate-carestia-antonio-cai-921200206/');
     const dossierMap=page.locator('.cb-atlas-map-wrap[data-presentation="detail"]');
     await expect(dossierMap).toBeVisible();
+    await expect.poll(snapshot,{timeout:22_000}).toMatchObject({terrain:true});
     const dossierOptions=dossierMap.locator('.cb-map-layer-switches');
-    await dossierOptions.getByText('Opzioni',{exact:true}).click();
+    await dossierOptions.locator('summary').click();
+    await expect(dossierOptions).toHaveAttribute('open','');
     await dossierOptions.getByRole('button',{name:'Vista satellitare',exact:true}).click();
     await expect.poll(snapshot,{timeout:22_000}).toMatchObject({terrain:true,layers:{
       'context-city':'none','context-roads':'none','cb-satellite-base':'visible',

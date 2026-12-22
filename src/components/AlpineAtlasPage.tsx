@@ -385,7 +385,7 @@ export function PlaceDetail({ place, onBack }: { place: AlpinePlace; onBack: str
         </section>
 
         <section id="cb-place-itineraries" className="cb-detail-group cb-location-section cb-location-itineraries" aria-label="Sentieri vicini">
-          <DetailSectionHeading kicker="03 / ESCURSIONI E ACCESSI" title="SENTIERI NEI DINTORNI." description="Tracce disponibili in zona: la vicinanza geometrica al percorso non certifica un accesso diretto."/>
+          <DetailSectionHeading kicker="03 / ESCURSIONI E ACCESSI" title="SENTIERI NEI DINTORNI."/>
           {loading?<p className="cb-atlas-loading">Recupero i sentieri cartografati…</p>:<>
             <RouteGroup title="PARTONO DA QUI" items={departures}/>
             <RouteGroup title="ARRIVANO QUI" items={arrivals}/>
@@ -405,10 +405,6 @@ export function PlaceDetail({ place, onBack }: { place: AlpinePlace; onBack: str
         <NearbyAtlasPlaces items={nearbyPlaces}/>
         <AtlasDossierBlocks record={place} placement="connections"/>
         <AtlasDossierBlocks record={place} placement="media"/>
-        <footer className="cb-location-credits">
-          Informazioni indicative e aggiornabili: verificare le condizioni reali sul territorio.
-        </footer>
-        <p className="cb-location-safety"><strong>IN MONTAGNA SERVE LA TESTA.</strong> Posizione, meteo, apertura e condizioni possono cambiare. Verifica con le fonti ufficiali prima di partire.</p>
     </>}
   </ThemedDetailLayout>;
 }
@@ -431,7 +427,6 @@ function TrekStageDetail({trek,stage}:{trek:TrekProject;stage:TrekSourceStage}) 
       .then(routes=>{if(alive)setStageRoutes(routes);});
     return ()=>{alive=false;};
   },[stage.geometryPath,stage.title,stage.gpxUrl,stage.sourceUrl]);
-  const lengthUnknown=typeof stage.reportedDistanceKm!=='number' && typeof stage.distanceKmDerived!=='number';
   return <ThemedDetailLayout category="trekking"
     backHref={parentHref}
     backLabel={"Torna a "+trek.title}
@@ -450,17 +445,13 @@ function TrekStageDetail({trek,stage}:{trek:TrekProject;stage:TrekSourceStage}) 
               {stageRoutes.length>1&&<p className="cb-location-muted-note">Segmento {index+1} — profilo non unito artificialmente ad altri tratti</p>}
               <ElevationProfile points={route.coordinates} height={145}/>
             </div>)}
-          <p className="cb-location-muted-note">Quote effettivamente presenti nella geometria sorgente; non costituiscono misure certificate sul campo.</p>
         </section>}
       <section className="cb-location-section" aria-label="Documentazione tappa">
       <p className="cb-atlas-eyebrow">SCHEDA TAPPA · FONTE DOCUMENTATA</p>
       <h2>{stage.sourceStageId}</h2>
       <p><strong>Ambito:</strong> {trek.stageScope||trek.region||"Trekking documentato"}</p>
-      <p><strong>Provenienza:</strong> {stage.sourceProvider||trek.source?.provider||"Fonte dell'itinerario"}</p>
       <p><a href={stage.sourceUrl} target="_blank" rel="noopener noreferrer">Descrizione originale della fonte <AtlasIcon name="arrow-up-right" size={14}/></a></p>
       {stage.gpxUrl&&<p><a href={stage.gpxUrl} target="_blank" rel="noopener noreferrer">GPX originale della tappa <AtlasIcon name="arrow-up-right" size={14}/></a></p>}
-      <p className="cb-location-muted-note">{stageRoutes.length? "La geometria proviene dal tracciato originale associato alla tappa dalla fonte ufficiale. Non certifica apertura o condizioni attuali.":"La geometria di questa tappa non è verificata: non mostriamo un percorso ipotetico."}</p>
-      <p className="cb-location-muted-note">La presenza di un rifugio nella guida non conferma apertura, disponibilità dei letti o possibilità di prenotazione.</p>
     </section></div>}
   >
     <DossierHero eyebrow={<><span className="cb-atlas-kind cb-atlas-kind--trek">{isVariant?'VARIANTE DOCUMENTATA':'TAPPA DOCUMENTATA'} · {stage.sourceStageId}</span></>} title={stage.title}
@@ -477,9 +468,7 @@ function TrekStageDetail({trek,stage}:{trek:TrekProject;stage:TrekSourceStage}) 
           ...(stage.reportedDifficulty?[{label:'Difficoltà originale',value:stage.reportedDifficulty}]:[]),
           {label:'Identificativo fonte',value:stage.sourceStageId},
         ]}/>
-        {lengthUnknown&&<p className="cb-location-muted-note">La lunghezza della singola tappa non è stata calcolata: il link GPX rimanda alla traccia ufficiale, senza inventare chilometri.</p>}
         {stage.editorial?.sourceDiscrepancy&&<p className="cb-location-alert">Indicazione della fonte: {stage.editorial.sourceDiscrepancy}</p>}
-        <p className="cb-location-alert">Tempi e difficoltà appartengono alla fonte indicata e non attestano condizioni attuali. Verifica chiusure, meteo, acqua e appoggi prima di partire.</p>
       </DossierHero>
     <DetailJumpNav items={[
       {id:'cb-trek-stage-passages',label:'Passaggi',icon:'route'},
@@ -488,15 +477,13 @@ function TrekStageDetail({trek,stage}:{trek:TrekProject;stage:TrekSourceStage}) 
       {id:'cb-trek-stage-navigation',label:'Le altre tappe',icon:'route'},
     ]}/>
     <section id="cb-trek-stage-passages" className="cb-detail-group cb-location-section cb-location-dossier">
-      <DetailSectionHeading kicker="01 / SVILUPPO" title="DAL PUNTO DI PARTENZA ALL’ARRIVO."
-        description="Sequenza di luoghi documentata dalla fonte. I nomi dei passaggi non sono punti GPS certificati né dichiarazioni di accesso."/>
+      <DetailSectionHeading kicker="01 / SVILUPPO" title="DAL PUNTO DI PARTENZA ALL’ARRIVO."/>
       <p>{stage.editorial?.description}</p>
       <h3>Luoghi e passaggi documentati dalla fonte</h3>
       <ol>{(stage.editorial?.passages??[]).map((name,i)=><li key={name+'-'+i}>{name}</li>)}</ol>
     </section>
     <section id="cb-trek-stage-planning" className="cb-detail-group cb-location-section cb-location-dossier">
-      <DetailSectionHeading kicker="02 / PIANIFICAZIONE" title="COME LEGGERE QUESTA TAPPA."
-        description="Indicazioni editoriali basate sulla descrizione di fonte, distinte dalle condizioni in tempo reale."/>
+      <DetailSectionHeading kicker="02 / PIANIFICAZIONE" title="COME LEGGERE QUESTA TAPPA."/>
       <p>{stage.editorial?.planning}</p>
       {stage.hasSourceNameContinuityReview&&<p className="cb-location-muted-note">La denominazione del luogo di inizio differisce da quella della tappa precedente: verificare il collegamento sulla fonte originale.</p>}
       {stage.quality?.sourceStageGraphJoinVerified===false&&<p className="cb-location-muted-note">L’identità tra questa tappa e singole relation OSM non è ancora verificata: nessun percorso combinato viene proposto automaticamente.</p>}
@@ -504,16 +491,14 @@ function TrekStageDetail({trek,stage}:{trek:TrekProject;stage:TrekSourceStage}) 
         {stage.gpxUrl&&<> · <a href={stage.gpxUrl} rel="noopener noreferrer" target="_blank">Apri la traccia GPX originale <AtlasIcon name="arrow-up-right" size={14}/></a></>}</p>
     </section>
     <section id="cb-trek-stage-stays" className="cb-detail-group cb-location-section cb-location-dossier">
-      <DetailSectionHeading kicker="03 / LOGISTICA" title="DOVE FERMARSI E DORMIRE."
-        description="Punti di appoggio e località citati dalla fonte. Il loro stato corrente non è verificato; i bivacchi non equivalgono a pernottamenti prenotabili."/>
+      <DetailSectionHeading kicker="03 / LOGISTICA" title="DOVE FERMARSI E DORMIRE."/>
       {(stage.accommodations??[]).length?
         <div className="cb-atlas-routes">{(stage.accommodations??[]).map((item,i)=>
           <TrekAccommodationItem item={item} key={item.name+'-'+i}/>)}</div>
         :<p className="cb-location-muted-note">Per questa variante la fonte non indica una struttura specifica verificata. Consulta il piano della tappa madre e la documentazione dell’ente, senza presumere la disponibilità di alloggi.</p>}
     </section>
     <section id="cb-trek-stage-navigation" className="cb-detail-group cb-location-section cb-location-dossier">
-      <DetailSectionHeading kicker="03 / CONTINUA" title="NAVIGA L’INTERO TREKKING."
-        description="L'ordine indica la successione pubblicata dalla fonte; non certifica il raccordo geometrico fra i capi tappa."/>
+      <DetailSectionHeading kicker="03 / CONTINUA" title="NAVIGA L’INTERO TREKKING."/>
       <div className="cb-atlas-routes">
         {previous&&<a href={stageHref(previous.slug)}><AtlasIcon name="arrow-left" size={14}/> Tappa precedente · {previous.number}: {previous.from} – {previous.to}</a>}
         {main&&<a href={stageHref(main.slug)}>Tappa principale {main.number} · {main.from} – {main.to} <AtlasIcon name="arrow-up-right" size={14}/></a>}
@@ -522,7 +507,6 @@ function TrekStageDetail({trek,stage}:{trek:TrekProject;stage:TrekSourceStage}) 
         {variants.map(item=><a key={item.slug} href={stageHref(item.slug)}>Variante documentata: {item.variantLabel} <AtlasIcon name="arrow-up-right" size={14}/></a>)}
       </div>
     </section>
-    <footer className="cb-location-credits">Testi editoriali Cima Becco e metadati riportati dalla fonte indicata. La cartografia, se presente, proviene dal GPX associato alla singola tappa; la continuità e la percorribilità attuali non sono garantite. Provenienza e attribuzioni nel registro centralizzato delle fonti.</footer>
   </ThemedDetailLayout>;
 }
 
@@ -584,7 +568,6 @@ function TrekDetail({ trek, onBack }: { trek: TrekProject; onBack: string }) {
             </p>}
             {trek.sourceContext==='iniziativa_storica_2022_2023'&&
               <p className="cb-location-muted-note">Itinerario documentato come iniziativa storica SAT: non è indicazione di un trekking attualmente attivo.</p>}
-            <p className="cb-location-alert">Le metriche e le tappe sono riportate dalla fonte indicata. Le relazioni OSM candidate non sono abbinate automaticamente alle tappe: continuità, accessibilità e percorribilità vanno verificate.</p>
       </DossierHero>
         <DetailJumpNav items={[
           ...((trek.documentedStages?.length||trek.documentedVariants?.length)?[{id:"cb-trek-sourced-stages",label:"Tappe di fonte",icon:"route" as const}]:[]),
@@ -594,8 +577,7 @@ function TrekDetail({ trek, onBack }: { trek: TrekProject; onBack: string }) {
         ]}/>
         {(Boolean(trek.documentedStages?.length)||Boolean(trek.documentedVariants?.length))&&
           <section id="cb-trek-sourced-stages" className="cb-detail-group cb-detail-group--first cb-location-section cb-location-dossier">
-            <DetailSectionHeading kicker="01 / FONTI" title="TAPPE DOCUMENTATE."
-              description="Sequenza e dati pubblicati dall'ente di riferimento. I GPX collegati appartengono alla fonte: non implicano una continuità verificata da Cima Becco."/>
+            <DetailSectionHeading kicker="01 / FONTI" title="TAPPE DOCUMENTATE."/>
             {trek.stageScope&&<p className="cb-location-muted-note">Ambito dell'elenco: {trek.stageScope}</p>}
             <div className="cb-atlas-routes">{(trek.documentedStages??[]).map(stage=>
               <div key={stage.sourceStageId} className="cb-trek-stage-entry">
@@ -639,8 +621,7 @@ function TrekDetail({ trek, onBack }: { trek: TrekProject; onBack: string }) {
             <a key={slug} href={`${import.meta.env.BASE_URL}route/${encodeURIComponent(slug)}/`}>Apri il segmento cartografico <AtlasIcon name="arrow-up-right" size={14}/> <small>{slug}</small></a>)}</div>
         </section>}
         <section id="cb-trek-accommodations" className="cb-detail-group cb-location-section cb-location-dossier">
-          <DetailSectionHeading kicker="03 / PERNOTTAMENTI" title="RIFUGI E POSTI TAPPA."
-            description="Rifugi, bivacchi e punti tappa esplicitamente nominati dalle fonti. La disponibilità non è confermata in tempo reale."/>
+          <DetailSectionHeading kicker="03 / PERNOTTAMENTI" title="RIFUGI E POSTI TAPPA."/>
           {(trek.accommodations??[]).length?
             <div className="cb-atlas-routes">{(trek.accommodations??[]).map((item,i)=>
               <TrekAccommodationItem item={item} key={item.name+'-'+i}/>)}</div>
@@ -655,12 +636,10 @@ function TrekDetail({ trek, onBack }: { trek: TrekProject; onBack: string }) {
             </div>}
           {!(trek.accommodations??[]).length&&!(trek.documentedStages??[]).some(stage=>(stage.accommodations??[]).length>0)&&
             <p className="cb-location-muted-note">Non abbiamo ancora una lista di posti tappa riconciliati con la fonte di questo trekking. Consulta la documentazione del gestore: non indichiamo rifugi solo perché vicini alla traccia.</p>}
-          <p className="cb-location-muted-note">Prenotazioni, aperture e stato dei bivacchi devono sempre essere verificati prima del trekking. I punti lungo il percorso non sono automaticamente pernottamenti disponibili.</p>
         </section>
         <AtlasDossierBlocks record={trek.atlas ?? {}} placement="core"/>
         <AtlasDossierBlocks record={trek.atlas ?? {}} placement="connections"/>
         <AtlasDossierBlocks record={trek.atlas ?? {}} placement="media"/>
-        <footer className="cb-location-credits">Dati escursionistici e geometrie dei singoli segmenti: verifica sempre segnaletica e condizioni prima della partenza.</footer>
   </ThemedDetailLayout>;
 }
 
