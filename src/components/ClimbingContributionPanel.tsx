@@ -7,7 +7,6 @@ import {CLIMBING_FIELDS,prepareClimbingPatch,readClimbingState,submitClimbingCon
 import {straightLineKm} from '../lib/nearbyAtlas';
 import {climbingGradeOptions,normalizeClimbingGradeScale} from '../lib/climbingGradeAdapter';
 import {findPotentialClimbingDuplicates,type ClimbingDuplicateSubject} from '../lib/climbingDuplicateCheck';
-import './climbingContributions.css';
 
 type Point={lat:number;lng:number};
 export type ClimbingSubject={id:string;kind:CuratedClimbingKind;name:string;

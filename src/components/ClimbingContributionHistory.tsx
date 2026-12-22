@@ -3,7 +3,6 @@ import {loadCuratedClimbing,type CuratedClimbingRow} from '../lib/climbingCurate
 import {buildClimbingPermalinks} from '../lib/climbingPermalinks.mjs';
 import {readApprovedClimbingCredits,readMyClimbingProposals,
   type ClimbingCredit,type ClimbingProposal} from '../lib/climbingContributions';
-import './climbingContributions.css';
 
 const actionName={edit:'Correzione',create:'Nuovo elemento',claim:'Rivendicazione tracciatore'};
 export function ClimbingContributionHistory({userId,publicOnly=false}:{

@@ -3,7 +3,6 @@ import {loadCuratedClimbing} from '../lib/climbingCurated';
 import {ClimbingProposalDiff,ClimbingVersionDiff} from './ClimbingRevisionDiff';
 import {readClimbingReviewQueue,reviewClimbingContribution,readClimbingEntityRevisions,
   revertClimbingEntity,readClimbingState,type ClimbingProposal} from '../lib/climbingContributions';
-import './climbingContributions.css';
 
 export function ClimbingModerationPanel({enabled}:{enabled:boolean}){
  const [rows,setRows]=useState<ClimbingProposal[]>([]);
