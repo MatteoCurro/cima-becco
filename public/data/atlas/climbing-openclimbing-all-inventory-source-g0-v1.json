@@ -1,11 +1,11 @@
 {
   "canonicalAtlasEntitiesAdded": 0,
   "countryCode": "it",
-  "generatedAt": "2026-12-16T15:32:09.770446+00:00",
+  "generatedAt": "2026-12-23T11:42:47.306147+00:00",
   "individualPagesAllowed": false,
   "isPublishedG1": false,
   "isPublishedG2": false,
-  "recordCount": 6441,
+  "recordCount": 6506,
   "records": [
     {
       "accessVerified": false,
@@ -205276,6 +205276,3153 @@
     },
     {
       "accessVerified": false,
+      "gradeReported": "7a",
+      "gradeSourceTag": "climbing:grade:french",
+      "gradeSystemReported": "french",
+      "id": "osm:node:14498609444",
+      "individualPageAllowed": false,
+      "lat": 36.798302,
+      "lengthMaxReportedM": null,
+      "lengthMinReportedM": null,
+      "lng": 14.9110602,
+      "name": "La natura not ti deludera",
+      "nestedCragSectorCandidate": false,
+      "originalMemberReferences": [],
+      "originalSourceTags": {
+        "climbing:grade:french": "7a"
+      },
+      "parentEvidence": [],
+      "pointMethod": "osm_node",
+      "qualityGate": "G0",
+      "relationStatus": "no_resolved_osm_parent",
+      "routeCountReported": null,
+      "safetyVerified": false,
+      "sectorIdentityVerified": false,
+      "seoIndexable": false,
+      "sourceCatalogue": "openclimbing_export",
+      "sourceCheckedAt": "2026-12-23T11:42:47.306147+00:00",
+      "sourceDeclaredParentRelationOsmId": null,
+      "sourceFamilyFriendlyReported": false,
+      "sourceGradeVariants": {
+        "climbing:grade:french": "7a"
+      },
+      "sourceHasImagesReported": false,
+      "sourceKind": "route",
+      "sourceLicence": "ODbL-1.0",
+      "sourceOnly": true,
+      "sourceProvider": "osm",
+      "sourceUrl": "https://www.openstreetmap.org/node/14498609444",
+      "uniqueAreaParentSourceIds": [],
+      "uniqueCragParentSourceIds": [],
+      "uniqueParentSourceIds": []
+    },
+    {
+      "accessVerified": false,
+      "gradeReported": "6b+",
+      "gradeSourceTag": "climbing:grade:french",
+      "gradeSystemReported": "french",
+      "id": "osm:node:14498696497",
+      "individualPageAllowed": false,
+      "lat": 36.7985046,
+      "lengthMaxReportedM": null,
+      "lengthMinReportedM": null,
+      "lng": 14.9111519,
+      "name": "Poesia della natura",
+      "nestedCragSectorCandidate": false,
+      "originalMemberReferences": [],
+      "originalSourceTags": {
+        "climbing:grade:french": "6b+"
+      },
+      "parentEvidence": [],
+      "pointMethod": "osm_node",
+      "qualityGate": "G0",
+      "relationStatus": "no_resolved_osm_parent",
+      "routeCountReported": null,
+      "safetyVerified": false,
+      "sectorIdentityVerified": false,
+      "seoIndexable": false,
+      "sourceCatalogue": "openclimbing_export",
+      "sourceCheckedAt": "2026-12-23T11:42:47.306147+00:00",
+      "sourceDeclaredParentRelationOsmId": null,
+      "sourceFamilyFriendlyReported": false,
+      "sourceGradeVariants": {
+        "climbing:grade:french": "6b+"
+      },
+      "sourceHasImagesReported": false,
+      "sourceKind": "route",
+      "sourceLicence": "ODbL-1.0",
+      "sourceOnly": true,
+      "sourceProvider": "osm",
+      "sourceUrl": "https://www.openstreetmap.org/node/14498696497",
+      "uniqueAreaParentSourceIds": [],
+      "uniqueCragParentSourceIds": [],
+      "uniqueParentSourceIds": []
+    },
+    {
+      "accessVerified": false,
+      "gradeReported": "5c+",
+      "gradeSourceTag": "climbing:grade:french",
+      "gradeSystemReported": "french",
+      "id": "osm:node:14498708467",
+      "individualPageAllowed": false,
+      "lat": 36.7987078,
+      "lengthMaxReportedM": null,
+      "lengthMinReportedM": null,
+      "lng": 14.9110767,
+      "name": "Warriors Torrelino",
+      "nestedCragSectorCandidate": false,
+      "originalMemberReferences": [],
+      "originalSourceTags": {
+        "climbing:grade:french": "5c+"
+      },
+      "parentEvidence": [],
+      "pointMethod": "osm_node",
+      "qualityGate": "G0",
+      "relationStatus": "no_resolved_osm_parent",
+      "routeCountReported": null,
+      "safetyVerified": false,
+      "sectorIdentityVerified": false,
+      "seoIndexable": false,
+      "sourceCatalogue": "openclimbing_export",
+      "sourceCheckedAt": "2026-12-23T11:42:47.306147+00:00",
+      "sourceDeclaredParentRelationOsmId": null,
+      "sourceFamilyFriendlyReported": false,
+      "sourceGradeVariants": {
+        "climbing:grade:french": "5c+"
+      },
+      "sourceHasImagesReported": false,
+      "sourceKind": "route",
+      "sourceLicence": "ODbL-1.0",
+      "sourceOnly": true,
+      "sourceProvider": "osm",
+      "sourceUrl": "https://www.openstreetmap.org/node/14498708467",
+      "uniqueAreaParentSourceIds": [],
+      "uniqueCragParentSourceIds": [],
+      "uniqueParentSourceIds": []
+    },
+    {
+      "accessVerified": false,
+      "gradeReported": "6a+",
+      "gradeSourceTag": "climbing:grade:french",
+      "gradeSystemReported": "french",
+      "id": "osm:node:14498753064",
+      "individualPageAllowed": false,
+      "lat": 36.7983759,
+      "lengthMaxReportedM": null,
+      "lengthMinReportedM": null,
+      "lng": 14.9110016,
+      "name": "Lira Negli",
+      "nestedCragSectorCandidate": false,
+      "originalMemberReferences": [],
+      "originalSourceTags": {
+        "climbing:grade:french": "6a+"
+      },
+      "parentEvidence": [],
+      "pointMethod": "osm_node",
+      "qualityGate": "G0",
+      "relationStatus": "no_resolved_osm_parent",
+      "routeCountReported": null,
+      "safetyVerified": false,
+      "sectorIdentityVerified": false,
+      "seoIndexable": false,
+      "sourceCatalogue": "openclimbing_export",
+      "sourceCheckedAt": "2026-12-23T11:42:47.306147+00:00",
+      "sourceDeclaredParentRelationOsmId": null,
+      "sourceFamilyFriendlyReported": false,
+      "sourceGradeVariants": {
+        "climbing:grade:french": "6a+"
+      },
+      "sourceHasImagesReported": false,
+      "sourceKind": "route",
+      "sourceLicence": "ODbL-1.0",
+      "sourceOnly": true,
+      "sourceProvider": "osm",
+      "sourceUrl": "https://www.openstreetmap.org/node/14498753064",
+      "uniqueAreaParentSourceIds": [],
+      "uniqueCragParentSourceIds": [],
+      "uniqueParentSourceIds": []
+    },
+    {
+      "accessVerified": false,
+      "gradeReported": null,
+      "gradeSourceTag": null,
+      "gradeSystemReported": null,
+      "id": "osm:node:14501706164",
+      "individualPageAllowed": false,
+      "lat": 42.3957726,
+      "lengthMaxReportedM": null,
+      "lengthMinReportedM": null,
+      "lng": 11.1037096,
+      "name": null,
+      "nestedCragSectorCandidate": false,
+      "originalMemberReferences": [],
+      "originalSourceTags": {},
+      "parentEvidence": [],
+      "pointMethod": "osm_node",
+      "qualityGate": "G0",
+      "relationStatus": "no_resolved_osm_parent",
+      "routeCountReported": null,
+      "safetyVerified": false,
+      "sectorIdentityVerified": false,
+      "seoIndexable": false,
+      "sourceCatalogue": "openclimbing_export",
+      "sourceCheckedAt": "2026-12-23T11:42:47.306147+00:00",
+      "sourceDeclaredParentRelationOsmId": null,
+      "sourceFamilyFriendlyReported": false,
+      "sourceGradeVariants": {},
+      "sourceHasImagesReported": false,
+      "sourceKind": "route_top",
+      "sourceLicence": "ODbL-1.0",
+      "sourceOnly": true,
+      "sourceProvider": "osm",
+      "sourceUrl": "https://www.openstreetmap.org/node/14501706164",
+      "uniqueAreaParentSourceIds": [],
+      "uniqueCragParentSourceIds": [],
+      "uniqueParentSourceIds": []
+    },
+    {
+      "accessVerified": false,
+      "gradeReported": "5c+",
+      "gradeSourceTag": "climbing:grade:french",
+      "gradeSystemReported": "french",
+      "id": "osm:node:14501764488",
+      "individualPageAllowed": false,
+      "lat": 42.3958001,
+      "lengthMaxReportedM": null,
+      "lengthMinReportedM": null,
+      "lng": 11.1043063,
+      "name": "Capo d'uomo",
+      "nestedCragSectorCandidate": false,
+      "originalMemberReferences": [],
+      "originalSourceTags": {
+        "climbing:bolted": "yes",
+        "climbing:grade:french": "5c+",
+        "climbing:sport": "yes"
+      },
+      "parentEvidence": [
+        {
+          "evidenceMethod": "osm_declared_parent_id",
+          "memberRoleReported": null,
+          "parentSourceId": "osm:relation:23130031",
+          "parentSourceKind": "crag"
+        },
+        {
+          "evidenceMethod": "osm_relation_member",
+          "memberRoleReported": null,
+          "parentSourceId": "osm:relation:23130031",
+          "parentSourceKind": "crag"
+        }
+      ],
+      "pointMethod": "osm_node",
+      "qualityGate": "G0",
+      "relationStatus": "single_crag_parent_source_only",
+      "routeCountReported": null,
+      "safetyVerified": false,
+      "sectorIdentityVerified": false,
+      "seoIndexable": false,
+      "sourceCatalogue": "openclimbing_export",
+      "sourceCheckedAt": "2026-12-23T11:42:47.306147+00:00",
+      "sourceClimbingTypesReported": [
+        "sport"
+      ],
+      "sourceDeclaredParentRelationOsmId": 23130031,
+      "sourceFamilyFriendlyReported": false,
+      "sourceGradeVariants": {
+        "climbing:grade:french": "5c+"
+      },
+      "sourceHasImagesReported": false,
+      "sourceKind": "route",
+      "sourceLicence": "ODbL-1.0",
+      "sourceOnly": true,
+      "sourceProvider": "osm",
+      "sourceUrl": "https://www.openstreetmap.org/node/14501764488",
+      "uniqueAreaParentSourceIds": [],
+      "uniqueCragParentSourceIds": [
+        "osm:relation:23130031"
+      ],
+      "uniqueParentSourceIds": [
+        "osm:relation:23130031"
+      ]
+    },
+    {
+      "accessVerified": false,
+      "gradeReported": "5c",
+      "gradeSourceTag": "climbing:grade:french",
+      "gradeSystemReported": "french",
+      "id": "osm:node:14501764489",
+      "individualPageAllowed": false,
+      "lat": 42.3958098,
+      "lengthMaxReportedM": null,
+      "lengthMinReportedM": null,
+      "lng": 11.1042701,
+      "name": "Il mare d'inverno",
+      "nestedCragSectorCandidate": false,
+      "originalMemberReferences": [],
+      "originalSourceTags": {
+        "climbing:bolted": "yes",
+        "climbing:grade:french": "5c",
+        "climbing:sport": "yes"
+      },
+      "parentEvidence": [
+        {
+          "evidenceMethod": "osm_declared_parent_id",
+          "memberRoleReported": null,
+          "parentSourceId": "osm:relation:23130031",
+          "parentSourceKind": "crag"
+        },
+        {
+          "evidenceMethod": "osm_relation_member",
+          "memberRoleReported": null,
+          "parentSourceId": "osm:relation:23130031",
+          "parentSourceKind": "crag"
+        }
+      ],
+      "pointMethod": "osm_node",
+      "qualityGate": "G0",
+      "relationStatus": "single_crag_parent_source_only",
+      "routeCountReported": null,
+      "safetyVerified": false,
+      "sectorIdentityVerified": false,
+      "seoIndexable": false,
+      "sourceCatalogue": "openclimbing_export",
+      "sourceCheckedAt": "2026-12-23T11:42:47.306147+00:00",
+      "sourceClimbingTypesReported": [
+        "sport"
+      ],
+      "sourceDeclaredParentRelationOsmId": 23130031,
+      "sourceFamilyFriendlyReported": false,
+      "sourceGradeVariants": {
+        "climbing:grade:french": "5c"
+      },
+      "sourceHasImagesReported": false,
+      "sourceKind": "route",
+      "sourceLicence": "ODbL-1.0",
+      "sourceOnly": true,
+      "sourceProvider": "osm",
+      "sourceUrl": "https://www.openstreetmap.org/node/14501764489",
+      "uniqueAreaParentSourceIds": [],
+      "uniqueCragParentSourceIds": [
+        "osm:relation:23130031"
+      ],
+      "uniqueParentSourceIds": [
+        "osm:relation:23130031"
+      ]
+    },
+    {
+      "accessVerified": false,
+      "gradeReported": "5c+",
+      "gradeSourceTag": "climbing:grade:french",
+      "gradeSystemReported": "french",
+      "id": "osm:node:14501764490",
+      "individualPageAllowed": false,
+      "lat": 42.3958106,
+      "lengthMaxReportedM": null,
+      "lengthMinReportedM": null,
+      "lng": 11.1042262,
+      "name": "L'isola persa",
+      "nestedCragSectorCandidate": false,
+      "originalMemberReferences": [],
+      "originalSourceTags": {
+        "climbing:bolted": "yes",
+        "climbing:grade:french": "5c+",
+        "climbing:sport": "yes"
+      },
+      "parentEvidence": [
+        {
+          "evidenceMethod": "osm_declared_parent_id",
+          "memberRoleReported": null,
+          "parentSourceId": "osm:relation:23130031",
+          "parentSourceKind": "crag"
+        },
+        {
+          "evidenceMethod": "osm_relation_member",
+          "memberRoleReported": null,
+          "parentSourceId": "osm:relation:23130031",
+          "parentSourceKind": "crag"
+        }
+      ],
+      "pointMethod": "osm_node",
+      "qualityGate": "G0",
+      "relationStatus": "single_crag_parent_source_only",
+      "routeCountReported": null,
+      "safetyVerified": false,
+      "sectorIdentityVerified": false,
+      "seoIndexable": false,
+      "sourceCatalogue": "openclimbing_export",
+      "sourceCheckedAt": "2026-12-23T11:42:47.306147+00:00",
+      "sourceClimbingTypesReported": [
+        "sport"
+      ],
+      "sourceDeclaredParentRelationOsmId": 23130031,
+      "sourceFamilyFriendlyReported": false,
+      "sourceGradeVariants": {
+        "climbing:grade:french": "5c+"
+      },
+      "sourceHasImagesReported": false,
+      "sourceKind": "route",
+      "sourceLicence": "ODbL-1.0",
+      "sourceOnly": true,
+      "sourceProvider": "osm",
+      "sourceUrl": "https://www.openstreetmap.org/node/14501764490",
+      "uniqueAreaParentSourceIds": [],
+      "uniqueCragParentSourceIds": [
+        "osm:relation:23130031"
+      ],
+      "uniqueParentSourceIds": [
+        "osm:relation:23130031"
+      ]
+    },
+    {
+      "accessVerified": false,
+      "gradeReported": "6a+",
+      "gradeSourceTag": "climbing:grade:french",
+      "gradeSystemReported": "french",
+      "id": "osm:node:14501764491",
+      "individualPageAllowed": false,
+      "lat": 42.3958023,
+      "lengthMaxReportedM": null,
+      "lengthMinReportedM": null,
+      "lng": 11.1041874,
+      "name": "Histeria",
+      "nestedCragSectorCandidate": false,
+      "originalMemberReferences": [],
+      "originalSourceTags": {
+        "climbing:bolted": "yes",
+        "climbing:grade:french": "6a+",
+        "climbing:sport": "yes"
+      },
+      "parentEvidence": [
+        {
+          "evidenceMethod": "osm_declared_parent_id",
+          "memberRoleReported": null,
+          "parentSourceId": "osm:relation:23130031",
+          "parentSourceKind": "crag"
+        },
+        {
+          "evidenceMethod": "osm_relation_member",
+          "memberRoleReported": null,
+          "parentSourceId": "osm:relation:23130031",
+          "parentSourceKind": "crag"
+        }
+      ],
+      "pointMethod": "osm_node",
+      "qualityGate": "G0",
+      "relationStatus": "single_crag_parent_source_only",
+      "routeCountReported": null,
+      "safetyVerified": false,
+      "sectorIdentityVerified": false,
+      "seoIndexable": false,
+      "sourceCatalogue": "openclimbing_export",
+      "sourceCheckedAt": "2026-12-23T11:42:47.306147+00:00",
+      "sourceClimbingTypesReported": [
+        "sport"
+      ],
+      "sourceDeclaredParentRelationOsmId": 23130031,
+      "sourceFamilyFriendlyReported": false,
+      "sourceGradeVariants": {
+        "climbing:grade:french": "6a+"
+      },
+      "sourceHasImagesReported": false,
+      "sourceKind": "route",
+      "sourceLicence": "ODbL-1.0",
+      "sourceOnly": true,
+      "sourceProvider": "osm",
+      "sourceUrl": "https://www.openstreetmap.org/node/14501764491",
+      "uniqueAreaParentSourceIds": [],
+      "uniqueCragParentSourceIds": [
+        "osm:relation:23130031"
+      ],
+      "uniqueParentSourceIds": [
+        "osm:relation:23130031"
+      ]
+    },
+    {
+      "accessVerified": false,
+      "gradeReported": "6a",
+      "gradeSourceTag": "climbing:grade:french",
+      "gradeSystemReported": "french",
+      "id": "osm:node:14501764492",
+      "individualPageAllowed": false,
+      "lat": 42.3957888,
+      "lengthMaxReportedM": null,
+      "lengthMinReportedM": null,
+      "lng": 11.10416,
+      "name": "Pilastro Bonatti",
+      "nestedCragSectorCandidate": false,
+      "originalMemberReferences": [],
+      "originalSourceTags": {
+        "climbing:bolted": "yes",
+        "climbing:grade:french": "6a",
+        "climbing:sport": "yes"
+      },
+      "parentEvidence": [
+        {
+          "evidenceMethod": "osm_declared_parent_id",
+          "memberRoleReported": null,
+          "parentSourceId": "osm:relation:23130031",
+          "parentSourceKind": "crag"
+        },
+        {
+          "evidenceMethod": "osm_relation_member",
+          "memberRoleReported": null,
+          "parentSourceId": "osm:relation:23130031",
+          "parentSourceKind": "crag"
+        }
+      ],
+      "pointMethod": "osm_node",
+      "qualityGate": "G0",
+      "relationStatus": "single_crag_parent_source_only",
+      "routeCountReported": null,
+      "safetyVerified": false,
+      "sectorIdentityVerified": false,
+      "seoIndexable": false,
+      "sourceCatalogue": "openclimbing_export",
+      "sourceCheckedAt": "2026-12-23T11:42:47.306147+00:00",
+      "sourceClimbingTypesReported": [
+        "sport"
+      ],
+      "sourceDeclaredParentRelationOsmId": 23130031,
+      "sourceFamilyFriendlyReported": false,
+      "sourceGradeVariants": {
+        "climbing:grade:french": "6a"
+      },
+      "sourceHasImagesReported": false,
+      "sourceKind": "route",
+      "sourceLicence": "ODbL-1.0",
+      "sourceOnly": true,
+      "sourceProvider": "osm",
+      "sourceUrl": "https://www.openstreetmap.org/node/14501764492",
+      "uniqueAreaParentSourceIds": [],
+      "uniqueCragParentSourceIds": [
+        "osm:relation:23130031"
+      ],
+      "uniqueParentSourceIds": [
+        "osm:relation:23130031"
+      ]
+    },
+    {
+      "accessVerified": false,
+      "gradeReported": "5c+",
+      "gradeSourceTag": "climbing:grade:french",
+      "gradeSystemReported": "french",
+      "id": "osm:node:14501764493",
+      "individualPageAllowed": false,
+      "lat": 42.3957849,
+      "lengthMaxReportedM": null,
+      "lengthMinReportedM": null,
+      "lng": 11.1041548,
+      "name": "Stalattiti (old)",
+      "nestedCragSectorCandidate": false,
+      "originalMemberReferences": [],
+      "originalSourceTags": {
+        "climbing:bolted": "yes",
+        "climbing:grade:french": "5c+",
+        "climbing:sport": "yes"
+      },
+      "parentEvidence": [
+        {
+          "evidenceMethod": "osm_declared_parent_id",
+          "memberRoleReported": null,
+          "parentSourceId": "osm:relation:23130031",
+          "parentSourceKind": "crag"
+        },
+        {
+          "evidenceMethod": "osm_relation_member",
+          "memberRoleReported": null,
+          "parentSourceId": "osm:relation:23130031",
+          "parentSourceKind": "crag"
+        }
+      ],
+      "pointMethod": "osm_node",
+      "qualityGate": "G0",
+      "relationStatus": "single_crag_parent_source_only",
+      "routeCountReported": null,
+      "safetyVerified": false,
+      "sectorIdentityVerified": false,
+      "seoIndexable": false,
+      "sourceCatalogue": "openclimbing_export",
+      "sourceCheckedAt": "2026-12-23T11:42:47.306147+00:00",
+      "sourceClimbingTypesReported": [
+        "sport"
+      ],
+      "sourceDeclaredParentRelationOsmId": 23130031,
+      "sourceFamilyFriendlyReported": false,
+      "sourceGradeVariants": {
+        "climbing:grade:french": "5c+"
+      },
+      "sourceHasImagesReported": false,
+      "sourceKind": "route",
+      "sourceLicence": "ODbL-1.0",
+      "sourceOnly": true,
+      "sourceProvider": "osm",
+      "sourceUrl": "https://www.openstreetmap.org/node/14501764493",
+      "uniqueAreaParentSourceIds": [],
+      "uniqueCragParentSourceIds": [
+        "osm:relation:23130031"
+      ],
+      "uniqueParentSourceIds": [
+        "osm:relation:23130031"
+      ]
+    },
+    {
+      "accessVerified": false,
+      "gradeReported": "6a+",
+      "gradeSourceTag": "climbing:grade:french",
+      "gradeSystemReported": "french",
+      "id": "osm:node:14501764494",
+      "individualPageAllowed": false,
+      "lat": 42.3957857,
+      "lengthMaxReportedM": null,
+      "lengthMinReportedM": null,
+      "lng": 11.1041141,
+      "name": "Stalattiti (new)",
+      "nestedCragSectorCandidate": false,
+      "originalMemberReferences": [],
+      "originalSourceTags": {
+        "climbing:bolted": "yes",
+        "climbing:grade:french": "6a+",
+        "climbing:sport": "yes"
+      },
+      "parentEvidence": [
+        {
+          "evidenceMethod": "osm_declared_parent_id",
+          "memberRoleReported": null,
+          "parentSourceId": "osm:relation:23130031",
+          "parentSourceKind": "crag"
+        },
+        {
+          "evidenceMethod": "osm_relation_member",
+          "memberRoleReported": null,
+          "parentSourceId": "osm:relation:23130031",
+          "parentSourceKind": "crag"
+        }
+      ],
+      "pointMethod": "osm_node",
+      "qualityGate": "G0",
+      "relationStatus": "single_crag_parent_source_only",
+      "routeCountReported": null,
+      "safetyVerified": false,
+      "sectorIdentityVerified": false,
+      "seoIndexable": false,
+      "sourceCatalogue": "openclimbing_export",
+      "sourceCheckedAt": "2026-12-23T11:42:47.306147+00:00",
+      "sourceClimbingTypesReported": [
+        "sport"
+      ],
+      "sourceDeclaredParentRelationOsmId": 23130031,
+      "sourceFamilyFriendlyReported": false,
+      "sourceGradeVariants": {
+        "climbing:grade:french": "6a+"
+      },
+      "sourceHasImagesReported": false,
+      "sourceKind": "route",
+      "sourceLicence": "ODbL-1.0",
+      "sourceOnly": true,
+      "sourceProvider": "osm",
+      "sourceUrl": "https://www.openstreetmap.org/node/14501764494",
+      "uniqueAreaParentSourceIds": [],
+      "uniqueCragParentSourceIds": [
+        "osm:relation:23130031"
+      ],
+      "uniqueParentSourceIds": [
+        "osm:relation:23130031"
+      ]
+    },
+    {
+      "accessVerified": false,
+      "gradeReported": "6a",
+      "gradeSourceTag": "climbing:grade:french",
+      "gradeSystemReported": "french",
+      "id": "osm:node:14501764495",
+      "individualPageAllowed": false,
+      "lat": 42.3957683,
+      "lengthMaxReportedM": null,
+      "lengthMinReportedM": null,
+      "lng": 11.1040806,
+      "name": "Omega",
+      "nestedCragSectorCandidate": false,
+      "originalMemberReferences": [],
+      "originalSourceTags": {
+        "climbing:bolted": "yes",
+        "climbing:grade:french": "6a",
+        "climbing:sport": "yes"
+      },
+      "parentEvidence": [
+        {
+          "evidenceMethod": "osm_declared_parent_id",
+          "memberRoleReported": null,
+          "parentSourceId": "osm:relation:23130031",
+          "parentSourceKind": "crag"
+        },
+        {
+          "evidenceMethod": "osm_relation_member",
+          "memberRoleReported": null,
+          "parentSourceId": "osm:relation:23130031",
+          "parentSourceKind": "crag"
+        }
+      ],
+      "pointMethod": "osm_node",
+      "qualityGate": "G0",
+      "relationStatus": "single_crag_parent_source_only",
+      "routeCountReported": null,
+      "safetyVerified": false,
+      "sectorIdentityVerified": false,
+      "seoIndexable": false,
+      "sourceCatalogue": "openclimbing_export",
+      "sourceCheckedAt": "2026-12-23T11:42:47.306147+00:00",
+      "sourceClimbingTypesReported": [
+        "sport"
+      ],
+      "sourceDeclaredParentRelationOsmId": 23130031,
+      "sourceFamilyFriendlyReported": false,
+      "sourceGradeVariants": {
+        "climbing:grade:french": "6a"
+      },
+      "sourceHasImagesReported": false,
+      "sourceKind": "route",
+      "sourceLicence": "ODbL-1.0",
+      "sourceOnly": true,
+      "sourceProvider": "osm",
+      "sourceUrl": "https://www.openstreetmap.org/node/14501764495",
+      "uniqueAreaParentSourceIds": [],
+      "uniqueCragParentSourceIds": [
+        "osm:relation:23130031"
+      ],
+      "uniqueParentSourceIds": [
+        "osm:relation:23130031"
+      ]
+    },
+    {
+      "accessVerified": false,
+      "gradeReported": "6b",
+      "gradeSourceTag": "climbing:grade:french",
+      "gradeSystemReported": "french",
+      "id": "osm:node:14501764496",
+      "individualPageAllowed": false,
+      "lat": 42.3957599,
+      "lengthMaxReportedM": null,
+      "lengthMinReportedM": null,
+      "lng": 11.1040469,
+      "name": "Spirito saraceno",
+      "nestedCragSectorCandidate": false,
+      "originalMemberReferences": [],
+      "originalSourceTags": {
+        "climbing:bolted": "yes",
+        "climbing:grade:french": "6b",
+        "climbing:sport": "yes"
+      },
+      "parentEvidence": [
+        {
+          "evidenceMethod": "osm_declared_parent_id",
+          "memberRoleReported": null,
+          "parentSourceId": "osm:relation:23130031",
+          "parentSourceKind": "crag"
+        },
+        {
+          "evidenceMethod": "osm_relation_member",
+          "memberRoleReported": null,
+          "parentSourceId": "osm:relation:23130031",
+          "parentSourceKind": "crag"
+        }
+      ],
+      "pointMethod": "osm_node",
+      "qualityGate": "G0",
+      "relationStatus": "single_crag_parent_source_only",
+      "routeCountReported": null,
+      "safetyVerified": false,
+      "sectorIdentityVerified": false,
+      "seoIndexable": false,
+      "sourceCatalogue": "openclimbing_export",
+      "sourceCheckedAt": "2026-12-23T11:42:47.306147+00:00",
+      "sourceClimbingTypesReported": [
+        "sport"
+      ],
+      "sourceDeclaredParentRelationOsmId": 23130031,
+      "sourceFamilyFriendlyReported": false,
+      "sourceGradeVariants": {
+        "climbing:grade:french": "6b"
+      },
+      "sourceHasImagesReported": false,
+      "sourceKind": "route",
+      "sourceLicence": "ODbL-1.0",
+      "sourceOnly": true,
+      "sourceProvider": "osm",
+      "sourceUrl": "https://www.openstreetmap.org/node/14501764496",
+      "uniqueAreaParentSourceIds": [],
+      "uniqueCragParentSourceIds": [
+        "osm:relation:23130031"
+      ],
+      "uniqueParentSourceIds": [
+        "osm:relation:23130031"
+      ]
+    },
+    {
+      "accessVerified": false,
+      "gradeReported": "6c",
+      "gradeSourceTag": "climbing:grade:french",
+      "gradeSystemReported": "french",
+      "id": "osm:node:14501764497",
+      "individualPageAllowed": false,
+      "lat": 42.3957561,
+      "lengthMaxReportedM": null,
+      "lengthMinReportedM": null,
+      "lng": 11.1040131,
+      "name": "Fulmicotone (new)",
+      "nestedCragSectorCandidate": false,
+      "originalMemberReferences": [],
+      "originalSourceTags": {
+        "climbing:bolted": "yes",
+        "climbing:grade:french": "6c",
+        "climbing:sport": "yes"
+      },
+      "parentEvidence": [
+        {
+          "evidenceMethod": "osm_declared_parent_id",
+          "memberRoleReported": null,
+          "parentSourceId": "osm:relation:23130031",
+          "parentSourceKind": "crag"
+        },
+        {
+          "evidenceMethod": "osm_relation_member",
+          "memberRoleReported": null,
+          "parentSourceId": "osm:relation:23130031",
+          "parentSourceKind": "crag"
+        }
+      ],
+      "pointMethod": "osm_node",
+      "qualityGate": "G0",
+      "relationStatus": "single_crag_parent_source_only",
+      "routeCountReported": null,
+      "safetyVerified": false,
+      "sectorIdentityVerified": false,
+      "seoIndexable": false,
+      "sourceCatalogue": "openclimbing_export",
+      "sourceCheckedAt": "2026-12-23T11:42:47.306147+00:00",
+      "sourceClimbingTypesReported": [
+        "sport"
+      ],
+      "sourceDeclaredParentRelationOsmId": 23130031,
+      "sourceFamilyFriendlyReported": false,
+      "sourceGradeVariants": {
+        "climbing:grade:french": "6c"
+      },
+      "sourceHasImagesReported": false,
+      "sourceKind": "route",
+      "sourceLicence": "ODbL-1.0",
+      "sourceOnly": true,
+      "sourceProvider": "osm",
+      "sourceUrl": "https://www.openstreetmap.org/node/14501764497",
+      "uniqueAreaParentSourceIds": [],
+      "uniqueCragParentSourceIds": [
+        "osm:relation:23130031"
+      ],
+      "uniqueParentSourceIds": [
+        "osm:relation:23130031"
+      ]
+    },
+    {
+      "accessVerified": false,
+      "gradeReported": "6c+",
+      "gradeSourceTag": "climbing:grade:french",
+      "gradeSystemReported": "french",
+      "id": "osm:node:14501764498",
+      "individualPageAllowed": false,
+      "lat": 42.3957521,
+      "lengthMaxReportedM": null,
+      "lengthMinReportedM": null,
+      "lng": 11.1039799,
+      "name": "Fulmicotone (old)",
+      "nestedCragSectorCandidate": false,
+      "originalMemberReferences": [],
+      "originalSourceTags": {
+        "climbing:bolted": "yes",
+        "climbing:grade:french": "6c+",
+        "climbing:sport": "yes"
+      },
+      "parentEvidence": [
+        {
+          "evidenceMethod": "osm_declared_parent_id",
+          "memberRoleReported": null,
+          "parentSourceId": "osm:relation:23130031",
+          "parentSourceKind": "crag"
+        },
+        {
+          "evidenceMethod": "osm_relation_member",
+          "memberRoleReported": null,
+          "parentSourceId": "osm:relation:23130031",
+          "parentSourceKind": "crag"
+        }
+      ],
+      "pointMethod": "osm_node",
+      "qualityGate": "G0",
+      "relationStatus": "single_crag_parent_source_only",
+      "routeCountReported": null,
+      "safetyVerified": false,
+      "sectorIdentityVerified": false,
+      "seoIndexable": false,
+      "sourceCatalogue": "openclimbing_export",
+      "sourceCheckedAt": "2026-12-23T11:42:47.306147+00:00",
+      "sourceClimbingTypesReported": [
+        "sport"
+      ],
+      "sourceDeclaredParentRelationOsmId": 23130031,
+      "sourceFamilyFriendlyReported": false,
+      "sourceGradeVariants": {
+        "climbing:grade:french": "6c+"
+      },
+      "sourceHasImagesReported": false,
+      "sourceKind": "route",
+      "sourceLicence": "ODbL-1.0",
+      "sourceOnly": true,
+      "sourceProvider": "osm",
+      "sourceUrl": "https://www.openstreetmap.org/node/14501764498",
+      "uniqueAreaParentSourceIds": [],
+      "uniqueCragParentSourceIds": [
+        "osm:relation:23130031"
+      ],
+      "uniqueParentSourceIds": [
+        "osm:relation:23130031"
+      ]
+    },
+    {
+      "accessVerified": false,
+      "gradeReported": "6c",
+      "gradeSourceTag": "climbing:grade:french",
+      "gradeSystemReported": "french",
+      "id": "osm:node:14501764499",
+      "individualPageAllowed": false,
+      "lat": 42.3957522,
+      "lengthMaxReportedM": null,
+      "lengthMinReportedM": null,
+      "lng": 11.1039725,
+      "name": "Barabba",
+      "nestedCragSectorCandidate": false,
+      "originalMemberReferences": [],
+      "originalSourceTags": {
+        "climbing:bolted": "yes",
+        "climbing:grade:french": "6c",
+        "climbing:sport": "yes"
+      },
+      "parentEvidence": [
+        {
+          "evidenceMethod": "osm_declared_parent_id",
+          "memberRoleReported": null,
+          "parentSourceId": "osm:relation:23130031",
+          "parentSourceKind": "crag"
+        },
+        {
+          "evidenceMethod": "osm_relation_member",
+          "memberRoleReported": null,
+          "parentSourceId": "osm:relation:23130031",
+          "parentSourceKind": "crag"
+        }
+      ],
+      "pointMethod": "osm_node",
+      "qualityGate": "G0",
+      "relationStatus": "single_crag_parent_source_only",
+      "routeCountReported": null,
+      "safetyVerified": false,
+      "sectorIdentityVerified": false,
+      "seoIndexable": false,
+      "sourceCatalogue": "openclimbing_export",
+      "sourceCheckedAt": "2026-12-23T11:42:47.306147+00:00",
+      "sourceClimbingTypesReported": [
+        "sport"
+      ],
+      "sourceDeclaredParentRelationOsmId": 23130031,
+      "sourceFamilyFriendlyReported": false,
+      "sourceGradeVariants": {
+        "climbing:grade:french": "6c"
+      },
+      "sourceHasImagesReported": false,
+      "sourceKind": "route",
+      "sourceLicence": "ODbL-1.0",
+      "sourceOnly": true,
+      "sourceProvider": "osm",
+      "sourceUrl": "https://www.openstreetmap.org/node/14501764499",
+      "uniqueAreaParentSourceIds": [],
+      "uniqueCragParentSourceIds": [
+        "osm:relation:23130031"
+      ],
+      "uniqueParentSourceIds": [
+        "osm:relation:23130031"
+      ]
+    },
+    {
+      "accessVerified": false,
+      "gradeReported": "6c+",
+      "gradeSourceTag": "climbing:grade:french",
+      "gradeSystemReported": "french",
+      "id": "osm:node:14501764500",
+      "individualPageAllowed": false,
+      "lat": 42.395753,
+      "lengthMaxReportedM": null,
+      "lengthMinReportedM": null,
+      "lng": 11.1039333,
+      "name": "Le confessioni di Suor Germana L2",
+      "nestedCragSectorCandidate": false,
+      "originalMemberReferences": [],
+      "originalSourceTags": {
+        "climbing:bolted": "yes",
+        "climbing:grade:french": "6c+",
+        "climbing:multipitch": "yes",
+        "climbing:sport": "yes"
+      },
+      "parentEvidence": [
+        {
+          "evidenceMethod": "osm_declared_parent_id",
+          "memberRoleReported": null,
+          "parentSourceId": "osm:relation:23130031",
+          "parentSourceKind": "crag"
+        },
+        {
+          "evidenceMethod": "osm_relation_member",
+          "memberRoleReported": null,
+          "parentSourceId": "osm:relation:23130031",
+          "parentSourceKind": "crag"
+        }
+      ],
+      "pointMethod": "osm_node",
+      "qualityGate": "G0",
+      "relationStatus": "single_crag_parent_source_only",
+      "routeCountReported": null,
+      "safetyVerified": false,
+      "sectorIdentityVerified": false,
+      "seoIndexable": false,
+      "sourceCatalogue": "openclimbing_export",
+      "sourceCheckedAt": "2026-12-23T11:42:47.306147+00:00",
+      "sourceClimbingTypesReported": [
+        "sport",
+        "multipitch"
+      ],
+      "sourceDeclaredParentRelationOsmId": 23130031,
+      "sourceFamilyFriendlyReported": false,
+      "sourceGradeVariants": {
+        "climbing:grade:french": "6c+"
+      },
+      "sourceHasImagesReported": false,
+      "sourceKind": "route",
+      "sourceLicence": "ODbL-1.0",
+      "sourceOnly": true,
+      "sourceProvider": "osm",
+      "sourceUrl": "https://www.openstreetmap.org/node/14501764500",
+      "uniqueAreaParentSourceIds": [],
+      "uniqueCragParentSourceIds": [
+        "osm:relation:23130031"
+      ],
+      "uniqueParentSourceIds": [
+        "osm:relation:23130031"
+      ]
+    },
+    {
+      "accessVerified": false,
+      "gradeReported": "6b+",
+      "gradeSourceTag": "climbing:grade:french",
+      "gradeSystemReported": "french",
+      "id": "osm:node:14501798601",
+      "individualPageAllowed": false,
+      "lat": 42.3957531,
+      "lengthMaxReportedM": null,
+      "lengthMinReportedM": null,
+      "lng": 11.1039255,
+      "name": "Le confessioni di Suor Germana L1",
+      "nestedCragSectorCandidate": false,
+      "originalMemberReferences": [],
+      "originalSourceTags": {
+        "climbing:bolted": "yes",
+        "climbing:grade:french": "6b+",
+        "climbing:sport": "yes"
+      },
+      "parentEvidence": [
+        {
+          "evidenceMethod": "osm_declared_parent_id",
+          "memberRoleReported": null,
+          "parentSourceId": "osm:relation:23130031",
+          "parentSourceKind": "crag"
+        },
+        {
+          "evidenceMethod": "osm_relation_member",
+          "memberRoleReported": null,
+          "parentSourceId": "osm:relation:23130031",
+          "parentSourceKind": "crag"
+        }
+      ],
+      "pointMethod": "osm_node",
+      "qualityGate": "G0",
+      "relationStatus": "single_crag_parent_source_only",
+      "routeCountReported": null,
+      "safetyVerified": false,
+      "sectorIdentityVerified": false,
+      "seoIndexable": false,
+      "sourceCatalogue": "openclimbing_export",
+      "sourceCheckedAt": "2026-12-23T11:42:47.306147+00:00",
+      "sourceClimbingTypesReported": [
+        "sport"
+      ],
+      "sourceDeclaredParentRelationOsmId": 23130031,
+      "sourceFamilyFriendlyReported": false,
+      "sourceGradeVariants": {
+        "climbing:grade:french": "6b+"
+      },
+      "sourceHasImagesReported": false,
+      "sourceKind": "route",
+      "sourceLicence": "ODbL-1.0",
+      "sourceOnly": true,
+      "sourceProvider": "osm",
+      "sourceUrl": "https://www.openstreetmap.org/node/14501798601",
+      "uniqueAreaParentSourceIds": [],
+      "uniqueCragParentSourceIds": [
+        "osm:relation:23130031"
+      ],
+      "uniqueParentSourceIds": [
+        "osm:relation:23130031"
+      ]
+    },
+    {
+      "accessVerified": false,
+      "gradeReported": "6b",
+      "gradeSourceTag": "climbing:grade:french",
+      "gradeSystemReported": "french",
+      "id": "osm:node:14501798602",
+      "individualPageAllowed": false,
+      "lat": 42.3957814,
+      "lengthMaxReportedM": null,
+      "lengthMinReportedM": null,
+      "lng": 11.1038534,
+      "name": "Capo caccia L2",
+      "nestedCragSectorCandidate": false,
+      "originalMemberReferences": [],
+      "originalSourceTags": {
+        "climbing:bolted": "yes",
+        "climbing:grade:french": "6b",
+        "climbing:multipitch": "yes",
+        "climbing:sport": "yes"
+      },
+      "parentEvidence": [
+        {
+          "evidenceMethod": "osm_declared_parent_id",
+          "memberRoleReported": null,
+          "parentSourceId": "osm:relation:23130031",
+          "parentSourceKind": "crag"
+        },
+        {
+          "evidenceMethod": "osm_relation_member",
+          "memberRoleReported": null,
+          "parentSourceId": "osm:relation:23130031",
+          "parentSourceKind": "crag"
+        }
+      ],
+      "pointMethod": "osm_node",
+      "qualityGate": "G0",
+      "relationStatus": "single_crag_parent_source_only",
+      "routeCountReported": null,
+      "safetyVerified": false,
+      "sectorIdentityVerified": false,
+      "seoIndexable": false,
+      "sourceCatalogue": "openclimbing_export",
+      "sourceCheckedAt": "2026-12-23T11:42:47.306147+00:00",
+      "sourceClimbingTypesReported": [
+        "sport",
+        "multipitch"
+      ],
+      "sourceDeclaredParentRelationOsmId": 23130031,
+      "sourceFamilyFriendlyReported": false,
+      "sourceGradeVariants": {
+        "climbing:grade:french": "6b"
+      },
+      "sourceHasImagesReported": false,
+      "sourceKind": "route",
+      "sourceLicence": "ODbL-1.0",
+      "sourceOnly": true,
+      "sourceProvider": "osm",
+      "sourceUrl": "https://www.openstreetmap.org/node/14501798602",
+      "uniqueAreaParentSourceIds": [],
+      "uniqueCragParentSourceIds": [
+        "osm:relation:23130031"
+      ],
+      "uniqueParentSourceIds": [
+        "osm:relation:23130031"
+      ]
+    },
+    {
+      "accessVerified": false,
+      "gradeReported": "6b+",
+      "gradeSourceTag": "climbing:grade:french",
+      "gradeSystemReported": "french",
+      "id": "osm:node:14501798603",
+      "individualPageAllowed": false,
+      "lat": 42.3957813,
+      "lengthMaxReportedM": null,
+      "lengthMinReportedM": null,
+      "lng": 11.1038614,
+      "name": "Capo caccia L1",
+      "nestedCragSectorCandidate": false,
+      "originalMemberReferences": [],
+      "originalSourceTags": {
+        "climbing:bolted": "yes",
+        "climbing:grade:french": "6b+",
+        "climbing:sport": "yes"
+      },
+      "parentEvidence": [
+        {
+          "evidenceMethod": "osm_declared_parent_id",
+          "memberRoleReported": null,
+          "parentSourceId": "osm:relation:23130031",
+          "parentSourceKind": "crag"
+        },
+        {
+          "evidenceMethod": "osm_relation_member",
+          "memberRoleReported": null,
+          "parentSourceId": "osm:relation:23130031",
+          "parentSourceKind": "crag"
+        }
+      ],
+      "pointMethod": "osm_node",
+      "qualityGate": "G0",
+      "relationStatus": "single_crag_parent_source_only",
+      "routeCountReported": null,
+      "safetyVerified": false,
+      "sectorIdentityVerified": false,
+      "seoIndexable": false,
+      "sourceCatalogue": "openclimbing_export",
+      "sourceCheckedAt": "2026-12-23T11:42:47.306147+00:00",
+      "sourceClimbingTypesReported": [
+        "sport"
+      ],
+      "sourceDeclaredParentRelationOsmId": 23130031,
+      "sourceFamilyFriendlyReported": false,
+      "sourceGradeVariants": {
+        "climbing:grade:french": "6b+"
+      },
+      "sourceHasImagesReported": false,
+      "sourceKind": "route",
+      "sourceLicence": "ODbL-1.0",
+      "sourceOnly": true,
+      "sourceProvider": "osm",
+      "sourceUrl": "https://www.openstreetmap.org/node/14501798603",
+      "uniqueAreaParentSourceIds": [],
+      "uniqueCragParentSourceIds": [
+        "osm:relation:23130031"
+      ],
+      "uniqueParentSourceIds": [
+        "osm:relation:23130031"
+      ]
+    },
+    {
+      "accessVerified": false,
+      "gradeReported": "6b+",
+      "gradeSourceTag": "climbing:grade:french",
+      "gradeSystemReported": "french",
+      "id": "osm:node:14501798604",
+      "individualPageAllowed": false,
+      "lat": 42.3957685,
+      "lengthMaxReportedM": null,
+      "lengthMinReportedM": null,
+      "lng": 11.1038313,
+      "name": "Tarabaralla",
+      "nestedCragSectorCandidate": false,
+      "originalMemberReferences": [],
+      "originalSourceTags": {
+        "climbing:bolted": "yes",
+        "climbing:grade:french": "6b+",
+        "climbing:sport": "yes"
+      },
+      "parentEvidence": [
+        {
+          "evidenceMethod": "osm_declared_parent_id",
+          "memberRoleReported": null,
+          "parentSourceId": "osm:relation:23130031",
+          "parentSourceKind": "crag"
+        },
+        {
+          "evidenceMethod": "osm_relation_member",
+          "memberRoleReported": null,
+          "parentSourceId": "osm:relation:23130031",
+          "parentSourceKind": "crag"
+        }
+      ],
+      "pointMethod": "osm_node",
+      "qualityGate": "G0",
+      "relationStatus": "single_crag_parent_source_only",
+      "routeCountReported": null,
+      "safetyVerified": false,
+      "sectorIdentityVerified": false,
+      "seoIndexable": false,
+      "sourceCatalogue": "openclimbing_export",
+      "sourceCheckedAt": "2026-12-23T11:42:47.306147+00:00",
+      "sourceClimbingTypesReported": [
+        "sport"
+      ],
+      "sourceDeclaredParentRelationOsmId": 23130031,
+      "sourceFamilyFriendlyReported": false,
+      "sourceGradeVariants": {
+        "climbing:grade:french": "6b+"
+      },
+      "sourceHasImagesReported": false,
+      "sourceKind": "route",
+      "sourceLicence": "ODbL-1.0",
+      "sourceOnly": true,
+      "sourceProvider": "osm",
+      "sourceUrl": "https://www.openstreetmap.org/node/14501798604",
+      "uniqueAreaParentSourceIds": [],
+      "uniqueCragParentSourceIds": [
+        "osm:relation:23130031"
+      ],
+      "uniqueParentSourceIds": [
+        "osm:relation:23130031"
+      ]
+    },
+    {
+      "accessVerified": false,
+      "gradeReported": "6a+",
+      "gradeSourceTag": "climbing:grade:french",
+      "gradeSystemReported": "french",
+      "id": "osm:node:14501798605",
+      "individualPageAllowed": false,
+      "lat": 42.3957191,
+      "lengthMaxReportedM": null,
+      "lengthMinReportedM": null,
+      "lng": 11.1038177,
+      "name": "Il sogno di Maria",
+      "nestedCragSectorCandidate": false,
+      "originalMemberReferences": [],
+      "originalSourceTags": {
+        "climbing:bolted": "yes",
+        "climbing:grade:french": "6a+",
+        "climbing:sport": "yes"
+      },
+      "parentEvidence": [
+        {
+          "evidenceMethod": "osm_declared_parent_id",
+          "memberRoleReported": null,
+          "parentSourceId": "osm:relation:23130031",
+          "parentSourceKind": "crag"
+        },
+        {
+          "evidenceMethod": "osm_relation_member",
+          "memberRoleReported": null,
+          "parentSourceId": "osm:relation:23130031",
+          "parentSourceKind": "crag"
+        }
+      ],
+      "pointMethod": "osm_node",
+      "qualityGate": "G0",
+      "relationStatus": "single_crag_parent_source_only",
+      "routeCountReported": null,
+      "safetyVerified": false,
+      "sectorIdentityVerified": false,
+      "seoIndexable": false,
+      "sourceCatalogue": "openclimbing_export",
+      "sourceCheckedAt": "2026-12-23T11:42:47.306147+00:00",
+      "sourceClimbingTypesReported": [
+        "sport"
+      ],
+      "sourceDeclaredParentRelationOsmId": 23130031,
+      "sourceFamilyFriendlyReported": false,
+      "sourceGradeVariants": {
+        "climbing:grade:french": "6a+"
+      },
+      "sourceHasImagesReported": false,
+      "sourceKind": "route",
+      "sourceLicence": "ODbL-1.0",
+      "sourceOnly": true,
+      "sourceProvider": "osm",
+      "sourceUrl": "https://www.openstreetmap.org/node/14501798605",
+      "uniqueAreaParentSourceIds": [],
+      "uniqueCragParentSourceIds": [
+        "osm:relation:23130031"
+      ],
+      "uniqueParentSourceIds": [
+        "osm:relation:23130031"
+      ]
+    },
+    {
+      "accessVerified": false,
+      "gradeReported": "7a",
+      "gradeSourceTag": "climbing:grade:french",
+      "gradeSystemReported": "french",
+      "id": "osm:node:14501798606",
+      "individualPageAllowed": false,
+      "lat": 42.3957106,
+      "lengthMaxReportedM": null,
+      "lengthMinReportedM": null,
+      "lng": 11.1037891,
+      "name": "GAB L2",
+      "nestedCragSectorCandidate": false,
+      "originalMemberReferences": [],
+      "originalSourceTags": {
+        "climbing:bolted": "yes",
+        "climbing:grade:french": "7a",
+        "climbing:multipitch": "yes",
+        "climbing:sport": "yes"
+      },
+      "parentEvidence": [
+        {
+          "evidenceMethod": "osm_declared_parent_id",
+          "memberRoleReported": null,
+          "parentSourceId": "osm:relation:23130031",
+          "parentSourceKind": "crag"
+        },
+        {
+          "evidenceMethod": "osm_relation_member",
+          "memberRoleReported": null,
+          "parentSourceId": "osm:relation:23130031",
+          "parentSourceKind": "crag"
+        }
+      ],
+      "pointMethod": "osm_node",
+      "qualityGate": "G0",
+      "relationStatus": "single_crag_parent_source_only",
+      "routeCountReported": null,
+      "safetyVerified": false,
+      "sectorIdentityVerified": false,
+      "seoIndexable": false,
+      "sourceCatalogue": "openclimbing_export",
+      "sourceCheckedAt": "2026-12-23T11:42:47.306147+00:00",
+      "sourceClimbingTypesReported": [
+        "sport",
+        "multipitch"
+      ],
+      "sourceDeclaredParentRelationOsmId": 23130031,
+      "sourceFamilyFriendlyReported": false,
+      "sourceGradeVariants": {
+        "climbing:grade:french": "7a"
+      },
+      "sourceHasImagesReported": false,
+      "sourceKind": "route",
+      "sourceLicence": "ODbL-1.0",
+      "sourceOnly": true,
+      "sourceProvider": "osm",
+      "sourceUrl": "https://www.openstreetmap.org/node/14501798606",
+      "uniqueAreaParentSourceIds": [],
+      "uniqueCragParentSourceIds": [
+        "osm:relation:23130031"
+      ],
+      "uniqueParentSourceIds": [
+        "osm:relation:23130031"
+      ]
+    },
+    {
+      "accessVerified": false,
+      "gradeReported": "6a+",
+      "gradeSourceTag": "climbing:grade:french",
+      "gradeSystemReported": "french",
+      "id": "osm:node:14501798607",
+      "individualPageAllowed": false,
+      "lat": 42.3957107,
+      "lengthMaxReportedM": null,
+      "lengthMinReportedM": null,
+      "lng": 11.1037814,
+      "name": "GAB L1",
+      "nestedCragSectorCandidate": false,
+      "originalMemberReferences": [],
+      "originalSourceTags": {
+        "climbing:bolted": "yes",
+        "climbing:grade:french": "6a+",
+        "climbing:sport": "yes"
+      },
+      "parentEvidence": [
+        {
+          "evidenceMethod": "osm_declared_parent_id",
+          "memberRoleReported": null,
+          "parentSourceId": "osm:relation:23130031",
+          "parentSourceKind": "crag"
+        },
+        {
+          "evidenceMethod": "osm_relation_member",
+          "memberRoleReported": null,
+          "parentSourceId": "osm:relation:23130031",
+          "parentSourceKind": "crag"
+        }
+      ],
+      "pointMethod": "osm_node",
+      "qualityGate": "G0",
+      "relationStatus": "single_crag_parent_source_only",
+      "routeCountReported": null,
+      "safetyVerified": false,
+      "sectorIdentityVerified": false,
+      "seoIndexable": false,
+      "sourceCatalogue": "openclimbing_export",
+      "sourceCheckedAt": "2026-12-23T11:42:47.306147+00:00",
+      "sourceClimbingTypesReported": [
+        "sport"
+      ],
+      "sourceDeclaredParentRelationOsmId": 23130031,
+      "sourceFamilyFriendlyReported": false,
+      "sourceGradeVariants": {
+        "climbing:grade:french": "6a+"
+      },
+      "sourceHasImagesReported": false,
+      "sourceKind": "route",
+      "sourceLicence": "ODbL-1.0",
+      "sourceOnly": true,
+      "sourceProvider": "osm",
+      "sourceUrl": "https://www.openstreetmap.org/node/14501798607",
+      "uniqueAreaParentSourceIds": [],
+      "uniqueCragParentSourceIds": [
+        "osm:relation:23130031"
+      ],
+      "uniqueParentSourceIds": [
+        "osm:relation:23130031"
+      ]
+    },
+    {
+      "accessVerified": false,
+      "gradeReported": "6c",
+      "gradeSourceTag": "climbing:grade:french",
+      "gradeSystemReported": "french",
+      "id": "osm:node:14501798608",
+      "individualPageAllowed": false,
+      "lat": 42.3957002,
+      "lengthMaxReportedM": null,
+      "lengthMinReportedM": null,
+      "lng": 11.1037318,
+      "name": "Aiutati che Dio ti aiuta L2 diritto",
+      "nestedCragSectorCandidate": false,
+      "originalMemberReferences": [],
+      "originalSourceTags": {
+        "climbing:bolted": "yes",
+        "climbing:grade:french": "6c",
+        "climbing:multipitch": "yes",
+        "climbing:sport": "yes"
+      },
+      "parentEvidence": [
+        {
+          "evidenceMethod": "osm_declared_parent_id",
+          "memberRoleReported": null,
+          "parentSourceId": "osm:relation:23130031",
+          "parentSourceKind": "crag"
+        },
+        {
+          "evidenceMethod": "osm_relation_member",
+          "memberRoleReported": null,
+          "parentSourceId": "osm:relation:23130031",
+          "parentSourceKind": "crag"
+        }
+      ],
+      "pointMethod": "osm_node",
+      "qualityGate": "G0",
+      "relationStatus": "single_crag_parent_source_only",
+      "routeCountReported": null,
+      "safetyVerified": false,
+      "sectorIdentityVerified": false,
+      "seoIndexable": false,
+      "sourceCatalogue": "openclimbing_export",
+      "sourceCheckedAt": "2026-12-23T11:42:47.306147+00:00",
+      "sourceClimbingTypesReported": [
+        "sport",
+        "multipitch"
+      ],
+      "sourceDeclaredParentRelationOsmId": 23130031,
+      "sourceFamilyFriendlyReported": false,
+      "sourceGradeVariants": {
+        "climbing:grade:french": "6c"
+      },
+      "sourceHasImagesReported": false,
+      "sourceKind": "route",
+      "sourceLicence": "ODbL-1.0",
+      "sourceOnly": true,
+      "sourceProvider": "osm",
+      "sourceUrl": "https://www.openstreetmap.org/node/14501798608",
+      "uniqueAreaParentSourceIds": [],
+      "uniqueCragParentSourceIds": [
+        "osm:relation:23130031"
+      ],
+      "uniqueParentSourceIds": [
+        "osm:relation:23130031"
+      ]
+    },
+    {
+      "accessVerified": false,
+      "gradeReported": "5c",
+      "gradeSourceTag": "climbing:grade:french",
+      "gradeSystemReported": "french",
+      "id": "osm:node:14501798609",
+      "individualPageAllowed": false,
+      "lat": 42.3957066,
+      "lengthMaxReportedM": null,
+      "lengthMinReportedM": null,
+      "lng": 11.1037442,
+      "name": "Aiutati che Dio ti aiuta L2 sx",
+      "nestedCragSectorCandidate": false,
+      "originalMemberReferences": [],
+      "originalSourceTags": {
+        "climbing:bolted": "yes",
+        "climbing:grade:french": "5c",
+        "climbing:multipitch": "yes",
+        "climbing:sport": "yes"
+      },
+      "parentEvidence": [
+        {
+          "evidenceMethod": "osm_declared_parent_id",
+          "memberRoleReported": null,
+          "parentSourceId": "osm:relation:23130031",
+          "parentSourceKind": "crag"
+        },
+        {
+          "evidenceMethod": "osm_relation_member",
+          "memberRoleReported": null,
+          "parentSourceId": "osm:relation:23130031",
+          "parentSourceKind": "crag"
+        }
+      ],
+      "pointMethod": "osm_node",
+      "qualityGate": "G0",
+      "relationStatus": "single_crag_parent_source_only",
+      "routeCountReported": null,
+      "safetyVerified": false,
+      "sectorIdentityVerified": false,
+      "seoIndexable": false,
+      "sourceCatalogue": "openclimbing_export",
+      "sourceCheckedAt": "2026-12-23T11:42:47.306147+00:00",
+      "sourceClimbingTypesReported": [
+        "sport",
+        "multipitch"
+      ],
+      "sourceDeclaredParentRelationOsmId": 23130031,
+      "sourceFamilyFriendlyReported": false,
+      "sourceGradeVariants": {
+        "climbing:grade:french": "5c"
+      },
+      "sourceHasImagesReported": false,
+      "sourceKind": "route",
+      "sourceLicence": "ODbL-1.0",
+      "sourceOnly": true,
+      "sourceProvider": "osm",
+      "sourceUrl": "https://www.openstreetmap.org/node/14501798609",
+      "uniqueAreaParentSourceIds": [],
+      "uniqueCragParentSourceIds": [
+        "osm:relation:23130031"
+      ],
+      "uniqueParentSourceIds": [
+        "osm:relation:23130031"
+      ]
+    },
+    {
+      "accessVerified": false,
+      "gradeReported": "6a+",
+      "gradeSourceTag": "climbing:grade:french",
+      "gradeSystemReported": "french",
+      "id": "osm:node:14501798610",
+      "individualPageAllowed": false,
+      "lat": 42.3957025,
+      "lengthMaxReportedM": null,
+      "lengthMinReportedM": null,
+      "lng": 11.1037388,
+      "name": "Aiutati che Dio ti aiuta L1",
+      "nestedCragSectorCandidate": false,
+      "originalMemberReferences": [],
+      "originalSourceTags": {
+        "climbing:bolted": "yes",
+        "climbing:grade:french": "6a+",
+        "climbing:sport": "yes"
+      },
+      "parentEvidence": [
+        {
+          "evidenceMethod": "osm_declared_parent_id",
+          "memberRoleReported": null,
+          "parentSourceId": "osm:relation:23130031",
+          "parentSourceKind": "crag"
+        },
+        {
+          "evidenceMethod": "osm_relation_member",
+          "memberRoleReported": null,
+          "parentSourceId": "osm:relation:23130031",
+          "parentSourceKind": "crag"
+        }
+      ],
+      "pointMethod": "osm_node",
+      "qualityGate": "G0",
+      "relationStatus": "single_crag_parent_source_only",
+      "routeCountReported": null,
+      "safetyVerified": false,
+      "sectorIdentityVerified": false,
+      "seoIndexable": false,
+      "sourceCatalogue": "openclimbing_export",
+      "sourceCheckedAt": "2026-12-23T11:42:47.306147+00:00",
+      "sourceClimbingTypesReported": [
+        "sport"
+      ],
+      "sourceDeclaredParentRelationOsmId": 23130031,
+      "sourceFamilyFriendlyReported": false,
+      "sourceGradeVariants": {
+        "climbing:grade:french": "6a+"
+      },
+      "sourceHasImagesReported": false,
+      "sourceKind": "route",
+      "sourceLicence": "ODbL-1.0",
+      "sourceOnly": true,
+      "sourceProvider": "osm",
+      "sourceUrl": "https://www.openstreetmap.org/node/14501798610",
+      "uniqueAreaParentSourceIds": [],
+      "uniqueCragParentSourceIds": [
+        "osm:relation:23130031"
+      ],
+      "uniqueParentSourceIds": [
+        "osm:relation:23130031"
+      ]
+    },
+    {
+      "accessVerified": false,
+      "gradeReported": "6b+",
+      "gradeSourceTag": "climbing:grade:french",
+      "gradeSystemReported": "french",
+      "id": "osm:node:14501798611",
+      "individualPageAllowed": false,
+      "lat": 42.3956852,
+      "lengthMaxReportedM": null,
+      "lengthMinReportedM": null,
+      "lng": 11.1037001,
+      "name": "Papollo 13",
+      "nestedCragSectorCandidate": false,
+      "originalMemberReferences": [],
+      "originalSourceTags": {
+        "climbing:bolted": "yes",
+        "climbing:grade:french": "6b+",
+        "climbing:sport": "yes"
+      },
+      "parentEvidence": [
+        {
+          "evidenceMethod": "osm_declared_parent_id",
+          "memberRoleReported": null,
+          "parentSourceId": "osm:relation:23130031",
+          "parentSourceKind": "crag"
+        },
+        {
+          "evidenceMethod": "osm_relation_member",
+          "memberRoleReported": null,
+          "parentSourceId": "osm:relation:23130031",
+          "parentSourceKind": "crag"
+        }
+      ],
+      "pointMethod": "osm_node",
+      "qualityGate": "G0",
+      "relationStatus": "single_crag_parent_source_only",
+      "routeCountReported": null,
+      "safetyVerified": false,
+      "sectorIdentityVerified": false,
+      "seoIndexable": false,
+      "sourceCatalogue": "openclimbing_export",
+      "sourceCheckedAt": "2026-12-23T11:42:47.306147+00:00",
+      "sourceClimbingTypesReported": [
+        "sport"
+      ],
+      "sourceDeclaredParentRelationOsmId": 23130031,
+      "sourceFamilyFriendlyReported": false,
+      "sourceGradeVariants": {
+        "climbing:grade:french": "6b+"
+      },
+      "sourceHasImagesReported": false,
+      "sourceKind": "route",
+      "sourceLicence": "ODbL-1.0",
+      "sourceOnly": true,
+      "sourceProvider": "osm",
+      "sourceUrl": "https://www.openstreetmap.org/node/14501798611",
+      "uniqueAreaParentSourceIds": [],
+      "uniqueCragParentSourceIds": [
+        "osm:relation:23130031"
+      ],
+      "uniqueParentSourceIds": [
+        "osm:relation:23130031"
+      ]
+    },
+    {
+      "accessVerified": false,
+      "gradeReported": "7b+",
+      "gradeSourceTag": "climbing:grade:french",
+      "gradeSystemReported": "french",
+      "id": "osm:node:14501798612",
+      "individualPageAllowed": false,
+      "lat": 42.395664,
+      "lengthMaxReportedM": null,
+      "lengthMinReportedM": null,
+      "lng": 11.1036699,
+      "name": "220 volte",
+      "nestedCragSectorCandidate": false,
+      "originalMemberReferences": [],
+      "originalSourceTags": {
+        "climbing:bolted": "yes",
+        "climbing:grade:french": "7b+",
+        "climbing:sport": "yes"
+      },
+      "parentEvidence": [
+        {
+          "evidenceMethod": "osm_declared_parent_id",
+          "memberRoleReported": null,
+          "parentSourceId": "osm:relation:23130031",
+          "parentSourceKind": "crag"
+        },
+        {
+          "evidenceMethod": "osm_relation_member",
+          "memberRoleReported": null,
+          "parentSourceId": "osm:relation:23130031",
+          "parentSourceKind": "crag"
+        }
+      ],
+      "pointMethod": "osm_node",
+      "qualityGate": "G0",
+      "relationStatus": "single_crag_parent_source_only",
+      "routeCountReported": null,
+      "safetyVerified": false,
+      "sectorIdentityVerified": false,
+      "seoIndexable": false,
+      "sourceCatalogue": "openclimbing_export",
+      "sourceCheckedAt": "2026-12-23T11:42:47.306147+00:00",
+      "sourceClimbingTypesReported": [
+        "sport"
+      ],
+      "sourceDeclaredParentRelationOsmId": 23130031,
+      "sourceFamilyFriendlyReported": false,
+      "sourceGradeVariants": {
+        "climbing:grade:french": "7b+"
+      },
+      "sourceHasImagesReported": false,
+      "sourceKind": "route",
+      "sourceLicence": "ODbL-1.0",
+      "sourceOnly": true,
+      "sourceProvider": "osm",
+      "sourceUrl": "https://www.openstreetmap.org/node/14501798612",
+      "uniqueAreaParentSourceIds": [],
+      "uniqueCragParentSourceIds": [
+        "osm:relation:23130031"
+      ],
+      "uniqueParentSourceIds": [
+        "osm:relation:23130031"
+      ]
+    },
+    {
+      "accessVerified": false,
+      "gradeReported": "8a",
+      "gradeSourceTag": "climbing:grade:french",
+      "gradeSystemReported": "french",
+      "id": "osm:node:14501798613",
+      "individualPageAllowed": false,
+      "lat": 42.3956767,
+      "lengthMaxReportedM": null,
+      "lengthMinReportedM": null,
+      "lng": 11.1035731,
+      "name": "L'ultima spiaggia",
+      "nestedCragSectorCandidate": false,
+      "originalMemberReferences": [],
+      "originalSourceTags": {
+        "climbing:bolted": "yes",
+        "climbing:grade:french": "8a",
+        "climbing:sport": "yes"
+      },
+      "parentEvidence": [
+        {
+          "evidenceMethod": "osm_declared_parent_id",
+          "memberRoleReported": null,
+          "parentSourceId": "osm:relation:23130031",
+          "parentSourceKind": "crag"
+        },
+        {
+          "evidenceMethod": "osm_relation_member",
+          "memberRoleReported": null,
+          "parentSourceId": "osm:relation:23130031",
+          "parentSourceKind": "crag"
+        }
+      ],
+      "pointMethod": "osm_node",
+      "qualityGate": "G0",
+      "relationStatus": "single_crag_parent_source_only",
+      "routeCountReported": null,
+      "safetyVerified": false,
+      "sectorIdentityVerified": false,
+      "seoIndexable": false,
+      "sourceCatalogue": "openclimbing_export",
+      "sourceCheckedAt": "2026-12-23T11:42:47.306147+00:00",
+      "sourceClimbingTypesReported": [
+        "sport"
+      ],
+      "sourceDeclaredParentRelationOsmId": 23130031,
+      "sourceFamilyFriendlyReported": false,
+      "sourceGradeVariants": {
+        "climbing:grade:french": "8a"
+      },
+      "sourceHasImagesReported": false,
+      "sourceKind": "route",
+      "sourceLicence": "ODbL-1.0",
+      "sourceOnly": true,
+      "sourceProvider": "osm",
+      "sourceUrl": "https://www.openstreetmap.org/node/14501798613",
+      "uniqueAreaParentSourceIds": [],
+      "uniqueCragParentSourceIds": [
+        "osm:relation:23130031"
+      ],
+      "uniqueParentSourceIds": [
+        "osm:relation:23130031"
+      ]
+    },
+    {
+      "accessVerified": false,
+      "gradeReported": "6a",
+      "gradeSourceTag": "climbing:grade:french",
+      "gradeSystemReported": "french",
+      "id": "osm:node:14501798614",
+      "individualPageAllowed": false,
+      "lat": 42.3955605,
+      "lengthMaxReportedM": null,
+      "lengthMinReportedM": null,
+      "lng": 11.1036235,
+      "name": "Gechi di Maremma L3",
+      "nestedCragSectorCandidate": false,
+      "originalMemberReferences": [],
+      "originalSourceTags": {
+        "climbing:bolted": "yes",
+        "climbing:grade:french": "6a",
+        "climbing:multipitch": "yes",
+        "climbing:sport": "yes"
+      },
+      "parentEvidence": [
+        {
+          "evidenceMethod": "osm_declared_parent_id",
+          "memberRoleReported": null,
+          "parentSourceId": "osm:relation:23130031",
+          "parentSourceKind": "crag"
+        },
+        {
+          "evidenceMethod": "osm_relation_member",
+          "memberRoleReported": null,
+          "parentSourceId": "osm:relation:23130031",
+          "parentSourceKind": "crag"
+        }
+      ],
+      "pointMethod": "osm_node",
+      "qualityGate": "G0",
+      "relationStatus": "single_crag_parent_source_only",
+      "routeCountReported": null,
+      "safetyVerified": false,
+      "sectorIdentityVerified": false,
+      "seoIndexable": false,
+      "sourceCatalogue": "openclimbing_export",
+      "sourceCheckedAt": "2026-12-23T11:42:47.306147+00:00",
+      "sourceClimbingTypesReported": [
+        "sport",
+        "multipitch"
+      ],
+      "sourceDeclaredParentRelationOsmId": 23130031,
+      "sourceFamilyFriendlyReported": false,
+      "sourceGradeVariants": {
+        "climbing:grade:french": "6a"
+      },
+      "sourceHasImagesReported": false,
+      "sourceKind": "route",
+      "sourceLicence": "ODbL-1.0",
+      "sourceOnly": true,
+      "sourceProvider": "osm",
+      "sourceUrl": "https://www.openstreetmap.org/node/14501798614",
+      "uniqueAreaParentSourceIds": [],
+      "uniqueCragParentSourceIds": [
+        "osm:relation:23130031"
+      ],
+      "uniqueParentSourceIds": [
+        "osm:relation:23130031"
+      ]
+    },
+    {
+      "accessVerified": false,
+      "gradeReported": "5c",
+      "gradeSourceTag": "climbing:grade:french",
+      "gradeSystemReported": "french",
+      "id": "osm:node:14501798615",
+      "individualPageAllowed": false,
+      "lat": 42.3955602,
+      "lengthMaxReportedM": null,
+      "lengthMinReportedM": null,
+      "lng": 11.1036394,
+      "name": "Gechi di Maremma L2",
+      "nestedCragSectorCandidate": false,
+      "originalMemberReferences": [],
+      "originalSourceTags": {
+        "climbing:bolted": "yes",
+        "climbing:grade:french": "5c",
+        "climbing:multipitch": "yes",
+        "climbing:sport": "yes"
+      },
+      "parentEvidence": [
+        {
+          "evidenceMethod": "osm_declared_parent_id",
+          "memberRoleReported": null,
+          "parentSourceId": "osm:relation:23130031",
+          "parentSourceKind": "crag"
+        },
+        {
+          "evidenceMethod": "osm_relation_member",
+          "memberRoleReported": null,
+          "parentSourceId": "osm:relation:23130031",
+          "parentSourceKind": "crag"
+        }
+      ],
+      "pointMethod": "osm_node",
+      "qualityGate": "G0",
+      "relationStatus": "single_crag_parent_source_only",
+      "routeCountReported": null,
+      "safetyVerified": false,
+      "sectorIdentityVerified": false,
+      "seoIndexable": false,
+      "sourceCatalogue": "openclimbing_export",
+      "sourceCheckedAt": "2026-12-23T11:42:47.306147+00:00",
+      "sourceClimbingTypesReported": [
+        "sport",
+        "multipitch"
+      ],
+      "sourceDeclaredParentRelationOsmId": 23130031,
+      "sourceFamilyFriendlyReported": false,
+      "sourceGradeVariants": {
+        "climbing:grade:french": "5c"
+      },
+      "sourceHasImagesReported": false,
+      "sourceKind": "route",
+      "sourceLicence": "ODbL-1.0",
+      "sourceOnly": true,
+      "sourceProvider": "osm",
+      "sourceUrl": "https://www.openstreetmap.org/node/14501798615",
+      "uniqueAreaParentSourceIds": [],
+      "uniqueCragParentSourceIds": [
+        "osm:relation:23130031"
+      ],
+      "uniqueParentSourceIds": [
+        "osm:relation:23130031"
+      ]
+    },
+    {
+      "accessVerified": false,
+      "gradeReported": "6a",
+      "gradeSourceTag": "climbing:grade:french",
+      "gradeSystemReported": "french",
+      "id": "osm:node:14501798616",
+      "individualPageAllowed": false,
+      "lat": 42.3955604,
+      "lengthMaxReportedM": null,
+      "lengthMinReportedM": null,
+      "lng": 11.1036316,
+      "name": "Gechi di Maremma L1",
+      "nestedCragSectorCandidate": false,
+      "originalMemberReferences": [],
+      "originalSourceTags": {
+        "climbing:bolted": "yes",
+        "climbing:grade:french": "6a",
+        "climbing:sport": "yes"
+      },
+      "parentEvidence": [
+        {
+          "evidenceMethod": "osm_declared_parent_id",
+          "memberRoleReported": null,
+          "parentSourceId": "osm:relation:23130031",
+          "parentSourceKind": "crag"
+        },
+        {
+          "evidenceMethod": "osm_relation_member",
+          "memberRoleReported": null,
+          "parentSourceId": "osm:relation:23130031",
+          "parentSourceKind": "crag"
+        }
+      ],
+      "pointMethod": "osm_node",
+      "qualityGate": "G0",
+      "relationStatus": "single_crag_parent_source_only",
+      "routeCountReported": null,
+      "safetyVerified": false,
+      "sectorIdentityVerified": false,
+      "seoIndexable": false,
+      "sourceCatalogue": "openclimbing_export",
+      "sourceCheckedAt": "2026-12-23T11:42:47.306147+00:00",
+      "sourceClimbingTypesReported": [
+        "sport"
+      ],
+      "sourceDeclaredParentRelationOsmId": 23130031,
+      "sourceFamilyFriendlyReported": false,
+      "sourceGradeVariants": {
+        "climbing:grade:french": "6a"
+      },
+      "sourceHasImagesReported": false,
+      "sourceKind": "route",
+      "sourceLicence": "ODbL-1.0",
+      "sourceOnly": true,
+      "sourceProvider": "osm",
+      "sourceUrl": "https://www.openstreetmap.org/node/14501798616",
+      "uniqueAreaParentSourceIds": [],
+      "uniqueCragParentSourceIds": [
+        "osm:relation:23130031"
+      ],
+      "uniqueParentSourceIds": [
+        "osm:relation:23130031"
+      ]
+    },
+    {
+      "accessVerified": false,
+      "gradeReported": "6a",
+      "gradeSourceTag": "climbing:grade:french",
+      "gradeSystemReported": "french",
+      "id": "osm:node:14501798617",
+      "individualPageAllowed": false,
+      "lat": 42.3955706,
+      "lengthMaxReportedM": null,
+      "lengthMinReportedM": null,
+      "lng": 11.103564,
+      "name": "Il cacio sui gamberoni",
+      "nestedCragSectorCandidate": false,
+      "originalMemberReferences": [],
+      "originalSourceTags": {
+        "climbing:bolted": "yes",
+        "climbing:grade:french": "6a",
+        "climbing:sport": "yes"
+      },
+      "parentEvidence": [
+        {
+          "evidenceMethod": "osm_declared_parent_id",
+          "memberRoleReported": null,
+          "parentSourceId": "osm:relation:23130031",
+          "parentSourceKind": "crag"
+        },
+        {
+          "evidenceMethod": "osm_relation_member",
+          "memberRoleReported": null,
+          "parentSourceId": "osm:relation:23130031",
+          "parentSourceKind": "crag"
+        }
+      ],
+      "pointMethod": "osm_node",
+      "qualityGate": "G0",
+      "relationStatus": "single_crag_parent_source_only",
+      "routeCountReported": null,
+      "safetyVerified": false,
+      "sectorIdentityVerified": false,
+      "seoIndexable": false,
+      "sourceCatalogue": "openclimbing_export",
+      "sourceCheckedAt": "2026-12-23T11:42:47.306147+00:00",
+      "sourceClimbingTypesReported": [
+        "sport"
+      ],
+      "sourceDeclaredParentRelationOsmId": 23130031,
+      "sourceFamilyFriendlyReported": false,
+      "sourceGradeVariants": {
+        "climbing:grade:french": "6a"
+      },
+      "sourceHasImagesReported": false,
+      "sourceKind": "route",
+      "sourceLicence": "ODbL-1.0",
+      "sourceOnly": true,
+      "sourceProvider": "osm",
+      "sourceUrl": "https://www.openstreetmap.org/node/14501798617",
+      "uniqueAreaParentSourceIds": [],
+      "uniqueCragParentSourceIds": [
+        "osm:relation:23130031"
+      ],
+      "uniqueParentSourceIds": [
+        "osm:relation:23130031"
+      ]
+    },
+    {
+      "accessVerified": false,
+      "gradeReported": "6b+",
+      "gradeSourceTag": "climbing:grade:french",
+      "gradeSystemReported": "french",
+      "id": "osm:node:14501798618",
+      "individualPageAllowed": false,
+      "lat": 42.3955716,
+      "lengthMaxReportedM": null,
+      "lengthMinReportedM": null,
+      "lng": 11.1035131,
+      "name": "Razz de can",
+      "nestedCragSectorCandidate": false,
+      "originalMemberReferences": [],
+      "originalSourceTags": {
+        "climbing:bolted": "yes",
+        "climbing:grade:french": "6b+",
+        "climbing:sport": "yes"
+      },
+      "parentEvidence": [
+        {
+          "evidenceMethod": "osm_declared_parent_id",
+          "memberRoleReported": null,
+          "parentSourceId": "osm:relation:23130031",
+          "parentSourceKind": "crag"
+        },
+        {
+          "evidenceMethod": "osm_relation_member",
+          "memberRoleReported": null,
+          "parentSourceId": "osm:relation:23130031",
+          "parentSourceKind": "crag"
+        }
+      ],
+      "pointMethod": "osm_node",
+      "qualityGate": "G0",
+      "relationStatus": "single_crag_parent_source_only",
+      "routeCountReported": null,
+      "safetyVerified": false,
+      "sectorIdentityVerified": false,
+      "seoIndexable": false,
+      "sourceCatalogue": "openclimbing_export",
+      "sourceCheckedAt": "2026-12-23T11:42:47.306147+00:00",
+      "sourceClimbingTypesReported": [
+        "sport"
+      ],
+      "sourceDeclaredParentRelationOsmId": 23130031,
+      "sourceFamilyFriendlyReported": false,
+      "sourceGradeVariants": {
+        "climbing:grade:french": "6b+"
+      },
+      "sourceHasImagesReported": false,
+      "sourceKind": "route",
+      "sourceLicence": "ODbL-1.0",
+      "sourceOnly": true,
+      "sourceProvider": "osm",
+      "sourceUrl": "https://www.openstreetmap.org/node/14501798618",
+      "uniqueAreaParentSourceIds": [],
+      "uniqueCragParentSourceIds": [
+        "osm:relation:23130031"
+      ],
+      "uniqueParentSourceIds": [
+        "osm:relation:23130031"
+      ]
+    },
+    {
+      "accessVerified": false,
+      "gradeReported": "7a",
+      "gradeSourceTag": "climbing:grade:french",
+      "gradeSystemReported": "french",
+      "id": "osm:node:14501798619",
+      "individualPageAllowed": false,
+      "lat": 42.3955816,
+      "lengthMaxReportedM": null,
+      "lengthMinReportedM": null,
+      "lng": 11.1034554,
+      "name": "Il piede di dio",
+      "nestedCragSectorCandidate": false,
+      "originalMemberReferences": [],
+      "originalSourceTags": {
+        "climbing:bolted": "yes",
+        "climbing:grade:french": "7a",
+        "climbing:sport": "yes"
+      },
+      "parentEvidence": [
+        {
+          "evidenceMethod": "osm_declared_parent_id",
+          "memberRoleReported": null,
+          "parentSourceId": "osm:relation:23130031",
+          "parentSourceKind": "crag"
+        },
+        {
+          "evidenceMethod": "osm_relation_member",
+          "memberRoleReported": null,
+          "parentSourceId": "osm:relation:23130031",
+          "parentSourceKind": "crag"
+        }
+      ],
+      "pointMethod": "osm_node",
+      "qualityGate": "G0",
+      "relationStatus": "single_crag_parent_source_only",
+      "routeCountReported": null,
+      "safetyVerified": false,
+      "sectorIdentityVerified": false,
+      "seoIndexable": false,
+      "sourceCatalogue": "openclimbing_export",
+      "sourceCheckedAt": "2026-12-23T11:42:47.306147+00:00",
+      "sourceClimbingTypesReported": [
+        "sport"
+      ],
+      "sourceDeclaredParentRelationOsmId": 23130031,
+      "sourceFamilyFriendlyReported": false,
+      "sourceGradeVariants": {
+        "climbing:grade:french": "7a"
+      },
+      "sourceHasImagesReported": false,
+      "sourceKind": "route",
+      "sourceLicence": "ODbL-1.0",
+      "sourceOnly": true,
+      "sourceProvider": "osm",
+      "sourceUrl": "https://www.openstreetmap.org/node/14501798619",
+      "uniqueAreaParentSourceIds": [],
+      "uniqueCragParentSourceIds": [
+        "osm:relation:23130031"
+      ],
+      "uniqueParentSourceIds": [
+        "osm:relation:23130031"
+      ]
+    },
+    {
+      "accessVerified": false,
+      "gradeReported": "7a+",
+      "gradeSourceTag": "climbing:grade:french",
+      "gradeSystemReported": "french",
+      "id": "osm:node:14501798620",
+      "individualPageAllowed": false,
+      "lat": 42.3955606,
+      "lengthMaxReportedM": null,
+      "lengthMinReportedM": null,
+      "lng": 11.1034356,
+      "name": "Vado e tonno L2",
+      "nestedCragSectorCandidate": false,
+      "originalMemberReferences": [],
+      "originalSourceTags": {
+        "climbing:bolted": "yes",
+        "climbing:grade:french": "7a+",
+        "climbing:multipitch": "yes",
+        "climbing:sport": "yes"
+      },
+      "parentEvidence": [
+        {
+          "evidenceMethod": "osm_declared_parent_id",
+          "memberRoleReported": null,
+          "parentSourceId": "osm:relation:23130031",
+          "parentSourceKind": "crag"
+        },
+        {
+          "evidenceMethod": "osm_relation_member",
+          "memberRoleReported": null,
+          "parentSourceId": "osm:relation:23130031",
+          "parentSourceKind": "crag"
+        }
+      ],
+      "pointMethod": "osm_node",
+      "qualityGate": "G0",
+      "relationStatus": "single_crag_parent_source_only",
+      "routeCountReported": null,
+      "safetyVerified": false,
+      "sectorIdentityVerified": false,
+      "seoIndexable": false,
+      "sourceCatalogue": "openclimbing_export",
+      "sourceCheckedAt": "2026-12-23T11:42:47.306147+00:00",
+      "sourceClimbingTypesReported": [
+        "sport",
+        "multipitch"
+      ],
+      "sourceDeclaredParentRelationOsmId": 23130031,
+      "sourceFamilyFriendlyReported": false,
+      "sourceGradeVariants": {
+        "climbing:grade:french": "7a+"
+      },
+      "sourceHasImagesReported": false,
+      "sourceKind": "route",
+      "sourceLicence": "ODbL-1.0",
+      "sourceOnly": true,
+      "sourceProvider": "osm",
+      "sourceUrl": "https://www.openstreetmap.org/node/14501798620",
+      "uniqueAreaParentSourceIds": [],
+      "uniqueCragParentSourceIds": [
+        "osm:relation:23130031"
+      ],
+      "uniqueParentSourceIds": [
+        "osm:relation:23130031"
+      ]
+    },
+    {
+      "accessVerified": false,
+      "gradeReported": "6a+",
+      "gradeSourceTag": "climbing:grade:french",
+      "gradeSystemReported": "french",
+      "id": "osm:node:14501798621",
+      "individualPageAllowed": false,
+      "lat": 42.395555,
+      "lengthMaxReportedM": null,
+      "lengthMinReportedM": null,
+      "lng": 11.1034354,
+      "name": "Vado e tonno L1",
+      "nestedCragSectorCandidate": false,
+      "originalMemberReferences": [],
+      "originalSourceTags": {
+        "climbing:bolted": "yes",
+        "climbing:grade:french": "6a+",
+        "climbing:sport": "yes"
+      },
+      "parentEvidence": [
+        {
+          "evidenceMethod": "osm_declared_parent_id",
+          "memberRoleReported": null,
+          "parentSourceId": "osm:relation:23130031",
+          "parentSourceKind": "crag"
+        },
+        {
+          "evidenceMethod": "osm_relation_member",
+          "memberRoleReported": null,
+          "parentSourceId": "osm:relation:23130031",
+          "parentSourceKind": "crag"
+        }
+      ],
+      "pointMethod": "osm_node",
+      "qualityGate": "G0",
+      "relationStatus": "single_crag_parent_source_only",
+      "routeCountReported": null,
+      "safetyVerified": false,
+      "sectorIdentityVerified": false,
+      "seoIndexable": false,
+      "sourceCatalogue": "openclimbing_export",
+      "sourceCheckedAt": "2026-12-23T11:42:47.306147+00:00",
+      "sourceClimbingTypesReported": [
+        "sport"
+      ],
+      "sourceDeclaredParentRelationOsmId": 23130031,
+      "sourceFamilyFriendlyReported": false,
+      "sourceGradeVariants": {
+        "climbing:grade:french": "6a+"
+      },
+      "sourceHasImagesReported": false,
+      "sourceKind": "route",
+      "sourceLicence": "ODbL-1.0",
+      "sourceOnly": true,
+      "sourceProvider": "osm",
+      "sourceUrl": "https://www.openstreetmap.org/node/14501798621",
+      "uniqueAreaParentSourceIds": [],
+      "uniqueCragParentSourceIds": [
+        "osm:relation:23130031"
+      ],
+      "uniqueParentSourceIds": [
+        "osm:relation:23130031"
+      ]
+    },
+    {
+      "accessVerified": false,
+      "gradeReported": "6c",
+      "gradeSourceTag": "climbing:grade:french",
+      "gradeSystemReported": "french",
+      "id": "osm:node:14501798622",
+      "individualPageAllowed": false,
+      "lat": 42.39551,
+      "lengthMaxReportedM": null,
+      "lengthMinReportedM": null,
+      "lng": 11.1034304,
+      "name": "Tempo da lupi",
+      "nestedCragSectorCandidate": false,
+      "originalMemberReferences": [],
+      "originalSourceTags": {
+        "climbing:bolted": "yes",
+        "climbing:grade:french": "6c",
+        "climbing:sport": "yes"
+      },
+      "parentEvidence": [
+        {
+          "evidenceMethod": "osm_declared_parent_id",
+          "memberRoleReported": null,
+          "parentSourceId": "osm:relation:23130031",
+          "parentSourceKind": "crag"
+        },
+        {
+          "evidenceMethod": "osm_relation_member",
+          "memberRoleReported": null,
+          "parentSourceId": "osm:relation:23130031",
+          "parentSourceKind": "crag"
+        }
+      ],
+      "pointMethod": "osm_node",
+      "qualityGate": "G0",
+      "relationStatus": "single_crag_parent_source_only",
+      "routeCountReported": null,
+      "safetyVerified": false,
+      "sectorIdentityVerified": false,
+      "seoIndexable": false,
+      "sourceCatalogue": "openclimbing_export",
+      "sourceCheckedAt": "2026-12-23T11:42:47.306147+00:00",
+      "sourceClimbingTypesReported": [
+        "sport"
+      ],
+      "sourceDeclaredParentRelationOsmId": 23130031,
+      "sourceFamilyFriendlyReported": false,
+      "sourceGradeVariants": {
+        "climbing:grade:french": "6c"
+      },
+      "sourceHasImagesReported": false,
+      "sourceKind": "route",
+      "sourceLicence": "ODbL-1.0",
+      "sourceOnly": true,
+      "sourceProvider": "osm",
+      "sourceUrl": "https://www.openstreetmap.org/node/14501798622",
+      "uniqueAreaParentSourceIds": [],
+      "uniqueCragParentSourceIds": [
+        "osm:relation:23130031"
+      ],
+      "uniqueParentSourceIds": [
+        "osm:relation:23130031"
+      ]
+    },
+    {
+      "accessVerified": false,
+      "gradeReported": "7a",
+      "gradeSourceTag": "climbing:grade:french",
+      "gradeSystemReported": "french",
+      "id": "osm:node:14501798623",
+      "individualPageAllowed": false,
+      "lat": 42.3954927,
+      "lengthMaxReportedM": null,
+      "lengthMinReportedM": null,
+      "lng": 11.1033925,
+      "name": "Il gallo dell'Argentario",
+      "nestedCragSectorCandidate": false,
+      "originalMemberReferences": [],
+      "originalSourceTags": {
+        "climbing:bolted": "yes",
+        "climbing:grade:french": "7a",
+        "climbing:sport": "yes"
+      },
+      "parentEvidence": [
+        {
+          "evidenceMethod": "osm_declared_parent_id",
+          "memberRoleReported": null,
+          "parentSourceId": "osm:relation:23130031",
+          "parentSourceKind": "crag"
+        },
+        {
+          "evidenceMethod": "osm_relation_member",
+          "memberRoleReported": null,
+          "parentSourceId": "osm:relation:23130031",
+          "parentSourceKind": "crag"
+        }
+      ],
+      "pointMethod": "osm_node",
+      "qualityGate": "G0",
+      "relationStatus": "single_crag_parent_source_only",
+      "routeCountReported": null,
+      "safetyVerified": false,
+      "sectorIdentityVerified": false,
+      "seoIndexable": false,
+      "sourceCatalogue": "openclimbing_export",
+      "sourceCheckedAt": "2026-12-23T11:42:47.306147+00:00",
+      "sourceClimbingTypesReported": [
+        "sport"
+      ],
+      "sourceDeclaredParentRelationOsmId": 23130031,
+      "sourceFamilyFriendlyReported": false,
+      "sourceGradeVariants": {
+        "climbing:grade:french": "7a"
+      },
+      "sourceHasImagesReported": false,
+      "sourceKind": "route",
+      "sourceLicence": "ODbL-1.0",
+      "sourceOnly": true,
+      "sourceProvider": "osm",
+      "sourceUrl": "https://www.openstreetmap.org/node/14501798623",
+      "uniqueAreaParentSourceIds": [],
+      "uniqueCragParentSourceIds": [
+        "osm:relation:23130031"
+      ],
+      "uniqueParentSourceIds": [
+        "osm:relation:23130031"
+      ]
+    },
+    {
+      "accessVerified": false,
+      "gradeReported": null,
+      "gradeSourceTag": null,
+      "gradeSystemReported": null,
+      "id": "osm:node:14502545640",
+      "individualPageAllowed": false,
+      "lat": 46.5388385,
+      "lengthMaxReportedM": null,
+      "lengthMinReportedM": null,
+      "lng": 11.8101043,
+      "name": "Goulotte senza nome",
+      "nestedCragSectorCandidate": false,
+      "originalMemberReferences": [],
+      "originalSourceTags": {},
+      "parentEvidence": [],
+      "pointMethod": "osm_node",
+      "qualityGate": "G0",
+      "relationStatus": "no_resolved_osm_parent",
+      "routeCountReported": null,
+      "safetyVerified": false,
+      "sectorIdentityVerified": false,
+      "seoIndexable": false,
+      "sourceCatalogue": "openclimbing_export",
+      "sourceCheckedAt": "2026-12-23T11:42:47.306147+00:00",
+      "sourceDeclaredParentRelationOsmId": null,
+      "sourceFamilyFriendlyReported": false,
+      "sourceGradeVariants": {},
+      "sourceHasImagesReported": false,
+      "sourceKind": "route",
+      "sourceLicence": "ODbL-1.0",
+      "sourceOnly": true,
+      "sourceProvider": "osm",
+      "sourceUrl": "https://www.openstreetmap.org/node/14502545640",
+      "uniqueAreaParentSourceIds": [],
+      "uniqueCragParentSourceIds": [],
+      "uniqueParentSourceIds": []
+    },
+    {
+      "accessVerified": false,
+      "gradeReported": null,
+      "gradeSourceTag": null,
+      "gradeSystemReported": null,
+      "id": "osm:node:14503413262",
+      "individualPageAllowed": false,
+      "lat": 37.0308088,
+      "lengthMaxReportedM": null,
+      "lengthMinReportedM": null,
+      "lng": 15.0832297,
+      "name": "Rammstein",
+      "nestedCragSectorCandidate": false,
+      "originalMemberReferences": [],
+      "originalSourceTags": {},
+      "parentEvidence": [],
+      "pointMethod": "osm_node",
+      "qualityGate": "G0",
+      "relationStatus": "no_resolved_osm_parent",
+      "routeCountReported": 1,
+      "safetyVerified": false,
+      "sectorIdentityVerified": false,
+      "seoIndexable": false,
+      "sourceCatalogue": "openclimbing_export",
+      "sourceCheckedAt": "2026-12-23T11:42:47.306147+00:00",
+      "sourceDeclaredParentRelationOsmId": null,
+      "sourceFamilyFriendlyReported": false,
+      "sourceGradeVariants": {},
+      "sourceHasImagesReported": false,
+      "sourceKind": "crag",
+      "sourceLicence": "ODbL-1.0",
+      "sourceOnly": true,
+      "sourceProvider": "osm",
+      "sourceUrl": "https://www.openstreetmap.org/node/14503413262",
+      "uniqueAreaParentSourceIds": [],
+      "uniqueCragParentSourceIds": [],
+      "uniqueParentSourceIds": []
+    },
+    {
+      "accessVerified": false,
+      "gradeReported": "6b+",
+      "gradeSourceTag": "climbing:grade:french",
+      "gradeSystemReported": "french",
+      "id": "osm:node:14503426460",
+      "individualPageAllowed": false,
+      "lat": 37.0308889,
+      "lengthMaxReportedM": null,
+      "lengthMinReportedM": null,
+      "lng": 15.0830403,
+      "name": "Sprinter",
+      "nestedCragSectorCandidate": false,
+      "originalMemberReferences": [],
+      "originalSourceTags": {
+        "climbing:grade:french": "6b+"
+      },
+      "parentEvidence": [],
+      "pointMethod": "osm_node",
+      "qualityGate": "G0",
+      "relationStatus": "no_resolved_osm_parent",
+      "routeCountReported": null,
+      "safetyVerified": false,
+      "sectorIdentityVerified": false,
+      "seoIndexable": false,
+      "sourceCatalogue": "openclimbing_export",
+      "sourceCheckedAt": "2026-12-23T11:42:47.306147+00:00",
+      "sourceDeclaredParentRelationOsmId": null,
+      "sourceFamilyFriendlyReported": false,
+      "sourceGradeVariants": {
+        "climbing:grade:french": "6b+"
+      },
+      "sourceHasImagesReported": false,
+      "sourceKind": "route",
+      "sourceLicence": "ODbL-1.0",
+      "sourceOnly": true,
+      "sourceProvider": "osm",
+      "sourceUrl": "https://www.openstreetmap.org/node/14503426460",
+      "uniqueAreaParentSourceIds": [],
+      "uniqueCragParentSourceIds": [],
+      "uniqueParentSourceIds": []
+    },
+    {
+      "accessVerified": false,
+      "gradeReported": null,
+      "gradeSourceTag": null,
+      "gradeSystemReported": null,
+      "id": "osm:node:14503464568",
+      "individualPageAllowed": false,
+      "lat": 37.0299893,
+      "lengthMaxReportedM": null,
+      "lengthMinReportedM": null,
+      "lng": 15.0828822,
+      "name": "Cafe Med",
+      "nestedCragSectorCandidate": false,
+      "originalMemberReferences": [],
+      "originalSourceTags": {},
+      "parentEvidence": [],
+      "pointMethod": "osm_node",
+      "qualityGate": "G0",
+      "relationStatus": "no_resolved_osm_parent",
+      "routeCountReported": 1,
+      "safetyVerified": false,
+      "sectorIdentityVerified": false,
+      "seoIndexable": false,
+      "sourceCatalogue": "openclimbing_export",
+      "sourceCheckedAt": "2026-12-23T11:42:47.306147+00:00",
+      "sourceDeclaredParentRelationOsmId": null,
+      "sourceFamilyFriendlyReported": false,
+      "sourceGradeVariants": {},
+      "sourceHasImagesReported": false,
+      "sourceKind": "crag",
+      "sourceLicence": "ODbL-1.0",
+      "sourceOnly": true,
+      "sourceProvider": "osm",
+      "sourceUrl": "https://www.openstreetmap.org/node/14503464568",
+      "uniqueAreaParentSourceIds": [],
+      "uniqueCragParentSourceIds": [],
+      "uniqueParentSourceIds": []
+    },
+    {
+      "accessVerified": false,
+      "gradeReported": null,
+      "gradeSourceTag": null,
+      "gradeSystemReported": null,
+      "id": "osm:node:14503476132",
+      "individualPageAllowed": false,
+      "lat": 37.0313066,
+      "lengthMaxReportedM": null,
+      "lengthMinReportedM": null,
+      "lng": 15.0819361,
+      "name": "Solarium",
+      "nestedCragSectorCandidate": false,
+      "originalMemberReferences": [],
+      "originalSourceTags": {},
+      "parentEvidence": [],
+      "pointMethod": "osm_node",
+      "qualityGate": "G0",
+      "relationStatus": "no_resolved_osm_parent",
+      "routeCountReported": 1,
+      "safetyVerified": false,
+      "sectorIdentityVerified": false,
+      "seoIndexable": false,
+      "sourceCatalogue": "openclimbing_export",
+      "sourceCheckedAt": "2026-12-23T11:42:47.306147+00:00",
+      "sourceDeclaredParentRelationOsmId": null,
+      "sourceFamilyFriendlyReported": false,
+      "sourceGradeVariants": {},
+      "sourceHasImagesReported": false,
+      "sourceKind": "crag",
+      "sourceLicence": "ODbL-1.0",
+      "sourceOnly": true,
+      "sourceProvider": "osm",
+      "sourceUrl": "https://www.openstreetmap.org/node/14503476132",
+      "uniqueAreaParentSourceIds": [],
+      "uniqueCragParentSourceIds": [],
+      "uniqueParentSourceIds": []
+    },
+    {
+      "accessVerified": false,
+      "gradeReported": null,
+      "gradeSourceTag": null,
+      "gradeSystemReported": null,
+      "id": "osm:node:14504210621",
+      "individualPageAllowed": false,
+      "lat": 45.9816903,
+      "lengthMaxReportedM": null,
+      "lengthMinReportedM": null,
+      "lng": 8.4213786,
+      "name": "Auf",
+      "nestedCragSectorCandidate": false,
+      "originalMemberReferences": [],
+      "originalSourceTags": {
+        "climbing:sport": "yes"
+      },
+      "parentEvidence": [],
+      "pointMethod": "osm_node",
+      "qualityGate": "G0",
+      "relationStatus": "no_resolved_osm_parent",
+      "routeCountReported": null,
+      "safetyVerified": false,
+      "sectorIdentityVerified": false,
+      "seoIndexable": false,
+      "sourceCatalogue": "openclimbing_export",
+      "sourceCheckedAt": "2026-12-23T11:42:47.306147+00:00",
+      "sourceClimbingTypesReported": [
+        "sport"
+      ],
+      "sourceDeclaredParentRelationOsmId": null,
+      "sourceFamilyFriendlyReported": false,
+      "sourceGradeVariants": {},
+      "sourceHasImagesReported": false,
+      "sourceKind": "route",
+      "sourceLicence": "ODbL-1.0",
+      "sourceOnly": true,
+      "sourceProvider": "osm",
+      "sourceUrl": "https://www.openstreetmap.org/node/14504210621",
+      "uniqueAreaParentSourceIds": [],
+      "uniqueCragParentSourceIds": [],
+      "uniqueParentSourceIds": []
+    },
+    {
+      "accessVerified": false,
+      "gradeReported": "7b+",
+      "gradeSourceTag": "climbing:grade:french",
+      "gradeSystemReported": "french",
+      "id": "osm:node:14504567915",
+      "individualPageAllowed": false,
+      "lat": 36.8364164,
+      "lengthMaxReportedM": null,
+      "lengthMinReportedM": null,
+      "lng": 14.9569711,
+      "name": "Ciao Siciliano!",
+      "nestedCragSectorCandidate": false,
+      "originalMemberReferences": [],
+      "originalSourceTags": {
+        "climbing:grade:french": "7b+"
+      },
+      "parentEvidence": [],
+      "pointMethod": "osm_node",
+      "qualityGate": "G0",
+      "relationStatus": "no_resolved_osm_parent",
+      "routeCountReported": null,
+      "safetyVerified": false,
+      "sectorIdentityVerified": false,
+      "seoIndexable": false,
+      "sourceCatalogue": "openclimbing_export",
+      "sourceCheckedAt": "2026-12-23T11:42:47.306147+00:00",
+      "sourceDeclaredParentRelationOsmId": null,
+      "sourceFamilyFriendlyReported": false,
+      "sourceGradeVariants": {
+        "climbing:grade:french": "7b+"
+      },
+      "sourceHasImagesReported": false,
+      "sourceKind": "route",
+      "sourceLicence": "ODbL-1.0",
+      "sourceOnly": true,
+      "sourceProvider": "osm",
+      "sourceUrl": "https://www.openstreetmap.org/node/14504567915",
+      "uniqueAreaParentSourceIds": [],
+      "uniqueCragParentSourceIds": [],
+      "uniqueParentSourceIds": []
+    },
+    {
+      "accessVerified": false,
+      "gradeReported": null,
+      "gradeSourceTag": null,
+      "gradeSystemReported": null,
+      "id": "osm:node:14504588201",
+      "individualPageAllowed": false,
+      "lat": 37.034425,
+      "lengthMaxReportedM": null,
+      "lengthMinReportedM": null,
+      "lng": 15.0774894,
+      "name": "Drive In",
+      "nestedCragSectorCandidate": false,
+      "originalMemberReferences": [],
+      "originalSourceTags": {},
+      "parentEvidence": [],
+      "pointMethod": "osm_node",
+      "qualityGate": "G0",
+      "relationStatus": "no_resolved_osm_parent",
+      "routeCountReported": 1,
+      "safetyVerified": false,
+      "sectorIdentityVerified": false,
+      "seoIndexable": false,
+      "sourceCatalogue": "openclimbing_export",
+      "sourceCheckedAt": "2026-12-23T11:42:47.306147+00:00",
+      "sourceDeclaredParentRelationOsmId": null,
+      "sourceFamilyFriendlyReported": false,
+      "sourceGradeVariants": {},
+      "sourceHasImagesReported": false,
+      "sourceKind": "crag",
+      "sourceLicence": "ODbL-1.0",
+      "sourceOnly": true,
+      "sourceProvider": "osm",
+      "sourceUrl": "https://www.openstreetmap.org/node/14504588201",
+      "uniqueAreaParentSourceIds": [],
+      "uniqueCragParentSourceIds": [],
+      "uniqueParentSourceIds": []
+    },
+    {
+      "accessVerified": false,
+      "gradeReported": null,
+      "gradeSourceTag": null,
+      "gradeSystemReported": null,
+      "id": "osm:node:14504588216",
+      "individualPageAllowed": false,
+      "lat": 37.0334362,
+      "lengthMaxReportedM": null,
+      "lengthMinReportedM": null,
+      "lng": 15.0779458,
+      "name": "Bridge",
+      "nestedCragSectorCandidate": false,
+      "originalMemberReferences": [],
+      "originalSourceTags": {},
+      "parentEvidence": [],
+      "pointMethod": "osm_node",
+      "qualityGate": "G0",
+      "relationStatus": "no_resolved_osm_parent",
+      "routeCountReported": 1,
+      "safetyVerified": false,
+      "sectorIdentityVerified": false,
+      "seoIndexable": false,
+      "sourceCatalogue": "openclimbing_export",
+      "sourceCheckedAt": "2026-12-23T11:42:47.306147+00:00",
+      "sourceDeclaredParentRelationOsmId": null,
+      "sourceFamilyFriendlyReported": false,
+      "sourceGradeVariants": {},
+      "sourceHasImagesReported": false,
+      "sourceKind": "crag",
+      "sourceLicence": "ODbL-1.0",
+      "sourceOnly": true,
+      "sourceProvider": "osm",
+      "sourceUrl": "https://www.openstreetmap.org/node/14504588216",
+      "uniqueAreaParentSourceIds": [],
+      "uniqueCragParentSourceIds": [],
+      "uniqueParentSourceIds": []
+    },
+    {
+      "accessVerified": false,
+      "gradeReported": null,
+      "gradeSourceTag": null,
+      "gradeSystemReported": null,
+      "id": "osm:node:14506116152",
+      "individualPageAllowed": false,
+      "lat": 37.0638363,
+      "lengthMaxReportedM": null,
+      "lengthMinReportedM": null,
+      "lng": 15.0721983,
+      "name": "Antro dell'Eco",
+      "nestedCragSectorCandidate": false,
+      "originalMemberReferences": [],
+      "originalSourceTags": {},
+      "parentEvidence": [],
+      "pointMethod": "osm_node",
+      "qualityGate": "G0",
+      "relationStatus": "no_resolved_osm_parent",
+      "routeCountReported": 1,
+      "safetyVerified": false,
+      "sectorIdentityVerified": false,
+      "seoIndexable": false,
+      "sourceCatalogue": "openclimbing_export",
+      "sourceCheckedAt": "2026-12-23T11:42:47.306147+00:00",
+      "sourceDeclaredParentRelationOsmId": null,
+      "sourceFamilyFriendlyReported": false,
+      "sourceGradeVariants": {},
+      "sourceHasImagesReported": false,
+      "sourceKind": "crag",
+      "sourceLicence": "ODbL-1.0",
+      "sourceOnly": true,
+      "sourceProvider": "osm",
+      "sourceUrl": "https://www.openstreetmap.org/node/14506116152",
+      "uniqueAreaParentSourceIds": [],
+      "uniqueCragParentSourceIds": [],
+      "uniqueParentSourceIds": []
+    },
+    {
+      "accessVerified": false,
+      "gradeReported": null,
+      "gradeSourceTag": null,
+      "gradeSystemReported": null,
+      "id": "osm:node:14506135845",
+      "individualPageAllowed": false,
+      "lat": 37.0666077,
+      "lengthMaxReportedM": null,
+      "lengthMinReportedM": null,
+      "lng": 15.0839618,
+      "name": "Lucertole",
+      "nestedCragSectorCandidate": false,
+      "originalMemberReferences": [],
+      "originalSourceTags": {},
+      "parentEvidence": [],
+      "pointMethod": "osm_node",
+      "qualityGate": "G0",
+      "relationStatus": "no_resolved_osm_parent",
+      "routeCountReported": 1,
+      "safetyVerified": false,
+      "sectorIdentityVerified": false,
+      "seoIndexable": false,
+      "sourceCatalogue": "openclimbing_export",
+      "sourceCheckedAt": "2026-12-23T11:42:47.306147+00:00",
+      "sourceDeclaredParentRelationOsmId": null,
+      "sourceFamilyFriendlyReported": false,
+      "sourceGradeVariants": {},
+      "sourceHasImagesReported": false,
+      "sourceKind": "crag",
+      "sourceLicence": "ODbL-1.0",
+      "sourceOnly": true,
+      "sourceProvider": "osm",
+      "sourceUrl": "https://www.openstreetmap.org/node/14506135845",
+      "uniqueAreaParentSourceIds": [],
+      "uniqueCragParentSourceIds": [],
+      "uniqueParentSourceIds": []
+    },
+    {
+      "accessVerified": false,
+      "gradeReported": null,
+      "gradeSourceTag": null,
+      "gradeSystemReported": null,
+      "id": "osm:node:14507165026",
+      "individualPageAllowed": false,
+      "lat": 36.8016756,
+      "lengthMaxReportedM": null,
+      "lengthMinReportedM": null,
+      "lng": 14.9002858,
+      "name": "Stelle che tramontano",
+      "nestedCragSectorCandidate": false,
+      "originalMemberReferences": [],
+      "originalSourceTags": {},
+      "parentEvidence": [],
+      "pointMethod": "osm_node",
+      "qualityGate": "G0",
+      "relationStatus": "no_resolved_osm_parent",
+      "routeCountReported": null,
+      "safetyVerified": false,
+      "sectorIdentityVerified": false,
+      "seoIndexable": false,
+      "sourceCatalogue": "openclimbing_export",
+      "sourceCheckedAt": "2026-12-23T11:42:47.306147+00:00",
+      "sourceDeclaredParentRelationOsmId": null,
+      "sourceFamilyFriendlyReported": false,
+      "sourceGradeVariants": {},
+      "sourceHasImagesReported": false,
+      "sourceKind": "route",
+      "sourceLicence": "ODbL-1.0",
+      "sourceOnly": true,
+      "sourceProvider": "osm",
+      "sourceUrl": "https://www.openstreetmap.org/node/14507165026",
+      "uniqueAreaParentSourceIds": [],
+      "uniqueCragParentSourceIds": [],
+      "uniqueParentSourceIds": []
+    },
+    {
+      "accessVerified": false,
+      "gradeReported": null,
+      "gradeSourceTag": null,
+      "gradeSystemReported": null,
+      "id": "osm:node:14507170201",
+      "individualPageAllowed": false,
+      "lat": 36.8018169,
+      "lengthMaxReportedM": null,
+      "lengthMinReportedM": null,
+      "lng": 14.9001882,
+      "name": "Il cuore nella pietra",
+      "nestedCragSectorCandidate": false,
+      "originalMemberReferences": [],
+      "originalSourceTags": {},
+      "parentEvidence": [],
+      "pointMethod": "osm_node",
+      "qualityGate": "G0",
+      "relationStatus": "no_resolved_osm_parent",
+      "routeCountReported": null,
+      "safetyVerified": false,
+      "sectorIdentityVerified": false,
+      "seoIndexable": false,
+      "sourceCatalogue": "openclimbing_export",
+      "sourceCheckedAt": "2026-12-23T11:42:47.306147+00:00",
+      "sourceDeclaredParentRelationOsmId": null,
+      "sourceFamilyFriendlyReported": false,
+      "sourceGradeVariants": {},
+      "sourceHasImagesReported": false,
+      "sourceKind": "route",
+      "sourceLicence": "ODbL-1.0",
+      "sourceOnly": true,
+      "sourceProvider": "osm",
+      "sourceUrl": "https://www.openstreetmap.org/node/14507170201",
+      "uniqueAreaParentSourceIds": [],
+      "uniqueCragParentSourceIds": [],
+      "uniqueParentSourceIds": []
+    },
+    {
+      "accessVerified": false,
+      "gradeReported": null,
+      "gradeSourceTag": null,
+      "gradeSystemReported": null,
+      "id": "osm:node:14514340866",
+      "individualPageAllowed": false,
+      "lat": 37.0360582,
+      "lengthMaxReportedM": null,
+      "lengthMinReportedM": null,
+      "lng": 15.0757395,
+      "name": "Last Minute",
+      "nestedCragSectorCandidate": false,
+      "originalMemberReferences": [],
+      "originalSourceTags": {},
+      "parentEvidence": [],
+      "pointMethod": "osm_node",
+      "qualityGate": "G0",
+      "relationStatus": "no_resolved_osm_parent",
+      "routeCountReported": 1,
+      "safetyVerified": false,
+      "sectorIdentityVerified": false,
+      "seoIndexable": false,
+      "sourceCatalogue": "openclimbing_export",
+      "sourceCheckedAt": "2026-12-23T11:42:47.306147+00:00",
+      "sourceDeclaredParentRelationOsmId": null,
+      "sourceFamilyFriendlyReported": false,
+      "sourceGradeVariants": {},
+      "sourceHasImagesReported": false,
+      "sourceKind": "crag",
+      "sourceLicence": "ODbL-1.0",
+      "sourceOnly": true,
+      "sourceProvider": "osm",
+      "sourceUrl": "https://www.openstreetmap.org/node/14514340866",
+      "uniqueAreaParentSourceIds": [],
+      "uniqueCragParentSourceIds": [],
+      "uniqueParentSourceIds": []
+    },
+    {
+      "accessVerified": false,
+      "gradeReported": null,
+      "gradeSourceTag": null,
+      "gradeSystemReported": null,
+      "id": "osm:node:14514357394",
+      "individualPageAllowed": false,
+      "lat": 37.0353151,
+      "lengthMaxReportedM": null,
+      "lengthMinReportedM": null,
+      "lng": 15.0765535,
+      "name": "King of Queens",
+      "nestedCragSectorCandidate": false,
+      "originalMemberReferences": [],
+      "originalSourceTags": {},
+      "parentEvidence": [],
+      "pointMethod": "osm_node",
+      "qualityGate": "G0",
+      "relationStatus": "no_resolved_osm_parent",
+      "routeCountReported": 1,
+      "safetyVerified": false,
+      "sectorIdentityVerified": false,
+      "seoIndexable": false,
+      "sourceCatalogue": "openclimbing_export",
+      "sourceCheckedAt": "2026-12-23T11:42:47.306147+00:00",
+      "sourceDeclaredParentRelationOsmId": null,
+      "sourceFamilyFriendlyReported": false,
+      "sourceGradeVariants": {},
+      "sourceHasImagesReported": false,
+      "sourceKind": "crag",
+      "sourceLicence": "ODbL-1.0",
+      "sourceOnly": true,
+      "sourceProvider": "osm",
+      "sourceUrl": "https://www.openstreetmap.org/node/14514357394",
+      "uniqueAreaParentSourceIds": [],
+      "uniqueCragParentSourceIds": [],
+      "uniqueParentSourceIds": []
+    },
+    {
+      "accessVerified": false,
+      "gradeReported": null,
+      "gradeSourceTag": null,
+      "gradeSystemReported": null,
+      "id": "osm:node:14514359711",
+      "individualPageAllowed": false,
+      "lat": 37.0352576,
+      "lengthMaxReportedM": null,
+      "lengthMinReportedM": null,
+      "lng": 15.0751539,
+      "name": "Wall Street",
+      "nestedCragSectorCandidate": false,
+      "originalMemberReferences": [],
+      "originalSourceTags": {},
+      "parentEvidence": [],
+      "pointMethod": "osm_node",
+      "qualityGate": "G0",
+      "relationStatus": "no_resolved_osm_parent",
+      "routeCountReported": 1,
+      "safetyVerified": false,
+      "sectorIdentityVerified": false,
+      "seoIndexable": false,
+      "sourceCatalogue": "openclimbing_export",
+      "sourceCheckedAt": "2026-12-23T11:42:47.306147+00:00",
+      "sourceDeclaredParentRelationOsmId": null,
+      "sourceFamilyFriendlyReported": false,
+      "sourceGradeVariants": {},
+      "sourceHasImagesReported": false,
+      "sourceKind": "crag",
+      "sourceLicence": "ODbL-1.0",
+      "sourceOnly": true,
+      "sourceProvider": "osm",
+      "sourceUrl": "https://www.openstreetmap.org/node/14514359711",
+      "uniqueAreaParentSourceIds": [],
+      "uniqueCragParentSourceIds": [],
+      "uniqueParentSourceIds": []
+    },
+    {
+      "accessVerified": false,
       "gradeReported": null,
       "gradeSourceTag": null,
       "gradeSystemReported": null,
@@ -222534,6 +225681,82 @@
       "sourceProvider": "osm",
       "sourceTagsCheckedAt": "2026-11-29T13:12:28.274277+00:00",
       "sourceUrl": "https://www.openstreetmap.org/node/3837924879",
+      "uniqueAreaParentSourceIds": [],
+      "uniqueCragParentSourceIds": [],
+      "uniqueParentSourceIds": []
+    },
+    {
+      "accessVerified": false,
+      "gradeReported": null,
+      "gradeSourceTag": null,
+      "gradeSystemReported": null,
+      "id": "osm:node:3856858937",
+      "individualPageAllowed": false,
+      "lat": 42.3946909,
+      "lengthMaxReportedM": null,
+      "lengthMinReportedM": null,
+      "lng": 11.1028829,
+      "name": null,
+      "nestedCragSectorCandidate": false,
+      "originalMemberReferences": [],
+      "originalSourceTags": {},
+      "parentEvidence": [],
+      "pointMethod": "osm_node",
+      "qualityGate": "G0",
+      "relationStatus": "no_resolved_osm_parent",
+      "routeCountReported": null,
+      "safetyVerified": false,
+      "sectorIdentityVerified": false,
+      "seoIndexable": false,
+      "sourceCatalogue": "openclimbing_export",
+      "sourceCheckedAt": "2026-12-23T11:42:47.306147+00:00",
+      "sourceDeclaredParentRelationOsmId": null,
+      "sourceFamilyFriendlyReported": false,
+      "sourceGradeVariants": {},
+      "sourceHasImagesReported": false,
+      "sourceKind": "route",
+      "sourceLicence": "ODbL-1.0",
+      "sourceOnly": true,
+      "sourceProvider": "osm",
+      "sourceUrl": "https://www.openstreetmap.org/node/3856858937",
+      "uniqueAreaParentSourceIds": [],
+      "uniqueCragParentSourceIds": [],
+      "uniqueParentSourceIds": []
+    },
+    {
+      "accessVerified": false,
+      "gradeReported": null,
+      "gradeSourceTag": null,
+      "gradeSystemReported": null,
+      "id": "osm:node:3872596649",
+      "individualPageAllowed": false,
+      "lat": 42.3795015,
+      "lengthMaxReportedM": null,
+      "lengthMinReportedM": null,
+      "lng": 11.1824388,
+      "name": null,
+      "nestedCragSectorCandidate": false,
+      "originalMemberReferences": [],
+      "originalSourceTags": {},
+      "parentEvidence": [],
+      "pointMethod": "osm_node",
+      "qualityGate": "G0",
+      "relationStatus": "no_resolved_osm_parent",
+      "routeCountReported": null,
+      "safetyVerified": false,
+      "sectorIdentityVerified": false,
+      "seoIndexable": false,
+      "sourceCatalogue": "openclimbing_export",
+      "sourceCheckedAt": "2026-12-23T11:42:47.306147+00:00",
+      "sourceDeclaredParentRelationOsmId": null,
+      "sourceFamilyFriendlyReported": false,
+      "sourceGradeVariants": {},
+      "sourceHasImagesReported": false,
+      "sourceKind": "route_top",
+      "sourceLicence": "ODbL-1.0",
+      "sourceOnly": true,
+      "sourceProvider": "osm",
+      "sourceUrl": "https://www.openstreetmap.org/node/3872596649",
       "uniqueAreaParentSourceIds": [],
       "uniqueCragParentSourceIds": [],
       "uniqueParentSourceIds": []
@@ -265031,6 +268254,44 @@
       "gradeReported": null,
       "gradeSourceTag": null,
       "gradeSystemReported": null,
+      "id": "osm:node:9893823483",
+      "individualPageAllowed": false,
+      "lat": 42.3791324,
+      "lengthMaxReportedM": null,
+      "lengthMinReportedM": null,
+      "lng": 11.1833938,
+      "name": null,
+      "nestedCragSectorCandidate": false,
+      "originalMemberReferences": [],
+      "originalSourceTags": {},
+      "parentEvidence": [],
+      "pointMethod": "osm_node",
+      "qualityGate": "G0",
+      "relationStatus": "no_resolved_osm_parent",
+      "routeCountReported": null,
+      "safetyVerified": false,
+      "sectorIdentityVerified": false,
+      "seoIndexable": false,
+      "sourceCatalogue": "openclimbing_export",
+      "sourceCheckedAt": "2026-12-23T11:42:47.306147+00:00",
+      "sourceDeclaredParentRelationOsmId": null,
+      "sourceFamilyFriendlyReported": false,
+      "sourceGradeVariants": {},
+      "sourceHasImagesReported": false,
+      "sourceKind": "route",
+      "sourceLicence": "ODbL-1.0",
+      "sourceOnly": true,
+      "sourceProvider": "osm",
+      "sourceUrl": "https://www.openstreetmap.org/node/9893823483",
+      "uniqueAreaParentSourceIds": [],
+      "uniqueCragParentSourceIds": [],
+      "uniqueParentSourceIds": []
+    },
+    {
+      "accessVerified": false,
+      "gradeReported": null,
+      "gradeSourceTag": null,
+      "gradeSystemReported": null,
       "id": "osm:node:9895406630",
       "individualPageAllowed": false,
       "lat": 45.7574774,
@@ -292994,6 +296255,443 @@
       "uniqueAreaParentSourceIds": [],
       "uniqueCragParentSourceIds": [],
       "uniqueParentSourceIds": []
+    },
+    {
+      "accessVerified": false,
+      "gradeReported": null,
+      "gradeSourceTag": null,
+      "gradeSystemReported": null,
+      "id": "osm:relation:23129926",
+      "individualPageAllowed": false,
+      "lat": 42.39523175,
+      "lengthMaxReportedM": 250.0,
+      "lengthMinReportedM": 250.0,
+      "lng": 11.10328045,
+      "name": "Capo d'Uomo",
+      "nestedCragSectorCandidate": false,
+      "originalMemberReferences": [
+        {
+          "roleReported": null,
+          "sourceId": "osm:way:1364017078"
+        }
+      ],
+      "originalSourceTags": {},
+      "parentEvidence": [
+        {
+          "evidenceMethod": "osm_declared_parent_id",
+          "memberRoleReported": null,
+          "parentSourceId": "osm:relation:23129927",
+          "parentSourceKind": "area"
+        },
+        {
+          "evidenceMethod": "osm_relation_member",
+          "memberRoleReported": null,
+          "parentSourceId": "osm:relation:23129927",
+          "parentSourceKind": "area"
+        }
+      ],
+      "pointMethod": "osm_geometry_center_not_access",
+      "qualityGate": "G0",
+      "relationStatus": "area_parent_source_only",
+      "routeCountReported": 1,
+      "safetyVerified": false,
+      "sectorIdentityVerified": false,
+      "seoIndexable": false,
+      "sourceCatalogue": "openclimbing_export",
+      "sourceCheckedAt": "2026-12-23T11:42:47.306147+00:00",
+      "sourceClimbingTypesReported": [
+        "sport",
+        "multipitch"
+      ],
+      "sourceDeclaredParentRelationOsmId": 23129927,
+      "sourceFamilyFriendlyReported": false,
+      "sourceGradeVariants": {},
+      "sourceHasImagesReported": false,
+      "sourceKind": "crag",
+      "sourceLicence": "ODbL-1.0",
+      "sourceOnly": true,
+      "sourceProvider": "osm",
+      "sourceRoutesWithPhotoReported": 0,
+      "sourceUrl": "https://www.openstreetmap.org/relation/23129926",
+      "uniqueAreaParentSourceIds": [
+        "osm:relation:23129927"
+      ],
+      "uniqueCragParentSourceIds": [],
+      "uniqueParentSourceIds": [
+        "osm:relation:23129927"
+      ]
+    },
+    {
+      "accessVerified": false,
+      "gradeReported": null,
+      "gradeSourceTag": null,
+      "gradeSystemReported": null,
+      "id": "osm:relation:23129927",
+      "individualPageAllowed": false,
+      "lat": 42.39525075,
+      "lengthMaxReportedM": 250.0,
+      "lengthMinReportedM": 250.0,
+      "lng": 11.1035788,
+      "name": "Capo d'Uomo",
+      "nestedCragSectorCandidate": false,
+      "originalMemberReferences": [
+        {
+          "roleReported": null,
+          "sourceId": "osm:relation:23129926"
+        },
+        {
+          "roleReported": null,
+          "sourceId": "osm:relation:23130031"
+        }
+      ],
+      "originalSourceTags": {},
+      "parentEvidence": [],
+      "pointMethod": "osm_geometry_center_not_access",
+      "qualityGate": "G0",
+      "relationStatus": "no_resolved_osm_parent",
+      "routeCountReported": 37,
+      "safetyVerified": false,
+      "sectorIdentityVerified": false,
+      "seoIndexable": false,
+      "sourceCatalogue": "openclimbing_export",
+      "sourceCheckedAt": "2026-12-23T11:42:47.306147+00:00",
+      "sourceClimbingTypesReported": [
+        "sport",
+        "multipitch"
+      ],
+      "sourceDeclaredParentRelationOsmId": null,
+      "sourceFamilyFriendlyReported": false,
+      "sourceGradeVariants": {},
+      "sourceHasImagesReported": false,
+      "sourceKind": "area",
+      "sourceLicence": "ODbL-1.0",
+      "sourceOnly": true,
+      "sourceProvider": "osm",
+      "sourceRoutesWithPhotoReported": 0,
+      "sourceUrl": "https://www.openstreetmap.org/relation/23129927",
+      "uniqueAreaParentSourceIds": [],
+      "uniqueCragParentSourceIds": [],
+      "uniqueParentSourceIds": []
+    },
+    {
+      "accessVerified": false,
+      "gradeReported": null,
+      "gradeSourceTag": null,
+      "gradeSystemReported": null,
+      "id": "osm:relation:23129947",
+      "individualPageAllowed": false,
+      "lat": 42.37931695,
+      "lengthMaxReportedM": null,
+      "lengthMinReportedM": null,
+      "lng": 11.182916299999999,
+      "name": "Canne d'Organo",
+      "nestedCragSectorCandidate": false,
+      "originalMemberReferences": [
+        {
+          "roleReported": null,
+          "sourceId": "osm:way:383957239"
+        }
+      ],
+      "originalSourceTags": {
+        "url": "https://www.falesiaonline.it/falesia/canne_d_organo.html"
+      },
+      "parentEvidence": [
+        {
+          "evidenceMethod": "osm_declared_parent_id",
+          "memberRoleReported": null,
+          "parentSourceId": "osm:relation:23129948",
+          "parentSourceKind": "area"
+        },
+        {
+          "evidenceMethod": "osm_relation_member",
+          "memberRoleReported": null,
+          "parentSourceId": "osm:relation:23129948",
+          "parentSourceKind": "area"
+        }
+      ],
+      "pointMethod": "osm_geometry_center_not_access",
+      "qualityGate": "G0",
+      "relationStatus": "area_parent_source_only",
+      "routeCountReported": 1,
+      "safetyVerified": false,
+      "sectorIdentityVerified": false,
+      "seoIndexable": false,
+      "sourceCatalogue": "openclimbing_export",
+      "sourceCheckedAt": "2026-12-23T11:42:47.306147+00:00",
+      "sourceClimbingTypesReported": [
+        "trad",
+        "multipitch"
+      ],
+      "sourceDeclaredParentRelationOsmId": 23129948,
+      "sourceFamilyFriendlyReported": false,
+      "sourceGradeVariants": {},
+      "sourceHasImagesReported": false,
+      "sourceKind": "crag",
+      "sourceLicence": "ODbL-1.0",
+      "sourceOnly": true,
+      "sourceProvider": "osm",
+      "sourceRoutesWithPhotoReported": 0,
+      "sourceUrl": "https://www.openstreetmap.org/relation/23129947",
+      "uniqueAreaParentSourceIds": [
+        "osm:relation:23129948"
+      ],
+      "uniqueCragParentSourceIds": [],
+      "uniqueParentSourceIds": [
+        "osm:relation:23129948"
+      ]
+    },
+    {
+      "accessVerified": false,
+      "gradeReported": null,
+      "gradeSourceTag": null,
+      "gradeSystemReported": null,
+      "id": "osm:relation:23129948",
+      "individualPageAllowed": false,
+      "lat": 42.37931695,
+      "lengthMaxReportedM": null,
+      "lengthMinReportedM": null,
+      "lng": 11.182916299999999,
+      "name": "Canne d'Organo",
+      "nestedCragSectorCandidate": false,
+      "originalMemberReferences": [
+        {
+          "roleReported": null,
+          "sourceId": "osm:relation:23129947"
+        }
+      ],
+      "originalSourceTags": {},
+      "parentEvidence": [],
+      "pointMethod": "osm_geometry_center_not_access",
+      "qualityGate": "G0",
+      "relationStatus": "no_resolved_osm_parent",
+      "routeCountReported": 1,
+      "safetyVerified": false,
+      "sectorIdentityVerified": false,
+      "seoIndexable": false,
+      "sourceCatalogue": "openclimbing_export",
+      "sourceCheckedAt": "2026-12-23T11:42:47.306147+00:00",
+      "sourceClimbingTypesReported": [
+        "trad",
+        "multipitch"
+      ],
+      "sourceDeclaredParentRelationOsmId": null,
+      "sourceFamilyFriendlyReported": false,
+      "sourceGradeVariants": {},
+      "sourceHasImagesReported": false,
+      "sourceKind": "area",
+      "sourceLicence": "ODbL-1.0",
+      "sourceOnly": true,
+      "sourceProvider": "osm",
+      "sourceRoutesWithPhotoReported": 0,
+      "sourceUrl": "https://www.openstreetmap.org/relation/23129948",
+      "uniqueAreaParentSourceIds": [],
+      "uniqueCragParentSourceIds": [],
+      "uniqueParentSourceIds": []
+    },
+    {
+      "accessVerified": false,
+      "gradeReported": null,
+      "gradeSourceTag": null,
+      "gradeSystemReported": null,
+      "id": "osm:relation:23130031",
+      "individualPageAllowed": false,
+      "lat": 42.39565165,
+      "lengthMaxReportedM": null,
+      "lengthMinReportedM": null,
+      "lng": 11.1038494,
+      "name": "Falesia di Capo d'Uomo",
+      "nestedCragSectorCandidate": false,
+      "originalMemberReferences": [
+        {
+          "roleReported": null,
+          "sourceId": "osm:node:14501798623"
+        },
+        {
+          "roleReported": null,
+          "sourceId": "osm:node:14501798622"
+        },
+        {
+          "roleReported": null,
+          "sourceId": "osm:node:14501798621"
+        },
+        {
+          "roleReported": null,
+          "sourceId": "osm:node:14501798620"
+        },
+        {
+          "roleReported": null,
+          "sourceId": "osm:node:14501798619"
+        },
+        {
+          "roleReported": null,
+          "sourceId": "osm:node:14501798618"
+        },
+        {
+          "roleReported": null,
+          "sourceId": "osm:node:14501798617"
+        },
+        {
+          "roleReported": null,
+          "sourceId": "osm:node:14501798616"
+        },
+        {
+          "roleReported": null,
+          "sourceId": "osm:node:14501798615"
+        },
+        {
+          "roleReported": null,
+          "sourceId": "osm:node:14501798614"
+        },
+        {
+          "roleReported": null,
+          "sourceId": "osm:node:14501798613"
+        },
+        {
+          "roleReported": null,
+          "sourceId": "osm:node:14501798612"
+        },
+        {
+          "roleReported": null,
+          "sourceId": "osm:node:14501798611"
+        },
+        {
+          "roleReported": null,
+          "sourceId": "osm:node:14501798610"
+        },
+        {
+          "roleReported": null,
+          "sourceId": "osm:node:14501798609"
+        },
+        {
+          "roleReported": null,
+          "sourceId": "osm:node:14501798608"
+        },
+        {
+          "roleReported": null,
+          "sourceId": "osm:node:14501798607"
+        },
+        {
+          "roleReported": null,
+          "sourceId": "osm:node:14501798606"
+        },
+        {
+          "roleReported": null,
+          "sourceId": "osm:node:14501798605"
+        },
+        {
+          "roleReported": null,
+          "sourceId": "osm:node:14501798604"
+        },
+        {
+          "roleReported": null,
+          "sourceId": "osm:node:14501798603"
+        },
+        {
+          "roleReported": null,
+          "sourceId": "osm:node:14501798602"
+        },
+        {
+          "roleReported": null,
+          "sourceId": "osm:node:14501798601"
+        },
+        {
+          "roleReported": null,
+          "sourceId": "osm:node:14501764500"
+        },
+        {
+          "roleReported": null,
+          "sourceId": "osm:node:14501764499"
+        },
+        {
+          "roleReported": null,
+          "sourceId": "osm:node:14501764498"
+        },
+        {
+          "roleReported": null,
+          "sourceId": "osm:node:14501764497"
+        },
+        {
+          "roleReported": null,
+          "sourceId": "osm:node:14501764496"
+        },
+        {
+          "roleReported": null,
+          "sourceId": "osm:node:14501764495"
+        },
+        {
+          "roleReported": null,
+          "sourceId": "osm:node:14501764494"
+        },
+        {
+          "roleReported": null,
+          "sourceId": "osm:node:14501764493"
+        },
+        {
+          "roleReported": null,
+          "sourceId": "osm:node:14501764492"
+        },
+        {
+          "roleReported": null,
+          "sourceId": "osm:node:14501764491"
+        },
+        {
+          "roleReported": null,
+          "sourceId": "osm:node:14501764490"
+        },
+        {
+          "roleReported": null,
+          "sourceId": "osm:node:14501764489"
+        },
+        {
+          "roleReported": null,
+          "sourceId": "osm:node:14501764488"
+        }
+      ],
+      "originalSourceTags": {},
+      "parentEvidence": [
+        {
+          "evidenceMethod": "osm_declared_parent_id",
+          "memberRoleReported": null,
+          "parentSourceId": "osm:relation:23129927",
+          "parentSourceKind": "area"
+        },
+        {
+          "evidenceMethod": "osm_relation_member",
+          "memberRoleReported": null,
+          "parentSourceId": "osm:relation:23129927",
+          "parentSourceKind": "area"
+        }
+      ],
+      "pointMethod": "osm_geometry_center_not_access",
+      "qualityGate": "G0",
+      "relationStatus": "area_parent_source_only",
+      "routeCountReported": 36,
+      "safetyVerified": false,
+      "sectorIdentityVerified": false,
+      "seoIndexable": false,
+      "sourceCatalogue": "openclimbing_export",
+      "sourceCheckedAt": "2026-12-23T11:42:47.306147+00:00",
+      "sourceClimbingTypesReported": [
+        "sport",
+        "multipitch"
+      ],
+      "sourceDeclaredParentRelationOsmId": 23129927,
+      "sourceFamilyFriendlyReported": false,
+      "sourceGradeVariants": {},
+      "sourceHasImagesReported": false,
+      "sourceKind": "crag",
+      "sourceLicence": "ODbL-1.0",
+      "sourceOnly": true,
+      "sourceProvider": "osm",
+      "sourceRoutesWithPhotoReported": 0,
+      "sourceUrl": "https://www.openstreetmap.org/relation/23130031",
+      "uniqueAreaParentSourceIds": [
+        "osm:relation:23129927"
+      ],
+      "uniqueCragParentSourceIds": [],
+      "uniqueParentSourceIds": [
+        "osm:relation:23129927"
+      ]
     },
     {
       "accessVerified": false,
@@ -361599,11 +365297,11 @@
   "schemaVersion": 1,
   "seoIndexable": false,
   "sourceOnlyCatalogue": true,
-  "sourceSnapshotCount": 6438,
+  "sourceSnapshotCount": 6500,
   "sourceTypeCounts": {
-    "area": 67,
-    "crag": 3153,
-    "route": 3203,
-    "route_top": 18
+    "area": 69,
+    "crag": 3166,
+    "route": 3251,
+    "route_top": 20
   }
 }
