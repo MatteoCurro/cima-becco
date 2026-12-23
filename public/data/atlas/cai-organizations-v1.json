@@ -1,6 +1,6 @@
 {
   "schemaVersion": "cai-organizations-g1-g2-v1",
-  "generatedAt": "2026-12-22T14:26:21+00:00",
+  "generatedAt": "2026-12-23T14:07:25+00:00",
   "releaseChannel": "CAI_ORGANIZATIONS_G1_G2",
   "isPublished": true,
   "releaseAudit": {
@@ -15,9 +15,9 @@
     "existingG2ContentPreserved": true,
     "unverifiedFacilityRelationsExcluded": true,
     "nationalDirectoryIsNotFullyPublished": true,
-    "sourceVerifiedFeedsIncluded": 27,
-    "newOfficialFeedArticlesAdded": 1,
-    "officialFeedArticlesEverAdded": 52,
+    "sourceVerifiedFeedsIncluded": 28,
+    "newOfficialFeedArticlesAdded": 4,
+    "officialFeedArticlesEverAdded": 56,
     "feedItemsRemainAnnouncementsNotCalendarEvents": true
   },
   "entities": [
@@ -899,6 +899,23 @@
         }
       ],
       "boardItems": [
+        {
+          "id": "board:org:cai:sezione:9212006:058ac88fa70da05292007c47",
+          "organizerOrganizationId": "org:cai:sezione:9212006",
+          "category": "news",
+          "title": "Gli auguri del Presidente del CAI Cuneo",
+          "sourceUrl": "https://www.caicuneo.it/2026/12/23/gli-auguri-del-presidente-del-cai-cuneo/",
+          "publishedAt": "2026-12-23T11:27:43+00:00",
+          "publishedOn": null,
+          "datePrecision": "datetime",
+          "startsAt": null,
+          "endsAt": null,
+          "checkedAt": "2026-12-23T14:04:01+00:00",
+          "status": "source_reported_unverified_current",
+          "shortSummary": null,
+          "heroMedia": null,
+          "sourceMethod": "official_feed_metadata"
+        },
         {
           "id": "board:org:cai:sezione:9212006:4c4fd5be8a566c5de6e906c7",
           "organizerOrganizationId": "org:cai:sezione:9212006",
@@ -17481,6 +17498,40 @@
       ],
       "boardItems": [
         {
+          "id": "board:org:cai:sezione:9222006:4ff2d116bd0bff6ecb21a573",
+          "organizerOrganizationId": "org:cai:sezione:9222006",
+          "category": "news",
+          "title": "Il nuovo programma di Alpinismo Giovanile del 2027",
+          "sourceUrl": "https://caipordenone.it/2026/12/23/il-nuovo-programma-di-alpinismo-giovanile-del-2027/",
+          "publishedAt": "2026-12-23T09:15:12+00:00",
+          "publishedOn": null,
+          "datePrecision": "datetime",
+          "startsAt": null,
+          "endsAt": null,
+          "checkedAt": "2026-12-23T14:04:16+00:00",
+          "status": "source_reported_unverified_current",
+          "shortSummary": null,
+          "heroMedia": null,
+          "sourceMethod": "official_feed_metadata"
+        },
+        {
+          "id": "board:org:cai:sezione:9222006:f41324230dcba7067eaa0a66",
+          "organizerOrganizationId": "org:cai:sezione:9222006",
+          "category": "news",
+          "title": "Raccolta fotografica dei soci «Tracce che restano»",
+          "sourceUrl": "https://caipordenone.it/2026/12/22/raccolta-fotografica-dei-soci-tracce-che-restano/",
+          "publishedAt": "2026-12-22T16:51:30+00:00",
+          "publishedOn": null,
+          "datePrecision": "datetime",
+          "startsAt": null,
+          "endsAt": null,
+          "checkedAt": "2026-12-23T14:04:16+00:00",
+          "status": "source_reported_unverified_current",
+          "shortSummary": null,
+          "heroMedia": null,
+          "sourceMethod": "official_feed_metadata"
+        },
+        {
           "id": "board:org:cai:sezione:9222006:b9a985f0aea43d44190a919d",
           "organizerOrganizationId": "org:cai:sezione:9222006",
           "category": "news",
@@ -23185,6 +23236,23 @@
           "startsAt": null,
           "endsAt": null,
           "checkedAt": "2026-11-29T11:11:54+00:00",
+          "status": "source_reported_unverified_current",
+          "shortSummary": null,
+          "heroMedia": null,
+          "sourceMethod": "official_feed_metadata"
+        },
+        {
+          "id": "board:org:cai:sezione:9230003:218124821a1a8e0bf6eb9eaa",
+          "organizerOrganizationId": "org:cai:sezione:9230003",
+          "category": "news",
+          "title": "CAMMINANDO ATTRAVERSO LA STORIA – LE 52 GALLERIE DEL PASUBIO – Presentazione in sede il 07/01/2027 ore 21:00",
+          "sourceUrl": "https://organizzazione.cai.it/sez-terni/2026/11/camminando-attrverso-la-storia-le-52-gallerie-del-pasubio-presentazione-in-sede-il-07-01-2027-ore-2100/",
+          "publishedAt": "2026-11-18T14:29:04+00:00",
+          "publishedOn": null,
+          "datePrecision": "datetime",
+          "startsAt": null,
+          "endsAt": null,
+          "checkedAt": "2026-12-23T14:04:52+00:00",
           "status": "source_reported_unverified_current",
           "shortSummary": null,
           "heroMedia": null,
