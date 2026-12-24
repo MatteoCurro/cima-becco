@@ -1,6 +1,6 @@
 {
   "schemaVersion": "cai-organizations-g1-g2-v1",
-  "generatedAt": "2026-12-23T14:07:25+00:00",
+  "generatedAt": "2026-12-24T14:10:26+00:00",
   "releaseChannel": "CAI_ORGANIZATIONS_G1_G2",
   "isPublished": true,
   "releaseAudit": {
@@ -16,8 +16,8 @@
     "unverifiedFacilityRelationsExcluded": true,
     "nationalDirectoryIsNotFullyPublished": true,
     "sourceVerifiedFeedsIncluded": 28,
-    "newOfficialFeedArticlesAdded": 4,
-    "officialFeedArticlesEverAdded": 56,
+    "newOfficialFeedArticlesAdded": 1,
+    "officialFeedArticlesEverAdded": 57,
     "feedItemsRemainAnnouncementsNotCalendarEvents": true
   },
   "entities": [
@@ -13904,6 +13904,23 @@
         }
       ],
       "boardItems": [
+        {
+          "id": "board:org:cai:sezione:9220021:9a7922b0cd9fb716cc0e2ab2",
+          "organizerOrganizationId": "org:cai:sezione:9220021",
+          "category": "news",
+          "title": "Auguri di Buone Feste!",
+          "sourceUrl": "https://www.caimestre.it/auguri-di-buone-feste-7/",
+          "publishedAt": "2026-12-24T08:00:58+00:00",
+          "publishedOn": null,
+          "datePrecision": "datetime",
+          "startsAt": null,
+          "endsAt": null,
+          "checkedAt": "2026-12-24T14:07:58+00:00",
+          "status": "source_reported_unverified_current",
+          "shortSummary": null,
+          "heroMedia": null,
+          "sourceMethod": "official_feed_metadata"
+        },
         {
           "id": "board:org:cai:sezione:9220021:814ad0f5a6b4c86b4687e09a",
           "organizerOrganizationId": "org:cai:sezione:9220021",
