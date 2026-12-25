@@ -101,6 +101,11 @@ export function AccountCompleted({userId,summaryOnly=false,navigation}:{userId:s
     {error&&<button type="button" className="ac-btn soft" onClick={()=>setRequest(n=>n+1)}>Riprova</button>}
     {!loading&&!ticks.length&&!error&&<p>Ancora niente da raccontare al Becco. Apri una scheda e usa “L’ho fatto” per iniziare.</p>}
     {summaryOnly&&<p>Chilometri, dislivello e riepiloghi per grado non sono ancora disponibili per le tue uscite.</p>}
+    {summaryOnly&&!loading&&!error&&<section aria-label="Passaporto personale">
+      <h3>Il tuo passaporto</h3>
+      <p><strong>{ticks.length?'PRIMO BECCO':'PRIMA O POI SI PARTE'}</strong> · {ticks.length?'Prima attività registrata.':'Registra la tua prima attività per ottenere Primo Becco.'}</p>
+      <small>Un riconoscimento privato basato sulle attività che hai dichiarato. Non è una certificazione e non compare sul profilo pubblico.</small>
+    </section>}
     {!summaryOnly&&!loading&&!error&&ticks.length>0&&<div className="cb-personal-activity-grid">
       <div className="cb-personal-activity-list">
         <div className="cb-personal-activity-heading"><h3>Ultime attività</h3><small>{fmt(filteredTicks.length)} risultati</small></div>

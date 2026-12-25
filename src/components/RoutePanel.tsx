@@ -15,7 +15,7 @@ import type { Route, RoutePoint, Venue } from '../types';
 import { computeGain, cumulativeDistances, totalDistanceM } from '../lib/elevation';
 import { hasLegacyHikingEndpoints, linkVenues, publicRouteDirectionsHref, routeEndpoints, routeHasElevation } from '../lib/routes';
 import { trailArea, trailDescription, trailMood, trailTitle } from '../lib/routeEditorial';
-import { routePresentationCategory } from '../lib/routeClassification';
+import { routeEffortTag, routePresentationCategory } from '../lib/routeClassification';
 import { hasRealElevation, terrainElevations } from '../lib/terrain';
 import { assessRoute } from '../lib/routeQuality';
 import { toGpx } from '../lib/gpx';
@@ -469,6 +469,7 @@ export function RoutePanel({ placement = 'map', onToggleDock, fullDetail = false
   const overlaps = useMemo(() => findOverlaps(route.coordinates, allRoutes, route.slug), [route, allRoutes]);
   const region = trailArea(route);
   const mood = trailMood(route, {gainM:elevation.gainM,elevationAvailable:hasElevation});
+  const effortTag = routeEffortTag(route);
   const routeKind = routePresentationCategory(route);
   const displayTitle = trailTitle(route);
   const touches = route.venueSlugs
@@ -587,7 +588,8 @@ export function RoutePanel({ placement = 'map', onToggleDock, fullDetail = false
         <>
       {fullDetail&&<AtlasDossierBlocks record={route} placement="alerts"/>}
       <div id={fullDetail?'cb-route-summary':undefined} className="cima-trail-mood">
-        {!fullDetail&&<strong className={`cima-mood-pill cima-mood-pill--${mood.level}`} title={mood.basis}>{mood.quip}</strong>}
+        {effortTag&&<strong className={`cima-mood-pill cima-mood-pill--${mood.level}`} title={effortTag.explanation}>{effortTag.name} · {effortTag.detail}</strong>}
+        {!fullDetail&&!effortTag&&mood.quip&&<strong className={`cima-mood-pill cima-mood-pill--${mood.level}`} title={mood.basis}>{mood.quip}</strong>}
         <span className="cima-mood-technical">{mood.label}</span>
         <span className="cima-trail-area">{region}{route.loop ? ' · Anello' : ''}</span>
       </div>
