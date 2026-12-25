@@ -12,6 +12,10 @@ import {ClimbingContributionHistory} from './ClimbingContributionHistory';
 import {ProfileTemplate, type PublicProfileActivity} from '../cimabecco-v1/ProfileTemplate';
 import {DossierPageShell} from '../cimabecco-v1/DossierPageShell';
 import {DossierTemplate} from '../cimabecco-v1/DossierTemplate';
+import {loadCuratedClimbing} from '../lib/climbingCurated';
+import {buildClimbingPermalinks} from '../lib/climbingPermalinks.mjs';
+import {ferrataHref,loadFerrataDossiers} from '../lib/ferrataRelease';
+import {loadReviewedVieferrate} from '../lib/ferrataVieferrateReviewed';
 const AtlasRoutePreview = lazy(() => import('./AtlasRoutePreview'));
 
 /** Public nickname and bio projection; privacy opt-out remains authoritative.
@@ -30,6 +34,12 @@ interface PublicProfile {
   saved: PublicProfileActivity[];
   userId: string;
   coverPath?:string|null;
+  feed:PublicProfileActivity[];
+  feedAvailable:boolean;
+}
+type SharedActivity={kind:'trail'|'ferrata'|'climbing_route';entity_id:string;completed_at:string};
+function isSharedActivity(row:Record<string,unknown>):row is Record<string,unknown>&SharedActivity {
+  return ['trail','ferrata','climbing_route'].includes(String(row.kind))&&typeof row.entity_id==='string'&&typeof row.completed_at==='string'&&!Number.isNaN(Date.parse(row.completed_at));
 }
 
 function handleFromHash(hash: string): string | null {
@@ -145,6 +155,29 @@ function PublicProfileView({username}: {username: string | null}) {
         const entities=await readPublicCanonicalFavorites(data.user_id).catch(()=>[]);
         saved.push(...entities.map(row=>({id:'entity:'+row.entity_id,name:row.display_name,href:canonicalEntityHref(row),detail:canonicalKindLabel(row.kind)})));
       }
+      let feed:PublicProfileActivity[]=[];
+      let shared:Record<string,unknown>[]=[];
+      let feedAvailable=false;
+      try{const response=await supabase.rpc('cima_profile_activity',{p_user:data.user_id});
+        if(!response.error&&Array.isArray(response.data)){shared=response.data;feedAvailable=true;}
+      }catch{/* Feed is optional until the public projection is installed. */}
+      if(shared.length){
+        const valid=shared.filter(isSharedActivity);
+        const [titles,climbing,ferratas,reviewed]=await Promise.all([
+          loadPublicFavoriteTitles(valid.filter(r=>r.kind==='trail').map(r=>r.entity_id)).catch(()=>new Map<string,string>()),
+          valid.some(r=>r.kind==='climbing_route')?loadCuratedClimbing().catch(()=>null):Promise.resolve(null),
+          valid.some(r=>r.kind==='ferrata')?loadFerrataDossiers().catch(()=>null):Promise.resolve(null),
+          valid.some(r=>r.kind==='ferrata')?loadReviewedVieferrate().catch(()=>null):Promise.resolve(null),
+        ]);
+        const climbNames=new Map((climbing?.records??[]).map(r=>[r.id,r.name]));
+        const climbLinks=climbing?buildClimbingPermalinks(climbing.records):null;
+        const ferrataNames=new Map([...(ferratas??[]),...(reviewed??[])].map(r=>[r.slug,r.name]));
+        feed=valid.map(r=>({id:r.kind+':'+r.entity_id,date:r.completed_at,
+          name:r.kind==='trail'?titles.get(r.entity_id)??'Sentiero':r.kind==='ferrata'?ferrataNames.get(r.entity_id)??'Ferrata':climbNames.get(r.entity_id)??'Via di arrampicata',
+          detail:r.kind==='trail'?'Sentiero completato':r.kind==='ferrata'?'Ferrata completata':'Via registrata',
+          href:r.kind==='trail'&&titles.has(r.entity_id)?routeLink(r.entity_id):r.kind==='ferrata'&&ferrataNames.has(r.entity_id)?ferrataHref(r.entity_id):r.kind==='climbing_route'?climbLinks?.byRecord.get(r.entity_id)?.path:undefined,
+        }));
+      }
       if (!active) return;
       setProfile({
         username: data.display_name,
@@ -152,6 +185,8 @@ function PublicProfileView({username}: {username: string | null}) {
         saved,
         userId:data.user_id,
         coverPath:data.cover_path??null,
+        feed,
+        feedAvailable,
       });
     })()
       .catch(() => undefined)
@@ -167,6 +202,8 @@ function PublicProfileView({username}: {username: string | null}) {
         summary={profile.bio||'Il diario rimane privato, salvo scelta esplicita.'}
         history={<ClimbingContributionHistory userId={profile.userId} publicOnly/>}
         activities={profile.saved}
+        feed={profile.feed}
+        feedAvailable={profile.feedAvailable}
         renderPreview={item => item.atlasSlug ? <Suspense fallback={<div className="cbv1-profile__map-state" role="status">Caricamento della mappa…</div>}>
           <AtlasRoutePreview key={item.atlasSlug} slug={item.atlasSlug} />
         </Suspense> : null}/>

@@ -2,7 +2,7 @@ import { memo, useEffect, useMemo, useState } from 'react';
 import type { Route } from '../types';
 import { routeIntersects } from '../lib/routes';
 import { trailMood, trailTitle, trailArea } from '../lib/routeEditorial';
-import { routePresentationCategory } from '../lib/routeClassification';
+import { routeEffortTag, routePresentationCategory } from '../lib/routeClassification';
 import { useTrailGain } from '../lib/useTrailGain';
 import type { Bounds } from '../lib/venues';
 
@@ -95,6 +95,7 @@ function RoutesListInner({ routes, bounds, selectedSlug, onSelect, onHover, onIm
           {visible.map((route, index) => {
             const region = trailArea(route);
             const mood = trailMood(route);
+            const effort = routeEffortTag(route);
             const category = routePresentationCategory(route);
             return (
               <li
@@ -104,7 +105,7 @@ function RoutesListInner({ routes, bounds, selectedSlug, onSelect, onHover, onIm
                 onMouseEnter={() => onHover(route.slug)}
                 onMouseLeave={() => onHover(null)}
               >
-                <span className={`result-badge cima-effort cima-effort--${mood.level}`} title={mood.basis}><strong>{mood.quip}</strong><small>{mood.label}</small></span>
+                <span className={`result-badge cima-effort cima-effort--${effort?.level??mood.level}`} title={effort?.explanation ?? mood.basis}><strong>{effort?.name ?? mood.quip}</strong><small>{effort ? `${effort.detail} · ${mood.label}` : mood.label}</small></span>
                 <RouteBookmarkButton route={route} variant="card" />
                 <button
                   type="button"

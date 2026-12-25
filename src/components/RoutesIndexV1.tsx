@@ -4,7 +4,7 @@ import { formatEstimate, routeEstimateS } from '../lib/routeTime';
 import type { RouteViewportResult } from '../lib/routeTiles';
 import type { Bounds } from '../lib/venues';
 import { routeDetailHref } from '../lib/navigation';
-import { routePresentationCategory } from '../lib/routeClassification';
+import { routeEffortTag, routePresentationCategory } from '../lib/routeClassification';
 import { trailTitle, trailArea } from '../lib/routeEditorial';
 import { AtlasShell, IndexResultRow, IndexTemplate, V1Brand, V1FloatingNavigation } from '../cimabecco-v1';
 import { RouteThumb } from './RouteThumb';
@@ -167,6 +167,7 @@ export function RoutesIndexV1({
       resultLabel={()=>!rows.length&&(viewStatus==='zoom'||viewStatus==='loading'||viewStatus==='moved'||viewStatus==='map-unavailable') ? '' : `${rows.length.toLocaleString('it-IT')} ${rows.length===1?'percorso':'percorsi'}${ranking?' selezionati':savedOnly?' salvati':showingPreviousSearch?' dell’ultima ricerca':' nella zona cercata'}`}
       renderRow={route=>{
         const category=routePresentationCategory(route);
+        const effort=routeEffortTag(route);
         const area=trailArea(route);
         const metrics: {label:string;value:string}[]=[];
         const hasDistance=Number.isFinite(route.distanceM)&&route.distanceM>0;
@@ -177,6 +178,7 @@ export function RoutesIndexV1({
         });
         if(hasDistance) metrics.push({ label:'Tempo indicativo',value:formatEstimate(routeEstimateS(route)).replace(/^~/,'') });
         if(route.caiDifficulty) metrics.push({ label:'Grado CAI',value:route.caiDifficulty });
+        if(effort)metrics.push({label:effort.detail,value:effort.name});
         const signpost=route.trailRef||route.caiTrailNumber;
         if(signpost) metrics.push({ label:'Segnavia',value:signpost });
         if(route.loop) metrics.push({label:'Tipo di percorso',value:'Anello'});

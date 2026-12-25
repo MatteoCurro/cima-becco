@@ -106,8 +106,9 @@ const DossierManagementPage = import.meta.env.VITE_ORG_DOSSIER_MANAGEMENT_ENABLE
   ? lazy(() => import('./components/DossierManagementPage').then(m=>({default:m.DossierManagementPage}))) : null;
 const SiteInsightsPage = lazy(() => import('./components/SiteInsightsPage').then((m) => ({ default: m.SiteInsightsPage })));
 const PublicProfilePage = lazy(() => import('./components/PublicProfilePage').then((m) => ({ default: m.PublicProfilePage })));
+const CommunityEditorialIndex = lazy(() => import('./components/CommunityEditorialIndex').then(m=>({default:m.CommunityEditorialIndex})));
 
-type View = 'activity_dossier' | ActivityDirectoryKind | 'landing' | 'planner' | 'atlas' | 'explore' | 'passes' | 'lakes' | 'cai' | 'palestre' | 'falesie' | 'ferrate' | 'insights' | 'editorial_admin' | 'dossier_management' | 'public_profile' | 'map' | 'training' | 'account' | 'settings' | InfoPageId;
+type View = 'activity_dossier' | ActivityDirectoryKind | 'corsi' | 'notizie' | 'landing' | 'planner' | 'atlas' | 'explore' | 'passes' | 'lakes' | 'cai' | 'palestre' | 'falesie' | 'ferrate' | 'insights' | 'editorial_admin' | 'dossier_management' | 'public_profile' | 'map' | 'training' | 'account' | 'settings' | InfoPageId;
 
 const INFO_PAGES: ReadonlySet<string> = new Set<InfoPageId>(['privacy', 'terms', 'community', 'data', 'contact']);
 
@@ -129,6 +130,8 @@ function viewFromHash(): View {
   const pathWithoutBase = window.location.pathname.startsWith(base)
     ? '/' + window.location.pathname.slice(base.length).replace(/^\/+/, '').replace(/\/+$/, '')
     : window.location.pathname.replace(/\/+$/, '');
+  if((pathWithoutBase==='/corsi'&&!hash)||hash==='#corsi')return 'corsi';
+  if(((pathWithoutBase==='/news'||pathWithoutBase==='/notizie')&&!hash)||hash==='#news')return 'notizie';
   if(activityDossierTarget(window.location.pathname,hash,base))return 'activity_dossier';
   const activity=pathWithoutBase.slice(1);
   if(isActivityDirectoryKind(activity)&&(!hash || (activity==='alpinisti'&&/^#wikidata-q[1-9]\d*$/i.test(hash))))return activity;
@@ -136,9 +139,9 @@ function viewFromHash(): View {
   if (EditorialAdminPage && pathWithoutBase === '/amministrazione') return 'editorial_admin';
   if (pathWithoutBase === '/fonti-e-crediti' && (!hash || hash === '#data')) return 'data';
   if(pathWithoutBase==='/comuni' && !hash) return 'atlas';
-  if(!hash && /^\/palestre(?:\/[a-z0-9-]+)?$/.test(pathWithoutBase)) return 'palestre';
+  if((!hash||/^#bacheca-[a-f0-9-]+$/i.test(hash)) && /^\/palestre(?:\/[a-z0-9-]+)?$/.test(pathWithoutBase)) return 'palestre';
   if(/^#palestre(?:\/[a-z0-9-]+)?$/.test(hash)) return 'palestre';
-  if(!hash && /^\/sezioni-cai(?:\/[a-z0-9-]+)?$/.test(pathWithoutBase)) return 'cai';
+  if((!hash||/^#bacheca-[a-f0-9-]+$/i.test(hash)) && /^\/sezioni-cai(?:\/[a-z0-9-]+)?$/.test(pathWithoutBase)) return 'cai';
   if(/^#sezioni-cai(?:\/[a-z0-9-]+)?$/.test(hash)) return 'cai';
   if(!hash && /^\/passi(?:\/[a-z0-9-]+)?$/.test(pathWithoutBase)) return 'passes';
   if(/^#passi(?:\/[a-z0-9-]+)?$/.test(hash)) return 'passes';
@@ -218,6 +221,8 @@ export default function App() {
     <UnitsProvider>
       {view === 'landing' ? (
         <Landing />
+      ) : view === 'corsi' || view === 'notizie' ? (
+        <Suspense fallback={<div className="map-skeleton" aria-busy="true" />}><CommunityEditorialIndex key={view} kind={view==='corsi'?'course':'news'}/></Suspense>
       ) : view === 'planner' ? (
         <Suspense fallback={<div className="map-skeleton" aria-busy="true" />}><PlannerPage /></Suspense>
       ) : view === 'atlas' ? (

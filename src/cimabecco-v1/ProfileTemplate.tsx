@@ -13,13 +13,16 @@ export type PublicProfileActivity = {
   detail?:string;
   /** Only a slug already present in the public Atlas manifest. Never a private GPX. */
   atlasSlug?:string;
+  date?:string;
 };
 export function ProfileTemplate({
-  title, summary, activities, history, renderPreview, cover,
+  title, summary, activities, feed = [], feedAvailable = true, history, renderPreview, cover,
 }:{
   title:string;
   summary:ReactNode;
   activities:readonly PublicProfileActivity[];
+  feed?:readonly PublicProfileActivity[];
+  feedAvailable?:boolean;
   history?:ReactNode;
   cover?:ReactNode;
   renderPreview?:(activity:PublicProfileActivity)=>ReactNode;
@@ -73,6 +76,9 @@ export function ProfileTemplate({
       title={title} summary={summary}
       identityMedia={<span className="profile-avatar placeholder" aria-hidden="true" style={{width:64,height:64}}>{title.slice(0,1).toUpperCase()}</span>}
       sections={[
+        {id:'cbv1-profile-feed',eyebrow:'DIARIO PUBBLICO',title:'LE ATTIVITÀ CONDIVISE.',content:feed.length?<ol className="cbv1-profile__activities">{feed.map(item=><li className="cbv1-profile__activity cbv1-profile__activity--feed" key={item.id}>
+          {item.href?<a href={item.href}><strong>{item.name}</strong><small>{item.detail}{item.date?' · '+new Date(item.date).toLocaleDateString('it-IT'):''}</small></a>:<span className="cbv1-profile__activity-info"><strong>{item.name}</strong><small>{item.detail}{item.date?' · '+new Date(item.date).toLocaleDateString('it-IT'):''}</small></span>}
+        </li>)}</ol>:<p>{feedAvailable?'Nessuna attività condivisa per ora.':'Diario pubblico temporaneamente non disponibile.'}</p>},
         ...(history?[{id:'cbv1-profile-contributions',eyebrow:'CONTRIBUTI VISIBILI',
           title:'CONTRIBUTI PUBBLICATI.',content:history}]:[]),
         ...(activities.length?[{id:'cbv1-profile-activities',eyebrow:'PREFERITI CONDIVISI',

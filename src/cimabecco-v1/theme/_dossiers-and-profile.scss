@@ -39,6 +39,7 @@
 .cbv1-profile__activity {display:grid;align-items:center;
   grid-template-columns:45px minmax(0,1fr) 22px;gap:12px;
   padding:15px 0;border-bottom:1px solid var(--cbv1-line);}
+.cbv1-profile__activity--feed {grid-template-columns:minmax(0,1fr);}
 .cbv1-profile__activity>button {width:44px;height:44px;cursor:pointer;border:0;
   background:var(--soft);color:var(--cbv1-green);font-size:24px;}
 .cbv1-profile__activity>button[aria-pressed=true]{background:var(--cbv1-green);color:#fff;}

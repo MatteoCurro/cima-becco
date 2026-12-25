@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import type { Route } from '../types';
-import { routePresentationCategory, routePhysicalEffort } from './routeClassification';
+import { routeEffortTag, routePresentationCategory, routePhysicalEffort } from './routeClassification';
 import { trailMood } from './routeEditorial';
 const example=(over:Partial<Route>={}):Route=>({
   slug:'test',name:'Sentiero 12',venueSlugs:[],distanceM:6000,gainM:300,lossM:200,
@@ -23,6 +23,18 @@ describe('Catalogazione cauta senza modificare l’importatore',()=>{
     expect(routePhysicalEffort(strenuous).level).toBe('demanding');
     expect(routePhysicalEffort(strenuous).explanation).toContain('salita');
     expect(routePresentationCategory(strenuous).kind).toBe('escursione');
+  });
+  it('mantiene il bollino fisico indipendente dalla scala tecnica',()=>{
+    const route=example({distanceM:9000,gainM:870});
+    expect(routeEffortTag({...route,caiDifficulty:'E'})?.name).toBe('STRATTONA');
+    expect(routeEffortTag({...route,caiDifficulty:'EE'})?.name).toBe('STRATTONA');
+    expect(routeEffortTag(example({distanceM:7000,gainM:300}))?.name).toBe('NON SPIANA');
+    expect(routeEffortTag(example())?.name).toBe('MERENDEROS');
+  });
+  it('non attribuisce un bollino rassicurante a dati incompleti o alla sola ferrata',()=>{
+    expect(routeEffortTag(example({elevationAvailable:false,gainM:0}))).toBeNull();
+    expect(routeEffortTag(example({activity:'ferrata'}))).toBeNull();
+    expect(routeEffortTag(example({distanceM:20000,elevationAvailable:false,gainM:0}))?.detail).toContain('almeno elevato');
   });
   it('non tratta un dislivello non disponibile come 0 metri reali',()=>{
     const missing=routePhysicalEffort(example({elevationAvailable:false,gainM:0,distanceM:10000}));
