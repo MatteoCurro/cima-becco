@@ -20,7 +20,7 @@ create policy track_photos_read on public.cima_community_track_photos for select
 create policy track_photos_admin_read on public.cima_community_track_photos for select to authenticated using(exists(select 1 from public.cima_admins a where a.user_id=(select auth.uid())));
 create policy track_photos_delete on public.cima_community_track_photos for delete to authenticated using(owner_id=(select auth.uid()));
 create policy track_photos_review on public.cima_community_track_photos for update to authenticated using(exists(select 1 from public.cima_admins a where a.user_id=(select auth.uid()))) with check(exists(select 1 from public.cima_admins a where a.user_id=(select auth.uid())));
-insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types) values('community-track-photos','community-track-photos',false,2097152,array['image/jpeg']) on conflict(id) do nothing;
+insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types) values('community-track-photos','community-track-photos',false,2097152,array['image/jpeg']);
 create policy community_photo_read on storage.objects for select to anon,authenticated using(bucket_id='community-track-photos' and exists(select 1 from public.cima_community_track_photos p where p.storage_path=name));
 create policy community_photo_delete on storage.objects for delete to authenticated using(bucket_id='community-track-photos' and (storage.foldername(name))[1]=(select auth.uid())::text);
 create table cima_social_private.photo_attempts(owner_id uuid not null references auth.users(id) on delete cascade,created_at timestamptz not null default clock_timestamp());

@@ -14,13 +14,19 @@ create table public.cima_community_tracks (
 create index cima_community_tracks_owner_date on public.cima_community_tracks(owner_id,created_at desc);
 create index cima_community_tracks_public_type on public.cima_community_tracks(activity,created_at desc) where visible;
 alter table public.cima_community_tracks enable row level security;
+create function cima_social_private.own_track_file_exists(p_path text) returns boolean language sql stable security definer set search_path='' as $$
+ select (select auth.uid()) is not null and p_path like (select auth.uid())::text||'/%' and
+ exists(select 1 from storage.objects o where o.bucket_id='community-tracks' and o.name=p_path)
+$$;
+revoke all on function cima_social_private.own_track_file_exists(text) from public,anon;
+grant execute on function cima_social_private.own_track_file_exists(text) to authenticated;
 revoke all on public.cima_community_tracks from public,anon,authenticated;
 grant select on public.cima_community_tracks to anon,authenticated;
 grant insert(id,owner_id,title,description,activity,storage_path,atlas_slug,visible) on public.cima_community_tracks to authenticated;
 grant update(title,description,activity,atlas_slug,visible) on public.cima_community_tracks to authenticated;
 grant delete on public.cima_community_tracks to authenticated;
 create policy community_tracks_select on public.cima_community_tracks for select to anon,authenticated using(owner_id=(select auth.uid()) or (visible and exists(select 1 from public.cima_public_profiles p where p.user_id=owner_id and p.is_public)));
-create policy community_tracks_insert on public.cima_community_tracks for insert to authenticated with check(owner_id=(select auth.uid()));
+create policy community_tracks_insert on public.cima_community_tracks for insert to authenticated with check(owner_id=(select auth.uid()) and cima_social_private.own_track_file_exists(storage_path));
 create policy community_tracks_update on public.cima_community_tracks for update to authenticated using(owner_id=(select auth.uid())) with check(owner_id=(select auth.uid()));
 create policy community_tracks_delete on public.cima_community_tracks for delete to authenticated using(owner_id=(select auth.uid()));
 create function public.cima_community_public_tracks(p_activity text[] default null,p_offset integer default 0,p_atlas_slug text default null)
@@ -34,7 +40,7 @@ $$;
 revoke all on function public.cima_community_public_tracks(text[],integer,text) from public,anon,authenticated;
 grant execute on function public.cima_community_public_tracks(text[],integer,text) to anon,authenticated;
 insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types)
- values ('community-tracks','community-tracks',false,32000000,array['application/gzip']) on conflict(id) do nothing;
+ values ('community-tracks','community-tracks',false,32000000,array['application/gzip']);
 create policy community_track_upload on storage.objects for insert to authenticated with check(bucket_id='community-tracks' and (storage.foldername(name))[1]=(select auth.uid())::text and name ~ '^[0-9a-f-]{36}/[0-9a-f-]{36}\.gpx\.gz$');
 create policy community_track_owner_read on storage.objects for select to authenticated using(bucket_id='community-tracks' and (storage.foldername(name))[1]=(select auth.uid())::text);
 create policy community_track_public_read on storage.objects for select to anon,authenticated using(bucket_id='community-tracks' and exists(select 1 from public.cima_community_tracks t where t.storage_path=name and t.visible));
