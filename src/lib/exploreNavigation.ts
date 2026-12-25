@@ -2,7 +2,7 @@ import { homeHref } from './navigation';
 
 /** Sorgente unica delle categorie: menu, tab, URL e future estensioni. */
 export type ActivityDirectoryKind = 'itinerari'|'sci-alpinismo'|'vie-alpinistiche'|'alpinisti';
-export type ExploreKind = ActivityDirectoryKind|'routes'|'ferrate'|'peaks'|'passi'|'laghi'|'rifugi'|'bivacchi'|'paesi'|'trekking'|'falesie'|'palestre'|'sezioni-cai';
+export type ExploreKind = ActivityDirectoryKind|'corsi'|'news'|'routes'|'ferrate'|'peaks'|'passi'|'laghi'|'rifugi'|'bivacchi'|'paesi'|'trekking'|'falesie'|'palestre'|'sezioni-cai';
 export const EXPLORE_CATEGORIES: ReadonlyArray<{
   id:ExploreKind;label:string;menuLabel:string;hash:string;enabled:boolean;group:'Percorsi'|'Luoghi'|'Arrampicata'|'Organizzazioni';
 }> = [
@@ -34,6 +34,8 @@ export const PRIMARY_EXPLORE_ITEMS = [
  ...EXPLORE_CATEGORIES.filter(c=>c.id==='ferrate'||c.id==='trekking').map(c=>({...c,href:homeHref(c.hash)})),
  ...ACTIVITY_DIRECTORIES.filter(c=>c.id==='sci-alpinismo'||c.id==='vie-alpinistiche').map(c=>({...c,href:activityDirectoryHref(c.path),enabled:true})),
  ...EXPLORE_CATEGORIES.filter(c=>!['routes','ferrate','trekking'].includes(c.id)).map(c=>({...c,href:homeHref(c.hash)})),
+ {id:'corsi' as const,label:'Corsi',menuLabel:'Corsi',group:'Organizzazioni' as const,href:homeHref('corsi'),enabled:true},
+ {id:'news' as const,label:'News',menuLabel:'News',group:'Organizzazioni' as const,href:homeHref('news'),enabled:true},
  ...ACTIVITY_DIRECTORIES.filter(c=>c.id==='alpinisti').map(c=>({...c,href:activityDirectoryHref(c.path),enabled:true})),
 ];
 export const exploreGroups = (['Percorsi','Luoghi','Arrampicata','Organizzazioni'] as const).map(title=>({

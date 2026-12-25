@@ -1,4 +1,5 @@
 import {lazy,Suspense,useEffect,useMemo,useState,useRef,type ReactNode} from 'react';
+import {supabase} from '../lib/api';
 import {loadMyAtlasCompletions,loadMyClimbingCompletions,
   setAtlasCountConsent,setClimbingCountConsent,
   type AtlasCompletionRow,type ClimbingCompletionRow} from '../lib/atlasCompletions';
@@ -32,8 +33,14 @@ export function AccountCompleted({userId,summaryOnly=false,navigation}:{userId:s
   const [request,setRequest]=useState(0);
   const [privacyError,setPrivacyError]=useState<string|null>(null);
   const [busy,setBusy]=useState<string|null>(null);
+  const [shared,setShared]=useState<Set<string>|null>(null);
   useEffect(()=>{
     let active=true;setLoading(true);setError(null);
+    setShared(null);
+    void (async ()=>{
+      const {data,error}=await supabase.rpc('cima_my_profile_activity');
+      if(active&&!error&&Array.isArray(data))setShared(new Set(data.map((r:{kind:string;entity_id:string})=>r.kind+':'+r.entity_id)));
+    })().catch(()=>{});
     void Promise.all([loadMyClimbingCompletions(userId),loadMyAtlasCompletions(userId)])
       .then(([climbs,atlas]:[ClimbingCompletionRow[],AtlasCompletionRow[]])=>{
         if(!active)return;
@@ -80,6 +87,16 @@ export function AccountCompleted({userId,summaryOnly=false,navigation}:{userId:s
     finally{lock.current=false;setBusy(null);}
   };
   const kindLabel={climbing_route:'Via',trail:'Sentiero',ferrata:'Ferrata'} as const;
+  const shareProfile=async(row:MyTick,enabled:boolean)=>{
+    if(lock.current)return;
+    lock.current=true;const key=activityKey(row);setBusy(key);setPrivacyError(null);
+    try{
+      const {data,error}=await supabase.rpc('cima_set_profile_activity',{p_kind:row.kind,p_id:row.id,p_visible:enabled});
+      if(error||data!==true)throw Error('Condivisione non salvata');
+      setShared(previous=>{const next=new Set(previous??[]), id=row.kind+':'+row.id;enabled?next.add(id):next.delete(id);return next;});
+    }catch{setPrivacyError('Non è stato possibile aggiornare la visibilità sul profilo.');}
+    finally{lock.current=false;setBusy(null);}
+  };
   const filteredTicks=useMemo(()=>discipline==='all'?ticks:ticks.filter(row=>row.kind===discipline),[ticks,discipline]);
   const visibleTicks=useMemo(()=>expanded?filteredTicks:filteredTicks.slice(0,5),[expanded,filteredTicks]);
   const spotlight=useActivitySpotlight(visibleTicks,activityKey);
@@ -104,6 +121,7 @@ export function AccountCompleted({userId,summaryOnly=false,navigation}:{userId:s
     {summaryOnly&&!loading&&!error&&<section aria-label="Passaporto personale">
       <h3>Il tuo passaporto</h3>
       <p><strong>{ticks.length?'PRIMO BECCO':'PRIMA O POI SI PARTE'}</strong> · {ticks.length?'Prima attività registrata.':'Registra la tua prima attività per ottenere Primo Becco.'}</p>
+      <p><strong>{ticks.length>=5?'MERENDEROS':'PROSSIMA TAPPA · MERENDEROS'}</strong> · {Math.min(ticks.length,5)} / 5 attività distinte registrate.</p>
       <small>Un riconoscimento privato basato sulle attività che hai dichiarato. Non è una certificazione e non compare sul profilo pubblico.</small>
     </section>}
     {!summaryOnly&&!loading&&!error&&ticks.length>0&&<div className="cb-personal-activity-grid">
@@ -145,6 +163,9 @@ export function AccountCompleted({userId,summaryOnly=false,navigation}:{userId:s
           <label><input type="checkbox" checked={selected.public} disabled={busy!==null}
             onChange={event=>void privacy(selected,event.target.checked)}/> Conta anonimamente</label>
           <small>Il diario resta privato. Condividi soltanto il conteggio sulla scheda.</small>
+          {shared&&<><label><input type="checkbox" checked={shared.has(selected.kind+':'+selected.id)} disabled={busy!==null}
+            onChange={event=>void shareProfile(selected,event.target.checked)}/> Mostra questa attività sul mio profilo pubblico</label>
+            <small>Se il profilo è pubblico saranno visibili attività e data. Puoi revocare la condivisione qui.</small></>}
         </details>
       </aside>}
     </div>}

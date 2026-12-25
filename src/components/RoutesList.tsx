@@ -105,7 +105,7 @@ function RoutesListInner({ routes, bounds, selectedSlug, onSelect, onHover, onIm
                 onMouseEnter={() => onHover(route.slug)}
                 onMouseLeave={() => onHover(null)}
               >
-                <span className={`result-badge cima-effort cima-effort--${mood.level}`} title={effort?.explanation ?? mood.basis}><strong>{effort?.name ?? mood.quip}</strong><small>{effort ? `${effort.detail} · ${mood.label}` : mood.label}</small></span>
+                <span className={`result-badge cima-effort cima-effort--${effort?.level??mood.level}`} title={effort?.explanation ?? mood.basis}><strong>{effort?.name ?? mood.quip}</strong><small>{effort ? `${effort.detail} · ${mood.label}` : mood.label}</small></span>
                 <RouteBookmarkButton route={route} variant="card" />
                 <button
                   type="button"

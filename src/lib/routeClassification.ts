@@ -47,14 +47,14 @@ export interface RoutePhysicalEffort {
 /** Editorial physical-effort label; never a substitute for the source grade.
  * Ferrata geometry may cover only the equipped section, so its scope is not
  * sufficient to describe the entire outing without an explicit perimeter. */
-export function routeEffortTag(route: Route): { name: string; detail: string; explanation: string } | null {
+export function routeEffortTag(route: Route): { name: string; detail: string; explanation: string; level: 'gentle'|'regular'|'demanding' } | null {
   if (routePresentationCategory(route).kind === 'ferrata') return null;
   const effort = routePhysicalEffort(route);
   if (effort.level === 'unknown') return null;
   const incomplete = effort.distanceKm === null || effort.gainM === null;
   const names = { gentle: 'MERENDEROS', regular: 'NON SPIANA', demanding: 'STRATTONA' } as const;
   const levels = { gentle: 'contenuto', regular: 'intermedio', demanding: 'elevato' } as const;
-  return { name: names[effort.level], detail: `Impegno fisico ${incomplete ? 'almeno ' : ''}${levels[effort.level]}`,
+  return { name: names[effort.level], level:effort.level, detail: `Impegno fisico ${incomplete ? 'almeno ' : ''}${levels[effort.level]} · traccia mostrata`,
     explanation: effort.explanation };
 }
 export function routePhysicalEffort(

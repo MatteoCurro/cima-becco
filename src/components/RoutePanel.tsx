@@ -588,7 +588,7 @@ export function RoutePanel({ placement = 'map', onToggleDock, fullDetail = false
         <>
       {fullDetail&&<AtlasDossierBlocks record={route} placement="alerts"/>}
       <div id={fullDetail?'cb-route-summary':undefined} className="cima-trail-mood">
-        {effortTag&&<strong className={`cima-mood-pill cima-mood-pill--${mood.level}`} title={effortTag.explanation}>{effortTag.name} · {effortTag.detail}</strong>}
+        {effortTag&&<strong className={`cima-mood-pill cima-mood-pill--${effortTag.level}`} title={effortTag.explanation}>{effortTag.name} · {effortTag.detail}</strong>}
         {!fullDetail&&!effortTag&&mood.quip&&<strong className={`cima-mood-pill cima-mood-pill--${mood.level}`} title={mood.basis}>{mood.quip}</strong>}
         <span className="cima-mood-technical">{mood.label}</span>
         <span className="cima-trail-area">{region}{route.loop ? ' · Anello' : ''}</span>

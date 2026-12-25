@@ -43,6 +43,7 @@ export function ClimbingContributionHistory({userId,publicOnly=false}:{
   {!loading&&!publicOnly&&<p className="cb-community-activity-summary">
     {proposals.length} proposte · {accepted} approvate · {pending} da revisionare
   </p>}
+  {!loading&&!error&&!publicOnly&&credits.some(credit=>credit.action==='edit')&&<p><strong>OCCHIO DI LINCE</strong> · Hai contribuito a migliorare l’Atlante con almeno una modifica approvata. Il riconoscimento è separato dal diario personale.</p>}
   {!loading&&publicOnly&&!credits.length&&<p>Nessun contributo pubblico approvato.</p>}
   {!loading&&!publicOnly&&!proposals.length&&<p>Non hai ancora proposto correzioni.</p>}
   {publicOnly?<ol>{credits.map(item=><li key={item.contribution_id}>

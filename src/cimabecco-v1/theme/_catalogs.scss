@@ -53,6 +53,10 @@
   letter-spacing:-.055em; margin:clamp(18px,3vw,42px) 0; overflow-wrap:anywhere; }
 .cbv1-cai__stage p { max-width:48ch; font:600 clamp(14px,1.3vw,19px)/1.4 var(--cbv1-font-body); }
 .cbv1-cai__stage small { max-width:45ch; opacity:.72; font:500 12px/1.5 var(--cbv1-font-body); }
+.cbv1-cai__stage--editorial {justify-content:flex-start;overflow:auto;}
+.cbv1-cai__stage--editorial strong {font-size:clamp(32px,3vw,54px);max-width:22ch;}
+.cbv1-cai__stage--editorial p {white-space:pre-wrap;overflow-wrap:anywhere;}
+.cbv1-cai__stage--editorial a {color:inherit;text-decoration:underline;text-underline-offset:4px;}
 .cbv1-cai__filters .cb-atlas-toolbar { display:grid; gap:7px; padding:0; margin:0; background:transparent;
   box-shadow:none; border:0; max-width:100%; min-width:0; }
 .cbv1-cai__filters .cb-atlas-toolbar label { font:850 12px var(--cbv1-font-body); }

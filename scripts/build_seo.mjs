@@ -1972,6 +1972,14 @@ if(existsSync(climbingCuratedPath)){
   console.log('Climbing G1: '+linkRegistry.rows.length+' real, noindex dossier permalinks generated');
 }
 
+// Dynamic organization indices have real paths for direct entry and refresh.
+for (const [path,title,description] of [
+  ['corsi','Corsi','Corsi pubblicati da sezioni CAI e palestre.'],
+  ['news','News','Notizie pubblicate da sezioni CAI e palestre.'],
+]) page({path,title:title+' | Cima Becco',description,noindex:true,
+  jsonLd:{'@context':'https://schema.org','@type':'CollectionPage',name:title+' · Cima Becco',url:SITE+'/'+path+'/'},
+  body:`<h1>${title}</h1><p>${description}</p><p>Apri la versione interattiva per consultare i contenuti disponibili.</p>`});
+
 // Dedicated, canonical credits page: reusable site shell + searchable
 // image-attribution index in dist/data/atlas/credits-v1.json.
 page({

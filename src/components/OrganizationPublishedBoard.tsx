@@ -125,11 +125,15 @@ export function OrganizationPublishedBoard({ kind, atlasId, renderHero }: Publis
       window.removeEventListener(BOARD_CHANGED, changed);
     };
   }, [kind, atlasId]);
+  useEffect(()=>{
+    if(!/^#bacheca-[a-f0-9-]+$/i.test(window.location.hash))return;
+    document.getElementById(window.location.hash.slice(1))?.scrollIntoView({block:'start'});
+  },[items]);
   if (!items.length) return null;
   return <section className="cbv1-dossier__section cbv1-organization-published" aria-labelledby={titleId}>
     <h2 id={titleId}>Bacheca dell’organizzazione</h2>
     <div className="cbv1-dossier__section-body cbv1-feed">
-      {items.map(item => <article className="cbv1-feed__item" key={item.id}>
+      {items.map(item => <article id={'bacheca-'+item.id} className="cbv1-feed__item" key={item.id}>
         <p className="cbv1-dossier__eyebrow">{item.post_type === 'course' ? 'Corso' : 'Notizia'}</p>
         <h3>{item.title}</h3>
         <p className="cbv1-feed__date">Pubblicato il <time dateTime={item.published_at}>{dayFormat.format(new Date(item.published_at))}</time></p>
