@@ -182,3 +182,11 @@ La pipeline attuale usa **GitHub Actions pubbliche + GitHub Pages**. **Non spost
 
 ## Foto community — estensione iterazione 3
 Un solo servizio di contribuzione fotografica per entità Atlas, collegato a ID stabili e distinto dalle foto editoriali. Vedi [COMMUNITY_PHOTO_CONTRIBUTIONS.md](COMMUNITY_PHOTO_CONTRIBUTIONS.md). Il codice storico della migrazione 20261130133545 prevede nickname e bio pubblici di default per nuovi account confermati; non estendere tale default a foto, GPX, diario, completamenti o preferiti. Non modificare la scelta di visibilità già salvata. La pubblicazione delle foto segue il consenso e la revisione propri.
+
+## Decisione community del 25 dicembre 2026
+
+Il titolare ha richiesto amicizie reciproche, messaggi privati e tracce GPX utente con fotografie. Le amicizie e la chat estendono, senza sostituire, i principi di privacy: la richiesta richiede accettazione, il blocco interrompe l'amicizia e la messaggistica, la segnalazione rende visibile ai moderatori solo il messaggio specificamente segnalato. I contenuti privati non sono pubblicati nel repository né indicizzati.
+
+I GPX sono originali compressi in Storage privato e restano privati fino alla scelta per singolo elemento; il profilo deve essere pubblico perché una traccia scelta appaia agli altri. Il visitatore può scaricare il file originale, con eventuali coordinate, tempi e metadati in esso presenti: l'utente ne viene informato prima della condivisione. I segmenti restano separati. Le associazioni ai sentieri sono dichiarazioni dell'autore, non classificazioni ufficiali o verifiche di sicurezza. Le tracce community negli indici sono etichettate e separate dai dati Atlas.
+
+Le fotografie vengono ricodificate senza metadati, sottoposte a moderazione automatica e a revisione prima della pubblicazione; diritti dichiarati dall'autore, posizione scelta dall'autore e revoca. Il servizio non deve attivarsi senza configurazione e verifica della moderazione server, RLS/Storage, cancellazione e compatibilità mobile. L'attivazione richiede i collaudi della stessa versione del codice e delle migrazioni: non equiparare una PR o un test locale al rilascio effettivo.

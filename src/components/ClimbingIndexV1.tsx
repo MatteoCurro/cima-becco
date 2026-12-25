@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { AtlasShell, IndexTemplate, IndexResultRow, V1Brand, V1FloatingNavigation } from '../cimabecco-v1';
+import {CommunityTracksList} from './CommunityTracksList';
 
 /**
  * Adapter di sola presentazione: i dati, filtri, map hover, coordinate e link
@@ -67,6 +68,7 @@ export function ClimbingIndexV1({
       {remainingCount > 0 && onLoadMore && <button className="cbv1-index__more"
         type="button" onClick={onLoadMore}>Carica altre falesie ({remainingCount.toLocaleString('it-IT')})</button>}
       {afterList}
+      <CommunityTracksList activities={['climbing']}/>
     </AtlasShell>
   );
 }
