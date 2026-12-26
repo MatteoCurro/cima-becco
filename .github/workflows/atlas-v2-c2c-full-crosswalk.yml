@@ -1,0 +1,47 @@
+name: Camptocamp full route-family reconciliation evidence
+on:
+  pull_request:
+    paths:
+      - 'scripts/crosswalk_c2c_full_routes.py'
+      - 'scripts/plan_c2c_canonical_import.py'
+      - '.github/workflows/atlas-v2-c2c-full-crosswalk.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install 'shapely==2.1.2' 'pyproj==3.7.2'
+      - run: |
+          python scripts/plan_c2c_canonical_import.py --self-test
+          python scripts/crosswalk_c2c_full_routes.py --self-test
+      - uses: actions/download-artifact@v4
+        with:
+          name: cimabecco-c2c-raw-archive-g0
+          run-id: 48242891291
+          github-token: ${{ github.token }}
+          path: build/c2c-full-source
+      - name: Reconcile final archive against current full tracked network and source peers
+        run: |
+          set -euo pipefail
+          mapfile -t dbs < <(find build/c2c-full-source -type f -name archive.sqlite)
+          test "${#dbs[@]}" = 1
+          python scripts/crosswalk_c2c_full_routes.py --db "${dbs[0]}" --out build/c2c-full-crosswalk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: c2c-full-route-family-crosswalk
+          path: |
+            build/c2c-full-crosswalk/full-route-crosswalk.json
+            build/c2c-full-crosswalk/full-route-crosswalk-report.json
+            build/c2c-full-crosswalk/geometry-report.json
+          retention-days: 90
+          if-no-files-found: error
