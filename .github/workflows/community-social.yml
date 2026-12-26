@@ -1,0 +1,92 @@
+name: Community privacy and activity checks
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/community-social.yml'
+      - 'scripts/test_community_social.mjs'
+      - 'src/components/Community*'
+      - 'src/components/ProfileSocialActions*'
+      - 'src/lib/communityTracks*'
+      - 'supabase/migrations/*community*.sql'
+      - 'supabase/functions/community-track-photo/**'
+      - 'supabase/functions/delete-account/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  community:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+      - run: npm ci
+      - name: Isolated PostgreSQL permissions and privacy
+        run: npm run test:community-db
+      - name: Community UI and GPX tests
+        run: npx vitest run src/components/ProfileSocialActions.test.tsx src/components/CommunityEditorialIndex.test.tsx src/components/PublicProfilePage.test.tsx src/lib/communityTracks.test.ts src/lib/accountNavigation.test.ts
+      - name: Check image validation function
+        run: deno check --node-modules-dir=none supabase/functions/community-track-photo/index.ts
+      - name: Verify server-side image normalization
+        run: deno test --node-modules-dir=none supabase/functions/community-track-photo/image_test.ts
+  native-auth-storage:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - name: Start isolated Supabase Auth and Storage
+        shell: bash
+        run: |
+          set -euo pipefail
+          stage="$RUNNER_TEMP/community-native"
+          mkdir -p "$stage"
+          npx --yes supabase@2.98.2 init --workdir "$stage"
+          npx --yes supabase@2.98.2 start --workdir "$stage" -x realtime,imgproxy,studio,mailpit,postgres-meta,edge-runtime,logflare,vector,supavisor > "$RUNNER_TEMP/community-start.log" 2>&1 || { tail -35 "$RUNNER_TEMP/community-start.log"; exit 1; }
+          npx --yes supabase@2.98.2 status --workdir "$stage" -o env > "$RUNNER_TEMP/community-native.env"
+          . "$RUNNER_TEMP/community-native.env"
+          test "$API_URL" = 'http://127.0.0.1:54321'
+          test -n "$ANON_KEY" && test -n "$SERVICE_ROLE_KEY"
+          echo "::add-mask::$SERVICE_ROLE_KEY"
+      - name: Install only the candidate policies into the disposable database
+        shell: bash
+        run: |
+          set -euo pipefail
+          db_id="$(docker ps --filter name=supabase_db_ --format '{{.ID}}')"
+          test -n "$db_id" && test "$(printf '%s\n' "$db_id" | wc -l)" = 1
+          psql_local() { docker exec -i "$db_id" psql -U postgres -X -v ON_ERROR_STOP=1 "$@"; }
+          psql_local <<'SQL'
+          create table public.cima_public_profiles(user_id uuid primary key references auth.users(id) on delete cascade,display_name text not null,is_public boolean not null default false);
+          alter table public.cima_public_profiles enable row level security;
+          grant select on public.cima_public_profiles to anon,authenticated;
+          create policy public_profiles on public.cima_public_profiles for select to anon,authenticated using(is_public or user_id=auth.uid());
+          create table public.cima_admins(user_id uuid primary key references auth.users(id) on delete cascade);
+          alter table public.cima_admins enable row level security;
+          grant select on public.cima_admins to authenticated;
+          create policy admin_self on public.cima_admins for select to authenticated using(user_id=auth.uid());
+          SQL
+          psql_local < supabase/migrations/20261225091347_community_friendship_messages.sql
+          psql_local < supabase/migrations/20261225091722_community_tracks.sql
+          psql_local < supabase/migrations/20261225092653_community_track_photos.sql
+          psql_local -c "notify pgrst, 'reload schema';"
+      - name: Exercise authenticated users and actual Storage policies
+        shell: bash
+        run: |
+          set -euo pipefail
+          . "$RUNNER_TEMP/community-native.env"
+          CB_LOCAL_URL="$API_URL" CB_LOCAL_ANON_KEY="$ANON_KEY" CB_LOCAL_SERVICE_KEY="$SERVICE_ROLE_KEY" node tests/fixtures/community-native.mjs
+      - name: Remove disposable database and test credentials
+        if: always()
+        run: |
+          npx --yes supabase@2.98.2 stop --no-backup --workdir "$RUNNER_TEMP/community-native" || true
+          rm -f "$RUNNER_TEMP/community-native.env" "$RUNNER_TEMP/community-start.log"

@@ -106,9 +106,10 @@ const DossierManagementPage = import.meta.env.VITE_ORG_DOSSIER_MANAGEMENT_ENABLE
   ? lazy(() => import('./components/DossierManagementPage').then(m=>({default:m.DossierManagementPage}))) : null;
 const SiteInsightsPage = lazy(() => import('./components/SiteInsightsPage').then((m) => ({ default: m.SiteInsightsPage })));
 const PublicProfilePage = lazy(() => import('./components/PublicProfilePage').then((m) => ({ default: m.PublicProfilePage })));
+const CommunityTrackPage=lazy(()=>import('./components/CommunityTrackPage').then(m=>({default:m.CommunityTrackPage})));
 const CommunityEditorialIndex = lazy(() => import('./components/CommunityEditorialIndex').then(m=>({default:m.CommunityEditorialIndex})));
 
-type View = 'activity_dossier' | ActivityDirectoryKind | 'corsi' | 'notizie' | 'landing' | 'planner' | 'atlas' | 'explore' | 'passes' | 'lakes' | 'cai' | 'palestre' | 'falesie' | 'ferrate' | 'insights' | 'editorial_admin' | 'dossier_management' | 'public_profile' | 'map' | 'training' | 'account' | 'settings' | InfoPageId;
+type View = 'activity_dossier' | 'community_track' | ActivityDirectoryKind | 'corsi' | 'notizie' | 'landing' | 'planner' | 'atlas' | 'explore' | 'passes' | 'lakes' | 'cai' | 'palestre' | 'falesie' | 'ferrate' | 'insights' | 'editorial_admin' | 'dossier_management' | 'public_profile' | 'map' | 'training' | 'account' | 'settings' | InfoPageId;
 
 const INFO_PAGES: ReadonlySet<string> = new Set<InfoPageId>(['privacy', 'terms', 'community', 'data', 'contact']);
 
@@ -126,6 +127,7 @@ function cleanEntity():CleanEntity|null{
 }
 function viewFromHash(): View {
   const hash = window.location.hash;
+  if(/^#attivita\/[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(hash))return 'community_track';
   const base = import.meta.env.BASE_URL;
   const pathWithoutBase = window.location.pathname.startsWith(base)
     ? '/' + window.location.pathname.slice(base.length).replace(/^\/+/, '').replace(/\/+$/, '')
@@ -221,6 +223,8 @@ export default function App() {
     <UnitsProvider>
       {view === 'landing' ? (
         <Landing />
+      ) : view === 'community_track' ? (
+        <Suspense fallback={<div className="map-skeleton" aria-busy="true" />}><CommunityTrackPage/></Suspense>
       ) : view === 'corsi' || view === 'notizie' ? (
         <Suspense fallback={<div className="map-skeleton" aria-busy="true" />}><CommunityEditorialIndex key={view} kind={view==='corsi'?'course':'news'}/></Suspense>
       ) : view === 'planner' ? (

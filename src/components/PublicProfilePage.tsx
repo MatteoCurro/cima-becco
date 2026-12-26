@@ -16,6 +16,7 @@ import {loadCuratedClimbing} from '../lib/climbingCurated';
 import {buildClimbingPermalinks} from '../lib/climbingPermalinks.mjs';
 import {ferrataHref,loadFerrataDossiers} from '../lib/ferrataRelease';
 import {loadReviewedVieferrate} from '../lib/ferrataVieferrateReviewed';
+import {ProfileSocialActions} from './ProfileSocialActions';
 const AtlasRoutePreview = lazy(() => import('./AtlasRoutePreview'));
 
 /** Public nickname and bio projection; privacy opt-out remains authoritative.
@@ -36,6 +37,7 @@ interface PublicProfile {
   coverPath?:string|null;
   feed:PublicProfileActivity[];
   feedAvailable:boolean;
+  tracks:{id:string;title:string;activity:string}[];
 }
 type SharedActivity={kind:'trail'|'ferrata'|'climbing_route';entity_id:string;completed_at:string};
 function isSharedActivity(row:Record<string,unknown>):row is Record<string,unknown>&SharedActivity {
@@ -178,6 +180,10 @@ function PublicProfileView({username}: {username: string | null}) {
           href:r.kind==='trail'&&titles.has(r.entity_id)?routeLink(r.entity_id):r.kind==='ferrata'&&ferrataNames.has(r.entity_id)?ferrataHref(r.entity_id):r.kind==='climbing_route'?climbLinks?.byRecord.get(r.entity_id)?.path:undefined,
         }));
       }
+      let tracks:{id:string;title:string;activity:string}[]=[];
+      try{const response=await supabase.from('cima_community_tracks').select('id,title,activity').eq('owner_id',data.user_id).eq('visible',true).order('created_at',{ascending:false}).limit(100);
+        if(!response.error&&Array.isArray(response.data))tracks=response.data;
+      }catch{/* La sezione tracce è facoltativa fino all'attivazione. */}
       if (!active) return;
       setProfile({
         username: data.display_name,
@@ -187,6 +193,7 @@ function PublicProfileView({username}: {username: string | null}) {
         coverPath:data.cover_path??null,
         feed,
         feedAvailable,
+        tracks,
       });
     })()
       .catch(() => undefined)
@@ -204,6 +211,8 @@ function PublicProfileView({username}: {username: string | null}) {
         activities={profile.saved}
         feed={profile.feed}
         feedAvailable={profile.feedAvailable}
+        actions={<ProfileSocialActions userId={profile.userId}/>}
+        tracks={profile.tracks}
         renderPreview={item => item.atlasSlug ? <Suspense fallback={<div className="cbv1-profile__map-state" role="status">Caricamento della mappa…</div>}>
           <AtlasRoutePreview key={item.atlasSlug} slug={item.atlasSlug} />
         </Suspense> : null}/>

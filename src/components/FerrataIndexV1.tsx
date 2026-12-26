@@ -3,6 +3,7 @@ import { AtlasShell, IndexResultRow, IndexTemplate, V1Brand, V1FloatingNavigatio
 import { AlpineAtlasMap, type NaturalMapPoint } from './AlpineAtlasMap';
 import { ChevronRightIcon, CloseIcon } from './icons';
 import type { FerrataOsmSourceLine } from '../lib/ferrataOsmSource';
+import {CommunityTracksList} from './CommunityTracksList';
 
 export type FerrataIndexV1Item = {
   id: string;
@@ -28,6 +29,7 @@ export type FerrataIndexV1Props = {
   onLoadMore?: () => void;
   remaining: number;
   pending: boolean;
+  communityQuery?:string;
 };
 
 /**
@@ -37,7 +39,7 @@ export type FerrataIndexV1Props = {
  */
 export function FerrataIndexV1({
   items, total, filters, status, mapPoints, mapLinks, osmSourceLines,
-  onOsmSourceLineSelect, onLoadMore, remaining, pending,
+  onOsmSourceLineSelect, onLoadMore, remaining, pending, communityQuery,
 }: FerrataIndexV1Props) {
   const [hovered, setHovered] = useState<string | null>(null);
   const [picked, setPicked] = useState<NaturalMapPoint | null>(null);
@@ -89,6 +91,7 @@ export function FerrataIndexV1({
     {onLoadMore && remaining > 0 && <button className="cbv1-index__more" type="button" onClick={onLoadMore}>
       Mostra altri risultati ({remaining.toLocaleString('it-IT')} rimanenti)
     </button>}
+    <CommunityTracksList activities={['ferrata']} query={communityQuery}/>
   </AtlasShell>;
 }
 

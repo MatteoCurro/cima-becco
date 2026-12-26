@@ -3,6 +3,7 @@ import { AtlasShell, IndexResultRow, IndexTemplate, V1Brand, V1FloatingNavigatio
 import { AlpineAtlasMap, type NaturalMapPoint } from './AlpineAtlasMap';
 import { RouteThumb } from './RouteThumb';
 import { AtlasIcon } from './AtlasIcon';
+import {CommunityTracksList} from './CommunityTracksList';
 import type { AlpinePlace } from '../lib/alpinePlaces';
 import type { Route } from '../types';
 import { ACTIVITY_DIRECTORIES, type ActivityDirectoryKind } from '../lib/exploreNavigation';
@@ -124,5 +125,6 @@ export function ActivityIndexPage({kind}:{kind:ActivityDirectoryKind}){
     </div>;
    }}/>
   {filtered.length>limit&&<button className="cbv1-index__more" type="button" onClick={()=>setLimit(n=>n+24)}>Mostra altri risultati ({filtered.length-limit} rimanenti)</button>}
+  {!people&&<CommunityTracksList activities={kind==='itinerari'?['hike','trail']:kind==='sci-alpinismo'?['ski_touring']:['mountaineering']} query={query}/>}
  </AtlasShell>;
 }

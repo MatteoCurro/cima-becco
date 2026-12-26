@@ -15,3 +15,8 @@ it('mostra i corsi CAI con fonte e inizio dichiarato, e filtra per organizzazion
  fireEvent.change(screen.getByRole('combobox',{name:'ORGANIZZAZIONE'}),{target:{value:'gym'}});
  expect(screen.getByText('Nessun risultato per questi filtri.')).toBeTruthy();
 });
+it('mostra gli annunci di corsi come annunci, senza attribuire una data di inizio',async()=>{
+ vi.stubGlobal('fetch',vi.fn(async()=>({ok:true,json:async()=>({isPublished:true,entities:[{displayName:'CAI Mestre',boardItems:[{id:'a',title:'Corso SA1',sourceUrl:'https://example.org/corso',category:'course_announcement',publishedOn:'2026-11-26'}]}]})})));
+ render(<CommunityEditorialIndex kind="course"/>);await screen.findByText('Corso SA1');
+ expect(screen.getByText(/Annuncio:.*inizio da verificare/)).toBeTruthy();
+});

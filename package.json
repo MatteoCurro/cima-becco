@@ -15,7 +15,8 @@
     "data": "python scripts/build_data.py",
     "data:dem": "python scripts/fetch_dem.py",
     "prepare": "git config core.hooksPath .githooks 2>/dev/null || true",
-    "css:check": "node scripts/check_chrome_css.mjs"
+    "css:check": "node scripts/check_chrome_css.mjs",
+    "test:community-db": "node scripts/test_community_social.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.117.0",
@@ -28,6 +29,7 @@
     "react-dom": "^18.3.1"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "0.6.4",
     "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.63.0",
     "@testing-library/react": "^16.3.3",

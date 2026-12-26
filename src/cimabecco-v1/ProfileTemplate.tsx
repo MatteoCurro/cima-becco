@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { DossierTemplate } from './DossierTemplate';
 import { DossierPageShell } from './DossierPageShell';
 import { useActivitySpotlight } from './ActivitySpotlight';
+import {activityName} from '../lib/communityTracks';
 
 /** All records in this component must already pass the public projection RLS.
  * It never fetches a route, profile, photo or GPS coordinate itself. */
@@ -16,15 +17,17 @@ export type PublicProfileActivity = {
   date?:string;
 };
 export function ProfileTemplate({
-  title, summary, activities, feed = [], feedAvailable = true, history, renderPreview, cover,
+  title, summary, activities, feed = [], feedAvailable = true, history, renderPreview, cover, actions, tracks = [],
 }:{
   title:string;
   summary:ReactNode;
   activities:readonly PublicProfileActivity[];
   feed?:readonly PublicProfileActivity[];
   feedAvailable?:boolean;
+  tracks?:readonly {id:string;title:string;activity:string}[];
   history?:ReactNode;
   cover?:ReactNode;
+  actions?:ReactNode;
   renderPreview?:(activity:PublicProfileActivity)=>ReactNode;
 }){
   const spotlight=useActivitySpotlight(activities,item=>item.id);
@@ -75,7 +78,10 @@ export function ProfileTemplate({
     <DossierTemplate eyebrow="COMMUNITY / PROFILO PUBBLICO"
       title={title} summary={summary}
       identityMedia={<span className="profile-avatar placeholder" aria-hidden="true" style={{width:64,height:64}}>{title.slice(0,1).toUpperCase()}</span>}
+      metrics={<div className="cb-profile-public-metrics"><span><strong>{feed.length}</strong><small>attività mostrate</small></span><span><strong>{activities.length}</strong><small>preferiti mostrati</small></span></div>}
+      actions={actions}
       sections={[
+        ...(tracks.length?[{id:'cbv1-profile-tracks',title:'LE TRACCE CONDIVISE.',content:<div className="cbv1-profile__activities">{tracks.map(track=><div className="cbv1-profile__activity cbv1-profile__activity--feed" key={track.id}><a href={'/#attivita/'+track.id}><strong>{track.title}</strong><small>{activityName(track.activity)} · GPX della community</small></a></div>)}</div>}]:[]),
         {id:'cbv1-profile-feed',eyebrow:'DIARIO PUBBLICO',title:'LE ATTIVITÀ CONDIVISE.',content:feed.length?<ol className="cbv1-profile__activities">{feed.map(item=><li className="cbv1-profile__activity cbv1-profile__activity--feed" key={item.id}>
           {item.href?<a href={item.href}><strong>{item.name}</strong><small>{item.detail}{item.date?' · '+new Date(item.date).toLocaleDateString('it-IT'):''}</small></a>:<span className="cbv1-profile__activity-info"><strong>{item.name}</strong><small>{item.detail}{item.date?' · '+new Date(item.date).toLocaleDateString('it-IT'):''}</small></span>}
         </li>)}</ol>:<p>{feedAvailable?'Nessuna attività condivisa per ora.':'Diario pubblico temporaneamente non disponibile.'}</p>},

@@ -29,6 +29,7 @@ vi.mock('../lib/api', () => ({
 vi.mock('../lib/pageTitle', () => ({ usePageTitle: vi.fn() }));
 vi.mock('../lib/routeTiles', () => ({ loadRouteManifest: mock.manifest }));
 vi.mock('./AtlasRoutePreview', () => ({ default: ({slug}:{slug:string}) => <div data-testid="atlas-preview">{slug}</div> }));
+vi.mock('./ProfileSocialActions', () => ({ProfileSocialActions:()=>null}));
 vi.mock('./SiteChrome', () => ({
   SiteHeader: () => <header>Header</header>,
   Wordmark: () => <span>Marchio CimaBecco</span>,
@@ -135,7 +136,7 @@ describe('public profile privacy', () => {
     expect(mock.from).toHaveBeenCalledWith('cima_public_profiles');
     expect(mock.from).toHaveBeenCalledWith('climbing_approved_credits');
     expect(approvedCreditAuthor).toHaveBeenCalledWith('author_id','00000000-0000-0000-0000-000000000001');
-    const allowed = new Set(['cima_public_profiles','climbing_approved_credits']);
+    const allowed = new Set(['cima_public_profiles','climbing_approved_credits','cima_community_tracks']);
     expect(mock.from.mock.calls.map(([table])=>table).filter(table=>!allowed.has(table))).toEqual([]);
     expect(mock.from).not.toHaveBeenCalledWith('profiles');
     expect(mock.from).not.toHaveBeenCalledWith('climbing_contributions');

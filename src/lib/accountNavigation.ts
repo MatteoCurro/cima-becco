@@ -4,10 +4,12 @@ import { accountHref } from './accountRoute';
 export const accountContentHref = {
   assignments: '#account/assegnazioni',
   contributions: '#account/contributi',
+  social: '#account/amici',
+  tracks: '#account/tracce',
 } as const;
 
 export function accountContentView(hash: string) {
-  return hash === accountContentHref.assignments ? 'assignments'
+  return hash.startsWith(accountContentHref.social) ? 'social' : hash===accountContentHref.tracks ? 'tracks' : hash === accountContentHref.assignments ? 'assignments'
     : hash === accountContentHref.contributions ? 'contributions' : 'overview';
 }
 
@@ -19,6 +21,8 @@ export function accountNavigation(hash: string, contentEnabled = true) {
     ...(contentEnabled ? [
       { id: 'contributions', href: accountContentHref.contributions, label: 'Proposte e contributi', current: hash === accountContentHref.contributions },
       { id: 'assignments', href: accountContentHref.assignments, label: 'Schede assegnate', current: hash === accountContentHref.assignments },
+      { id: 'social', href: accountContentHref.social, label: 'Amici e messaggi', current: hash.startsWith(accountContentHref.social) },
+      { id: 'tracks', href: accountContentHref.tracks, label: 'Tracce GPX', current: hash===accountContentHref.tracks },
     ] : []),
   ];
   return links;
@@ -27,7 +31,7 @@ export function accountNavigation(hash: string, contentEnabled = true) {
 /** The private profile has exactly three primary destinations. Old deep links remain valid. */
 export function personalProfileNavigation(hash: string) {
   const links=accountNavigation(hash);
-  return links.filter(link=>link.id==='routes'||link.id==='saved'||link.id==='contributions')
+  return links.filter(link=>link.id==='routes'||link.id==='saved'||link.id==='contributions'||link.id==='social'||link.id==='tracks')
     .map(link=>({...link,label:link.id==='routes'?'Attività':link.id==='contributions'?'Contributi':link.label,
       current:link.current||(link.id==='routes'&&hash.startsWith('#account/stats'))||
         (link.id==='contributions'&&hash===accountContentHref.assignments)}));
