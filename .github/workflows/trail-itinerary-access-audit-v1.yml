@@ -1,0 +1,63 @@
+name: One-off trail itinerary topology and access audit (no publication)
+on:
+  pull_request:
+    paths:
+      - 'scripts/audit_trail_itinerary_access_v1.py'
+      - 'tests/test_audit_trail_itinerary_access_v1.py'
+      - '.github/workflows/trail-itinerary-access-audit-v1.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    if: github.event.pull_request.head.ref == 'feat/itinerary-access-national-audit-v1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test fail-closed topology and collect existing public relations
+        run: |
+          set -euo pipefail
+          python -m unittest discover -s tests -p test_audit_trail_itinerary_access_v1.py
+          python scripts/audit_trail_itinerary_access_v1.py collect --out build/trail-itinerary-access
+      - name: Restore archived national snapshot, not a new provider extraction
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq osmium-tool
+          python -m pip install 'osmium>=4.0,<5'
+          mkdir -p build/osm-archive
+          gh release download geofabrik-italy-20261129 --repo "$GITHUB_REPOSITORY" --dir build/osm-archive
+          python scripts/verify_geofabrik_archive_v1.py --manifest build/osm-archive/manifest.json --parts-dir build/osm-archive --out build/italy.osm.pbf
+          cp build/osm-archive/manifest.json build/trail-itinerary-access/source-manifest.json
+          rm -rf build/osm-archive
+      - name: Extract exact route relations and referenced nodes/ways
+        run: |
+          set -euo pipefail
+          # Some catalog relations may be absent from this older national snapshot.
+          # getid exit 1 covers missing IDs as well as errors; validate the file and
+          # classify every missing relation/member as review instead of promoting it.
+          rc=0
+          osmium getid -v -r -i build/trail-itinerary-access/relation-ids.txt build/italy.osm.pbf -o build/route-relations.osm.pbf || rc=$?
+          test "$rc" -le 1
+          test -s build/route-relations.osm.pbf
+          osmium fileinfo -e --json build/route-relations.osm.pbf > build/trail-itinerary-access/extract-fileinfo.json
+          echo "$rc" > build/trail-itinerary-access/getid-exit-code.txt
+      - name: Audit topology, published GPX endpoint alignment and mapped access
+        run: |
+          set -euo pipefail
+          python scripts/audit_trail_itinerary_access_v1.py audit --out build/trail-itinerary-access --extract build/route-relations.osm.pbf --pbf build/italy.osm.pbf
+          test -s build/trail-itinerary-access/report.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: trail-itinerary-access-audit-g0
+          path: build/trail-itinerary-access/
+          if-no-files-found: error
+          retention-days: 30
