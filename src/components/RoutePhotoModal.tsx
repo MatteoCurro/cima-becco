@@ -9,6 +9,7 @@ import { CreditChips } from './CreditChips';
 import { LocateIcon } from './icons';
 import { Modal } from './Modal';
 import { useUnits } from './UnitsContext';
+import { TrackPhotoLocationPicker } from './TrackPhotoLocationPicker';
 
 /** What "Use my location" found: placed on the route, or why not. */
 type LocateNote = { tone: 'ok' | 'warn'; text: string };
@@ -24,6 +25,7 @@ const TOUCH = typeof window !== 'undefined' && typeof window.matchMedia === 'fun
  */
 export function RoutePhotoModal({ route, startIndex, onPreviewIndex, onClose, onAdded }: { route: Route; startIndex: number; onPreviewIndex: (index: number | null) => void; onClose: () => void; onAdded: (photo: RoutePhoto) => void }) {
   const units = useUnits();
+  const pickerRoutes = useMemo(() => [route], [route]);
   const [index, setIndex] = useState(startIndex);
   const [kind, setKind] = useState<'photo' | 'hazard'>('photo');
   const [caption, setCaption] = useState('');
@@ -128,10 +130,8 @@ export function RoutePhotoModal({ route, startIndex, onPreviewIndex, onClose, on
               {locating ? 'Ricerca posizione…' : 'Usa la mia posizione'}
             </button>
             {locateNote && <p className={`route-photo-locate-note ${locateNote.tone}`} role="status">{locateNote.text}</p>}
-            <label className="field">
-              <span>Punto lungo il percorso · {units.distance(distances[index])}{route.elevationAvailable!==false&&` · ${units.height(point[2])}`}</span>
-              <input className="route-photo-slider" type="range" min={0} max={route.coordinates.length - 1} value={index} onChange={(event) => setIndex(Number(event.target.value))} />
-            </label>
+            <TrackPhotoLocationPicker routes={pickerRoutes} value={{segment:0,point:index}} confirmed onChange={selection=>setIndex(selection.point)}/>
+            <p className="photo-note">Posizione: {units.distance(distances[index])}{route.elevationAvailable!==false&&` · ${units.height(point[2])}`}</p>
           </div>
           <label className="photo-upload">
             {preview ? <img src={preview} alt="" /> : <><strong>Scegli una foto</strong><span>{kind === 'hazard' ? 'Mostra il problema, ad esempio un albero caduto o un ostacolo.' : 'Un panorama, un bivio o un punto utile lungo il percorso.'}</span></>}
