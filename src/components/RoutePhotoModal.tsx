@@ -70,17 +70,17 @@ export function RoutePhotoModal({ route, startIndex, onPreviewIndex, onClose, on
         const hit = nearestPointOnRoute(route, here.lng, here.lat);
         if (hit.onRoute) {
           setIndex(hit.index);
-          setLocateNote({ tone: 'ok', text: `Placed where you are, ${units.distance(distances[hit.index])} along the route.` });
+          setLocateNote({ tone: 'ok', text: `Posizione aggiunta a ${units.distance(distances[hit.index])} lungo il percorso.` });
         } else {
-          setLocateNote({ tone: 'warn', text: `You don’t seem to be on this route: you are ${units.distance(hit.distanceM)} from it. Place it with the slider instead.` });
+          setLocateNote({ tone: 'warn', text: `Sei a ${units.distance(hit.distanceM)} dalla traccia. Scegli il punto con il cursore.` });
         }
       },
       (problem) => {
         setLocating(false);
-        const text = locationProblemText(problem, 'Location is blocked for this site. Allow it in your browser settings, or place it with the slider.');
+        const text = locationProblemText(problem, 'Posizione non disponibile. Abilitala nel browser oppure scegli il punto con il cursore.');
         setLocateNote({
           tone: 'warn',
-          text: problem === 'denied' ? text : `${text} ${problem === 'unsupported' ? 'Place it with the slider instead.' : 'Try again, or place it with the slider.'}`,
+          text: problem === 'denied' ? text : `${text} ${problem === 'unsupported' ? 'Scegli il punto con il cursore.' : 'Riprova oppure scegli il punto con il cursore.'}`,
         });
       },
     );
@@ -95,7 +95,7 @@ export function RoutePhotoModal({ route, startIndex, onPreviewIndex, onClose, on
       onAdded(await submitRoutePhoto({ routeSlug: route.slug, lng, lat, kind, caption, file, author: user && !anonymous ? user.username : '' }));
       setDone(true);
     } catch (err) {
-      setError(`Could not upload: ${errorText(err)}`);
+      setError(`Caricamento non riuscito: ${errorText(err)}`);
     } finally {
       setBusy(false);
     }
@@ -104,55 +104,55 @@ export function RoutePhotoModal({ route, startIndex, onPreviewIndex, onClose, on
   const point = route.coordinates[index];
   return (
     <Modal
-      title={`Add to ${route.name}`}
+      title={`Aggiungi a ${route.name}`}
       onClose={onClose}
       footer={done ? (
-        <button type="button" className="btn btn-dark" onClick={onClose}>Done</button>
+        <button type="button" className="btn btn-dark" onClick={onClose}>Fine</button>
       ) : (
         <button type="button" className="btn btn-accent" disabled={!file || busy} onClick={() => void send()}>
-          {busy ? 'Uploading…' : kind === 'hazard' ? 'Report hazard' : 'Add photo'}
+          {busy ? 'Caricamento…' : kind === 'hazard' ? 'Segnala un problema' : 'Aggiungi foto'}
         </button>
       )}
     >
       {done ? (
-        <p className="review-thanks">Added. It is on the route for everyone now.</p>
+        <p className="review-thanks">Contributo aggiunto al percorso.</p>
       ) : (
         <div className="photo-form">
-          <div className="chip-row" role="radiogroup" aria-label="What is it">
-            <button type="button" role="radio" aria-checked={kind === 'photo'} className={`chip${kind === 'photo' ? ' on' : ''}`} onClick={() => setKind('photo')}>Photo</button>
-            <button type="button" role="radio" aria-checked={kind === 'hazard'} className={`chip${kind === 'hazard' ? ' on' : ''}`} onClick={() => setKind('hazard')}>Hazard</button>
+          <div className="chip-row" role="radiogroup" aria-label="Tipo di contributo">
+            <button type="button" role="radio" aria-checked={kind === 'photo'} className={`chip${kind === 'photo' ? ' on' : ''}`} onClick={() => setKind('photo')}>Foto</button>
+            <button type="button" role="radio" aria-checked={kind === 'hazard'} className={`chip${kind === 'hazard' ? ' on' : ''}`} onClick={() => setKind('hazard')}>Problema</button>
           </div>
           <div className="route-photo-where">
             <button type="button" className="btn btn-light btn-sm route-photo-locate" disabled={locating} onClick={locateMe}>
               <LocateIcon size={16} />
-              {locating ? 'Finding you…' : 'Use my location'}
+              {locating ? 'Ricerca posizione…' : 'Usa la mia posizione'}
             </button>
             {locateNote && <p className={`route-photo-locate-note ${locateNote.tone}`} role="status">{locateNote.text}</p>}
             <label className="field">
-              <span>Where along the route · {units.distance(distances[index])} · {units.height(point[2])}</span>
+              <span>Punto lungo il percorso · {units.distance(distances[index])}{route.elevationAvailable!==false&&` · ${units.height(point[2])}`}</span>
               <input className="route-photo-slider" type="range" min={0} max={route.coordinates.length - 1} value={index} onChange={(event) => setIndex(Number(event.target.value))} />
             </label>
           </div>
           <label className="photo-upload">
-            {preview ? <img src={preview} alt="" /> : <><strong>Choose a photo</strong><span>{kind === 'hazard' ? 'Show the problem: landslip, fallen tree, broken steps…' : 'A view, a junction, a water point — whatever helps the next person.'}</span></>}
+            {preview ? <img src={preview} alt="" /> : <><strong>Scegli una foto</strong><span>{kind === 'hazard' ? 'Mostra il problema, ad esempio un albero caduto o un ostacolo.' : 'Un panorama, un bivio o un punto utile lungo il percorso.'}</span></>}
             <input type="file" accept="image/*" onChange={choose} />
           </label>
           {TOUCH && (
             <label className="btn btn-light btn-sm route-photo-camera">
-              Take a photo
+              Scatta una foto
               <input type="file" accept="image/*" capture="environment" onChange={choose} />
             </label>
           )}
           <label className="field">
-            <span>{kind === 'hazard' ? 'What is the hazard?' : 'Caption (optional)'}</span>
-            <input value={caption} maxLength={280} onChange={(event) => setCaption(event.target.value)} placeholder={kind === 'hazard' ? 'Fallen tree blocks the trail after the bridge' : 'Water point at the shelter'} />
+            <span>{kind === 'hazard' ? 'Che problema hai trovato?' : 'Didascalia (facoltativa)'}</span>
+            <input value={caption} maxLength={280} onChange={(event) => setCaption(event.target.value)} placeholder={kind === 'hazard' ? 'Descrivi il problema' : 'Punto acqua al rifugio'} />
           </label>
           {user ? (
             <CreditChips username={user.username} anonymous={anonymous} onChange={setAnonymous} />
           ) : (
-            <p className="photo-note">Uploaded anonymously — sign in to credit your username.</p>
+            <p className="photo-note">Il contributo sarà anonimo. Accedi per mostrare il tuo nome utente.</p>
           )}
-          <p className="photo-note">Appears straight away under the <a href="#terms">house rules</a>; anything reported by several people is hidden. Location data is removed from the file.</p>
+          <p className="photo-note">Il contributo segue le <a href="#terms">regole del sito</a>; i contenuti segnalati possono essere nascosti. I dati di posizione vengono rimossi dal file.</p>
           {error && <p className="review-error">{error}</p>}
         </div>
       )}

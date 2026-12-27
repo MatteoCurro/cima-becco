@@ -16,6 +16,7 @@
 .cb-atlas-raster-fallback{position:relative;min-height:300px;background:#dfeadf;overflow:hidden}
 .cb-atlas-raster-tiles{position:absolute;inset:0;overflow:hidden}
 .cb-atlas-raster-tiles img{position:absolute;width:640px;height:640px;max-width:none}
+.cb-atlas-raster-routes{position:absolute;left:50%;top:50%;width:1px;height:1px;overflow:visible;pointer-events:none}.cb-atlas-raster-route-outline,.cb-atlas-raster-route{fill:none;stroke-linecap:round;stroke-linejoin:round}.cb-atlas-raster-route-outline{stroke:#fff;stroke-width:6}.cb-atlas-raster-route{stroke:#f71970;stroke-width:3}
 .cb-atlas-raster-pin{position:absolute;left:50%;top:50%;width:18px;height:18px;transform:translate(-50%,-50%);border:3px solid #fff;border-radius:50%;background:#e72178;box-shadow:0 0 0 1px #e72178}
 .cb-atlas-raster-credit{position:absolute;right:12px;bottom:12px;display:flex;flex-wrap:wrap;gap:8px;padding:7px 9px;background:#fffffff0;font:600 11px/1.4 'Space Grotesk',sans-serif}
 .cb-atlas-raster-credit a{color:#14503a;text-decoration:underline;text-underline-offset:2px}

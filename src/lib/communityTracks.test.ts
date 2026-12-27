@@ -1,6 +1,9 @@
 import {describe,expect,it,vi} from 'vitest';
 vi.mock('./api',()=>({supabase:{}}));
-import {atlasRouteReference,communityTrackSegments,trimCommunityGpx} from './communityTracks';
+vi.mock('./routeTiles',()=>({loadRouteViewport:vi.fn()}));
+import {atlasRouteReference,communityTrackSegments,suggestCommunityRoute,trimCommunityGpx} from './communityTracks';
+import {loadRouteViewport} from './routeTiles';
+import {totalDistanceM} from './elevation';
 describe('GPX community',()=>{
  it('conserva i segmenti separati senza inventare tratti di collegamento',()=>{
   const xml='<gpx><trk><trkseg><trkpt lat="46" lon="12"/><trkpt lat="46.1" lon="12.1"/></trkseg><trkseg><trkpt lat="47" lon="13"/><trkpt lat="47.1" lon="13.1"/></trkseg></trk></gpx>';
@@ -13,6 +16,14 @@ describe('GPX community',()=>{
  it('taglia il GPX originale conservando i dati dei punti rimasti ed elimina i waypoint',()=>{
   const xml='<gpx><wpt lat="46" lon="12"/><trk><trkseg><trkpt lat="46" lon="12"><time>2026-01-01T10:00:00Z</time></trkpt><trkpt lat="46.1" lon="12"><time>2026-01-01T11:00:00Z</time></trkpt><trkpt lat="46.2" lon="12"><time>2026-01-01T12:00:00Z</time></trkpt><trkpt lat="46.3" lon="12"><time>2026-01-01T13:00:00Z</time></trkpt></trkseg></trk></gpx>';
   const result=trimCommunityGpx(xml,[.34,1]);expect(result).toContain('11:00:00Z');expect(result).toContain('13:00:00Z');expect(result).not.toContain('10:00:00Z');expect(result).not.toContain('<wpt');
+ });
+ it('propone solo una corrispondenza geometrica univoca',async()=>{
+  const [route]=communityTrackSegments('<gpx><trk><trkseg><trkpt lat="46" lon="12"/><trkpt lat="46.01" lon="12"/><trkpt lat="46.02" lon="12"/></trkseg></trk></gpx>','Test');
+  const candidate={...route,slug:'osm-hiking-1',source:'curated' as const,distanceM:totalDistanceM(route.coordinates)};
+  vi.mocked(loadRouteViewport).mockResolvedValueOnce({status:'ready',routes:[candidate]});
+  expect((await suggestCommunityRoute([route]))?.slug).toBe('osm-hiking-1');
+  vi.mocked(loadRouteViewport).mockResolvedValueOnce({status:'ready',routes:[candidate,{...candidate,slug:'osm-hiking-2'}]});
+  expect(await suggestCommunityRoute([route])).toBeNull();
  });
  it('riconosce i link Atlante senza accettare siti estranei',()=>{
   expect(atlasRouteReference('https://www.cimabecco.it/route/osm-hiking-123/')).toBe('osm-hiking-123');

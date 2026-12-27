@@ -1016,9 +1016,15 @@ export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,cont
   },[targetLat,targetLng,activePitch,presentation,ready]);
   const fallbackTarget=selected??selectedPoint??naturalPoints[0]??places[0];
   const fallbackRoutePoint=routes.find(route=>route.coordinates.length)?.coordinates[0];
-  const fallbackLat=fallbackTarget?.lat??fallbackRoutePoint?.[1]??46.62;
-  const fallbackLng=fallbackTarget?.lng??fallbackRoutePoint?.[0]??12.05;
-  const fallbackZoom=12;
+  const mercatorY=(lat:number)=>(1-Math.asinh(Math.tan(Math.max(-85.05112878,Math.min(85.05112878,lat))*Math.PI/180))/Math.PI)/2;
+  const fallbackBounds=webglFailed&&presentation==='detail'&&!selected&&!selectedPoint&&!places.length?routes.reduce<{west:number;east:number;south:number;north:number}|null>((box,route)=>{
+    for(const [lng,lat] of route.coordinates){if(!Number.isFinite(lng)||!Number.isFinite(lat))continue;if(!box)box={west:lng,east:lng,south:lat,north:lat};else{box.west=Math.min(box.west,lng);box.east=Math.max(box.east,lng);box.south=Math.min(box.south,lat);box.north=Math.max(box.north,lat);}}return box;
+  },null):null;
+  const routeFrame=presentation==='detail'&&fallbackBounds;
+  const fallbackLat=routeFrame?(routeFrame.south+routeFrame.north)/2:fallbackTarget?.lat??fallbackRoutePoint?.[1]??46.62;
+  const fallbackLng=routeFrame?(routeFrame.west+routeFrame.east)/2:fallbackTarget?.lng??fallbackRoutePoint?.[0]??12.05;
+  const span=routeFrame?Math.max((routeFrame.east-routeFrame.west)/360,Math.abs(mercatorY(routeFrame.north)-mercatorY(routeFrame.south))):0;
+  const fallbackZoom=span>0?Math.max(5,Math.min(14,Math.floor(Math.log2(1/span)))):12;
   const fallbackScale=2**fallbackZoom;
   const fallbackX=(fallbackLng+180)/360*fallbackScale;
   const fallbackLatitude=Math.max(-85.05112878,Math.min(85.05112878,fallbackLat));
@@ -1077,7 +1083,11 @@ export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,cont
               src={`https://tile.openstreetmap.org/${fallbackZoom}/${tile.x}/${tile.y}.png`}
               style={{left:`calc(50% + ${Math.round((tile.x-fallbackX)*640)}px)`,
                 top:`calc(50% + ${Math.round((tile.y-fallbackY)*640)}px)`}}/>)}
-            <span className="cb-atlas-raster-pin" aria-hidden="true"/>
+            {presentation==='detail'&&showTrails&&<svg className="cb-atlas-raster-routes" aria-hidden="true">{routes.slice(0,22).map(route=>{
+              const stride=Math.max(1,Math.ceil(route.coordinates.length/4000));const path=route.coordinates.filter((_,i)=>i%stride===0||i===route.coordinates.length-1).map(([lng,lat],i)=>{const x=((lng+180)/360*fallbackScale-fallbackX)*640,y=(mercatorY(lat)*fallbackScale-fallbackY)*640;return (i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);}).join(' ');
+              return <g key={route.slug}><path d={path} className="cb-atlas-raster-route-outline"/><path d={path} className="cb-atlas-raster-route"/></g>;
+            })}{naturalPoints.filter(point=>point.subtype==='photo').slice(0,50).map(point=><circle key={point.slug} cx={((point.lng+180)/360*fallbackScale-fallbackX)*640} cy={(mercatorY(point.lat)*fallbackScale-fallbackY)*640} r="6" fill="#173f2c" stroke="#fff" strokeWidth="2"/>)}{hoverPoint&&<circle cx={((hoverPoint[0]+180)/360*fallbackScale-fallbackX)*640} cy={(mercatorY(hoverPoint[1])*fallbackScale-fallbackY)*640} r="7" fill="#f71970" stroke="#fff" strokeWidth="3"/>}</svg>}
+            {!routeFrame&&<span className="cb-atlas-raster-pin" aria-hidden="true"/>}
           </div>
           <div className="cb-atlas-raster-credit">
             <a href={'https://www.openstreetmap.org/?mlat='+fallbackLat+'&mlon='+fallbackLng+'#map='+fallbackZoom+'/'+fallbackLat+'/'+fallbackLng}

@@ -5,7 +5,7 @@ import { routeFromPoints } from '../lib/routes';
 import { assessLoaded } from '../lib/loadRoute';
 import { keyFlags } from '../lib/routeQuality';
 import { HEIGHT_LABEL, venueHeight } from '../lib/venues';
-import { ACTIVITY_LABEL, findOverlaps, routeFingerprint } from '../lib/routeAnalysis';
+import { ACTIVITY_LABEL, findOverlaps, isSameRoute, routeFingerprint } from '../lib/routeAnalysis';
 import { ApiError, COMMUNITY_ARCHIVE_ENABLED, DuplicateRouteError, publishRoute, uploadRouteThumb } from '../lib/api';
 import { useAuthUser } from '../lib/auth';
 import { addMyRoute } from '../lib/myRoutes';
@@ -66,6 +66,7 @@ export function GpxPanel({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [diaryStatus,setDiaryStatus]=useState('');
+  const [diaryVisible,setDiaryVisible]=useState(true);
   // Everything the panel reports and publishes comes from the kept slice; the
   // map still shows the whole track so the cut is visible.
   const keptPoints = useMemo(
@@ -100,8 +101,12 @@ export function GpxPanel({
     setBusy(true);setDiaryStatus('');
     try{
       const source=trim&&keepRange?trimCommunityGpx(loaded.originalGpx,keepRange):loaded.originalGpx;
-      await uploadCommunityTrack(user.id,new File([source],'traccia.gpx',{type:'application/gpx+xml'}),name.trim()||loaded.name,'',activity,null);
-      setDiaryStatus('Traccia salvata nel diario privato. Puoi aggiungere foto e condividerla da Il mio Becco.');
+      const candidates=overlaps.filter(o=>o.route.source==='curated');
+      const matches=candidates.length<=200?candidates.filter(o=>isSameRoute(keptPoints,o.route)):[];
+      const match=matches.length===1?matches[0].route:null;
+      const description='Percorso registrato in GPX · '+(keptDistanceM/1000).toLocaleString('it-IT',{maximumFractionDigits:1})+' km.';
+      await uploadCommunityTrack(user.id,new File([source],'traccia.gpx',{type:'application/gpx+xml'}),name.trim()||loaded.name,description,activity,match?.slug??null,diaryVisible);
+      setDiaryStatus((diaryVisible?'Traccia condivisa se il tuo profilo è pubblico.':'Traccia salvata nel diario privato.')+(match?' Possibile collegamento: '+match.name+'.':'')+' Puoi modificare visibilità e dettagli da Il mio Becco.');
     }catch(caught){setDiaryStatus(caught instanceof Error?caught.message:'Salvataggio non riuscito.');}
     finally{setBusy(false);}
   };
@@ -231,12 +236,12 @@ export function GpxPanel({
       />
       {!published && <RouteTrim points={loaded.points} trim={trim} onChange={onTrimChange} />}
 
-      {user&&<div className="gpx-published"><button type="button" className="ac-btn primary" disabled={busy} onClick={()=>void saveDiary()}>Salva la traccia nel mio diario</button><p>Salva la parte selezionata: resta privata finché non scegli di condividerla.</p>{trim&&<p>Il taglio conserva i punti originali e i dati associati al tratto scelto; i waypoint vengono rimossi.</p>}{diaryStatus&&<p role="status">{diaryStatus}</p>}</div>}
+      {user&&<div className="gpx-published"><label><input type="checkbox" checked={diaryVisible} onChange={e=>setDiaryVisible(e.target.checked)}/> Condividi sul profilo pubblico</label><p>Se il profilo è pubblico, chiunque potrà vedere e scaricare il GPX, incluse coordinate, orari e metadati. Deseleziona per conservarlo privato.</p><button type="button" className="ac-btn primary" disabled={busy} onClick={()=>void saveDiary()}>{diaryVisible?'Salva e condividi':'Salva in privato'}</button>{trim&&<p>Il taglio conserva i punti originali e i dati associati al tratto scelto; i waypoint vengono rimossi.</p>}{diaryStatus&&<p role="status">{diaryStatus}</p>}</div>}
 
       {!COMMUNITY_ARCHIVE_ENABLED ? (
         <div className="gpx-published" role="note">
           <strong>Analisi GPX locale</strong>
-          <p>La traccia è analizzata nel browser. Puoi modificarla, scaricarla o, se hai effettuato l’accesso, salvarla nel diario privato.</p>
+          <p>La traccia è analizzata nel browser. Puoi modificarla, scaricarla o, se hai effettuato l’accesso, salvarla nel tuo diario.</p>
         </div>
       ) : published ? (
         published.held ? (

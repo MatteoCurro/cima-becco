@@ -1,7 +1,10 @@
 import {supabase} from './api';
 import {parseGpx} from './gpx';
 import type {Route,RoutePoint} from '../types';
-import {cumulativeDistances} from './elevation';
+import {cumulativeDistances,totalDistanceM} from './elevation';
+import {loadRouteViewport} from './routeTiles';
+import {isSameRoute} from './routeAnalysis';
+import {simplifyToBudget} from './loadRoute';
 export type CommunityTrack={id:string;owner_id:string;title:string;description:string;activity:string;storage_path:string;atlas_slug:string|null;visible:boolean;created_at:string};
 export const TRACK_ACTIVITIES=[['hike','Escursionismo'],['trail','Trail running'],['ferrata','Ferrata'],['climbing','Arrampicata'],['ski_touring','Scialpinismo'],['mountaineering','Alpinismo']] as const;
 export const activityName=(id:string)=>TRACK_ACTIVITIES.find(a=>a[0]===id)?.[1]??'Attività';
@@ -50,7 +53,22 @@ export function trimCommunityGpx(xml:string,range:[number,number]):string{
  for(const node of Array.from(doc.getElementsByTagNameNS('*','bounds')))node.remove();
  const result=new XMLSerializer().serializeToString(doc);communityTrackSegments(result,'Traccia');return result;
 }
-export async function uploadCommunityTrack(userId:string,file:File,title:string,description:string,activity:string,atlasSlug:string|null){
+/** Use only a unique near-identical match; a shared section is not an identity. */
+export async function suggestCommunityRoute(routes:Route[]):Promise<Route|null>{
+ if(routes.length!==1)return null;
+ const points=simplifyToBudget(routes[0].coordinates);if(points.length<2)return null;
+ let west=180,east=-180,south=90,north=-90;
+ for(const [x,y] of points){west=Math.min(west,x);east=Math.max(east,x);south=Math.min(south,y);north=Math.max(north,y);}
+ const viewport=await loadRouteViewport({west:west-.003,east:east+.003,south:south-.003,north:north+.003});
+ if(viewport.status!=='ready')return null;
+ const distance=totalDistanceM(points);
+ const candidates=viewport.routes.filter(r=>r.source==='curated'&&r.coordinates?.length>1&&Number.isFinite(r.distanceM)&&Math.abs(r.distanceM-distance)<=distance*.1);
+ if(candidates.length>200)return null;
+ const matches:Route[]=[];
+ for(const r of candidates){if(isSameRoute(points,{...r,coordinates:simplifyToBudget(r.coordinates)}))matches.push(r);if(matches.length>1)return null;}
+ return matches.length===1?matches[0]:null;
+}
+export async function uploadCommunityTrack(userId:string,file:File,title:string,description:string,activity:string,atlasSlug:string|null,visible=true){
  if(file.size<1||file.size>20_000_000)throw Error('Il GPX deve essere inferiore a 20 MB.');
  const xml=await file.text();const parsed=parseGpx(xml);
  if(parsed.points.length<2||!communityTrackSegments(xml,title).length)throw Error('La traccia non contiene coordinate valide.');
@@ -62,7 +80,7 @@ export async function uploadCommunityTrack(userId:string,file:File,title:string,
  const id=crypto.randomUUID(),path=userId+'/'+id+'.gpx.gz';
  const uploaded=await supabase.storage.from('community-tracks').upload(path,compressed,{contentType:'application/gzip',cacheControl:'0',upsert:false});
  if(uploaded.error)throw Error('Caricamento del GPX non riuscito.');
- const {error}=await supabase.from('cima_community_tracks').insert({id,owner_id:userId,title:title.trim(),description:description.trim(),activity,storage_path:path,atlas_slug:atlasSlug,visible:false});
+ const {error}=await supabase.from('cima_community_tracks').insert({id,owner_id:userId,title:title.trim(),description:description.trim(),activity,storage_path:path,atlas_slug:atlasSlug,visible});
  if(error){await supabase.storage.from('community-tracks').remove([path]).catch(()=>undefined);throw Error('Salvataggio della scheda non riuscito.');}
 }
 export async function loadCommunityTrackXml(path:string){

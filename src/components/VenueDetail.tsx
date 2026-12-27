@@ -537,7 +537,7 @@ function AddPhotosModal({ venue, onClose, onUploaded }: { venue: Venue; onClose:
     const images = [...(list ?? [])].filter((file) => file.type.startsWith('image/') && !known.has(`${file.name}:${file.size}`));
     if (images.length === 0) return;
     const room = MAX_PHOTOS - items.length;
-    setError(images.length > room ? `Fino a ${MAX_PHOTOS} foto at a time. Send these, then add more.` : null);
+    setError(images.length > room ? `Puoi aggiungere fino a ${MAX_PHOTOS} foto alla volta.` : null);
     const fresh = images
       .slice(0, Math.max(0, room))
       .map((file): PendingPhoto => ({ id: `${file.name}:${file.size}:${file.lastModified}`, file, url: URL.createObjectURL(file), status: 'ready' }));
@@ -570,7 +570,7 @@ function AddPhotosModal({ venue, onClose, onUploaded }: { venue: Venue; onClose:
         setError(errorText(err));
       }
     }
-    if (failed) setError((message) => `${failed} photo${failed === 1 ? '' : 's'} did not upload${message ? `: ${message}` : ''}. Try again.`);
+    if (failed) setError((message) => `${failed} foto non caricate${message ? `: ${message}` : ''}. Puoi riprovare.`);
     setBusy(false);
     onUploaded();
   };
@@ -627,7 +627,7 @@ function AddPhotosModal({ venue, onClose, onUploaded }: { venue: Venue; onClose:
         <div className="photo-done">
           <span className="photo-done-icon"><CheckIcon size={22} /></span>
           <h3>Grazie</h3>
-          <p>{sent} photo{sent === 1 ? ' is' : 's are'} now on {venue.name}'s page.</p>
+          <p>{sent} foto aggiunte alla pagina di {venue.name}.</p>
         </div>
       ) : (
         <div className="photo-form">
