@@ -1,62 +1,20 @@
-/* Cima Becco: planner aggiuntivo che conserva l'impostazione visiva di HillGPX. */
-.cb-page { min-height:100vh; background:#f7f9f7; }
-.cb-planner { display:grid; grid-template-columns:minmax(300px,390px) minmax(0,1fr); min-height:calc(100dvh - 70px); }
-.cb-side { padding:28px clamp(18px,3vw,36px); background:#fff; border-right:1px solid #e2e9e3; overflow-y:auto; max-height:calc(100dvh - 70px); }
-.cb-kicker { font-size:11px; font-weight:800; letter-spacing:.12em; color:#547968; }
-.cb-side h1 { margin:10px 0 12px; font-size:clamp(26px,2.5vw,34px); letter-spacing:-.04em; line-height:1.12; }
-.cb-side p { font-size:14px; color:#61746a; line-height:1.6; }
-.cb-label { display:block; font-size:12px; font-weight:700; margin:18px 0 8px; }
-.cb-input { box-sizing:border-box; width:100%; border-radius:11px; border:1px solid #d3ded6; font:inherit; padding:12px; color:#20392b; background:#fff; }
-.cb-map { min-height:560px; background:#e5ebe5; position:relative; }
-.cb-point { display:grid; place-items:center; width:28px; height:28px; border:3px solid white; border-radius:50%; color:#fff; background:#24705e; font-size:12px; font-weight:800; box-shadow:0 3px 12px #0004; cursor:grab; }
-.cb-point-list { padding-left:20px; margin:18px 0; }
-.cb-point-list li { display:flex; align-items:center; flex-wrap:wrap; gap:8px; padding:8px 0; border-bottom:1px solid #e7eee8; font-size:12px; }
-.cb-point-list li span { font-weight:700; }
-.cb-point-list li small { color:#728177; }
-.cb-point-list li button { margin-left:auto; border:0; border-radius:50%; width:26px; height:26px; cursor:pointer; background:#ebf1ed; }
-.cb-empty { border:1px dashed #c0d0c4; padding:20px; border-radius:12px; font-size:13px; color:#5d7366; margin:18px 0; }
-.cb-buttons { display:flex; flex-wrap:wrap; gap:8px; margin:16px 0; }
-.cb-action { display:inline-flex; align-items:center; justify-content:center; border:1px solid #d5dfd7; border-radius:10px; background:#fff; color:#305744; font:inherit; text-decoration:none; font-weight:700; font-size:12px; padding:10px 12px; cursor:pointer; }
-.cb-action.primary { background:#286a56; border-color:#286a56; color:white; }
-.cb-action:disabled { opacity:.45; cursor:not-allowed; }
-.cb-result { border-top:1px solid #e2e9e5; padding-top:18px; margin-top:22px; }
-.cb-result h2 { font-size:18px; margin:0 0 12px; }
-.cb-stats { display:flex; gap:24px; }
-.cb-stats div { display:flex; flex-direction:column; gap:3px; }
-.cb-stats strong { font-size:21px; }
-.cb-stats small { color:#748379; font-size:11px; }
-.cb-message { padding:12px; border-radius:10px; font-size:13px; background:#e8f3ed; color:#265c43; margin:12px 0; }
-.cb-message.error { background:#fff0ec; color:#9b462f; }
-.cb-side .cb-note { font-size:11px; color:#819088; line-height:1.55; }
-.cb-plan-link { text-decoration:none; }
-@media (max-width:780px) { .cb-planner { display:flex; flex-direction:column-reverse; } .cb-map { height:50dvh; min-height:300px; } .cb-side { max-height:none; padding:20px; border-right:none; } }
-
-/* Pianificatore: base topo, destinazioni vere e comandi leggibili anche su mobile. */
-.cb-page{background:#eff4eb}
-.cb-side{background:#fafff5;border-right:2px solid #d6e4d6}
-.cb-kicker{color:#fc2371;font:900 11px 'Space Grotesk',sans-serif;letter-spacing:.12em}
-.cb-side h1{font:900 clamp(33px,3.6vw,49px)/.97 'Bricolage Grotesque',sans-serif;letter-spacing:-.06em;color:#173e2e}
-.cb-side p{font-family:'Space Grotesk',sans-serif}
-.cb-label{font:900 11px 'Space Grotesk',sans-serif;letter-spacing:.055em;color:#3e5c49}
-.cb-input{border:2px solid #c3d4be;border-radius:6px;font:600 14px 'Space Grotesk',sans-serif}
-.cb-input:focus{outline:2px solid rgba(255,38,119,.25);border-color:#ff2677}
-.cb-planner-destinations{position:relative;background:#e9f1e5;padding:13px;border-radius:9px;margin-bottom:19px}
-.cb-planner-destinations .cb-label{margin-top:0}
-.cb-planner-suggest{display:flex;flex-direction:column;gap:0;margin-top:5px;max-height:290px;overflow-y:auto;border:2px solid #d7e4d2;border-radius:7px;background:white;box-shadow:0 8px 19px #143d2f15}
-.cb-planner-suggest button{display:flex;justify-content:space-between;align-items:center;gap:9px;padding:10px 13px;border:0;border-bottom:1px solid #e7eee2;background:#fff;color:#214836;text-align:left;cursor:pointer;font:700 12px 'Space Grotesk',sans-serif}
-.cb-planner-suggest button:hover{background:#e4ffbe}
-.cb-planner-suggest button strong{font-size:13px}
-.cb-planner-suggest button small{font-size:9px;font-weight:900;color:#e91667;flex-shrink:0}
-.cb-action{border:2px solid #bfd3bf;border-radius:5px;font:900 13px 'Barlow Condensed',sans-serif;letter-spacing:.05em;text-transform:uppercase;padding:11px 15px}
-.cb-action:hover:not(:disabled){border-color:#ff2677}
-.cb-action.primary{background:#ff2677;border-color:#ff2677;color:#fff;box-shadow:3px 3px 0 #143d2f}
-.cb-action.primary:hover{background:#df005b}
-.cb-point{background:#ff2677;border:3px solid #f9fff3;font:900 12px 'Barlow Condensed',sans-serif}
-.cb-point-list li span{font:800 13px 'Space Grotesk',sans-serif}
-.cb-result h2{font:900 23px 'Bricolage Grotesque',sans-serif;letter-spacing:-.05em}
-.cb-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.cb-stats>div{background:#eaf3e6;padding:11px;border-radius:5px}
-.cb-stats strong{font:900 23px 'Barlow Condensed',sans-serif;color:#1b4b35}
-.cb-stats small{font-size:10px;line-height:1.2}
-.cb-planner .maplibregl-ctrl-attrib{font-size:10px}
-@media(max-width:780px){.cb-side{padding:22px}.cb-map{height:50dvh;min-height:350px}.cb-stats strong{font-size:20px}.cb-planner-suggest button{flex-direction:column;align-items:flex-start}}
+/* Pianificatore nello stesso contenitore e linguaggio delle schede Atlas. */
+.cbv1-planner-shell .cb-side{min-width:0;color:var(--cbv1-text)}
+.cbv1-planner-shell .cb-kicker{font:700 11px/1.3 var(--cbv1-font-body);letter-spacing:.1em;color:var(--cbv1-green)}
+.cbv1-planner-shell .cb-side h1{margin:14px 0 18px;font:700 clamp(38px,4.4vw,66px)/.95 var(--cbv1-font-display);letter-spacing:-.05em}
+.cbv1-planner-shell .cb-side p{font:400 15px/1.55 var(--cbv1-font-body)}
+.cbv1-planner-shell .cb-label{display:block;font:700 11px/1.35 var(--cbv1-font-body);letter-spacing:.06em;margin:20px 0 8px}
+.cbv1-planner-shell .cb-input{box-sizing:border-box;width:100%;padding:12px;border:1px solid var(--cbv1-line);border-radius:0;background:#fff;color:inherit;font:inherit}
+.cbv1-planner-shell .cb-input:focus-visible,.cbv1-planner-shell .cb-action:focus-visible{outline:3px solid var(--cbv1-pink);outline-offset:2px}
+.cbv1-planner-shell .cb-map{height:100%;min-height:400px;position:relative;background:#dfeadf}
+.cbv1-planner-shell .cb-point{display:grid;place-items:center;width:28px;height:28px;border:2px solid #fff;border-radius:50%;background:#e72178;color:#fff;font:700 12px var(--cbv1-font-body);cursor:grab}
+.cbv1-planner-shell .cb-planner-destinations{position:relative}
+.cbv1-planner-shell .cb-planner-suggest{display:flex;flex-direction:column;max-height:290px;overflow:auto;border:1px solid var(--cbv1-line);background:#fff}
+.cbv1-planner-shell .cb-planner-suggest button{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px;border:0;border-bottom:1px solid var(--cbv1-line);background:#fff;color:inherit;text-align:left;cursor:pointer;font:inherit}
+.cbv1-planner-shell .cb-planner-suggest button:hover{background:#edf5eb}.cbv1-planner-shell .cb-planner-suggest small{font-size:11px}
+.cbv1-planner-shell .cb-point-list{padding:0;list-style:none;margin:20px 0}.cbv1-planner-shell .cb-point-list li{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:12px 0;border-bottom:1px solid var(--cbv1-line);font-size:13px}.cbv1-planner-shell .cb-point-list li span{font-weight:700}.cbv1-planner-shell .cb-point-list li button{margin-left:auto;border:0;background:transparent;min-width:36px;min-height:36px;cursor:pointer}
+.cbv1-planner-shell .cb-empty{border:1px dashed var(--cbv1-line);padding:18px;margin:18px 0;font-size:13px}
+.cbv1-planner-shell .cb-buttons{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}.cbv1-planner-shell .cb-action{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:10px 14px;border:1px solid var(--cbv1-green);border-radius:0;background:transparent;color:var(--cbv1-green);font:700 13px var(--cbv1-font-body);text-decoration:none;cursor:pointer}.cbv1-planner-shell .cb-action.primary{background:var(--cbv1-green);color:#fff}.cbv1-planner-shell .cb-action:disabled{opacity:.45;cursor:not-allowed}
+.cbv1-planner-shell .cb-result{border-top:1px solid var(--cbv1-line);padding-top:20px;margin-top:24px}.cbv1-planner-shell .cb-result h2{font:700 23px/1.1 var(--cbv1-font-display);letter-spacing:-.03em}.cbv1-planner-shell .cb-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--cbv1-line);border-bottom:1px solid var(--cbv1-line)}.cbv1-planner-shell .cb-stats>div{display:grid;gap:4px;padding:12px;border-right:1px solid var(--cbv1-line)}.cbv1-planner-shell .cb-stats strong{font:700 20px/1.1 var(--cbv1-font-display)}.cbv1-planner-shell .cb-stats small{font-size:11px}
+.cbv1-planner-shell .cb-message{padding:12px;margin:12px 0;background:#edf5eb}.cbv1-planner-shell .cb-message.error{background:#fff0ec;color:#9b462f}.cbv1-planner-shell .cb-side .cb-note{font-size:12px}.cbv1-planner-shell .maplibregl-ctrl-attrib{font-size:10px}
+@media(max-width:730px){.cbv1-planner-shell .cb-map{height:50dvh;min-height:340px}.cbv1-planner-shell .cb-planner-suggest button{align-items:flex-start;flex-direction:column}}

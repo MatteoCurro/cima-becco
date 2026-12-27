@@ -2,7 +2,8 @@ import { AtlasIcon } from './AtlasIcon';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Map as MapLibreMap, Marker, NavigationControl, type GeoJSONSource } from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
-import { SiteFooter, SiteHeader } from './SiteChrome';
+import {AtlasShell} from '../cimabecco-v1/AtlasShell';
+import {V1Brand,V1FloatingNavigation} from '../cimabecco-v1/V1Navigation';
 import { MAP_STYLE_URL } from '../map/constants';
 import { installMountainBasemap, MountainBasemapControl } from '../map/mountainBasemap';
 import { calculateTrailRoute, directionsToStart, type PlanWaypoint, type PlannedTrack } from '../lib/cimaRouting';
@@ -172,10 +173,8 @@ export function PlannerPage() {
   }
 
   return (
-    <div className="cb-page">
-      <SiteHeader sticky />
-      <main className="cb-planner">
-        <aside className="cb-side">
+    <AtlasShell layout="balanced" className="cbv1-planner-shell" brand={<V1Brand/>} floatingNavigation={<V1FloatingNavigation/>} railLabel="Pianifica un percorso" stageLabel="Mappa di pianificazione" expandStage={false} stage={<div className="cb-map" ref={container} role="application" aria-label="Mappa di pianificazione trekking"/>}>
+        <div className="cb-side">
           <div className="cb-kicker">CIMA BECCO · PIANIFICA</div>
           <h1>TRACCIA LA FOLLIA.</h1>
           <p>Scegli un rifugio, un borgo o clicca sulla carta. Aggiungi tappe, sposta i punti e chiedi un percorso sui sentieri. La linea retta non vale: qui si cammina sul serio.</p>
@@ -234,12 +233,9 @@ export function PlannerPage() {
               <p className="cb-note">Tempo e dislivello sono indicativi. Traccia automatica e non verificata sul terreno. Controlla condizioni, difficoltà e restrizioni prima di partire. Le ferrate non vengono generate automaticamente.</p>
             </section>
           )}
-          <p className="cb-note">Questa prima versione salva i percorsi soltanto sul dispositivo. La pubblicazione condivisa richiederà il database Cima Becco; il servizio pubblico BRouter usato nei test potrebbe non essere sempre disponibile.</p>
+          <p className="cb-note">Il pianificatore salva il percorso sul dispositivo. Puoi esportare il GPX e caricarlo nel tuo diario; il servizio di calcolo potrebbe non essere sempre disponibile.</p>
           <a href="#routes">Esplora i percorsi</a>
-        </aside>
-        <div className="cb-map" ref={container} role="application" aria-label="Mappa di pianificazione trekking" />
-      </main>
-      <SiteFooter />
-    </div>
+        </div>
+    </AtlasShell>
   );
 }
