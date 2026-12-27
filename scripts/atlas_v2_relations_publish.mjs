@@ -40,7 +40,7 @@ function presentation(entry){
  return {...(i?{i}:{}),...(typeof a==='string'&&a.length<=280&&a.trim()?{a}:{}),
  ...(typeof g==='string'&&/^\/data\/trekking-tracks\/[a-z0-9-]+\/[a-z0-9-]+\.json$/.test(g)?{g}:{})};
 }
-export function generateRelationReadModel(snapshot,catalog,dist){
+export function generateRelationReadModel(snapshot,catalog,dist,geographic=null){
  if(snapshot?.schema!=='cimabecco.atlas-relations-private.v1'||
     !/^[a-f0-9]{32}$/.test(snapshot.sourceFingerprint??'')||
     !Number.isInteger(snapshot.expectedEdges)||!Array.isArray(snapshot.rows)||
@@ -85,6 +85,25 @@ export function generateRelationReadModel(snapshot,catalog,dist){
   add(from.path,{t:kind,d:symmetric.has(kind)?'both':'out',k:r.target_kind,n:to.name,p:to.path,...presentation(to)});
   add(to.path,{t:kind,d:symmetric.has(kind)?'both':'in',k:r.source_kind,n:from.name,p:from.path,...presentation(from)});
  }
+ // Optional computed context comes solely from the current build's canonical
+ // sitemap and real coordinates; it is not a private/source graph edge.
+ let geographicPairs=0;
+ if(geographic){
+  if(geographic.schema!=='cimabecco.seo-geographic-context.v1'||!Array.isArray(geographic.pairs)||geographic.maxKm!==8||geographic.maxDegree!==8)throw Error('Invalid geographic context');
+  const geoSeen=new Set(),degree=new Map();
+  for(const r of geographic.pairs){
+   if(!safePath(r.from)||!safePath(r.to)||r.from===r.to||!['nearby_place','nearby_route_start'].includes(r.kind)||!Number.isFinite(r.km)||r.km<0||r.km>8)throw Error('Invalid computed geographic pair');
+   const pair=[r.from,r.to].sort().join('|');
+   if(geoSeen.has(pair))throw Error('Duplicate geographic pair');geoSeen.add(pair);
+   for(const p of [r.from,r.to]){degree.set(p,(degree.get(p)||0)+1);if(degree.get(p)>8)throw Error('Unbounded geographic links');}
+   const from=byPath.get(r.from),to=byPath.get(r.to);
+   if(!from||!to||from.archive||to.archive||collisions.has(r.from)||collisions.has(r.to)||!existsSync(join(dist,r.from.slice(1),'index.html'))||!existsSync(join(dist,r.to.slice(1),'index.html')))continue;
+   const d=r.km.toLocaleString('it-IT',{maximumFractionDigits:1})+' km in linea d’aria';
+   add(from.path,{t:r.kind,d:r.kind==='nearby_place'?'both':'out',k:to.identity?.kind||'',n:to.name,p:to.path,...presentation(to),a:d});
+   add(to.path,{t:r.kind,d:r.kind==='nearby_place'?'both':'in',k:from.identity?.kind||'',n:from.name,p:from.path,...presentation(from),a:d});
+   geographicPairs++;
+  }
+ }
  const byShard=Array.from({length:SHARDS},()=>({}));
  let backlinks=0,htmlUpdated=0;
  for(const [path,map] of [...entries.entries()].sort((a,b)=>a[0].localeCompare(b[0],'en'))){
@@ -99,7 +118,7 @@ export function generateRelationReadModel(snapshot,catalog,dist){
   if((from>=0)!==(to>=0))throw Error('Partial pre-existing relations markup: '+path);
   if(from>=0){if(to<=from)throw Error('Broken markup: '+path);html=html.slice(0,from)+html.slice(to+end.length);}
   if(!html.includes('</main>'))throw Error('Canonical dossier has no main element: '+path);
-  const display=links.filter(link=>!nativeTrekkingRelation(path,link)||!html.includes(escape(link.p)+'"'));
+  const display=links.filter(link=>{const present=html.includes(escape(link.p)+'"');return !(present&&(nativeTrekkingRelation(path,link)||link.t==='nearby_place'||link.t==='nearby_route_start'));});
   writeFileSync(file,display.length?html.replace('</main>',renderLinks(display)+'\n</main>'):html);
   htmlUpdated++;
  }
@@ -110,7 +129,7 @@ export function generateRelationReadModel(snapshot,catalog,dist){
    JSON.stringify({schema:SCHEMA,entries:sorted})+'\n');
  }
  const index={schema:SCHEMA,sourceFingerprint:snapshot.sourceFingerprint,sourceEdges:snapshot.expectedEdges,
-  projectedPairs:pairs,readDirections:backlinks,affectedDossiers:entries.size,shards:SHARDS,skipped:skips};
+  projectedPairs:pairs,readDirections:backlinks,affectedDossiers:entries.size,shards:SHARDS,skipped:skips,...(geographic?{geographicPairs}:{})};
  writeFileSync(join(directory,'index.json'),JSON.stringify(index)+'\n');
  return {...index,htmlUpdated};
 }
@@ -118,7 +137,8 @@ if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
  const source=process.argv[2]??'build/atlas-v2-shadow/relations-private.json',dist=process.argv[3]??'dist';
  if(!source.startsWith('build/atlas-v2-shadow/')||!existsSync(source))throw Error('Private relation export is required');
  const catalog=JSON.parse(readFileSync(join(dist,'data','atlas','editorial-catalog-v1.json'),'utf8'));
- const result=generateRelationReadModel(JSON.parse(readFileSync(source,'utf8')),catalog,dist);
+ const geoFile='build/seo-geographic-context-v1.json';
+ const result=generateRelationReadModel(JSON.parse(readFileSync(source,'utf8')),catalog,dist,existsSync(geoFile)?JSON.parse(readFileSync(geoFile,'utf8')):null);
  console.log(JSON.stringify({macrostep:2,completed:true,...result}));
  if(result.sourceEdges>0&&result.projectedPairs===0)throw Error('No canonical links resolved; abort publication');
 }

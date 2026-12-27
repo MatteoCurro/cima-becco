@@ -2,6 +2,7 @@
 import {existsSync,mkdirSync,writeFileSync,readFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {createHash} from 'node:crypto';
+import {personPermalink} from '../src/lib/personPermalink.mjs';
 const cutover=JSON.parse(readFileSync(new URL('./route_catalog_cutover_v1.json',import.meta.url),'utf8'));
 const c2cTypes=JSON.parse(readFileSync(new URL('./route_catalog_c2c_types_v1.json',import.meta.url),'utf8'));
 const sourceTypes=new Map(c2cTypes.records.map(x=>[x.id,x]));
@@ -132,6 +133,24 @@ export function mountaineerRows(people,municipalities=[]){
 export function renderMountaineerDirectory({people,municipalities=[],site,page,crumbs,dist}){
  const rows=mountaineerRows(people,municipalities);
  writeProjection(dist,'alpinisti',rows);
- page({path:'alpinisti/',title:'Alpinisti | Cima Becco',description:'Alpinisti, guide alpine, arrampicatori e scialpinisti già documentati nell’atlante.',noindex:true,jsonLd:{'@context':'https://schema.org','@type':'CollectionPage',name:'Alpinisti',url:site+'/alpinisti/'},body:crumbs([['Alpinisti']])+'<h1>Alpinisti</h1><ul>'+rows.map(p=>'<li id="wikidata-'+p.id.toLowerCase()+'"><a href="#wikidata-'+p.id.toLowerCase()+'">'+esc(p.name)+'</a></li>').join('')+'</ul>'});
+ const links=rows.map(p=>({p,href:personPermalink(p.name,p.id)})).filter(x=>x.href);
+ const personSchema=p=>({'@type':'Person','@id':site+personPermalink(p.name,p.id)+'#entity',name:p.name,jobTitle:p.roles.join(', ')});
+ page({path:'alpinisti/',title:'Alpinisti e storia della montagna | Cima Becco',description:'Alpinisti, guide alpine, arrampicatori e scialpinisti documentati con biografie e legami territoriali.',noindex:true,
+  jsonLd:{'@context':'https://schema.org','@type':'CollectionPage',name:'Alpinisti',url:site+'/alpinisti/',mainEntity:{'@type':'ItemList',numberOfItems:links.length,itemListElement:links.map(({p})=>personSchema(p))}},
+  body:crumbs([['Alpinisti']])+'<h1>Alpinisti</h1><ul>'+links.map(({p,href})=>'<li id="wikidata-'+p.id.toLowerCase()+'"><a href="'+esc(site+href)+'">'+esc(p.name)+'</a> · '+esc(p.roles.join(', '))+'</li>').join('')+'</ul>'});
+ for(const {p,href} of links){
+  const born=p.relations.find(r=>r.type==='born_in')?.target;
+  const summary=p.description||p.bio?.text||p.name+' · '+p.roles.join(', ');
+  const relationLabel={born_in:'Paese natale documentato',resided_in:'Residenza storica documentata',worked_in:'Luogo di attività documentato'};
+  page({path:href.slice(1),title:p.name+' · '+p.roles.join(', ')+' | Cima Becco',description:summary,
+    noindex:true,seo:{kind:'person',name:p.name,roles:p.roles,birthPlace:born,image:p.portrait?.url,sameAs:[p.wikidataUrl,p.wikipediaUrl].filter(Boolean)},
+    image:p.portrait?.url,jsonLd:{'@context':'https://schema.org','@type':'WebPage',name:p.name,url:site+href},
+    body:crumbs([['Alpinisti',site+'/alpinisti/'],[p.name]])+'<h1>'+esc(p.name)+'</h1><p>'+esc(p.roles.join(' · '))+'</p>'+
+      (p.description?'<p>'+esc(p.description)+'</p>':'')+(p.portrait?'<figure><img src="'+esc(p.portrait.url)+'" alt="'+esc('Ritratto di '+p.name)+'" loading="lazy"></figure>':'')+
+      (p.bio?.text?'<h2>Biografia</h2><p>'+esc(p.bio.text)+'</p>':'')+
+      (p.relations.length?'<h2>Luoghi documentati</h2><ul>'+p.relations.map(r=>'<li><a href="'+esc(site+r.target.href)+'">'+esc(r.target.name)+'</a> · '+esc(relationLabel[r.type])+'</li>').join('')+'</ul>':'')+
+      '<p><a href="'+site+'/fonti-e-crediti/">Fonti e crediti</a></p>'});
+ }
+
  return rows.length;
 }

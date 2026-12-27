@@ -4,6 +4,7 @@
 import {existsSync,readFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {buildClimbingPermalinks} from '../src/lib/climbingPermalinks.mjs';
+import {climbingSearchSites} from './seo_index_policy.mjs';
 
 const root=process.cwd();
 const src=join(root,process.env.ATLAS_V2_RELEASE_MODE==='shadow'&&process.env.ATLAS_V2_RELEASE_DELTA_FILE?'dist':'public','data/atlas/climbing-curated-public-v1.json');
@@ -19,6 +20,7 @@ if(registry.rows.length!==manifest.records.length)throw Error('Climbing permalin
 const index=join(dist,'falesie','index.html');
 if(!existsSync(index))throw Error('Missing /falesie/ index.html');
 const sitemap=readFileSync(join(dist,'sitemap.xml'),'utf8');
+const searchSites=new Set(climbingSearchSites(manifest.records,registry));
 let checked=0;
 for(const entry of registry.rows){
   if(entry.path.includes('cragguide')||entry.path.includes('openclimbing')||
@@ -26,12 +28,12 @@ for(const entry of registry.rows){
   const filename=join(dist,entry.path.replace(/^\/|\/$/g,''),'index.html');
   if(!existsSync(filename))throw Error('Climbing direct link will 404: '+entry.path);
   const html=readFileSync(filename,'utf8');
-  if(!html.includes('id="root"')||!html.includes('<meta name="robots" content="noindex,follow">')||
+  if(!html.includes('id="root"')||html.includes('<meta name="robots" content="noindex,follow">')===searchSites.has(entry.path)||
      !html.includes('<link rel="canonical" href="https://www.cimabecco.it'+entry.path+'">')||
      !html.includes('type="module"'))
     throw Error('Climbing G1 page shell missing SEO or SPA invariant: '+entry.path);
-  if(sitemap.includes('https://www.cimabecco.it'+entry.path))
-    throw Error('Unapproved G1 climbing page indexed: '+entry.path);
+  if(sitemap.includes('<loc>https://www.cimabecco.it'+entry.path+'</loc>')!==searchSites.has(entry.path))
+    throw Error('Climbing search eligibility differs from sitemap: '+entry.path);
   checked++;
 }
-console.log('CLIMBING_G1_PERMALINKS_OK',checked,'noindex shells + real paths');
+console.log('CLIMBING_G1_PERMALINKS_OK',checked,'real paths; parent search pages',searchSites.size);

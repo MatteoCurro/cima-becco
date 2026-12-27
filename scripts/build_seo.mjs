@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 import {readPrivateReleaseDelta} from './atlas_v2_release_delta.mjs';
-import { buildPageMetadata } from './page_metadata_v1.mjs';
+import {semanticPage,sourceLicense} from './seo_semantics.mjs';
+import {geographicContext} from './seo_geographic_context.mjs';
+import {personPermalink} from '../src/lib/personPermalink.mjs';
 import { writeClimbingGymPages } from './climbing_gyms_v1.mjs';
 /* global process, console */
 /**
@@ -31,7 +33,7 @@ import { mergeSettlementsForSeo } from './merge_settlements_for_seo.mjs';
 import { applyRuralStructureEvidence } from '../src/lib/ruralStructureEvidence.js';
 import {routeDataset,publicRouteRows} from '../supabase/functions/atlas-v2-private-queue-worker/route_catalog.mjs';
 import {renderC2cRoutePages} from './c2c_route_pages.mjs';
-import {renderMountaineerDirectory,selectPublicMountaineers,writeOsmFerrataProjection} from './public_activity_directory.mjs';
+import {renderMountaineerDirectory,selectPublicMountaineers,mountaineerRows,writeOsmFerrataProjection} from './public_activity_directory.mjs';
 import { c2cSummitRows } from '../src/lib/c2cSummitRelease.mjs';
 import { makeCentralCredits } from './build_source_credits.mjs';
 import { buildClimbingPermalinks } from '../src/lib/climbingPermalinks.mjs';
@@ -47,7 +49,7 @@ import { renderCortinaSourceSeo } from './ferrata_cortina_source_seo_g0.mjs';
 import { refugeSchemaProperties } from '../src/lib/refugeStructuredData.js';
 
 import { buildAtlasSitemaps } from './build_atlas_sitemaps.mjs';
-import {atlasSearchPolicy} from './seo_index_policy.mjs';
+import {atlasSearchPolicy,climbingSearchSites} from './seo_index_policy.mjs';
 import {stageCaiPublicCatalog} from './stage_cai_public_catalog_v1.mjs';
 import {stageExternalExcursions} from './stage_external_excursions_v1.mjs';
 import {stageProposedLoops} from './stage_proposed_loops_v1.mjs';
@@ -492,6 +494,8 @@ const MARK = '<svg viewBox="0 0 120 120" aria-hidden="true"><rect width="120" he
 const editorialAdminEnabled=process.env.VITE_EDITORIAL_ADMIN_ENABLED==='true';
 const editorialCatalogEnabled=editorialAdminEnabled||process.env.CB_CANONICAL_REGISTRY_QA==='true';
 const editorialCatalog=new Map();
+const geographicFacts=new Map();
+let climbingSeoSites=[];
 
 const SEO_ARROW='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-.16em"><path d="M5 19 19 5M8 5h11v11"/></svg>';
 function page({ path, title, description, image, jsonLd, body, noindex = false, seo, staticOnly = false, canonicalStatic = false, atlas }) {
@@ -508,7 +512,10 @@ function page({ path, title, description, image, jsonLd, body, noindex = false, 
         territory:catalogTerritory(atlas?.territory),identity,...(image?{previewImage:image}:{}),...(atlas?.geometryPath?{geometryPath:atlas.geometryPath}:{}),...(legacyFerrataArchive?{archiveReason:'legacy_ferrata_geometry',legacySourceId:atlas.legacySourceId}:{})});
     }
   }
-  ({title,description}=buildPageMetadata({path,title,description,jsonLd,seo}));
+  ({title,description,jsonLd}=semanticPage({path,title,description,jsonLd,seo,atlas,site:SITE}));
+  const node=jsonLd['@graph']?.find(n=>n.geo&&Number.isFinite(n.geo.latitude)&&Number.isFinite(n.geo.longitude));
+  const point=seo?.point??(node?{lat:node.geo.latitude,lng:node.geo.longitude}:null);
+  if(point&&Number.isFinite(point.lat)&&Number.isFinite(point.lng))geographicFacts.set('/'+path,{path:'/'+path,name:seo?.name||atlas?.name||node?.name||title,lat:point.lat,lng:point.lng,kind:seo?.kind==='route'||seo?.kind==='typed_route'?'route_start':path.split('/')[0]});
   const previewImage=image || `${SITE}/og-image.png`;
   const html = `<!doctype html>
 <html lang="it">
@@ -678,6 +685,7 @@ if(caiOrganizations.length>0){
       description:(indexable?e.description:
         name+' · anagrafica e contatti istituzionali in verifica').slice(0,300),
       image:mark?.url||imgs.find(m=>m.kind==='photo')?.url||null,
+      seo:{kind:'cai',name,city:e.headOffice?.addressLines?.[1],address:e.headOffice?.addressLines?.[0],phone:e.contacts?.find(c=>c.type==='telefono')?.value,email:e.contacts?.find(c=>c.type==='email')?.value,board:verifiedLinks.length>0,specificDescription:indexable?e.description:''},
       noindex:!indexable,
       jsonLd:{'@context':'https://schema.org','@graph':[
         {'@type':'Organization',name,url:SITE+'/sezioni-cai/'+e.slug+'/',
@@ -1263,14 +1271,14 @@ for (const route of routes) {
     noindex: route.seoIndexable===false || !(route.coordinates?.length>=2 && Number.isFinite(route.distanceM) && route.distanceM>0),
     title: `${title} · GPX e informazioni | Cima Becco`,
     description: mountainSeoDescription(description),
-    seo:{kind:'route',name:title,ferrata:route.activity==='ferrata',hasGeometry:route.coordinates?.length>=2,
+    seo:{kind:'route',name:title,ferrata:route.activity==='ferrata',hasGeometry:route.coordinates?.length>=2,licence:route.licence,point:route.coordinates?.[0]?{lat:route.coordinates[0][1],lng:route.coordinates[0][0]}:undefined,
       distanceM:route.distanceM,gainM:route.elevationAvailable!==false?route.gainM:null,
       duplicateName:routeTitleFrequency.get(title)>1,loop:route.loop===true},
     image: image?.url || null,
     jsonLd: {
       '@context': 'https://schema.org',
       '@graph': [
-        { '@type': 'CreativeWork', name: title, description, url: `${SITE}/route/${route.slug}/`, isAccessibleForFree: true, ...(image ? { image: image.url } : {}), ...(route.licence ? { license: 'https://opendatacommons.org/licenses/odbl/' } : {}) },
+        { '@type': 'CreativeWork', name: title, description, url: `${SITE}/route/${route.slug}/`, isAccessibleForFree: true, ...(image ? { image: image.url } : {}), ...(sourceLicense(route.licence) ? {license:sourceLicense(route.licence)} : {}) },
         breadcrumbLd([[title, null]]),
       ],
     },
@@ -1351,7 +1359,8 @@ for (const place of alpinePlaces) {
   const canonicalPath=atlasCanonicalPath(place);
   const isHut=place.kind==='rifugio'||place.kind==='bivacco';
   const territory=isHut ? resolveRefugeTerritory(place,alpinePlaces) : [];
-  const nearbyEntities=isHut ? relatedAtlasPlaces(place,alpinePlaces,8,5) : [];
+  const nearbyEntities=relatedAtlasPlaces(place,alpinePlaces,8,5);
+  const nearbyVillage=nearbyEntities.find(x=>x.place.kind==='borgo'&&x.distanceKm<=5&&x.place.name!==place.name);
   const aliases=isHut ? hutAliases(place) : [];
   // Tutti i luoghi mostrati nel catalogo devono avere una pagina reale: niente link rotti.
   // I borghi poveri di metadati sono consultabili ma non indicizzabili finché non vengono arricchiti.
@@ -1416,8 +1425,7 @@ for (const place of alpinePlaces) {
       (isCaiOnly && knownCaiFacts<5 && (!place.description || place.description.length < 100) && !photo),
     title:`${place.name} · ${place.subtype==='rural_type_unverified'?'Malga o casera':place.subtype==='support_point'?'Malga e ristoro':place.kind==='rifugio'?'Rifugio':place.kind==='bivacco'?'Bivacco':'Paese'}, altitudine, sentieri e meteo | Cima Becco`,
     description:(isHut?description:place.description||place.name+' è una località nell’Atlante Cima Becco. Consulta la posizione e le informazioni documentate.').slice(0,285),
-    seo:isHut?{kind:'hut',name:place.name,label:place.subtype==='rural_type_unverified'?'Malga o casera':
-      place.subtype==='support_point'?'Malga e ristoro':place.kind==='rifugio'?'Rifugio':'Bivacco'}:undefined,
+    seo:{kind:isHut?'hut':'settlement',name:place.name,displayName:isHut?aliases.find(a=>!a.historical&&/^(?:rifugio|bivacco)\b/i.test(a.value))?.value:undefined,label:place.subtype==='rural_type_unverified'?'Malga o casera':place.subtype==='support_point'?'Malga e ristoro':place.kind==='rifugio'?'Rifugio':place.kind==='bivacco'?'Bivacco':'Località',territory:place.administrativeHierarchy?.municipalityName||territory.find(t=>t.key==='municipalityNameReported')?.name||place.administrativeHierarchy?.province||place.administrativeHierarchy?.region,elevation:place.elevationM,estimated:place.elevationSource==='dem',beds:refugeBeds,services:refugeServices.filter(s=>s.value===true).map(s=>s.label),relatedCount:related.length,nearbyName:nearbyVillage?.place.name,specificDescription:place.description,point:{lat:place.lat,lng:place.lng}},
     image:photo?.url||null,
     jsonLd:{'@context':'https://schema.org','@graph':[
       {'@type':'WebPage','@id':SITE+canonicalPath+'#webpage',
@@ -1571,6 +1579,14 @@ for (const [kind,segment,label,title,blurb] of [
 }
 
 // Comuni: reuse existing prerender SEO shell and the shared AlpineAtlasMap in SPA.
+const peopleByTown=new Map();
+for(const person of mountaineerRows(people,municipalities)){
+ for(const r of person.relations){
+  const list=peopleByTown.get(r.target.id)||[];
+  list.push({personId:'person:'+person.id,qid:person.id,name:person.name,role:person.roles.join(' · '),relationType:{born_in:'birthplace_of',resided_in:'historical_residence_of',worked_in:'workplace_of'}[r.type],description:person.description,verified:true,quality:'G1'});
+  peopleByTown.set(r.target.id,list);
+ }
+}
 for(const e of municipalities) {
   const p=e.geo?.point;
   if(!p||!Number.isFinite(p.lat)||!Number.isFinite(p.lng))continue;
@@ -1609,14 +1625,14 @@ for(const e of municipalities) {
      historicalPhotos.map(m=>'<figure><img src="'+escape(m.url)+'" alt="'+escape(m.caption||('Fotografia storica di '+e.name))+
        '" loading="lazy"><figcaption>'+escape(m.caption||('Archivio '+e.name))+
        (m.capturedAt?' · '+escape(m.capturedAt):'')+'</figcaption></figure>').join('')+'</section>':'';
-  const people=(e.connectedPeople||[]).filter(p=>p.verified&&p.quality==='G1'&&p.personId&&p.name);
+  const people=[...new Map([...(e.connectedPeople||[]).filter(p=>p.verified&&p.quality==='G1'&&p.personId&&p.name),...(peopleByTown.get(e.id)||[])].map(p=>[p.personId+'|'+p.relationType,p])).values()];
   const peopleHtml=people.length?'<section class="cima-seo-related"><h2>Personaggi nati o legati al territorio</h2>'+
      '<p>Il luogo di nascita, la residenza storica e l’attività documentata sono relazioni diverse; nessuna connessione è ricavata dalla sola provincia.</p>'+
      people.map(person=>'<article>'+
        (person.portrait?.url&&person.portrait.portraitCandidate&&person.portrait.subjectVerified&&person.portrait.reuseAllowed?
          '<img src="'+escape(person.portrait.url)+'" width="140" loading="lazy" alt="'+escape('Immagine di '+person.name)+'">':'')+
        '<strong>'+(person.qid&&publishedMountaineersByQid.get(person.qid)===person.name?
-         '<a href="'+SITE+'/alpinisti/#wikidata-'+person.qid.toLowerCase()+'">'+escape(person.name)+'</a>':escape(person.name))+'</strong> · '+
+         '<a href="'+SITE+personPermalink(person.name,person.qid)+'">'+escape(person.name)+'</a>':escape(person.name))+'</strong> · '+
        escape(person.role||'')+' · '+escape(person.relationType==='birthplace_of'?'Nata/o qui':
        person.relationType==='historical_residence_of'?'Residenza storica':'Luogo di attività')+
        (person.birthDate?' · '+escape(person.birthDate):'')+
@@ -1632,7 +1648,7 @@ for(const e of municipalities) {
     path:'comuni/'+slug+'/',
     title:e.name+' ('+province+') · Storia, foto e luoghi nei dintorni | Cima Becco',
     description:(lead+' '+wikiText).slice(0,275),
-    seo:{kind:'municipality',name:e.name,province},
+    seo:{kind:'municipality',name:e.name,province,region,elevation:e.facts?.quotaCentroM?.value,specificDescription:wikiText,nearbyCount:linked.length,website:e.facts?.sitoUfficiale?.value,mayor:e.facts?.sindacoNome?.value?{name:e.facts.sindacoNome.value,source:e.facts.sindacoNome.sourceUrl,start:e.facts?.mandatoInizio?.value}:undefined,point:p},
     image:photo.url,
     jsonLd:{'@context':'https://schema.org','@graph':[
       {'@type':'WebPage','@id':url+'#webpage',url,name:e.name+' | Cima Becco',
@@ -1911,6 +1927,9 @@ if(existsSync(climbingCuratedPath)){
     throw Error('Climbing G1 permalink build: invalid published catalogue');
   const linkRegistry=buildClimbingPermalinks(climbingRelease.records);
   const dossierById=new Map(climbingRelease.records.map(r=>[r.id,r]));
+  climbingSeoSites=climbingSearchSites(climbingRelease.records,linkRegistry);
+  const childrenBySite=new Map(),gradedBySite=new Map(),lengthBySite=new Map();
+  for(const child of linkRegistry.rows){if(child.kind==='site')continue;const list=childrenBySite.get(child.siteId)||[];list.push(child);childrenBySite.set(child.siteId,list);const rec=dossierById.get(child.id);if(child.kind==='route'&&rec.gradeReported)gradedBySite.set(child.siteId,(gradedBySite.get(child.siteId)||0)+1);if(child.kind==='route'&&Number.isFinite(rec.lengthReportedM))lengthBySite.set(child.siteId,(lengthBySite.get(child.siteId)||0)+1);}
   const routeDescendantCounts=new Map(),sectorDescendantCounts=new Map();
   for(const record of climbingRelease.records){
     if(record.kind!=='route'&&record.kind!=='sector'&&record.kind!=='subsector')continue;
@@ -1930,8 +1949,8 @@ if(existsSync(climbingCuratedPath)){
     description:'Catalogo delle falesie di arrampicata censite e delle singole vie con grado di fonte.',
     noindex:true,
     jsonLd:{'@context':'https://schema.org','@type':'CollectionPage',
-      name:'Falesie di Cima Becco',url:SITE+'/falesie/'},
-    body:'<h1>Falesie e vie di arrampicata</h1><p class="cima-seo-lead">Esplora falesie, settori, vie e schede tecniche del catalogo verificato.</p>',
+      name:'Falesie di Cima Becco',url:SITE+'/falesie/',mainEntity:{'@type':'ItemList',numberOfItems:linkRegistry.rows.filter(r=>r.kind==='site').length,itemListElement:linkRegistry.rows.filter(r=>r.kind==='site').map((r,i)=>({'@type':'ListItem',position:i+1,name:r.name,url:SITE+r.path}))}},
+    body:'<h1>Falesie e vie di arrampicata</h1><p class="cima-seo-lead">Esplora falesie, settori, vie e schede tecniche del catalogo verificato.</p><ul class="list">'+linkRegistry.rows.filter(r=>r.kind==='site').map(r=>'<li><a href="'+SITE+r.path+'">'+escape(r.name)+'</a></li>').join('')+'</ul>',
   });
   for(const entry of linkRegistry.rows){
     const record=dossierById.get(entry.id);
@@ -1960,13 +1979,21 @@ if(existsSync(climbingCuratedPath)){
       title:record.name+' · '+lead+' | Cima Becco',
       description:summary,
       seo:{kind:'climbing',name:record.name,recordKind:record.kind,site:site?.name,
-        parent:parentRecord&&parentRecord.kind!=='site'?parentRecord.name:undefined},
+        parent:parentRecord&&parentRecord.kind!=='site'?parentRecord.name:undefined,parentPath:parent?.path,
+        point:record.kind==='site'&&record.point?{lat:record.point.lat,lng:record.point.lon}:undefined,
+        routeCount:routeDescendantCounts.get(record.id)||0,sectorCount:sectorDescendantCounts.get(record.id)||0,
+        gradedCount:gradedBySite.get(record.id)||0,lengthCount:lengthBySite.get(record.id)||0,
+        grade:record.gradeReported,gradeSystem:record.gradeSystemReported,length:record.lengthReportedM,
+        bolts:record.boltsCountReported,rock:record.rockTypeReported},
       noindex:true,
       jsonLd:{'@context':'https://schema.org','@type':'WebPage',name:record.name,
         url:SITE+entry.path,isAccessibleForFree:true},
       body:'<p><a href="'+SITE+back+'">Torna alla falesia</a></p>'+
         '<h1>'+escape(record.name)+'</h1>'+
         '<p class="cima-seo-lead">'+escape(narrative)+'</p>'+
+        (record.kind==='site'?'<h2>Settori e vie documentate</h2><ul class="list">'+
+          (childrenBySite.get(record.id)||[]).map(child=>{const r=dossierById.get(child.id);return '<li><a href="'+SITE+child.path+'">'+escape(r.name)+'</a>'+
+            (r.gradeReported?' · '+escape(r.gradeReported):'')+(Number.isFinite(r.lengthReportedM)?' · '+escape(String(r.lengthReportedM))+' m':'')+'</li>';}).join('')+'</ul>':'')+
         '<p>La scheda interattiva mostra gradi, settori, dati tecnici documentati e cartografia: non è una relazione di sicurezza.</p>',
     });
   }
@@ -2055,8 +2082,17 @@ console.log('Published legacy mountaineer directory:',mountaineerCount);
 const directoryRows=['itinerari','sci-alpinismo','vie-alpinistiche'].flatMap(kind=>
   readJson(join(DIST,'data','atlas','activity-'+kind+'-v1.json')).rows);
 const searchPolicy=atlasSearchPolicy({gyms:gymsForCredits,cai:caiOrganizations,
-  summits:c2cSummits,c2cRoutes,directoryRows,mountaineers:mountaineerCount});
+  summits:c2cSummits,c2cRoutes,directoryRows,mountaineers:mountaineerCount,climbingSites:climbingSeoSites,people:readJson(join(DIST,'data','atlas','activity-alpinisti-v1.json')).rows});
 const sitemapReport=buildAtlasSitemaps({dist:DIST,site:SITE,candidates:pages,territorialEntries,searchPolicy});
+// The same finalized indexable inventory defines geographic context. Store a
+// transient build artifact (not another public data graph); the existing
+// relation publisher merges these pairs into its 32-shard read model.
+const publicSitemapShards=[...readFileSync(join(DIST,'sitemap-index.xml'),'utf8').matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);
+const indexedPaths=new Set(publicSitemapShards.flatMap(u=>[...readFileSync(join(DIST,new URL(u).pathname.split('/').at(-1)),'utf8').matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>'/'+new URL(m[1]).pathname.slice(new URL(SITE+'/').pathname.length))));
+const geoContext=geographicContext(geographicFacts.values(),indexedPaths);
+mkdirSync(join(ROOT,'build'),{recursive:true});
+writeFileSync(join(ROOT,'build','seo-geographic-context-v1.json'),JSON.stringify(geoContext));
+console.log('SEO geographic context:',geoContext.pairs.length,'reciprocal pairs of indexed public dossiers');
 if(editorialCatalogEnabled){
   // Read-only inventory of actual generated public dossiers, not a second dataset.
   // Includes noindex dossiers, but not navigation pages, aliases or raw unrendered records.

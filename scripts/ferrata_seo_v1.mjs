@@ -95,6 +95,7 @@ export function renderFerrataSeo({release,page,escape,crumbs,breadcrumbLd,site})
       path:'ferrate/'+e.slug+'/',
       title:e.name+' · Grado, accesso e rientro | Cima Becco',
       description:safeStr(e.shortSummary).slice(0,230),
+      seo:{kind:'ferrata',name:e.name,grade:grade(e),distance:numeric(e,'distanceKm')*1000,gain:numeric(e,'gainM'),point:{lat:e.geo.point.lat,lng:e.geo.point.lng},pointRole:'riferimento del giro completo, non attacco della ferrata'},
       noindex:false,
       jsonLd:{'@context':'https://schema.org','@graph':[
         {'@type':'WebPage',name:e.name,url,description:e.shortSummary,inLanguage:'it',

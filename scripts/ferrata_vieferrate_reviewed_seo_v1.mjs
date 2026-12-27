@@ -47,6 +47,7 @@ export function renderReviewedVieFerrateSeo({release,knownSlugs,page,escape,crum
       path:'ferrate/'+x.slug+'/',
       title:x.name+' · '+(x.kind==='equipped_trail'?'Sentiero attrezzato':'Via ferrata')+' | Cima Becco',
       description:x.editorial.summary.slice(0,230),
+      seo:{kind:'ferrata',name:x.name,grade:x.facts.originalGrade,pointRole:role,point:{lat:geo.lat,lng:geo.lng}},
       noindex:false,
       jsonLd:{'@context':'https://schema.org','@graph':[
         {'@type':'WebPage',name:x.name,url,inLanguage:'it',

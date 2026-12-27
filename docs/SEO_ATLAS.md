@@ -35,3 +35,11 @@ Il report Coverage consegnato dall'owner riporta 8.701 pagine indicizzate l'8 di
 - Il catalogo HTML già esistente non viene rigenerato in un layout nuovo: il passaggio SEO conserva il corpo HTML e i permalink. Le pagine paginabili della rete mantengono le loro liste, restando noindex. Il report espone `searchPolicy.previousTotal/promoted/demoted/reasons` e la copertura finale; nessun lastmod sintetico.
 - Rollback: revert della modifica ai generatori, nessuna migrazione o cancellazione.
 - Verificare su Pages: sitemap index, shard tematici, canonical, assenza di noindex nelle pagine ammesse, noindex nelle pagine rete, URL e GPX invariati. In Search Console utilizzare sitemap-index.xml e confrontare per categoria indicizzate/viste e impression nel tempo; la richiesta di indicizzazione non è garanzia di ranking.
+
+## SEO semantico, geografia e persone — 27/12/2026
+
+Il layer `seo_semantics.mjs` riusa il generatore dei metadati e i campi canonici. Titoli e snippet devono descrivere fatti specifici già mostrati nel dossier; il grafo JSON-LD lega WebPage, entità primaria, breadcrumb, persone, luoghi e organizzazioni con ID locali stabili. Non si aggiungono recensioni, servizi, orari, relazioni amministrative, gradi, accessi o licenze non documentati. Le licenze traccia sono attribuite per fonte effettiva. Un sindaco è una carica documentata dal DAIT dentro il Comune, non un profilo turistico separato.
+
+Le falesie nominate con punto di fonte e almeno una via con grado documentato possono entrare nella sitemap; settore e singole vie restano source-only noindex. L'indice e le schede falesia contengono i link alle entità reali già pubbliche. Le biografie di alpinisti già licenziate e con identità/relazioni documentate hanno permalink individuale con suffisso QID stabile; gli URL hash storici continuano a funzionare. I profili senza biografia sostanziale restano noindex. Nessun gate di pubblicazione dei dati è modificato.
+
+La prossimità tra coordinate di luogo e partenza della traccia è una distanza in linea d'aria, non un accesso né appartenenza. I collegamenti calcolati fra dossier indicizzabili sono reciproci, limitati e distinti da quelli documentati dalla fonte: vengono integrati nel read-model e nel modulo AtlasRelated già esistenti, senza mutazioni del DB o nuovi layout.
