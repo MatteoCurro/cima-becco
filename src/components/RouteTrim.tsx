@@ -112,10 +112,10 @@ export function RouteTrim({ points, trim, onChange }: RouteTrimProps) {
   return (
     <div className="route-trim">
       <div className="route-trim-head">
-        <strong>Trim the ends</strong>
+        <strong>Taglia la traccia</strong>
         {trim && (
           <button type="button" className="linkish" onClick={() => onChange(null)}>
-            Reset
+            Ripristina
           </button>
         )}
       </div>
@@ -138,7 +138,7 @@ export function RouteTrim({ points, trim, onChange }: RouteTrimProps) {
             style={{ left: `${startPos * 100}%` }}
             role="slider"
             tabIndex={0}
-            aria-label="Trim the start"
+            aria-label="Taglia la partenza"
             aria-valuemin={0}
             aria-valuemax={Math.round(distances[endIndex])}
             aria-valuenow={Math.round(distances[startIndex])}
@@ -151,7 +151,7 @@ export function RouteTrim({ points, trim, onChange }: RouteTrimProps) {
             style={{ left: `${endPos * 100}%` }}
             role="slider"
             tabIndex={0}
-            aria-label="Trim the end"
+            aria-label="Taglia l’arrivo"
             aria-valuemin={Math.round(distances[startIndex])}
             aria-valuemax={Math.round(total)}
             aria-valuenow={Math.round(distances[endIndex])}
@@ -166,8 +166,8 @@ export function RouteTrim({ points, trim, onChange }: RouteTrimProps) {
       </div>
       <p className="route-trim-summary">
         {trim
-          ? `Keeping ${units.distance(distances[endIndex] - distances[startIndex])} — ${units.distance(distances[startIndex])} off the start, ${units.distance(total - distances[endIndex])} off the end.`
-          : 'Drag the handles to cut the start or end — the grey part on the map and profile is dropped.'}
+          ? `Tratto mantenuto: ${units.distance(distances[endIndex] - distances[startIndex])}. Rimossi ${units.distance(distances[startIndex])} dalla partenza e ${units.distance(total - distances[endIndex])} dall’arrivo.`
+          : 'Sposta i cursori per tagliare partenza o arrivo. La parte grigia sarà esclusa.'}
       </p>
     </div>
   );

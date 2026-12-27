@@ -69,7 +69,7 @@ export function ElevationProfile({
     };
   }, [points]);
 
-  if (!geometry) return <p className="muted small">Not enough points to draw a profile.</p>;
+  if (!geometry) return <p className="muted small">Punti insufficienti per disegnare il profilo.</p>;
 
   const { line, area, minEle, maxEle, total, distances, coords, W, H } = geometry;
   const activeIndex = hoverIndex == null ? null : Math.max(0, Math.min(points.length - 1, hoverIndex));
@@ -107,7 +107,7 @@ export function ElevationProfile({
           preserveAspectRatio="none"
           style={{ height, width: '100%', display: 'block' }}
           role="img"
-          aria-label={`Elevation profile, ${units.height(minEle)} to ${units.height(maxEle)}`}
+          aria-label={`Profilo altimetrico, da ${units.height(minEle)} a ${units.height(maxEle)}`}
         >
           <defs>
             <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">

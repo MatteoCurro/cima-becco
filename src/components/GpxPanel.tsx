@@ -167,7 +167,7 @@ export function GpxPanel({
   };
 
   return (
-    <section className="gpx-panel" aria-label={`Imported route: ${loaded.name}`}>
+    <section className="gpx-panel" aria-label={`Traccia importata: ${loaded.name}`}>
       <header className="gpx-panel-head">
         <div className="route-panel-title">
           <h2>{published?.name ?? (name.trim() || loaded.name)}</h2>
@@ -180,7 +180,7 @@ export function GpxPanel({
           <button type="button" className="gpx-icon-btn" onClick={() => downloadRoute(published ?? route)} aria-label="Download GPX" data-tip="Download GPX">
             <DownloadIcon size={15} />
           </button>
-          <button type="button" className="gpx-close" onClick={onClose} aria-label="Close GPX panel">
+          <button type="button" className="gpx-close" onClick={onClose} aria-label="Chiudi pannello GPX">
             <CloseIcon size={12} />
           </button>
         </div>
@@ -188,11 +188,11 @@ export function GpxPanel({
 
       <div className="gpx-stats">
         {[
-          ['Distance', units.distance(keptDistanceM)],
-          ['EG', units.height(gainM)],
-          ['EL', units.height(lossM)],
-          ['Highest', units.height(maxM)],
-          ['Lowest', units.height(minM)],
+          ['Distanza', units.distance(keptDistanceM)],
+          ['Dislivello +', loaded.hasElevation ? units.height(gainM) : 'n/d'],
+          ['Dislivello −', loaded.hasElevation ? units.height(lossM) : 'n/d'],
+          ['Quota massima', loaded.hasElevation ? units.height(maxM) : 'n/d'],
+          ['Quota minima', loaded.hasElevation ? units.height(minM) : 'n/d'],
         ].map(([label, value]) => (
           <div className="gpx-stat" key={label}>
             <strong>{value}</strong>
@@ -202,7 +202,7 @@ export function GpxPanel({
       </div>
 
       <div className="gpx-touches">
-        <strong>Passes</strong>
+        <strong>Luoghi vicini</strong>
         {linkedVenues.length > 0 ? (
           linkedVenues.map((venue) => {
             const height = venueHeight(venue);
@@ -221,19 +221,19 @@ export function GpxPanel({
             );
           })
         ) : (
-          <span>No mapped place within 150 m</span>
+          <span>Nessun luogo mappato entro 150 m</span>
         )}
       </div>
 
       <OverlapChips overlaps={overlaps} onShowRoute={onShowRoute} />
 
-      <ElevationProfile
+      {loaded.hasElevation ? <ElevationProfile
         points={loaded.points}
         height={96}
         hoverIndex={hoverIndex}
         onHoverIndex={onHoverIndex}
         keepRange={keepRange}
-      />
+      /> : <p>Quote non disponibili per questa traccia.</p>}
       {!published && <RouteTrim points={loaded.points} trim={trim} onChange={onTrimChange} />}
 
       {user&&<div className="gpx-published"><label><input type="checkbox" checked={diaryVisible} onChange={e=>setDiaryVisible(e.target.checked)}/> Condividi sul profilo pubblico</label><p>Se il profilo è pubblico, chiunque potrà vedere e scaricare il GPX, incluse coordinate, orari e metadati. Deseleziona per conservarlo privato.</p><button type="button" className="ac-btn primary" disabled={busy} onClick={()=>void saveDiary()}>{diaryVisible?'Salva e condividi':'Salva in privato'}</button>{trim&&<p>Il taglio conserva i punti originali e i dati associati al tratto scelto; i waypoint vengono rimossi.</p>}{diaryStatus&&<p role="status">{diaryStatus}</p>}</div>}
