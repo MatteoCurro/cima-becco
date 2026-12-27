@@ -5,6 +5,7 @@ const f = vi.hoisted(() => ({ rpc:vi.fn(), admin:vi.fn(), targets:vi.fn(), user:
 vi.mock('../lib/api', () => ({ SUPABASE_CONFIGURED:true, COMMUNITY_ARCHIVE_ENABLED:false, supabase:{ rpc:f.rpc } }));
 vi.mock('../lib/auth', () => ({ useAuthUser:f.user }));
 vi.mock('../lib/communityAccess', () => ({ COMMUNITY_ACCOUNTS_READY:true }));
+vi.mock('./GenericCommunityPhotoSection',()=>({GenericCommunityPhotoSection:()=>null}));
 vi.mock('./AuthModal', () => ({ AuthModal:()=>null }));
 vi.mock('./AlpineAtlasMap', () => ({ AlpineAtlasMap:()=>null }));
 vi.mock('../lib/editorialCms',async importOriginal=>{

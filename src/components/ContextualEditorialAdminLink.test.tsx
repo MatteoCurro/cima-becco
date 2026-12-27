@@ -9,6 +9,7 @@ const h=vi.hoisted(()=>({
 vi.mock('../lib/auth',()=>({useAuthUser:h.user}));
 vi.mock('../lib/communityAccess',()=>({COMMUNITY_ACCOUNTS_READY:true}));
 vi.mock('../lib/api',()=>({SUPABASE_CONFIGURED:true,COMMUNITY_ARCHIVE_ENABLED:false,supabase:{rpc:h.rpc}}));
+vi.mock('./GenericCommunityPhotoSection',()=>({GenericCommunityPhotoSection:()=>null}));
 vi.mock('./AuthModal',()=>({AuthModal:()=>null}));
 vi.mock('./SiteChrome',async original=>({...await original<typeof import('./SiteChrome')>(),SiteHeader:()=>null,SiteFooter:()=>null}));
 vi.mock('./AlpineAtlasMap',()=>({AlpineAtlasMap:()=>null}));
