@@ -33,7 +33,7 @@ export const PRIMARY_EXPLORE_ITEMS = [
  ...ACTIVITY_DIRECTORIES.filter(c=>c.id==='itinerari').map(c=>({...c,href:activityDirectoryHref(c.path),enabled:true})),
  ...EXPLORE_CATEGORIES.filter(c=>c.id==='ferrate'||c.id==='trekking').map(c=>({...c,href:homeHref(c.hash)})),
  ...ACTIVITY_DIRECTORIES.filter(c=>c.id==='sci-alpinismo'||c.id==='vie-alpinistiche').map(c=>({...c,href:activityDirectoryHref(c.path),enabled:true})),
- ...EXPLORE_CATEGORIES.filter(c=>!['routes','ferrate','trekking'].includes(c.id)).map(c=>({...c,href:homeHref(c.hash)})),
+ ...EXPLORE_CATEGORIES.filter(c=>!['routes','ferrate','trekking'].includes(c.id)).map(c=>({...c,href:c.id==='peaks'?activityDirectoryHref('cime/'):homeHref(c.hash)})),
  {id:'corsi' as const,label:'Corsi',menuLabel:'Corsi',group:'Organizzazioni' as const,href:homeHref('corsi'),enabled:true},
  {id:'news' as const,label:'News',menuLabel:'News',group:'Organizzazioni' as const,href:homeHref('news'),enabled:true},
  ...ACTIVITY_DIRECTORIES.filter(c=>c.id==='alpinisti').map(c=>({...c,href:activityDirectoryHref(c.path),enabled:true})),

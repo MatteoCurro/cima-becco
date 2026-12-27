@@ -76,8 +76,8 @@ function PublicProfilesLanding(){
       summary="Attività, preferiti e contributi in un’unica interfaccia. Il diario rimane privato; il profilo pubblico è una scelta separata."
       actions={<div className="cbv1-profile-landing__actions"><a href="/#account">Apri Il mio Becco</a><a href="/#settings/profile">Gestisci profilo pubblico</a></div>}
       sections={[
-        {id:'profilo-pubblico',eyebrow:'PROFILO PUBBLICO',title:'MOSTRA SOLO QUELLO CHE SCEGLI.',content:<p>Nickname, biografia, contributi approvati e preferiti condivisi. Nessuna attività o traccia privata viene pubblicata automaticamente.</p>},
-        {id:'diario-privato',eyebrow:'DIARIO',title:'IL RESTO RIMANE TUO.',content:<p>Registrazioni, statistiche e GPX personali restano nell’area privata del tuo account.</p>},
+        {id:'profilo-pubblico',eyebrow:'PROFILO PUBBLICO',title:'MOSTRA SOLO QUELLO CHE SCEGLI.',content:<p>Nickname, biografia, contributi e tracce condivise. Le attività che scegli di mantenere private non compaiono nel profilo pubblico.</p>},
+        {id:'diario-privato',eyebrow:'DIARIO',title:'IL RESTO RIMANE TUO.',content:<p>Registrazioni e statistiche restano nella tua area personale. Per ogni GPX puoi scegliere se condividerlo o mantenerlo privato.</p>},
       ]}/>
   </DossierPageShell></div>;
 }

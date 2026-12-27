@@ -97,7 +97,8 @@ export function SiteHeader({ center = <SiteSearch />, sticky = false, floating =
                 <span className="megaHeading">IL FOCUS DEL GIORNO</span>
                 <a href="/" onClick={()=>setExploreOpen(false)}>Scopri la zona di oggi <ExternalLinkIcon size={20}/></a>
                 <a href="/#pianifica" onClick={()=>setExploreOpen(false)}>Pianifica un percorso <ExternalLinkIcon size={20}/></a>
-                <a href="/#account/tracce" onClick={()=>setExploreOpen(false)}>Condividi una traccia <ExternalLinkIcon size={20}/></a>
+                <a href="/#import" onClick={event=>{openImportHere(event);setExploreOpen(false);}}>Carica GPX <ExternalLinkIcon size={20}/></a>
+                <a href="/#account/tracce" onClick={()=>setExploreOpen(false)}>Le mie tracce <ExternalLinkIcon size={20}/></a>
                 {COMMUNITY_ACCOUNTS_READY&&<a href="/#account" onClick={()=>setExploreOpen(false)}>Il mio Becco <ExternalLinkIcon size={20}/></a>}
                 <StatisticsPreferencesButton className="cb-statistics-menu-link" onOpen={() => setExploreOpen(false)} />
               </section>
@@ -119,7 +120,7 @@ export function SiteFooter({ openSourcePill = false, compact = false }: { openSo
       <a href="/itinerari/">Itinerari</a>
       <a href="/#rifugi">Rifugi</a>
       <a href="/falesie/">Falesie</a>
-      <a href="/#profilo">Il mio Becco</a>
+      <a href="/#account">Il mio Becco</a>
     </nav>}
     <div className="site-footer__meta">
       <span>© Cima Becco · Ogni cima, un nuovo percorso.</span>
