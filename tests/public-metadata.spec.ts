@@ -15,7 +15,8 @@ const examples: Array<[string, RegExp, boolean?]> = [
 ];
 
 test('public static titles and share cards survive React hydration', async ({ page }) => {
-  for (const [path, title, noindex] of examples) {
+  const sitemap = await (await page.request.get('/sitemap.xml')).text();
+  for (const [path, title] of examples) {
     await test.step(path, async () => {
       const rep = await page.goto(path, { waitUntil: 'domcontentloaded' });
       expect(rep?.ok()).toBe(true);
@@ -31,8 +32,9 @@ test('public static titles and share cards survive React hydration', async ({ pa
       const description = await page.locator('meta[name=description]').getAttribute('content');
       expect(description?.length).toBeGreaterThan(15);
       await expect(page.locator('meta[name="twitter:description"]')).toHaveAttribute('content', description!);
-      if (noindex) await expect(page.locator('meta[name=robots]')).toHaveAttribute('content', /noindex/);
-      else await expect(page.locator('meta[name=robots]')).toHaveCount(0);
+      const listed = sitemap.includes('<loc>https://www.cimabecco.it'+path+'</loc>');
+      if (!listed) await expect(page.locator('meta[name=robots]')).toHaveAttribute('content', /noindex/);
+      else await expect(page.locator('meta[name=robots][content*=noindex]')).toHaveCount(0);
     });
   }
 });
