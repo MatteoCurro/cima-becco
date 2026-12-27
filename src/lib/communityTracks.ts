@@ -1,6 +1,7 @@
 import {supabase} from './api';
 import {parseGpx} from './gpx';
 import type {Route,RoutePoint} from '../types';
+import {cumulativeDistances} from './elevation';
 export type CommunityTrack={id:string;owner_id:string;title:string;description:string;activity:string;storage_path:string;atlas_slug:string|null;visible:boolean;created_at:string};
 export const TRACK_ACTIVITIES=[['hike','Escursionismo'],['trail','Trail running'],['ferrata','Ferrata'],['climbing','Arrampicata'],['ski_touring','Scialpinismo'],['mountaineering','Alpinismo']] as const;
 export const activityName=(id:string)=>TRACK_ACTIVITIES.find(a=>a[0]===id)?.[1]??'Attività';
@@ -29,12 +30,35 @@ export function communityTrackSegments(xml:string,name:string):Route[]{
   return {slug:'community-part-'+index,name,venueSlugs:[],distanceM:0,gainM:0,lossM:0,elevationAvailable:hasElevation,loop:false,coordinates,source:'community'};
  });
 }
+/** Trim the original XML, keeping the original points, timestamps and extensions. */
+export function trimCommunityGpx(xml:string,range:[number,number]):string{
+ const doc=new DOMParser().parseFromString(xml,'application/xml');
+ if(doc.querySelector('parsererror'))throw Error('GPX non valido.');
+ const groups=Array.from(doc.getElementsByTagNameNS('*','trkseg'));
+ const segments=groups.length?groups:Array.from(doc.getElementsByTagNameNS('*','rte'));
+ const pointName=groups.length?'trkpt':'rtept';
+ const nodes=segments.flatMap(segment=>Array.from(segment.getElementsByTagNameNS('*',pointName)));
+ const parsed=parseGpx(xml);if(nodes.length!==parsed.points.length||nodes.length<2)throw Error('Impossibile tagliare questo GPX.');
+ const distances=cumulativeDistances(parsed.points),total=distances[distances.length-1]||1;
+ const nearest=(n:number)=>{let best=0;for(let i=1;i<distances.length;i++)if(Math.abs(distances[i]-n)<Math.abs(distances[best]-n))best=i;return best;};
+ const start=nearest(Math.max(0,range[0])*total),end=nearest(Math.min(1,range[1])*total);
+ if(end<=start)throw Error('Seleziona un tratto più lungo.');
+ nodes.forEach((node,index)=>{if(index<start||index>end)node.remove();});
+ for(const segment of segments)if(segment.getElementsByTagNameNS('*',pointName).length<2)segment.remove();
+ // Waypoints and declared bounds may disclose positions beyond the cut.
+ for(const node of Array.from(doc.getElementsByTagNameNS('*','wpt')))node.remove();
+ for(const node of Array.from(doc.getElementsByTagNameNS('*','bounds')))node.remove();
+ const result=new XMLSerializer().serializeToString(doc);communityTrackSegments(result,'Traccia');return result;
+}
 export async function uploadCommunityTrack(userId:string,file:File,title:string,description:string,activity:string,atlasSlug:string|null){
  if(file.size<1||file.size>20_000_000)throw Error('Il GPX deve essere inferiore a 20 MB.');
  const xml=await file.text();const parsed=parseGpx(xml);
  if(parsed.points.length<2||!communityTrackSegments(xml,title).length)throw Error('La traccia non contiene coordinate valide.');
  if(typeof CompressionStream==='undefined')throw Error('Compressione GPX non supportata da questo browser.');
- const compressed=await new Response(new Blob([xml],{type:'application/gpx+xml'}).stream().pipeThrough(new CompressionStream('gzip'))).blob();
+ const encoded=await new Response(new Blob([xml],{type:'application/gpx+xml'}).stream().pipeThrough(new CompressionStream('gzip'))).blob();
+ // Response.blob() has an empty MIME type; Safari sends it as octet-stream
+ // inside multipart even when upload() is given a contentType option.
+ const compressed=encoded.slice(0,encoded.size,'application/gzip');
  const id=crypto.randomUUID(),path=userId+'/'+id+'.gpx.gz';
  const uploaded=await supabase.storage.from('community-tracks').upload(path,compressed,{contentType:'application/gzip',cacheControl:'0',upsert:false});
  if(uploaded.error)throw Error('Caricamento del GPX non riuscito.');

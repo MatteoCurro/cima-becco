@@ -18,6 +18,9 @@ const handler=withSupabase({auth:'user'},async(req,ctx)=>{
  if(reserved.error||reserved.data!==true)return answer(req,{error:'Not available or quota reached'},429);
  const path=owner+'/'+id+'.jpg';const upload=await admin.storage.from('community-track-photos').upload(path,bytes,{contentType:'image/jpeg',cacheControl:'0',upsert:false});
  if(upload.error){await admin.from('cima_community_track_photos').delete().eq('id',id);return answer(req,{error:'Upload unavailable'},503);}
- return answer(req,{id,status:'pending'},200);
+ // Publish only after the verified owner's normalized file is safely stored.
+ // If the update fails, the existing moderation queue remains the fallback.
+ const publish=await admin.from('cima_community_track_photos').update({status:'approved'}).eq('id',id).eq('owner_id',owner).select('id').maybeSingle();
+ return answer(req,{id,status:publish.error||!publish.data?'pending':'approved'},200);
 });
 Deno.serve(req=>req.method==='OPTIONS'?new Response(null,{status:204,headers:headers(req)}):handler(req));

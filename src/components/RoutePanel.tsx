@@ -30,7 +30,7 @@ import { RouteTrim } from './RouteTrim';
 import { ElevationProfile } from './ElevationProfile';
 import { TypeGlyph } from './TypeGlyph';
 import { useUnits } from './UnitsContext';
-import { downloadRoute } from './VenueCard';
+import { downloadRoute,shareRouteWithGarmin } from './VenueCard';
 import { estimateTrackDuration, formatEstimate } from '../lib/routeTime';
 import { ArrowLeftIcon, ChevronRightIcon, CloseIcon, DownloadIcon, MapIcon, PencilIcon, ShareIcon } from './icons';
 import { ShareRouteDialog } from './ShareRouteDialog';
@@ -541,6 +541,7 @@ export function RoutePanel({ placement = 'map', onToggleDock, fullDetail = false
           <button type="button" className={fullDetail?"cbv1-action-primary":"gpx-icon-btn"} onClick={() => downloadRoute(route)} aria-label="Download GPX" data-tip="Download GPX">
             {fullDetail?"Scarica GPX":<DownloadIcon size={15} />}
           </button>
+          {fullDetail&&<button type="button" className="ac-btn soft" onClick={()=>void shareRouteWithGarmin(route)}>Condividi con Garmin Connect</button>}
           {!sidebar && (
             <button type="button" className="gpx-close" onClick={onClose} aria-label="Close route">
               <CloseIcon size={12} />

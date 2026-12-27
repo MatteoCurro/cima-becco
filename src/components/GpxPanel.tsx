@@ -16,6 +16,7 @@ import { ElevationProfile } from './ElevationProfile';
 import { RouteTrim } from './RouteTrim';
 import { TypeGlyph } from './TypeGlyph';
 import { useUnits } from './UnitsContext';
+import {trimCommunityGpx,uploadCommunityTrack} from '../lib/communityTracks';
 import { downloadRoute } from './VenueCard';
 import { CheckIcon, CloseIcon, DownloadIcon } from './icons';
 import { InfoTip, RecordedLine, ElevationSourceLine, OverlapChips } from './RoutePanel';
@@ -64,6 +65,7 @@ export function GpxPanel({
   const [anonymous, setAnonymous] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [diaryStatus,setDiaryStatus]=useState('');
   // Everything the panel reports and publishes comes from the kept slice; the
   // map still shows the whole track so the cut is visible.
   const keptPoints = useMemo(
@@ -92,6 +94,17 @@ export function GpxPanel({
   const linkedVenues = venueSlugs
     .map((slug) => venuesBySlug.get(slug))
     .filter((venue): venue is Venue => Boolean(venue));
+
+  const saveDiary=async()=>{
+    if(!user||busy)return;
+    setBusy(true);setDiaryStatus('');
+    try{
+      const source=trim&&keepRange?trimCommunityGpx(loaded.originalGpx,keepRange):loaded.originalGpx;
+      await uploadCommunityTrack(user.id,new File([source],'traccia.gpx',{type:'application/gpx+xml'}),name.trim()||loaded.name,'',activity,null);
+      setDiaryStatus('Traccia salvata nel diario privato. Puoi aggiungere foto e condividerla da Il mio Becco.');
+    }catch(caught){setDiaryStatus(caught instanceof Error?caught.message:'Salvataggio non riuscito.');}
+    finally{setBusy(false);}
+  };
 
   const publish = async () => {
     if (!COMMUNITY_ARCHIVE_ENABLED || blocked) return;
@@ -218,10 +231,12 @@ export function GpxPanel({
       />
       {!published && <RouteTrim points={loaded.points} trim={trim} onChange={onTrimChange} />}
 
+      {user&&<div className="gpx-published"><button type="button" className="ac-btn primary" disabled={busy} onClick={()=>void saveDiary()}>Salva la traccia nel mio diario</button><p>Salva la parte selezionata: resta privata finché non scegli di condividerla.</p>{trim&&<p>Il taglio conserva i punti originali e i dati associati al tratto scelto; i waypoint vengono rimossi.</p>}{diaryStatus&&<p role="status">{diaryStatus}</p>}</div>}
+
       {!COMMUNITY_ARCHIVE_ENABLED ? (
         <div className="gpx-published" role="note">
           <strong>Analisi GPX locale</strong>
-          <p>La traccia è visualizzata e analizzata nel browser. Non viene inviata a Cima Becco né pubblicata: puoi modificarla o scaricarla con il pulsante in alto. Il diario privato sarà disponibile in seguito.</p>
+          <p>La traccia è analizzata nel browser. Puoi modificarla, scaricarla o, se hai effettuato l’accesso, salvarla nel diario privato.</p>
         </div>
       ) : published ? (
         published.held ? (

@@ -33,6 +33,8 @@ export function ProfileTemplate({
 }){
   const spotlight=useActivitySpotlight(activities,item=>item.id);
   const selected=spotlight.activeItem;
+  const progress=feed.length+tracks.length;
+  const rank=progress>=20?'Stambecco navigato':progress>=10?'Gambe di sentiero':progress>=3?'Scarponi rodati':'Esploratore in partenza';
   const preview=selected?renderPreview?.(selected):null;
   const stage=selected&&preview?<div className="cbv1-profile__map-preview">
     {preview}
@@ -47,6 +49,7 @@ export function ProfileTemplate({
     <span className="cbv1-profile__stage-kicker">
       {selected?'PREFERITO CONDIVISO':'PROFILO PUBBLICO / CIMA BECCO'}
     </span>
+    {!selected&&<span className="cb-profile-stage-avatar" aria-hidden="true">{title.slice(0,1).toUpperCase()}</span>}
     <strong>{selected?selected.name:title}</strong>
     <p>{selected
       ?selected.detail||'Percorso salvato volontariamente; non è un’uscita registrata.'
@@ -79,9 +82,10 @@ export function ProfileTemplate({
     <DossierTemplate eyebrow="COMMUNITY / PROFILO PUBBLICO"
       title={title} summary={summary}
       identityMedia={<span className="profile-avatar placeholder" aria-hidden="true" style={{width:64,height:64}}>{title.slice(0,1).toUpperCase()}</span>}
-      metrics={<div className="cb-profile-public-metrics"><span><strong>{feed.length}</strong><small>attività mostrate</small></span><span><strong>{activities.length}</strong><small>preferiti mostrati</small></span></div>}
+      metrics={<div className="cb-profile-public-metrics"><span><strong>{feed.length}</strong><small>attività condivise</small></span><span><strong>{tracks.length}</strong><small>tracce pubbliche</small></span><span><strong>{activities.length}</strong><small>preferiti</small></span></div>}
       actions={actions}
       sections={[
+        {id:'cbv1-profile-progress',eyebrow:'IL TUO PASSAPORTO DI MONTAGNA',title:'OGNI USCITA CONTA.',content:<div className="cb-profile-rank"><span>✦ LIVELLO COMMUNITY</span><strong>{rank}</strong><p>{progress} tra attività e tracce visibili sul profilo. Il livello racconta i contenuti condivisi, non la capacità tecnica.</p><div className="cb-profile-rank__badges"><span>{tracks.length?'✓':'○'} Prima traccia</span><span>{feed.length?'✓':'○'} Prima attività</span><span>{progress>=10?'✓':'○'} Dieci storie</span></div></div>},
         ...(tracks.length?[{id:'cbv1-profile-tracks',title:'LE TRACCE CONDIVISE.',content:<div className="cb-profile-tracks">{tracks.map(track=><a className="cb-profile-track" href={'/#attivita/'+track.id} key={track.id}>{track.photo_path&&<ProfileTrackPhoto path={track.photo_path}/>}<span><strong>{track.title}</strong><small>{activityName(track.activity)} · GPX della community</small></span></a>)}</div>}]:[]),
         {id:'cbv1-profile-feed',eyebrow:'DIARIO PUBBLICO',title:'LE ATTIVITÀ CONDIVISE.',content:feed.length?<ol className="cbv1-profile__activities">{feed.map(item=><li className="cbv1-profile__activity cbv1-profile__activity--feed" key={item.id}>
           {item.href?<a href={item.href}><strong>{item.name}</strong><small>{item.detail}{item.date?' · '+new Date(item.date).toLocaleDateString('it-IT'):''}</small></a>:<span className="cbv1-profile__activity-info"><strong>{item.name}</strong><small>{item.detail}{item.date?' · '+new Date(item.date).toLocaleDateString('it-IT'):''}</small></span>}

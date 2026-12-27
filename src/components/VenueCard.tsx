@@ -19,6 +19,16 @@ export function downloadRoute(route: Route) {
   saveFile(new Blob([gpx], { type: 'application/gpx+xml' }), `${route.name.replace(/[^a-z0-9]+/gi, '-').toLowerCase()}.gpx`);
 }
 
+/** Use the operating system's file sheet; Garmin Connect remains the importer. */
+export async function shareRouteWithGarmin(route:Route){
+ const name=route.name.replace(/[^a-z0-9]+/gi,'-').toLowerCase()+'.gpx';
+ const file=new File([toGpx(route.name,route.coordinates,[],route.elevationAvailable!==false)],name,{type:'application/gpx+xml'});
+ try{if(navigator.share&&navigator.canShare?.({files:[file]})){await navigator.share({files:[file],title:route.name});return;}}
+ catch(error){if(error instanceof Error&&error.name==='AbortError')return;}
+ downloadRoute(route);
+ window.alert('GPX scaricato. Aprilo in Garmin Connect o usa Importa, poi scegli «Invia al dispositivo».');
+}
+
 interface VenueCardProps {
   venue: Venue;
   routes: Route[];
