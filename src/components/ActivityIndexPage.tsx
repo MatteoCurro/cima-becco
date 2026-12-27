@@ -103,6 +103,7 @@ export function ActivityIndexPage({kind}:{kind:ActivityDirectoryKind}){
    </aside>}
   </div>}>
   <IndexTemplate title={title} description={descriptions[kind]} filters={filters}
+   afterFilters={!people&&<CommunityTracksList activities={kind==='itinerari'?['hike','trail']:kind==='sci-alpinismo'?['ski_touring']:['mountaineering']} query={query}/>}
    items={filtered.slice(0,limit)} getKey={row=>row.id}
    emptyMessage={status==='loading'?'Caricamento delle schede…':status==='error'?'Indice non disponibile. Ricarica la pagina.':'Nessuna scheda corrisponde alla ricerca.'}
    resultLabel={count=>status==='ready'?count.toLocaleString('it-IT')+' di '+filtered.length.toLocaleString('it-IT')+' risultati':status==='loading'?'Caricamento…':''}
@@ -125,6 +126,5 @@ export function ActivityIndexPage({kind}:{kind:ActivityDirectoryKind}){
     </div>;
    }}/>
   {filtered.length>limit&&<button className="cbv1-index__more" type="button" onClick={()=>setLimit(n=>n+24)}>Mostra altri risultati ({filtered.length-limit} rimanenti)</button>}
-  {!people&&<CommunityTracksList activities={kind==='itinerari'?['hike','trail']:kind==='sci-alpinismo'?['ski_touring']:['mountaineering']} query={query}/>}
  </AtlasShell>;
 }

@@ -193,3 +193,6 @@ html.cb-cimabecco-v1 .cbv1-header--compact {
   .site-header-right .account{flex:none}
   .site-header-right .account-btn{width:44px;min-width:44px;min-height:44px;padding:0;display:grid;place-items:center}
 }}
+
+.cbv1-home .cb-home-plan{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:18px 0 24px;padding:18px 20px;background:var(--cbv1-pink);color:#fff;text-decoration:none}
+.cbv1-home .cb-home-plan span{display:grid;gap:5px}.cbv1-home .cb-home-plan small{font-size:10px;font-weight:800;letter-spacing:.08em}.cbv1-home .cb-home-plan strong{font:800 clamp(18px,2vw,24px)/1.1 var(--cbv1-font-display)}.cbv1-home .cb-home-plan:focus-visible{outline:3px solid var(--cbv1-green);outline-offset:3px}

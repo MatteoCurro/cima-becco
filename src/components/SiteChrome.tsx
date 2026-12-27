@@ -60,7 +60,7 @@ export function SiteHeader({ center = <SiteSearch />, sticky = false, floating =
       <div className="site-header-row">
         <div className={`site-header-left${floating ? ' cbv1-mobile-brand' : ''}`}><Wordmark /></div>
         <div className="site-header-center">{floating?<nav className="cbv1-header-links" aria-label="Navigazione principale">
-          <a href="/#map">Mappa</a><a href="/itinerari/">Itinerari</a><a href="/#rifugi">Rifugi</a>
+          <a href="/#map">Mappa</a><a href="/itinerari/">Itinerari</a><a href="/#rifugi">Rifugi</a><a href="/#pianifica">Pianifica</a>
         </nav>:center}</div>
         <div className="site-header-right">
           {minimal&&COMMUNITY_ACCOUNTS_READY&&<AccountMenu labelled={!compact}/>}

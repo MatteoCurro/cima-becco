@@ -71,6 +71,7 @@ export function FerrataIndexV1({
     {status}
     <IndexTemplate
       filters={filters}
+      afterFilters={<CommunityTracksList activities={['ferrata']} query={communityQuery}/>}
       title="Ferrate"
       description="Vie ferrate documentate e tracciati cartografici, con dati e difficoltà quando disponibili."
 
@@ -91,7 +92,6 @@ export function FerrataIndexV1({
     {onLoadMore && remaining > 0 && <button className="cbv1-index__more" type="button" onClick={onLoadMore}>
       Mostra altri risultati ({remaining.toLocaleString('it-IT')} rimanenti)
     </button>}
-    <CommunityTracksList activities={['ferrata']} query={communityQuery}/>
   </AtlasShell>;
 }
 

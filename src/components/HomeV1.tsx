@@ -160,6 +160,7 @@ export function HomeV1({routes}:{routes:Route[]}){
          <p className="lead">{territory
            ?'Una traccia, un paese e i luoghi documentati del territorio di '+territory.location+'.'
            :'Un territorio alla volta. Un percorso, un rifugio, una cima e i loro legami verificati.'}</p>
+         <a className="cb-home-plan" href="/#pianifica"><span><small>LA TUA PROSSIMA AVVENTURA</small><strong>Pianifica un percorso</strong></span><FaIcon name="arrow-right" size={19}/></a>
          <div className="sectionHead cb-row cb-align-center cb-justify-between cb-gap-2"><span className="eyebrow">
            IN QUESTO TERRITORIO / {focusItems.length||'—'}</span>
            </div>

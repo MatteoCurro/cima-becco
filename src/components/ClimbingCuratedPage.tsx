@@ -323,7 +323,7 @@ export function ClimbingCuratedPage(){
     <>
     <ClimbingIndexV1
       items={v1Items} totalFiltered={filteredSites.length + communityVisible.length}
-      filters={filterToolbar}
+      filters={filterToolbar} communityQuery={search}
       selectedId={hoveredSiteId} onHighlight={setHoveredSiteId}
       onLoadMore={siteLimit < filteredSites.length ? () => setSiteLimit(n => n + 16) : undefined}
       remainingCount={Math.max(0, filteredSites.length - siteLimit)}

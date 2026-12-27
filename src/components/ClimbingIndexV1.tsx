@@ -23,6 +23,7 @@ export type ClimbingIndexV1Props = {
   map: ReactNode;
   status?: ReactNode;
   afterList?: ReactNode;
+  communityQuery?: string;
   selectedId: string | null;
   onHighlight: (id: string | null) => void;
   onLoadMore?: () => void;
@@ -30,7 +31,7 @@ export type ClimbingIndexV1Props = {
 };
 
 export function ClimbingIndexV1({
-  items, totalFiltered, filters, map, status, afterList,
+  items, totalFiltered, filters, map, status, afterList, communityQuery,
   selectedId, onHighlight, onLoadMore, remainingCount = 0,
 }: ClimbingIndexV1Props) {
   return (
@@ -46,6 +47,7 @@ export function ClimbingIndexV1({
       {status}
       <IndexTemplate
         filters={filters}
+        afterFilters={<CommunityTracksList activities={['climbing']} query={communityQuery}/>}
         title="Falesie"
         description="Pareti, settori e vie dell'Atlante. Filtra le falesie, osserva i punti sulla mappa e apri il dossier verificato."
 
@@ -68,7 +70,6 @@ export function ClimbingIndexV1({
       {remainingCount > 0 && onLoadMore && <button className="cbv1-index__more"
         type="button" onClick={onLoadMore}>Carica altre falesie ({remainingCount.toLocaleString('it-IT')})</button>}
       {afterList}
-      <CommunityTracksList activities={['climbing']}/>
     </AtlasShell>
   );
 }

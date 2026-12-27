@@ -11,11 +11,12 @@ export type IndexTemplateProps<T> = {
   emptyMessage?: string;
   resultLabel?: (count: number) => string;
   headingSlot?: ReactNode;
+  afterFilters?: ReactNode;
 };
 
 export function IndexTemplate<T>({
   title, description, filters, items, getKey, renderRow,
-  headingSlot, emptyMessage = 'Nessun risultato per questi filtri.',
+  headingSlot, afterFilters, emptyMessage = 'Nessun risultato per questi filtri.',
   resultLabel = (count) => `${count.toLocaleString('it-IT')} risultati`,
 }: IndexTemplateProps<T>) {
   return (
@@ -26,6 +27,7 @@ export function IndexTemplate<T>({
         {description && <div className="cbv1-index__description">{description}</div>}
       </header>
       {filters && <div className="cbv1-rail__filters">{filters}</div>}
+      {afterFilters}
       <p className="cbv1-index__count" aria-live="polite">{resultLabel(items.length)}</p>
       {items.length ? (
         <ol className="cbv1-index__results">

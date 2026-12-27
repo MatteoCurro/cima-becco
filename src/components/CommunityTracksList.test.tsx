@@ -1,0 +1,21 @@
+import {afterEach,expect,it,vi} from 'vitest';
+import {cleanup,fireEvent,render,screen,waitFor} from '@testing-library/react';
+import {CommunityTracksList} from './CommunityTracksList';
+const mock=vi.hoisted(()=>({rpc:vi.fn(),from:vi.fn(),approved:vi.fn()}));
+vi.mock('../lib/api',()=>({supabase:{rpc:mock.rpc,from:mock.from}}));
+vi.mock('../cimabecco-v1',()=>({IndexResultRow:({title,summary,media,href}:{title:string;summary:string;media:React.ReactNode;href:string})=><a href={href}>{title} {summary}{media}</a>}));
+vi.mock('./ProfileTrackPhoto',()=>({ProfileTrackPhoto:({path}:{path:string})=><span data-testid="photo">{path}</span>}));
+vi.mock('../lib/communityTracks',()=>({activityName:()=> 'Escursionismo',displayCommunityTitle:(value:string)=>value}));
+afterEach(()=>{cleanup();vi.clearAllMocks();});
+it('shows public contributions with their author and approved photo, with more on request',async()=>{
+ mock.rpc.mockResolvedValue({data:[1,2,3,4].map(n=>({id:String(n),title:'Traccia '+n,owner_name:'becco'+n,activity:'hike'})),error:null});
+ mock.from.mockReturnValue({select:()=>({in:()=>({eq:(field:string,value:string)=>{mock.approved(field,value);return {order:()=>({limit:async()=>({data:[{id:'foto',track_id:'1',storage_path:'approved.jpg',caption:''}],error:null})})};}})})});
+ render(<CommunityTracksList activities={['hike']}/>);
+ await screen.findByText(/Traccia 1 di becco1/);
+ await waitFor(()=>expect(screen.getByTestId('photo').textContent).toBe('approved.jpg'));
+ expect(mock.approved).toHaveBeenCalledWith('status','approved');
+ expect(screen.queryByText(/Traccia 4 di becco4/)).toBeNull();
+ fireEvent.click(screen.getByRole('button',{name:'Mostra altre tracce community'}));
+ expect(screen.getByText(/Traccia 4 di becco4/)).toBeTruthy();
+ expect(mock.rpc).toHaveBeenCalledWith('cima_community_public_tracks',expect.objectContaining({p_activity:['hike']}));
+});

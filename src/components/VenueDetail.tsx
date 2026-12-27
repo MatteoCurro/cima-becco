@@ -874,6 +874,7 @@ function VenueDetailInner({
               {area ? `${typeLabel} · ${area}` : typeLabel}
             </p>}
             actions={!narrow?<div className="venue-detail-title-actions">
+              <button type="button" onClick={()=>setAddingPhotos(true)} aria-label="Aggiungi una foto">＋ <span className="venue-action-label">Aggiungi foto</span></button>
               <button type="button" onClick={() => void share()} aria-label={copied ? 'Link copiato' : 'Condividi'}>
                 {copied ? <CheckIcon size={16} /> : <LinkIcon />}
                 <span className="venue-action-label">{copied ? 'Link copiato' : 'Condividi'}</span>

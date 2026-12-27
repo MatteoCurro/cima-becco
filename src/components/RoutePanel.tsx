@@ -542,6 +542,7 @@ export function RoutePanel({ placement = 'map', onToggleDock, fullDetail = false
             {fullDetail?"Scarica GPX":<DownloadIcon size={15} />}
           </button>
           {fullDetail&&<button type="button" className="ac-btn soft" onClick={()=>void shareRouteWithGarmin(route)}>Condividi con Garmin Connect</button>}
+          {fullDetail&&COMMUNITY_ARCHIVE_ENABLED&&<button type="button" className="ac-btn soft" onClick={()=>setAdding(true)}>＋ Aggiungi foto</button>}
           {!sidebar && (
             <button type="button" className="gpx-close" onClick={onClose} aria-label="Close route">
               <CloseIcon size={12} />
@@ -596,7 +597,6 @@ export function RoutePanel({ placement = 'map', onToggleDock, fullDetail = false
         <span className="cima-trail-area">{region}{route.loop ? ' · Anello' : ''}</span>
       </div>
       <p className="cima-route-description">{trailDescription(route)}</p>
-      {route.source==='curated'&&<CommunityTracksList atlasSlug={route.slug}/>}
       {route.source==='curated'&&<AtlasCompletionButton kind={
         routeKind.kind==='ferrata'&&routeKind.evidence==='catalogued'?'ferrata':'trail'
       } entityId={route.slug} name={route.name}/>}
@@ -735,6 +735,7 @@ export function RoutePanel({ placement = 'map', onToggleDock, fullDetail = false
           {fullDetail && <AtlasDossierBlocks record={route} placement="media"/>}
           {fullDetail && <AtlasDossierBlocks record={route} placement="credits"/>}
 
+          {route.source==='curated'&&<CommunityTracksList atlasSlug={route.slug}/>}
           <div id={fullDetail?'cb-route-photos':undefined} className={fullDetail?'route-photos cb-detail-group':'route-photos'}>
             <strong>Fotografie lungo il percorso</strong>
             {(route.photos ?? []).map((photo) => (
