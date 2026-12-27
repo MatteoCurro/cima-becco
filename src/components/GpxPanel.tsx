@@ -66,7 +66,7 @@ export function GpxPanel({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [diaryStatus,setDiaryStatus]=useState('');
-  const [diaryVisible,setDiaryVisible]=useState(true);
+  const [publishConsent,setPublishConsent]=useState(false);
   // Everything the panel reports and publishes comes from the kept slice; the
   // map still shows the whole track so the cut is visible.
   const keptPoints = useMemo(
@@ -97,7 +97,7 @@ export function GpxPanel({
     .filter((venue): venue is Venue => Boolean(venue));
 
   const saveDiary=async()=>{
-    if(!user||busy)return;
+    if(!user||busy||!publishConsent)return;
     setBusy(true);setDiaryStatus('');
     try{
       const source=trim&&keepRange?trimCommunityGpx(loaded.originalGpx,keepRange):loaded.originalGpx;
@@ -105,8 +105,8 @@ export function GpxPanel({
       const matches=candidates.length<=200?candidates.filter(o=>isSameRoute(keptPoints,o.route)):[];
       const match=matches.length===1?matches[0].route:null;
       const description='Traccia GPX · '+(keptDistanceM/1000).toLocaleString('it-IT',{maximumFractionDigits:1})+' km.';
-      await uploadCommunityTrack(user.id,new File([source],'traccia.gpx',{type:'application/gpx+xml'}),name.trim()||loaded.name,description,activity,match?.slug??null,diaryVisible);
-      setDiaryStatus((diaryVisible?'Traccia condivisa se il tuo profilo è pubblico.':'Traccia salvata nel diario privato.')+(match?' Possibile collegamento: '+match.name+'.':'')+' Puoi modificare visibilità e dettagli da Il mio Becco.');
+      await uploadCommunityTrack(user.id,new File([source],'traccia.gpx',{type:'application/gpx+xml'}),name.trim()||loaded.name,description,activity,match?.slug??null,true);
+      setDiaryStatus('Traccia condivisa se il tuo profilo è pubblico.'+(match?' Possibile collegamento: '+match.name+'.':'')+' Puoi gestire la traccia da Il mio Becco.');
     }catch(caught){setDiaryStatus(caught instanceof Error?caught.message:'Salvataggio non riuscito.');}
     finally{setBusy(false);}
   };
@@ -236,7 +236,7 @@ export function GpxPanel({
       /> : <p>Quote non disponibili per questa traccia.</p>}
       {!published && <RouteTrim points={loaded.points} trim={trim} onChange={onTrimChange} />}
 
-      {user&&<div className="gpx-published"><label><input type="checkbox" checked={diaryVisible} onChange={e=>setDiaryVisible(e.target.checked)}/> Condividi sul profilo pubblico</label><p>Se il profilo è pubblico, chiunque potrà vedere e scaricare il GPX, incluse coordinate, orari e metadati. Deseleziona per conservarlo privato.</p><button type="button" className="ac-btn primary" disabled={busy} onClick={()=>void saveDiary()}>{diaryVisible?'Salva e condividi':'Salva in privato'}</button>{trim&&<p>Il taglio conserva i punti originali e i dati associati al tratto scelto; i waypoint vengono rimossi.</p>}{diaryStatus&&<p role="status">{diaryStatus}</p>}</div>}
+      {user&&<div className="gpx-published"><label><input type="checkbox" checked={publishConsent} onChange={e=>setPublishConsent(e.target.checked)}/> Ho capito che questa traccia sarà condivisa nella community</label><p>Se il profilo è pubblico, chiunque potrà vedere e scaricare il GPX, incluse coordinate, orari e metadati.</p><button type="button" className="ac-btn primary" disabled={busy||!publishConsent} onClick={()=>void saveDiary()}>Pubblica traccia</button>{trim&&<p>Il taglio conserva i punti originali e i dati associati al tratto scelto; i waypoint vengono rimossi.</p>}{diaryStatus&&<p role="status">{diaryStatus}</p>}</div>}
 
       {!COMMUNITY_ARCHIVE_ENABLED ? (
         <div className="gpx-published" role="note">

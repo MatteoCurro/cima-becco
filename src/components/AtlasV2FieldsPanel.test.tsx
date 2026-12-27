@@ -15,3 +15,15 @@ describe('dynamic CMS fields',()=>{
  expect(html).toContain('Altitudine (m)');expect(html).toContain('step="0.01"');expect(html).toContain('Wi-Fi');expect(html).toContain('Non disponibile');expect(html).toContain('Gruppo futuro');expect(html).toContain('Nuovo metadato importato');expect(html).toContain('sourceIds / osm');expect(html).toContain('disabled=""');
  });
 });
+
+it('distingue servizio disponibile e valore non indicato',async()=>{
+ const {render,screen,fireEvent,cleanup}=await import('@testing-library/react');
+ const {vi}=await import('vitest');
+ const onChange=vi.fn();
+ const spec:AtlasFieldSpec={...base,field_key:'fact:wifi',path:['facts','wifi','value'],label:'Wi-Fi',value_type:'boolean',group:'Servizi e accessibilità'};
+ const view=render(<AtlasV2FieldsPanel specs={[spec]} fields={{}} onChange={onChange} onSave={()=>{}} onDiscard={()=>{}} dirty={false} pending={false} richProblem=""/>);
+ fireEvent.click(screen.getByRole('switch',{name:'Wi-Fi'}));expect(onChange).toHaveBeenCalledWith('fact:wifi',true);
+ view.rerender(<AtlasV2FieldsPanel specs={[spec]} fields={{'fact:wifi':true}} onChange={onChange} onSave={()=>{}} onDiscard={()=>{}} dirty pending={false} richProblem=""/>);
+ fireEvent.click(screen.getByRole('button',{name:'Non indicato'}));expect(onChange).toHaveBeenCalledWith('fact:wifi',undefined);
+ cleanup();
+});

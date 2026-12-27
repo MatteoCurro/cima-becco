@@ -1027,3 +1027,12 @@
   align-items:center;
   gap:.6rem;
 }
+
+.cb-editorial-catalog__form .cb-service-choice {display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.cb-editorial-catalog__form .cb-service-switch {display:inline-flex;align-items:center;gap:10px;cursor:pointer}
+.cb-service-switch input {position:absolute;width:1px;height:1px;opacity:0}
+.cb-service-switch__track {width:44px;height:26px;flex:0 0 44px;border-radius:20px;background:#a5aea8;position:relative;transition:background .15s}
+.cb-service-switch__track::after {content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;background:white;border-radius:50%;transition:transform .15s}
+.cb-service-switch input:checked + .cb-service-switch__track {background:#237044}
+.cb-service-switch input:checked + .cb-service-switch__track::after {transform:translateX(18px)}
+.cb-service-switch input:focus-visible + .cb-service-switch__track {outline:3px solid #ec3c89;outline-offset:3px}

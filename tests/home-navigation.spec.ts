@@ -19,7 +19,7 @@ test('Home: un click su Cime ignora la precedente modalità Sentieri',async({pag
   await page.goto('/');
   await page.locator('.cb-explore-trigger').click();
   await page.getByRole('dialog',{name:'Esplora Cima Becco'}).getByRole('link',{name:/Cime/}).first().click();
-  await expect(page).toHaveURL(/#map$/);
+  await expect(page).toHaveURL(/\/cime\/$/);
   await expect(page.locator('.cbv1-index__title')).toHaveText('Cime',{timeout:30_000});
 });
 

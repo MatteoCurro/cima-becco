@@ -37,7 +37,7 @@ interface PublicProfile {
   coverPath?:string|null;
   feed:PublicProfileActivity[];
   feedAvailable:boolean;
-  tracks:{id:string;title:string;activity:string;photo_path?:string}[];
+  tracks:{id:string;title:string;activity:string;created_at?:string;photo_path?:string}[];
 }
 type SharedActivity={kind:'trail'|'ferrata'|'climbing_route';entity_id:string;completed_at:string};
 function isSharedActivity(row:Record<string,unknown>):row is Record<string,unknown>&SharedActivity {
@@ -180,8 +180,8 @@ function PublicProfileView({username}: {username: string | null}) {
           href:r.kind==='trail'&&titles.has(r.entity_id)?routeLink(r.entity_id):r.kind==='ferrata'&&ferrataNames.has(r.entity_id)?ferrataHref(r.entity_id):r.kind==='climbing_route'?climbLinks?.byRecord.get(r.entity_id)?.path:undefined,
         }));
       }
-      let tracks:{id:string;title:string;activity:string;photo_path?:string}[]=[];
-      try{const response=await supabase.from('cima_community_tracks').select('id,title,activity').eq('owner_id',data.user_id).eq('visible',true).order('created_at',{ascending:false}).limit(100);
+      let tracks:{id:string;title:string;activity:string;created_at?:string;photo_path?:string}[]=[];
+      try{const response=await supabase.from('cima_community_tracks').select('id,title,activity,created_at').eq('owner_id',data.user_id).eq('visible',true).order('created_at',{ascending:false}).limit(100);
         if(!response.error&&Array.isArray(response.data))tracks=response.data;
       }catch{/* La sezione tracce è facoltativa fino all'attivazione. */}
       if(tracks.length){try{const result=await supabase.from('cima_community_track_photos').select('track_id,storage_path').in('track_id',tracks.slice(0,12).map(t=>t.id)).eq('status','approved').order('created_at',{ascending:true});

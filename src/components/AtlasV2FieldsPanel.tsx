@@ -35,7 +35,7 @@ export function AtlasV2FieldsPanel({specs,inventory=[],payload={},fields,onChang
  return <fieldset key={s.field_key} disabled={pending||readOnly}>
  <legend>{label}</legend>
  {s.value_type==='number'?<input aria-label={label} type="number" step={s.step??1} min={s.min_value??undefined} max={s.max_value??undefined} value={v==null?'':String(v)} placeholder="Non disponibile" onChange={e=>change(e.target.value===''?null:Number(e.target.value))}/>:
- s.value_type==='boolean'?<select aria-label={label} value={v==null?'':String(v)} onChange={e=>change(e.target.value===''?null:e.target.value==='true')}><option value="">Non disponibile</option><option value="true">Sì</option><option value="false">No</option></select>:
+ s.value_type==='boolean'?<div className="cb-service-choice"><label className="cb-service-switch"><input aria-label={label} type="checkbox" role="switch" checked={v===true} onChange={e=>change(e.target.checked)}/><span className="cb-service-switch__track" aria-hidden="true"/><span>{v==null?'Non indicato':v?'Disponibile':'Non disponibile'}</span></label>{v!=null&&<button type="button" className="btn btn-light" onClick={()=>change(null)}>Non indicato</button>}</div>:
  long?<textarea aria-label={label} rows={6} maxLength={s.max_length} value={v==null?'':String(v)} placeholder="Non disponibile" onChange={e=>change(e.target.value.trim()?e.target.value:null)}/>:
  <input aria-label={label} maxLength={s.max_length} value={v==null?'':String(v)} placeholder="Non disponibile" onChange={e=>change(e.target.value.trim()?e.target.value:null)}/>}
  <small>{changed?'Correzione editoriale':isPresent(v)?'Valore fonte':'Da completare'}{sourceLink(s)&&<> · {sourceLink(s)}</>} · <code>{s.path.join('.')}</code></small>

@@ -194,3 +194,9 @@ Le foto delle tracce vengono ricodificate senza metadati sul server; il titolare
 ## Aggiornamento del titolare: caricamento community
 
 I nuovi caricamenti propongono la condivisione come scelta predefinita e mostrano esplicitamente che il GPX originale può contenere coordinate, orari e metadati. L'utente può scegliere il salvataggio privato prima dell'invio e cambiare la scelta in seguito; la visibilità pubblica rimane subordinata al profilo pubblico. Le scelte già salvate non vengono modificate. Una corrispondenza geometrica univoca può precompilare il sentiero come proposta modificabile, senza attestare identità o sicurezza e senza modificare i dati ufficiali Atlas. Titolo e descrizione automatici usano esclusivamente nome e misure ricavate dal GPX; le quote non disponibili non vengono inventate.
+
+### Aggiornamento operativo: profili seguiti e nuovi GPX
+
+Il pulsante «Segui» è distinto dall'amicizia: non concede l'accesso ai messaggi privati e l'elenco dei profili seguiti è leggibile solo dal titolare. Il blocco interrompe anche entrambe le relazioni di seguito. Il diario pubblico presenta insieme attività autorizzate e tracce visibili; non include contenuti privati.
+
+I nuovi GPX caricati dall'area personale o dall'editor sono impostati per la condivisione, dopo aver informato chi carica che l'originale può contenere coordinate e orari. La visibilità effettiva resta subordinata al profilo pubblico. I GPX già privati non sono convertiti né pubblicati automaticamente; il proprietario può scegliere di condividerli. Questa distinzione evita di cambiare retroattivamente le scelte sulla privacy.
