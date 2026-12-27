@@ -8,6 +8,11 @@ import {simplifyToBudget} from './loadRoute';
 export type CommunityTrack={id:string;owner_id:string;title:string;description:string;activity:string;storage_path:string;atlas_slug:string|null;visible:boolean;created_at:string};
 export const TRACK_ACTIVITIES=[['hike','Escursionismo'],['trail','Trail running'],['ferrata','Ferrata'],['climbing','Arrampicata'],['ski_touring','Scialpinismo'],['mountaineering','Alpinismo']] as const;
 export const activityName=(id:string)=>TRACK_ACTIVITIES.find(a=>a[0]===id)?.[1]??'Attività';
+/** Present machine-like filenames as readable titles without altering authored names. */
+export function displayCommunityTitle(value:string):string{
+ const name=value.trim();if(!/^[a-z0-9à-öø-ÿ]+(?:-[a-z0-9à-öø-ÿ]+){2,}$/u.test(name))return name;
+ const readable=name.replace(/-+/g,' ');return readable.charAt(0).toLocaleUpperCase('it-IT')+readable.slice(1);
+}
 export function atlasRouteReference(input:string):string|null{
  const text=input.trim();if(!text)return null;
  if(/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(text))return text;

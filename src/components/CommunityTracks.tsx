@@ -1,6 +1,6 @@
 import {useCallback,useEffect,useState} from 'react';
 import {supabase} from '../lib/api';
-import {activityName,atlasRouteReference,communityTrackSegments,suggestCommunityRoute,TRACK_ACTIVITIES,uploadCommunityTrack,type CommunityTrack} from '../lib/communityTracks';
+import {activityName,atlasRouteReference,communityTrackSegments,displayCommunityTitle,suggestCommunityRoute,TRACK_ACTIVITIES,uploadCommunityTrack,type CommunityTrack} from '../lib/communityTracks';
 import {loadRouteManifest} from '../lib/routeTiles';
 import {parseGpx} from '../lib/gpx';
 import {totalDistanceM} from '../lib/elevation';
@@ -12,7 +12,7 @@ export function CommunityTracks({userId}:{userId:string}){
  useEffect(()=>{void refresh();},[refresh]);
  useEffect(()=>{if(!file)return;let active=true;setAnalyzing(true);setSuggestion('');
   void (async()=>{if(file.size>20_000_000)throw Error('Il GPX deve essere inferiore a 20 MB.');const xml=await file.text();const parsed=parseGpx(xml);const segments=communityTrackSegments(xml,parsed.name||file.name);
-   const filename=file.name.replace(/\.gpx$/i,'').replace(/[-_]+/g,' ').trim().slice(0,150);const name=(parsed.name?.trim()||filename||'Traccia GPX').slice(0,150);
+   const filename=file.name.replace(/\.gpx$/i,'').replace(/[-_]+/g,' ').trim().slice(0,150);const name=displayCommunityTitle((parsed.name?.trim()||filename||'Traccia GPX').slice(0,150));
    const distance=segments.reduce((sum,r)=>sum+totalDistanceM(r.coordinates),0);const generated='Traccia GPX · '+(distance/1000).toLocaleString('it-IT',{maximumFractionDigits:1})+' km.';
    if(active){setTitle(current=>!current||current===filename?name:current);setDescription(current=>current||generated);}
    const match=await Promise.race([suggestCommunityRoute(segments).catch(()=>null),new Promise<null>(resolve=>window.setTimeout(()=>resolve(null),4000))]);if(active&&match){setSlug(current=>current||match.slug);setSuggestion('Possibile corrispondenza con '+match.name+'. Controlla il collegamento prima di salvare.');}
@@ -36,7 +36,7 @@ export function CommunityTracks({userId}:{userId:string}){
   <label className="cb-track-manager__visibility"><input type="checkbox" checked={visible} onChange={e=>setVisible(e.target.checked)}/> Condividi la traccia sul mio profilo pubblico e nella community</label><small>La traccia sarà visibile se il profilo è pubblico. Il GPX originale scaricabile può contenere coordinate, orari e metadati personali. Deseleziona per conservarla privata.</small>
   <button className="ac-btn primary" disabled={!file||!title.trim()||busy||analyzing} onClick={()=>void upload()}>{analyzing?'Analisi della traccia…':visible?'Salva e condividi':'Salva in privato'}</button>{status&&<p role="status">{status}</p>}
   <p>Vuoi vedere la mappa e tagliare il percorso prima di salvarlo? <a href="/#map">Apri l’editor sulla mappa</a>.</p>
-  <ul>{rows.map(row=><li key={row.id}><strong>{row.title}</strong> · {activityName(row.activity)} · {row.visible?'Condivisa se il profilo è pubblico':'Privata'} <a href={'/#attivita/'+row.id}>Apri</a> <button className="ac-btn soft" disabled={busy} onClick={()=>setEditing(row)}>Modifica</button> <button className="ac-btn soft" disabled={busy} onClick={()=>void visibility(row,!row.visible)}>{row.visible?'Rendi privata':'Condividi'}</button> <button className="ac-btn soft" disabled={busy} onClick={()=>void remove(row)}>Elimina</button></li>)}</ul>
+  <ul>{rows.map(row=><li key={row.id}><strong>{displayCommunityTitle(row.title)}</strong> · {activityName(row.activity)} · {row.visible?'Condivisa se il profilo è pubblico':'Privata'} <a href={'/#attivita/'+row.id}>Apri</a> <button className="ac-btn soft" disabled={busy} onClick={()=>setEditing(row)}>Modifica</button> <button className="ac-btn soft" disabled={busy} onClick={()=>void visibility(row,!row.visible)}>{row.visible?'Rendi privata':'Condividi'}</button> <button className="ac-btn soft" disabled={busy} onClick={()=>void remove(row)}>Elimina</button></li>)}</ul>
   {editing&&<section aria-label="Modifica traccia"><h3>Modifica {editing.title}</h3><label>Titolo<input value={editing.title} maxLength={150} onChange={e=>setEditing({...editing,title:e.target.value})}/></label><label>Descrizione<textarea value={editing.description} maxLength={5000} onChange={e=>setEditing({...editing,description:e.target.value})}/></label><label>Attività<select value={editing.activity} onChange={e=>setEditing({...editing,activity:e.target.value})}>{TRACK_ACTIVITIES.map(([id,label])=><option key={id} value={id}>{label}</option>)}</select></label><label>Sentiero collegato (link o identificativo)<input value={editing.atlas_slug??''} onChange={e=>setEditing({...editing,atlas_slug:e.target.value||null})}/></label><button className="ac-btn primary" disabled={busy||!editing.title.trim()} onClick={()=>void saveEdit()}>Salva modifiche</button> <button className="ac-btn soft" onClick={()=>setEditing(null)}>Annulla</button></section>}
  </section>;
 }

@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import { DossierTemplate } from './DossierTemplate';
 import { DossierPageShell } from './DossierPageShell';
 import { useActivitySpotlight } from './ActivitySpotlight';
-import {activityName} from '../lib/communityTracks';
+import {activityName,displayCommunityTitle} from '../lib/communityTracks';
 import {ProfileTrackPhoto} from '../components/ProfileTrackPhoto';
 
 /** All records in this component must already pass the public projection RLS.
@@ -86,7 +86,7 @@ export function ProfileTemplate({
       actions={actions}
       sections={[
         {id:'cbv1-profile-progress',eyebrow:'IL TUO PASSAPORTO DI MONTAGNA',title:'OGNI USCITA CONTA.',content:<div className="cb-profile-rank"><span>✦ LIVELLO COMMUNITY</span><strong>{rank}</strong><p>{progress} tra attività e tracce visibili sul profilo. Il livello racconta i contenuti condivisi, non la capacità tecnica.</p><div className="cb-profile-rank__badges"><span>{tracks.length?'✓':'○'} Prima traccia</span><span>{feed.length?'✓':'○'} Prima attività</span><span>{progress>=10?'✓':'○'} Dieci storie</span></div></div>},
-        ...(tracks.length?[{id:'cbv1-profile-tracks',title:'LE TRACCE CONDIVISE.',content:<div className="cb-profile-tracks">{tracks.map(track=><a className="cb-profile-track" href={'/#attivita/'+track.id} key={track.id}>{track.photo_path&&<ProfileTrackPhoto path={track.photo_path}/>}<span><strong>{track.title}</strong><small>{activityName(track.activity)} · GPX della community</small></span></a>)}</div>}]:[]),
+        ...(tracks.length?[{id:'cbv1-profile-tracks',title:'LE TRACCE CONDIVISE.',content:<div className="cb-profile-tracks">{tracks.map(track=><a className="cb-profile-track" href={'/#attivita/'+track.id} key={track.id}>{track.photo_path&&<ProfileTrackPhoto path={track.photo_path}/>}<span><strong>{displayCommunityTitle(track.title)}</strong><small>{activityName(track.activity)} · GPX della community</small></span></a>)}</div>}]:[]),
         {id:'cbv1-profile-feed',eyebrow:'DIARIO PUBBLICO',title:'LE ATTIVITÀ CONDIVISE.',content:feed.length?<ol className="cbv1-profile__activities">{feed.map(item=><li className="cbv1-profile__activity cbv1-profile__activity--feed" key={item.id}>
           {item.href?<a href={item.href}><strong>{item.name}</strong><small>{item.detail}{item.date?' · '+new Date(item.date).toLocaleDateString('it-IT'):''}</small></a>:<span className="cbv1-profile__activity-info"><strong>{item.name}</strong><small>{item.detail}{item.date?' · '+new Date(item.date).toLocaleDateString('it-IT'):''}</small></span>}
         </li>)}</ol>:<p>{feedAvailable?'Nessuna attività condivisa per ora.':'Diario pubblico temporaneamente non disponibile.'}</p>},
