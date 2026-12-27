@@ -3,6 +3,7 @@
  */
 import {existsSync,mkdirSync,readFileSync,readdirSync,rmSync,writeFileSync} from 'node:fs';
 import {join,dirname,resolve,sep} from 'node:path';
+import {searchDecision} from './seo_index_policy.mjs';
 
 const xml=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
 const unescape=s=>String(s).replace(/&(?:amp|lt|gt|quot|apos|#39|#x27);/g,c=>({'&amp;':'&','&lt;':'<','&gt;':'>','&quot;':'"','&apos;':"'",'&#39;':"'",'&#x27;':"'"}[c]));
@@ -56,7 +57,7 @@ function catalogHtml(site,url,title,body){
     '<style>body{margin:0;font:1rem/1.6 system-ui,sans-serif;background:#f7f8f2;color:#173b2b}main,header,footer{max-width:76rem;margin:auto;padding:1.5rem}header,footer{border-block-end:1px solid #c9d6c9}a{color:#174c34;text-decoration:underline;text-underline-offset:.2em}h1{font-size:clamp(2rem,6vw,4rem);line-height:1.05}li{padding:.35rem 0}ul{padding-left:1.5rem}small{display:block;color:#42614f}nav a{margin-right:1rem}.catalog-list{columns:2;column-gap:3rem}.catalog-list li{break-inside:avoid}@media(max-width:680px){.catalog-list{columns:1}}</style>'+
     '</head><body><header>'+link(site+'/','CIMA BECCO')+' · '+link(site+'/catalogo/','Catalogo')+'</header><main><h1>'+xml(title)+'</h1>'+body+'</main><footer>'+link(site+'/','Torna alla mappa e all’atlante')+' · '+link(site+'/fonti-e-crediti/','Fonti e crediti')+'</footer></body></html>';
 }
-export function buildAtlasSitemaps({dist,site,candidates,territorialEntries=[],shardSize=5000,directorySize=250}){
+export function buildAtlasSitemaps({dist,site,candidates,territorialEntries=[],shardSize=5000,directorySize=250,searchPolicy=null}){
   if(!Number.isInteger(shardSize)||shardSize<1||shardSize>50000||!Number.isInteger(directorySize)||directorySize<1)throw Error('Invalid sitemap sizing');
   site=site.replace(/\/+$/,'');const root=site+'/';
   const basePath=new URL(root).pathname;
@@ -107,7 +108,7 @@ export function buildAtlasSitemaps({dist,site,candidates,territorialEntries=[],s
   // Every paginated directory has a distinct subset, self canonical and links
   // to all neighbours; labels do not invent a relation or physical connection.
   rmSync(join(dist,'catalogo'),{recursive:true,force:true});
-  for(const name of readdirSync(dist))if(/^sitemap-[a-z]+-\d{3,}\.xml$/.test(name))rmSync(join(dist,name),{force:true});
+  for(const name of readdirSync(dist))if(/^sitemap-[a-z]+(?:-[a-z]+)*-\d{3,}\.xml$/.test(name))rmSync(join(dist,name),{force:true});
   const catalogRows=[], sections=[];
   const catRoot=site+'/catalogo/';
   // Explicit administrative hierarchy of G2 municipalities/localities only.
@@ -173,8 +174,80 @@ export function buildAtlasSitemaps({dist,site,candidates,territorialEntries=[],s
   write(fileFor(dist,site,catRoot),catalogHtml(site,catRoot,'Catalogo completo dell’atlante',
     '<p>Consulta tutte le schede indicizzabili di Cima Becco, organizzate per tipologia. I collegamenti dei dossier distinguono le relazioni documentate dalla semplice prossimità; non certificano la percorribilità.</p><ul>'+sections.join('')+'</ul>'));
   catalogRows.push({url:catRoot,group:'catalogo'});groups.set('catalogo',catalogRows);
+  // Keep the existing catalogue and all its paths exactly as rendered above.
+  // Search inventory is a separate, final pass: only head metadata changes.
+  // This includes late-printed C2C dossiers and their category directories.
+  let finalGroups=groups,finalEntityCount=rows.size,finalCatalogCount=catalogRows.length;
+  let finalEdges=edges,finalOrphans=orphanCount,policyReport=null;
+  if(searchPolicy){
+    const baseline=new Map([...rows.values(),...catalogRows].map(row=>[row.url,row]));
+    const allPaths=new Set([...baseline.keys()].map(u=>'/'+new URL(u).pathname.slice(basePath.length)));
+    for(const path of searchPolicy.decisions.keys())allPaths.add(path);
+    const finalRows=new Map(),reasons={};let promoted=0,demoted=0;
+    for(const path of allPaths){
+      if(!path.startsWith('/')||!path.endsWith('/')||path.includes('\\'))throw Error('Invalid search decision path: '+path);
+      const url=site+path,prior=baseline.get(url);
+      const decision=searchDecision(path,Boolean(prior),searchPolicy);
+      const file=fileFor(dist,site,url);
+      if(!existsSync(file))throw Error('Search policy refers to missing public HTML: '+url);
+      const html=readFileSync(file,'utf8');
+      if(canonical(html).length!==1||canonical(html)[0]!==url||redirected(html))
+        throw Error('Search policy attempted noncanonical or redirected page: '+url);
+      if(decision.index){
+        let updated=html;
+        if(noindex(html)){
+          // Only the exact public dossier tag emitted by page() may be lifted.
+          // Unexpected tags (e.g. admin noindex,nofollow) fail closed.
+          updated=html.replace(/<meta name="robots" content="noindex,follow">/,'');
+          if(updated===html||noindex(updated))throw Error('Unexpected exclusion tag: '+url);
+          writeFileSync(file,updated);
+        }
+        const main=updated.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1]||'';
+        const links=[...main.matchAll(/<a\b[^>]*>/gi)].map(m=>attr(m[0],'href')).filter(Boolean);
+        const first=path.split('/').filter(Boolean)[0];
+        const section=({'sezioni-cai':'cai',country:'territori','sci-alpinismo':'sci-alpinismo','vie-alpinistiche':'vie-alpinistiche',itinerari:'itinerari',alpinisti:'alpinisti',news:'news',corsi:'corsi'})[first]||
+          (first&&Object.hasOwn(labels,first)?first:null);
+        const group=decision.group||(path!=='/'&&path.split('/').filter(Boolean).length===1&&section?section:prior?.group)||category(path);
+        finalRows.set(url,{url,group,links});
+        if(!prior)promoted++;
+      }else if(prior){
+        if(!noindex(html)){
+          const updated=html.replace(/<\/head>/i,'<meta name="robots" content="noindex,follow"></head>');
+          if(updated===html||!noindex(updated))throw Error('Could not exclude document: '+url);
+          writeFileSync(file,updated);
+        }
+        demoted++;
+      }
+      reasons[decision.reason]=(reasons[decision.reason]||0)+1;
+    }
+    if(!finalRows.has(root))throw Error('Search policy excluded home');
+    finalGroups=new Map();
+    for(const row of sorted([...finalRows.values()])){
+      if(!finalGroups.has(row.group))finalGroups.set(row.group,[]);
+      finalGroups.get(row.group).push(row);
+    }
+    finalCatalogCount=finalGroups.get('catalogo')?.length||0;
+    finalEntityCount=finalRows.size-finalCatalogCount;
+    const finalInbound=new Set();
+    finalEdges=0;
+    for(const row of finalRows.values()){
+      if(row.group==='catalogo')continue;
+      const out=new Set();
+      for(const href of row.links){
+        let u;try{u=new URL(href,row.url);}catch{continue;}
+        if(u.search||u.hash)continue;
+        const target=finalRows.get(u.href.endsWith('/')?u.href:u.href+'/');
+        if(!target||target.url===row.url||['pagine','catalogo'].includes(target.group))continue;
+        out.add(target.url);finalInbound.add(target.url);
+      }
+      finalEdges+=out.size;
+    }
+    finalOrphans=[...finalRows.values()].filter(r=>!['pagine','catalogo'].includes(r.group)&&!finalInbound.has(r.url)).length;
+    policyReport={previousTotal:baseline.size,promoted,demoted,reasons,visibleCatalogPages:catalogRows.length};
+  }
+
   const sitemapFiles=[], all=[];
-  for(const [group,items] of [...groups.entries()].sort(([a],[b])=>a.localeCompare(b))){
+  for(const [group,items] of [...finalGroups.entries()].sort(([a],[b])=>a.localeCompare(b))){
     const urls=sorted(items.slice()).map(r=>r.url);all.push(...urls);
     for(const [i,part] of chunks(urls,shardSize).entries()){
       // Root-level shard URLs are required to cover the whole site's paths.
@@ -191,10 +264,11 @@ export function buildAtlasSitemaps({dist,site,candidates,territorialEntries=[],s
   const legacyFlat=flat!==null&&Buffer.byteLength(flat)<=50*1024*1024;
   safeXml(join(dist,'sitemap.xml'),legacyFlat?flat:index);
   // Ensure all final directory pages and targets are actually represented.
-  const report={schema:'cimabecco.seo-sitemap.v1',canonicalSite:site,entityAndIndexUrls:rows.size,
-    catalogUrls:catalogRows.length,totalUrls:all.length,sitemapFiles:sitemapFiles.length,
-    byCategory:Object.fromEntries([...groups.entries()].map(([g,v])=>[g,v.length])),
-    excluded,documentedLinkEdges:edges,withoutIncomingDossierLinkBeforeCatalog:orphanCount,
+  const report={schema:'cimabecco.seo-sitemap.v1',canonicalSite:site,entityAndIndexUrls:finalEntityCount,
+    catalogUrls:finalCatalogCount,totalUrls:all.length,sitemapFiles:sitemapFiles.length,
+    byCategory:Object.fromEntries([...finalGroups.entries()].map(([g,v])=>[g,v.length])),
+    excluded,documentedLinkEdges:finalEdges,withoutIncomingDossierLinkBeforeCatalog:finalOrphans,
+    ...(policyReport?{searchPolicy:policyReport}:{}),
     geographicRegions:eligibleRegions.length,territorialEntities:eligibleRegions.reduce((n,[,g])=>n+g.items.length,0),
     legacyFlat,realLastmodAvailable:false};
   write(join(dist,'data','seo-sitemap-report.json'),JSON.stringify(report,null,2)+'\n');

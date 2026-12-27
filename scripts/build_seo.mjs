@@ -47,6 +47,7 @@ import { renderCortinaSourceSeo } from './ferrata_cortina_source_seo_g0.mjs';
 import { refugeSchemaProperties } from '../src/lib/refugeStructuredData.js';
 
 import { buildAtlasSitemaps } from './build_atlas_sitemaps.mjs';
+import {atlasSearchPolicy} from './seo_index_policy.mjs';
 import {stageCaiPublicCatalog} from './stage_cai_public_catalog_v1.mjs';
 import {stageExternalExcursions} from './stage_external_excursions_v1.mjs';
 import {stageProposedLoops} from './stage_proposed_loops_v1.mjs';
@@ -2007,7 +2008,6 @@ const territorialEntries=[
     .map(e=>({url:SITE+'/borghi/'+encodeURIComponent(e.slug)+'/',
       region:e.administrativeHierarchy?.region,province:e.administrativeHierarchy?.province})),
 ];
-const sitemapReport = buildAtlasSitemaps({dist:DIST,site:SITE,candidates:pages,territorialEntries});
 // Everyone may read everything; the AI search crawlers are named so it is
 // unmistakable that they are welcome.
 const AI_CRAWLERS = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'PerplexityBot', 'Google-Extended', 'Applebot-Extended', 'Bingbot'];
@@ -2048,7 +2048,15 @@ writeFileSync(
 // New typed dossiers do not displace any existing legacy path in the file-budget calculation.
 console.log('Verified C2C route dossiers:',renderC2cRoutePages({catalog:c2cRouteCatalog,dist:DIST,site:SITE,page,crumbs,legacy:routes}));
 console.log('OSM ferrata source routes:',writeOsmFerrataProjection(routes,DIST));
-console.log('Published legacy mountaineer directory:',renderMountaineerDirectory({people,municipalities,site:SITE,page,crumbs,dist:DIST}));
+const mountaineerCount=renderMountaineerDirectory({people,municipalities,site:SITE,page,crumbs,dist:DIST});
+console.log('Published legacy mountaineer directory:',mountaineerCount);
+// These projections are generated from the same public source catalog and
+// deduplicated route identities; use them for search, never alter their data.
+const directoryRows=['itinerari','sci-alpinismo','vie-alpinistiche'].flatMap(kind=>
+  readJson(join(DIST,'data','atlas','activity-'+kind+'-v1.json')).rows);
+const searchPolicy=atlasSearchPolicy({gyms:gymsForCredits,cai:caiOrganizations,
+  summits:c2cSummits,c2cRoutes,directoryRows,mountaineers:mountaineerCount});
+const sitemapReport=buildAtlasSitemaps({dist:DIST,site:SITE,candidates:pages,territorialEntries,searchPolicy});
 if(editorialCatalogEnabled){
   // Read-only inventory of actual generated public dossiers, not a second dataset.
   // Includes noindex dossiers, but not navigation pages, aliases or raw unrendered records.
