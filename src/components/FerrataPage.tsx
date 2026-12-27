@@ -442,6 +442,7 @@ export function FerrataPage(){
   const mapLinks=new Map(indexItems.filter(item=>item.mapSlug).map(item=>[item.mapSlug!,item.href]));
   if(v1Enabled&&!slug&&!sourceSlug){
     return <FerrataIndexV1
+      communityQuery={query}
       items={indexItems.slice(0,v1VisibleCount)}
       total={indexItems.length} remaining={Math.max(0,indexItems.length-v1VisibleCount)}
       pending={pending||reviewedPending}

@@ -55,6 +55,7 @@ for(const kind of sections.filter(k=>k!=='alpinisti')){
   // Exercise the same app route and transport against a clearly synthetic fixture
   // only in that case; production smoke still uses the real published record.
   let item=data.rows.find(r=>r.path.startsWith('/'+kind+'/'));
+  const synthetic=!item;
   if(!item){
    item={name:'Percorso sintetico di collaudo',path:'/'+kind+'/test-c2c-900000000/',gpxPath:'data/atlas/c2c-route-gpx/c2c-900000000.gpx'};
    const shell=await (await page.request.get('/'+kind+'/')).text();
@@ -71,7 +72,10 @@ for(const kind of sections.filter(k=>k!=='alpinisti')){
   await expect(page.locator('.cb-atlas-map-wrap[data-presentation=detail]')).toBeVisible();
   await expect(page.getByRole('link',{name:'Scarica GPX'})).toHaveAttribute('href','/'+item.gpxPath);
   const sitemap=await (await page.request.get('/sitemap.xml')).text();
-  const listed=sitemap.includes('<loc>https://www.cimabecco.it'+item.path+'</loc>');
+  // A synthetic dossier is served the directory shell, so its robots tag
+  // follows that shell's real URL rather than the deliberately fake path.
+  const seoPath=synthetic?'/'+kind+'/':item.path;
+  const listed=sitemap.includes('<loc>https://www.cimabecco.it'+seoPath+'</loc>');
   if(listed)await expect(page.locator('meta[name=robots][content*=noindex]')).toHaveCount(0);
   else await expect(page.locator('meta[name=robots]')).toHaveAttribute('content','noindex,follow');
   await page.setViewportSize({width:390,height:850});

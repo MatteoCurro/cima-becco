@@ -14,6 +14,8 @@ import { AccountCompleted } from './AccountCompleted';
 import {ClimbingContributionHistory} from './ClimbingContributionHistory';
 import { AuthModal } from './AuthModal';
 import { PrivateAccountFrame } from './PrivateAccountFrame';
+import {CommunitySocial} from './CommunitySocial';
+import {CommunityTracks} from './CommunityTracks';
 
 import {MyContentAssignments,myContentView} from './MyContentAccount';
 import {accountContentHref} from '../lib/accountNavigation';
@@ -62,6 +64,8 @@ export function AccountPage() {
                 <ClimbingContributionHistory key={user.id} userId={user.id}/>
                 <a className="ac-btn soft" href={accountContentHref.assignments}>Schede assegnate</a>
               </section>}
+              {content==='social'&&<section className="cb-personal-main"><CommunitySocial userId={user.id}/></section>}
+              {content==='tracks'&&<section className="cb-personal-main"><CommunityTracks userId={user.id}/></section>}
               {overview&&user.usernameSuggested&&<aside className="cb-personal-tools" aria-label="Azioni del diario">
                 {(
                   <section className="ac-card" aria-label="Scegli il tuo nome da battaglia">

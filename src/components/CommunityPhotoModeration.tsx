@@ -1,0 +1,11 @@
+import {useEffect,useState} from 'react';
+import {supabase} from '../lib/api';
+type Photo={id:string;track_id:string;storage_path:string;caption:string;created_at:string};
+export function CommunityPhotoModeration(){
+ const [photos,setPhotos]=useState<Photo[]>([]),[urls,setUrls]=useState<Record<string,string>>({}),[error,setError]=useState('');
+ const load=async()=>{const {data,error}=await supabase.from('cima_community_track_photos').select('id,track_id,storage_path,caption,created_at').eq('status','pending').order('created_at',{ascending:true}).limit(100);if(error)setError('Coda foto non disponibile.');else setPhotos((data??[]) as Photo[]);};
+ useEffect(()=>{void load();},[]);
+ useEffect(()=>{let active=true;const created:string[]=[];setUrls({});void Promise.all(photos.map(async p=>{try{const {data,error}=await supabase.storage.from('community-track-photos').download(p.storage_path);if(error||!data)return null;const url=URL.createObjectURL(data);created.push(url);return [p.id,url] as const;}catch{return null;}})).then(items=>{if(active)setUrls(Object.fromEntries(items.filter((x):x is readonly [string,string]=>!!x)));else created.forEach(URL.revokeObjectURL);});return()=>{active=false;created.forEach(URL.revokeObjectURL);};},[photos]);
+ const review=async(id:string,status:'approved'|'rejected')=>{const {data,error}=await supabase.from('cima_community_track_photos').update({status}).eq('id',id).eq('status','pending').select('id');if(error||!data?.length)setError('Revisione non registrata.');else await load();};
+ return <section className="ac-card"><h2>Foto delle tracce</h2><p>Verifica pertinenza e diritti prima della pubblicazione.</p>{error&&<p role="alert">{error}</p>}{!photos.length&&!error&&<p>Nessuna foto in revisione.</p>}<div className="cb-community-photos">{photos.map(p=><figure key={p.id}>{urls[p.id]&&<img src={urls[p.id]} alt={p.caption||'Foto da verificare'}/>}<figcaption>{p.caption||'Senza didascalia'} · <a href={'/#attivita/'+p.track_id}>Traccia</a></figcaption><button className="ac-btn primary" disabled={!urls[p.id]} onClick={()=>void review(p.id,'approved')}>Approva</button> <button className="ac-btn soft" onClick={()=>void review(p.id,'rejected')}>Rifiuta</button></figure>)}</div></section>;
+}

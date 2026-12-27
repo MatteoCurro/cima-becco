@@ -11,6 +11,8 @@ import {AtlasV2DatabaseCatalog} from './AtlasV2DatabaseCatalog';
 import {readGenericEditorialScope} from '../lib/canonicalAtlasCms';
 import {CanonicalAtlasEditor} from './CanonicalAtlasEditor';
 import {ClimbingModerationPanel} from './ClimbingModerationPanel';
+import {CommunitySocialModeration} from './CommunitySocialModeration';
+import {CommunityPhotoModeration} from './CommunityPhotoModeration';
 import { AuthModal } from './AuthModal';
 import { OrganizationEditorialCms } from './OrganizationEditorialCms';
 import { EditorialWorkspaceShell } from './EditorialWorkspaceShell';
@@ -94,7 +96,7 @@ function AdminSession({accountId}:{accountId:string}) {
     <LazyMedia workspaceNav={unifiedWorkspace} gymId={mediaView?.gymId}/>
   </Suspense> : overview ? <Suspense fallback={<p role="status">Apertura della console…</p>}>
     <LazyOverview key={overview} view={overview} accountId={accountId}/>
-  </Suspense> : moderation?<ClimbingModerationPanel enabled={true}/>:
+  </Suspense> : moderation?<><ClimbingModerationPanel enabled={true}/><CommunitySocialModeration/><CommunityPhotoModeration/></>:
     generic?<CanonicalAtlasEditor key={generic.kind+':'+generic.id} scope={generic} onSelectedName={setSelectedName}/>:
     destination.mode==='catalog'&&requestedCategory?
       atlasV2PreviewEnabled()?<AtlasV2DatabaseCatalog key={requestedCategory} category={requestedCategory}/>:<PublicEditorialCatalog key={requestedCategory} category={requestedCategory}/>:

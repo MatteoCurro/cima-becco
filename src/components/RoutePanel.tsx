@@ -40,6 +40,7 @@ import { FlagIcon, ReportModal } from './ReportModal';
 import { RatingLabel } from './ResultsList';
 import { RouteReviews } from './RouteReviews';
 import { RouteSATSourceFacts } from './RouteSATSourceFacts';
+import {CommunityTracksList} from './CommunityTracksList';
 
 /**
  * The route's name: it wraps onto up to two lines and never moves. If it is still too long it
@@ -594,6 +595,7 @@ export function RoutePanel({ placement = 'map', onToggleDock, fullDetail = false
         <span className="cima-trail-area">{region}{route.loop ? ' · Anello' : ''}</span>
       </div>
       <p className="cima-route-description">{trailDescription(route)}</p>
+      {route.source==='curated'&&<CommunityTracksList atlasSlug={route.slug}/>}
       {route.source==='curated'&&<AtlasCompletionButton kind={
         routeKind.kind==='ferrata'&&routeKind.evidence==='catalogued'?'ferrata':'trail'
       } entityId={route.slug} name={route.name}/>}

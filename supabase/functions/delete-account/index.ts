@@ -54,7 +54,7 @@ const verifiedHandler = withSupabase({ auth: 'user' }, async (req, ctx) => {
   // Enumerate buckets server-side; never trust a bucket name supplied by the user.
   const {data:buckets,error:bucketError}=await ctx.supabaseAdmin.storage.listBuckets();
   if(bucketError)return answer(req,{error:'Could not inspect account media'},503);
-  const ownedBuckets=['avatars','profile-covers'].filter(name=>buckets?.some(bucket=>bucket.id===name));
+  const ownedBuckets=['avatars','profile-covers','community-tracks','community-track-photos'].filter(name=>buckets?.some(bucket=>bucket.id===name));
   for(const name of ownedBuckets){
     const storage=ctx.supabaseAdmin.storage.from(name);
     // Cap iteration prevents an abusive account from monopolizing the worker.
