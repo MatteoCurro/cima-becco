@@ -9,10 +9,10 @@ create table auth.users(id uuid primary key);insert into auth.users values ('${o
 create table public.cima_public_profiles(user_id uuid primary key,display_name text,is_public boolean);insert into public.cima_public_profiles values ('${one}','Uno',true),('${two}','Due',true),('${other}','Tre',true);grant select on public.cima_public_profiles to authenticated,anon;
 create table public.cima_admins(user_id uuid);grant select on public.cima_admins to authenticated;
 create table storage.buckets(id text primary key,name text,public boolean,file_size_limit bigint,allowed_mime_types text[]);
-create table storage.objects(id uuid default gen_random_uuid(),bucket_id text,name text);alter table storage.objects enable row level security;grant select,insert,delete on storage.objects to anon,authenticated;
+create table storage.objects(id uuid default gen_random_uuid(),bucket_id text,name text,owner uuid);alter table storage.objects enable row level security;grant select,insert,delete on storage.objects to anon,authenticated;
 create function storage.foldername(text) returns text[] language sql immutable as $$select string_to_array($1,'/')$$;grant usage on schema storage to anon,authenticated;grant execute on function storage.foldername(text) to anon,authenticated;`);
 const migrationFiles=await readdir('supabase/migrations');
-for(const name of ['community_friendship_messages','community_tracks','community_track_photos']){
+for(const name of ['community_friendship_messages','community_tracks','community_track_photos','community_track_upload_owner_fix']){
  const matches=migrationFiles.filter(file=>file.endsWith(`_${name}.sql`));
  if(matches.length!==1)throw Error(`Expected exactly one ${name} migration`);
  await db.exec(await readFile(`supabase/migrations/${matches[0]}`,'utf8'));

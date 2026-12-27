@@ -78,6 +78,7 @@ jobs:
           psql_local < supabase/migrations/*_community_friendship_messages.sql
           psql_local < supabase/migrations/*_community_tracks.sql
           psql_local < supabase/migrations/*_community_track_photos.sql
+          psql_local < supabase/migrations/*_community_track_upload_owner_fix.sql
           psql_local -c "notify pgrst, 'reload schema';"
       - name: Exercise authenticated users and actual Storage policies
         shell: bash
