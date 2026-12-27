@@ -46,7 +46,7 @@ export function renderC2cRoutePages({catalog,dist,site,page,crumbs,legacy=[]}){
    coordinate:r.segments[0][0].slice(0,2),distance:g.distanceM,gain:g.elevationAvailable?g.gainM:null,
    loss:g.elevationAvailable?g.lossM:null,technical,sourceFacts,titleAdaptation:Boolean(r.source.titleAdaptation)});
   const description=r.name+' — '+section+'. Tracciato documentato di '+km+' km, con geometria e dati tecnici di fonte.';
-  page({path,title:r.name+' | Cima Becco',description,noindex:true,canonicalStatic:true,atlas:{kind:r.kind,id:r.id,name:r.name,aliases:[r.id]},
+  page({path,title:r.name+' | Cima Becco',description,noindex:true,canonicalStatic:true,seo:{kind:'typed_route',name:r.name,label:r.kind==='itinerary'?'Escursione':section,distance:g.distanceM,gain:g.elevationAvailable?g.gainM:null,grade:r.reported.hiking_rating??r.reported.ski_rating??r.reported.global_rating,licence:r.source.license,gpxPath:'/data/'+gpx,point:{lat:r.segments[0][0][1],lng:r.segments[0][0][0]}},atlas:{kind:r.kind,id:r.id,name:r.name,aliases:[r.id]},
    jsonLd:{'@context':'https://schema.org','@type':'CreativeWork',name:r.name,description,url:href,license:r.source.licenseUrl},
    body:crumbs([[section,site+'/'+prefix+'/'],[r.name]])+'<div class="cima-seo-eyebrow">'+esc(section)+'</div><h1>'+esc(r.name)+'</h1><ul class="facts">'+fact('Lunghezza geometrica',km+' km')+(g.elevationAvailable?fact('Dislivello geometrico positivo',mt(g.gainM))+fact('Dislivello geometrico negativo',mt(g.lossM)):fact('Quote', 'Incomplete'))+technical.map(x=>fact(x.label,x.value)).join('')+'</ul>'+
    traceSvg(r)+'<p><a class="cta" download href="'+esc(site+'/data/'+gpx)+'">Scarica GPX originale convertito</a></p>'+

@@ -39,6 +39,8 @@ const rules={
  opened_by:['history','Apertura documentata','Via aperta',13],
  source_association:['context','Luogo associato dalla fonte','Percorso associato dalla fonte',14],
  related_to:['context','Associazione nella fonte','Associazione nella fonte',15],
+ nearby_place:['territory','Luogo vicino in linea d’aria','Luogo vicino in linea d’aria',16],
+ nearby_route_start:['destination','Partenza della traccia nei dintorni (in linea d’aria)','Luogo vicino alla partenza (in linea d’aria)',17],
 };
 export function relationRule(type,direction){
  if(!Object.hasOwn(rules,type))return null;

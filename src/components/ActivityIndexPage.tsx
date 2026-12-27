@@ -7,7 +7,7 @@ import {CommunityTracksList} from './CommunityTracksList';
 import type { AlpinePlace } from '../lib/alpinePlaces';
 import type { Route } from '../types';
 import { ACTIVITY_DIRECTORIES, type ActivityDirectoryKind } from '../lib/exploreNavigation';
-import { activityThumbnail, directoryHref, fetchActivityIndex, isRouteEntry, loadActivityTrack, type ActivityIndexEntry, type RouteIndexEntry } from '../lib/activityIndex';
+import { activityThumbnail, directoryHref,personDossierHref, fetchActivityIndex, isRouteEntry, loadActivityTrack, type ActivityIndexEntry, type RouteIndexEntry } from '../lib/activityIndex';
 
 const NO_PLACES:AlpinePlace[]=[];
 const NO_TRACKS:Route[]=[];
@@ -118,7 +118,7 @@ export function ActivityIndexPage({kind}:{kind:ActivityDirectoryKind}){
      </div>;
     }
     return <div id={'wikidata-'+row.id.toLowerCase()}>
-     <IndexResultRow href={directoryHref('/alpinisti/#wikidata-'+row.id.toLowerCase())} title={row.name} eyebrow={row.roles.join(' · ').toLocaleUpperCase('it-IT')} summary={row.description}
+     <IndexResultRow href={personDossierHref(row.name,row.id)} title={row.name} eyebrow={row.roles.join(' · ').toLocaleUpperCase('it-IT')} summary={row.description}
       facts={row.places.length?'Luoghi documentati: '+row.places.join(', '):undefined}
       media={row.portrait?<img src={row.portrait.url} alt={row.name} loading="lazy" decoding="async"/>:undefined}
       highlighted={false}/>

@@ -4,9 +4,14 @@ import { alpinePlaceLink } from '../lib/alpinePlaces';
 import type { NearbyAtlasPlace } from '../lib/nearbyAtlas';
 import { AlpinePlaceIcon } from './AlpinePlaceIcon';
 import { DetailSectionHeading } from './DetailPrimitives';
+import {useAtlasRelations} from '../lib/useAtlasRelations';
 
 export function NearbyAtlasPlaces({ items, embedded=false }: { items: readonly NearbyAtlasPlace[]; embedded?:boolean }) {
-  if (!items.length) return null;
+  const graph=useAtlasRelations();
+  const known=new Set(graph.filter(x=>x.t==='nearby_place').map(x=>x.p));
+  const base=import.meta.env.BASE_URL;
+  const unique=items.filter(({place})=>{const href=alpinePlaceLink(place);return !known.has(href.startsWith(base)?'/'+href.slice(base.length):href);});
+  if (!unique.length) return null;
   return <section id={embedded?undefined:"cb-place-nearby"}
     className={"cb-nearby-entities"+(embedded?" cb-nearby-entities--embedded":" cb-location-section cb-detail-group")}
     aria-label={embedded?"Luoghi geograficamente vicini":undefined}
@@ -14,7 +19,7 @@ export function NearbyAtlasPlaces({ items, embedded=false }: { items: readonly N
     {!embedded&&<DetailSectionHeading kicker="ATLANTE / LUOGHI COLLEGATI" title="ALTRI LUOGHI NEI DINTORNI."
       id="cb-place-nearby-title"/>}
     <div className="cb-nearby-entities-grid">
-      {items.map(({ place, distanceKm })=><a key={place.kind+':'+place.slug}
+      {unique.map(({ place, distanceKm })=><a key={place.kind+':'+place.slug}
         className="cb-nearby-entity" href={alpinePlaceLink(place)}>
         <span className="cb-nearby-entity-icon"><AlpinePlaceIcon kind={place.kind} size={23}/></span>
         <span className="cb-nearby-entity-content">

@@ -26,3 +26,47 @@ test('only final indexable canonical documents, paginated catalogue and sitemap 
   assert.throws(()=>buildAtlasSitemaps({dist,site,candidates:[site+'/missing/']}),/missing HTML/);
  }finally{rmSync(dist,{recursive:true,force:true});}
 });
+
+import {atlasSearchPolicy,gymSearchEligible,caiSearchEligible,summitSearchEligible,c2cRouteSearchEligible} from './seo_index_policy.mjs';
+test('final search policy excludes network, promotes useful public dossiers, preserves every visible body and canonical',()=>{
+ const dist=mkdtempSync(join(tmpdir(),'cb-seo-policy-')),site='https://www.example.org/sub';
+ try{
+  const path=p=>join(dist,p,'index.html');
+  const put=(p,{noindex=false,canonical=site+'/'+(p?p+'/':''),body=p}={})=>{
+   mkdirSync(dirname(path(p)),{recursive:true});
+   const html='<html><head><title>'+(p||'Home')+' | Cima Becco</title><link rel="canonical" href="'+canonical+'">'+(noindex?'<meta name="robots" content="noindex,follow">':'')+'</head><body><main>'+body+'</main></body></html>';
+   writeFileSync(path(p),html);return html;
+  };
+  const pub=['','route/rete-1','route/anello-1','cime/g2','rifugi','rifugi/a'];
+  const original=new Map(pub.map(p=>[p,put(p)]));
+  for(const p of ['palestre','palestre/palestra','sezioni-cai','sezioni-cai/cai-a','sci-alpinismo','sci-alpinismo/sci-c2c-1','sci-alpinismo/duplicato-c2c-2','itinerari','route/revisione-1','cime/minima','falesie/g0','alpinisti','corsi']){
+    original.set(p,put(p,{noindex:true}));
+  }
+  const gym={slug:'palestra',name:'Palestra',city:'Feltre',region:'Veneto',address:'Via Roma 1',description:'Palestra indoor con boulder',disciplines:['boulder'],sources:['https://example.net/gym']};
+  const sourceId='cai:sezione:1234',sourceUrl='https://www.cai.it/anagrafica';
+  const cai={slug:'cai-a',name:'A',organizationId:'org:cai:sezione:1234',sourceIds:{cai:{tipo:'sezione',codice:'1234'}},quality:{identityVerified:true,publishable:true},source:{provider:'cai',sourceId,url:sourceUrl},headOffice:{addressLines:['Via Roma 1','Feltre'],sourceId,sourceUrl},contacts:[{type:'telefono',value:'0439000123',sourceId,sourceUrl},{type:'email',value:'a@cai.it',sourceId,sourceUrl}]};
+  const ski={id:'c2c:route:1',slug:'sci-c2c-1',kind:'ski_tour',name:'Monte — traversata',quality:{trackSourceVerified:true},source:{provider:'camptocamp'},geometryFacts:{distanceM:2000},reported:{ski_rating:'3.2'}};
+  const policy=atlasSearchPolicy({gyms:[gym],cai:[cai],summits:[{slug:'minima',shortSummary:'Monte raggiunge una quota riportata di 3000 m s.l.m. Il punto geografico individua la cima e non rappresenta un itinerario di accesso.'}],c2cRoutes:[ski,{...ski,id:'c2c:route:2',slug:'duplicato-c2c-2'}],directoryRows:[{id:ski.id,path:'/sci-alpinismo/sci-c2c-1/'},{id:'r',kind:'documented',path:'/route/anello-1/'},{id:'h',kind:'documented',path:'/route/revisione-1/'}],mountaineers:12});
+  const candidates=pub.filter(Boolean).map(p=>site+'/'+p+'/');
+  const old=buildAtlasSitemaps({dist,site,candidates,directorySize:1});
+  const catalogBefore=readFileSync(path('catalogo/sentieri/2'),'utf8');
+  const r=buildAtlasSitemaps({dist,site,candidates,directorySize:1,searchPolicy:policy});
+  const flat=readFileSync(join(dist,'sitemap.xml'),'utf8');
+  for(const p of ['palestre/','palestre/palestra/','sezioni-cai/cai-a/','sci-alpinismo/sci-c2c-1/','route/anello-1/','alpinisti/','itinerari/'])assert(flat.includes(site+'/'+p+'</loc>'),p);
+  for(const p of ['route/rete-1/','route/revisione-1/','sci-alpinismo/duplicato-c2c-2/','cime/minima/','falesie/g0/','corsi/','catalogo/sentieri/2/'])assert(!flat.includes(site+'/'+p+'</loc>'),p);
+  assert.match(readFileSync(path('route/rete-1'),'utf8'),/noindex,follow/);
+  assert.doesNotMatch(readFileSync(path('palestre/palestra'),'utf8'),/noindex/);
+  assert.match(readFileSync(join(dist,'sitemap-index.xml'),'utf8'),/sitemap-sci-alpinismo-001.xml/);
+  assert.match(readFileSync(join(dist,'sitemap-itinerari-001.xml'),'utf8'),/route\/anello-1/);
+  assert.equal(r.searchPolicy.previousTotal,old.totalUrls);
+  assert.equal(readFileSync(path('catalogo/sentieri/2'),'utf8').replace('<meta name="robots" content="noindex,follow">',''),catalogBefore);
+  for(const [p,html] of original){
+   const strip=s=>s.replace('<meta name="robots" content="noindex,follow">','');
+   assert.equal(strip(readFileSync(path(p),'utf8')),strip(html),p);
+  }
+  assert(gymSearchEligible(gym));assert(!gymSearchEligible({...gym,address:''}));
+  assert(caiSearchEligible(cai));assert(!caiSearchEligible({...cai,contacts:cai.contacts.slice(0,1)}));assert(!caiSearchEligible({...cai,quality:{...cai.quality,reviewRequired:true}}));
+  assert(!summitSearchEligible({slug:'minima',shortSummary:'Solo coordinate'}));
+  assert(c2cRouteSearchEligible(ski));assert(!c2cRouteSearchEligible({...ski,reported:{}}));
+ }finally{rmSync(dist,{recursive:true,force:true});}
+});
