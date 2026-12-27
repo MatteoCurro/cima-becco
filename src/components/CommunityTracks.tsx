@@ -13,7 +13,7 @@ export function CommunityTracks({userId}:{userId:string}){
  useEffect(()=>{if(!file)return;let active=true;setAnalyzing(true);setSuggestion('');
   void (async()=>{if(file.size>20_000_000)throw Error('Il GPX deve essere inferiore a 20 MB.');const xml=await file.text();const parsed=parseGpx(xml);const segments=communityTrackSegments(xml,parsed.name||file.name);
    const filename=file.name.replace(/\.gpx$/i,'').replace(/[-_]+/g,' ').trim().slice(0,150);const name=(parsed.name?.trim()||filename||'Traccia GPX').slice(0,150);
-   const distance=segments.reduce((sum,r)=>sum+totalDistanceM(r.coordinates),0);const generated='Percorso registrato in GPX · '+(distance/1000).toLocaleString('it-IT',{maximumFractionDigits:1})+' km.';
+   const distance=segments.reduce((sum,r)=>sum+totalDistanceM(r.coordinates),0);const generated='Traccia GPX · '+(distance/1000).toLocaleString('it-IT',{maximumFractionDigits:1})+' km.';
    if(active){setTitle(current=>!current||current===filename?name:current);setDescription(current=>current||generated);}
    const match=await Promise.race([suggestCommunityRoute(segments).catch(()=>null),new Promise<null>(resolve=>window.setTimeout(()=>resolve(null),4000))]);if(active&&match){setSlug(current=>current||match.slug);setSuggestion('Possibile corrispondenza con '+match.name+'. Controlla il collegamento prima di salvare.');}
   })().catch(e=>{if(active)setStatus(e instanceof Error?e.message:'Impossibile leggere il GPX.');}).finally(()=>{if(active)setAnalyzing(false);});return()=>{active=false;};

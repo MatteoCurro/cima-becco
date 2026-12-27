@@ -104,7 +104,7 @@ export function GpxPanel({
       const candidates=overlaps.filter(o=>o.route.source==='curated');
       const matches=candidates.length<=200?candidates.filter(o=>isSameRoute(keptPoints,o.route)):[];
       const match=matches.length===1?matches[0].route:null;
-      const description='Percorso registrato in GPX · '+(keptDistanceM/1000).toLocaleString('it-IT',{maximumFractionDigits:1})+' km.';
+      const description='Traccia GPX · '+(keptDistanceM/1000).toLocaleString('it-IT',{maximumFractionDigits:1})+' km.';
       await uploadCommunityTrack(user.id,new File([source],'traccia.gpx',{type:'application/gpx+xml'}),name.trim()||loaded.name,description,activity,match?.slug??null,diaryVisible);
       setDiaryStatus((diaryVisible?'Traccia condivisa se il tuo profilo è pubblico.':'Traccia salvata nel diario privato.')+(match?' Possibile collegamento: '+match.name+'.':'')+' Puoi modificare visibilità e dettagli da Il mio Becco.');
     }catch(caught){setDiaryStatus(caught instanceof Error?caught.message:'Salvataggio non riuscito.');}
