@@ -1,5 +1,5 @@
 import {PGlite} from '@electric-sql/pglite';
-import {readFile} from 'node:fs/promises';
+import {readFile,readdir} from 'node:fs/promises';
 const db=new PGlite();
 const one='00000000-0000-0000-0000-000000000001',two='00000000-0000-0000-0000-000000000002',other='00000000-0000-0000-0000-000000000003';
 await db.exec(`create role anon;create role authenticated;create role service_role;create schema auth;create schema storage;
@@ -11,9 +11,12 @@ create table public.cima_admins(user_id uuid);grant select on public.cima_admins
 create table storage.buckets(id text primary key,name text,public boolean,file_size_limit bigint,allowed_mime_types text[]);
 create table storage.objects(id uuid default gen_random_uuid(),bucket_id text,name text);alter table storage.objects enable row level security;grant select,insert,delete on storage.objects to anon,authenticated;
 create function storage.foldername(text) returns text[] language sql immutable as $$select string_to_array($1,'/')$$;grant usage on schema storage to anon,authenticated;grant execute on function storage.foldername(text) to anon,authenticated;`);
-await db.exec(await readFile('supabase/migrations/20261225091347_community_friendship_messages.sql','utf8'));
-await db.exec(await readFile('supabase/migrations/20261225091722_community_tracks.sql','utf8'));
-await db.exec(await readFile('supabase/migrations/20261225092653_community_track_photos.sql','utf8'));
+const migrationFiles=await readdir('supabase/migrations');
+for(const name of ['community_friendship_messages','community_tracks','community_track_photos']){
+ const matches=migrationFiles.filter(file=>file.endsWith(`_${name}.sql`));
+ if(matches.length!==1)throw Error(`Expected exactly one ${name} migration`);
+ await db.exec(await readFile(`supabase/migrations/${matches[0]}`,'utf8'));
+}
 const q=async(s)=>(await db.query(s)).rows;const assert=(x,m)=>{if(!x)throw Error(m)};
 const role=async(user)=>db.exec(`reset role;set role authenticated;select set_config('request.jwt.claim.sub','${user}',false)`);
 const denied=async(s)=>{try{await db.exec(s);return false}catch{return true}};

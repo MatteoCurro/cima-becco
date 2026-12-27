@@ -75,9 +75,9 @@ jobs:
           grant select on public.cima_admins to authenticated;
           create policy admin_self on public.cima_admins for select to authenticated using(user_id=auth.uid());
           SQL
-          psql_local < supabase/migrations/20261225091347_community_friendship_messages.sql
-          psql_local < supabase/migrations/20261225091722_community_tracks.sql
-          psql_local < supabase/migrations/20261225092653_community_track_photos.sql
+          psql_local < supabase/migrations/*_community_friendship_messages.sql
+          psql_local < supabase/migrations/*_community_tracks.sql
+          psql_local < supabase/migrations/*_community_track_photos.sql
           psql_local -c "notify pgrst, 'reload schema';"
       - name: Exercise authenticated users and actual Storage policies
         shell: bash
