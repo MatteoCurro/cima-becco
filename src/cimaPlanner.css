@@ -7,6 +7,7 @@
 .cbv1-planner-shell .cb-input{box-sizing:border-box;width:100%;padding:12px;border:1px solid var(--cbv1-line);border-radius:0;background:#fff;color:inherit;font:inherit}
 .cbv1-planner-shell .cb-input:focus-visible,.cbv1-planner-shell .cb-action:focus-visible{outline:3px solid var(--cbv1-pink);outline-offset:2px}
 .cbv1-planner-shell .cb-map{height:100%;min-height:400px;position:relative;background:#dfeadf}
+.cbv1-planner-shell .cb-plan-fallback{height:100%;min-height:400px;position:relative}.cbv1-planner-shell .cb-plan-fallback>p{position:absolute;left:16px;bottom:20px;z-index:2;max-width:320px;margin:0;padding:12px;background:#fff;color:#173f2c;font:600 13px/1.4 var(--cbv1-font-body)}
 .cbv1-planner-shell .cb-point{display:grid;place-items:center;width:28px;height:28px;border:2px solid #fff;border-radius:50%;background:#e72178;color:#fff;font:700 12px var(--cbv1-font-body);cursor:grab}
 .cbv1-planner-shell .cb-planner-destinations{position:relative}
 .cbv1-planner-shell .cb-planner-suggest{display:flex;flex-direction:column;max-height:290px;overflow:auto;border:1px solid var(--cbv1-line);background:#fff}

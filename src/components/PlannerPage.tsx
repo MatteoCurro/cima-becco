@@ -4,6 +4,7 @@ import { Map as MapLibreMap, Marker, NavigationControl, type GeoJSONSource } fro
 import 'maplibre-gl/dist/maplibre-gl.css';
 import {AtlasShell} from '../cimabecco-v1/AtlasShell';
 import {V1Brand,V1FloatingNavigation} from '../cimabecco-v1/V1Navigation';
+import {AlpineAtlasMap} from './AlpineAtlasMap';
 import { MAP_STYLE_URL } from '../map/constants';
 import { installMountainBasemap, MountainBasemapControl } from '../map/mountainBasemap';
 import { calculateTrailRoute, directionsToStart, type PlanWaypoint, type PlannedTrack } from '../lib/cimaRouting';
@@ -45,6 +46,7 @@ export function PlannerPage() {
   const map = useRef<MapLibreMap | null>(null);
   const markers = useRef<Marker[]>([]);
   const [ready, setReady] = useState(false);
+  const [mapUnavailable,setMapUnavailable]=useState(false);
   const [waypoints, setWaypoints] = useState<PlanWaypoint[]>([]);
   const [track, setTrack] = useState<PlannedTrack | null>(null);
   const [name, setName] = useState('Il mio trekking');
@@ -60,6 +62,7 @@ export function PlannerPage() {
     .filter(place => place.name.toLocaleLowerCase('it').includes(poiQuery.trim().toLocaleLowerCase('it')))
     .slice(0, 7), [poiQuery, places]);
   const planTime = useMemo(() => track ? formatEstimate(estimateTrackDuration(track.points, 'hike', 1, track.elevationAvailable).minutes * 60) : null, [track]);
+  const fallbackRoutes=useMemo(()=>track?[routeFromPoints(name.trim()||'Itinerario pianificato',track.points,[])]:[],[track,name]);
 
   function addDestination(place: AlpinePlace) {
     if (waypoints.length >= 12) {setError('Massimo 12 punti per itinerario.');return;}
@@ -73,14 +76,15 @@ export function PlannerPage() {
 
   useEffect(() => {
     if (!container.current) return;
-    const instance = new MapLibreMap({
+    let instance:MapLibreMap;
+    try { instance = new MapLibreMap({
       container: container.current,
       style: MAP_STYLE_URL,
       center: INITIAL_CENTER,
       zoom: 5.7,
       minZoom: 3,
       attributionControl: { compact: false },
-    });
+    }); } catch {setMapUnavailable(true);return;}
     map.current = instance;
     instance.addControl(new NavigationControl({ showCompass: true }), 'top-right');
     instance.addControl(new MountainBasemapControl(), 'top-right');
@@ -173,7 +177,7 @@ export function PlannerPage() {
   }
 
   return (
-    <AtlasShell layout="balanced" className="cbv1-planner-shell" brand={<V1Brand/>} floatingNavigation={<V1FloatingNavigation/>} railLabel="Pianifica un percorso" stageLabel="Mappa di pianificazione" expandStage={false} stage={<div className="cb-map" ref={container} role="application" aria-label="Mappa di pianificazione trekking"/>}>
+    <AtlasShell layout="balanced" className="cbv1-planner-shell" brand={<V1Brand/>} floatingNavigation={<V1FloatingNavigation/>} railLabel="Pianifica un percorso" stageLabel="Mappa di pianificazione" expandStage={false} stage={mapUnavailable?<div className="cb-plan-fallback"><AlpineAtlasMap places={[]} kind="borgo" presentation="detail" routes={fallbackRoutes} height="100%" caption="Percorso pianificato"/><p role="status">Mappa interattiva non disponibile: cerca e aggiungi le tappe dal pannello.</p></div>:<div className="cb-map" ref={container} role="application" aria-label="Mappa di pianificazione trekking"/>}>
         <div className="cb-side">
           <div className="cb-kicker">CIMA BECCO · PIANIFICA</div>
           <h1>TRACCIA LA FOLLIA.</h1>
