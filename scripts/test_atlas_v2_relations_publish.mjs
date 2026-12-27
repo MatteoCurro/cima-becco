@@ -115,3 +115,19 @@ test('UI projection retains safe canonical media and precise labels, groups and 
   assert.match(html,/loading="lazy"/);assert.match(html,/Cima richiamata nel titolo della fonte/);
  }finally{rmSync(dist,{recursive:true,force:true});}
 });
+
+test('computed geography merges into the same public shards and is clearly distinct from access',()=>{
+ const {dist,make}=fixture();
+ try{
+  const a=make('/borghi/localita/','Località','settlement','osm:node:1');
+  const b=make('/itinerari/route/','Percorso','itinerary','c2c:route:4');
+  const catalog={version:1,rows:[a,b]};
+  const snapshot={schema:'cimabecco.atlas-relations-private.v1',sourceFingerprint:'0123456789abcdef0123456789abcdef',expectedEdges:0,rows:[]};
+  const geographic={schema:'cimabecco.seo-geographic-context.v1',maxKm:8,maxDegree:8,pairs:[{from:a.path,to:b.path,kind:'nearby_route_start',km:1.2}]};
+  const report=generateRelationReadModel(snapshot,catalog,dist,geographic);
+  assert.equal(report.geographicPairs,1);assert.equal(report.readDirections,2);
+  assert.match(readFileSync(join(dist,a.path.slice(1),'index.html'),'utf8'),/Partenza della traccia nei dintorni \(in linea d’aria\)/);
+  assert.match(readFileSync(join(dist,b.path.slice(1),'index.html'),'utf8'),/Luogo vicino alla partenza/);
+  assert.equal(report.projectedPairs,0);
+ }finally{rmSync(dist,{recursive:true,force:true});}
+});

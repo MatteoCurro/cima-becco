@@ -1,5 +1,7 @@
 /** Central credits manifest. Provenance remains in its originating records. */
 import {selectGymMedia} from "../src/lib/gymMedia.mjs";
+import {personPermalink} from "../src/lib/personPermalink.mjs";
+import {selectPublicMountaineers} from "./public_activity_directory.mjs";
 export const SOURCE_PROVIDERS = Object.freeze([
   {id:'camptocamp-routes',name:'Camptocamp',category:'Escursionismo, scialpinismo e alpinismo: geometrie originali convertite e dati tecnici',url:'https://www.camptocamp.org/',licence:'CC BY-SA 3.0'},
   {id:'camptocamp-summits',name:'Camptocamp',category:'Cime: denominazioni, quote e punti geografici documentati',url:'https://www.camptocamp.org/',licence:'CC BY-SA 3.0'},
@@ -137,6 +139,7 @@ export function makeCentralCredits(places=[],routes=[],peakPhotos={}, generatedA
   // People are G1 linked entities, not yet indexable Person dossier pages.
   // Central credits link back to the credits register until a verified public
   // /persone/<slug>/ page is actually implemented.
+  const mountaineerIds=new Set(selectPublicMountaineers(people).map(p=>p.qid));
   for(const person of people){
     if(!/^Q[1-9][0-9]*$/.test(String(person?.qid||'')))continue;
     for(const m of person.media||[]){
@@ -146,7 +149,7 @@ export function makeCentralCredits(places=[],routes=[],peakPhotos={}, generatedA
     for(const source of person.textSources||[]){
       if(source.text&&source.sourceId&&source.sourceUrl?.startsWith('https://')&&source.licence){
         textCredits.push({kind:'person',slug:person.qid,name:person.name,
-          entityUrl:'/fonti-e-crediti/',
+          entityUrl:mountaineerIds.has(person.qid)?personPermalink(person.name,person.qid)||'/fonti-e-crediti/':'/fonti-e-crediti/',
           sourceUrl:source.sourceUrl,author:source.author||'Contributori di Wikipedia',
           licence:source.licence,sourceId:source.sourceId,
           sourceUpdatedAt:source.sourceUpdatedAt||null});

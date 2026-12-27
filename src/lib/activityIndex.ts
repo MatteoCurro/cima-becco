@@ -1,6 +1,7 @@
 import type { Route, RoutePoint } from '../types';
 import type { ActivityDirectoryKind } from './exploreNavigation';
 import { loadRouteBySlug } from './routeTiles';
+import {personPermalink} from './personPermalink.mjs';
 
 export type RouteIndexEntry = {
  id:string; name:string; path:string; source:string; distance?:number; gain?:number;
@@ -21,6 +22,7 @@ const safePoint=(p:unknown):p is [number,number] => Array.isArray(p)&&p.length==
 const slug=/^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const https=(url:unknown):url is string=>typeof url==='string'&&/^https:\/\/[^\s@"<>]+$/.test(url);
 export const directoryHref=(path:string)=>import.meta.env.BASE_URL+path.slice(1);
+export const personDossierHref=(name:string,id:string)=>directoryHref(personPermalink(name,id)??'/alpinisti/#wikidata-'+id.toLowerCase());
 export function readActivityProjection(value:unknown,kind:ActivityDirectoryKind):ActivityIndexEntry[]{
  if(!value||typeof value!=='object')throw new Error('Catalogo non disponibile');
  const d=value as {schema?:string;kind?:string;rows?:unknown[]};
@@ -120,6 +122,7 @@ export function activityDossierTarget(pathname:string,hash:string,base:string):{
  }
  if(parts.length!==2||!slug.test(parts[1]))return null;
  const kind=parts[0];
+ if(kind==='alpinisti'){const id=parts[1].match(/-q([1-9]\d*)$/)?.[1];return id?{kind,path:'/'+parts.join('/')+'/',personId:'Q'+id}:null;}
  return kind==='itinerari'||kind==='sci-alpinismo'||kind==='vie-alpinistiche'?{kind,path:'/'+parts.join('/')+'/'}:null;
 }
 const isFactList=(v:unknown):v is {label:string;value:string}[]=>Array.isArray(v)&&v.every(x=>x&&typeof x.label==='string'&&typeof x.value==='string');

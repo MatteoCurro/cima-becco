@@ -2,6 +2,7 @@
  * Never mutate data, IDs, tracks, visible HTML bodies or source gates here.
  * Only existing public, canonical dossiers may enter the search inventory.
  */
+import {personPermalink} from '../src/lib/personPermalink.mjs';
 const nonempty=v=>typeof v==='string'&&v.trim().length>0;
 const https=v=>{try{return new URL(v).protocol==='https:';}catch{return false;}};
 const slug=v=>typeof v==='string'&&/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(v);
@@ -51,7 +52,7 @@ export function c2cRouteSearchEligible(r){
 /** Explicit exceptions to the old static renderer rules. Unlisted noindex
  * pages, source-only records, redirects, drafts and private pages stay excluded.
  */
-export function atlasSearchPolicy({gyms=[],cai=[],summits=[],c2cRoutes=[],directoryRows=[],mountaineers=0}={}){
+export function atlasSearchPolicy({gyms=[],cai=[],summits=[],c2cRoutes=[],directoryRows=[],mountaineers=0,climbingSites=[],people=[]}={}){
   const decisions=new Map();
   const allow=(path,group,reason)=>decisions.set(path,{index:true,group,reason});
   for(const e of gyms)if(gymSearchEligible(e))allow('/palestre/'+e.slug+'/','palestre','gym_visit_information');
@@ -77,6 +78,9 @@ export function atlasSearchPolicy({gyms=[],cai=[],summits=[],c2cRoutes=[],direct
       allow('/'+group+'/',group,'public_directory');
   }
   if(mountaineers>0)allow('/alpinisti/','alpinisti','public_directory');
+  for(const p of people)if(personSearchEligible(p)&&personPermalink(p.name,p.id))allow(personPermalink(p.name,p.id),'alpinisti','documented_biography');
+  for(const path of climbingSites)if(/^\/falesie\/[a-z0-9-]+\/$/.test(path))allow(path,'falesie','documented_climbing_site');
+  if(climbingSites.length)allow('/falesie/','falesie','public_directory');
 
   return {decisions,reviewedLegacy};
 }
@@ -96,4 +100,23 @@ export function searchDecision(path,previouslyIndexable,policy){
   }
   if(/^\/catalogo\/sentieri\//.test(path))return {index:false,reason:'network_directory'};
   return {index:previouslyIndexable,reason:'existing_gate'};
+}
+
+/** One indexed parent dossier per useful climbing site, never the whole route
+ * graph. Site coordinates belong to the site, not a sector/access point.
+ */
+export function climbingSearchSites(records,registry){
+ const byId=new Map(records.map(r=>[r.id,r])),graded=new Set();
+ for(const row of registry.rows)if(row.kind==='route'&&nonempty(byId.get(row.id)?.gradeReported))graded.add(row.siteId);
+ return registry.rows.filter(row=>{
+  const r=byId.get(row.id),p=r?.point;
+  return row.kind==='site'&&r?.sourceOnly===false&&nonempty(r.name)&&/\p{L}/u.test(r.name)&&
+   p?.role==='source_reported_position'&&Number.isFinite(p.lat)&&Number.isFinite(p.lon)&&
+   Math.abs(p.lat)<=90&&Math.abs(p.lon)<=180&&https(r.sourceUrl)&&graded.has(row.id);
+ }).map(row=>row.path);
+}
+export function personSearchEligible(p){
+ return /^Q[1-9]\d*$/.test(p.id??'')&&nonempty(p.name)&&Array.isArray(p.roles)&&p.roles.length>0&&
+   nonempty(p.bio?.text)&&p.bio.text.trim().length>=100&&https(p.bio.sourceUrl)&&nonempty(p.bio.author)&&
+   /^CC BY(?:-SA)? [34]\.0$/.test(p.bio.licence??'')&&p.relations?.length>0;
 }
