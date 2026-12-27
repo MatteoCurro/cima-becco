@@ -329,7 +329,7 @@ export function ClimbingCuratedDossier({catalog,selected:baseSelected,links,topo
         subtype:r.kind==='site'?'crag':'sector'})),
     ...(approvedCoordinate?[{
        slug:'community-reviewed-coordinate:'+selected.id,
-       name:'Punto revisionato dalla community (v'+approvedState?.version+')',
+       name:'Punto condiviso dalla community (v'+approvedState?.version+')',
        lat:approvedCoordinate.lat,lng:approvedCoordinate.lng,
        subtype:selected.kind==='route'?'route':'crag',
        gradeReported:selected.gradeReported||undefined,
@@ -548,9 +548,9 @@ export function ClimbingCuratedDossier({catalog,selected:baseSelected,links,topo
              ' Non abbiamo un accesso verificato per questa entità.'}
         </p>
       </section>
-      {approvedState&&<section className="cb-climb-community-approved" aria-label="Revisione approvata">
-        <strong>Correzioni approvate dalla community · versione {approvedState.version}</strong>
-        <p>Le informazioni indicate sono state revisionate. Il catalogo sorgente e le versioni precedenti rimangono conservati.</p>
+      {approvedState&&<section className="cb-climb-community-approved" aria-label="Contributo della community">
+        <strong>Contributi della community · versione {approvedState.version}</strong>
+        <p>Informazioni condivise dagli utenti, non verificate automaticamente. Il catalogo sorgente e le versioni precedenti rimangono conservati.</p>
         <dl>{Object.entries(approvedState.facts).filter(([key])=>!['parentId'].includes(key))
           .slice(0,22).map(([key,value])=><div key={key}>
             <dt>{({'name':'Nome','gradeReported':'Grado','boltsCountReported':'Spit riportati',

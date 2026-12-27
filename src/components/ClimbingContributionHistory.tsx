@@ -37,7 +37,7 @@ export function ClimbingContributionHistory({userId,publicOnly=false}:{
  return <section className="cb-community-activity" aria-label="Modifiche alle falesie">
   <h2>{publicOnly?'Contributi alle falesie':'Le mie modifiche alle falesie'}</h2>
   {!publicOnly&&<p>Ogni proposta conserva il suo autore, la motivazione e la versione.
-    Nessuna modifica diventa un dato ufficiale senza revisione.</p>}
+    I contributi sono pubblici e distinguibili dai dati ufficiali.</p>}
   {loading&&<p role="status">Caricamento delle modifiche…</p>}
   {error&&<p role="alert">{error}</p>}
   {!loading&&!publicOnly&&<p className="cb-community-activity-summary">
@@ -54,7 +54,7 @@ export function ClimbingContributionHistory({userId,publicOnly=false}:{
   <ol>{proposals.map(item=><li key={item.id}>
     <a href={entityUrl(item.entity_id)}>{displayTitle(item.entity_id)}</a>
     <small>{actionName[item.action]} · {new Date(item.created_at).toLocaleDateString('it-IT')}
-      {' · '}<strong>{item.status==='approved'?'Approvata':
+      {' · '}<strong>{item.status==='approved'?'Pubblicata':
       item.status==='pending'?'In revisione':item.status==='rejected'?'Non accolta':'Superata'}</strong></small>
     {item.action!=='claim'&&<small>Campi:
       {' '}{Object.keys(item.patch).filter(k=>k!=='parentId').join(', ')}</small>}

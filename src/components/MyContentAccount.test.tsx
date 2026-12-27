@@ -8,6 +8,7 @@ vi.mock('../lib/auth',()=>({useAuthUser:()=>f.user,acceptSuggestedUsername:async
 vi.mock('../lib/myRoutes',()=>({useMyRoutes:()=>({routes:[],error:null,reload:()=>{}})}));
 vi.mock('./AtlasIcon',()=>({AtlasIcon:()=>null}));
 vi.mock('./SiteChrome',()=>({SiteFooter:()=>null,SiteHeader:()=> <header>Testata Cima Becco</header>}));
+vi.mock('./DossierManagementPage',()=>({DossierForAccount:()=>null}));
 vi.mock('./AccountRoutes',()=>({AccountRoutes:()=>null}));
 vi.mock('./AccountSaved',()=>({AccountSaved:()=>null}));
 vi.mock('./AccountStats',()=>({AccountStats:()=>null}));
@@ -63,8 +64,8 @@ test('private account links reach real sections; only an authorized paged list o
   const user:AuthUser={id:'owner-test',username:'nick-attuale',email:'fixture@example.test',
     providers:[],avatarUrl:null,createdAt:''};
   f.user=user;view.rerender(<AccountPage />);
-  expect(screen.getByRole('link',{name:'Contributi'}).getAttribute('aria-current')).toBe('page');
-  expect(screen.getByRole('heading',{name:'Schede assegnate',level:2})).toBeTruthy();
+  expect(screen.getByRole('link',{name:'Gestisci'}).getAttribute('aria-current')).toBe('page');
+  expect(screen.getByRole('heading',{name:'Le tue organizzazioni',level:2})).toBeTruthy();
   expect(screen.queryByText('COMMUNITY / IL MIO BECCO')).toBeNull();
   await screen.findByText('Schede assegnate non disponibili.');
   expect(f.reads).toEqual([]);
@@ -72,7 +73,7 @@ test('private account links reach real sections; only an authorized paged list o
   f.confirmed=true;
   fireEvent.click(screen.getByRole('button',{name:'Riprova'}));
   expect((await screen.findByRole('link',{name:'King Rock'})).getAttribute('href')).toBe('/palestre/king-rock-verona/');
-  expect(screen.getByRole('link',{name:'Gestisci scheda: King Rock'}).getAttribute('href')).toBe('/gestione/?tipo=gym&scheda=it-gym-0001');
+  expect(screen.getByRole('link',{name:'Gestisci scheda: King Rock'}).getAttribute('href')).toBe('/#account/gestisci?tipo=gym&scheda=it-gym-0001');
   expect(screen.queryByRole('link',{name:'Sala 20'})).toBeNull();
   const calls=f.reads[0][2] as unknown[][];
   expect(f.reads[0][1]).toBe('cima_org_assignments');

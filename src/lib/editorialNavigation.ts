@@ -54,5 +54,5 @@ export function editorialDossierHref(target:Target):string|null {
 
 export const DOSSIER_MANAGEMENT_ENABLED=import.meta.env.VITE_ORG_DOSSIER_MANAGEMENT_ENABLED==='true';
 export function dossierManagementHref(scope:ClaimScope):string {
-  return BASE+'gestione/?'+new URLSearchParams({tipo:scope.kind,scheda:scope.atlasId});
+  return BASE+'#account/gestisci?'+new URLSearchParams({tipo:scope.kind,scheda:scope.atlasId});
 }

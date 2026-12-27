@@ -6,7 +6,7 @@ export type ClimbingFactKey='name'|'parentId'|'gradeReported'|'gradeSystemReport
   'lengthReportedM'|'boltsCountReported'|'pitchesReported'|'rockTypeReported'|
   'boltingTypeReported'|'orientation'|'exposure'|'routeType'|'routeDescription'|
   'routeHeightM'|'approachNotes'|'parkingNotes'|'latitude'|'longitude'|
-  'coordinateRole'|'topoNotes'|'accessNotes'|'claimRole';
+  'coordinateRole'|'topoNotes'|'accessNotes'|'claimRole'|'__withdrawn';
 export type ClimbingPatch=Partial<Record<ClimbingFactKey,string|number|null>>;
 export type ClimbingState={
   entity_id:string;entity_kind:CuratedClimbingKind;version:number;
@@ -78,7 +78,7 @@ export async function readClimbingCommunitySites():Promise<ClimbingState[]>{
    .eq('entity_kind','site').like('entity_id','community:site:%')
    .order('updated_at',{ascending:false}).limit(150);
  if(error)throw error;
- return (data??[]) as ClimbingState[];
+ return ((data??[]) as ClimbingState[]).filter(row=>String(row.facts.__withdrawn)!=='true');
 }
 export async function submitClimbingContribution(args:{
  entityId:string|null;kind:CuratedClimbingKind;action:ClimbingAction;

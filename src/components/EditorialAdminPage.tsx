@@ -14,7 +14,7 @@ import {ClimbingModerationPanel} from './ClimbingModerationPanel';
 import {CommunitySocialModeration} from './CommunitySocialModeration';
 import {CommunityPhotoModeration} from './CommunityPhotoModeration';
 import {ClimbingPhotoModeration} from './ClimbingPhotoModeration';
-import {ClimbingTopoModeration} from './ClimbingTopoModeration';
+import {ClimbingLiveModeration} from './ClimbingLiveModeration';
 import { AuthModal } from './AuthModal';
 import { OrganizationEditorialCms } from './OrganizationEditorialCms';
 import { EditorialWorkspaceShell } from './EditorialWorkspaceShell';
@@ -98,7 +98,7 @@ function AdminSession({accountId}:{accountId:string}) {
     <LazyMedia workspaceNav={unifiedWorkspace} gymId={mediaView?.gymId}/>
   </Suspense> : overview ? <Suspense fallback={<p role="status">Apertura della console…</p>}>
     <LazyOverview key={overview} view={overview} accountId={accountId}/>
-  </Suspense> : moderation?<><ClimbingModerationPanel enabled={true}/><CommunitySocialModeration/><CommunityPhotoModeration/><ClimbingPhotoModeration/><ClimbingTopoModeration/></>:
+  </Suspense> : moderation?<><ClimbingLiveModeration/><ClimbingModerationPanel enabled={true}/><CommunitySocialModeration/><CommunityPhotoModeration/><ClimbingPhotoModeration/></>:
     generic?<CanonicalAtlasEditor key={generic.kind+':'+generic.id} scope={generic} onSelectedName={setSelectedName}/>:
     destination.mode==='catalog'&&requestedCategory?
       atlasV2PreviewEnabled()?<AtlasV2DatabaseCatalog key={requestedCategory} category={requestedCategory}/>:<PublicEditorialCatalog key={requestedCategory} category={requestedCategory}/>:

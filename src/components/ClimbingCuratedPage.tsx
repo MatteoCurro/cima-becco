@@ -314,8 +314,8 @@ export function ClimbingCuratedPage(){
     ...communityVisible.map(site => ({
       id: site.entity_id, href: '/falesie/?community=' + encodeURIComponent(site.entity_id),
       title: String(site.facts.name ?? 'Falesia community'),
-      eyebrow: 'FALESIA COMMUNITY REVISIONATA · V' + site.version,
-      summary: 'Contenuto community distinto dalla scheda ufficiale',
+      eyebrow: 'FALESIA COMMUNITY · V' + site.version,
+      summary: 'Contenuto community non verificato automaticamente',
       facts: [] as string[],
     })),
   ];

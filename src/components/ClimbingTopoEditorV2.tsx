@@ -177,8 +177,8 @@ export function ClimbingTopoEditorV2({photo,routes,userId,onDone,imageUrl,persis
         const value=old[routeId];if(!value)return old;
         return {...old,[routeId]:{...value,revision,saved:JSON.stringify(document)}};
       });
-      setSuccess((imageUrl&&!persistence?'Linea inviata per revisione':'Bozza privata salvata')+' · revisione '+revision+
-        ' · '+decodeTopoPath(path).length+' punti. Nessuna pubblicazione automatica.');
+      setSuccess((imageUrl&&!persistence?'Linea pubblicata':'Bozza privata salvata')+' · revisione '+revision+
+        ' · '+decodeTopoPath(path).length+' punti.'+(imageUrl&&!persistence?' Il contributo è pubblico.':' Nessuna pubblicazione automatica.'));
       setRevisions(null);
     }catch(e){setError(e instanceof Error?e.message:'Impossibile salvare la bozza.');}
     finally{setSaving(false);}
@@ -218,7 +218,7 @@ export function ClimbingTopoEditorV2({photo,routes,userId,onDone,imageUrl,persis
     onKeyDown={keys}>
     <header className="cb-topo-v2-header">
       <div><strong>EDITOR TOPO / V2</strong>
-        <p>{imageUrl&&!persistence?'Salvando invii la linea ai moderatori; diventa pubblica solo dopo verifica.':'Le linee sono proposte private in coordinate fotografiche, non GPS.'} Le linee di fonte restano inalterate.</p></div>
+        <p>{imageUrl&&!persistence?'Salvando pubblichi la linea: è un contributo non verificato e può essere rimosso.':'Le linee sono proposte private in coordinate fotografiche, non GPS.'} Le linee di fonte restano inalterate.</p></div>
       <button type="button" onClick={close} disabled={saving}>Chiudi editor</button>
     </header>
     <div className="cb-topo-v2-route-picker">
@@ -337,7 +337,7 @@ export function ClimbingTopoEditorV2({photo,routes,userId,onDone,imageUrl,persis
       <button type="button" className="cb-topo-v2-save"
         disabled={!valid||!dirty||saving||locked}
         aria-busy={saving} onClick={()=>{void save();}}>
-        {saving?'Salvataggio…':imageUrl&&!persistence?'Invia linea per revisione':'Salva nuova revisione privata'}</button>
+        {saving?'Salvataggio…':imageUrl&&!persistence?'Pubblica linea':'Salva nuova revisione privata'}</button>
       <button type="button" disabled={saving||revisionsBusy}
         onClick={()=>{void loadRevisions();}}>
         {revisionsBusy?'Caricamento…':'Storico revisioni'}

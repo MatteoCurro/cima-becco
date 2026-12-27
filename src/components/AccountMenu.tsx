@@ -135,6 +135,8 @@ export function AccountMenu({labelled=false}:{labelled?:boolean}={}) {
               <span>Profilo</span>
               {routes && <em>{routes.length}</em>}
             </a>
+            <a className="am-item" role="menuitem" tabIndex={-1} href={'/'+accountContentHref.tracks} onClick={()=>close(false)}><RouteLineIcon/><span>Le mie tracce</span></a>
+            <a className="am-item" role="menuitem" tabIndex={-1} href={'/'+accountContentHref.social} onClick={()=>close(false)}><UserIcon size={20}/><span>Amici e messaggi</span></a>
             <a className="am-item" role="menuitem" tabIndex={-1} href={'/'+accountHref.saved()} onClick={() => close(false)}>
               <HeartIcon size={20} />
               <span>Salvati</span>
@@ -147,7 +149,7 @@ export function AccountMenu({labelled=false}:{labelled?:boolean}={}) {
           </div>
           <div className="am-group muted">
             <a className="am-item" role="menuitem" tabIndex={-1} href={'/'+accountContentHref.assignments} onClick={()=>close(false)}>
-              <RouteLineIcon/><span>Schede assegnate</span>
+              <RouteLineIcon/><span>Le mie organizzazioni</span>
             </a>
             {user.isAdmin && <a className="am-item" role="menuitem" tabIndex={-1} href="/amministrazione/" onClick={()=>close(false)}>
               <GearIcon/><span>Amministrazione</span>

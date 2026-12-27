@@ -60,7 +60,7 @@ export function SiteHeader({ center = <SiteSearch />, sticky = false, floating =
       <div className="site-header-row">
         <div className={`site-header-left${floating ? ' cbv1-mobile-brand' : ''}`}><Wordmark /></div>
         <div className="site-header-center">{floating?<nav className="cbv1-header-links" aria-label="Navigazione principale">
-          <a href="/#map">Mappa</a><a href="/itinerari/">Itinerari</a><a href="/#rifugi">Rifugi</a><a href="/#pianifica">Pianifica</a>
+          <a href="/#map">Mappa</a><a href="/itinerari/">Itinerari</a><a href="/falesie/">Falesie</a><a href="/#rifugi">Rifugi</a><a href="/#pianifica">Pianifica</a>
         </nav>:center}</div>
         <div className="site-header-right">
           {minimal&&COMMUNITY_ACCOUNTS_READY&&<AccountMenu labelled={!compact}/>}
@@ -97,7 +97,7 @@ export function SiteHeader({ center = <SiteSearch />, sticky = false, floating =
                 <span className="megaHeading">IL FOCUS DEL GIORNO</span>
                 <a href="/" onClick={()=>setExploreOpen(false)}>Scopri la zona di oggi <ExternalLinkIcon size={20}/></a>
                 <a href="/#pianifica" onClick={()=>setExploreOpen(false)}>Pianifica un percorso <ExternalLinkIcon size={20}/></a>
-                <a href="/#import" onClick={event=>{setExploreOpen(false);openImportHere(event);}}>Carica GPX <ExternalLinkIcon size={20}/></a>
+                <a href="/#account/tracce" onClick={()=>setExploreOpen(false)}>Condividi una traccia <ExternalLinkIcon size={20}/></a>
                 {COMMUNITY_ACCOUNTS_READY&&<a href="/#account" onClick={()=>setExploreOpen(false)}>Il mio Becco <ExternalLinkIcon size={20}/></a>}
                 <StatisticsPreferencesButton className="cb-statistics-menu-link" onOpen={() => setExploreOpen(false)} />
               </section>

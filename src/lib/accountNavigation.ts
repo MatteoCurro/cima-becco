@@ -6,10 +6,11 @@ export const accountContentHref = {
   contributions: '#account/contributi',
   social: '#account/amici',
   tracks: '#account/tracce',
+  management: '#account/gestisci',
 } as const;
 
 export function accountContentView(hash: string) {
-  return hash.startsWith(accountContentHref.social) ? 'social' : hash===accountContentHref.tracks ? 'tracks' : hash === accountContentHref.assignments ? 'assignments'
+  return hash.startsWith(accountContentHref.management+'?') ? 'management' : hash.startsWith(accountContentHref.social) ? 'social' : hash===accountContentHref.tracks ? 'tracks' : hash === accountContentHref.assignments ? 'assignments'
     : hash === accountContentHref.contributions ? 'contributions' : 'overview';
 }
 
@@ -31,10 +32,11 @@ export function accountNavigation(hash: string, contentEnabled = true) {
 /** The private profile has exactly three primary destinations. Old deep links remain valid. */
 export function personalProfileNavigation(hash: string) {
   const links=accountNavigation(hash);
-  return links.filter(link=>link.id==='routes'||link.id==='saved'||link.id==='contributions'||link.id==='social'||link.id==='tracks')
-    .map(link=>({...link,label:link.id==='routes'?'Attività':link.id==='contributions'?'Contributi':link.label,
+  const order=['routes','tracks','social','saved','contributions','assignments'];
+  return links.filter(link=>order.includes(link.id)).sort((a,b)=>order.indexOf(a.id)-order.indexOf(b.id))
+    .map(link=>({...link,label:link.id==='routes'?'Attività':link.id==='tracks'?'Tracce':link.id==='social'?'Messaggi':link.id==='contributions'?'Contributi':link.id==='assignments'?'Gestisci':link.label,
       current:link.current||(link.id==='routes'&&hash.startsWith('#account/stats'))||
-        (link.id==='contributions'&&hash===accountContentHref.assignments)}));
+        (link.id==='assignments'&&hash.startsWith(accountContentHref.management+'?'))}));
 }
 
 export function publicProfileHref(handle: string) {

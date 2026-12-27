@@ -1,0 +1,11 @@
+import {useCallback,useEffect,useState} from 'react';
+import {supabase} from '../lib/api';
+type Contribution={id:string;entity_id:string;entity_kind:string;action:string;created_at:string;can_revoke:boolean};
+type Line={photo_id:string;route_id:string};
+export function ClimbingLiveModeration(){
+ const [items,setItems]=useState<Contribution[]>([]),[lines,setLines]=useState<Line[]>([]),[error,setError]=useState(''),[busy,setBusy]=useState(false);
+ const load=useCallback(async()=>{const [a,b]=await Promise.all([supabase.rpc('cima_admin_live_climbing'),supabase.from('cima_climbing_topo_published').select('photo_id,route_id').order('created_at',{ascending:false}).limit(100)]);if(a.error||b.error){setError('Impossibile caricare i contributi pubblicati.');return;}setError('');setItems((a.data??[]) as Contribution[]);setLines((b.data??[]) as Line[]);},[]);
+ useEffect(()=>{void load();},[load]);
+ const revoke=async(kind:'contribution'|'line',id:string,route?:string)=>{if(busy||!window.confirm('Vuoi rimuovere questo contenuto pubblico?'))return;setBusy(true);setError('');const result=kind==='contribution'?await supabase.rpc('cima_revoke_climbing_contribution',{p_id:id}):await supabase.rpc('cima_revoke_climbing_topo',{p_photo:id,p_route:route});if(result.error||result.data!==true)setError('Revoca non riuscita. Se ci sono modifiche successive, usa lo storico della scheda.');else await load();setBusy(false);};
+ return <section className="ac-card"><h2>Contenuti community pubblicati</h2><p>Foto, vie e modifiche sono pubblicate dagli utenti. Puoi ritirarle quando necessario.</p>{error&&<p role="alert">{error}</p>}<h3>Modifiche alle falesie</h3>{!items.length?<p>Nessun contributo recente.</p>:<ul>{items.map(item=><li key={item.id}><strong>{item.entity_kind} · {item.entity_id}</strong> · {new Date(item.created_at).toLocaleDateString('it-IT')} <button type="button" disabled={busy||!item.can_revoke} onClick={()=>void revoke('contribution',item.id)}>{item.can_revoke?'Revoca':'Modifiche successive presenti'}</button></li>)}</ul>}<h3>Linee sulle foto</h3>{!lines.length?<p>Nessuna linea pubblicata.</p>:<ul>{lines.map(line=><li key={line.photo_id+line.route_id}>{line.route_id} <button type="button" disabled={busy} onClick={()=>void revoke('line',line.photo_id,line.route_id)}>Ritira linea</button></li>)}</ul>}</section>;
+}

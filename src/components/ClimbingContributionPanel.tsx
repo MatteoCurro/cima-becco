@@ -126,7 +126,7 @@ export function ClimbingContributionPanel({selected,sitePoint=null,mapPicked=nul
    if(busy)return;
    setBusy(true);setError('');setMessage('');
    try{
-     if(!sourceUrl.trim()&&reason.trim().length<30)
+     if(mode==='claim'&&!sourceUrl.trim()&&reason.trim().length<30)
        throw Error('Aggiungi una fonte HTTPS oppure una spiegazione di almeno 30 caratteri.');
      let patch=mode==='claim'
        ?{claimRole:'route_setter' as const}:prepareClimbingPatch(draft);
@@ -155,7 +155,7 @@ export function ClimbingContributionPanel({selected,sitePoint=null,mapPicked=nul
      });
      setMessage(mode==='claim'
        ?'Richiesta di attribuzione inviata. Non conferisce privilegi prima della verifica.'
-       :'Proposta salvata con storico e in attesa di revisione. Il catalogo pubblico non viene modificato automaticamente.');
+       :'Contributo pubblicato nella community. Può essere modificato o rimosso dalla moderazione.');
      setDraft({});setReason('');setSourceUrl('');setConfirmedFingerprint(null);
    }catch(e){setError(e instanceof Error?e.message:'Impossibile inviare la proposta.');}
    finally{setBusy(false);}
@@ -196,7 +196,7 @@ export function ClimbingContributionPanel({selected,sitePoint=null,mapPicked=nul
      <div><small>ATLANTE COLLABORATIVO</small>
        <h2 id="cb-climb-collab-heading">{selected?'Conosci questa '+labels[selected.kind]+'?':'Manca una falesia?'}</h2>
        <p>Correggi i dati, documenta una via o aggiungi una nuova falesia.
-         Le proposte sono versionate e revisionate prima di essere pubblicate.</p></div>
+         I contributi sono visibili subito e possono essere corretti o rimossi.</p></div>
      <button type="button" aria-expanded={open} onClick={()=>{
        if(!user){onSignIn();return;}setOpen(value=>!value);
      }}>{open?'Chiudi':selected?'Proponi una modifica':'＋ Aggiungi una falesia'}</button>
@@ -221,7 +221,7 @@ export function ClimbingContributionPanel({selected,sitePoint=null,mapPicked=nul
        non viene controllata.</p>:<>
        <p className="cb-climb-collaboration-hint">
          {mode==='edit'?'Compila soltanto i dati da correggere, usando le opzioni suggerite oppure scrivendo liberamente.':
-         'Il nuovo elemento rimane in revisione; nessuna pagina viene creata automaticamente.'}
+         'Il nuovo elemento sarà visibile subito come contributo della community.'}
          {' '}I dati non disponibili restano sconosciuti, mai zero.</p>
        <div className="cb-climb-collaboration-map-action cb-climb-collaboration-point-first">
          {onPickModeChange&&<button type="button" className="cb-climb-map-pick-primary"
@@ -239,7 +239,7 @@ export function ClimbingContributionPanel({selected,sitePoint=null,mapPicked=nul
          {(draft.latitude&&draft.longitude)&&<small>
            <strong>Posizione selezionata:</strong> {Number(draft.latitude).toLocaleString('it-IT',{maximumFractionDigits:6})},
            {' '}{Number(draft.longitude).toLocaleString('it-IT',{maximumFractionDigits:6})}.
-           La proposta sarà verificata prima della pubblicazione.</small>}
+           La posizione sarà visibile come dato della community.</small>}
          {!onPickModeChange&&<span>La selezione grafica sarà disponibile sulla mappa della falesia.</span>}
        </div>
        <h3 className="cb-climb-editor-subheading">Informazioni principali</h3>
@@ -250,7 +250,7 @@ export function ClimbingContributionPanel({selected,sitePoint=null,mapPicked=nul
          aria-label="Controllo dei possibili duplicati" aria-live="polite">
          <h3>Verifica prima di proporre un nuovo elemento</h3>
          {duplicateMatches.length===0
-           ?<p>Non sono emerse corrispondenze nell'atlante G1 e nelle schede community revisionate. È un controllo indicativo, non una garanzia di unicità.</p>
+           ?<p>Non sono emerse corrispondenze nell'atlante G1 e nelle schede della community. È un controllo indicativo, non una garanzia di unicità.</p>
            :<>
              <p>{matchesCertain?'Identificativo già censito: utilizza la scheda esistente.':
                'Esistono nomi o posizioni che potrebbero riferirsi allo stesso elemento. Controllali prima di continuare.'}</p>
@@ -303,9 +303,9 @@ export function ClimbingContributionPanel({selected,sitePoint=null,mapPicked=nul
          placeholder={mode==='claim'?'Quale via hai aperto, quando, e come possiamo verificarlo?':
            'Spiega il dato corretto e come lo hai verificato.'}/></label>
      <div className="cb-climb-collaboration-footer">
-       <small>Serve un account verificato. Ogni proposta è attribuita, revisionata e reversibile.</small>
+       <small>Serve un account. I contributi sono attribuiti e possono essere revocati.</small>
        <button type="button" disabled={busy} onClick={()=>void submit()}>
-         {busy?'Invio…':'Invia proposta per revisione'}
+         {busy?'Invio…':mode==='claim'?'Invia richiesta':'Pubblica contributo'}
        </button>
      </div>
      {message&&<p role="status" className="cb-climb-collaboration-ok">{message}</p>}

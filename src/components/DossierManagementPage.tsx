@@ -10,15 +10,17 @@ import {EditorialWorkspacePanels} from './EditorialWorkspacePanels';
 import {SiteHeader} from './SiteChrome';
 import {OrganizationBoardWorkspaceSlot} from './OrganizationBoardWorkspaceSlot';
 import {OrganizationDescriptionProposal} from './OrganizationDescriptionProposal';
+import {OrganizationGalleryPanel} from './OrganizationGalleryPanel';
 import './organizationClaimRequest.css';
 
 const BASE=import.meta.env.BASE_URL;
 const accountLink={href:BASE+'#account',label:'Vai a Il mio Becco'};
 type Context={href:string;name:string;role:'manager'|'editor'|null;managerAssignment?:string};
 
-function DossierFrame({title='Gestisci scheda',description,href=accountLink.href,label=accountLink.label,children}:{
-  title?:string;description?:string;href?:string;label?:string;children:ReactNode;
+function DossierFrame({title='Gestisci scheda',description,href=accountLink.href,label=accountLink.label,children,embedded=false}:{
+  title?:string;description?:string;href?:string;label?:string;children:ReactNode;embedded?:boolean;
 }){
+  if(embedded)return <section className="cb-org-inline"><a href="/#account/assegnazioni">← Le mie organizzazioni</a><h2>{title}</h2>{description&&<p>{description}</p>}{href!==accountLink.href&&<p><a href={href}>{label}</a></p>}{children}</section>;
   return <><SiteHeader center={null}/>
     <EditorialWorkspaceShell context="Gestisci scheda" title={title} description={description}
       returnLink={{href,label}} navigation={[]}>
@@ -38,7 +40,7 @@ export function DossierManagementPage(){
     accountId={user.id} {...destination.scope}/>;
 }
 
-function DossierForAccount({kind,atlasId,accountId}:ClaimScope&{accountId:string}){
+export function DossierForAccount({kind,atlasId,accountId,embedded=false}:ClaimScope&{accountId:string;embedded?:boolean}){
   const [context,setContext]=useState<Context|null>();
   useEffect(()=>{
     const controller=new AbortController();
@@ -68,10 +70,10 @@ function DossierForAccount({kind,atlasId,accountId}:ClaimScope&{accountId:string
     return()=>controller.abort();
   },[kind,atlasId,accountId]);
 
-  if(!context)return <DossierFrame><p role="status">
+  if(!context)return <DossierFrame embedded={embedded}><p role="status">
     {context===null?'Scheda non disponibile.':'Verifica della scheda in corso…'}
   </p></DossierFrame>;
-  if(!context.role)return <DossierFrame title={context.name} href={context.href} label="Visualizza scheda">
+  if(!context.role)return <DossierFrame embedded={embedded} title={context.name} href={context.href} label="Visualizza scheda">
     <p role="status">Non risulta un incarico attivo per questa scheda.</p>
   </DossierFrame>;
 
@@ -80,10 +82,11 @@ function DossierForAccount({kind,atlasId,accountId}:ClaimScope&{accountId:string
       id:'bacheca',label:'Notizie e corsi',content:<OrganizationBoardWorkspaceSlot kind={kind} atlasId={atlasId}
         managerAssignment={context.managerAssignment} venueName={context.name} publicHref={context.href}/>,
     }]:[]),
+    ...(kind==='gym'&&context.role==='manager'?[{id:'foto',label:'Foto',content:<OrganizationGalleryPanel atlasId={atlasId}/>}]:[]),
     {id:'descrizione',label:'Descrizione',content:<OrganizationDescriptionProposal kind={kind}
       atlasId={atlasId} accountId={accountId} view="workspace"/>},
   ];
-  return <DossierFrame title={context.name} href={context.href} label="Visualizza scheda"
+  return <DossierFrame embedded={embedded} title={context.name} href={context.href} label="Visualizza scheda"
     description="Gestisci i contenuti della tua scheda.">
     <EditorialWorkspacePanels label="Contenuti della scheda" panels={panels}
       initial={window.location.hash==='#descrizione'?'descrizione':'bacheca'}/>

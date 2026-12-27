@@ -9,7 +9,7 @@ async function bounded(req:Request){const reader=req.body?.getReader();if(!reade
 const handler=withSupabase({auth:'user'},async(req,ctx)=>{
  if(req.method!=='POST')return answer(req,{error:'Method not allowed'},405);
  const owner=ctx.userClaims?.id;const {data:verified,error:authError}=await ctx.supabase.auth.getUser();
- if(authError||!owner||verified.user?.id!==owner||!verified.user.email_confirmed_at||verified.user.is_anonymous)return answer(req,{error:'Authentication required'},401);
+ if(authError||!owner||verified.user?.id!==owner||verified.user.is_anonymous)return answer(req,{error:'Authentication required'},401);
  let body;try{body=await bounded(req);}catch{return answer(req,{error:'Invalid request'},400);}
  if(!body||body.rights_confirmed!==true||typeof body.track_id!=='string'||!uuid.test(body.track_id)||!Number.isInteger(body.segment)||body.segment<0||body.segment>21||!Number.isInteger(body.point)||body.point<0||body.point>499999||typeof body.caption!=='string'||body.caption.length>300)return answer(req,{error:'Invalid request'},400);
  let bytes:Uint8Array;try{bytes=normalizeImage(body.image);}catch{return answer(req,{error:'Invalid image'},400);}
@@ -18,9 +18,8 @@ const handler=withSupabase({auth:'user'},async(req,ctx)=>{
  if(reserved.error||reserved.data!==true)return answer(req,{error:'Not available or quota reached'},429);
  const path=owner+'/'+id+'.jpg';const upload=await admin.storage.from('community-track-photos').upload(path,bytes,{contentType:'image/jpeg',cacheControl:'0',upsert:false});
  if(upload.error){await admin.from('cima_community_track_photos').delete().eq('id',id);return answer(req,{error:'Upload unavailable'},503);}
- // Publish only after the verified owner's normalized file is safely stored.
- // If the update fails, the existing moderation queue remains the fallback.
  const publish=await admin.from('cima_community_track_photos').update({status:'approved'}).eq('id',id).eq('owner_id',owner).select('id').maybeSingle();
- return answer(req,{id,status:publish.error||!publish.data?'pending':'approved'},200);
+ if(publish.error||!publish.data){await admin.storage.from('community-track-photos').remove([path]);await admin.from('cima_community_track_photos').delete().eq('id',id);return answer(req,{error:'Publication unavailable'},503);}
+ return answer(req,{id,status:'approved'},200);
 });
 Deno.serve(req=>req.method==='OPTIONS'?new Response(null,{status:204,headers:headers(req)}):handler(req));

@@ -4,7 +4,7 @@ import { accountHref, useAccountRoute, useHash } from '../lib/accountRoute';
 import { acceptSuggestedUsername, useAuthUser } from '../lib/auth';
 import { useMyRoutes } from '../lib/myRoutes';
 import { openImportHere } from '../lib/contribute';
-import { UploadIcon } from './icons';
+import { UploadIcon, UserIcon } from './icons';
 import { AccountIdentity, AccountProfileTabs } from './AccountIdentity';
 import {AtlasIcon} from './AtlasIcon';
 import { AccountRoutes } from './AccountRoutes';
@@ -19,6 +19,8 @@ import {CommunityTracks} from './CommunityTracks';
 
 import {MyContentAssignments,myContentView} from './MyContentAccount';
 import {accountContentHref} from '../lib/accountNavigation';
+import {readEditorialDestination} from '../lib/editorialNavigation';
+import {DossierForAccount} from './DossierManagementPage';
 
 export function AccountPage() {
   const user = useAuthUser();
@@ -29,7 +31,9 @@ export function AccountPage() {
   const [nameError, setNameError] = useState<string | null>(null);
   const view = route.page === 'account' ? route.view : 'routes';
 
-  const content = myContentView(useHash());
+  const hash=useHash();
+  const content = myContentView(hash);
+  const management=content==='management'?readEditorialDestination('?'+(hash.split('?')[1]??'')):null;
   const overview = view==='routes' && content==='overview';
 
   return (
@@ -37,6 +41,7 @@ export function AccountPage() {
         {user ? (
           <>
             <AccountIdentity user={user} view={view} showNavigation={!overview&&view!=='stats'} />
+            {overview&&<nav className="cb-personal-quick" aria-label="Azioni rapide"><a href={accountContentHref.tracks}><AtlasIcon name="route" size={18}/><span><strong>Condividi una traccia</strong><small>Carica un GPX e racconta l’uscita</small></span></a><a href={accountContentHref.social}><UserIcon size={18}/><span><strong>Amici e messaggi</strong><small>Ritrova le tue persone</small></span></a><a href={accountContentHref.assignments}><AtlasIcon name="hut" size={18}/><span><strong>Le mie organizzazioni</strong><small>Gestisci palestre e sezioni CAI</small></span></a></nav>}
             <div className="cb-personal-grid" data-view={overview?'activities':content!=='overview'?content:view}>
               {(overview||view==='stats'||view==='saved')&&<div className="cb-personal-main">
                 {(overview || view === 'stats') && <AccountCompleted key={user.id} userId={user.id} summaryOnly={view === 'stats'}
@@ -56,8 +61,9 @@ export function AccountPage() {
                     <AccountStats routes={routes} error={error} onRetry={reload} tab={route.statsTab} />
                   </details>}
               </div>}
+              {content==='management'&&<section className="cb-personal-main">{management?.mode==='target'?<DossierForAccount key={user.id+management.scope.atlasId} accountId={user.id} {...management.scope} embedded/>:<p>Organizzazione non disponibile.</p>}</section>}
               {content==='assignments'&&<section className="ac-card cb-my-content__body">
-                  <h2 className="ac-h2">Schede assegnate</h2>
+                  <h2 className="ac-h2">Le tue organizzazioni</h2>
                   <MyContentAssignments key={user.id} accountId={user.id} heading={false} />
                 </section>}
               {content==='contributions'&&<section className="cb-personal-main">
