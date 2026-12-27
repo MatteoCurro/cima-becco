@@ -19,6 +19,7 @@ type Props={
  duplicateSubjects?:readonly ClimbingDuplicateSubject[];
  onPickModeChange?:(picking:boolean)=>void;
  onSignIn:()=>void;
+ quickCreate?:{kind:CuratedClimbingKind;nonce:number}|null;
 };
 type FormMode='edit'|'claim'|'create';
 const labels:Record<CuratedClimbingKind,string>={site:'falesia',sector:'settore',subsector:'sottosettore',route:'via'};
@@ -46,7 +47,7 @@ const baseValue=(selected:ClimbingSubject|null,key:string)=>{
  const value=data[key];
  return typeof value==='string'||typeof value==='number'?String(value):undefined;
 };
-export function ClimbingContributionPanel({selected,sitePoint=null,mapPicked=null,duplicateSubjects=[],onPickModeChange,onSignIn}:Props){
+export function ClimbingContributionPanel({selected,sitePoint=null,mapPicked=null,duplicateSubjects=[],onPickModeChange,onSignIn,quickCreate}:Props){
  const user=useAuthUser();
  const [open,setOpen]=useState(false);
  const [mode,setMode]=useState<FormMode>(selected?'edit':'create');
@@ -110,6 +111,13 @@ export function ClimbingContributionPanel({selected,sitePoint=null,mapPicked=nul
    setMode(next);setDraft({});setError('');setMessage('');setConfirmedFingerprint(null);
    setCreateKind(optionsForCreate[0]??'site');
  }
+ useEffect(()=>{
+   if(!quickCreate)return;
+   if(!user){onSignIn();return;}
+   if(!optionsForCreate.includes(quickCreate.kind))return;
+   setMode('create');setCreateKind(quickCreate.kind);setDraft({});setError('');setMessage('');setOpen(true);
+   requestAnimationFrame(()=>document.getElementById('cb-climb-collaboration')?.scrollIntoView({behavior:'smooth',block:'start'}));
+ },[quickCreate?.nonce,user?.id]);
  function patchField(key:string,value:string){
    setDraft(previous=>({...previous,[key]:value}));
  }
@@ -183,7 +191,7 @@ export function ClimbingContributionPanel({selected,sitePoint=null,mapPicked=nul
        </>}
    {field.key==='gradeReported'&&!gradeHintScale&&<small>Seleziona prima la scala di difficoltà per avere suggerimenti contestuali. Un grado senza scala non è confrontabile.</small>}
  </label>;
- return <section className="cb-climb-collaboration" aria-labelledby="cb-climb-collab-heading">
+ return <section id="cb-climb-collaboration" className="cb-climb-collaboration" aria-labelledby="cb-climb-collab-heading">
    <div className="cb-climb-collaboration-head">
      <div><small>ATLANTE COLLABORATIVO</small>
        <h2 id="cb-climb-collab-heading">{selected?'Conosci questa '+labels[selected.kind]+'?':'Manca una falesia?'}</h2>
@@ -191,7 +199,7 @@ export function ClimbingContributionPanel({selected,sitePoint=null,mapPicked=nul
          Le proposte sono versionate e revisionate prima di essere pubblicate.</p></div>
      <button type="button" aria-expanded={open} onClick={()=>{
        if(!user){onSignIn();return;}setOpen(value=>!value);
-     }}>{open?'Chiudi':'Proponi una modifica'}</button>
+     }}>{open?'Chiudi':selected?'Proponi una modifica':'＋ Aggiungi una falesia'}</button>
    </div>
    {open&&user&&<div className="cb-climb-collaboration-form">
      <div className="cb-climb-collaboration-tabs" role="group" aria-label="Tipo di collaborazione">

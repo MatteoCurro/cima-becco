@@ -6,6 +6,8 @@ import {AlpineAtlasMap} from './AlpineAtlasMap';
 import {AuthModal} from './AuthModal';
 import {ClimbingVectorCover} from './ClimbingVectorCover';
 import {ClimbingContributionPanel} from './ClimbingContributionPanel';
+import {ClimbingCommunityGallery} from './ClimbingCommunityGallery';
+import {ClimbingCommunityChildren} from './ClimbingCommunityChildren';
 import {CLIMBING_FIELDS,type ClimbingState} from '../lib/climbingContributions';
 
 export function ClimbingCommunityDossier({state}:{state:ClimbingState}){
@@ -48,6 +50,8 @@ export function ClimbingCommunityDossier({state}:{state:ClimbingState}){
     <DetailFacts rows={rows}/>
     <p className="cb-climb-detail-footnote">I valori mancanti non sono stati stimati.</p>
    </section>
+   <ClimbingCommunityChildren parentId={selected.id} onSignIn={()=>setAuthOpen(true)}/>
+   <ClimbingCommunityGallery siteId={selected.id} routes={[]} onSignIn={()=>setAuthOpen(true)}/>
    <ClimbingContributionPanel selected={selected} sitePoint={sitePoint}
      mapPicked={point} onPickModeChange={setPicking} onSignIn={()=>setAuthOpen(true)}/>
   </DossierPageShell>

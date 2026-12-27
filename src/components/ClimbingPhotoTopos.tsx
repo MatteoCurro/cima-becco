@@ -38,7 +38,7 @@ function PhotoTopo({photo,openRoute,focusedRouteId,availableRoutes,userId,onSign
     const pictured=new Set(photo.routes.map(r=>r.curatedRouteId));
     const sectors=new Set(photo.routes.map(r=>byId.get(r.curatedRouteId)?.parentId).filter(Boolean));
     const candidates=rows.filter(r=>pictured.has(r.id)||(r.parentId&&sectors.has(r.parentId)));
-    return candidates.length?candidates:rows.filter(r=>pictured.has(r.id));
+    return candidates.length?candidates:photo.routes.length?rows.filter(r=>pictured.has(r.id)):rows;
   },[availableRoutes,photo.routes]);
   useEffect(()=>{
     if(focusedRouteId&&photo.routes.some(r=>r.curatedRouteId===focusedRouteId))
@@ -131,11 +131,11 @@ function PhotoTopo({photo,openRoute,focusedRouteId,availableRoutes,userId,onSign
     <div className="cb-photo-topo-controls">
       <div className="cb-photo-topo-summary">
         <div><strong>{photo.routes.length} {photo.routes.length===1?'linea':'linee'} sulla parete</strong>
-          <small>Seleziona una linea nella foto per nome, grado e dettagli.</small></div>
+          <small>{photo.routes.length?'Seleziona una linea nella foto per nome, grado e dettagli.':'Nessuna linea verificata su questa foto. Puoi proporne una.'}</small></div>
         {availableRoutes&&onSignIn&&<button type="button"
           className="cb-climb-authoring-toggle" aria-expanded={false}
           onClick={toggleEditing} disabled={broken}>
-          Disegna una via o correggi le altre
+          Disegna una via
         </button>}
       </div>
       {!userId&&availableRoutes&&onSignIn&&<small>Registrati o accedi per proporre una nuova linea sulla fotografia.</small>}
@@ -150,7 +150,12 @@ function PhotoTopo({photo,openRoute,focusedRouteId,availableRoutes,userId,onSign
 /** Show only G1 manually verified OSM<->curated route associations. */
 export function ClimbingPhotoTopos({catalog,routeIds,openRoute,focusedRouteId,
   availableRoutes,userId,onSignIn,extraCover}:Props){
-  const photos=approvedToposForRoutes(catalog,routeIds);
+  const verified=approvedToposForRoutes(catalog,routeIds);
+  const photos=[...verified];
+  if(extraCover?.role==='exact-site'&&!photos.some(photo=>photo.commonsFile===extraCover.commonsFile))photos.push({
+    commonsFile:extraCover.commonsFile,media:{author:extraCover.author,license:extraCover.license,
+      licenseUrl:extraCover.licenseUrl,sourcePageUrl:extraCover.sourcePageUrl,reviewedAt:'approved-cover-v1'},routes:[],
+  });
   const [chosenFile,setChosenFile]=useState<string|null>(null);
   const focusedPhoto=photos.find(p=>p.routes.some(r=>r.curatedRouteId===focusedRouteId));
   const activeFile=focusedPhoto?.commonsFile??(photos.some(p=>p.commonsFile===chosenFile)?chosenFile:photos[0]?.commonsFile);
@@ -174,7 +179,7 @@ export function ClimbingPhotoTopos({catalog,routeIds,openRoute,focusedRouteId,
           focusedRouteId={focusedRouteId} availableRoutes={availableRoutes}
           userId={userId} onSignIn={onSignIn}/>
       </div>)}
-      {extraCover&&!photos.some(p=>p.commonsFile===extraCover.commonsFile)&&
+      {extraCover&&extraCover.role==='local-rock-context'&&!photos.some(p=>p.commonsFile===extraCover.commonsFile)&&
         <figure className="cb-photo-topo-extra">
           <img src={coverSrc(extraCover,1000)} loading="lazy"
             alt={extraCover.role==='local-rock-context'

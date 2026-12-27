@@ -177,7 +177,7 @@ export function ClimbingTopoEditorV2({photo,routes,userId,onDone,imageUrl,persis
         const value=old[routeId];if(!value)return old;
         return {...old,[routeId]:{...value,revision,saved:JSON.stringify(document)}};
       });
-      setSuccess('Bozza privata salvata · revisione '+revision+
+      setSuccess((imageUrl&&!persistence?'Linea inviata per revisione':'Bozza privata salvata')+' · revisione '+revision+
         ' · '+decodeTopoPath(path).length+' punti. Nessuna pubblicazione automatica.');
       setRevisions(null);
     }catch(e){setError(e instanceof Error?e.message:'Impossibile salvare la bozza.');}
@@ -218,8 +218,7 @@ export function ClimbingTopoEditorV2({photo,routes,userId,onDone,imageUrl,persis
     onKeyDown={keys}>
     <header className="cb-topo-v2-header">
       <div><strong>EDITOR TOPO / V2</strong>
-        <p>Le linee sono proposte private in coordinate fotografiche, non GPS.
-          Le linee di fonte restano inalterate.</p></div>
+        <p>{imageUrl&&!persistence?'Salvando invii la linea ai moderatori; diventa pubblica solo dopo verifica.':'Le linee sono proposte private in coordinate fotografiche, non GPS.'} Le linee di fonte restano inalterate.</p></div>
       <button type="button" onClick={close} disabled={saving}>Chiudi editor</button>
     </header>
     <div className="cb-topo-v2-route-picker">
@@ -338,7 +337,7 @@ export function ClimbingTopoEditorV2({photo,routes,userId,onDone,imageUrl,persis
       <button type="button" className="cb-topo-v2-save"
         disabled={!valid||!dirty||saving||locked}
         aria-busy={saving} onClick={()=>{void save();}}>
-        {saving?'Salvataggio…':'Salva nuova revisione privata'}</button>
+        {saving?'Salvataggio…':imageUrl&&!persistence?'Invia linea per revisione':'Salva nuova revisione privata'}</button>
       <button type="button" disabled={saving||revisionsBusy}
         onClick={()=>{void loadRevisions();}}>
         {revisionsBusy?'Caricamento…':'Storico revisioni'}
@@ -355,8 +354,8 @@ export function ClimbingTopoEditorV2({photo,routes,userId,onDone,imageUrl,persis
     {success&&<p className="cb-climb-editor-success" role="status">{success}</p>}
     {error&&<p className="cb-climb-editor-error" role="alert">{error}</p>}
     </>}
-    <small>Provenienza della fotografia: {persistence?'Archivio privato Cima Becco':'Wikimedia Commons'} · {photo.media.author} · {photo.media.license}
-      {!persistence&&<> · <a href={photo.media.sourcePageUrl} target="_blank" rel="noopener noreferrer">scheda originale</a></>}. Una sosta disegnata o condivisa non certifica la sicurezza
+    <small>Provenienza della fotografia: {persistence?'Archivio privato Cima Becco':imageUrl?'Fotografia della community':'Wikimedia Commons'} · {photo.media.author} · {photo.media.license}
+      {!persistence&&!imageUrl&&<> · <a href={photo.media.sourcePageUrl} target="_blank" rel="noopener noreferrer">scheda originale</a></>}. Una sosta disegnata o condivisa non certifica la sicurezza
         dell'ancoraggio. La revisione editoriale è indipendente dal salvataggio.</small>
   </section>;
 }
