@@ -40,6 +40,20 @@ create policy friend_select on public.cima_friendships for select to authenticat
 create policy friend_insert on public.cima_friendships for insert to authenticated with check(sender_id=(select auth.uid()) and status='pending' and cima_social_private.unblocked(sender_id,receiver_id) and exists(select 1 from public.cima_public_profiles p where p.user_id=receiver_id and p.is_public));
 create policy friend_accept on public.cima_friendships for update to authenticated using(receiver_id=(select auth.uid()) and status='pending' and cima_social_private.unblocked(sender_id,receiver_id)) with check(receiver_id=(select auth.uid()) and status='accepted' and accepted_at is not null and cima_social_private.unblocked(sender_id,receiver_id));
 create policy friend_remove on public.cima_friendships for delete to authenticated using(sender_id=(select auth.uid()) or receiver_id=(select auth.uid()));
+create table cima_social_private.friendship_attempts(owner_id uuid not null references auth.users(id) on delete cascade,created_at timestamptz not null default clock_timestamp());
+alter table cima_social_private.friendship_attempts enable row level security;
+revoke all on cima_social_private.friendship_attempts from public,anon,authenticated;
+create index friendship_attempts_owner on cima_social_private.friendship_attempts(owner_id,created_at desc);
+create function cima_social_private.friendship_rate_limit() returns trigger language plpgsql security definer set search_path='' as $$
+begin
+ if (select auth.uid()) is distinct from new.sender_id then raise exception 'authentication required'; end if;
+ perform pg_advisory_xact_lock(hashtextextended(new.sender_id::text,3));
+ if (select count(*) from cima_social_private.friendship_attempts where owner_id=new.sender_id and created_at>clock_timestamp()-interval '1 day')>=20 then raise exception 'Troppi inviti, riprova domani'; end if;
+ insert into cima_social_private.friendship_attempts(owner_id) values(new.sender_id);
+ return new;
+end $$;
+revoke all on function cima_social_private.friendship_rate_limit() from public,anon,authenticated;
+create trigger friendship_rate_limit before insert on public.cima_friendships for each row execute function cima_social_private.friendship_rate_limit();
 create function cima_social_private.end_blocked_friendship() returns trigger language plpgsql security definer set search_path='' as $$
 begin
  delete from public.cima_friendships f where (f.sender_id=new.owner_id and f.receiver_id=new.blocked_id) or (f.sender_id=new.blocked_id and f.receiver_id=new.owner_id);

@@ -41,7 +41,23 @@ revoke all on function public.cima_community_public_tracks(text[],integer,text) 
 grant execute on function public.cima_community_public_tracks(text[],integer,text) to anon,authenticated;
 insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types)
  values ('community-tracks','community-tracks',false,32000000,array['application/gzip']);
-create policy community_track_upload on storage.objects for insert to authenticated with check(bucket_id='community-tracks' and (storage.foldername(name))[1]=(select auth.uid())::text and name ~ '^[0-9a-f-]{36}/[0-9a-f-]{36}\.gpx\.gz$');
+create table cima_social_private.track_upload_attempts(owner_id uuid not null references auth.users(id) on delete cascade,created_at timestamptz not null default clock_timestamp());
+alter table cima_social_private.track_upload_attempts enable row level security;
+revoke all on cima_social_private.track_upload_attempts from public,anon,authenticated;
+create index community_track_upload_attempts_owner on cima_social_private.track_upload_attempts(owner_id,created_at desc);
+create function cima_social_private.reserve_track_upload() returns boolean language plpgsql volatile security definer set search_path='' as $$
+declare owner uuid:=(select auth.uid());
+begin
+ if owner is null then return false; end if;
+ perform pg_advisory_xact_lock(hashtextextended(owner::text,2));
+ if (select count(*) from cima_social_private.track_upload_attempts a where a.owner_id=owner and a.created_at>clock_timestamp()-interval '1 day')>=20 then return false; end if;
+ if (select count(*) from storage.objects o where o.bucket_id='community-tracks' and (storage.foldername(o.name))[1]=owner::text)>=200 then return false; end if;
+ insert into cima_social_private.track_upload_attempts(owner_id) values(owner);
+ return true;
+end $$;
+revoke all on function cima_social_private.reserve_track_upload() from public,anon;
+grant execute on function cima_social_private.reserve_track_upload() to authenticated;
+create policy community_track_upload on storage.objects for insert to authenticated with check(bucket_id='community-tracks' and (storage.foldername(name))[1]=(select auth.uid())::text and name ~ '^[0-9a-f-]{36}/[0-9a-f-]{36}\.gpx\.gz$' and cima_social_private.reserve_track_upload());
 create policy community_track_owner_read on storage.objects for select to authenticated using(bucket_id='community-tracks' and (storage.foldername(name))[1]=(select auth.uid())::text);
 create policy community_track_public_read on storage.objects for select to anon,authenticated using(bucket_id='community-tracks' and exists(select 1 from public.cima_community_tracks t where t.storage_path=name and t.visible));
 create policy community_track_owner_remove on storage.objects for delete to authenticated using(bucket_id='community-tracks' and (storage.foldername(name))[1]=(select auth.uid())::text);

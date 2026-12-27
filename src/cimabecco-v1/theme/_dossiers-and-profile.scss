@@ -44,6 +44,12 @@
 .cb-profile-public-metrics span {display:grid;gap:4px;}
 .cb-profile-public-metrics strong {font:700 clamp(24px,3vw,38px)/1 var(--cbv1-font-display);}
 .cb-profile-public-metrics small {font:500 12px/1.3 var(--cbv1-font-body);}
+.cb-profile-tracks {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:18px;}
+.cb-profile-track {display:flex;flex-direction:column;gap:12px;color:inherit;text-decoration:none;border-top:1px solid var(--cbv1-line);padding-top:12px;}
+.cb-profile-track img {width:100%;aspect-ratio:4/3;object-fit:cover;}
+.cb-profile-track span {display:grid;gap:5px;}
+.cb-profile-track strong {font:700 19px/1.15 var(--cbv1-font-display);overflow-wrap:anywhere;}
+.cb-profile-track small {font:500 12px/1.35 var(--cbv1-font-body);}
 .cb-profile-social-actions {display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
 .cb-social__layout {display:grid;grid-template-columns:minmax(200px,1fr) minmax(0,2fr);gap:24px;}
 .cb-social__layout ul,.cb-social__messages {list-style:none;padding:0;}

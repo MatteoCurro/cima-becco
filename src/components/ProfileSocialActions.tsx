@@ -18,7 +18,7 @@ export function ProfileSocialActions({userId}:{userId:string}){
   else if(kind==='accept'&&relation){const {data,error}=await supabase.from('cima_friendships').update({status:'accepted',accepted_at:new Date().toISOString()}).eq('id',relation.id).select('id');if(error||!data?.length)throw error??Error();setRelation({...relation,status:'accepted'});}
   else if(kind==='cancel'&&relation){const {data,error}=await supabase.from('cima_friendships').delete().eq('id',relation.id).select('id');if(error||!data?.length)throw error??Error();setRelation(null);}
   else if(kind==='block'){const {error}=await supabase.from('cima_social_blocks').insert({owner_id:user.id,blocked_id:userId});if(error)throw error;setRelation(null);setAvailable(false);}
- }catch{setError('Operazione non riuscita. Riprova tra poco.');}finally{setBusy(false);}};
+ }catch{setError('Operazione non riuscita. Puoi inviare fino a 20 richieste al giorno.');}finally{setBusy(false);}};
  return <div className="cb-profile-social-actions">
   {!relation&&<button className="ac-btn primary" disabled={busy} onClick={()=>void act('request')}>Chiedi amicizia</button>}
   {relation?.status==='pending'&&relation.receiver_id===user.id&&<><button className="ac-btn primary" disabled={busy} onClick={()=>void act('accept')}>Accetta amicizia</button><button className="ac-btn soft" disabled={busy} onClick={()=>void act('cancel')}>Rifiuta</button></>}

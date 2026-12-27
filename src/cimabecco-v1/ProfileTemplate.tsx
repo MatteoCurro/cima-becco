@@ -4,6 +4,7 @@ import { DossierTemplate } from './DossierTemplate';
 import { DossierPageShell } from './DossierPageShell';
 import { useActivitySpotlight } from './ActivitySpotlight';
 import {activityName} from '../lib/communityTracks';
+import {ProfileTrackPhoto} from '../components/ProfileTrackPhoto';
 
 /** All records in this component must already pass the public projection RLS.
  * It never fetches a route, profile, photo or GPS coordinate itself. */
@@ -24,7 +25,7 @@ export function ProfileTemplate({
   activities:readonly PublicProfileActivity[];
   feed?:readonly PublicProfileActivity[];
   feedAvailable?:boolean;
-  tracks?:readonly {id:string;title:string;activity:string}[];
+  tracks?:readonly {id:string;title:string;activity:string;photo_path?:string}[];
   history?:ReactNode;
   cover?:ReactNode;
   actions?:ReactNode;
@@ -81,7 +82,7 @@ export function ProfileTemplate({
       metrics={<div className="cb-profile-public-metrics"><span><strong>{feed.length}</strong><small>attività mostrate</small></span><span><strong>{activities.length}</strong><small>preferiti mostrati</small></span></div>}
       actions={actions}
       sections={[
-        ...(tracks.length?[{id:'cbv1-profile-tracks',title:'LE TRACCE CONDIVISE.',content:<div className="cbv1-profile__activities">{tracks.map(track=><div className="cbv1-profile__activity cbv1-profile__activity--feed" key={track.id}><a href={'/#attivita/'+track.id}><strong>{track.title}</strong><small>{activityName(track.activity)} · GPX della community</small></a></div>)}</div>}]:[]),
+        ...(tracks.length?[{id:'cbv1-profile-tracks',title:'LE TRACCE CONDIVISE.',content:<div className="cb-profile-tracks">{tracks.map(track=><a className="cb-profile-track" href={'/#attivita/'+track.id} key={track.id}>{track.photo_path&&<ProfileTrackPhoto path={track.photo_path}/>}<span><strong>{track.title}</strong><small>{activityName(track.activity)} · GPX della community</small></span></a>)}</div>}]:[]),
         {id:'cbv1-profile-feed',eyebrow:'DIARIO PUBBLICO',title:'LE ATTIVITÀ CONDIVISE.',content:feed.length?<ol className="cbv1-profile__activities">{feed.map(item=><li className="cbv1-profile__activity cbv1-profile__activity--feed" key={item.id}>
           {item.href?<a href={item.href}><strong>{item.name}</strong><small>{item.detail}{item.date?' · '+new Date(item.date).toLocaleDateString('it-IT'):''}</small></a>:<span className="cbv1-profile__activity-info"><strong>{item.name}</strong><small>{item.detail}{item.date?' · '+new Date(item.date).toLocaleDateString('it-IT'):''}</small></span>}
         </li>)}</ol>:<p>{feedAvailable?'Nessuna attività condivisa per ora.':'Diario pubblico temporaneamente non disponibile.'}</p>},
