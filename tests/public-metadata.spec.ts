@@ -5,7 +5,7 @@ test.skip(process.env.CB_HOME_PREVIEW !== '1', 'uses exact built canonical HTML 
 
 const examples: Array<[string, RegExp, boolean?]> = [
   ['/', /Sentieri, trekking e arrampicata/i],
-  ['/route/osm-hiking-1115956/', /Da Pian di Munciogn.*624.*GPX/i],
+  ['/route/osm-hiking-1115956/', /Da Pian di Munciogn.*624.*GPX/i, true],
   ['/ferrate/amicizia-cima-sat/', /Ferrata.*Amicizia/i],
   ['/palestre/sportler-climbing-center-silea/', /MoveLab.*Silea/i, true],
   ['/falesie/col-rodella/', /Falesia.*Col Rodella/i, true],

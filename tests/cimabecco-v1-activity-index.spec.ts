@@ -1,3 +1,4 @@
+import {personPermalink} from '../src/lib/personPermalink.mjs';
 import {expect,test} from '@playwright/test';
 
 const sections=['itinerari','sci-alpinismo','vie-alpinistiche','alpinisti'] as const;
@@ -22,7 +23,7 @@ for(const kind of sections){
    await page.locator('.cbv1-rail__filters input[type=search]').fill(item.name);
    await expect(page.locator('.cbv1-row').first()).toContainText(item.name);
    if(item.path)await expect(page.locator('.cbv1-row').first()).toHaveAttribute('href',item.path);
-   else await expect(page.locator('.cbv1-row').first()).toHaveAttribute('href','/alpinisti/#wikidata-'+item.id.toLowerCase());
+   else await expect(page.locator('.cbv1-row').first()).toHaveAttribute('href',personPermalink(item.name,item.id));
    await page.locator('.cbv1-rail__filters input[type=search]').fill('nonexistent-zzzzzzzz');
    await expect(page.locator('.cbv1-row')).toHaveCount(0);
   }
@@ -54,6 +55,7 @@ for(const kind of sections.filter(k=>k!=='alpinisti')){
   // Exercise the same app route and transport against a clearly synthetic fixture
   // only in that case; production smoke still uses the real published record.
   let item=data.rows.find(r=>r.path.startsWith('/'+kind+'/'));
+  const synthetic=!item;
   if(!item){
    item={name:'Percorso sintetico di collaudo',path:'/'+kind+'/test-c2c-900000000/',gpxPath:'data/atlas/c2c-route-gpx/c2c-900000000.gpx'};
    const shell=await (await page.request.get('/'+kind+'/')).text();
@@ -69,7 +71,13 @@ for(const kind of sections.filter(k=>k!=='alpinisti')){
   await expect(page.locator('.cbv1-metrics')).toBeVisible();
   await expect(page.locator('.cb-atlas-map-wrap[data-presentation=detail]')).toBeVisible();
   await expect(page.getByRole('link',{name:'Scarica GPX'})).toHaveAttribute('href','/'+item.gpxPath);
-  await expect(page.locator('meta[name=robots]')).toHaveAttribute('content','noindex,follow');
+  const sitemap=await (await page.request.get('/sitemap.xml')).text();
+  // A synthetic dossier is served the directory shell, so its robots tag
+  // follows that shell's real URL rather than the deliberately fake path.
+  const seoPath=synthetic?'/'+kind+'/':item.path;
+  const listed=sitemap.includes('<loc>https://www.cimabecco.it'+seoPath+'</loc>');
+  if(listed)await expect(page.locator('meta[name=robots][content*=noindex]')).toHaveCount(0);
+  else await expect(page.locator('meta[name=robots]')).toHaveAttribute('content','noindex,follow');
   await page.setViewportSize({width:390,height:850});
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(393);
   await expect(page.locator('.cbv1-dossier__title')).toBeVisible();
@@ -89,6 +97,8 @@ test('A documented mountaineer opens a real V1 dossier at the existing deep link
  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(393);
  await page.getByRole('link',{name:'Tutti gli alpinisti'}).click();
  await expect(page.locator('.cbv1-shell--index')).toBeVisible();
+ await page.goto('/alpinisti/#wikidata-'+data.rows[0].id.toLowerCase());
+ await expect(page.locator('.cbv1-dossier__title')).toHaveText(data.rows[0].name);
 });
 
 test('Relations use the common dossier rail, exact shard, clear labels and responsive layout',async({page})=>{
