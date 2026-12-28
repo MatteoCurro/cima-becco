@@ -560,6 +560,7 @@ export function RoutePanel({ placement = 'map', onToggleDock, fullDetail = false
       {fullDetail&&<DetailJumpNav items={[
         {id:'cb-route-summary',label:'In breve',icon:'route'},
         {id:'cb-route-elevation',label:'Altimetria',icon:'mountain'},
+        {id:'cb-route-sun',label:'Sole',icon:'mountain'},
         ...(route.stops?.length?[{id:'cb-route-destinations',label:'Rifugi e paesi',icon:'house' as const}]:[]),
         ...(route.waterSources?.length?[{id:'cb-route-water',label:'Acqua',icon:'water' as const}]:[]),
         {id:'cb-route-technical',label:'Dettagli',icon:'compass'},
@@ -616,7 +617,7 @@ export function RoutePanel({ placement = 'map', onToggleDock, fullDetail = false
         )}
       </div>
 
-      {fullDetail&&<SolarExposure points={route.coordinates} durationMinutes={estimate.minutes}/>}
+      {(fullDetail||expanded)&&<div id={fullDetail?'cb-route-sun':undefined}><SolarExposure name={route.name} points={route.coordinates} durationMinutes={estimate.minutes}/></div>}
 
       {!fullDetail && route.photos?.[0] && <figure className="cima-route-cover">
         <img src={route.photos[0].url} alt={route.photos[0].caption || displayTitle} loading="lazy" />

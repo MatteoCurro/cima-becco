@@ -11,16 +11,19 @@ test('la mappa ibrida mostra e rimuove le ombre calcolate su mobile',async({page
  await page.goto('/tests/fixtures/solar-map.html');
  try{await page.waitForFunction(()=>Boolean((window as unknown as {mapReady:boolean}).mapReady),null,{timeout:12000});}catch{throw Error('Mappa non inizializzata: '+JSON.stringify(errors));}
  await expect.poll(()=>demRequests,{timeout:20000}).toBeGreaterThan(0);
- await page.waitForFunction(()=>{const m=(window as unknown as {testMap:{isSourceLoaded:(id:string)=>boolean}}).testMap;return m.isSourceLoaded('cb-satellite-tiles');},null,{timeout:30000});
- await page.getByRole('button',{name:'☀ Sole e ombra'}).click();
+ await page.waitForFunction(()=>{const m=(window as unknown as {testMap:{isSourceLoaded:(id:string)=>boolean}}).testMap;return m.isSourceLoaded('cb-hybrid-tiles');},null,{timeout:30000});
+ await page.getByRole('button',{name:'Sole e ombra'}).click();
  await page.getByLabel('Data del sole').fill('2026-06-21');
  await page.getByLabel('Ora del sole').evaluate((node:HTMLInputElement)=>{node.value='720';node.dispatchEvent(new Event('input',{bubbles:true}));});
  await expect(page.locator('.cb-solar-panel p[role=status]')).toContainText('raggio 6 km',{timeout:45000});
- const state=await page.evaluate(()=>{const w=window as unknown as {testMap:{getLayer:(id:string)=>unknown;getLayoutProperty:(id:string,name:string)=>unknown};checkTerrain:()=>boolean};return {layer:!!w.testMap.getLayer('cb-solar-shadow'),hybrid:w.testMap.getLayoutProperty('cb-satellite-base','visibility'),terrain:w.checkTerrain()};});
+ const state=await page.evaluate(()=>{const w=window as unknown as {testMap:{getLayer:(id:string)=>unknown;getLayoutProperty:(id:string,name:string)=>unknown};checkTerrain:()=>boolean};return {layer:!!w.testMap.getLayer('cb-solar-shadow'),hybrid:w.testMap.getLayoutProperty('cb-hybrid-base','visibility'),terrain:w.checkTerrain()};});
  expect(state).toEqual({layer:true,hybrid:'visible',terrain:true});
- await page.getByRole('button',{name:'☀ Sole e ombra'}).click();
+ const base=await page.evaluate(()=>{const w=window as unknown as {testMap:{getStyle:()=>{layers:{id:string}[]};getLayoutProperty:(id:string,n:string)=>unknown;getPaintProperty:(id:string,n:string)=>unknown};setBase:(mode:string)=>void};const m=w.testMap;const order=m.getStyle().layers.map(l=>l.id);const hybrid={topo:m.getLayoutProperty('cb-topographic-base','visibility'),opacity:m.getPaintProperty('cb-topographic-base','raster-opacity'),above:order.indexOf('cb-topographic-base')>order.indexOf('cb-hybrid-base')};w.setBase('satellite');return {hybrid,sat:m.getLayoutProperty('cb-satellite-base','visibility'),hybridOff:m.getLayoutProperty('cb-hybrid-base','visibility'),topoOff:m.getLayoutProperty('cb-topographic-base','visibility')};});
+ expect(base).toEqual({hybrid:{topo:'visible',opacity:0.34,above:true},sat:'visible',hybridOff:'none',topoOff:'none'});
+ expect(await page.getByRole('button',{name:'Anima'}).count()).toBe(0);
+ await page.getByRole('button',{name:'Sole e ombra'}).click();
  expect(await page.evaluate(()=>!!(window as unknown as {testMap:{getSource:(id:string)=>unknown}}).testMap.getSource('cb-solar-shadow-source'))).toBe(true);
- await page.getByRole('button',{name:'☀ Sole e ombra'}).click();
+ await page.getByRole('button',{name:'Sole e ombra'}).click();
  await page.getByRole('button',{name:'Disattiva',exact:true}).click();
  expect(await page.evaluate(()=>!(window as unknown as {testMap:{getSource:(id:string)=>unknown}}).testMap.getSource('cb-solar-shadow-source'))).toBe(true);
  expect(errors).toEqual([]);

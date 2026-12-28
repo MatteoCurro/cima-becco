@@ -51,7 +51,7 @@ export function HomeV1({routes}:{routes:Route[]}){
  const [loaded,setLoaded]=useState(false);
  const [focusRoute,setFocusRoute]=useState<Route|null>(null);
  const [pitch3d,setPitch3d]=useState(true);
- const [basemap,setBasemap]=useState<MountainBasemap>('satellite');
+ const [basemap,setBasemap]=useState<MountainBasemap>('hybrid');
  const [terrainAvailable,setTerrainAvailable]=useState(true);
  const [hovered,setHovered]=useState<string|null>(null);
  const [camera,setCamera]=useState<{lat:number;lng:number}|null>(null);
@@ -190,7 +190,7 @@ export function HomeV1({routes}:{routes:Route[]}){
        routePreviewHref={route=>focusItems.find(item=>item.slug==='route:'+route.slug)?.href??null}
        fitNaturalPoints maxFitNaturalZoom={13} initialPointZoom={11.5}
        highlightedNaturalSlug={hovered}
-       initialBasemap="satellite" controlledHomeBasemap={basemap}
+       initialBasemap="hybrid" controlledHomeBasemap={basemap}
        onHomeBasemapChange={setBasemap} onHomeProjectionChange={setPitch3d}
        homeAtmosphere={lastGoodAtmosphere}
        pitch={pitch3d&&terrainAvailable?61:0} onCameraSettled={setCamera}

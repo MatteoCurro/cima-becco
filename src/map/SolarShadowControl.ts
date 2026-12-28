@@ -34,26 +34,23 @@ export class SolarShadowControl implements IControl {
   constructor(private readonly baseLayerIds:Set<string>){}
   private root!:HTMLDivElement;private map!:MlMap;private button!:HTMLButtonElement;private panel!:HTMLDivElement;
   private date!:HTMLInputElement;private hour!:HTMLInputElement;private label!:HTMLOutputElement;private status!:HTMLParagraphElement;
-  private abort:AbortController|null=null;private worker:Worker|null=null;private timer=0;private generation=0;private playing=false;private active=false;private grid:Grid|null=null;private canvas:HTMLCanvasElement|null=null;
+  private abort:AbortController|null=null;private worker:Worker|null=null;private timer=0;private generation=0;private active=false;private grid:Grid|null=null;private canvas:HTMLCanvasElement|null=null;
   onAdd(map:MlMap){this.map=map;const root=this.root=document.createElement('div');root.className='maplibregl-ctrl cb-solar-control';
-    root.innerHTML='<button type="button" class="cb-solar-toggle" aria-expanded="false" aria-pressed="false">☀ Sole e ombra</button><div class="cb-solar-panel" hidden><label>Data <input type="date" aria-label="Data del sole"></label><label>Ora <output></output><input type="range" min="0" max="1435" step="5" aria-label="Ora del sole"></label><div class="cb-solar-actions"><button type="button" data-action="now">Adesso</button><button type="button" data-action="play" aria-pressed="false">▶ Anima</button></div><div class="cb-solar-actions"><button type="button" data-action="close">Riduci</button><button type="button" data-action="off">Disattiva</button></div><p role="status">Ombre del terreno stimate.</p></div>';
+    root.innerHTML='<button type="button" class="cb-solar-toggle" aria-expanded="false" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42M6.35 17.65l-1.42 1.42"/></svg> Sole e ombra</button><div class="cb-solar-panel" hidden><label>Data <input type="date" aria-label="Data del sole"></label><label>Ora <output></output><input type="range" min="0" max="1435" step="5" aria-label="Ora del sole"></label><div class="cb-solar-actions"><button type="button" data-action="now">Adesso</button></div><div class="cb-solar-actions"><button type="button" data-action="close">Riduci</button><button type="button" data-action="off">Disattiva</button></div><p role="status">Ombre del terreno stimate.</p></div>';
     this.button=root.querySelector('.cb-solar-toggle')!;this.panel=root.querySelector('.cb-solar-panel')!;this.date=root.querySelector('input[type=date]')!;this.hour=root.querySelector('input[type=range]')!;this.label=root.querySelector('output')!;this.status=root.querySelector('p')!;
     const now=calendarNow();this.date.value=now.date;this.hour.value=String(Math.floor(now.minutes/5)*5);this.updateLabel();
-    this.button.onclick=()=>{this.panel.hidden=!this.panel.hidden;this.button.setAttribute('aria-expanded',String(!this.panel.hidden));if(this.panel.hidden)this.stopPlay();else if(!this.active){this.active=true;this.button.classList.add('is-active');this.button.setAttribute('aria-pressed','true');this.schedule(0);}};
-    root.querySelector<HTMLButtonElement>('[data-action=close]')!.onclick=()=>{this.stopPlay();this.panel.hidden=true;this.button.setAttribute('aria-expanded','false');};
+    this.button.onclick=()=>{this.panel.hidden=!this.panel.hidden;this.button.setAttribute('aria-expanded',String(!this.panel.hidden));if(!this.panel.hidden&&!this.active){this.active=true;this.button.classList.add('is-active');this.button.setAttribute('aria-pressed','true');this.schedule(0);}};
+    root.querySelector<HTMLButtonElement>('[data-action=close]')!.onclick=()=>{this.panel.hidden=true;this.button.setAttribute('aria-expanded','false');};
     root.querySelector<HTMLButtonElement>('[data-action=off]')!.onclick=()=>{this.clear();this.panel.hidden=true;this.button.setAttribute('aria-expanded','false');};
-    this.hour.oninput=()=>{this.stopPlay();this.updateLabel();this.schedule(250);};this.date.onchange=()=>{this.stopPlay();this.schedule(0);};
-    root.querySelector<HTMLButtonElement>('[data-action=now]')!.onclick=()=>{this.stopPlay();const current=calendarNow();this.date.value=current.date;this.hour.value=String(Math.floor(current.minutes/5)*5);this.updateLabel();this.schedule(0);};
-    root.querySelector<HTMLButtonElement>('[data-action=play]')!.onclick=()=>{if(this.playing){this.stopPlay();return;}this.playing=true;this.syncPlay();this.schedule(0);};
+    this.hour.oninput=()=>{this.updateLabel();this.schedule(250);};this.date.onchange=()=>{this.schedule(0);};
+    root.querySelector<HTMLButtonElement>('[data-action=now]')!.onclick=()=>{const current=calendarNow();this.date.value=current.date;this.hour.value=String(Math.floor(current.minutes/5)*5);this.updateLabel();this.schedule(0);};
     for(const event of ['click','mousedown','touchstart','dblclick'])root.addEventListener(event,e=>e.stopPropagation());
     map.on('moveend',this.move);return root;
   }
   onRemove(){this.clear();this.map.off('moveend',this.move);this.root.remove();}
-  private move=(event:unknown)=>{if((event as {terrainReanchor?:boolean})?.terrainReanchor)return;if(this.active){const box=this.map.getBounds(),corners=this.grid?.coordinates;const covered=Boolean(corners&&box.getWest()>=corners[0][0]&&box.getEast()<=corners[1][0]&&box.getNorth()<=corners[0][1]&&box.getSouth()>=corners[2][1]);if(!covered)this.grid=null;this.stopPlay();if(!covered&&this.map.getLayer(LAYER))this.map.setLayoutProperty(LAYER,'visibility','none');this.schedule(350);}};
+  private move=(event:unknown)=>{if((event as {terrainReanchor?:boolean})?.terrainReanchor)return;if(this.active){const box=this.map.getBounds(),corners=this.grid?.coordinates;const covered=Boolean(corners&&box.getWest()>=corners[0][0]&&box.getEast()<=corners[1][0]&&box.getNorth()<=corners[0][1]&&box.getSouth()>=corners[2][1]);if(!covered)this.grid=null;if(!covered&&this.map.getLayer(LAYER))this.map.setLayoutProperty(LAYER,'visibility','none');this.schedule(350);}};
   private updateLabel(){const n=Number(this.hour.value);this.label.textContent=`${String(Math.floor(n/60)).padStart(2,'0')}:${String(n%60).padStart(2,'0')}`;}
-  private syncPlay(){const b=this.root.querySelector<HTMLButtonElement>('[data-action=play]')!;b.textContent=this.playing?'■ Ferma':'▶ Anima';b.setAttribute('aria-pressed',String(this.playing));}
-  private stopPlay(){this.playing=false;this.syncPlay();}
-  private clear(){this.active=false;this.button.classList.remove('is-active');this.button.setAttribute('aria-pressed','false');this.stopPlay();this.generation++;window.clearTimeout(this.timer);this.abort?.abort();this.worker?.terminate();this.abort=null;this.worker=null;this.grid=null;this.canvas=null;if(this.map.getLayer(LAYER))this.map.removeLayer(LAYER);if(this.map.getSource(SOURCE))this.map.removeSource(SOURCE);}
+  private clear(){this.active=false;this.button.classList.remove('is-active');this.button.setAttribute('aria-pressed','false');this.generation++;window.clearTimeout(this.timer);this.abort?.abort();this.worker?.terminate();this.abort=null;this.worker=null;this.grid=null;this.canvas=null;if(this.map.getLayer(LAYER))this.map.removeLayer(LAYER);if(this.map.getSource(SOURCE))this.map.removeSource(SOURCE);}
   private schedule(delay:number){this.generation++;window.clearTimeout(this.timer);this.abort?.abort();this.worker?.terminate();this.worker=null;const generation=this.generation;this.timer=window.setTimeout(()=>void this.render(generation),delay);}
   private async render(generation:number){
     this.abort=new AbortController();const signal=this.abort.signal;this.status.textContent='Calcolo delle ombre…';
@@ -73,7 +70,6 @@ export class SolarShadowControl implements IControl {
       this.map.setLayoutProperty(LAYER,'visibility','visible');
       const source=this.map.getSource(SOURCE) as CanvasSource;source.setCoordinates(grid.coordinates);source.play();source.pause();this.map.triggerRepaint();
       this.status.textContent=position.altitude<=0?'Sole sotto l’orizzonte.':'Ombra del terreno stimata · raggio 6 km';
-      if(this.playing){this.hour.value=String((Number(this.hour.value)+30)%1440);this.updateLabel();this.schedule(350);}
-    }catch(error){if(!signal.aborted&&generation===this.generation){this.stopPlay();this.status.textContent=error instanceof Error?error.message:'Ombre non disponibili.';}}
+    }catch(error){if(!signal.aborted&&generation===this.generation){this.status.textContent=error instanceof Error?error.message:'Ombre non disponibili.';}}
   }
 }

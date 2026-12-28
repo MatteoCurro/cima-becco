@@ -41,3 +41,5 @@
 .cb-solar-panel p{margin:8px 0 0;font-size:12px}
 
 .cb-solar-actions+.cb-solar-actions{margin-top:6px}
+
+.cb-solar-toggle svg{vertical-align:middle;margin-right:5px;flex-shrink:0}
