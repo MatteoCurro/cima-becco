@@ -56,6 +56,7 @@ export class SolarShadowControl implements IControl {
   private async render(generation:number){
     this.abort=new AbortController();const signal=this.abort.signal;this.status.textContent='Calcolo delle ombre…';
     try{
+      if(!this.date.value)throw Error('Scegli una data.');
       const grid=this.grid??await loadGrid(this.map,signal);if(signal.aborted||generation!==this.generation)return;this.grid=grid;
       const centre=this.map.getCenter(),position=solarPosition(romeTime(this.date.value,Number(this.hour.value)),centre.lat,centre.lng);
       const worker=this.worker=new Worker(new URL('./solarShadow.worker.ts',import.meta.url),{type:'module'});
