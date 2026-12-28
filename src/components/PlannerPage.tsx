@@ -67,14 +67,15 @@ export function PlannerPage() {
 
   useEffect(() => { void loadAlpinePlaces().then(data => setPlaces(data.places)).catch(()=>setPlaces([])); }, []);
 
+  const hasPeakQuery = poiQuery.trim().length >= 3;
   useEffect(() => {
-    if (poiQuery.trim().length < 3 || peaks.length) return;
+    if (!hasPeakQuery || peaks.length) return;
     const controller = new AbortController();
     void fetch(import.meta.env.BASE_URL+'data/peaks/search.json', {signal:controller.signal})
       .then(r=>{if(!r.ok)throw Error('Indice non disponibile');return r.json();})
       .then(data=>{if(Array.isArray(data))setPeaks(data);}).catch(()=>{});
     return ()=>controller.abort();
-  }, [poiQuery, peaks.length]);
+  }, [hasPeakQuery, peaks.length]);
   const matchingPeaks = useMemo(() => {
     const q=poiQuery.trim().toLocaleLowerCase('it');
     if(q.length<3)return [];
