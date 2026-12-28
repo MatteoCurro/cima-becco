@@ -40,3 +40,6 @@
  .wordmark-text{font-size:clamp(17px,5vw,25px)}.brandShape svg{width:27px;height:27px}
  .site-footer__meta{display:grid}.site-footer__meta nav{gap:2px 14px}
 }
+@media(max-width:350px){
+ .cbv1-floating-nav-root .wordmark-text{display:none}
+}
