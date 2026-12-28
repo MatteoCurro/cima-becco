@@ -1,0 +1,7 @@
+.cb-refuge-manager-services{margin:20px 0}
+.cb-refuge-manager-services ul{list-style:none;padding:0;margin:12px 0;border-top:1px solid var(--cbv1-line,#d9dfd9)}
+.cb-refuge-manager-services li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--cbv1-line,#d9dfd9)}
+.cb-refuge-manager-services li>div{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.cb-refuge-manager-services button{min-height:44px;padding:0 10px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+.cb-refuge-manager-services strong:first-letter{text-transform:uppercase}
+.cb-refuge-manager-services .cb-service-switch{display:inline-flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}

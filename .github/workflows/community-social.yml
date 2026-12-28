@@ -4,6 +4,8 @@ on:
     paths:
       - '.github/workflows/community-social.yml'
       - 'scripts/test_community_social.mjs'
+      - 'scripts/test_refuge_community_management.mjs'
+      - 'tests/community-entry-mobile.spec.ts'
       - 'src/components/Community*'
       - 'src/components/ProfileSocialActions*'
       - 'src/lib/communityTracks*'
@@ -28,9 +30,11 @@ jobs:
           deno-version: v2.x
       - run: npm ci
       - name: Isolated PostgreSQL permissions and privacy
-        run: npm run test:community-db
+        run: |
+          npm run test:community-db
+          node scripts/test_refuge_community_management.mjs
       - name: Community UI and GPX tests
-        run: npx vitest run src/components/ProfileSocialActions.test.tsx src/components/CommunityEditorialIndex.test.tsx src/components/PublicProfilePage.test.tsx src/lib/communityTracks.test.ts src/lib/accountNavigation.test.ts
+        run: npx vitest run src/components/ProfileSocialActions.test.tsx src/components/CommunityEditorialIndex.test.tsx src/components/PublicProfilePage.test.tsx src/lib/communityTracks.test.ts src/lib/accountNavigation.test.ts src/components/CommunitySuggestion.test.tsx src/components/RefugeManagerServices.test.tsx
       - name: Check image validation function
         run: deno check --node-modules-dir=none supabase/functions/community-track-photo/index.ts
       - name: Verify server-side image normalization
@@ -79,6 +83,13 @@ jobs:
           psql_local < supabase/migrations/*_community_tracks.sql
           psql_local < supabase/migrations/*_community_track_photos.sql
           psql_local < supabase/migrations/*_community_track_upload_owner_fix.sql
+          psql_local <<'SQL'
+          create table public.cima_atlas_entities(kind text,atlas_id text,display_name text,path text,publication_state text);
+          insert into public.cima_atlas_entities values ('refuge','cai:12345','Rifugio prova','/rifugi/rifugio-prova/','published');
+          SQL
+          psql_local < supabase/migrations/20261203210600_cima_org_access_v1.sql
+          psql_local < supabase/migrations/20261204150000_cima_org_claim_review_no_replacement_v1.sql
+          psql_local < supabase/migrations/*_refuge_community_management.sql
           psql_local -c "notify pgrst, 'reload schema';"
       - name: Exercise authenticated users and actual Storage policies
         shell: bash
@@ -91,3 +102,23 @@ jobs:
         run: |
           npx --yes supabase@2.98.2 stop --no-backup --workdir "$RUNNER_TEMP/community-native" || true
           rm -f "$RUNNER_TEMP/community-native.env" "$RUNNER_TEMP/community-start.log"
+
+  mobile-entry:
+    runs-on: ubuntu-24.04
+    container:
+      image: mcr.microsoft.com/playwright:v1.63.0-noble
+      options: --ipc=host
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - name: Check entry points on mobile
+        env:
+          VITE_SUPABASE_URL: https://unconfigured.invalid
+          VITE_SUPABASE_KEY: unconfigured-public-key
+          VITE_COMMUNITY_ACCOUNTS_ENABLED: 'true'
+        run: npx playwright test tests/community-entry-mobile.spec.ts --project=chromium --project=webkit

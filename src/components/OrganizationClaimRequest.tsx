@@ -18,11 +18,11 @@ export function OrganizationClaimRequest({kind, atlasId}: ClaimScope) {
   if (!COMMUNITY_ACCOUNTS_READY || !user || !canonicalClaimScope({kind,atlasId})) return null;
   const key=user.id + ':' + kind + ':' + atlasId;
   return <><ClaimForAccount key={'claim:'+key} accountId={user.id} kind={kind} atlasId={atlasId} />
-    <OrganizationDescriptionProposal key={'proposal:'+key} accountId={user.id} kind={kind} atlasId={atlasId}
-      view={DOSSIER_MANAGEMENT_ENABLED?'launcher':'inline'} /></>;
+    {kind!=='refuge'&&<OrganizationDescriptionProposal key={'proposal:'+key} accountId={user.id} kind={kind} atlasId={atlasId}
+      view={DOSSIER_MANAGEMENT_ENABLED?'launcher':'inline'} />}</>;
 }
 
-function ClaimForAccount({kind, atlasId, accountId}: ClaimScope & {accountId: string}) {
+export function ClaimForAccount({kind, atlasId, accountId}: ClaimScope & {accountId: string}) {
   const [access, setAccess] = useState<ClaimAccess>();
   const [opened, setOpened] = useState(false);
   const [evidence, setEvidence] = useState('');

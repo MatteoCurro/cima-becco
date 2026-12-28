@@ -335,7 +335,7 @@ export function ClimbingCuratedPage(){
           La scheda non è ancora disponibile nel catalogo.
         </p>}
       </>}
-      afterList={<ClimbingContributionPanel selected={null} mapPicked={communityPick}
+      afterList={<ClimbingContributionPanel selected={null} mapPicked={communityPick} quickCreate={params.get('contribuisci')==='site'?{kind:'site',nonce:1}:null}
         duplicateSubjects={duplicateSubjects}
         onPickModeChange={setCommunityPickEnabled}
         onSignIn={() => setCommunityAuthOpen(true)}/>}
@@ -399,7 +399,7 @@ export function ClimbingCuratedPage(){
         <div className="cb-curated-layout">
           <section className="cb-curated-list" aria-label="Falesie pubblicate">
             {filterToolbar}
-            <ClimbingContributionPanel selected={null} mapPicked={communityPick}
+            <ClimbingContributionPanel selected={null} mapPicked={communityPick} quickCreate={params.get('contribuisci')==='site'?{kind:'site',nonce:1}:null}
               duplicateSubjects={duplicateSubjects}
               onPickModeChange={setCommunityPickEnabled}
               onSignIn={()=>setCommunityAuthOpen(true)}/>

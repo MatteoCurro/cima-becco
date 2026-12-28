@@ -28,7 +28,7 @@ export const readMyAssignments:MyAssignmentsLoad = async (accountId,page,signal)
     const joined=row.cima_org_targets;
     const target=(joined && typeof joined==='object' && !Array.isArray(joined)) ? joined as Record<string,unknown> : {};
     const {id,kind,atlas_id:atlasId,role}=row;
-    if (typeof id!=='string' || (kind!=='gym'&&kind!=='cai') ||
+    if (typeof id!=='string' || (kind!=='gym'&&kind!=='cai'&&kind!=='refuge') ||
       typeof atlasId!=='string' || (role!=='manager'&&role!=='editor') ||
       !canonicalClaimScope({kind,atlasId}) || target.active!==true || target.kind!==kind ||
       target.atlas_id!==atlasId || typeof target.slug!=='string' ||

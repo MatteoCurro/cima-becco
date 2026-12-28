@@ -6,6 +6,7 @@ import './fontAwesome.css';
 import { FaIcon } from './FaIcon';
 import { openImportHere } from '../lib/contribute';
 import { AccountMenu } from './AccountMenu';
+import {ContributionLauncher} from './CommunitySuggestion';
 import { COMMUNITY_ACCOUNTS_READY } from '../lib/communityAccess';
 import { HeaderControls } from './HeaderControls';
 import { ExternalLinkIcon, MenuIcon, CloseIcon } from './icons';
@@ -63,6 +64,7 @@ export function SiteHeader({ center = <SiteSearch />, sticky = false, floating =
           <a href="/#map">Mappa</a><a href="/itinerari/">Itinerari</a><a href="/falesie/">Falesie</a><a href="/#rifugi">Rifugi</a><a href="/#pianifica">Pianifica</a>
         </nav>:center}</div>
         <div className="site-header-right">
+          {COMMUNITY_ACCOUNTS_READY&&<ContributionLauncher/>}
           {minimal&&COMMUNITY_ACCOUNTS_READY&&<AccountMenu labelled={!compact}/>}
           {minimal&&COMMUNITY_ACCOUNTS_READY&&<span className="cbv1-floating-divider" aria-hidden="true"/>}
           <button type="button" className="site-header-cta cb-explore-trigger" ref={triggerRef} aria-controls="cb-explore-menu" aria-expanded={exploreOpen} onClick={() => setExploreOpen(v => !v)}>Esplora <MenuIcon size={19}/></button>

@@ -1,6 +1,6 @@
 import { supabase } from './api';
 
-export type ClaimScope = {kind: 'gym' | 'cai'; atlasId: string};
+export type ClaimScope = {kind: 'gym' | 'cai' | 'refuge'; atlasId: string};
 export type ClaimStatus = 'requested' | 'approved' | 'rejected' | 'withdrawn';
 export type ClaimSnapshot = {status: ClaimStatus};
 export type ClaimAccess =
@@ -11,7 +11,8 @@ export type ClaimResult = 'requested' | 'duplicate' | 'unverified' | 'assigned' 
 export function canonicalClaimScope({kind, atlasId}: ClaimScope): boolean {
   return typeof atlasId === 'string' && atlasId.length <= 160 &&
     (kind === 'gym' ? /^it-gym-[0-9]+$/.test(atlasId)
-      : kind === 'cai' && /^org:cai:(sezione|sottosezione):[a-zA-Z0-9-]+$/.test(atlasId));
+      : kind === 'cai' ? /^org:cai:(sezione|sottosezione):[a-zA-Z0-9-]+$/.test(atlasId)
+      : kind === 'refuge' && /^(?:osm:(?:node|way|relation):[1-9]\d*|cai:[1-9]\d*)$/.test(atlasId));
 }
 
 export async function verifiedSession(accountId: string, signal: AbortSignal) {
@@ -29,6 +30,11 @@ export async function readOwnClaim(scope: ClaimScope, accountId: string, signal:
   const identity = await verifiedSession(accountId, signal);
   if (!identity || signal.aborted) return {mode:'inactive'};
   const auth = 'Bearer ' + identity.token;
+  if (scope.kind === 'refuge' && !identity.confirmed) return {mode:'unverified'};
+  if (scope.kind === 'refuge') {
+    const result = await supabase.rpc('cima_org_ensure_refuge_target',{p_atlas_id:scope.atlasId}).setHeader('Authorization',auth).abortSignal(signal);
+    if (result.error || result.data !== true) return {mode:'inactive'};
+  }
   const target = await supabase.from('cima_org_targets').select('atlas_id')
     .eq('kind', scope.kind).eq('atlas_id', scope.atlasId).eq('active', true)
     .setHeader('Authorization',auth).abortSignal(signal).maybeSingle();

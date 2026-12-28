@@ -17,7 +17,7 @@ export function readEditorialDestination(search: string): EditorialDestination {
   const params=new URLSearchParams(search);
   const kinds=params.getAll('tipo'),ids=params.getAll('scheda');
   if (!kinds.length&&!ids.length) return {mode:'catalog'};
-  if (kinds.length!==1||ids.length!==1||(kinds[0]!=='gym'&&kinds[0]!=='cai')) return {mode:'invalid'};
+  if (kinds.length!==1||ids.length!==1||(kinds[0]!=='gym'&&kinds[0]!=='cai'&&kinds[0]!=='refuge')) return {mode:'invalid'};
   const scope={kind:kinds[0],atlasId:ids[0]} satisfies ClaimScope;
   return canonicalClaimScope(scope) ? {mode:'target',scope} : {mode:'invalid'};
 }
@@ -47,7 +47,7 @@ export function editorialAdminHref(scope?:EditorialScope):string {
 
 /** Only an active canonical registry row may supply the public slug, never the URL input. */
 export function editorialDossierHref(target:Target):string|null {
-  if(!target.active||!canonicalEditorialScope({kind:target.kind,atlasId:target.atlas_id})||
+  if(!target.active||!(target.kind==='refuge'?canonicalClaimScope({kind:'refuge',atlasId:target.atlas_id}):canonicalEditorialScope({kind:target.kind,atlasId:target.atlas_id}))||
      !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(target.slug)||target.slug.length>160) return null;
   return BASE+(target.kind==='gym'?'palestre/':target.kind==='cai'?'sezioni-cai/':target.kind==='refuge'?'rifugi/':'bivacchi/')+target.slug+'/';
 }

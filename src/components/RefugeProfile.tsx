@@ -18,6 +18,8 @@ import { FaIcon, type FaIconName } from './FaIcon';
 import { RefugeGallery } from './RefugeGallery';
 import { NearbyAtlasPlaces } from './NearbyAtlasPlaces';
 import { HutClaimRequest } from './HutClaimRequest';
+import {RefugePublicServices} from './RefugeManagerServices';
+import {shelterEditorialIdentity} from '../lib/shelterEditorialIdentity.mjs';
 import { scrollToDetailSection } from '../lib/detailNavigation';
 import { formatAtlasFact, type AtlasFact } from '../lib/atlasDossier';
 import { REFUGE_AMENITIES, refugeFact, refugeOverview } from '../lib/refugeEditorial';
@@ -261,6 +263,7 @@ export function RefugeProfile({place:basePlace,routes,loadingRoutes,nearbyPlaces
           <FactLines place={place} keys={['heatingTypeReported','waterSourceTypeReported']}/>
         </div>}
     </RefugeBlock>}
+    {!isShelter&&shelterEditorialIdentity(place)?.atlasId&&<RefugePublicServices atlasId={shelterEditorialIdentity(place)!.atlasId}/>}
     <RefugeBlock id="cb-refuge-access" kicker="NEL TERRITORIO" title="Come arrivare e sentieri" icon="person-hiking">
       {place.access&&<p className="cb-refuge-section-intro"><strong>Accesso:</strong> {place.access}</p>}
       {hasAccessDetails&&<FactLines place={place} keys={['accessTrailRef','accessDifficultyOfficial','accessDurationOfficial']}/>}

@@ -36,4 +36,19 @@ r=await c.client.from('cima_community_track_photos').update({status:'approved'})
 r=await anon.storage.from('community-track-photos').download(photoPath);assert(!r.error&&!!r.data,'Foto approvata non disponibile');
 r=await a.client.from('cima_community_tracks').update({visible:false}).eq('id',tid);if(r.error)throw r.error;
 await forbidden(anon.storage.from('community-track-photos').download(photoPath),'Foto scaricabile dopo revoca traccia');
+// Refuge claim -> admin approval -> scoped service -> public read -> revocation.
+r=await a.client.rpc('cima_org_ensure_refuge_target',{p_atlas_id:'cai:12345'});assert(!r.error&&r.data===true,'Target rifugio non disponibile');
+r=await a.client.rpc('cima_org_request_claim',{p_kind:'refuge',p_atlas_id:'cai:12345',p_evidence_note:'Gestore di prova verificabile'});assert(!r.error&&r.data?.id,'Richiesta rifugio fallita');
+const claimId=r.data.id;
+r=await c.client.rpc('cima_org_review_claim',{p_claim_id:claimId,p_decision:'approved',p_review_note:'Verifica di prova',p_role:'editor'});assert(!r.error,'Revisione del rifugio fallita');
+r=await a.client.from('cima_org_assignments').select('id').eq('kind','refuge').eq('atlas_id','cai:12345').single();assert(!r.error&&r.data?.id,'Incarico non leggibile nel profilo');const refugeAssignment=r.data.id;
+r=await a.client.rpc('cima_org_set_refuge_service',{p_atlas_id:'cai:12345',p_service:'wifi',p_available:true});assert(!r.error,'Aggiornamento servizio fallito');
+r=await anon.from('cima_refuge_services').select('service,available,updated_at').eq('atlas_id','cai:12345');assert(!r.error&&r.data?.[0]?.available===true,'Servizio non pubblico');
+await forbidden(b.client.rpc('cima_org_set_refuge_service',{p_atlas_id:'cai:12345',p_service:'wifi',p_available:false}),'Un estraneo modifica i servizi');
+r=await c.client.rpc('cima_org_revoke',{p_assignment_id:refugeAssignment,p_reason:'Fine verifica'});assert(!r.error,'Revoca fallita');
+r=await anon.from('cima_refuge_services').select('service').eq('atlas_id','cai:12345');assert(!r.error&&!r.data.length,'Servizio visibile dopo revoca');
+r=await a.client.rpc('cima_submit_community_suggestion',{p_kind:'gym',p_name:'Palestra prova',p_latitude:null,p_longitude:null,p_note:''});assert(!r.error&&r.data,'Invio proposta fallito');const suggestionId=r.data;
+r=await b.client.from('cima_community_suggestions').select('id').eq('id',suggestionId);assert(!r.error&&!r.data.length,'Proposta privata leggibile da terzi');
+await forbidden(b.client.rpc('cima_review_community_suggestion',{p_id:suggestionId,p_status:'processed'}),'Un utente può moderare');
+r=await c.client.rpc('cima_review_community_suggestion',{p_id:suggestionId,p_status:'processed'});assert(!r.error&&r.data===true,'Revisione proposta fallita');
 console.log('Real local Supabase Auth + Storage: richieste, chat, blocco, GPX, foto e revoca verificati');

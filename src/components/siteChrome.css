@@ -31,12 +31,20 @@
 .site-footer a:hover,.site-footer-link:hover{color:var(--cbv1-pink)}
 @media(max-width:730px){
  .site-header-row{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"brand actions" "search search";gap:7px 8px;padding:8px 12px}
- .site-header-left{grid-area:brand}.site-header-right{grid-area:actions;gap:4px}.site-header-center{grid-area:search}
- .site-header-center:empty,.cbv1-floating-nav-root :is(.site-header-right>.account,.site-header-center){display:none}
+ .site-header-left{grid-area:brand}.site-header-right{grid-area:actions;gap:2px}.site-header-center{grid-area:search}
+ .site-header-center:empty,.cbv1-floating-nav-root .site-header-center{display:none}
  .site-header .site-header-cta{min-width:40px;padding:0 8px}.site-header-right .cb-plan-link,.site-header-cta-label{display:none}
  .cbv1-floating-nav-root,.cbv1-floating-nav-root .site-header{background:var(--cbv1-surface);color:var(--cbv1-green)}
  .cbv1-floating-nav-root .site-header{border-bottom:1px solid var(--cbv1-line)}
  .cbv1-floating-nav-root .site-header-row{height:var(--cbv1-mobile-header);padding:0 14px}
- .wordmark-text{font-size:clamp(19px,6vw,25px)}.brandShape svg{width:27px;height:27px}
+ .wordmark-text{font-size:clamp(17px,5vw,25px)}.brandShape svg{width:27px;height:27px}
  .site-footer__meta{display:grid}.site-footer__meta nav{gap:2px 14px}
+}
+@media(max-width:360px){
+ .cbv1-floating-nav-root .wordmark-text{display:none}
+}
+
+@media(max-width:730px){
+ html.cb-cimabecco-v1 .cbv1-floating-nav-root .wordmark-text{font-size:16px}
+ .cbv1-floating-nav-root .site-header-left,.cbv1-floating-nav-root .site-header-right{flex:0 0 auto}
 }

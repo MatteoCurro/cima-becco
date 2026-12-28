@@ -80,7 +80,7 @@ async function login(role,width){
  if(!role)return {c,p};
  await p.locator('button.btn-accent').getByText('Accedi',{exact:true}).click();
  const dialog=p.getByRole('dialog');
- await dialog.getByLabel('Email address').fill(accounts[role].email);
+ await dialog.getByLabel('Indirizzo email').fill(accounts[role].email);
  await dialog.getByLabel('Password',{exact:true}).fill(accounts[role].password);
  const waiting=p.waitForResponse(r=>r.url().startsWith(api+'/auth/v1/token')&&r.request().method()==='POST');
  await dialog.getByRole('button',{name:'Accedi',exact:true}).click();

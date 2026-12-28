@@ -59,12 +59,12 @@ export function MyContentAssignments({accountId,load=readMyAssignments,managemen
   const {items,hasNext}=result.value;
   return <>
     {heading&&<h2 className="ac-h2">Schede assegnate</h2>}
-    <p>Qui trovi le palestre e le sezioni CAI che gestisci. Apri una scheda per lavorare su contenuti e pubblicazioni.</p>
-    {!items.length&&<p>Non gestisci ancora una palestra o sezione CAI. Cerca la tua organizzazione nel sito per richiederne la gestione.</p>}
+    <p>Qui trovi i rifugi, le palestre e le sezioni CAI che gestisci. Apri una scheda per lavorare su contenuti e pubblicazioni.</p>
+    {!items.length&&<p>Non gestisci ancora un rifugio, una palestra o sezione CAI. Cerca la tua organizzazione nel sito per richiederne la gestione.</p>}
     <ul className="cb-my-content__assignments">{items.map(row=><li key={row.id}>
-      <a href={BASE+(row.kind==='gym'?'palestre/':'sezioni-cai/')+row.slug+'/'}>{row.displayName}</a>{' '}
-      <small>{row.kind==='gym'?'Palestra':'CAI'} · Gestione scheda</small>
-      {managementEnabled&&<a className="ac-btn soft" href={dossierManagementHref(row)}
+      <a href={BASE+(row.kind==='gym'?'palestre/':row.kind==='refuge'?'rifugi/':'sezioni-cai/')+row.slug+'/'}>{row.displayName}</a>{' '}
+      <small>{row.kind==='gym'?'Palestra':row.kind==='refuge'?'Rifugio':'CAI'} · Gestione scheda</small>
+      {(managementEnabled||row.kind==='refuge')&&<a className="ac-btn soft" href={dossierManagementHref(row)}
         aria-label={'Gestisci scheda: '+row.displayName}>Gestisci scheda</a>}
     </li>)}</ul>
     {(page>0||hasNext)&&<nav aria-label="Pagine delle schede assegnate">

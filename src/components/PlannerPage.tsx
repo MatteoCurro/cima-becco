@@ -52,22 +52,52 @@ export function PlannerPage() {
   const [name, setName] = useState('Il mio trekking');
   const [poiQuery, setPoiQuery] = useState('');
   const [places, setPlaces] = useState<AlpinePlace[]>([]);
+  const [externalQuery, setExternalQuery] = useState('');
+  const [searchAttempt, setSearchAttempt] = useState(0);
+  const [externalPlaces, setExternalPlaces] = useState<{name:string;lat:number;lng:number;detail:string}[]>([]);
+  const [searchState, setSearchState] = useState<'idle'|'loading'|'error'>('idle');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
 
-  useEffect(() => { void loadAlpinePlaces().then(data => setPlaces(data.places)); }, []);
+  useEffect(() => { void loadAlpinePlaces().then(data => setPlaces(data.places)).catch(()=>setPlaces([])); }, []);
 
   const matchingPlaces = useMemo(() => poiQuery.trim().length < 2 ? [] : places
     .filter(place => place.name.toLocaleLowerCase('it').includes(poiQuery.trim().toLocaleLowerCase('it')))
     .slice(0, 7), [poiQuery, places]);
+  useEffect(() => {
+    const query = externalQuery.trim();
+    if (query.length < 3) { setExternalPlaces([]); setSearchState('idle'); return; }
+    const controller = new AbortController();
+    setExternalPlaces([]);
+    setSearchState('loading');
+    let deadline:number|undefined;
+    const timer = window.setTimeout(() => {
+      deadline=window.setTimeout(()=>{controller.abort();setSearchState('error');},8000);
+      const params = new URLSearchParams({q:query, limit:'6', lang:'it'});
+      void fetch(`https://photon.komoot.io/api/?${params}`, {signal:controller.signal})
+        .then(response => { if (!response.ok) throw new Error('Ricerca non disponibile'); return response.json(); })
+        .then((data: {features?: {geometry?: {coordinates?: number[]}; properties?: {name?: string; city?: string; state?: string; country?: string}}[]}) => {
+          const found = (data.features ?? []).flatMap(feature => {
+            const [lng,lat] = feature.geometry?.coordinates ?? [];
+            const properties = feature.properties;
+            if (!properties?.name || !Number.isFinite(lat) || !Number.isFinite(lng) || Math.abs(lat)>90 || Math.abs(lng)>180) return [];
+            return [{name:properties.name, lat, lng, detail:[properties.city,properties.state,properties.country].filter(Boolean).join(' · ')}];
+          });
+          setExternalPlaces(found); setSearchState('idle');
+        }).catch(() => { if (!controller.signal.aborted) setSearchState('error'); })
+        .finally(()=>window.clearTimeout(deadline));
+    }, 350);
+    return () => { window.clearTimeout(timer); window.clearTimeout(deadline); controller.abort(); };
+  }, [externalQuery, searchAttempt]);
   const planTime = useMemo(() => track ? formatEstimate(estimateTrackDuration(track.points, 'hike', 1, track.elevationAvailable).minutes * 60) : null, [track]);
   const fallbackRoutes=useMemo(()=>track?[routeFromPoints(name.trim()||'Itinerario pianificato',track.points,[])]:[],[track,name]);
 
-  function addDestination(place: AlpinePlace) {
+  function addDestination(place: {name:string;lat:number;lng:number}) {
     if (waypoints.length >= 12) {setError('Massimo 12 punti per itinerario.');return;}
     setWaypoints(previous => [...previous, { lng:place.lng, lat:place.lat, name:place.name }]);
     setPoiQuery('');
+    setExternalQuery('');
     setTrack(null);
     setError(null);
     setMessage(null);
@@ -183,14 +213,20 @@ export function PlannerPage() {
           <h1>TRACCIA LA FOLLIA.</h1>
           <p>Scegli un rifugio, un borgo o clicca sulla carta. Aggiungi tappe, sposta i punti e chiedi un percorso sui sentieri. La linea retta non vale: qui si cammina sul serio.</p>
           <div className="cb-planner-destinations">
-            <label className="cb-label" htmlFor="cb-poi-search">PUNTA UN RIFUGIO O UN PAESE</label>
-            <input id="cb-poi-search" className="cb-input" type="search" value={poiQuery} onChange={e=>setPoiQuery(e.target.value)} placeholder="Es. Rifugio, Cortina, Cibiana…" autoComplete="off" />
-            {matchingPlaces.length > 0 && <div className="cb-planner-suggest" role="listbox" aria-label="Destinazioni trovate">
+            <label className="cb-label" htmlFor="cb-poi-search">CERCA UN LUOGO</label>
+            <input id="cb-poi-search" className="cb-input" type="search" value={poiQuery} onChange={e=>{setPoiQuery(e.target.value);setExternalQuery('');}} onKeyDown={e=>{if(e.key==='Enter'){e.preventDefault();setExternalQuery(poiQuery.trim());setSearchAttempt(n=>n+1);}}} placeholder="Es. Rifugio, Cortina, Cibiana…" autoComplete="off" />
+            <button type="button" className="cb-action" disabled={poiQuery.trim().length<3} onClick={()=>{setExternalQuery(poiQuery.trim());setSearchAttempt(n=>n+1);}}>Cerca altri luoghi</button>
+            {(matchingPlaces.length > 0 || externalPlaces.length > 0) && <div className="cb-planner-suggest" role="listbox" aria-label="Destinazioni trovate">
               {matchingPlaces.map(p=><button key={p.slug} type="button" onClick={()=>addDestination(p)}>
                 <strong>{p.name}</strong><small>{p.kind==='rifugio'?'RIFUGIO':'BORGO'}{p.elevationM ? ` · ${p.elevationM} m` : ''} · + AGGIUNGI</small>
               </button>)}
+              {externalPlaces.map((p,index)=><button key={`${p.lat}:${p.lng}:${index}`} type="button" onClick={()=>addDestination(p)}>
+                <strong>{p.name}</strong><small>{p.detail || 'Luogo'} · OPENSTREETMAP · + AGGIUNGI</small>
+              </button>)}
             </div>}
-            {poiQuery.trim().length>=2 && !matchingPlaces.length && <small>Nessuna destinazione mappata per questo nome nel catalogo corrente.</small>}
+            {searchState==='loading' && <small role="status">Cerco altri luoghi…</small>}
+            {searchState==='error' && <small role="status">Ricerca dei luoghi non disponibile. Puoi scegliere un punto sulla mappa.</small>}
+            {externalQuery && searchState==='idle' && !matchingPlaces.length && !externalPlaces.length && <small>Nessun luogo trovato.</small>}
           </div>
           <label className="cb-label" htmlFor="cb-name">DAI UN NOME AL PIANO</label>
           <input id="cb-name" className="cb-input" value={name} onChange={(event) => setName(event.target.value)} maxLength={100} />
