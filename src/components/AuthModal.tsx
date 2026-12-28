@@ -138,7 +138,7 @@ export function AuthModal({ onClose }: { onClose: () => void }) {
   if (confirmEmail) {
     return (
       <Modal
-        title="Check your inbox"
+        title="Controlla la tua email"
         onClose={onClose}
         footer={
           <button
@@ -152,22 +152,21 @@ export function AuthModal({ onClose }: { onClose: () => void }) {
               setError(null);
             }}
           >
-            Back to log in
+            Torna all’accesso
           </button>
         }
       >
         <p className="profile-note">
-          We sent a confirmation link to <strong>{confirmEmail}</strong>. Open it to activate your account, then log
-          in.
+          Abbiamo inviato un link di conferma a <strong>{confirmEmail}</strong>. Aprilo per attivare il tuo account, poi accedi.
         </p>
         <p className="profile-note">
-          Didn&apos;t arrive? Check your spam folder, or{' '}
+          Non è arrivata? Controlla la cartella spam oppure{' '}
           <button type="button" className="profile-link" disabled={resent !== 'no'} onClick={() => void resendFor(confirmEmail)}>
-            {resent === 'busy' ? 'Sending…' : 'send it again'}
+            {resent === 'busy' ? 'Invio…' : 'invia di nuovo'}
           </button>
           .
         </p>
-        {resent === 'yes' && <p className="profile-ok">Sent — give it a minute.</p>}
+        {resent === 'yes' && <p className="profile-ok">Email inviata. Attendi qualche minuto.</p>}
         {error && <p className="review-error">{error}</p>}
       </Modal>
     );
@@ -176,7 +175,7 @@ export function AuthModal({ onClose }: { onClose: () => void }) {
   if (forgot) {
     return (
       <Modal
-        title="Reset your password"
+        title="Recupera la password"
         onClose={onClose}
         footer={
           forgotSent ? (
@@ -189,7 +188,7 @@ export function AuthModal({ onClose }: { onClose: () => void }) {
                 setError(null);
               }}
             >
-              Back to log in
+              Torna all’accesso
             </button>
           ) : (
             <button
@@ -198,7 +197,7 @@ export function AuthModal({ onClose }: { onClose: () => void }) {
               disabled={busy || !/\S+@\S+\.\S+/.test(forgotId.trim())}
               onClick={() => void sendReset()}
             >
-              {busy ? 'Sending…' : 'Email me a reset link'}
+              {busy ? 'Invio…' : 'Invia link di recupero'}
             </button>
           )
         }
@@ -206,8 +205,7 @@ export function AuthModal({ onClose }: { onClose: () => void }) {
         {forgotSent ? (
           <>
             <p className="profile-note">
-              If an account exists for <strong>{forgotId.trim()}</strong>, a reset link is on its way to its email.
-              Open it and choose a new password — the link brings you straight back here.
+              Se esiste un account per <strong>{forgotId.trim()}</strong>, riceverai un link per scegliere una nuova password.
             </p>
             {error && <p className="review-error">{error}</p>}
           </>
@@ -220,7 +218,7 @@ export function AuthModal({ onClose }: { onClose: () => void }) {
             }}
           >
             <label className="field">
-              Email address
+              Indirizzo email
               <input
                 type="email"
                 autoComplete="email"
@@ -229,7 +227,7 @@ export function AuthModal({ onClose }: { onClose: () => void }) {
                 onChange={(event) => setForgotId(event.target.value)}
               />
             </label>
-            <p className="profile-note">The reset link goes to the email on the account.</p>
+            <p className="profile-note">Il link verrà inviato all’indirizzo associato all’account.</p>
             {error && <p className="review-error">{error}</p>}
           </form>
         )}
@@ -287,7 +285,7 @@ export function AuthModal({ onClose }: { onClose: () => void }) {
           <>
             <div className="auth-google" ref={googleRef} />
             <div className="auth-divider" aria-hidden="true">
-              <span>or</span>
+              <span>oppure</span>
             </div>
           </>
         )}
@@ -311,7 +309,7 @@ export function AuthModal({ onClose }: { onClose: () => void }) {
               setUsername(generateBattleName(username));
               setUsernameSuggested(true);
             }}><AtlasIcon name="dice" size={16}/> Fatti dare un altro nome dal Becco</button>
-            <p className="profile-note">Il nome è solo una proposta: puoi scriverne uno tuo ora o dal profilo. Dopo la conferma email, nickname e biografia del profilo sono pubblici per impostazione iniziale; potrai renderlo privato nelle impostazioni. Email, preferiti, attività e GPX restano privati. Se è già utilizzato, ne riceverai uno provvisorio modificabile dalle impostazioni. Leggi l’<a href="/#privacy">informativa privacy</a>.</p>
+            <p className="profile-note">Il nome è solo una proposta: puoi scriverne uno tuo ora o dal profilo. Dopo la conferma email, nickname e biografia del profilo sono pubblici per impostazione iniziale; potrai renderlo privato nelle impostazioni. Email e preferiti restano privati; i GPX che pubblichi sono visibili se il profilo è pubblico. Se è già utilizzato, ne riceverai uno provvisorio modificabile dalle impostazioni. Leggi l’<a href="/#privacy">informativa privacy</a>.</p>
             <label className="field">
               Email
               <input
@@ -327,29 +325,29 @@ export function AuthModal({ onClose }: { onClose: () => void }) {
               <input
                 type="password"
                 autoComplete="new-password"
-                placeholder="8 characters or more"
+                placeholder="Almeno 8 caratteri"
                 value={password}
                 onChange={(event) => setPassword(event.target.value)}
               />
             </label>
             <label className="field">
-              Confirm password
+              Conferma password
               <input
                 type="password"
                 autoComplete="new-password"
-                placeholder="Same password again"
+                placeholder="Ripeti la password"
                 value={confirmPassword}
                 onChange={(event) => setConfirmPassword(event.target.value)}
               />
             </label>
             {confirmPassword && confirmPassword !== password && (
-              <p className="review-error">Passwords do not match.</p>
+              <p className="review-error">Le password non coincidono.</p>
             )}
           </>
         ) : (
           <>
             <label className="field">
-              Email address
+              Indirizzo email
               <input
                 type="email"
                 autoComplete="email"
@@ -385,7 +383,7 @@ export function AuthModal({ onClose }: { onClose: () => void }) {
         {unconfirmed && (
           <p className="profile-note">
             <button type="button" className="profile-link" disabled={resent !== 'no'} onClick={() => void resendFor(identifier)}>
-              {resent === 'busy' ? 'Sending…' : resent === 'yes' ? 'Sent — check your inbox' : 'Resend the confirmation email'}
+              {resent === 'busy' ? 'Invio…' : resent === 'yes' ? 'Inviata: controlla la tua email' : 'Invia di nuovo l’email di conferma'}
             </button>
           </p>
         )}

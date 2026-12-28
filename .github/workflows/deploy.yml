@@ -236,10 +236,9 @@ jobs:
           VITE_ORG_DIRECT_COURSE_ENABLED: ${{ steps.editorial.outputs.direct_course_enabled }}
           VITE_ORG_NEWS_RICH_EDITOR_ENABLED: ${{ steps.editorial_news.outputs.enabled }}
           VITE_ORG_DIRECT_RICH_NEWS_ENABLED: ${{ steps.editorial_news.outputs.enabled }}
-          # Iscrizioni ancora non pubbliche: QA signup/reset/delete e antispam da finire.
-          # Solo UI: Supabase Auth API va gestita separatamente con policy server.
+          # Registrazione pubblica: conferma email obbligatoria sul progetto Auth.
           VITE_EDITORIAL_ACCOUNT_WORKSPACE_ENABLED: ${{ steps.editorial_account.outputs.enabled }}
-          VITE_COMMUNITY_PUBLIC_SIGNUP_ENABLED: 'false'
+          VITE_COMMUNITY_PUBLIC_SIGNUP_ENABLED: 'true'
           # Hard off: routes/reviews/photos/report legacy NON hanno schema né QA.
           VITE_COMMUNITY_ARCHIVE_ENABLED: 'false'
           # Il client Google OAuth dell'account richiede configurazione separata.

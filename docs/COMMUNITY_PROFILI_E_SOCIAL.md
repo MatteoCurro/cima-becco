@@ -200,3 +200,7 @@ I nuovi caricamenti propongono la condivisione come scelta predefinita e mostran
 Il pulsante «Segui» è distinto dall'amicizia: non concede l'accesso ai messaggi privati e l'elenco dei profili seguiti è leggibile solo dal titolare. Il blocco interrompe anche entrambe le relazioni di seguito. Il diario pubblico presenta insieme attività autorizzate e tracce visibili; non include contenuti privati.
 
 I nuovi GPX caricati dall'area personale o dall'editor sono impostati per la condivisione, dopo aver informato chi carica che l'originale può contenere coordinate e orari. La visibilità effettiva resta subordinata al profilo pubblico. I GPX già privati non sono convertiti né pubblicati automaticamente; il proprietario può scegliere di condividerli. Questa distinzione evita di cambiare retroattivamente le scelte sulla privacy.
+
+### Verifica operativa account e foto
+
+La registrazione usa conferma via email. Il collaudo con account tecnici reali ha coperto registrazione, conferma, accesso, recupero password, ruolo amministratore, GPX, foto, seguito, amicizia, messaggi, blocco ed eliminazione dell'account temporaneo. I contenuti di prova sono stati rimossi. Il feed delle persone seguite mostra soltanto tracce pubbliche di profili pubblici e non presenta attività private come condivise. La protezione Supabase contro password note come compromesse risulta da verificare nella configurazione Auth.

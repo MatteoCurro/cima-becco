@@ -41,7 +41,7 @@ export function AccountPage() {
         {user ? (
           <>
             <AccountIdentity user={user} view={view} showNavigation={!overview&&view!=='stats'} />
-            {overview&&<nav className="cb-personal-quick" aria-label="Azioni rapide"><a href={accountContentHref.tracks}><AtlasIcon name="route" size={18}/><span><strong>Condividi una traccia</strong><small>Carica un GPX e racconta l’uscita</small></span></a><a href={accountContentHref.social}><UserIcon size={18}/><span><strong>Amici e messaggi</strong><small>Ritrova le tue persone</small></span></a><a href={accountContentHref.assignments}><AtlasIcon name="hut" size={18}/><span><strong>Le mie organizzazioni</strong><small>Gestisci palestre e sezioni CAI</small></span></a></nav>}
+            {overview&&<nav className="cb-personal-quick" aria-label="Azioni rapide"><a href={accountContentHref.tracks}><AtlasIcon name="route" size={18}/><span><strong>Condividi una traccia</strong><small>Carica un GPX e racconta l’uscita</small></span></a><a href={accountContentHref.social}><UserIcon size={18}/><span><strong>Persone e messaggi</strong><small>Tracce dei seguiti, amici e chat</small></span></a><a href={accountContentHref.assignments}><AtlasIcon name="hut" size={18}/><span><strong>Le mie organizzazioni</strong><small>Gestisci palestre e sezioni CAI</small></span></a></nav>}
             <div className="cb-personal-grid" data-view={overview?'activities':content!=='overview'?content:view}>
               {(overview||view==='stats'||view==='saved')&&<div className="cb-personal-main">
                 {(overview || view === 'stats') && <AccountCompleted key={user.id} userId={user.id} summaryOnly={view === 'stats'}

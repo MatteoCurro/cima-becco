@@ -57,7 +57,7 @@ describe('account email forms', () => {
     const onClose = vi.fn();
     render(<AuthModal onClose={onClose} />);
     fireEvent.click(screen.getByRole('tab', { name: 'Accedi' }));
-    const email = screen.getByLabelText('Email address') as HTMLInputElement;
+    const email = screen.getByLabelText('Indirizzo email') as HTMLInputElement;
     const submit = screen.getByRole('button', { name: 'Accedi' }) as HTMLButtonElement;
     fireEvent.change(screen.getByLabelText('Password'), { target: { value: 'password123' } });
     fireEvent.change(email, { target: { value: 'RidgeRunner' } });
@@ -73,8 +73,8 @@ describe('account email forms', () => {
     render(<AuthModal onClose={() => undefined} />);
     fireEvent.click(screen.getByRole('tab', { name: 'Accedi' }));
     fireEvent.click(screen.getByRole('button', { name: 'Password dimenticata?' }));
-    const email = screen.getByLabelText('Email address');
-    const submit = screen.getByRole('button', { name: 'Email me a reset link' }) as HTMLButtonElement;
+    const email = screen.getByLabelText('Indirizzo email');
+    const submit = screen.getByRole('button', { name: 'Invia link di recupero' }) as HTMLButtonElement;
     fireEvent.change(email, { target: { value: 'RidgeRunner' } });
     expect(submit.disabled).toBe(true);
     fireEvent.change(email, { target: { value: 'ridge@example.com' } });
