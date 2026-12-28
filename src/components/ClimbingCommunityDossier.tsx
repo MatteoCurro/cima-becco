@@ -26,7 +26,7 @@ export function ClimbingCommunityDossier({state}:{state:ClimbingState}){
  return <div className="cb-climb-dossier-g1">
   <DossierPageShell category="falesie" scrollStage backHref="/falesie/" backLabel="Tutte le falesie"
    stageLabel={'Mappa della nuova falesia '+selected.name}
-   stage={<div className="cb-climb-map-column">
+   stage={<div className="cb-climb-map-column" id="cb-community-map">
     <section className="cb-climb-map-frame">
       <span className="cb-climb-label">ATLANTE / FALESIA COMMUNITY</span>
       <h2>Posizione condivisa dalla community</h2>
@@ -40,11 +40,11 @@ export function ClimbingCommunityDossier({state}:{state:ClimbingState}){
     </section>
    </div>}>
    <nav className="cb-climb-trail"><a href="/falesie/">Falesie</a> / {selected.name}</nav>
-   <div className="cb-climb-dossier-cover"><ClimbingVectorCover/>
-     <small>ILLUSTRAZIONE VETTORIALE · SCHEDA COMMUNITY</small></div>
    <DossierHero eyebrow={'FALESIA / COMMUNITY · V'+state.version}
      title={selected.name}
-     summary="Questa falesia è stata condivisa da un utente: i dati non sono verificati automaticamente. Le modifiche restano tracciate e possono essere revocate."/>
+     summary={<>Questa falesia è stata condivisa da un utente: i dati non sono verificati automaticamente. Le modifiche restano tracciate e possono essere revocate.{sitePoint&&<div><a className="cb-climb-location-link" href="#cb-community-map">⌖ Vedi la posizione sulla mappa →</a></div>}</>}/>
+   <div className="cb-climb-dossier-cover"><ClimbingVectorCover/>
+     <small>ILLUSTRAZIONE VETTORIALE · SCHEDA COMMUNITY</small></div>
    <section className="cb-climb-detail-section">
     <DetailSectionHeading kicker="INFORMAZIONI PROPOSTE" title="Dati della falesia"/>
     <DetailFacts rows={rows}/>

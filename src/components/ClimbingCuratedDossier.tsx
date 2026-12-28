@@ -163,6 +163,7 @@ function Nearby({point,towns,refuges,summits}:{point:{lat:number;lng:number}|nul
 export function ClimbingCuratedDossier({catalog,selected:baseSelected,links,topos,routeGeo,approaches=null,cover}:Props){
   const [approvedState,setApprovedState]=useState<ClimbingState|null>(null);
   const [coordinatePicking,setCoordinatePicking]=useState(false);
+  const [stageMode,setStageMode]=useState<'map'|'topo'>('topo');
   const [proposedPoint,setProposedPoint]=useState<{lat:number;lng:number}|null>(null);
   useEffect(()=>{
     let active=true;setApprovedState(null);setProposedPoint(null);setCoordinatePicking(false);
@@ -294,7 +295,8 @@ export function ClimbingCuratedDossier({catalog,selected:baseSelected,links,topo
  const rangeFloor=rangeOptions.find(b=>b.key===rangeMin)?.sortScore??null;
  const rangeCeiling=rangeOptions.find(b=>b.key===rangeMax)?.sortScore??null;
   const photoTopos=useMemo(()=>approvedToposForRoutes(topos,routes.map(r=>r.id)),[topos,routes]);
-  const showPhotoTopos = (photoTopos.length>0||(cover?.role==='exact-site'&&routes.length>0)) && !coordinatePicking;
+  const canShowPhotoTopos = photoTopos.length>0||(cover?.role==='exact-site'&&routes.length>0);
+  const showPhotoTopos = canShowPhotoTopos && stageMode==='topo' && !coordinatePicking;
   const topoRouteIds=useMemo(()=>new Set(photoTopos.flatMap(photo=>photo.routes.map(route=>route.curatedRouteId))),[photoTopos]);
   const heroPhoto=photoTopos[0]?.commonsFile;
   useEffect(()=>setHeroImageBroken(false),[heroPhoto,cover?.commonsFile]);
@@ -400,7 +402,7 @@ export function ClimbingCuratedDossier({catalog,selected:baseSelected,links,topo
   const reviewedAccess=approvedState?.facts.accessNotes;
   const rock=reviewedRock!=null?String(reviewedRock):rockFact.value;
   const bolts=reviewedBolting!=null?String(reviewedBolting):boltingFact.value;
-  useEffect(()=>{setGrade('all');setRangeScale('all');setRangeMin('');setRangeMax('');
+  useEffect(()=>{setStageMode('topo');setGrade('all');setRangeScale('all');setRangeMin('');setRangeMax('');
     setSearch('');setLimit(150);setHovered(null);},[selected.id]);
   const dossierEyebrow = kind;
   // Domain actions and metrics have one canonical presentation.
@@ -423,6 +425,7 @@ export function ClimbingCuratedDossier({catalog,selected:baseSelected,links,topo
   // Stesso template e stessi dati per stage mappa e foto-topo.
   const dossierStage=(
     <div className={'cb-climb-map-column cb-column'+(showPhotoTopos?'':' cb-climb-map-column--map')} id="cb-climb-map" ref={sidebarRef}>
+        {canShowPhotoTopos&&!coordinatePicking&&<div className="cb-climb-stage-switch" role="group" aria-label="Vista della falesia"><button type="button" aria-pressed={!showPhotoTopos} onClick={()=>setStageMode('map')}>Posizione</button><button type="button" aria-pressed={showPhotoTopos} onClick={()=>setStageMode('topo')}>Foto e vie</button></div>}
         {showPhotoTopos?
           <div id="cb-climb-topo-panel" role="tabpanel" aria-label="Vie tracciate sulla fotografia">
             <ClimbingPhotoTopos catalog={topos} routeIds={routes.map(r=>r.id)}
@@ -466,7 +469,7 @@ export function ClimbingCuratedDossier({catalog,selected:baseSelected,links,topo
           {parent&&parent.id!==site?.id&&<a href={links.byRecord.get(parent.id)?.path}>{parent.name}</a>}
         </nav>}
       <DossierTemplate eyebrow={dossierEyebrow} title={selected.name}
-        summary={editorial} metrics={dossierMetrics}
+        summary={<>{editorial}{mapSelection&&<div><button type="button" className="cb-climb-location-link" onClick={()=>{setStageMode('map');requestAnimationFrame(()=>document.getElementById('cb-climb-map')?.scrollIntoView({behavior:'smooth',block:'start'}));}}>⌖ {selected.kind==='site'?'Vedi la posizione sulla mappa':'Vedi la posizione della falesia'} →</button></div>}</>} metrics={dossierMetrics}
         actions={dossierActions} sections={[]}/>
       <div className="cb-climb-dossier-cover" aria-label={'Copertina di '+selected.name}>
         <ClimbingVectorCover/>
@@ -482,7 +485,7 @@ export function ClimbingCuratedDossier({catalog,selected:baseSelected,links,topo
         ...(selected.kind!=='route'&&routes.length?[{id:'cb-climb-distribution',label:'Difficoltà'},
           {id:'cb-climb-routes',label:'Vie'}]:[]),
         {id:'cb-climb-surroundings',label:'Dintorni'},
-        {id:'cb-climb-map',label:photoTopos.length?'Foto delle vie':'Mappa'},
+        {id:'cb-climb-map',label:'Mappa'},
       ]}/>
       <section className="cb-climb-detail-section" id="cb-climb-facts">
         <DetailSectionHeading kicker="INFORMAZIONI TECNICHE" title={selected.kind==='route'?'Scheda tecnica della via':'La parete, in breve'}/>

@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react';
 import { AtlasShell, IndexTemplate, IndexResultRow, V1Brand, V1FloatingNavigation } from '../cimabecco-v1';
 import {CommunityTracksList} from './CommunityTracksList';
+import {CommunityCragThumbnail} from './CommunityCragThumbnail';
+import {ClimbingVectorCover} from './ClimbingVectorCover';
 
 /**
  * Adapter di sola presentazione: i dati, filtri, map hover, coordinate e link
@@ -60,8 +62,7 @@ export function ClimbingIndexV1({
           eyebrow={item.eyebrow}
           summary={item.summary}
           facts={item.facts?.join('  ·  ')}
-          media={item.cover ? <img src={item.cover.src} alt={item.cover.alt} loading="lazy"
-            decoding="async" onError={event => {event.currentTarget.style.display = 'none';}} /> : null}
+          media={<CommunityCragThumbnail siteId={item.id} fallback={item.cover ? <img src={item.cover.src} alt={item.cover.alt} loading="lazy" decoding="async" onError={event => {event.currentTarget.style.display = 'none';}}/> : <ClimbingVectorCover/>}/>}
           mediaCaption={item.cover?.caption}
           highlighted={selectedId === item.id}
           onHighlight={active => onHighlight(active ? item.id : null)}

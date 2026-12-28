@@ -20,6 +20,7 @@ import type {ClimbingDuplicateSubject} from '../lib/climbingDuplicateCheck';
 import {FaIcon} from './FaIcon';
 import {ClimbingIndexV1} from './ClimbingIndexV1';
 import {ClimbingVectorCover} from './ClimbingVectorCover';
+import {CommunityCragThumbnail} from './CommunityCragThumbnail';
 import {loadApprovedClimbingCovers,coverSrc,type ApprovedClimbingCover,type ApprovedClimbingCovers} from '../lib/climbingCoverPhotos';
 import './climbingCurated.css';
 
@@ -428,15 +429,7 @@ export function ClimbingCuratedPage(){
                     {site.rockTypeReported&&<p className="cb-curated-rock">{site.rockTypeReported}</p>}
                   </div>
                   <div className={'cb-curated-site-photo'+(!coverUrl?' is-placeholder':'')}>
-                    <ClimbingVectorCover/>
-                    {coverUrl&&<img src={coverUrl} loading="lazy" decoding="async"
-                      alt={cover?.role==='local-rock-context'
-                        ?'Pareti nei dintorni: '+cover.depicted
-                        :'Fotografia della parete di '+site.name}
-                      onError={e=>{e.currentTarget.style.display='none';}}/>}
-                    {coverUrl&&<span className="cb-curated-photo-badge">
-                      {cover?.role==='local-rock-context'?'Parete nei dintorni':cover?'Foto della falesia':'Foto vie'}
-                    </span>}
+                    <CommunityCragThumbnail siteId={site.id} fallback={coverUrl?<><img src={coverUrl} loading="lazy" decoding="async" alt={cover?.role==='local-rock-context'?'Pareti nei dintorni: '+cover.depicted:'Fotografia della parete di '+site.name} onError={e=>{e.currentTarget.style.display='none';}}/><span className="cb-curated-photo-badge">{cover?.role==='local-rock-context'?'Parete nei dintorni':cover?'Foto della falesia':'Foto vie'}</span></>:<ClimbingVectorCover/>}/>
                   </div>
                 </a>
               </article>;
@@ -455,7 +448,7 @@ export function ClimbingCuratedPage(){
                     <h2>{String(site.facts.name||'Nuova falesia')}</h2>
                     <p className="cb-curated-locality">Scheda revisionata · Apri dettagli e mappa</p>
                   </div>
-                  <div className="cb-curated-site-photo is-placeholder"><ClimbingVectorCover/></div>
+                  <div className="cb-curated-site-photo is-placeholder"><CommunityCragThumbnail siteId={site.entity_id} fallback={<ClimbingVectorCover/>}/></div>
                 </a>
               </article>)}
             </section>}

@@ -47,6 +47,10 @@ describe('M3 SVG touch and keyboard surface',()=>{
     fireEvent.click(screen.getByRole('button',{name:'Riprova'}));
     expect(screen.getByRole('group',{name:'Disegna e modifica le linee sulla fotografia'})).not.toBeNull();
   });
+  it('invita a toccare la foto quando la nuova linea è vuota',()=>{
+    setup({points:[]});
+    expect(screen.getByText('👆 Tocca la foto dalla base alla cima per disegnare la via')).toBeTruthy();
+  });
   it('records a mouse/touch tap using normalized photograph coordinates',()=>{
     const {svg,handlers}=setup();
     pointer(svg,'pointerdown',1,34,72);

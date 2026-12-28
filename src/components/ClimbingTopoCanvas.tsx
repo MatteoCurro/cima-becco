@@ -203,6 +203,7 @@ export function ClimbingTopoCanvas({imageUrl,commonsFile,points,overlays=[],crop
           </g>)}
         </svg>}
       </div>}
+      {loaded&&mode==='draw'&&points.length===0&&<p className="cb-topo-v2-draw-tip">👆 Tocca la foto dalla base alla cima per disegnare la via</p>}
       {!loaded&&!broken&&<p className="cb-topo-v2-loading" role="status">Caricamento fotografia…</p>}
     </div>
     <small className="cb-topo-v2-help">{actualImageSize&&actualImageSize+' · '}

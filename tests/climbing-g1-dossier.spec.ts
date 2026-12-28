@@ -75,6 +75,10 @@ test('G1 photographed lines appear only for approved Commons evidence',async({pa
   await page.goto(get(site!)!);
   const gallery=page.locator('.cb-photo-topo-section');
   await expect(page.locator('.cb-climb-map-frame')).toHaveCount(0);
+  await expect(page.getByRole('button',{name:/Vedi la posizione sulla mappa/})).toBeVisible();
+  await page.getByRole('button',{name:/Vedi la posizione sulla mappa/}).click();
+  await expect(page.locator('.cb-climb-map-frame')).toBeVisible();
+  await page.getByRole('button',{name:'Foto e vie',exact:true}).click();
   await expect(gallery).toBeVisible();
   await expect(gallery.locator('svg.cb-photo-topo-overlay line').first()).toBeAttached();
   await expect(gallery.getByRole('link',{name:photo.media.author})).toHaveCount(0);

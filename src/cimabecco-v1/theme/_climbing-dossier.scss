@@ -53,3 +53,5 @@
 .cb-climb-nearby-trails{margin:18px 0 8px;padding-top:16px;border-top:1px solid var(--cbv1-line)}.cb-climb-nearby-trails h3{margin:0 0 8px;font:850 1.25rem var(--cbv1-font-display)}
 .cb-climb-community-approved{padding:16px 0;border-block:1px solid var(--cbv1-line)}
 @media(min-width:981px){.cb-climb-route-row{grid-template-columns:minmax(0,1fr) auto auto}.cb-climb-route-row>a{grid-column:auto}}
+
+.cb-climb-location-link{display:inline-flex;align-items:center;min-height:44px;margin:12px 0 0;padding:10px 14px;border:1px solid var(--cbv1-green);background:#fff;color:var(--cbv1-green);font:700 13px var(--cbv1-font-body);text-decoration:none;cursor:pointer}.cb-climb-stage-switch{display:flex;flex:none;gap:4px;padding:8px;background:#fff}.cb-climb-stage-switch button{min-height:44px;flex:1;padding:8px;border:1px solid var(--cbv1-green);background:#fff;color:var(--cbv1-green);font-weight:700;cursor:pointer}.cb-climb-stage-switch button[aria-pressed=true]{background:var(--cbv1-green);color:#fff}
