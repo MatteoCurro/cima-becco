@@ -18,6 +18,7 @@ import { FaIcon, type FaIconName } from './FaIcon';
 import { RefugeGallery } from './RefugeGallery';
 import { NearbyAtlasPlaces } from './NearbyAtlasPlaces';
 import { HutClaimRequest } from './HutClaimRequest';
+import { COMMUNITY_ACCOUNTS_READY } from '../lib/communityAccess';
 import {RefugePublicServices} from './RefugeManagerServices';
 import {shelterEditorialIdentity} from '../lib/shelterEditorialIdentity.mjs';
 import { scrollToDetailSection } from '../lib/detailNavigation';
@@ -226,6 +227,7 @@ export function RefugeProfile({place:basePlace,routes,loadingRoutes,nearbyPlaces
           {!isShelter&&bookingHref&&<a href={bookingHref} target="_blank" rel="noopener noreferrer" className="cb-refuge-action-primary"><FaIcon name="calendar-days" size={15}/> Prenota</a>}
           {officialWebsite&&/^https:\/\//.test(officialWebsite)&&<a href={officialWebsite} target="_blank" rel="noopener noreferrer"><FaIcon name="globe" size={15}/> Sito ufficiale</a>}
           {editorialScope&&<ContextualEditorialAdminLink {...editorialScope}/>}
+          {!isShelter&&COMMUNITY_ACCOUNTS_READY&&shelterEditorialIdentity(place)?.kind==='refuge'&&<button type="button" className="cb-refuge-action-primary" onClick={()=>scrollToDetailSection('cb-refuge-community')}>Sei il gestore? Riscatta la scheda</button>}
           <button type="button" onClick={()=>scrollToDetailSection('cb-place-map')}><FaIcon name="map" size={15}/> Mappa</button>
         </div>
       </DossierHero>

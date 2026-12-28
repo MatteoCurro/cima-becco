@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { useAuthUser } from '../lib/auth';
 import { COMMUNITY_ACCOUNTS_READY } from '../lib/communityAccess';
 import { canonicalClaimScope, readOwnClaim, sendOwnClaim, type ClaimAccess, type ClaimScope, type ClaimStatus } from '../lib/organizationClaimRequest';
-import { DOSSIER_MANAGEMENT_ENABLED } from '../lib/editorialNavigation';
+import { DOSSIER_MANAGEMENT_ENABLED, dossierManagementHref } from '../lib/editorialNavigation';
 import { OrganizationDescriptionProposal } from './OrganizationDescriptionProposal';
 import './organizationClaimRequest.css';
 
@@ -39,7 +39,7 @@ export function ClaimForAccount({kind, atlasId, accountId}: ClaimScope & {accoun
     void readOwnClaim({kind,atlasId},accountId,controller.signal).then(result => {
       if (!controller.signal.aborted) setAccess(result);
     }).catch(() => {
-      if (!controller.signal.aborted) setAccess({mode:'inactive'});
+      if (!controller.signal.aborted) setAccess({mode:'error'});
     });
     return () => { controller.abort(); active.current = null; };
   },[kind,atlasId,accountId,retry]);
@@ -70,7 +70,7 @@ export function ClaimForAccount({kind, atlasId, accountId}: ClaimScope & {accoun
         setOpened(false); setEvidence(''); setAccess({mode:'unverified'});
       } else if (result === 'assigned') {
         setEvidence(''); setOpened(false); setLocked(true);
-        setMessage('Il tuo account ha già un incarico per questa scheda.');
+        setAccess({mode:'assigned'}); setMessage('Il tuo account ha già un incarico per questa scheda.');
       } else refresh('Invio non confermato. Controlla lo stato prima di riprovare.');
     } catch {
       if (!controller.signal.aborted) refresh('Invio non confermato. Controlla lo stato prima di riprovare.');
@@ -81,7 +81,9 @@ export function ClaimForAccount({kind, atlasId, accountId}: ClaimScope & {accoun
   return <section className="cb-organization-claim" aria-label="Richiesta di gestione">
     <h3>Gestione della scheda</h3>
     {message && <p role="status">{message}</p>}
-    {access.mode === 'unverified' ? <p role="status">Conferma l’email del tuo account prima di inviare la richiesta.</p>
+    {access.mode === 'error' ? <p role="alert">Impossibile verificare la gestione. <button type="button" onClick={()=>setRetry(x=>x+1)}>Riprova</button></p>
+    : access.mode === 'assigned' ? <a href={dossierManagementHref({kind,atlasId})}>Gestisci la scheda</a>
+    : access.mode === 'unverified' ? <p role="status">Conferma l’email del tuo account prima di inviare la richiesta.</p>
     : access.own ? <p role="status">{STATUS[access.own.status]}</p>
     : locked ? null
     : !opened ? <button type="button" onClick={()=>setOpened(true)}>Chiedi la gestione</button>
