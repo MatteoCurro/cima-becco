@@ -6,7 +6,7 @@ test('la mappa ibrida mostra e rimuove le ombre calcolate su mobile',async({page
  for(const url of ['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/**','https://tile.openmaps.fr/**','https://server.arcgisonline.com/**'])
   await page.route(url,route=>route.fulfill({status:200,body:png,contentType:'image/png',headers:{'access-control-allow-origin':'*'}}));
  await page.goto('/tests/fixtures/solar-map.html');
- await page.waitForFunction(()=>Boolean((window as unknown as {mapReady:boolean}).mapReady));
+ try{await page.waitForFunction(()=>Boolean((window as unknown as {mapReady:boolean}).mapReady),null,{timeout:12000});}catch{throw Error('Mappa non inizializzata: '+JSON.stringify(errors));}
  await page.getByRole('button',{name:'☀ Sole e ombra'}).click();
  await page.getByLabel('Data del sole').fill('2026-06-21');
  await page.getByLabel('Ora del sole').evaluate((node:HTMLInputElement)=>{node.value='720';node.dispatchEvent(new Event('input',{bubbles:true}));});
