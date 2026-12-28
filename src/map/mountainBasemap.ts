@@ -243,7 +243,8 @@ function applyMountainPresentation(map:MlMap):void{
   // uses the existing raw Esri imagery; Topo and 2D SAT retain their labels.
   baseVisibility(map,TOPO_LAYER,!useMapbox&&topo&&!lightTopo?'visible':'none');
   baseVisibility(map,SAT_LAYER,!topo&&(cleanSatellite||!useMapbox)?'visible':'none');
-  baseVisibility(map,HYBRID_RELIEF,!topo?'visible':'none');
+  // The actual 3D surface already supplies relief; avoid an extra DEM shading pass.
+  baseVisibility(map,HYBRID_RELIEF,!topo&&!map.getTerrain()?'visible':'none');
   for(const id of [ROADS_LAYER,LABELS_LAYER])
     baseVisibility(map,id,!cleanSatellite&&!useMapbox&&!topo?'visible':'none');
   baseVisibility(map,MAPBOX_TOPO_LAYER,useMapbox&&topo?'visible':'none');
