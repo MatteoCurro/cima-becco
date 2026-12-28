@@ -83,6 +83,13 @@ jobs:
           psql_local < supabase/migrations/*_community_tracks.sql
           psql_local < supabase/migrations/*_community_track_photos.sql
           psql_local < supabase/migrations/*_community_track_upload_owner_fix.sql
+          psql_local <<'SQL'
+          create table public.cima_atlas_entities(kind text,atlas_id text,display_name text,path text,publication_state text);
+          insert into public.cima_atlas_entities values ('refuge','cai:12345','Rifugio prova','/rifugi/rifugio-prova/','published');
+          SQL
+          psql_local < supabase/migrations/20261203210600_cima_org_access_v1.sql
+          psql_local < supabase/migrations/20261204150000_cima_org_claim_review_no_replacement_v1.sql
+          psql_local < supabase/migrations/*_refuge_community_management.sql
           psql_local -c "notify pgrst, 'reload schema';"
       - name: Exercise authenticated users and actual Storage policies
         shell: bash
