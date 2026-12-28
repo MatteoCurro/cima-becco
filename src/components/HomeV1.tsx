@@ -5,7 +5,7 @@ import {AtlasShell, V1Brand, V1FloatingNavigation} from '../cimabecco-v1';
 import {AlpineAtlasMap,type NaturalMapPoint} from './AlpineAtlasMap';
 import {loadRouteBySlug} from '../lib/routeTiles';
 import {FaIcon, type FaIconName} from './FaIcon';
-import {hasMapboxTiles,type MountainBasemap} from '../map/mountainBasemap';
+import {type MountainBasemap} from '../map/mountainBasemap';
 import {parseHomeMapWeather,type HomeMapWeather} from '../lib/homeMapWeather';
 import {DATA_BASE} from '../lib/venues';
 import {validHomeEditorialFeed,homeTerritoryForDay,romeDay,
@@ -51,7 +51,7 @@ export function HomeV1({routes}:{routes:Route[]}){
  const [loaded,setLoaded]=useState(false);
  const [focusRoute,setFocusRoute]=useState<Route|null>(null);
  const [pitch3d,setPitch3d]=useState(true);
- const [basemap,setBasemap]=useState<MountainBasemap>(hasMapboxTiles?'satellite':'topo');
+ const [basemap,setBasemap]=useState<MountainBasemap>('satellite');
  const [terrainAvailable,setTerrainAvailable]=useState(true);
  const [hovered,setHovered]=useState<string|null>(null);
  const [camera,setCamera]=useState<{lat:number;lng:number}|null>(null);
@@ -190,7 +190,7 @@ export function HomeV1({routes}:{routes:Route[]}){
        routePreviewHref={route=>focusItems.find(item=>item.slug==='route:'+route.slug)?.href??null}
        fitNaturalPoints maxFitNaturalZoom={13} initialPointZoom={11.5}
        highlightedNaturalSlug={hovered}
-       initialBasemap={hasMapboxTiles?'satellite':'topo'} controlledHomeBasemap={basemap}
+       initialBasemap="satellite" controlledHomeBasemap={basemap}
        onHomeBasemapChange={setBasemap} onHomeProjectionChange={setPitch3d}
        homeAtmosphere={lastGoodAtmosphere}
        pitch={pitch3d&&terrainAvailable?61:0} onCameraSettled={setCamera}
