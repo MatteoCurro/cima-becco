@@ -27,11 +27,11 @@ const modes:Array<{value:TopoCanvasMode;label:string}>= [
   {value:'pan',label:'Muovi foto'},
 ];
 export type TopoPersistence={load:()=>Promise<Map<string,MyTopoDraftVersion>>;save:(doc:PhotoTopoDraftV2,expected:number)=>Promise<number>;history:(route:string)=>Promise<MyTopoRevision[]>};
-export function ClimbingTopoEditorV2({photo,routes,userId,onDone,imageUrl,persistence}:{
+export function ClimbingTopoEditorV2({photo,routes,userId,onDone,imageUrl,persistence,initialRouteId}:{
   photo:ApprovedTopoPhoto;routes:readonly CuratedClimbingRow[];
-  userId:string;onDone:()=>void;imageUrl?:string;persistence?:TopoPersistence;
+  userId:string;onDone:()=>void;imageUrl?:string;persistence?:TopoPersistence;initialRouteId?:string;
 }){
-  const [routeId,setRouteId]=useState(routes[0]?.id??'');
+  const [routeId,setRouteId]=useState(initialRouteId??routes[0]?.id??'');
   const [sessions,setSessions]=useState<Record<string,DraftSession>>({});
   const [loading,setLoading]=useState(true);
   const [saving,setSaving]=useState(false);
@@ -217,8 +217,8 @@ export function ClimbingTopoEditorV2({photo,routes,userId,onDone,imageUrl,persis
   return <section className="cb-topo-v2-editor" aria-label="Editor topo fotografico v2"
     onKeyDown={keys}>
     <header className="cb-topo-v2-header">
-      <div><strong>EDITOR TOPO / V2</strong>
-        <p>{imageUrl&&!persistence?'Salvando pubblichi la linea: è un contributo non verificato e può essere rimosso.':'Le linee sono proposte private in coordinate fotografiche, non GPS.'} Le linee di fonte restano inalterate.</p></div>
+      <div><strong>Disegna la via sulla foto</strong>
+        <p>{imageUrl&&!persistence?'Tocca la foto dalla base alla cima, poi pubblica la linea. Puoi aggiungere più punti e spostarli.':'Le linee sono proposte private in coordinate fotografiche, non GPS.'}</p></div>
       <button type="button" onClick={close} disabled={saving}>Chiudi editor</button>
     </header>
     <div className="cb-topo-v2-route-picker">
@@ -259,7 +259,7 @@ export function ClimbingTopoEditorV2({photo,routes,userId,onDone,imageUrl,persis
           aria-pressed={mode===m.value} onClick={()=>setMode(m.value)}
           disabled={saving||locked}>{m.label}</button>)}
       </div>
-      <label>Marker
+      <details className="cb-topo-v2-advanced"><summary>Strumenti avanzati</summary><label>Marker
         <select value={marker??''} onChange={e=>setMarker((e.target.value||null) as TopoMarker)}
           disabled={saving||locked}>
           {markers.map(m=><option value={m.value??''} key={m.value??''}>{m.label}</option>)}
@@ -270,7 +270,7 @@ export function ClimbingTopoEditorV2({photo,routes,userId,onDone,imageUrl,persis
       <label><input type="checkbox" checked={smooth} disabled={saving||locked}
         onChange={e=>setSmooth(e.target.checked)}/> Curve morbide</label>
       <label><input type="checkbox" checked={insertAfter} disabled={saving||locked}
-        onChange={e=>setInsertAfter(e.target.checked)}/> Dopo selezionato</label>
+        onChange={e=>setInsertAfter(e.target.checked)}/> Dopo selezionato</label></details>
       <button type="button" disabled={!active.history.past.length||saving||locked}
         onClick={()=>historyMove('undo')}><AtlasIcon name="undo" size={16}/> Annulla</button>
       <button type="button" disabled={!active.history.future.length||saving||locked}

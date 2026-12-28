@@ -218,3 +218,5 @@
 .cb-topo-v2-photo-route-dot[data-colour="2"]{background:#ffd18a}
 .cb-topo-v2-photo-route-dot[data-colour="3"]{background:#c7b9f4}
 .cb-topo-v2-photo-route-dot[data-colour="4"]{background:#85e2c6}
+
+.cb-topo-v2-advanced{position:relative;font-size:12px}.cb-topo-v2-advanced summary{cursor:pointer;min-height:44px;display:flex;align-items:center;padding:0 10px;border:1px solid #c8d8c9;background:#fff}.cb-topo-v2-advanced[open]{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.cb-topo-v2-advanced label{margin:4px}
