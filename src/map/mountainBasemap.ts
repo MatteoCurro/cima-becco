@@ -1,5 +1,6 @@
 import type { Map as MlMap, IControl } from 'maplibre-gl';
 import {SolarShadowControl} from './SolarShadowControl';
+import {installHybridSkin} from './hybridSkin';
 
 /**
  * La base stradale OpenFreeMap resta sotto le raster: quando il provider
@@ -23,7 +24,6 @@ export function preferredTileProvider(): MapTileProvider {
 }
 const STORAGE_KEY = 'cimabecco:basemap';
 const MOUNTAIN_DEM='cbv1-terrain-dem';
-const HYBRID_RELIEF='cb-satellite-relief';
 const TOPO_SOURCE = 'cb-topo-tiles';
 const SAT_SOURCE = 'cb-satellite-tiles';
 const TOPO_LAYER = 'cb-topographic-base';
@@ -33,9 +33,7 @@ const ROADS_LAYER = 'cb-satellite-transport';
 const LABELS_SOURCE = 'cb-satellite-places-reference';
 const LABELS_LAYER = 'cb-satellite-places';
 const MAPBOX_TOPO_SOURCE = 'cb-mapbox-outdoors-tiles';
-const MAPBOX_SAT_SOURCE = 'cb-mapbox-satellite-tiles';
 const MAPBOX_TOPO_LAYER = 'cb-mapbox-outdoors-base';
-const MAPBOX_SAT_LAYER = 'cb-mapbox-satellite-base';
 const CONTOUR_SOURCE='cbv1-elevation-contours';
 const CONTOUR_LAYER='cbv1-contours';
 const CONTOUR_LABELS='cbv1-contour-labels';
@@ -92,13 +90,14 @@ export function installMountainBasemap(map: MlMap, preferred: MountainBasemap = 
       paint: { 'raster-fade-duration': 180 },
     });
   }
+  installHybridSkin();
   if (!map.getSource(SAT_SOURCE)) {
     map.addSource(SAT_SOURCE, {
       type: 'raster',
-      tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],
+      tiles: ['cb-hybrid://{z}/{x}/{y}.webp'],
       tileSize: 256,
       maxzoom: 19,
-      attribution: '<a href="https://www.esri.com/en-us/legal/terms/full-master-agreement" target="_blank" rel="noopener noreferrer">Esri World Imagery</a> · imagery providers',
+      attribution: '<a href="https://www.esri.com/en-us/legal/terms/full-master-agreement" target="_blank" rel="noopener noreferrer">Esri World Imagery</a> · <a href="https://mapterhorn.com/attribution/" target="_blank" rel="noopener noreferrer">Mapterhorn · fonti del rilievo</a>',
     });
     map.addLayer({
       id: SAT_LAYER,
@@ -114,8 +113,6 @@ export function installMountainBasemap(map: MlMap, preferred: MountainBasemap = 
     encoding:'terrarium',tileSize:256,maxzoom:14,
     attribution:'Rilievo: <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener noreferrer">Mapzen Terrain Tiles / AWS</a> · EU-DEM / Copernicus · SRTM / USGS',
   });
-  if(!map.getLayer(HYBRID_RELIEF))map.addLayer({id:HYBRID_RELIEF,type:'hillshade',source:MOUNTAIN_DEM,
-    layout:{visibility:'none'},paint:{'hillshade-exaggeration':0.32,'hillshade-shadow-color':'#304a3b','hillshade-highlight-color':'#ffffff','hillshade-accent-color':'#a3af98','hillshade-illumination-anchor':'map'}});
   // Raster di riferimento ufficiali Esri, trasparenti: strade e toponimi
   // restano visibili sopra le ortofoto. Non sono un secondo motore mappa.
   if (!map.getSource(ROADS_SOURCE)) {
@@ -143,7 +140,6 @@ export function installMountainBasemap(map: MlMap, preferred: MountainBasemap = 
   if (hasMapboxTiles) {
     for (const [source,layer,style] of [
       [MAPBOX_TOPO_SOURCE, MAPBOX_TOPO_LAYER, 'outdoors-v12'],
-      [MAPBOX_SAT_SOURCE, MAPBOX_SAT_LAYER, 'satellite-streets-v12'],
     ] as const) {
       if (map.getSource(source)) continue;
       map.addSource(source,{
@@ -191,7 +187,7 @@ export function installMountainBasemap(map: MlMap, preferred: MountainBasemap = 
       }});
   }
   // Keep the shared relief above every satellite provider and below labels.
-  for(const id of [MAPBOX_TOPO_LAYER,MAPBOX_SAT_LAYER])if(map.getLayer(id))map.moveLayer(id,HYBRID_RELIEF);
+  if(map.getLayer(MAPBOX_TOPO_LAYER))map.moveLayer(MAPBOX_TOPO_LAYER,ROADS_LAYER);
   setMountainBasemap(map,preferred,provider);
   if(firstInstall)map.addControl(new SolarShadowControl(new Set(map.getStyle().layers.map(layer=>layer.id))),'top-right');
 }
@@ -201,7 +197,7 @@ export function installMountainBasemap(map: MlMap, preferred: MountainBasemap = 
 export function setMountainTerrain(map:MlMap,enabled:boolean):void {
   const removeTerrain=()=>{
     if(map.getTerrain())map.setTerrain(null);
-    // The same DEM remains in use by the hybrid satellite relief.
+    // Keep the shared terrain source ready for the next 3D view.
   };
   if(!enabled){removeTerrain();applyMountainPresentation(map);return;}
   if(map.getTerrain()?.source===MOUNTAIN_DEM){applyMountainPresentation(map);return;}
@@ -242,13 +238,10 @@ function applyMountainPresentation(map:MlMap):void{
   // The text/roads in Satellite Streets are baked into the raster. 3D SAT
   // uses the existing raw Esri imagery; Topo and 2D SAT retain their labels.
   baseVisibility(map,TOPO_LAYER,!useMapbox&&topo&&!lightTopo?'visible':'none');
-  baseVisibility(map,SAT_LAYER,!topo&&(cleanSatellite||!useMapbox)?'visible':'none');
-  // The actual 3D surface already supplies relief; avoid an extra DEM shading pass.
-  baseVisibility(map,HYBRID_RELIEF,!topo&&!map.getTerrain()?'visible':'none');
+  baseVisibility(map,SAT_LAYER,!topo?'visible':'none');
   for(const id of [ROADS_LAYER,LABELS_LAYER])
-    baseVisibility(map,id,!cleanSatellite&&!useMapbox&&!topo?'visible':'none');
+    baseVisibility(map,id,!cleanSatellite&&!topo?'visible':'none');
   baseVisibility(map,MAPBOX_TOPO_LAYER,useMapbox&&topo?'visible':'none');
-  baseVisibility(map,MAPBOX_SAT_LAYER,!cleanSatellite&&useMapbox&&!topo?'visible':'none');
   // Text and contour geometry are identical in 2D and 3D Topo.
   baseVisibility(map,CONTOUR_LAYER,v1&&topo?'visible':'none');
   baseVisibility(map,CONTOUR_LABELS,v1&&topo?'visible':'none');

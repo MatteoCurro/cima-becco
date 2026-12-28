@@ -22,3 +22,5 @@
 .cb-water-map-action{flex:none;font:800 10px 'Space Grotesk',sans-serif;color:#a80054}
 .cb-water-caution{margin:11px 0 0;color:#637568;font:550 11px/1.65 'Space Grotesk',sans-serif}
 @container (max-width:620px){.cb-water-nearby-grid{grid-template-columns:1fr}}
+
+.cb-water-summary{font-size:13px;margin:0 0 12px}.cb-water-more{min-height:44px;margin-top:8px;padding:8px 12px;border:1px solid #b5c5b8;background:#fff;color:#173d2d;cursor:pointer;font-weight:700}

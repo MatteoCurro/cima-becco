@@ -1,3 +1,4 @@
+import {SolarExposure} from './SolarExposure';
 import { AtlasIcon } from './AtlasIcon';
 import {useEffect,useMemo,useRef,useState} from 'react';
 import {DetailMetrics,DetailFacts,DetailSectionHeading} from './DetailPrimitives';
@@ -551,6 +552,7 @@ export function ClimbingCuratedDossier({catalog,selected:baseSelected,links,topo
              ' Non abbiamo un accesso verificato per questa entità.'}
         </p>
       </section>
+      {selected.kind!=='route'&&<SolarExposure point={mappedFocus} context={independentlyMapped(selected)?undefined:'Punto riferito alla zona, non necessariamente al settore.'}/>}
       {approvedState&&<section className="cb-climb-community-approved" aria-label="Contributo della community">
         <strong>Contributi della community · versione {approvedState.version}</strong>
         <p>Informazioni condivise dagli utenti, non verificate automaticamente. Il catalogo sorgente e le versioni precedenti rimangono conservati.</p>

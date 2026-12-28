@@ -1,3 +1,4 @@
+import {SolarExposure} from './SolarExposure';
 import { AtlasIcon } from './AtlasIcon';
 /** Reusable source-document dossier: one page for each OSM route, crag, area,
  * and OpenBeta climb. No G1/G2 or indexed page is implied.
@@ -218,6 +219,7 @@ function OsmBody({r,data,scene,places,onMapFocus}:{
         </>}
       </ClimbingSection>}
     <NearPlaces lat={r.lat} lng={r.lng} places={places}/>
+    {r.sourceKind!=='route'&&<SolarExposure point={{lat:r.lat,lng:r.lng}}/>}
     <ClimbingSection id="cb-climb-source" kicker="PROVENIENZA"
       title="Fonte, posizione e aggiornamenti" icon="globe">
       <p>Identificativo stabile: <code>{r.id}</code>. OpenStreetMap (ODbL),

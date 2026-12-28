@@ -5,8 +5,8 @@
  */
 export interface MountainWeather {
   updated: string;
-  current: { temp: number; feels: number; wind: number; precipitation: number; code: number; isDay: boolean };
-  next: { date: string; tempMin: number; tempMax: number; rainMm: number; snowCm: number; precipitationChance: number; code?: number }[];
+  current: { temp: number; feels: number|null; wind: number|null; precipitation: number|null; code: number|null; isDay: boolean };
+  next: { date: string; tempMin: number; tempMax: number; rainMm: number|null; snowCm: number|null; precipitationChance: number|null; code?: number }[];
 }
 export interface SeasonalWeather { period: string; seasons: {season:'inverno'|'primavera'|'estate'|'autunno';averageC:number;days:number}[] }
 type CacheRecord<T> = {time:number;value:T};
@@ -57,12 +57,12 @@ export function loadMountainWeather(lat:number,lng:number):Promise<MountainWeath
     if(!now||!days||!inRange(now.temperature_2m))throw new Error('Dati meteo parziali o mancanti.');
     return {
       updated:String(now.time||''),
-      current:{temp:now.temperature_2m,feels:now.apparent_temperature,wind:now.wind_speed_10m,
-        precipitation:now.precipitation,code:now.weather_code,isDay:now.is_day===1},
+      current:{temp:now.temperature_2m,feels:inRange(now.apparent_temperature)?now.apparent_temperature:null,wind:inRange(now.wind_speed_10m)?now.wind_speed_10m:null,
+        precipitation:inRange(now.precipitation)?now.precipitation:null,code:inRange(now.weather_code)?now.weather_code:null,isDay:now.is_day===1},
       next:(days.time||[]).slice(0,4).map((date:string,i:number)=>({
         date,tempMin:days.temperature_2m_min?.[i],tempMax:days.temperature_2m_max?.[i],
-        rainMm:days.precipitation_sum?.[i]??0,snowCm:days.snowfall_sum?.[i]??0,
-        precipitationChance:days.precipitation_probability_max?.[i]??0,
+        rainMm:inRange(days.precipitation_sum?.[i])?days.precipitation_sum[i]:null,snowCm:inRange(days.snowfall_sum?.[i])?days.snowfall_sum[i]:null,
+        precipitationChance:inRange(days.precipitation_probability_max?.[i])?days.precipitation_probability_max[i]:null,
         code:inRange(days.weather_code?.[i])?days.weather_code[i]:undefined,
       })).filter((v:{tempMin:number;tempMax:number})=>inRange(v.tempMin)&&inRange(v.tempMax)),
     };

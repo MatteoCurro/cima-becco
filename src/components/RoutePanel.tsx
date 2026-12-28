@@ -1,3 +1,4 @@
+import {SolarExposure} from './SolarExposure';
 import { AtlasIcon } from './AtlasIcon';
 import { routeDetailHref } from '../lib/navigation';
 import { alpinePlaceLink } from '../lib/alpinePlaces';
@@ -614,6 +615,8 @@ export function RoutePanel({ placement = 'map', onToggleDock, fullDetail = false
           <p className="route-elevation-unavailable">{elevation.pending ? 'Sto stimando il dislivello dal terreno…' : 'Dislivello non disponibile per questo tracciato.'}</p>
         )}
       </div>
+
+      {fullDetail&&<SolarExposure points={route.coordinates} durationMinutes={estimate.minutes}/>}
 
       {!fullDetail && route.photos?.[0] && <figure className="cima-route-cover">
         <img src={route.photos[0].url} alt={route.photos[0].caption || displayTitle} loading="lazy" />

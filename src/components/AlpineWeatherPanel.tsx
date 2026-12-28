@@ -4,7 +4,8 @@ import '../alpineWeatherV2.css';
 
 interface Props {lat:number;lng:number;name:string}
 const WEEKDAY = new Intl.DateTimeFormat('it-IT',{weekday:'short',day:'numeric'});
-const integer=(value:number)=>Math.round(value).toLocaleString('it-IT');
+const integer=(value:number|null|undefined)=>typeof value==='number'&&Number.isFinite(value)?Math.round(value).toLocaleString('it-IT'):'—';
+const decimal=(value:number|null|undefined)=>typeof value==='number'&&Number.isFinite(value)?value.toLocaleString('it-IT',{maximumFractionDigits:1}):'—';
 
 function WeatherGlyph({code,size=50,isDay=true}:{code:number;size?:number;isDay?:boolean}) {
   const rain=[51,53,55,56,57,61,63,65,66,67,80,81,82].includes(code);
@@ -51,13 +52,17 @@ export function AlpineWeatherPanel({lat,lng,name}:Props) {
   const [seasonal,setSeasonal]=useState<SeasonalWeather|null>(null);
   const [error,setError]=useState(false);
   const [historicalError,setHistoricalError]=useState(false);
+  const [historyOpen,setHistoryOpen]=useState(false);
   useEffect(()=>{
-    let active=true;
-    setWeather(null);setSeasonal(null);setError(false);setHistoricalError(false);
+    let active=true;setWeather(null);setError(false);
     void loadMountainWeather(lat,lng).then(d=>{if(active)setWeather(d);}).catch(()=>{if(active)setError(true);});
-    void loadSeasonalMeans(lat,lng).then(d=>{if(active)setSeasonal(d);}).catch(()=>{if(active)setHistoricalError(true);});
     return ()=>{active=false;};
   },[lat,lng]);
+  useEffect(()=>{
+    let active=true;setSeasonal(null);setHistoricalError(false);
+    if(historyOpen)void loadSeasonalMeans(lat,lng).then(d=>{if(active)setSeasonal(d);}).catch(()=>{if(active)setHistoricalError(true);});
+    return ()=>{active=false;};
+  },[lat,lng,historyOpen]);
 
   const valid=seasonal?.seasons.filter(s=>Number.isFinite(s.averageC))||[];
   const minimum=valid.length?Math.min(...valid.map(s=>s.averageC)):0;
@@ -68,36 +73,36 @@ export function AlpineWeatherPanel({lat,lng,name}:Props) {
     {weather ? <>
       <div className="cb-meteo-current">
         <div className="cb-meteo-current-main">
-          <WeatherGlyph code={weather.current.code} size={82} isDay={weather.current.isDay}/>
+          {weather.current.code!==null&&<WeatherGlyph code={weather.current.code} size={82} isDay={weather.current.isDay}/>}
           <div><span className="cb-meteo-now-label">ORA NELLA ZONA</span>
             <strong>{integer(weather.current.temp)}°</strong>
-            <span className="cb-meteo-condition">{weatherLabel(weather.current.code)}</span>
+            <span className="cb-meteo-condition">{weather.current.code===null?'Condizioni non disponibili':weatherLabel(weather.current.code)}</span>
             <span className="cb-meteo-feels">Percepiti {integer(weather.current.feels)}°C</span>
           </div>
         </div>
         <div className="cb-meteo-current-facts">
           <div><span>VENTO</span><strong>{integer(weather.current.wind)} <small>km/h</small></strong></div>
-          <div><span>PRECIPITAZIONE ORA</span><strong>{weather.current.precipitation.toLocaleString('it-IT',{maximumFractionDigits:1})} <small>mm</small></strong></div>
+          <div><span>PRECIPITAZIONE ORA</span><strong>{decimal(weather.current.precipitation)} <small>mm</small></strong></div>
         </div>
       </div>
 
-      <TempTrend days={weather.next}/>
       <div className="cb-meteo-forecast-heading"><h3>NEI PROSSIMI GIORNI</h3><span>MODELLO / {weather.next.length} GIORNI</span></div>
       <div className="cb-meteo-forecast">
         {weather.next.map((day,i)=><div key={day.date} className="cb-meteo-day">
           <div className="cb-meteo-day-top"><strong>{i===0?'OGGI':WEEKDAY.format(new Date(day.date+'T12:00:00')).toUpperCase()}</strong>
-            <WeatherGlyph code={day.code??(i===0?weather.current.code:3)} size={40}/></div>
+            {(day.code??(i===0?weather.current.code:null))!=null&&<WeatherGlyph code={(day.code??weather.current.code)!} size={40}/>}</div>
           <span className="cb-meteo-range"><strong>{integer(day.tempMax)}°</strong><small>{integer(day.tempMin)}°</small></span>
-          <div className="cb-meteo-rain"><div><span>Prob. precipitazioni</span><strong>{integer(day.precipitationChance)}%</strong></div>
-            <div className="cb-meteo-rain-track"><i style={{width:Math.max(0,Math.min(100,day.precipitationChance))+'%'}}/></div>
+          <div className="cb-meteo-rain"><div><span>Prob. precipitazioni</span><strong>{integer(day.precipitationChance)}{day.precipitationChance!==null?'%':''}</strong></div>
+            <div className="cb-meteo-rain-track"><i style={{width:Math.max(0,Math.min(100,day.precipitationChance??0))+'%'}}/></div>
           </div>
-          <div className="cb-meteo-day-amounts"><span>Pioggia <b>{day.rainMm.toLocaleString('it-IT',{maximumFractionDigits:1})} mm</b></span>
-            <span>Neve <b>{day.snowCm.toLocaleString('it-IT',{maximumFractionDigits:1})} cm</b></span></div>
+          <div className="cb-meteo-day-amounts"><span>Precipitazioni <b>{decimal(day.rainMm)} mm</b></span>
+            <span>Neve <b>{decimal(day.snowCm)} cm</b></span></div>
         </div>)}
       </div>
-      <p className="cb-meteo-timestamp">Aggiornato: {weather.updated||'orario non disponibile'}</p>
+      <p className="cb-meteo-timestamp">Aggiornato: {weather.updated?weather.updated.replace('T',' · '):'orario non disponibile'}</p>
     </> : <p className="cb-meteo-loading" role="status">{error?'Meteo temporaneamente non disponibile.':'Caricamento delle previsioni…'}</p>}
-    <div className="cb-meteo-seasons">
+    <details className="cb-meteo-seasons" onToggle={event=>setHistoryOpen(event.currentTarget.open)}><summary>Andamento e medie stagionali</summary>
+      {weather&&<TempTrend days={weather.next}/>}
       <div className="cb-meteo-forecast-heading"><h3>COME CAMBIA NELLE STAGIONI?</h3><span>MEDIE 2021–2025</span></div>
 
       {seasonal?<div className="cb-meteo-season-grid">
@@ -106,6 +111,6 @@ export function AlpineWeatherPanel({lat,lng,name}:Props) {
           <div className="cb-meteo-season-track"><i style={{width:Number.isFinite(season.averageC)?Math.max(8,(season.averageC-minimum)/(maximum-minimum||1)*100)+'%':'0%'}}/></div>
         </div>)}
       </div>:<p className="cb-meteo-loading">{historicalError?'Temperature storiche non disponibili.':'Recupero le temperature stagionali…'}</p>}
-    </div>
+    </details>
   </section>;
 }
