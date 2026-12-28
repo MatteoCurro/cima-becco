@@ -47,7 +47,7 @@ export class SolarShadowControl implements IControl {
     map.on('moveend',this.move);return root;
   }
   onRemove(){this.clear();this.map.off('moveend',this.move);this.root.remove();}
-  private move=()=>{if(!this.panel.hidden){this.grid=null;this.stopPlay();if(this.map.getLayer(LAYER))this.map.setLayoutProperty(LAYER,'visibility','none');this.schedule(350);}};
+  private move=(event:unknown)=>{if((event as {terrainReanchor?:boolean})?.terrainReanchor)return;if(!this.panel.hidden){this.grid=null;this.stopPlay();if(this.map.getLayer(LAYER))this.map.setLayoutProperty(LAYER,'visibility','none');this.schedule(350);}};
   private updateLabel(){const n=Number(this.hour.value);this.label.textContent=`${String(Math.floor(n/60)).padStart(2,'0')}:${String(n%60).padStart(2,'0')}`;}
   private syncPlay(){const b=this.root.querySelector<HTMLButtonElement>('[data-action=play]')!;b.textContent=this.playing?'■ Ferma':'▶ Anima';b.setAttribute('aria-pressed',String(this.playing));}
   private stopPlay(){this.playing=false;this.syncPlay();}
