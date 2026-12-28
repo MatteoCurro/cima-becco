@@ -106,6 +106,15 @@ describe('M3 photographic authoring integration and isolation',()=>{
     expect(calls.save.mock.calls[0][1]).toBe(0);
     expect(await screen.findByText(/revisione 1/)).not.toBeNull();
   });
+  it('dopo la pubblicazione permette di aggiungere un’altra via alla stessa foto',async()=>{
+    const addAnother=vi.fn();
+    render(<ClimbingTopoEditorV2 photo={photo} routes={routes} userId="account-1" imageUrl="blob:foto" onDone={()=>{}} onAddAnother={addAnother}/>);
+    await screen.findByTestId('point-count');
+    fireEvent.click(screen.getByRole('button',{name:'Simula tap sulla foto'}));
+    fireEvent.click(screen.getByRole('button',{name:'Pubblica linea'}));
+    fireEvent.click(await screen.findByRole('button',{name:'＋ Aggiungi un’altra via'}));
+    expect(addAnother).toHaveBeenCalledOnce();
+  });
   it('recovers v1 owner drafts without modifying public routes or overwriting moderated records',async()=>{
     const legacy=fromLegacyTopoPath({routeId:'cragguide:via-uno',
       commonsFile:photo.commonsFile,path:'0.3,0.9|0.6,0.15A'});

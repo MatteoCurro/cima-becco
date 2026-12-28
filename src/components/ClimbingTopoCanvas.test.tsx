@@ -33,8 +33,20 @@ function setup(props:Partial<Parameters<typeof ClimbingTopoCanvas>[0]>={}){
   svg.getBoundingClientRect=()=>rect;
   return {svg,handlers,...rendered};
 }
-afterEach(()=>cleanup());
+afterEach(()=>{cleanup();vi.restoreAllMocks();});
 describe('M3 SVG touch and keyboard surface',()=>{
+  it('mostra subito una foto già nella cache e permette di riprovare dopo un errore',()=>{
+    vi.spyOn(HTMLImageElement.prototype,'complete','get').mockReturnValue(true);
+    vi.spyOn(HTMLImageElement.prototype,'naturalWidth','get').mockReturnValue(1200);
+    vi.spyOn(HTMLImageElement.prototype,'naturalHeight','get').mockReturnValue(800);
+    render(<ClimbingTopoCanvas imageUrl="blob:foto" commonsFile="foto.jpg" crop={crop} points={base} mode="draw" selectedIndex={null} onAdd={()=>{}} onMove={()=>{}} onRemove={()=>{}} onSelect={()=>{}}/>);
+    expect(screen.queryByText('Caricamento fotografia…')).toBeNull();
+    expect(screen.getByRole('group',{name:'Disegna e modifica le linee sulla fotografia'})).not.toBeNull();
+    fireEvent.error(screen.getByRole('img',{name:/Parete da annotare/}));
+    expect(screen.getByText('Non riusciamo ad aprire la fotografia.')).not.toBeNull();
+    fireEvent.click(screen.getByRole('button',{name:'Riprova'}));
+    expect(screen.getByRole('group',{name:'Disegna e modifica le linee sulla fotografia'})).not.toBeNull();
+  });
   it('records a mouse/touch tap using normalized photograph coordinates',()=>{
     const {svg,handlers}=setup();
     pointer(svg,'pointerdown',1,34,72);

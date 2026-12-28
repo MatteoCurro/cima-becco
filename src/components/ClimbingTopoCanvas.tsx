@@ -25,9 +25,12 @@ export function ClimbingTopoCanvas({imageUrl,commonsFile,points,overlays=[],crop
 }){
   const [zoom,setZoom]=useState(1);
   const [pan,setPan]=useState({x:0,y:0});
-  const [loaded,setLoaded]=useState(false);
-  const [naturalSize,setNaturalSize]=useState<{width:number;height:number}|null>(null);
-  const [broken,setBroken]=useState(false);
+  const [imageState,setImageState]=useState<{src:string;width:number;height:number;broken:boolean}|null>(null);
+  const [attempt,setAttempt]=useState(0);
+  const imageRef=useRef<HTMLImageElement>(null);
+  const loaded=imageState?.src===imageUrl&&!imageState.broken;
+  const broken=imageState?.src===imageUrl&&imageState.broken;
+  const naturalSize=loaded?imageState:null;
   const [dragPreview,setDragPreview]=useState<{index:number;x:number;y:number}|null>(null);
   const pointers=useRef(new Map<number,ActivePointer>());
   const gesture=useRef<{
@@ -37,10 +40,10 @@ export function ClimbingTopoCanvas({imageUrl,commonsFile,points,overlays=[],crop
   }|null>(null);
   const svgRef=useRef<SVGSVGElement>(null);
   useEffect(()=>{
-    setZoom(1);setPan({x:0,y:0});setLoaded(false);setBroken(false);
-    setNaturalSize(null);
+    setZoom(1);setPan({x:0,y:0});
     pointers.current.clear();gesture.current=null;setDragPreview(null);
   },[imageUrl]);
+  useEffect(()=>{const img=imageRef.current;if(img?.complete&&img.naturalWidth>0)setImageState({src:imageUrl,width:img.naturalWidth,height:img.naturalHeight,broken:false});},[imageUrl,attempt]);
   // Use SVG client geometry after CSS transforms, so normalized coordinates do
   // not depend on device pixels, screen DPR or the current pinch zoom.
   const at=(x:number,y:number)=>{
@@ -150,25 +153,24 @@ export function ClimbingTopoCanvas({imageUrl,commonsFile,points,overlays=[],crop
       <span>{Math.round(zoom*100)}%</span>
     </div>
     <div className="cb-topo-v2-viewport" onWheel={wheel}>
-      {broken?<p role="alert">La fotografia non è attualmente disponibile su Wikimedia Commons.</p>:
+      {broken?<div role="alert"><p>Non riusciamo ad aprire la fotografia.</p><button type="button" onClick={()=>{setImageState(null);setAttempt(n=>n+1);}}>Riprova</button></div>:
       <div className="cb-topo-v2-surface" style={{
         transform:`translate(${pan.x}px, ${pan.y}px) scale(${zoom})`,
         aspectRatio:naturalSize
           ?(naturalSize.width*crop.width)+' / '+(naturalSize.height*crop.height)
           :undefined,
       }}>
-        <img src={imageUrl} alt={'Parete da annotare: '+commonsFile}
+        <img key={attempt} ref={imageRef} src={imageUrl} alt={'Parete da annotare: '+commonsFile}
           style={isCropped?{
             position:'absolute',top:0,left:0,
             width:(100/crop.width)+'%',
             transform:`translate(-${crop.x*100}%, -${crop.y*100}%)`,
           }:undefined}
           draggable={false} onLoad={event=>{
-            setNaturalSize({width:event.currentTarget.naturalWidth,
-              height:event.currentTarget.naturalHeight});
-            setLoaded(true);
+            setImageState({src:imageUrl,width:event.currentTarget.naturalWidth,
+              height:event.currentTarget.naturalHeight,broken:false});
           }}
-          onError={()=>{setBroken(true);setLoaded(false);}}/>
+          onError={()=>setImageState({src:imageUrl,width:0,height:0,broken:true})}/>
         {loaded&&<svg ref={svgRef} viewBox={`${crop.x*1000} ${crop.y*1000} ${crop.width*1000} ${crop.height*1000}`}
           preserveAspectRatio="none" role="group" aria-label="Disegna e modifica le linee sulla fotografia"
           tabIndex={0} className={'cb-topo-v2-svg is-'+mode}

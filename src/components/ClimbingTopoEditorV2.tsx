@@ -27,9 +27,9 @@ const modes:Array<{value:TopoCanvasMode;label:string}>= [
   {value:'pan',label:'Muovi foto'},
 ];
 export type TopoPersistence={load:()=>Promise<Map<string,MyTopoDraftVersion>>;save:(doc:PhotoTopoDraftV2,expected:number)=>Promise<number>;history:(route:string)=>Promise<MyTopoRevision[]>};
-export function ClimbingTopoEditorV2({photo,routes,userId,onDone,imageUrl,persistence,initialRouteId}:{
+export function ClimbingTopoEditorV2({photo,routes,userId,onDone,imageUrl,persistence,initialRouteId,onAddAnother}:{
   photo:ApprovedTopoPhoto;routes:readonly CuratedClimbingRow[];
-  userId:string;onDone:()=>void;imageUrl?:string;persistence?:TopoPersistence;initialRouteId?:string;
+  userId:string;onDone:()=>void;imageUrl?:string;persistence?:TopoPersistence;initialRouteId?:string;onAddAnother?:()=>void;
 }){
   const [routeId,setRouteId]=useState(initialRouteId??routes[0]?.id??'');
   const [sessions,setSessions]=useState<Record<string,DraftSession>>({});
@@ -130,7 +130,7 @@ export function ClimbingTopoEditorV2({photo,routes,userId,onDone,imageUrl,persis
   const overlays=useMemo<TopoCanvasOverlay[]>(()=>{
     const original:TopoCanvasOverlay[]=photo.routes.map(r=>({
       routeId:'approved:'+r.curatedRouteId,
-      name:'Linea di fonte · '+(r.name||r.curatedRouteId),points:r.points,
+      name:(imageUrl&&!persistence?'Via della community · ':'Linea di fonte · ')+(r.name||r.curatedRouteId),points:r.points,
     }));
     const drafts=Object.entries(sessions)
       .filter(([id,s])=>id!==routeId&&s.history.present.points.length>1)
@@ -214,7 +214,7 @@ export function ClimbingTopoEditorV2({photo,routes,userId,onDone,imageUrl,persis
     onDone();
   };
   if(!routes.length)return <p>Nessuna via G1 verificata è associabile alla fotografia.</p>;
-  return <section className="cb-topo-v2-editor" aria-label="Editor topo fotografico v2"
+  return <section className={"cb-topo-v2-editor"+(imageUrl&&!persistence?" is-community":"")} aria-label="Editor topo fotografico v2"
     onKeyDown={keys}>
     <header className="cb-topo-v2-header">
       <div><strong>Disegna la via sulla foto</strong>
@@ -239,7 +239,7 @@ export function ClimbingTopoEditorV2({photo,routes,userId,onDone,imageUrl,persis
     </div>
     {photo.routes.length>1&&<div className="cb-topo-v2-photo-routes"
       role="group" aria-label="Vie documentate sulla fotografia">
-      <strong>LINEE DI FONTE VISIBILI</strong>
+      <strong>{imageUrl&&!persistence?'VIE GIÀ DISEGNATE':'LINEE DI FONTE VISIBILI'}</strong>
       {photo.routes.map((row,index)=>routes.some(r=>r.id===row.curatedRouteId)&&
         <button type="button" key={row.curatedRouteId}
           aria-pressed={routeId===row.curatedRouteId}
@@ -338,6 +338,7 @@ export function ClimbingTopoEditorV2({photo,routes,userId,onDone,imageUrl,persis
         disabled={!valid||!dirty||saving||locked}
         aria-busy={saving} onClick={()=>{void save();}}>
         {saving?'Salvataggio…':imageUrl&&!persistence?'Pubblica linea':'Salva nuova revisione privata'}</button>
+      {onAddAnother&&success&&!dirty&&<button type="button" onClick={onAddAnother}>＋ Aggiungi un’altra via</button>}
       <button type="button" disabled={saving||revisionsBusy}
         onClick={()=>{void loadRevisions();}}>
         {revisionsBusy?'Caricamento…':'Storico revisioni'}

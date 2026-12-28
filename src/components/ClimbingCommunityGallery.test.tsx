@@ -16,7 +16,7 @@ describe('foto e vie della community',()=>{
   fireEvent.click(await screen.findByRole('button',{name:'＋ Disegna una nuova via'}));
   fireEvent.change(screen.getByLabelText('Nome'),{target:{value:'Spigolo del sole'}});fireEvent.change(screen.getByLabelText(/Grado/),{target:{value:'6a'}});
   fireEvent.click(screen.getByRole('button',{name:'Continua e disegna →'}));
-  await waitFor(()=>expect(mock.submit).toHaveBeenCalledWith(expect.objectContaining({kind:'route',patch:{name:'Spigolo del sole',gradeReported:'6a',parentId:'site'}})));
+  await waitFor(()=>expect(mock.submit).toHaveBeenCalledWith(expect.objectContaining({kind:'route',patch:{name:'Spigolo del sole',gradeReported:'6a',gradeSystemReported:'Francese',parentId:'site'}})));
   expect(await screen.findByText('Editor pronto: Spigolo del sole')).toBeTruthy();
  });
 });
