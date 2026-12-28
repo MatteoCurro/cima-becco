@@ -4,7 +4,7 @@ export type ClaimScope = {kind: 'gym' | 'cai' | 'refuge'; atlasId: string};
 export type ClaimStatus = 'requested' | 'approved' | 'rejected' | 'withdrawn';
 export type ClaimSnapshot = {status: ClaimStatus};
 export type ClaimAccess =
-  | {mode: 'inactive'} | {mode: 'unverified'}
+  | {mode: 'inactive'} | {mode: 'error'} | {mode: 'unverified'} | {mode: 'assigned'}
   | {mode: 'ready'; own: ClaimSnapshot | null};
 export type ClaimResult = 'requested' | 'duplicate' | 'unverified' | 'assigned' | 'unavailable';
 
@@ -41,8 +41,16 @@ export async function readOwnClaim(scope: ClaimScope, accountId: string, signal:
   if (target.error) throw new Error('Claim target unavailable');
   if (signal.aborted || target.data?.atlas_id !== scope.atlasId) return {mode:'inactive'};
   if (!identity.confirmed) return {mode:'unverified'};
+  const now = new Date().toISOString();
+  const assignment = await supabase.from('cima_org_assignments').select('id')
+    .eq('kind',scope.kind).eq('atlas_id',scope.atlasId).eq('user_id',accountId)
+    .is('revoked_at',null).lte('valid_from',now).or('valid_until.is.null,valid_until.gt.'+now)
+    .setHeader('Authorization',auth).abortSignal(signal).limit(1);
+  if (assignment.error) throw new Error('Assignment unavailable');
+  if (assignment.data?.length) return {mode:'assigned'};
   const { data, error } = await supabase.from('cima_org_claims').select('status')
     .eq('kind',scope.kind).eq('atlas_id',scope.atlasId).eq('requester_id',accountId)
+    .order('created_at',{ascending:false}).limit(1)
     .setHeader('Authorization',auth).abortSignal(signal).maybeSingle();
   if (error) throw new Error('Claim status unavailable');
   const status = data?.status;

@@ -15,6 +15,10 @@ import { routeFromPoints } from '../lib/routes';
 import { loadLocalRoutes, saveLocalRoutes } from '../lib/localRoutes';
 import '../cimaPlanner.css';
 
+type SearchPlace = {name:string;lat:number;lng:number;detail:string;source:string};
+type PeakRow = [number,string,number,number,number,...unknown[]];
+const MAPBOX_SEARCH_TOKEN = String(import.meta.env.VITE_MAPBOX_ACCESS_TOKEN || '').trim();
+
 const INITIAL_CENTER: [number, number] = [12.0, 43.1];
 const EMPTY_ROUTE = { type: 'FeatureCollection' as const, features: [] };
 
@@ -54,13 +58,29 @@ export function PlannerPage() {
   const [places, setPlaces] = useState<AlpinePlace[]>([]);
   const [externalQuery, setExternalQuery] = useState('');
   const [searchAttempt, setSearchAttempt] = useState(0);
-  const [externalPlaces, setExternalPlaces] = useState<{name:string;lat:number;lng:number;detail:string}[]>([]);
+  const [externalPlaces, setExternalPlaces] = useState<SearchPlace[]>([]);
+  const [peaks, setPeaks] = useState<PeakRow[]>([]);
   const [searchState, setSearchState] = useState<'idle'|'loading'|'error'>('idle');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
 
   useEffect(() => { void loadAlpinePlaces().then(data => setPlaces(data.places)).catch(()=>setPlaces([])); }, []);
+
+  const hasPeakQuery = poiQuery.trim().length >= 3;
+  useEffect(() => {
+    if (!hasPeakQuery || peaks.length) return;
+    const controller = new AbortController();
+    void fetch(import.meta.env.BASE_URL+'data/peaks/search.json', {signal:controller.signal})
+      .then(r=>{if(!r.ok)throw Error('Indice non disponibile');return r.json();})
+      .then(data=>{if(Array.isArray(data))setPeaks(data);}).catch(()=>{});
+    return ()=>controller.abort();
+  }, [hasPeakQuery, peaks.length]);
+  const matchingPeaks = useMemo(() => {
+    const q=poiQuery.trim().toLocaleLowerCase('it');
+    if(q.length<3)return [];
+    return peaks.filter(p=>typeof p[1]==='string'&&p[1].toLocaleLowerCase('it').includes(q)&&Number.isFinite(p[2])&&Number.isFinite(p[3])).slice(0,6);
+  }, [poiQuery,peaks]);
 
   const matchingPlaces = useMemo(() => poiQuery.trim().length < 2 ? [] : places
     .filter(place => place.name.toLocaleLowerCase('it').includes(poiQuery.trim().toLocaleLowerCase('it')))
@@ -74,18 +94,27 @@ export function PlannerPage() {
     let deadline:number|undefined;
     const timer = window.setTimeout(() => {
       deadline=window.setTimeout(()=>{controller.abort();setSearchState('error');},8000);
-      const params = new URLSearchParams({q:query, limit:'6', lang:'it'});
-      void fetch(`https://photon.komoot.io/api/?${params}`, {signal:controller.signal})
-        .then(response => { if (!response.ok) throw new Error('Ricerca non disponibile'); return response.json(); })
-        .then((data: {features?: {geometry?: {coordinates?: number[]}; properties?: {name?: string; city?: string; state?: string; country?: string}}[]}) => {
-          const found = (data.features ?? []).flatMap(feature => {
-            const [lng,lat] = feature.geometry?.coordinates ?? [];
-            const properties = feature.properties;
-            if (!properties?.name || !Number.isFinite(lat) || !Number.isFinite(lng) || Math.abs(lat)>90 || Math.abs(lng)>180) return [];
-            return [{name:properties.name, lat, lng, detail:[properties.city,properties.state,properties.country].filter(Boolean).join(' · ')}];
-          });
-          setExternalPlaces(found); setSearchState('idle');
-        }).catch(() => { if (!controller.signal.aborted) setSearchState('error'); })
+      const lookup = async (): Promise<SearchPlace[]> => {
+        const providers = [
+          ...(MAPBOX_SEARCH_TOKEN.startsWith('pk.') ? [{url:'https://api.mapbox.com/search/geocode/v6/forward?'+new URLSearchParams({q:query,limit:'6',language:'it',autocomplete:'false',permanent:'true',access_token:MAPBOX_SEARCH_TOKEN}), source:'MAPBOX'}] : []),
+          {url:'https://photon.komoot.io/api/?'+new URLSearchParams({q:query,limit:'6',lang:'it'}),source:'OPENSTREETMAP'},
+        ];
+        for (const provider of providers) {
+          try {
+            const response=await fetch(provider.url,{signal:controller.signal});
+            if(!response.ok)continue;
+            const data=await response.json() as {features?: {geometry?: {coordinates?: number[]}; properties?: {name?: string;full_address?:string;place_formatted?:string;city?: string; state?: string; country?: string}}[]};
+            return (data.features ?? []).flatMap(feature=>{
+              const [lng,lat]=feature.geometry?.coordinates ?? [], props=feature.properties;
+              if(!props?.name||!Number.isFinite(lat)||!Number.isFinite(lng)||Math.abs(lat)>90||Math.abs(lng)>180)return [];
+              return [{name:props.name,lat,lng,detail:props.place_formatted||props.full_address||[props.city,props.state,props.country].filter(Boolean).join(' · '),source:provider.source}];
+            });
+          } catch { if(controller.signal.aborted)throw Error('Ricerca annullata'); }
+        }
+        throw Error('Ricerca non disponibile');
+      };
+      void lookup().then(found=>{if(!controller.signal.aborted){setExternalPlaces(found);setSearchState('idle');}})
+        .catch(()=>{if(!controller.signal.aborted)setSearchState('error');})
         .finally(()=>window.clearTimeout(deadline));
     }, 350);
     return () => { window.clearTimeout(timer); window.clearTimeout(deadline); controller.abort(); };
@@ -216,17 +245,20 @@ export function PlannerPage() {
             <label className="cb-label" htmlFor="cb-poi-search">CERCA UN LUOGO</label>
             <input id="cb-poi-search" className="cb-input" type="search" value={poiQuery} onChange={e=>{setPoiQuery(e.target.value);setExternalQuery('');}} onKeyDown={e=>{if(e.key==='Enter'){e.preventDefault();setExternalQuery(poiQuery.trim());setSearchAttempt(n=>n+1);}}} placeholder="Es. Rifugio, Cortina, Cibiana…" autoComplete="off" />
             <button type="button" className="cb-action" disabled={poiQuery.trim().length<3} onClick={()=>{setExternalQuery(poiQuery.trim());setSearchAttempt(n=>n+1);}}>Cerca altri luoghi</button>
-            {(matchingPlaces.length > 0 || externalPlaces.length > 0) && <div className="cb-planner-suggest" role="listbox" aria-label="Destinazioni trovate">
+            {(matchingPlaces.length > 0 || matchingPeaks.length > 0 || externalPlaces.length > 0) && <div className="cb-planner-suggest" role="listbox" aria-label="Destinazioni trovate">
               {matchingPlaces.map(p=><button key={p.slug} type="button" onClick={()=>addDestination(p)}>
                 <strong>{p.name}</strong><small>{p.kind==='rifugio'?'RIFUGIO':'BORGO'}{p.elevationM ? ` · ${p.elevationM} m` : ''} · + AGGIUNGI</small>
               </button>)}
+              {matchingPeaks.map(p=><button key={'peak:'+p[0]} type="button" onClick={()=>addDestination({name:p[1],lat:p[2],lng:p[3]})}>
+                <strong>{p[1]}</strong><small>CIMA{p[4] ? ` · ${p[4]} m` : ''} · GEONAMES · + AGGIUNGI</small>
+              </button>)}
               {externalPlaces.map((p,index)=><button key={`${p.lat}:${p.lng}:${index}`} type="button" onClick={()=>addDestination(p)}>
-                <strong>{p.name}</strong><small>{p.detail || 'Luogo'} · OPENSTREETMAP · + AGGIUNGI</small>
+                <strong>{p.name}</strong><small>{p.detail || 'Luogo'} · {p.source} · + AGGIUNGI</small>
               </button>)}
             </div>}
             {searchState==='loading' && <small role="status">Cerco altri luoghi…</small>}
-            {searchState==='error' && <small role="status">Ricerca dei luoghi non disponibile. Puoi scegliere un punto sulla mappa.</small>}
-            {externalQuery && searchState==='idle' && !matchingPlaces.length && !externalPlaces.length && <small>Nessun luogo trovato.</small>}
+            {searchState==='error' && <small role="status">Ricerca online temporaneamente non disponibile. Puoi usare i risultati locali o scegliere un punto sulla mappa.</small>}
+            {externalQuery && searchState==='idle' && !matchingPlaces.length && !matchingPeaks.length && !externalPlaces.length && <small>Nessun luogo trovato.</small>}
           </div>
           <label className="cb-label" htmlFor="cb-name">DAI UN NOME AL PIANO</label>
           <input id="cb-name" className="cb-input" value={name} onChange={(event) => setName(event.target.value)} maxLength={100} />

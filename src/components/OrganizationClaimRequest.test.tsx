@@ -62,3 +62,12 @@ it('reloads only the applicant status after duplicate and offers no resubmission
  expect(screen.queryByRole('button',{name:'Invia richiesta'})).toBeNull();
  await waitFor(()=>expect(f.send).toHaveBeenCalledTimes(1));
 });
+
+it('takes an assigned refuge manager directly to its management page',async()=>{
+ f.user.mockReturnValue({id:'person'});
+ f.read.mockResolvedValue({mode:'assigned'});
+ render(<OrganizationClaimRequest kind="refuge" atlasId="osm:way:183203075"/>);
+ const link=await screen.findByRole('link',{name:'Gestisci la scheda'});
+ expect(link.getAttribute('href')).toContain('#account/gestisci?tipo=refuge&scheda=osm%3Away%3A183203075');
+ expect(screen.queryByRole('button',{name:'Chiedi la gestione'})).toBeNull();
+});
