@@ -1,4 +1,4 @@
-import {useEffect,useState,type FormEvent} from 'react';
+import {useCallback,useEffect,useState,type FormEvent} from 'react';
 import {supabase} from '../lib/api';
 import {useAuthUser} from '../lib/auth';
 import {locate,NEAR_ME_OPTIONS} from '../lib/geolocation';
@@ -21,7 +21,7 @@ export function ContributionLauncher(){
   const {data,error}=await supabase.rpc('cima_submit_community_suggestion',{p_kind:kind,p_name:name.trim(),p_latitude:point?.lat??null,p_longitude:point?.lng??null,p_note:note.trim()});
   if(error||typeof data!=='string')throw error;setSent(true);
  }catch{setError('Invio non riuscito. Verifica di aver confermato la tua email e riprova.');}finally{setBusy(false);}}
- function close(){setOpen(false);setSent(false);setName('');setNote('');setPoint(null);setError('');}
+ const close=useCallback(()=>{setOpen(false);setSent(false);setName('');setNote('');setPoint(null);setError('');},[]);
  return <><button type="button" className="site-header-cta cb-contribution-launch" onClick={()=>setOpen(true)} aria-label="Aggiungi un luogo o una traccia">＋ <span>Aggiungi</span></button>
  {open&&<Modal title="Aggiungi a Cima Becco" onClose={close}>
   <div className="cb-community-add">
