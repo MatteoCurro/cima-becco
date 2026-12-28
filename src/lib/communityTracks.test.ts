@@ -1,7 +1,7 @@
 import {describe,expect,it,vi} from 'vitest';
 vi.mock('./api',()=>({supabase:{}}));
 vi.mock('./routeTiles',()=>({loadRouteViewport:vi.fn()}));
-import {atlasRouteReference,communityTrackSegments,displayCommunityTitle,suggestCommunityRoute,trimCommunityGpx} from './communityTracks';
+import {atlasRouteReference,communityTrackSegments,displayCommunityTitle,suggestCommunityRoute,trimCommunityGpx,trimCommunityGpxByIndices} from './communityTracks';
 import {loadRouteViewport} from './routeTiles';
 import {totalDistanceM} from './elevation';
 describe('GPX community',()=>{
@@ -20,6 +20,10 @@ describe('GPX community',()=>{
  it('taglia il GPX originale conservando i dati dei punti rimasti ed elimina i waypoint',()=>{
   const xml='<gpx><wpt lat="46" lon="12"/><trk><trkseg><trkpt lat="46" lon="12"><time>2026-01-01T10:00:00Z</time></trkpt><trkpt lat="46.1" lon="12"><time>2026-01-01T11:00:00Z</time></trkpt><trkpt lat="46.2" lon="12"><time>2026-01-01T12:00:00Z</time></trkpt><trkpt lat="46.3" lon="12"><time>2026-01-01T13:00:00Z</time></trkpt></trkseg></trk></gpx>';
   const result=trimCommunityGpx(xml,[.34,1]);expect(result).toContain('11:00:00Z');expect(result).toContain('13:00:00Z');expect(result).not.toContain('10:00:00Z');expect(result).not.toContain('<wpt');
+ });
+ it('taglia sugli indici selezionati mantenendo i dati originali',()=>{
+  const xml='<gpx><trk><trkseg><trkpt lat="46" lon="12"><time>prima</time></trkpt><trkpt lat="46.1" lon="12"><time>inizio</time></trkpt><trkpt lat="46.2" lon="12"><extensions><x>dato</x></extensions></trkpt><trkpt lat="46.3" lon="12"><time>dopo</time></trkpt></trkseg></trk></gpx>';
+  const result=trimCommunityGpxByIndices(xml,[1,2]);expect(result).toContain('inizio');expect(result).toContain('<x>dato</x>');expect(result).not.toContain('prima');expect(result).not.toContain('dopo');expect(communityTrackSegments(result,'Test')[0].coordinates).toHaveLength(2);expect(()=>trimCommunityGpxByIndices(xml,[2,2])).toThrow();
  });
  it('propone solo una corrispondenza geometrica univoca',async()=>{
   const [route]=communityTrackSegments('<gpx><trk><trkseg><trkpt lat="46" lon="12"/><trkpt lat="46.01" lon="12"/><trkpt lat="46.02" lon="12"/></trkseg></trk></gpx>','Test');

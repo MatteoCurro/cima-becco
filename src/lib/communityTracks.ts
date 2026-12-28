@@ -38,25 +38,28 @@ export function communityTrackSegments(xml:string,name:string):Route[]{
   return {slug:'community-part-'+index,name,venueSlugs:[],distanceM:0,gainM:0,lossM:0,elevationAvailable:hasElevation,loop:false,coordinates,source:'community'};
  });
 }
-/** Trim the original XML, keeping the original points, timestamps and extensions. */
-export function trimCommunityGpx(xml:string,range:[number,number]):string{
+/** Trim exact point indices in the original XML, keeping timestamps and extensions. */
+export function trimCommunityGpxByIndices(xml:string,range:[number,number]):string{
  const doc=new DOMParser().parseFromString(xml,'application/xml');
  if(doc.querySelector('parsererror'))throw Error('GPX non valido.');
  const groups=Array.from(doc.getElementsByTagNameNS('*','trkseg'));
  const segments=groups.length?groups:Array.from(doc.getElementsByTagNameNS('*','rte'));
  const pointName=groups.length?'trkpt':'rtept';
  const nodes=segments.flatMap(segment=>Array.from(segment.getElementsByTagNameNS('*',pointName)));
- const parsed=parseGpx(xml);if(nodes.length!==parsed.points.length||nodes.length<2)throw Error('Impossibile tagliare questo GPX.');
- const distances=cumulativeDistances(parsed.points),total=distances[distances.length-1]||1;
- const nearest=(n:number)=>{let best=0;for(let i=1;i<distances.length;i++)if(Math.abs(distances[i]-n)<Math.abs(distances[best]-n))best=i;return best;};
- const start=nearest(Math.max(0,range[0])*total),end=nearest(Math.min(1,range[1])*total);
- if(end<=start)throw Error('Seleziona un tratto più lungo.');
+ const start=range[0],end=range[1];
+ if(!Number.isInteger(start)||!Number.isInteger(end)||start<0||end>=nodes.length||end<=start)throw Error('Seleziona un tratto più lungo.');
  nodes.forEach((node,index)=>{if(index<start||index>end)node.remove();});
  for(const segment of segments)if(segment.getElementsByTagNameNS('*',pointName).length<2)segment.remove();
- // Waypoints and declared bounds may disclose positions beyond the cut.
  for(const node of Array.from(doc.getElementsByTagNameNS('*','wpt')))node.remove();
  for(const node of Array.from(doc.getElementsByTagNameNS('*','bounds')))node.remove();
  const result=new XMLSerializer().serializeToString(doc);communityTrackSegments(result,'Traccia');return result;
+}
+/** Compatibility with the existing distance-based editor. */
+export function trimCommunityGpx(xml:string,range:[number,number]):string{
+ const points=parseGpx(xml).points;if(points.length<2)throw Error('Impossibile tagliare questo GPX.');
+ const distances=cumulativeDistances(points),total=distances[distances.length-1]||1;
+ const nearest=(n:number)=>{let best=0;for(let i=1;i<distances.length;i++)if(Math.abs(distances[i]-n)<Math.abs(distances[best]-n))best=i;return best;};
+ return trimCommunityGpxByIndices(xml,[nearest(Math.max(0,range[0])*total),nearest(Math.min(1,range[1])*total)]);
 }
 /** Use only a unique near-identical match; a shared section is not an identity. */
 export async function suggestCommunityRoute(routes:Route[]):Promise<Route|null>{
