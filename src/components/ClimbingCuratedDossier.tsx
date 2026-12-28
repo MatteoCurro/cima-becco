@@ -485,7 +485,7 @@ export function ClimbingCuratedDossier({catalog,selected:baseSelected,links,topo
         ...(selected.kind!=='route'&&routes.length?[{id:'cb-climb-distribution',label:'Difficoltà'},
           {id:'cb-climb-routes',label:'Vie'}]:[]),
         {id:'cb-climb-surroundings',label:'Dintorni'},
-        {id:'cb-climb-map',label:'Mappa'},
+        {id:'cb-climb-map',label:showPhotoTopos?'Foto delle vie':'Mappa'},
       ]}/>
       <section className="cb-climb-detail-section" id="cb-climb-facts">
         <DetailSectionHeading kicker="INFORMAZIONI TECNICHE" title={selected.kind==='route'?'Scheda tecnica della via':'La parete, in breve'}/>
@@ -662,7 +662,7 @@ export function ClimbingCuratedDossier({catalog,selected:baseSelected,links,topo
   </>);
   return <div className="cb-climb-dossier-g1">
     <DossierPageShell category="falesie" scrollStage={showPhotoTopos} backHref="/falesie/" backLabel="Tutte le falesie"
-        stage={dossierStage} stageLabel={'Mappa e topo di '+selected.name}
+        stage={dossierStage} stageLabel={(showPhotoTopos?'Foto delle vie di ':'Mappa della falesia ')+selected.name}
         railLabel={'Dossier e vie di '+selected.name}>
         {dossierContent}
       </DossierPageShell>
