@@ -879,7 +879,7 @@ export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,cont
   },[menuBasemap,initialProvider,ready,usesDetailOptions,usesHomeOptions,webglFailed]);
   useEffect(()=>{
     if(ready&&usesHomeOptions)atmosphereRef.current?.setObservation(homeAtmosphere??null,
-      !webglFailed&&activePitch>0&&controlledHomeBasemap==='satellite');
+      !webglFailed&&activePitch>0&&controlledHomeBasemap!=='topo');
   },[activePitch,controlledHomeBasemap,homeAtmosphere,ready,usesHomeOptions,webglFailed]);
   useEffect(()=>{
     const map=mapRef.current;if(!map||!ready||webglFailed)return;
@@ -1044,6 +1044,8 @@ export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,cont
       {(usesHomeOptions||usesDetailOptions)&&<div className="cb-map-option-pair" role="group" aria-label="Tipo di carta">
         <button type="button" aria-label="Carta topografica con sentieri e isoipse" aria-pressed={menuBasemap==='topo'}
           disabled={webglFailed} onClick={()=>usesHomeOptions?onHomeBasemapChange?.('topo'):setDetailBasemap('topo')}>TOPO</button>
+        <button type="button" aria-label="Carta ibrida topografica e satellitare" aria-pressed={menuBasemap==='hybrid'}
+          disabled={webglFailed} onClick={()=>usesHomeOptions?onHomeBasemapChange?.('hybrid'):setDetailBasemap('hybrid')}>IBRIDA</button>
         <button type="button" aria-label="Vista satellitare" aria-pressed={menuBasemap==='satellite'}
           disabled={webglFailed} onClick={()=>usesHomeOptions?onHomeBasemapChange?.('satellite'):setDetailBasemap('satellite')}>SAT</button>
       </div>}
