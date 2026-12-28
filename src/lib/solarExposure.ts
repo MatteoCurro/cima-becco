@@ -24,7 +24,7 @@ export function sampleRoute(points:readonly (readonly number[])[],limit=20):Poin
 }
 async function horizons(points:readonly Point[]){
  let zoom=ZOOM,jobs=new Map<string,[number,number]>();
- for(;zoom>=8;zoom--){jobs=new Map();for(const point of points){const [x,y]=tilePoint(point,zoom),metres=40075016.686*Math.cos(point[1]*RAD)/2**zoom,halo=Math.ceil(RADIUS/metres)+1;for(let a=Math.floor(x)-halo;a<=Math.floor(x)+halo;a++)for(let b=Math.floor(y)-halo;b<=Math.floor(y)+halo;b++)jobs.set(a+'/'+b,[a,b]);}if(jobs.size<=64)break;}
+ for(;zoom>=8;zoom--){jobs=new Map();for(const point of points){const [x,y]=tilePoint(point,zoom),metres=40075016.686*Math.cos(point[1]*RAD)/2**zoom,halo=RADIUS/metres;for(let a=Math.floor(x-halo);a<=Math.floor(x+halo);a++)for(let b=Math.floor(y-halo);b<=Math.floor(y+halo);b++)jobs.set(a+'/'+b,[a,b]);}if(jobs.size<=64)break;}
  if(jobs.size>64)throw Error('Il percorso è troppo esteso per il calcolo locale.');
  const loaded=new Map<string,Tile>(),all=[...jobs.values()];let next=0;await Promise.all(Array.from({length:Math.min(5,all.length)},async()=>{while(next<all.length){const [x,y]=all[next++];loaded.set(x+'/'+y,await tile(zoom,x,y));}}));
  return points.map(point=>{const [x,y]=tilePoint(point,zoom),metres=40075016.686*Math.cos(point[1]*RAD)/2**zoom;
