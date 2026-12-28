@@ -64,7 +64,7 @@ function RouteDossierContents({entry,kind}:{entry:RouteDossier;kind:ActivityDire
  if(status==='loading'||status==='missing')sections.push({id:'tracciato',title:'Tracciato GPX',content:<p>{status==='loading'?'Caricamento della traccia…':'Anteprima cartografica non disponibile.'}</p>});
  return <DossierPageShell category={kind} backHref={directoryHref('/'+kind+'/')} backLabel={'Tutti i percorsi · '+sectionTitle(kind)} stageLabel="Traccia cartografica" railLabel="Dossier del percorso"
   stage={<div className="cbv1-detail-map"><MapContextLabel kicker="MAPPA DEL PERCORSO" title={entry.name}/>
-   <AlpineAtlasMap places={NO_PLACES} kind="borgo" presentation="detail" initialBasemap="topo"
+   <AlpineAtlasMap places={NO_PLACES} kind="borgo" presentation="detail" pitch={0} initialBasemap="topo"
     routes={tracks} height="100%" caption={entry.name} hoverPoint={cursor}
     selectedPoint={status==='ready'?null:{lat:entry.coordinate[1],lng:entry.coordinate[0],name:'Inizio traccia'}}/>
   </div>}>

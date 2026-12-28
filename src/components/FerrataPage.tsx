@@ -89,7 +89,7 @@ function FerrataDossierMap({point,name,caption,track}: {
     <AlpineAtlasMap places={EMPTY_PLACES} kind="borgo"
       presentation={document.documentElement.classList.contains('cb-cimabecco-v1')?'detail':'index'}
       selectedPoint={track?null:{lat:point.lat,lng:point.lng,name,icon:'map-pin'}}
-      routes={track?.routes} ferrataTrack={Boolean(track)} height="100%" caption={label}/>
+      pitch={0} routes={track?.routes} ferrataTrack={Boolean(track)} height="100%" caption={label}/>
   </section>;
 }
 function FerrataDetail({entry}:{entry:FerrataDossier}){

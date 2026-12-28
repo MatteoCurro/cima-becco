@@ -281,7 +281,8 @@ export function AlpineAtlasMap({places,kind,naturalPoints=NO_NATURAL_POINTS,cont
       previewWasShown.current=true;
       const points=previewSelection.tracks.flatMap(r=>r.coordinates);
       if(points.length){let west=180,east=-180,south=90,north=-90;for(const [x,y] of points){west=Math.min(west,x);east=Math.max(east,x);south=Math.min(south,y);north=Math.max(north,y);}
-      map.fitBounds([[west,south],[east,north]],{padding:42,maxZoom:15,duration:window.matchMedia('(prefers-reduced-motion: reduce)').matches?0:400});}
+      const camera=map.cameraForBounds([[west,south],[east,north]],{padding:42,maxZoom:15});
+      if(camera)map.easeTo({...camera,zoom:Math.max(map.getZoom(),camera.zoom??map.getZoom()),duration:window.matchMedia('(prefers-reduced-motion: reduce)').matches?0:400});}
     }
     if(!previewSelection&&previewWasShown.current){previewWasShown.current=false;const primary=frameRef.current;if(primary)navigateToFrame(map,primary,true);}
     return()=>{map.off('style.load',update);};
