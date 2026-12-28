@@ -85,7 +85,6 @@ export function HomeV1({routes}:{routes:Route[]}){
    return()=>{active=false;};
  },[territory?.route.slug,selectedRoute]);
  const focusRoutes=useMemo<Route[]>(()=>focusRoute && (focusRoute.coordinates?.length??0)>1?[focusRoute]:[],[focusRoute]);
- const portrait=focusItems.find(item=>item.cover?.url&&item.lat!=null&&item.lng!=null);
  // Match AlpineAtlasMap's simplified raster center when WebGL is unavailable.
  const fallbackRoutePoint=focusRoutes.find(route=>route.coordinates.length)?.coordinates[0];
  const weatherCenter=terrainAvailable?camera:focusPoints[0]??(fallbackRoutePoint
@@ -197,11 +196,6 @@ export function HomeV1({routes}:{routes:Route[]}){
        pitch={pitch3d&&terrainAvailable?61:0} onCameraSettled={setCamera}
        onWebglUnavailable={()=>setTerrainAvailable(false)}
        height="100%" caption={territory?.title||'Atlante delle Dolomiti'}/>
-     {portrait?.cover&&<a href={portrait.href} className="focusPhotoCard"
-       style={{backgroundImage:'url('+JSON.stringify(portrait.cover.url)+')'}}>
-       <small>{portrait.label} · FOTO VERIFICATA</small>
-       <strong>{portrait.name}</strong>
-       <p>Apri la scheda del luogo <FaIcon name="arrow-right" size={14}/></p></a>}
      <div id="mapBottom">
        <div id="weatherChip" title="Condizioni attuali stimate da Open-Meteo al centro della mappa, non una previsione sul percorso.">
          <span className="weatherIcon"><AtlasIcon name={weather?.mode==='snow'?'snow':weather?.mode==='rain'?'rain':weather?'sun':'info'} size={24}/></span>

@@ -1018,9 +1018,12 @@ export function MapView({
   // away. Waiting for `ready` left the map parked on Singapore for seconds
   // after opening a route from the landing page, which read as "not working".
   const routeFrameRef = useRef<FrameTarget | null>(null);
+  const previousActiveRouteRef = useRef<RoutePoint[] | null>(null);
   useEffect(() => {
     const map = mapRef.current;
     if (!map) return;
+    const hadRoute = Boolean(previousActiveRouteRef.current?.length);
+    previousActiveRouteRef.current = activeRoute ?? null;
     // A closed route must not be re-framed when the list comes back.
     if (lastFrameRef.current && lastFrameRef.current === routeFrameRef.current) lastFrameRef.current = null;
     routeFrameRef.current = null;
@@ -1043,8 +1046,10 @@ export function MapView({
       lastFrameRef.current = target;
       routeFrameRef.current = target;
       releaseGeolocate(map);
-      // A flight, not a cut: zoom out, travel, settle on the next route.
-      frameTo(map, target, 1400);
+      if (hadRoute && startedMaps.has(map)) {
+        const camera = map.cameraForBounds(box, {padding:safePadding(map,target.padding(map)), maxZoom:target.maxZoom});
+        if (camera) map.easeTo({...camera, zoom:Math.max(map.getZoom(),camera.zoom ?? map.getZoom()), duration:prefersReducedMotion()?0:700, essential:true});
+      } else frameTo(map, target, 1400);
     }
   }, [activeRoute, releaseGeolocate]);
 
