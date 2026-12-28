@@ -26,3 +26,16 @@
 .cb-map-option-pair { display:grid; grid-template-columns:repeat(2,minmax(45px,1fr)); gap:var(--cb-space-1); }
 .cb-map-option-pair button { justify-content:center; }
 .cb-map-option-pair button:disabled { opacity:.4; cursor:not-allowed; }
+
+.cb-solar-control{position:relative;max-width:min(270px,calc(100vw - 32px));color:var(--ink);font:500 13px/1.35 var(--body)}
+.cb-solar-control button,.cb-solar-control input{font:inherit}
+.cb-solar-toggle,.cb-solar-actions button{min-height:44px;padding:9px 12px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;font-weight:700!important}
+.cb-solar-toggle[aria-expanded=true]{background:var(--ink);color:#fff}
+.cb-solar-panel{margin-top:4px;padding:12px;background:#fff;border:1px solid var(--line);width:240px;max-width:calc(100vw - 32px)}
+.cb-solar-panel[hidden]{display:none}
+.cb-solar-panel label{display:block;margin-bottom:10px;font-weight:700}
+.cb-solar-panel input{display:block;width:100%;margin-top:5px;min-height:34px}
+.cb-solar-panel output{float:right}
+.cb-solar-actions{display:flex;gap:6px}
+.cb-solar-actions button{flex:1;min-width:0}
+.cb-solar-panel p{margin:8px 0 0;font-size:12px}

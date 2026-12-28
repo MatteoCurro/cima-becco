@@ -1,4 +1,5 @@
 import type { Map as MlMap, IControl } from 'maplibre-gl';
+import {SolarShadowControl} from './SolarShadowControl';
 
 /**
  * La base stradale OpenFreeMap resta sotto le raster: quando il provider
@@ -21,6 +22,8 @@ export function preferredTileProvider(): MapTileProvider {
   return configuredTileProvider === 'mapbox' && hasMapboxTiles ? 'mapbox' : 'openfreemap';
 }
 const STORAGE_KEY = 'cimabecco:basemap';
+const MOUNTAIN_DEM='cbv1-terrain-dem';
+const HYBRID_RELIEF='cb-satellite-relief';
 const TOPO_SOURCE = 'cb-topo-tiles';
 const SAT_SOURCE = 'cb-satellite-tiles';
 const TOPO_LAYER = 'cb-topographic-base';
@@ -64,7 +67,8 @@ export function installMountainBasemap(map: MlMap, preferred: MountainBasemap = 
   provider:MapTileProvider=preferredTileProvider()): void {
   // Capture before adding any Cima Becco layer. Editorial POIs, GPX, labels
   // and controls are created later and must never be treated as basemap data.
-  if(!mountainBaseState.has(map)){
+  const firstInstall=!mountainBaseState.has(map);
+  if(firstInstall){
     const contextualLayers=new Map<string,Visibility>();
     for(const layer of map.getStyle().layers){
       if(!naturalBaseLayer(layer))
@@ -104,6 +108,14 @@ export function installMountainBasemap(map: MlMap, preferred: MountainBasemap = 
       paint: { 'raster-fade-duration': 180 },
     });
   }
+  // One shared DEM powers the satellite relief and optional 3D terrain.
+  if(!map.getSource(MOUNTAIN_DEM))map.addSource(MOUNTAIN_DEM,{
+    type:'raster-dem',tiles:['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'],
+    encoding:'terrarium',tileSize:256,maxzoom:14,
+    attribution:'Rilievo: <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener noreferrer">Mapzen Terrain Tiles / AWS</a> · EU-DEM / Copernicus · SRTM / USGS',
+  });
+  if(!map.getLayer(HYBRID_RELIEF))map.addLayer({id:HYBRID_RELIEF,type:'hillshade',source:MOUNTAIN_DEM,
+    layout:{visibility:'none'},paint:{'hillshade-exaggeration':0.32,'hillshade-shadow-color':'#304a3b','hillshade-highlight-color':'#ffffff','hillshade-accent-color':'#a3af98','hillshade-illumination-anchor':'map'}});
   // Raster di riferimento ufficiali Esri, trasparenti: strade e toponimi
   // restano visibili sopra le ortofoto. Non sono un secondo motore mappa.
   if (!map.getSource(ROADS_SOURCE)) {
@@ -178,17 +190,18 @@ export function installMountainBasemap(map: MlMap, preferred: MountainBasemap = 
         'text-halo-width':2,
       }});
   }
+  // Keep the shared relief above every satellite provider and below labels.
+  for(const id of [MAPBOX_TOPO_LAYER,MAPBOX_SAT_LAYER])if(map.getLayer(id))map.moveLayer(id,HYBRID_RELIEF);
   setMountainBasemap(map,preferred,provider);
+  if(firstInstall)map.addControl(new SolarShadowControl(new Set(map.getStyle().layers.map(layer=>layer.id))),'top-right');
 }
-
-const MOUNTAIN_DEM='cbv1-terrain-dem';
 
 /** Open bare-earth DEM; independent of the selected visual basemap or Mapbox
  * token. The MapLibre raster-dem decoder must match Terrarium, not RGB Mapbox. */
 export function setMountainTerrain(map:MlMap,enabled:boolean):void {
   const removeTerrain=()=>{
     if(map.getTerrain())map.setTerrain(null);
-    if(map.getSource(MOUNTAIN_DEM))map.removeSource(MOUNTAIN_DEM);
+    // The same DEM remains in use by the hybrid satellite relief.
   };
   if(!enabled){removeTerrain();applyMountainPresentation(map);return;}
   if(map.getTerrain()?.source===MOUNTAIN_DEM){applyMountainPresentation(map);return;}
@@ -230,6 +243,7 @@ function applyMountainPresentation(map:MlMap):void{
   // uses the existing raw Esri imagery; Topo and 2D SAT retain their labels.
   baseVisibility(map,TOPO_LAYER,!useMapbox&&topo&&!lightTopo?'visible':'none');
   baseVisibility(map,SAT_LAYER,!topo&&(cleanSatellite||!useMapbox)?'visible':'none');
+  baseVisibility(map,HYBRID_RELIEF,!topo?'visible':'none');
   for(const id of [ROADS_LAYER,LABELS_LAYER])
     baseVisibility(map,id,!cleanSatellite&&!useMapbox&&!topo?'visible':'none');
   baseVisibility(map,MAPBOX_TOPO_LAYER,useMapbox&&topo?'visible':'none');
