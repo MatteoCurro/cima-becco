@@ -95,7 +95,7 @@ export function PlannerPage() {
       deadline=window.setTimeout(()=>{controller.abort();setSearchState('error');},8000);
       const lookup = async (): Promise<SearchPlace[]> => {
         const providers = [
-          ...(MAPBOX_SEARCH_TOKEN.startsWith('pk.') ? [{url:'https://api.mapbox.com/search/searchbox/v1/forward?'+new URLSearchParams({q:query,limit:'6',language:'it',access_token:MAPBOX_SEARCH_TOKEN}), source:'MAPBOX'}] : []),
+          ...(MAPBOX_SEARCH_TOKEN.startsWith('pk.') ? [{url:'https://api.mapbox.com/search/geocode/v6/forward?'+new URLSearchParams({q:query,limit:'6',language:'it',autocomplete:'false',permanent:'true',access_token:MAPBOX_SEARCH_TOKEN}), source:'MAPBOX'}] : []),
           {url:'https://photon.komoot.io/api/?'+new URLSearchParams({q:query,limit:'6',lang:'it'}),source:'OPENSTREETMAP'},
         ];
         for (const provider of providers) {
