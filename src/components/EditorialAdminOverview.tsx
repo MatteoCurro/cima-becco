@@ -1,3 +1,6 @@
+import {OrganizationClaimReview} from './OrganizationClaimReview';
+import {CommunitySuggestionReview} from './CommunitySuggestion';
+import {supabase} from '../lib/api';
 import {atlasV2PreviewEnabled} from '../lib/atlasV2Cms';
 import {AtlasV2SummaryPanel} from './AtlasV2CandidatePanels';
 import {useEffect,useState} from 'react';
@@ -33,8 +36,17 @@ function AtlasCatalogOverview(){
     })}</div>
   </section>;
 }
+function RefugeClaimReview({atlasId}:{atlasId:string}){
+ const [target,setTarget]=useState<{kind:'refuge';atlas_id:string;slug:string;display_name:string;active:boolean}|null>();
+ useEffect(()=>{const c=new AbortController();void supabase.from('cima_org_targets').select('kind,atlas_id,slug,display_name,active')
+   .eq('kind','refuge').eq('atlas_id',atlasId).eq('active',true).abortSignal(c.signal).maybeSingle().then(({data,error})=>{
+    if(!c.signal.aborted)setTarget(!error&&data?data as {kind:'refuge';atlas_id:string;slug:string;display_name:string;active:boolean}:null);
+   });return()=>c.abort();},[atlasId]);
+ return target?<OrganizationClaimReview target={target}/>:<p role="status">{target===null?'Rifugio non disponibile.':'Caricamento…'}</p>;
+}
 export function EditorialAdminOverview({accountId,view}:{accountId:string;view:AdminView}){
   const [page,setPage]=useState(0),[attempt,setAttempt]=useState(0);
+  const [refugeReview,setRefugeReview]=useState<string|null>(null);
   const [load,setLoad]=useState<Load>({status:'loading'});
   useEffect(()=>{
     const controller=new AbortController();
@@ -78,6 +90,7 @@ export function EditorialAdminOverview({accountId,view}:{accountId:string;view:A
       </dl>
       <p>Conteggi delle palestre e sezioni CAI gestibili, non statistiche di traffico.</p>
     </section>
+    <CommunitySuggestionReview/>
     <AtlasCatalogOverview/>
     {atlasV2PreviewEnabled()&&<AtlasV2SummaryPanel/>}
   </div>;
@@ -94,7 +107,7 @@ export function EditorialAdminOverview({accountId,view}:{accountId:string;view:A
     </div>
     <ul className="cb-admin-collection__rows">{result.rows.map(row=><li key={row.id}>
       <div className="cb-admin-collection__target">
-        <strong>{row.name}</strong><small>{row.kind==='gym'?'Palestra':'CAI'}</small>
+        <strong>{row.name}</strong><small>{row.kind==='gym'?'Palestra':row.kind==='refuge'?'Rifugio':'CAI'}</small>
       </div>
       {'userId' in row ? <>
         <div className="cb-admin-collection__person">
@@ -108,9 +121,10 @@ export function EditorialAdminOverview({accountId,view}:{accountId:string;view:A
       </> : <div className="cb-admin-collection__date">
         <small><span className="cb-admin-collection__mobile-label">Ricevuta il </span><time dateTime={row.date}>{date.format(new Date(row.date))}</time></small>
       </div>}
-      <a className="cb-admin-collection__link" href={editorialAdminHref(row)+'#incarichi'} aria-label={'Apri riscatti e incarichi per '+row.name}>
+      {row.kind==='refuge'?<button className="cb-admin-collection__link" type="button" onClick={()=>setRefugeReview(refugeReview===row.atlasId?null:row.atlasId)}>Esamina rifugio</button>:<a className="cb-admin-collection__link" href={editorialAdminHref(row)+'#incarichi'} aria-label={'Apri riscatti e incarichi per '+row.name}>
         {isClaims?'Esamina':'Apri scheda'} <AtlasIcon name="chevron-right" size={16}/>
-      </a>
+      </a>}
+      {row.kind==='refuge'&&refugeReview===row.atlasId&&<RefugeClaimReview atlasId={row.atlasId}/>}
     </li>)}</ul></>:<div className="cb-admin-list-state">
       <AtlasIcon name={isClaims?'anchor':'quickdraw'} size={25}/>
       <div><h3>{result.count>0?'Nessun risultato in questa pagina':isClaims?'Non ci sono richieste da esaminare.':'Non ci sono incarichi attivi.'}</h3>

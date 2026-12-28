@@ -79,7 +79,9 @@ export function ActivityIndexPage({kind}:{kind:ActivityDirectoryKind}){
  function resetFilters(fn:()=>void){fn();setLimit(24);setSelectedId(null);setHovered(null);}
  const effectiveTrackStatus=selectedRoute&&trackOwner!==selectedRoute.id?'loading':trackStatus;
  const activeTrack=effectiveTrackStatus==='ready'?tracks:NO_TRACKS;
- const mapPins=selectedRoute&&activeTrack.length?[]:pins;
+ // Keep the selected route as camera focus while its GPX loads. Falling back
+ // to every index pin briefly reframed the whole country between selections.
+ const mapPins=selectedRoute?[]:pins;
  const filters=<div className="cbv1-filters">
   <label>CERCA {people?'ALPINISTA':'PERCORSO'}<input type="search" value={query} onChange={e=>resetFilters(()=>setQuery(e.target.value))} placeholder={people?'Nome o luogo documentato':'Nome, luogo o difficoltà'}/></label>
   {categories.length>0&&<label>{people?'RUOLO':'DIFFICOLTÀ'}<select value={source} onChange={e=>resetFilters(()=>setSource(e.target.value))}><option value="">Tutti</option>{categories.map(c=><option key={c} value={c}>{c}</option>)}</select></label>}
@@ -94,6 +96,7 @@ export function ActivityIndexPage({kind}:{kind:ActivityDirectoryKind}){
    <small>Seleziona una persona per consultarne i dati.</small>
   </div>:<div className="cbv1-explore__map">
    <AlpineAtlasMap places={NO_PLACES} kind="borgo" naturalPoints={mapPins} routes={activeTrack} height="100%"
+    selectedPoint={selectedRoute?{lat:selectedRoute.coordinate[1],lng:selectedRoute.coordinate[0],name:selectedRoute.name}:null}
     presentation="index" initialBasemap="topo" pitch={0} highlightedNaturalSlug={hovered} onNaturalHover={setHovered}
     onNaturalSelect={p=>setSelectedId(p.slug)} caption={selectedRoute?.name??title}/>
    {selectedRoute&&<aside className="cbv1-explore__preview" aria-label={'Selezionato: '+selectedRoute.name}>

@@ -13,6 +13,7 @@ vi.mock('./AccountRoutes',()=>({AccountRoutes:()=>null}));
 vi.mock('./AccountSaved',()=>({AccountSaved:()=>null}));
 vi.mock('./AccountStats',()=>({AccountStats:()=>null}));
 vi.mock('./AccountCompleted',()=>({AccountCompleted:()=> <p>Imprese esistenti</p>}));
+vi.mock('./CommunitySuggestion',()=>({MyCommunitySuggestions:()=>null}));
 vi.mock('./ClimbingModerationPanel',()=>({ClimbingModerationPanel:()=>null}));
 vi.mock('./AuthModal',()=>({AuthModal:()=>null}));
 vi.mock('./PublicProfileSettings',()=>({PublicProfileSettings:()=> <p>Impostazioni reali del profilo</p>}));

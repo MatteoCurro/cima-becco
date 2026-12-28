@@ -12,6 +12,7 @@ import {OrganizationBoardWorkspaceSlot} from './OrganizationBoardWorkspaceSlot';
 import {OrganizationDescriptionProposal} from './OrganizationDescriptionProposal';
 import {OrganizationGalleryPanel} from './OrganizationGalleryPanel';
 import './organizationClaimRequest.css';
+import {RefugeManagerServices} from './RefugeManagerServices';
 
 const BASE=import.meta.env.BASE_URL;
 const accountLink={href:BASE+'#account',label:'Vai a Il mio Becco'};
@@ -78,17 +79,18 @@ export function DossierForAccount({kind,atlasId,accountId,embedded=false}:ClaimS
   </DossierFrame>;
 
   const panels=[
-    ...(PRIVATE_ORG_BOARD_READY?[{
+    ...(kind==='refuge'?[{id:'servizi',label:'Servizi',content:<RefugeManagerServices atlasId={atlasId}/>}]:[]),
+    ...(PRIVATE_ORG_BOARD_READY&&kind!=='refuge'?[{
       id:'bacheca',label:'Notizie e corsi',content:<OrganizationBoardWorkspaceSlot kind={kind} atlasId={atlasId}
         managerAssignment={context.managerAssignment} venueName={context.name} publicHref={context.href}/>,
     }]:[]),
     ...(kind==='gym'&&context.role==='manager'?[{id:'foto',label:'Foto',content:<OrganizationGalleryPanel atlasId={atlasId}/>}]:[]),
-    {id:'descrizione',label:'Descrizione',content:<OrganizationDescriptionProposal kind={kind}
-      atlasId={atlasId} accountId={accountId} view="workspace"/>},
+    ...(kind!=='refuge'?[{id:'descrizione',label:'Descrizione',content:<OrganizationDescriptionProposal kind={kind}
+      atlasId={atlasId} accountId={accountId} view="workspace"/>}]:[]),
   ];
   return <DossierFrame embedded={embedded} title={context.name} href={context.href} label="Visualizza scheda"
     description="Gestisci i contenuti della tua scheda.">
     <EditorialWorkspacePanels label="Contenuti della scheda" panels={panels}
-      initial={window.location.hash==='#descrizione'?'descrizione':'bacheca'}/>
+      initial={kind==='refuge'?'servizi':window.location.hash==='#descrizione'?'descrizione':'bacheca'}/>
   </DossierFrame>;
 }

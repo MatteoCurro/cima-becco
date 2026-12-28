@@ -29,7 +29,7 @@ export function adminOverviewHref(view:AdminView){
 type SummaryRaw={id:string;kind:string;atlas_id:string;target:{display_name:string}|{display_name:string}[]|null};
 function scope(row:SummaryRaw,date:string):Row {
   const target=Array.isArray(row.target)?(row.target.length===1?row.target[0]:null):row.target;
-  if((row.kind!=='gym'&&row.kind!=='cai')||!canonicalClaimScope({kind:row.kind,atlasId:row.atlas_id})||
+  if((row.kind!=='gym'&&row.kind!=='cai'&&row.kind!=='refuge')||!canonicalClaimScope({kind:row.kind,atlasId:row.atlas_id})||
     !uuid.test(row.id)||typeof target?.display_name!=='string'||!target.display_name.trim()||
     !Number.isFinite(Date.parse(date)))throw Error(unavailable);
   return {id:row.id,kind:row.kind,atlasId:row.atlas_id,name:target.display_name,date};
