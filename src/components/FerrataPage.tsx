@@ -1,5 +1,4 @@
 import {SolarExposure} from './SolarExposure';
-import {estimateTrackDuration} from '../lib/routeTime';
 import { AtlasIcon } from './AtlasIcon';
 import { DossierHero } from '../cimabecco-v1/DossierTemplate';
 import { useEffect, useMemo, useState } from 'react';
@@ -140,7 +139,7 @@ function FerrataDetail({entry}:{entry:FerrataDossier}){
             {label:'Controllo dei dati descrittivi',value:entry.checkedAt},
           ]}/>
         </section>
-        {track?track.routes.map(route=><SolarExposure key={route.slug} points={route.coordinates} durationMinutes={estimateTrackDuration(route.coordinates,'ferrata',1,route.elevationAvailable).minutes}/>):<SolarExposure point={point} context="Punto di riferimento, non l’intera ferrata."/>}
+        {track?track.routes.map(route=><SolarExposure key={route.slug} points={route.coordinates}/>):<SolarExposure point={point} context="Punto di riferimento, non l’intera ferrata."/>}
         <FerrataTrackCredit track={track}/>
         <section className="cb-location-section">
           <DetailSectionHeading kicker="02 / AVVICINAMENTO" title="Come si raggiunge la zona della ferrata"/>
@@ -215,7 +214,7 @@ function ReviewedFerrataDetail({entry}:{entry:ReviewedVieferrate}){
           <DetailSectionHeading kicker="01 / PERCORSO" title="Caratteristiche della ferrata"/>
           <p>{entry.editorial.ferrata}</p><DetailFacts rows={facts}/>
         </section>
-        {track?track.routes.map(route=><SolarExposure key={route.slug} points={route.coordinates} durationMinutes={estimateTrackDuration(route.coordinates,'ferrata',1,route.elevationAvailable).minutes}/>):<SolarExposure point={geo} context="Punto di riferimento, non l’intera ferrata."/>}
+        {track?track.routes.map(route=><SolarExposure key={route.slug} points={route.coordinates}/>):<SolarExposure point={geo} context="Punto di riferimento, non l’intera ferrata."/>}
         <FerrataTrackCredit track={track}/>
         <section className="cb-location-section">
           <DetailSectionHeading kicker="02 / AVVICINAMENTO" title="Accesso e avvicinamento"/>
