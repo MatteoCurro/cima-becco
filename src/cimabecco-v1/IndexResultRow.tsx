@@ -53,6 +53,12 @@ export function IndexResultRow({
     {body}
     <button className="cbv1-row--button" type="button"
       aria-label={actionLabel || ('Apri: '+title)}
-      onClick={onActivate}/>
+      onClick={event=>{
+        onActivate();
+        if(window.matchMedia?.('(max-width: 730px)').matches){
+          const shell=event.currentTarget.closest('.cbv1-shell');
+          requestAnimationFrame(()=>shell?.querySelector<HTMLElement>('.cbv1-stage')?.scrollIntoView({block:'start'}));
+        }
+      }}/>
   </div>;
   return <div className={className} {...handlers}>{body}</div>;}
