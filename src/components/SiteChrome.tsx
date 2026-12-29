@@ -65,11 +65,11 @@ export function SiteHeader({ center = <SiteSearch />, sticky = false, floating =
         </nav>:center}</div>
         <div className="site-header-right">
           {COMMUNITY_ACCOUNTS_READY&&<ContributionLauncher/>}
-          {minimal&&COMMUNITY_ACCOUNTS_READY&&<AccountMenu labelled={!compact}/>}
+          {minimal&&COMMUNITY_ACCOUNTS_READY&&<AccountMenu/>}
           {minimal&&COMMUNITY_ACCOUNTS_READY&&<span className="cbv1-floating-divider" aria-hidden="true"/>}
           <button type="button" className="site-header-cta cb-explore-trigger" ref={triggerRef} aria-controls="cb-explore-menu" aria-expanded={exploreOpen} onClick={() => setExploreOpen(v => !v)}>Esplora <MenuIcon size={19}/></button>
           {!minimal&&<><a className="site-header-cta cb-plan-link" href="/#pianifica" aria-label="Pianifica un percorso"><FaIcon name="route" size={14}/> Pianifica</a>
-          <a className="site-header-cta" href="/#import" onClick={openImportHere} aria-label="Carica GPX" data-tip="Carica GPX">
+          <a className="site-header-cta cb-header-import" href="/#import" onClick={openImportHere} aria-label="Carica GPX" data-tip="Carica GPX">
             <FaIcon name="arrow-up-right-from-square" size={14}/>
             <span className="site-header-cta-label" aria-hidden="true">Carica GPX</span>
           </a>
