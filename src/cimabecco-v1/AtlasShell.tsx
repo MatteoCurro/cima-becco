@@ -41,9 +41,13 @@ export function AtlasShell({
   const stageId = useId();
   const railRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLElement>(null);
+  const selectedRowRef = useRef<HTMLElement | null>(null);
   return (
     <div className={['cbv1-shell', `cbv1-shell--${layout}`, expandStage && stageExpanded ? 'cbv1-shell--stage-expanded' : '', className].filter(Boolean).join(' ')}>
-      <section ref={railRef} className="cbv1-rail cb-column" aria-label={railLabel}>
+      <section ref={railRef} className="cbv1-rail cb-column" aria-label={railLabel} onClickCapture={event=>{
+        if(event.target instanceof Element && event.target.closest('.cbv1-row--button'))
+          selectedRowRef.current=event.target.closest<HTMLElement>('.cbv1-row');
+      }}>
         <div className="cbv1-rail__brand cb-row cb-align-center cb-justify-between cb-gap-3">{brand}</div>
         {categories && <div className="cbv1-rail__categories">{categories}</div>}
         {/* Filters occupy real space ABOVE the list scroller. A sticky filter
@@ -68,7 +72,10 @@ export function AtlasShell({
       </section>
       <SiteFooter compact/>
       <nav className="cbv1-mobile-views" aria-label="Vista della pagina">
-        <button type="button" onClick={()=>railRef.current?.scrollIntoView({block:'start'})}>{layout==='index'?'Lista':'Scheda'}</button>
+        <button type="button" onClick={()=>{
+          const row=selectedRowRef.current;
+          (layout==='index'&&row?.isConnected?row:railRef.current)?.scrollIntoView({block:'start'});
+        }}>{layout==='index'?'Lista':'Scheda'}</button>
         <button type="button" onClick={()=>stageRef.current?.scrollIntoView({block:'start'})}>{/mappa|topografic|cartografic|territorio|posizione|traccia/i.test(stageLabel)?'Mappa':/foto|topo|ritratto|copertina/i.test(stageLabel)?'Foto':'Vista'}</button>
       </nav>
     </div>
