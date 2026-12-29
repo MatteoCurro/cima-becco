@@ -35,9 +35,10 @@ async function horizons(points:readonly Point[]){
 }
 type SunState='sole'|'ombra'|'notte';
 function state(point:Point,horizon:number[],time:Date):SunState{const p=solarPosition(time,point[1],point[0]);if(p.altitude<=0)return 'notte';const a=p.azimuth/5,i=Math.floor(a)%72,f=a-Math.floor(a),height=horizon[i]*(1-f)+horizon[(i+1)%72]*f;return p.altitude>height?'sole':'ombra';}
-export async function estimateExposure(points:readonly Point[],day:string,start:number,duration:number,route:boolean){
+export function routeExposureAtTime(points:readonly Point[],hs:number[][],instant:Date):SunState[]{return points.map((point,i)=>state(point,hs[i],instant));}
+export async function estimateExposure(points:readonly Point[],day:string,minutes:number,route:boolean){
  if(!points.length||!/^\d{4}-\d{2}-\d{2}$/.test(day))throw Error('Dati geografici non disponibili');
  const key=points.map(p=>p.map(n=>n.toFixed(5)).join(',')).join(';');let pending=horizonCache.get(key);if(!pending){pending=horizons(points).catch(error=>{horizonCache.delete(key);throw error;});horizonCache.set(key,pending);if(horizonCache.size>24)horizonCache.delete(horizonCache.keys().next().value!);}const hs=await pending;
- if(route)return points.map((point,i)=>state(point,hs[i],romeDate(day,start+Math.round(duration*(i+.5)/points.length))));
+ if(route){const instant=romeDate(day,minutes);return routeExposureAtTime(points,hs,instant);}
  return Array.from({length:48},(_,i)=>state(points[0],hs[0],romeDate(day,i*30+15)));
 }

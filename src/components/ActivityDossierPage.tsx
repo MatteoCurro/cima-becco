@@ -1,5 +1,4 @@
 import {SolarExposure} from './SolarExposure';
-import {estimateTrackDuration} from '../lib/routeTime';
 import {useEffect,useState} from 'react';
 import {DossierPageShell} from '../cimabecco-v1/DossierPageShell';
 import {DossierTemplate,type DossierSection,type DossierLink} from '../cimabecco-v1/DossierTemplate';
@@ -61,7 +60,7 @@ function RouteDossierContents({entry,kind}:{entry:RouteDossier;kind:ActivityDire
  const sections:DossierSection[]=[];
  if(technical.length)sections.push({id:'dati-tecnici',title:'Dati tecnici',content:<DetailFacts rows={technical}/>});
  if(entry.sourceFacts.length)sections.push({id:'dati-riportati',title:'Dati dichiarati',content:<DetailFacts rows={entry.sourceFacts}/>});
- if(tracks.length)sections.push({id:'sole-ombra',title:'Sole e ombra',content:<>{tracks.map((track,i)=><SolarExposure key={track.slug} points={track.coordinates} durationMinutes={estimateTrackDuration(track.coordinates,'hike',1,track.elevationAvailable).minutes} context={tracks.length>1?'Segmento '+(i+1)+' della traccia.':kind==='sci-alpinismo'?'La durata è modificabile in base alle condizioni sciistiche.':undefined}/>)}</>});
+ if(tracks.length)sections.unshift({id:'sole-ombra',title:'Sole e ombra',content:<>{tracks.map((track,i)=><SolarExposure key={track.slug} points={track.coordinates} context={tracks.length>1?'Segmento '+(i+1)+' della traccia.':undefined}/>)}</>});
  const profile=tracks.filter(t=>t.elevationAvailable);
  if(profile.length)sections.unshift({id:'altimetria',title:'Profilo altimetrico',content:<>{tracks.length>1&&<p>Segmenti separati: nessun collegamento artificiale tra le parti.</p>}{tracks.map((track,i)=>track.elevationAvailable?<section key={track.slug}>{tracks.length>1&&<h3>Segmento {i+1}</h3>}<ElevationProfile points={track.coordinates} onHoverIndex={index=>{const p=index===null?null:track.coordinates[index];setCursor(p?[p[0],p[1]]:null);}}/></section>:null)}</>});
  if(status==='loading'||status==='missing')sections.push({id:'tracciato',title:'Tracciato GPX',content:<p>{status==='loading'?'Caricamento della traccia…':'Anteprima cartografica non disponibile.'}</p>});

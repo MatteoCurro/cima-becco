@@ -617,7 +617,7 @@ export function RoutePanel({ placement = 'map', onToggleDock, fullDetail = false
         )}
       </div>
 
-      {(fullDetail||expanded)&&<div id={fullDetail?'cb-route-sun':undefined}><SolarExposure name={route.name} points={route.coordinates} durationMinutes={estimate.minutes}/></div>}
+      {(fullDetail||expanded)&&<div id={fullDetail?'cb-route-sun':undefined}><SolarExposure name={route.name} points={route.coordinates}/></div>}
 
       {!fullDetail && route.photos?.[0] && <figure className="cima-route-cover">
         <img src={route.photos[0].url} alt={route.photos[0].caption || displayTitle} loading="lazy" />
