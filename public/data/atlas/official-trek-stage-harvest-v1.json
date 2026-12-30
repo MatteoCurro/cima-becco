@@ -11,7 +11,8 @@
         "reportedGainM": 2000,
         "reportedLossM": 700,
         "slug": "tappa-alpiedi-01",
-        "sourceFactsMethod": "sat_live_independent_stage_technical_panel",
+        "sourceFactsMethod": "timestamped_manually_audited_SAT_stage_panel",
+        "sourceFetchDegraded": true,
         "sourceGpxOriginalBrokenHref": "https://www.sat.tn.it/wp-content/uploads/2020/08/wp-content/uploads/2020/08/tappa_1_Storo_Tremalzo_SRTM1.gpx",
         "sourceGpxReview": "L'href della prima tappa pubblicato dalla SAT contiene un segmento /wp-content/uploads/2020/08 duplicato e restituisce 404; non dichiarare una geometria scaricata",
         "sourceGpxReviewRequired": true,
@@ -37,7 +38,8 @@
         "reportedGainM": 600,
         "reportedLossM": 1400,
         "slug": "tappa-alpiedi-02",
-        "sourceFactsMethod": "sat_live_independent_stage_technical_panel",
+        "sourceFactsMethod": "timestamped_manually_audited_SAT_stage_panel",
+        "sourceFetchDegraded": true,
         "sourceGpxUrl": "https://www.sat.tn.it/wp-content/uploads/2020/08/tappa_2_Tremalzo_Arcioni_SRTM1.gpx",
         "sourceLicence": "ODbL-1.0",
         "sourceProvider": "Società degli Alpinisti Tridentini (SAT)",
@@ -60,7 +62,8 @@
         "reportedGainM": 1200,
         "reportedLossM": 500,
         "slug": "tappa-alpiedi-03",
-        "sourceFactsMethod": "sat_live_independent_stage_technical_panel",
+        "sourceFactsMethod": "timestamped_manually_audited_SAT_stage_panel",
+        "sourceFetchDegraded": true,
         "sourceGpxUrl": "https://www.sat.tn.it/wp-content/uploads/2020/08/tappa_3_Arcioni_Pernici_SRTM1.gpx",
         "sourceLicence": "ODbL-1.0",
         "sourceProvider": "Società degli Alpinisti Tridentini (SAT)",
@@ -83,7 +86,8 @@
         "reportedGainM": 1300,
         "reportedLossM": 1200,
         "slug": "tappa-alpiedi-04",
-        "sourceFactsMethod": "sat_live_independent_stage_technical_panel",
+        "sourceFactsMethod": "timestamped_manually_audited_SAT_stage_panel",
+        "sourceFetchDegraded": true,
         "sourceGpxUrl": "https://www.sat.tn.it/wp-content/uploads/2020/08/tappa_4_Pernici_Campei_SRTM1.gpx",
         "sourceLicence": "ODbL-1.0",
         "sourceProvider": "Società degli Alpinisti Tridentini (SAT)",
@@ -106,7 +110,8 @@
         "reportedGainM": 500,
         "reportedLossM": 1800,
         "slug": "tappa-alpiedi-05",
-        "sourceFactsMethod": "sat_live_independent_stage_technical_panel",
+        "sourceFactsMethod": "timestamped_manually_audited_SAT_stage_panel",
+        "sourceFetchDegraded": true,
         "sourceGpxFileNameDirectionReview": "Il nome originale del file SAT 'Storo_Campei' appare invertito rispetto alla direzione tappa 5; non dedurre la direzione dalla sola denominazione",
         "sourceGpxUrl": "https://www.sat.tn.it/wp-content/uploads/2020/08/tappa_5_Storo_Campei_SRTM1.gpx",
         "sourceLicence": "ODbL-1.0",
@@ -627,7 +632,7 @@
         "slug": "variante-avp-04-val-portela",
         "sourceFactsMethod": "manual_official_SAT_source_row_review",
         "sourceFetchDegraded": true,
-        "sourceFetchDegradedOn": "2026-11-28",
+        "sourceFetchDegradedOn": "2026-12-30",
         "sourceGpxEvidenceMethod": "exact_link_published_on_official_SAT_page",
         "sourceGpxLinkCheckedOn": "2026-11-28",
         "sourceGpxUrl": "https://sentieri.sat.tn.it/download/lp/avp/avp04a.gpx",
@@ -2832,7 +2837,7 @@
         "sourceFactsMethod": "independent_stage_heading_and_own_technical_panel",
         "sourceIndex": "https://altaviatreks.com/it/av9/",
         "sourceIntermediatePlaces": [],
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.visitdolomitibellunesi.com/it/cosa-fare/escursionismo/alte-vie/alta-via-9-delle-dolomiti",
         "sourceProvider": "Alta Via Treks — guida editoriale indipendente",
@@ -2847,7 +2852,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Tiers / Weißlahnbad",
         "number": 2,
@@ -2863,7 +2868,7 @@
         "sourceIntermediatePlaces": [
           "Val di Tschamin"
         ],
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.visitdolomitibellunesi.com/it/cosa-fare/escursionismo/alte-vie/alta-via-9-delle-dolomiti",
         "sourceProvider": "Alta Via Treks — guida editoriale indipendente",
@@ -2877,7 +2882,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Rifugio Grasleiten",
         "number": 3,
@@ -2891,7 +2896,7 @@
         "sourceFactsMethod": "independent_stage_heading_and_own_technical_panel",
         "sourceIndex": "https://altaviatreks.com/it/av9/",
         "sourceIntermediatePlaces": [],
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.visitdolomitibellunesi.com/it/cosa-fare/escursionismo/alte-vie/alta-via-9-delle-dolomiti",
         "sourceProvider": "Alta Via Treks — guida editoriale indipendente",
@@ -2905,7 +2910,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Rifugio Alpe di Tires",
         "number": 4,
@@ -2921,7 +2926,7 @@
         "sourceIntermediatePlaces": [
           "Mahlknechtjoch"
         ],
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.visitdolomitibellunesi.com/it/cosa-fare/escursionismo/alte-vie/alta-via-9-delle-dolomiti",
         "sourceProvider": "Alta Via Treks — guida editoriale indipendente",
@@ -2935,7 +2940,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Rifugio Sasso Piatto",
         "number": 5,
@@ -2951,7 +2956,7 @@
         "sourceIntermediatePlaces": [
           "Sentiero Friedrich August"
         ],
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.visitdolomitibellunesi.com/it/cosa-fare/escursionismo/alte-vie/alta-via-9-delle-dolomiti",
         "sourceProvider": "Alta Via Treks — guida editoriale indipendente",
@@ -2965,7 +2970,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Passo Sella",
         "number": 6,
@@ -2981,7 +2986,7 @@
         "sourceIntermediatePlaces": [
           "Forc. d'Antersass"
         ],
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.visitdolomitibellunesi.com/it/cosa-fare/escursionismo/alte-vie/alta-via-9-delle-dolomiti",
         "sourceProvider": "Alta Via Treks — guida editoriale indipendente",
@@ -2996,7 +3001,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Rifugio Boè",
         "number": 7,
@@ -3012,7 +3017,7 @@
         "sourceIntermediatePlaces": [
           "Piz Boè"
         ],
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.visitdolomitibellunesi.com/it/cosa-fare/escursionismo/alte-vie/alta-via-9-delle-dolomiti",
         "sourceProvider": "Alta Via Treks — guida editoriale indipendente",
@@ -3027,7 +3032,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Rifugio Franz Kostner",
         "number": 8,
@@ -3043,7 +3048,7 @@
         "sourceIntermediatePlaces": [
           "Incisajoch"
         ],
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.visitdolomitibellunesi.com/it/cosa-fare/escursionismo/alte-vie/alta-via-9-delle-dolomiti",
         "sourceProvider": "Alta Via Treks — guida editoriale indipendente",
@@ -3057,7 +3062,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Berghaus Pralongià",
         "number": 9,
@@ -3073,7 +3078,7 @@
         "sourceIntermediatePlaces": [
           "Pizzadejoch"
         ],
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.visitdolomitibellunesi.com/it/cosa-fare/escursionismo/alte-vie/alta-via-9-delle-dolomiti",
         "sourceProvider": "Alta Via Treks — guida editoriale indipendente",
@@ -3087,7 +3092,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Passo di Valparola",
         "number": 10,
@@ -3103,7 +3108,7 @@
         "sourceIntermediatePlaces": [
           "Kaiserjägersteig"
         ],
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.visitdolomitibellunesi.com/it/cosa-fare/escursionismo/alte-vie/alta-via-9-delle-dolomiti",
         "sourceProvider": "Alta Via Treks — guida editoriale indipendente",
@@ -3118,7 +3123,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Rif. Lagazuoi",
         "number": 11,
@@ -3134,7 +3139,7 @@
         "sourceIntermediatePlaces": [
           "Vallon Tofana"
         ],
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.visitdolomitibellunesi.com/it/cosa-fare/escursionismo/alte-vie/alta-via-9-delle-dolomiti",
         "sourceProvider": "Alta Via Treks — guida editoriale indipendente",
@@ -3149,7 +3154,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Rif. Pomedes",
         "number": 12,
@@ -3165,7 +3170,7 @@
         "sourceIntermediatePlaces": [
           "Lago Ghedina"
         ],
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.visitdolomitibellunesi.com/it/cosa-fare/escursionismo/alte-vie/alta-via-9-delle-dolomiti",
         "sourceProvider": "Alta Via Treks — guida editoriale indipendente",
@@ -3179,7 +3184,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Cortina d'Ampezzo",
         "number": 13,
@@ -3195,7 +3200,7 @@
         "sourceIntermediatePlaces": [
           "Rif. Miètres"
         ],
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.visitdolomitibellunesi.com/it/cosa-fare/escursionismo/alte-vie/alta-via-9-delle-dolomiti",
         "sourceProvider": "Alta Via Treks — guida editoriale indipendente",
@@ -3209,7 +3214,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Rif. Son Forca",
         "number": 14,
@@ -3225,7 +3230,7 @@
         "sourceIntermediatePlaces": [
           "Sella di Popena"
         ],
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.visitdolomitibellunesi.com/it/cosa-fare/escursionismo/alte-vie/alta-via-9-delle-dolomiti",
         "sourceProvider": "Alta Via Treks — guida editoriale indipendente",
@@ -3239,7 +3244,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Rif. Col de Varda",
         "number": 15,
@@ -3255,7 +3260,7 @@
         "sourceIntermediatePlaces": [
           "Forc. Misurina"
         ],
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.visitdolomitibellunesi.com/it/cosa-fare/escursionismo/alte-vie/alta-via-9-delle-dolomiti",
         "sourceProvider": "Alta Via Treks — guida editoriale indipendente",
@@ -3270,7 +3275,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Rif. Fonda Savio",
         "number": 16,
@@ -3286,7 +3291,7 @@
         "sourceIntermediatePlaces": [
           "Forc. di Rinbianco"
         ],
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.visitdolomitibellunesi.com/it/cosa-fare/escursionismo/alte-vie/alta-via-9-delle-dolomiti",
         "sourceProvider": "Alta Via Treks — guida editoriale indipendente",
@@ -3301,7 +3306,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Rifugio Auronzo",
         "number": 17,
@@ -3317,7 +3322,7 @@
         "sourceIntermediatePlaces": [
           "Forc. Col di Mezzo"
         ],
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.visitdolomitibellunesi.com/it/cosa-fare/escursionismo/alte-vie/alta-via-9-delle-dolomiti",
         "sourceProvider": "Alta Via Treks — guida editoriale indipendente",
@@ -3331,7 +3336,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Rifugio Locatelli",
         "number": 18,
@@ -3347,7 +3352,7 @@
         "sourceIntermediatePlaces": [
           "Rif. Pian di Cengia"
         ],
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.visitdolomitibellunesi.com/it/cosa-fare/escursionismo/alte-vie/alta-via-9-delle-dolomiti",
         "sourceProvider": "Alta Via Treks — guida editoriale indipendente",
@@ -3361,7 +3366,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Rifugio Zsigmondy-Comici",
         "number": 19,
@@ -3377,7 +3382,7 @@
         "sourceIntermediatePlaces": [
           "Forc. della Sentinella"
         ],
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.visitdolomitibellunesi.com/it/cosa-fare/escursionismo/alte-vie/alta-via-9-delle-dolomiti",
         "sourceProvider": "Alta Via Treks — guida editoriale indipendente",
@@ -3392,7 +3397,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Rif. Berti",
         "number": 20,
@@ -3409,7 +3414,7 @@
           "Biv. Piovan",
           "Passo Zovo"
         ],
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.visitdolomitibellunesi.com/it/cosa-fare/escursionismo/alte-vie/alta-via-9-delle-dolomiti",
         "sourceProvider": "Alta Via Treks — guida editoriale indipendente",
@@ -3423,7 +3428,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Danta",
         "number": 21,
@@ -3439,7 +3444,7 @@
         "sourceIntermediatePlaces": [
           "Costa di Morte"
         ],
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.visitdolomitibellunesi.com/it/cosa-fare/escursionismo/alte-vie/alta-via-9-delle-dolomiti",
         "sourceProvider": "Alta Via Treks — guida editoriale indipendente",
@@ -5156,7 +5161,7 @@
     ],
     "gta-grande-traversata-alpi": [
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "from": "Cannobio",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa1.gpx",
         "number": 1,
@@ -5174,7 +5179,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "from": "Falmenta",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa2.gpx",
         "number": 2,
@@ -5192,7 +5197,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "from": "Malesco",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa3.gpx",
         "number": 3,
@@ -5210,7 +5215,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "from": "Malesco",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa_3A.gpx",
         "mainStageSlug": "tappa-gta-3",
@@ -5230,7 +5235,7 @@
         "variantLabel": "GTA 3A"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "from": "Alpe Cortevecchio",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa_3B.gpx",
         "mainStageSlug": "tappa-gta-3",
@@ -5250,7 +5255,7 @@
         "variantLabel": "GTA 3B"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "from": "Alpe Lago",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa_3C.gpx",
         "mainStageSlug": "tappa-gta-3",
@@ -5269,7 +5274,7 @@
         "variantLabel": "GTA 3C"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "from": "Fondomonfracchio",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa4.gpx",
         "number": 4,
@@ -5287,7 +5292,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "from": "Capanna Alpe Arena",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa5.gpx",
         "number": 5,
@@ -5305,7 +5310,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "from": "Campo Valle Maggia",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa6.gpx",
         "number": 6,
@@ -5323,7 +5328,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "from": "Bosco Gurin",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa7.gpx",
         "number": 7,
@@ -5341,7 +5346,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "from": "Ponte",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa8.gpx",
         "number": 8,
@@ -5359,7 +5364,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "from": "Canza",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa8A.gpx",
         "mainStageSlug": "tappa-gta-8",
@@ -5379,7 +5384,7 @@
         "variantLabel": "GTA 8A"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "from": "Riale",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa8B.gpx",
         "mainStageSlug": "tappa-gta-8",
@@ -5399,7 +5404,7 @@
         "variantLabel": "GTA 8B"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "from": "Riale",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa8C.gpx",
         "mainStageSlug": "tappa-gta-8",
@@ -5419,7 +5424,7 @@
         "variantLabel": "GTA 8C"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "from": "Riale",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa9.gpx",
         "number": 9,
@@ -5437,7 +5442,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "from": "Alpe Vannino",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa10.gpx",
         "number": 10,
@@ -5455,7 +5460,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "from": "Alpe Devero",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa_11.gpx",
         "number": 11,
@@ -5473,7 +5478,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "from": "Alpe Veglia",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa12.gpx",
         "number": 12,
@@ -5491,7 +5496,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "from": "Alpe Veglia",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa12A.gpx",
         "mainStageSlug": "tappa-gta-12",
@@ -5511,7 +5516,7 @@
         "variantLabel": "GTA 12A"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "from": "Alpe Solcio",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa13.gpx",
         "number": 13,
@@ -5529,7 +5534,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "from": "Varzo",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa14.gpx",
         "number": 14,
@@ -5547,7 +5552,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "from": "Alpe Arza",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa15.gpx",
         "number": 15,
@@ -5565,7 +5570,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "from": "Rifugio Alpe Laghetto",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa_15A.gpx",
         "mainStageSlug": "tappa-gta-15",
@@ -5585,7 +5590,7 @@
         "variantLabel": "GTA 15A"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "from": "Alpe Laghetto",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa16_0.gpx",
         "number": 16,
@@ -5603,7 +5608,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "from": "Rifugio Alpe Laghetto",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa_16A.gpx",
         "mainStageSlug": "tappa-gta-16",
@@ -5623,7 +5628,7 @@
         "variantLabel": "GTA 16A"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "from": "Rifugio Andolla",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa_16B.gpx",
         "mainStageSlug": "tappa-gta-16",
@@ -5643,7 +5648,7 @@
         "variantLabel": "GTA 16B"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "from": "Bivacco Cingino",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa_16C.gpx",
         "mainStageSlug": "tappa-gta-16",
@@ -5663,7 +5668,7 @@
         "variantLabel": "GTA 16C"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "from": "Rifugio Oberto",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa_16D_0.gpx",
         "mainStageSlug": "tappa-gta-16",
@@ -5683,7 +5688,7 @@
         "variantLabel": "GTA 16D"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "from": "Macugnaga",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa_16E.gpx",
         "mainStageSlug": "tappa-gta-16",
@@ -5703,7 +5708,7 @@
         "variantLabel": "GTA 16E"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "from": "Rifugio Buon Pastore",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa_16F.gpx",
         "mainStageSlug": "tappa-gta-16",
@@ -5720,7 +5725,7 @@
         "variantLabel": "GTA 16F"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "from": "Antrona Loc. Cheggio",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/Tappa_17.gpx",
         "number": 17,
@@ -5738,7 +5743,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "from": "Rifugio della Colma",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa18.gpx",
         "number": 18,
@@ -5755,7 +5760,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "from": "Molini di Calasca",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa19.gpx",
         "number": 19,
@@ -5773,7 +5778,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "from": "Alpe Pian Lago",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa20_0.gpx",
         "number": 20,
@@ -5791,7 +5796,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "from": "Campello Monti",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/Tappa_21.gpx",
         "number": 21,
@@ -5809,7 +5814,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "from": "Rimella",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/Tappa_22.gpx",
         "number": 22,
@@ -5827,7 +5832,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "from": "Alpe Baranca",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/Tappa_23.gpx",
         "number": 23,
@@ -5845,7 +5850,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "from": "Carcoforo",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa_24.gpx",
         "number": 24,
@@ -5862,7 +5867,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "from": "Rima",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa_25.gpx",
         "number": 25,
@@ -5880,7 +5885,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "from": "Sant'Antonio di Val Vogna",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa_26.gpx",
         "number": 26,
@@ -9872,7 +9877,7 @@
         "reportedLossM": 0,
         "slug": "tappa-frassati-01",
         "sourceFactCheckedOn": "2026-11-29",
-        "sourceFactsMethod": "verified_SAT_separate_technical_summary",
+        "sourceFactsMethod": "timestamped_independently_audited_source_dossier",
         "sourceFetchDegraded": true,
         "sourceGpxUrl": "https://sentieri.sat.tn.it/download/lp/sf/sf01.gpx",
         "sourceIndex": "https://www.sat.tn.it/sentiero-frassati-lunga-percorrenza-sat/",
@@ -9882,6 +9887,7 @@
           "Tenno",
           "Calvola"
         ],
+        "sourceLastVerifiedOn": "2026-11-29",
         "sourceLicence": "ODbL-1.0",
         "sourceMetricCheckedOn": "2026-11-28",
         "sourceProvider": "Società degli Alpinisti Tridentini (SAT)",
@@ -9906,7 +9912,7 @@
         "reportedLossM": 1188,
         "slug": "tappa-frassati-02",
         "sourceFactCheckedOn": "2026-11-29",
-        "sourceFactsMethod": "verified_SAT_separate_technical_summary",
+        "sourceFactsMethod": "timestamped_independently_audited_source_dossier",
         "sourceFetchDegraded": true,
         "sourceGpxUrl": "https://sentieri.sat.tn.it/download/lp/sf/sf02.gpx",
         "sourceIndex": "https://www.sat.tn.it/sentiero-frassati-lunga-percorrenza-sat/",
@@ -9917,6 +9923,7 @@
           "Malga di Vigo",
           "Ponte Balandin"
         ],
+        "sourceLastVerifiedOn": "2026-11-29",
         "sourceLicence": "ODbL-1.0",
         "sourceMetricCheckedOn": "2026-11-28",
         "sourceProvider": "Società degli Alpinisti Tridentini (SAT)",
@@ -9941,7 +9948,7 @@
         "reportedLossM": 402,
         "slug": "tappa-frassati-03",
         "sourceFactCheckedOn": "2026-11-29",
-        "sourceFactsMethod": "verified_SAT_separate_technical_summary",
+        "sourceFactsMethod": "timestamped_independently_audited_source_dossier",
         "sourceFetchDegraded": true,
         "sourceGpxUrl": "https://sentieri.sat.tn.it/download/lp/sf/sf03.gpx",
         "sourceIndex": "https://www.sat.tn.it/sentiero-frassati-lunga-percorrenza-sat/",
@@ -9952,6 +9959,7 @@
           "Lago di Nembia",
           "Molveno Lago"
         ],
+        "sourceLastVerifiedOn": "2026-11-29",
         "sourceLicence": "ODbL-1.0",
         "sourceMetricCheckedOn": "2026-11-28",
         "sourceProvider": "Società degli Alpinisti Tridentini (SAT)",
@@ -9976,7 +9984,7 @@
         "reportedLossM": 1233,
         "slug": "tappa-frassati-04",
         "sourceFactCheckedOn": "2026-11-29",
-        "sourceFactsMethod": "verified_SAT_separate_technical_summary",
+        "sourceFactsMethod": "timestamped_independently_audited_source_dossier",
         "sourceFetchDegraded": true,
         "sourceGpxUrl": "https://sentieri.sat.tn.it/download/lp/sf/sf04.gpx",
         "sourceIndex": "https://www.sat.tn.it/sentiero-frassati-lunga-percorrenza-sat/",
@@ -9988,6 +9996,7 @@
           "Santel",
           "Fai della Paganella"
         ],
+        "sourceLastVerifiedOn": "2026-11-29",
         "sourceLicence": "ODbL-1.0",
         "sourceMetricCheckedOn": "2026-11-28",
         "sourceProvider": "Società degli Alpinisti Tridentini (SAT)",
@@ -10012,7 +10021,7 @@
         "reportedLossM": 307,
         "slug": "tappa-frassati-05",
         "sourceFactCheckedOn": "2026-11-29",
-        "sourceFactsMethod": "verified_SAT_separate_technical_summary",
+        "sourceFactsMethod": "timestamped_independently_audited_source_dossier",
         "sourceFetchDegraded": true,
         "sourceGpxUrl": "https://sentieri.sat.tn.it/download/lp/sf/sf05.gpx",
         "sourceIndex": "https://www.sat.tn.it/sentiero-frassati-lunga-percorrenza-sat/",
@@ -10022,6 +10031,7 @@
           "Maso della Pozza",
           "Castel Thun"
         ],
+        "sourceLastVerifiedOn": "2026-11-29",
         "sourceLicence": "ODbL-1.0",
         "sourceMetricCheckedOn": "2026-11-28",
         "sourceProvider": "Società degli Alpinisti Tridentini (SAT)",
@@ -10046,7 +10056,7 @@
         "reportedLossM": 456,
         "slug": "tappa-frassati-06",
         "sourceFactCheckedOn": "2026-11-29",
-        "sourceFactsMethod": "verified_SAT_separate_technical_summary",
+        "sourceFactsMethod": "timestamped_independently_audited_source_dossier",
         "sourceFetchDegraded": true,
         "sourceGpxUrl": "https://sentieri.sat.tn.it/download/lp/sf/sf06.gpx",
         "sourceIndex": "https://www.sat.tn.it/sentiero-frassati-lunga-percorrenza-sat/",
@@ -10056,6 +10066,7 @@
           "Val Marzana",
           "Vervò"
         ],
+        "sourceLastVerifiedOn": "2026-11-29",
         "sourceLicence": "ODbL-1.0",
         "sourceMetricCheckedOn": "2026-11-28",
         "sourceProvider": "Società degli Alpinisti Tridentini (SAT)",
@@ -10080,7 +10091,7 @@
         "reportedLossM": 421,
         "slug": "tappa-frassati-07",
         "sourceFactCheckedOn": "2026-11-29",
-        "sourceFactsMethod": "verified_SAT_separate_technical_summary",
+        "sourceFactsMethod": "timestamped_independently_audited_source_dossier",
         "sourceFetchDegraded": true,
         "sourceGpxUrl": "https://sentieri.sat.tn.it/download/lp/sf/sf07.gpx",
         "sourceIndex": "https://www.sat.tn.it/sentiero-frassati-lunga-percorrenza-sat/",
@@ -10090,6 +10101,7 @@
           "Coredo",
           "Sanzeno"
         ],
+        "sourceLastVerifiedOn": "2026-11-29",
         "sourceLicence": "ODbL-1.0",
         "sourceMetricCheckedOn": "2026-11-28",
         "sourceProvider": "Società degli Alpinisti Tridentini (SAT)",
@@ -10114,7 +10126,8 @@
         "reportedGainM": null,
         "reportedLossM": 341,
         "slug": "variante-frassati-07-smarano",
-        "sourceFactsMethod": "verified_SAT_separate_technical_summary",
+        "sourceFactsMethod": "timestamped_independently_audited_source_dossier",
+        "sourceFetchDegraded": true,
         "sourceGainConflicting": [
           250,
           280
@@ -10126,6 +10139,7 @@
           "Belvedere",
           "Lago di Tavon"
         ],
+        "sourceLastVerifiedOn": "2026-11-29",
         "sourceLicence": "ODbL-1.0",
         "sourceProvider": "Società degli Alpinisti Tridentini (SAT)",
         "sourceReview": "La stessa pagina SAT riporta +250 m nella sintesi e +280 m nella tabella analitica della variante 7; il dislivello in salita non viene attribuito finché la fonte non chiarisce.",
@@ -11026,7 +11040,7 @@
         "from": "Ciminna",
         "number": 13,
         "slug": "tappa-si-v13",
-        "sourceDetailMissingOn": "2026-12-22",
+        "sourceDetailMissingOn": "2026-12-30",
         "sourceIndex": "https://sentieroitalia.cai.it/il-sentiero/schede-tappa/",
         "sourceMunicipality": "Caccamo",
         "sourceOrder": 43,
@@ -11421,7 +11435,7 @@
         "from": "Montalbano Elicona",
         "number": 24,
         "slug": "tappa-si-v24",
-        "sourceDetailMissingOn": "2026-12-22",
+        "sourceDetailMissingOn": "2026-12-30",
         "sourceIndex": "https://sentieroitalia.cai.it/il-sentiero/schede-tappa/",
         "sourceOrder": 62,
         "sourceProvider": "Club Alpino Italiano — Sentiero Italia CAI",
@@ -13053,7 +13067,7 @@
         "from": "Contrada Trito",
         "number": 3,
         "slug": "tappa-si-r03",
-        "sourceDetailMissingOn": "2026-12-22",
+        "sourceDetailMissingOn": "2026-12-30",
         "sourceIndex": "https://sentieroitalia.cai.it/il-sentiero/schede-tappa/",
         "sourceOrder": 140,
         "sourceProvider": "Club Alpino Italiano — Sentiero Italia CAI",
@@ -13656,7 +13670,7 @@
         "from": "San Pietro Avellana",
         "number": 12,
         "slug": "tappa-si-q12",
-        "sourceDetailMissingOn": "2026-12-22",
+        "sourceDetailMissingOn": "2026-12-30",
         "sourceIndex": "https://sentieroitalia.cai.it/il-sentiero/schede-tappa/",
         "sourceOrder": 169,
         "sourceProvider": "Club Alpino Italiano — Sentiero Italia CAI",
@@ -14490,7 +14504,7 @@
         "from": "Colle d'Arquata",
         "number": 2,
         "slug": "tappa-si-n02",
-        "sourceDetailMissingOn": "2026-12-22",
+        "sourceDetailMissingOn": "2026-12-30",
         "sourceIndex": "https://sentieroitalia.cai.it/il-sentiero/schede-tappa/",
         "sourceOrder": 209,
         "sourceProvider": "Club Alpino Italiano — Sentiero Italia CAI",
@@ -14610,7 +14624,7 @@
         "from": "Colfiorito",
         "number": 8,
         "slug": "tappa-si-n08",
-        "sourceDetailMissingOn": "2026-12-22",
+        "sourceDetailMissingOn": "2026-12-30",
         "sourceIndex": "https://sentieroitalia.cai.it/il-sentiero/schede-tappa/",
         "sourceOrder": 215,
         "sourceProvider": "Club Alpino Italiano — Sentiero Italia CAI",
@@ -15635,7 +15649,7 @@
         "reportedGainM": 982,
         "reportedLossM": 393,
         "slug": "tappa-si-g05",
-        "sourceDetailMissingOn": "2026-12-22",
+        "sourceDetailMissingOn": "2026-12-30",
         "sourceIndex": "https://sentieroitalia.cai.it/il-sentiero/schede-tappa/",
         "sourceMunicipality": "Mezzanego",
         "sourceOrder": 264,
@@ -15656,7 +15670,7 @@
         "reportedGainM": 233,
         "reportedLossM": 484,
         "slug": "tappa-si-g06",
-        "sourceDetailMissingOn": "2026-12-22",
+        "sourceDetailMissingOn": "2026-12-30",
         "sourceIndex": "https://sentieroitalia.cai.it/il-sentiero/schede-tappa/",
         "sourceMunicipality": "Borzonasca",
         "sourceOrder": 265,
@@ -15677,7 +15691,7 @@
         "reportedGainM": 149,
         "reportedLossM": 569,
         "slug": "tappa-si-g07",
-        "sourceDetailMissingOn": "2026-12-22",
+        "sourceDetailMissingOn": "2026-12-30",
         "sourceIndex": "https://sentieroitalia.cai.it/il-sentiero/schede-tappa/",
         "sourceMunicipality": "Borzonasca",
         "sourceOrder": 266,
@@ -15698,7 +15712,7 @@
         "reportedGainM": 613,
         "reportedLossM": 429,
         "slug": "tappa-si-g08",
-        "sourceDetailMissingOn": "2026-12-22",
+        "sourceDetailMissingOn": "2026-12-30",
         "sourceIndex": "https://sentieroitalia.cai.it/il-sentiero/schede-tappa/",
         "sourceMunicipality": "San Colombano Certenoli",
         "sourceOrder": 267,
@@ -15719,7 +15733,7 @@
         "reportedGainM": 657,
         "reportedLossM": 600,
         "slug": "tappa-si-g09",
-        "sourceDetailMissingOn": "2026-12-22",
+        "sourceDetailMissingOn": "2026-12-30",
         "sourceIndex": "https://sentieroitalia.cai.it/il-sentiero/schede-tappa/",
         "sourceMunicipality": "Orero",
         "sourceOrder": 268,
@@ -15740,7 +15754,7 @@
         "reportedGainM": 88,
         "reportedLossM": 276,
         "slug": "tappa-si-g10",
-        "sourceDetailMissingOn": "2026-12-22",
+        "sourceDetailMissingOn": "2026-12-30",
         "sourceIndex": "https://sentieroitalia.cai.it/il-sentiero/schede-tappa/",
         "sourceMunicipality": "Neirone",
         "sourceOrder": 269,
@@ -15761,7 +15775,7 @@
         "reportedGainM": 268,
         "reportedLossM": 509,
         "slug": "tappa-si-g11",
-        "sourceDetailMissingOn": "2026-12-22",
+        "sourceDetailMissingOn": "2026-12-30",
         "sourceIndex": "https://sentieroitalia.cai.it/il-sentiero/schede-tappa/",
         "sourceMunicipality": "Lumarzo",
         "sourceOrder": 270,
@@ -15782,7 +15796,7 @@
         "reportedGainM": 627,
         "reportedLossM": 708,
         "slug": "tappa-si-g12",
-        "sourceDetailMissingOn": "2026-12-22",
+        "sourceDetailMissingOn": "2026-12-30",
         "sourceIndex": "https://sentieroitalia.cai.it/il-sentiero/schede-tappa/",
         "sourceMunicipality": "Davagna",
         "sourceOrder": 271,
@@ -15803,7 +15817,7 @@
         "reportedGainM": 286,
         "reportedLossM": 416,
         "slug": "tappa-si-g13",
-        "sourceDetailMissingOn": "2026-12-22",
+        "sourceDetailMissingOn": "2026-12-30",
         "sourceIndex": "https://sentieroitalia.cai.it/il-sentiero/schede-tappa/",
         "sourceMunicipality": "Sant'Olcese",
         "sourceOrder": 272,
@@ -15824,7 +15838,7 @@
         "reportedGainM": 340,
         "reportedLossM": 333,
         "slug": "tappa-si-g14",
-        "sourceDetailMissingOn": "2026-12-22",
+        "sourceDetailMissingOn": "2026-12-30",
         "sourceIndex": "https://sentieroitalia.cai.it/il-sentiero/schede-tappa/",
         "sourceMunicipality": "Serra Riccò",
         "sourceOrder": 273,
@@ -15845,7 +15859,7 @@
         "reportedGainM": 379,
         "reportedLossM": 84,
         "slug": "tappa-si-g15",
-        "sourceDetailMissingOn": "2026-12-22",
+        "sourceDetailMissingOn": "2026-12-30",
         "sourceIndex": "https://sentieroitalia.cai.it/il-sentiero/schede-tappa/",
         "sourceMunicipality": "Mignanego",
         "sourceOrder": 274,
@@ -15866,7 +15880,7 @@
         "reportedGainM": 613,
         "reportedLossM": 505,
         "slug": "tappa-si-g16",
-        "sourceDetailMissingOn": "2026-12-22",
+        "sourceDetailMissingOn": "2026-12-30",
         "sourceIndex": "https://sentieroitalia.cai.it/il-sentiero/schede-tappa/",
         "sourceMunicipality": "Campomorone",
         "sourceOrder": 275,
@@ -15887,7 +15901,7 @@
         "reportedGainM": 297,
         "reportedLossM": 584,
         "slug": "tappa-si-g17",
-        "sourceDetailMissingOn": "2026-12-22",
+        "sourceDetailMissingOn": "2026-12-30",
         "sourceIndex": "https://sentieroitalia.cai.it/il-sentiero/schede-tappa/",
         "sourceMunicipality": "Masone",
         "sourceOrder": 276,
@@ -15929,7 +15943,7 @@
         "reportedGainM": 436,
         "reportedLossM": 379,
         "slug": "tappa-si-g19",
-        "sourceDetailMissingOn": "2026-12-22",
+        "sourceDetailMissingOn": "2026-12-30",
         "sourceIndex": "https://sentieroitalia.cai.it/il-sentiero/schede-tappa/",
         "sourceMunicipality": "Cogoleto",
         "sourceOrder": 278,
@@ -16013,7 +16027,7 @@
         "reportedGainM": 701,
         "reportedLossM": 328,
         "slug": "tappa-si-g23",
-        "sourceDetailMissingOn": "2026-12-22",
+        "sourceDetailMissingOn": "2026-12-30",
         "sourceIndex": "https://sentieroitalia.cai.it/il-sentiero/schede-tappa/",
         "sourceMunicipality": "Vezzi Portio",
         "sourceOrder": 282,
@@ -16034,7 +16048,7 @@
         "reportedGainM": 675,
         "reportedLossM": 452,
         "slug": "tappa-si-g24",
-        "sourceDetailMissingOn": "2026-12-22",
+        "sourceDetailMissingOn": "2026-12-30",
         "sourceIndex": "https://sentieroitalia.cai.it/il-sentiero/schede-tappa/",
         "sourceMunicipality": "Magliolo",
         "sourceOrder": 283,
@@ -16055,7 +16069,7 @@
         "reportedGainM": 310,
         "reportedLossM": 210,
         "slug": "tappa-si-g25",
-        "sourceDetailMissingOn": "2026-12-22",
+        "sourceDetailMissingOn": "2026-12-30",
         "sourceIndex": "https://sentieroitalia.cai.it/il-sentiero/schede-tappa/",
         "sourceMunicipality": "Bardineto",
         "sourceOrder": 284,
@@ -16076,7 +16090,7 @@
         "reportedGainM": 217,
         "reportedLossM": 551,
         "slug": "tappa-si-g26",
-        "sourceDetailMissingOn": "2026-12-22",
+        "sourceDetailMissingOn": "2026-12-30",
         "sourceIndex": "https://sentieroitalia.cai.it/il-sentiero/schede-tappa/",
         "sourceMunicipality": "Toirano",
         "sourceOrder": 285,
@@ -16097,7 +16111,7 @@
         "reportedGainM": 266,
         "reportedLossM": 253,
         "slug": "tappa-si-g27",
-        "sourceDetailMissingOn": "2026-12-22",
+        "sourceDetailMissingOn": "2026-12-30",
         "sourceIndex": "https://sentieroitalia.cai.it/il-sentiero/schede-tappa/",
         "sourceMunicipality": "Toirano",
         "sourceOrder": 286,
@@ -16118,7 +16132,7 @@
         "reportedGainM": 376,
         "reportedLossM": 232,
         "slug": "tappa-si-g28",
-        "sourceDetailMissingOn": "2026-12-22",
+        "sourceDetailMissingOn": "2026-12-30",
         "sourceIndex": "https://sentieroitalia.cai.it/il-sentiero/schede-tappa/",
         "sourceMunicipality": "Erli",
         "sourceOrder": 287,
@@ -16160,7 +16174,7 @@
         "reportedGainM": 1096,
         "reportedLossM": 608,
         "slug": "tappa-si-g29",
-        "sourceDetailMissingOn": "2026-12-22",
+        "sourceDetailMissingOn": "2026-12-30",
         "sourceIndex": "https://sentieroitalia.cai.it/il-sentiero/schede-tappa/",
         "sourceMunicipality": "Caprauna",
         "sourceOrder": 289,
@@ -16181,7 +16195,7 @@
         "reportedGainM": 364,
         "reportedLossM": 490,
         "slug": "tappa-si-g30",
-        "sourceDetailMissingOn": "2026-12-22",
+        "sourceDetailMissingOn": "2026-12-30",
         "sourceIndex": "https://sentieroitalia.cai.it/il-sentiero/schede-tappa/",
         "sourceMunicipality": "Armo",
         "sourceOrder": 290,
@@ -16202,7 +16216,7 @@
         "reportedGainM": 64,
         "reportedLossM": 425,
         "slug": "tappa-si-g31",
-        "sourceDetailMissingOn": "2026-12-22",
+        "sourceDetailMissingOn": "2026-12-30",
         "sourceIndex": "https://sentieroitalia.cai.it/il-sentiero/schede-tappa/",
         "sourceMunicipality": "Pornassio",
         "sourceOrder": 291,
@@ -16223,7 +16237,7 @@
         "reportedGainM": 595,
         "reportedLossM": 286,
         "slug": "tappa-si-g32",
-        "sourceDetailMissingOn": "2026-12-22",
+        "sourceDetailMissingOn": "2026-12-30",
         "sourceIndex": "https://sentieroitalia.cai.it/il-sentiero/schede-tappa/",
         "sourceMunicipality": "Pornassio",
         "sourceOrder": 292,
@@ -17227,7 +17241,7 @@
         "from": "Usseaux",
         "number": 27,
         "slug": "tappa-si-e27",
-        "sourceDetailMissingOn": "2026-12-22",
+        "sourceDetailMissingOn": "2026-12-30",
         "sourceIndex": "https://sentieroitalia.cai.it/il-sentiero/schede-tappa/",
         "sourceOrder": 340,
         "sourceProvider": "Club Alpino Italiano — Sentiero Italia CAI",
@@ -17746,7 +17760,7 @@
         "from": "Rifugio Rivetti",
         "number": 46,
         "slug": "tappa-si-e46",
-        "sourceDetailMissingOn": "2026-12-22",
+        "sourceDetailMissingOn": "2026-12-30",
         "sourceIndex": "https://sentieroitalia.cai.it/il-sentiero/schede-tappa/",
         "sourceMunicipality": "Andorno Micca",
         "sourceOrder": 365,
@@ -18246,7 +18260,7 @@
         "from": "Formazza",
         "number": 62,
         "slug": "tappa-si-e62b",
-        "sourceDetailMissingOn": "2026-12-22",
+        "sourceDetailMissingOn": "2026-12-30",
         "sourceIndex": "https://sentieroitalia.cai.it/il-sentiero/schede-tappa/",
         "sourceOrder": 389,
         "sourceProvider": "Club Alpino Italiano — Sentiero Italia CAI",
@@ -18265,7 +18279,7 @@
         "reportedGainM": 631,
         "reportedLossM": 691,
         "slug": "tappa-si-e63",
-        "sourceDetailMissingOn": "2026-12-22",
+        "sourceDetailMissingOn": "2026-12-30",
         "sourceIndex": "https://sentieroitalia.cai.it/il-sentiero/schede-tappa/",
         "sourceOrder": 390,
         "sourceProvider": "Club Alpino Italiano — Sentiero Italia CAI",
@@ -18280,7 +18294,7 @@
         "from": "Cimalmotto - Loc. Munt la Reita",
         "number": 64,
         "slug": "tappa-si-e64",
-        "sourceDetailMissingOn": "2026-12-22",
+        "sourceDetailMissingOn": "2026-12-30",
         "sourceIndex": "https://sentieroitalia.cai.it/il-sentiero/schede-tappa/",
         "sourceOrder": 391,
         "sourceProvider": "Club Alpino Italiano — Sentiero Italia CAI",
@@ -18316,7 +18330,7 @@
         "from": "Alpe Cortevecchio (Bivacco Bonasson)",
         "number": 66,
         "slug": "tappa-si-e66",
-        "sourceDetailMissingOn": "2026-12-22",
+        "sourceDetailMissingOn": "2026-12-30",
         "sourceIndex": "https://sentieroitalia.cai.it/il-sentiero/schede-tappa/",
         "sourceOrder": 393,
         "sourceProvider": "Club Alpino Italiano — Sentiero Italia CAI",
@@ -18352,7 +18366,7 @@
         "from": "Re",
         "number": 68,
         "slug": "tappa-si-e68",
-        "sourceDetailMissingOn": "2026-12-22",
+        "sourceDetailMissingOn": "2026-12-30",
         "sourceIndex": "https://sentieroitalia.cai.it/il-sentiero/schede-tappa/",
         "sourceOrder": 395,
         "sourceProvider": "Club Alpino Italiano — Sentiero Italia CAI",
@@ -18976,7 +18990,7 @@
         "from": "Frasnedo",
         "number": 19,
         "slug": "tappa-si-d19n",
-        "sourceDetailMissingOn": "2026-12-22",
+        "sourceDetailMissingOn": "2026-12-30",
         "sourceIndex": "https://sentieroitalia.cai.it/il-sentiero/schede-tappa/",
         "sourceOrder": 425,
         "sourceProvider": "Club Alpino Italiano — Sentiero Italia CAI",
@@ -19222,7 +19236,7 @@
         "from": "Rifugio Palù",
         "number": 25,
         "slug": "tappa-si-d25n",
-        "sourceDetailMissingOn": "2026-12-22",
+        "sourceDetailMissingOn": "2026-12-30",
         "sourceIndex": "https://sentieroitalia.cai.it/il-sentiero/schede-tappa/",
         "sourceOrder": 437,
         "sourceProvider": "Club Alpino Italiano — Sentiero Italia CAI",
@@ -20315,7 +20329,7 @@
         "reportedGainM": 624,
         "reportedLossM": 739,
         "slug": "tappa-si-a06v1",
-        "sourceDetailMissingOn": "2026-12-22",
+        "sourceDetailMissingOn": "2026-12-30",
         "sourceIndex": "https://sentieroitalia.cai.it/il-sentiero/schede-tappa/",
         "sourceMunicipality": "Pontafel",
         "sourceOrder": 496,
@@ -20336,7 +20350,7 @@
         "reportedGainM": 840,
         "reportedLossM": 819,
         "slug": "tappa-si-a06v2",
-        "sourceDetailMissingOn": "2026-12-22",
+        "sourceDetailMissingOn": "2026-12-30",
         "sourceIndex": "https://sentieroitalia.cai.it/il-sentiero/schede-tappa/",
         "sourceMunicipality": "Malborghetto Valbruna",
         "sourceOrder": 497,
@@ -20462,7 +20476,7 @@
         "reportedGainM": 1291,
         "reportedLossM": 1694,
         "slug": "tappa-si-a06",
-        "sourceDetailMissingOn": "2026-12-22",
+        "sourceDetailMissingOn": "2026-12-30",
         "sourceIndex": "https://sentieroitalia.cai.it/il-sentiero/schede-tappa/",
         "sourceMunicipality": "Malborghetto Valbruna",
         "sourceOrder": 503,
@@ -21265,7 +21279,7 @@
     ],
     "tour-du-mont-blanc": [
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Courmayeur",
         "number": 1,
@@ -21278,7 +21292,7 @@
         "sourceIndex": "https://www.lovevda.it/en/sport/trekking/international-tours/tour-du-mont-blanc",
         "sourceIndexEndpointDiscrepancy": false,
         "sourceIndexFrom": null,
-        "sourceIndexVerifiedOn": "2026-11-29",
+        "sourceIndexVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourcePageFrom": "Courmayeur",
         "sourcePageTitle": "Courmayeur - Walter Bonatti Refuge",
@@ -21291,7 +21305,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Rifugio Walter Bonatti",
         "gpxUrl": "https://www.lovevda.it/staticmap/percorsotracciato1/63074?NomeScheda=walter+bonatti+refuge+-+elena+refuge&estensione=gpx",
@@ -21305,7 +21319,7 @@
         "sourceIndex": "https://www.lovevda.it/en/sport/trekking/international-tours/tour-du-mont-blanc",
         "sourceIndexEndpointDiscrepancy": false,
         "sourceIndexFrom": null,
-        "sourceIndexVerifiedOn": "2026-11-29",
+        "sourceIndexVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourcePageFrom": "Walter Bonatti Refuge",
         "sourcePageTitle": "Walter Bonatti Refuge - Elena Refuge",
@@ -21318,7 +21332,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Rifugio Elena",
         "gpxUrl": "https://www.lovevda.it/staticmap/percorsotracciato1/63076?NomeScheda=elena+refuge+-+la+fouly&estensione=gpx",
@@ -21332,7 +21346,7 @@
         "sourceIndex": "https://www.lovevda.it/en/sport/trekking/international-tours/tour-du-mont-blanc",
         "sourceIndexEndpointDiscrepancy": false,
         "sourceIndexFrom": null,
-        "sourceIndexVerifiedOn": "2026-11-29",
+        "sourceIndexVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourcePageFrom": "Elena Refuge",
         "sourcePageTitle": "Elena Refuge - La Fouly",
@@ -21345,7 +21359,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "La Fouly",
         "gpxUrl": "https://www.lovevda.it/staticmap/percorsotracciato1/63078?NomeScheda=la+fouly+-+champex&estensione=gpx",
@@ -21359,7 +21373,7 @@
         "sourceIndex": "https://www.lovevda.it/en/sport/trekking/international-tours/tour-du-mont-blanc",
         "sourceIndexEndpointDiscrepancy": false,
         "sourceIndexFrom": null,
-        "sourceIndexVerifiedOn": "2026-11-29",
+        "sourceIndexVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourcePageFrom": "La Fouly",
         "sourcePageTitle": "La Fouly - Champex",
@@ -21372,7 +21386,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Champex",
         "number": 5,
@@ -21385,7 +21399,7 @@
         "sourceIndex": "https://www.lovevda.it/en/sport/trekking/international-tours/tour-du-mont-blanc",
         "sourceIndexEndpointDiscrepancy": false,
         "sourceIndexFrom": null,
-        "sourceIndexVerifiedOn": "2026-11-29",
+        "sourceIndexVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourcePageFrom": "Champex",
         "sourcePageTitle": "Champex - Le Peuty",
@@ -21398,7 +21412,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Le Peuty",
         "gpxUrl": "https://www.lovevda.it/staticmap/percorsotracciato1/63082?NomeScheda=le+peuty+-+montroc&estensione=gpx",
@@ -21412,7 +21426,7 @@
         "sourceIndex": "https://www.lovevda.it/en/sport/trekking/international-tours/tour-du-mont-blanc",
         "sourceIndexEndpointDiscrepancy": false,
         "sourceIndexFrom": null,
-        "sourceIndexVerifiedOn": "2026-11-29",
+        "sourceIndexVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourcePageFrom": "Le Peuty",
         "sourcePageTitle": "Le Peuty - Montroc",
@@ -21425,7 +21439,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Montroc",
         "number": 7,
@@ -21438,7 +21452,7 @@
         "sourceIndex": "https://www.lovevda.it/en/sport/trekking/international-tours/tour-du-mont-blanc",
         "sourceIndexEndpointDiscrepancy": false,
         "sourceIndexFrom": null,
-        "sourceIndexVerifiedOn": "2026-11-29",
+        "sourceIndexVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourcePageFrom": "Montroc",
         "sourcePageTitle": "Montroc - La Flégère",
@@ -21451,7 +21465,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "La Flégère",
         "gpxUrl": "https://www.lovevda.it/staticmap/percorsotracciato1/63086?NomeScheda=la+fl%c3%a9g%c3%a8re+-+les+houches&estensione=gpx",
@@ -21465,7 +21479,7 @@
         "sourceIndex": "https://www.lovevda.it/en/sport/trekking/international-tours/tour-du-mont-blanc",
         "sourceIndexEndpointDiscrepancy": false,
         "sourceIndexFrom": null,
-        "sourceIndexVerifiedOn": "2026-11-29",
+        "sourceIndexVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourcePageFrom": "La Flégère",
         "sourcePageTitle": "La Flégère - Les Houches",
@@ -21478,7 +21492,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Les Houches",
         "gpxUrl": "https://www.lovevda.it/staticmap/percorsotracciato1/63088?NomeScheda=les+houches+-+les+contamines&estensione=gpx",
@@ -21492,7 +21506,7 @@
         "sourceIndex": "https://www.lovevda.it/en/sport/trekking/international-tours/tour-du-mont-blanc",
         "sourceIndexEndpointDiscrepancy": false,
         "sourceIndexFrom": null,
-        "sourceIndexVerifiedOn": "2026-11-29",
+        "sourceIndexVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourcePageFrom": "Les Houches",
         "sourcePageTitle": "Les Houches - Les Contamines",
@@ -21505,7 +21519,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Les Contamines",
         "number": 10,
@@ -21519,7 +21533,7 @@
         "sourceIndex": "https://www.lovevda.it/en/sport/trekking/international-tours/tour-du-mont-blanc",
         "sourceIndexEndpointDiscrepancy": true,
         "sourceIndexFrom": "Nivorin",
-        "sourceIndexVerifiedOn": "2026-11-29",
+        "sourceIndexVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourcePageFrom": "Les Contamines",
         "sourcePageTitle": "Les Contamines - Les Chapieux",
@@ -21534,7 +21548,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Les Chapieux",
         "gpxUrl": "https://www.lovevda.it/staticmap/percorsotracciato1/63092?NomeScheda=les+chapieux+-+elisabetta+soldini+refuge&estensione=gpx",
@@ -21548,7 +21562,7 @@
         "sourceIndex": "https://www.lovevda.it/en/sport/trekking/international-tours/tour-du-mont-blanc",
         "sourceIndexEndpointDiscrepancy": false,
         "sourceIndexFrom": null,
-        "sourceIndexVerifiedOn": "2026-11-29",
+        "sourceIndexVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourcePageFrom": "Les Chapieux",
         "sourcePageTitle": "Les Chapieux - Elisabetta Soldini Refuge",
@@ -21569,7 +21583,7 @@
         "sourceFactsMethod": "verified_regional_index_row",
         "sourceFetchDegraded": true,
         "sourceIndex": "https://www.lovevda.it/en/sport/trekking/international-tours/tour-du-mont-blanc",
-        "sourceIndexVerifiedOn": "2026-12-29",
+        "sourceIndexVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourcePageFrom": "Elisabetta Soldini Refuge",
         "sourcePageTitle": "Elisabetta Soldini Refuge - Courmayeur",
