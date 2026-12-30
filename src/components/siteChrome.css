@@ -38,6 +38,6 @@
  .cbv1-floating-nav-root,.cbv1-floating-nav-root .site-header{background:var(--cbv1-surface);color:var(--cbv1-green)}
  .cbv1-floating-nav-root .site-header{border-bottom:1px solid var(--cbv1-line)}
  .cbv1-floating-nav-root .site-header-row{height:var(--cbv1-mobile-header)}
- .wordmark-text{font-size:clamp(17px,5vw,25px)}.brandShape svg{width:27px;height:27px}
+ .site-header .wordmark{gap:4px}.site-header .wordmark-text{font-size:clamp(14px,4.5vw,20px)}.site-header .brandShape svg{width:27px;height:27px}
  .site-footer__meta{display:grid}.site-footer__meta nav{gap:2px 14px}
 }
