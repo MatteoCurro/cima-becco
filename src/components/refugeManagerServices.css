@@ -5,3 +5,11 @@
 .cb-refuge-manager-services button{min-height:44px;padding:0 10px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer}
 .cb-refuge-manager-services strong:first-letter{text-transform:uppercase}
 .cb-refuge-manager-services .cb-service-switch{display:inline-flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}
+.cb-refuge-manager-information{padding:24px;border:1px solid var(--cbv1-line,#d9dfd9);background:var(--cbv1-surface,#fff)}
+.cb-refuge-manager-information__text{white-space:pre-wrap}
+.cb-refuge-manager-information__links{display:flex;flex-wrap:wrap;gap:12px 20px}
+.cb-refuge-manager-information__links a{color:inherit;font-weight:700}
+.cb-refuge-manager-information__form{display:grid;gap:16px;max-width:680px}
+.cb-refuge-manager-information__form label{display:grid;gap:6px;font-weight:700}
+.cb-refuge-manager-information__form :is(input,textarea){box-sizing:border-box;width:100%;padding:12px;border:1px solid var(--cbv1-line,#aab8ad);background:#fff;color:var(--cbv1-text,#153b2e);font:inherit}
+.cb-refuge-manager-information__form button{justify-self:start;min-height:44px}
