@@ -13,6 +13,7 @@ import {OrganizationDescriptionProposal} from './OrganizationDescriptionProposal
 import {OrganizationGalleryPanel} from './OrganizationGalleryPanel';
 import './organizationClaimRequest.css';
 import {RefugeManagerServices} from './RefugeManagerServices';
+import {RefugeManagerInformation} from './RefugeManagerInformation';
 
 const BASE=import.meta.env.BASE_URL;
 const accountLink={href:BASE+'#account',label:'Vai a Il mio Becco'};
@@ -79,6 +80,7 @@ export function DossierForAccount({kind,atlasId,accountId,embedded=false}:ClaimS
   </DossierFrame>;
 
   const panels=[
+    ...(kind==='refuge'?[{id:'informazioni',label:'Informazioni',content:<RefugeManagerInformation atlasId={atlasId}/>}]:[]),
     ...(kind==='refuge'?[{id:'servizi',label:'Servizi',content:<RefugeManagerServices atlasId={atlasId}/>}]:[]),
     ...(PRIVATE_ORG_BOARD_READY&&kind!=='refuge'?[{
       id:'bacheca',label:'Notizie e corsi',content:<OrganizationBoardWorkspaceSlot kind={kind} atlasId={atlasId}
@@ -91,6 +93,6 @@ export function DossierForAccount({kind,atlasId,accountId,embedded=false}:ClaimS
   return <DossierFrame embedded={embedded} title={context.name} href={context.href} label="Visualizza scheda"
     description="Gestisci i contenuti della tua scheda.">
     <EditorialWorkspacePanels label="Contenuti della scheda" panels={panels}
-      initial={kind==='refuge'?'servizi':window.location.hash==='#descrizione'?'descrizione':'bacheca'}/>
+      initial={kind==='refuge'?'informazioni':window.location.hash==='#descrizione'?'descrizione':'bacheca'}/>
   </DossierFrame>;
 }

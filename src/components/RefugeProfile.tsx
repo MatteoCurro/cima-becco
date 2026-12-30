@@ -20,6 +20,7 @@ import { NearbyAtlasPlaces } from './NearbyAtlasPlaces';
 import { HutClaimRequest } from './HutClaimRequest';
 import { COMMUNITY_ACCOUNTS_READY } from '../lib/communityAccess';
 import {RefugePublicServices} from './RefugeManagerServices';
+import {RefugePublicInformation} from './RefugeManagerInformation';
 import {shelterEditorialIdentity} from '../lib/shelterEditorialIdentity.mjs';
 import { scrollToDetailSection } from '../lib/detailNavigation';
 import { formatAtlasFact, type AtlasFact } from '../lib/atlasDossier';
@@ -231,6 +232,7 @@ export function RefugeProfile({place:basePlace,routes,loadingRoutes,nearbyPlaces
           <button type="button" onClick={()=>scrollToDetailSection('cb-place-map')}><FaIcon name="map" size={15}/> Mappa</button>
         </div>
       </DossierHero>
+    {!isShelter&&shelterEditorialIdentity(place)?.atlasId&&<RefugePublicInformation atlasId={shelterEditorialIdentity(place)!.atlasId}/>}
     <AtlasDossierBlocks record={place} placement="alerts"/>
     <DetailJumpNav items={items}/>
     {hasPractical&&<RefugeBlock id="cb-refuge-stay" kicker="OSPITALITÀ"
