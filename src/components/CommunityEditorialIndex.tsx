@@ -5,7 +5,7 @@ import {usePageTitle} from '../lib/pageTitle';
 
 type Kind='course'|'news';
 type Session={starts_at:string;ends_at?:string};
-type Item={id:string;title:string;organization:string;kind:'cai'|'gym';date:string;description?:string;location?:string;href:string;external:boolean;source:'cai'|'published';start?:string;announcement?:boolean;sessions?:Session[];fee?:number|null;places?:number|null};
+type Item={id:string;title:string;organization:string;organizationHref?:string;kind:'cai'|'gym';date:string;description?:string;location?:string;href:string;external:boolean;source:'cai'|'published';start?:string;announcement?:boolean;sessions?:Session[];fee?:number|null;places?:number|null};
 type Org={slug:string;displayName:string;courseListings?:Array<{id:string;title:string;sourceUrl:string;startsOn:string}>;boardItems?:Array<{id:string;title:string;sourceUrl:string;category:string;publishedAt?:string;publishedOn?:string}>};
 type Row={id:string;kind:'cai'|'gym';slug:string;organization:string;title:string;body:string;published_at:string;location_municipality:string|null;location_name:string|null;fee_minor:number|null;places_available:number|null;sessions:Session[]};
 const date=(value:string)=>{const d=new Date(value);return Number.isNaN(d.getTime())?'Data non disponibile':d.toLocaleDateString('it-IT',{day:'numeric',month:'long',year:'numeric',timeZone:'Europe/Rome'});};
@@ -44,17 +44,40 @@ async function published(kind:Kind,signal:AbortSignal):Promise<Item[]>{
   if(rows.length<100)break;
   before=rows.at(-1)!.published_at;id=rows.at(-1)!.id;
  }while(!signal.aborted);
- return all.filter(r=>r.title&&r.id&&r.slug&&r.organization).map(r=>({id:'published:'+r.id,title:r.title,organization:r.organization,kind:r.kind,date:r.published_at,description:r.body,location:[r.location_name,r.location_municipality].filter(Boolean).join(' · '),start:r.sessions?.[0]?.starts_at,sessions:r.sessions,fee:r.fee_minor,places:r.places_available,href:import.meta.env.BASE_URL+(r.kind==='gym'?'palestre/':'sezioni-cai/')+r.slug+'/#bacheca-'+r.id,external:false,source:'published'}));
+ return all.filter(r=>r.title&&r.id&&r.slug&&r.organization).map(r=>({id:'published:'+r.id,title:r.title,organization:r.organization,organizationHref:import.meta.env.BASE_URL+(r.kind==='gym'?'palestre/':'sezioni-cai/')+encodeURIComponent(r.slug)+'/',kind:r.kind,date:r.published_at,description:r.body,location:[r.location_name,r.location_municipality].filter(Boolean).join(' · '),start:r.sessions?.[0]?.starts_at,sessions:r.sessions,fee:r.fee_minor,places:r.places_available,href:import.meta.env.BASE_URL+(kind==='course'?'corsi/':'news/')+'?contenuto='+encodeURIComponent(r.id),external:false,source:'published'}));
 }
 export function CommunityEditorialIndex({kind}:{kind:Kind}){
  const title=kind==='course'?'Corsi':'News';usePageTitle(title);
  const [items,setItems]=useState<Item[]>([]),[query,setQuery]=useState(''),[organizer,setOrganizer]=useState('all'),[selected,setSelected]=useState<Item|null>(null),[limit,setLimit]=useState(24),[status,setStatus]=useState('Caricamento…');
+ const contentId=new URLSearchParams(window.location.search).get('contenuto');
+ const detail=contentId?items.find(item=>item.id==='published:'+contentId):undefined;
  useEffect(()=>{const abort=new AbortController();setItems([]);setSelected(null);setStatus('Caricamento…');
   void Promise.allSettled([staticCai(kind,abort.signal),published(kind,abort.signal)]).then(results=>{if(abort.signal.aborted)return;
    setItems(results.flatMap(r=>r.status==='fulfilled'?r.value:[]));
    setStatus(results.some(r=>r.status==='rejected')?'Alcune fonti non sono disponibili: i risultati possono essere incompleti.':'');
   });return()=>abort.abort();},[kind]);
  const filtered=useMemo(()=>items.filter(i=>(organizer==='all'||i.kind===organizer)&&(!query||clean(i.title+' '+i.organization+' '+(i.location??'')).includes(clean(query)))).sort((a,b)=>(b.date||'').localeCompare(a.date||'')||a.title.localeCompare(b.title,'it')),[items,query,organizer]);
+ useEffect(()=>{
+  if(!contentId)return;
+  const canonical=document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+  const previous=canonical?.href;
+  const robots=document.createElement('meta');robots.name='robots';robots.content=detail?'index,follow':'noindex,follow';if(detail||status!=='Caricamento…')document.head.appendChild(robots);
+  const description=document.querySelector<HTMLMetaElement>('meta[name="description"]');const previousDescription=description?.content;
+  if(detail){document.title=detail.title+' · '+detail.organization+' · Cima Becco';if(canonical)canonical.href=window.location.origin+window.location.pathname+'?contenuto='+encodeURIComponent(contentId);if(description)description.content=(detail.description??detail.title).slice(0,160);}
+  return()=>{robots.remove();if(canonical&&previous)canonical.href=previous;if(description&&previousDescription!==undefined)description.content=previousDescription;};
+ },[contentId,detail,status]);
+ if(contentId){
+  const section=kind==='course'?'corsi':'news';
+  return <AtlasShell layout="balanced" brand={<V1Brand/>} floatingNavigation={<V1FloatingNavigation/>} railLabel="Contenuto community" stageLabel="Community Cima Becco" expandStage={false}
+   stage={<div className="cbv1-cai__stage cbv1-cai__stage--editorial"><span className="cbv1-cai__stage-eyebrow">COMMUNITY / CIMA BECCO</span><strong>{detail?.organization??title}</strong></div>}>
+   <a className="cbv1-dossier__back" href={import.meta.env.BASE_URL+section+'/'}>← Tutti i {kind==='course'?'corsi':'contenuti'}</a>
+   {detail?<article className="cbv1-dossier__section"><p className="cbv1-dossier__eyebrow">{kind==='course'?'CORSO':'NEWS'} · <a href={detail.organizationHref}>{detail.organization}</a></p><h1 className="cbv1-dossier__title">{detail.title}</h1>
+    <p>Pubblicato il {date(detail.date)}</p><p style={{whiteSpace:'pre-wrap'}}>{detail.description}</p>
+    {kind==='course'&&<><h2>Informazioni sul corso</h2>{detail.location&&<p>Luogo: {detail.location}</p>}<p>Prezzo: {detail.fee==null?'non comunicato':new Intl.NumberFormat('it-IT',{style:'currency',currency:'EUR'}).format(detail.fee/100)} · Posti: {detail.places??'non comunicati'}</p>{detail.sessions?.map(session=><p key={session.starts_at}>Sessione: {date(session.starts_at)}{session.ends_at?' – '+date(session.ends_at):''}</p>)}</>}
+    <a href={import.meta.env.BASE_URL+section+'/'}>← Tutti i {kind==='course'?'corsi':'contenuti'}</a></article>
+    :<p role="status">{status||'Contenuto non disponibile o non più pubblicato.'}</p>}
+  </AtlasShell>;
+ }
  const filters=<div className="cbv1-filters"><label>CERCA<input type="search" value={query} onChange={e=>{setQuery(e.target.value);setLimit(24);}} placeholder="Titolo, organizzazione o luogo"/></label><label>ORGANIZZAZIONE<select value={organizer} onChange={e=>{setOrganizer(e.target.value);setLimit(24);}}><option value="all">Tutte</option><option value="cai">CAI</option><option value="gym">Palestre</option></select></label></div>;
  return <AtlasShell layout="index" brand={<V1Brand/>} floatingNavigation={<V1FloatingNavigation/>} railLabel={'Indice '+title} stageLabel="Anteprima contenuto" expandStage={false}
   stage={<div className="cbv1-cai__stage cbv1-cai__stage--editorial"><span className="cbv1-cai__stage-eyebrow">{selected?selected.organization:'COMMUNITY / CIMA BECCO'}</span><strong>{selected?.title??title.toLocaleUpperCase('it-IT')+'.'}</strong>
@@ -63,9 +86,9 @@ export function CommunityEditorialIndex({kind}:{kind:Kind}){
    {selected&&<a href={selected.href} target={selected.external?'_blank':undefined} rel={selected.external?'noopener noreferrer':undefined}>{selected.external?'Apri la fonte ufficiale':'Apri la bacheca'} ↗</a>}</div>}>
   <IndexTemplate title={title} description={kind==='course'?'Corsi pubblicati da sezioni CAI e palestre, insieme ai corsi CAI acquisiti dalle fonti ufficiali.':'Notizie delle organizzazioni e aggiornamenti dalle fonti CAI.'} filters={filters}
    items={filtered.slice(0,limit)} getKey={i=>i.id} emptyMessage={status||'Nessun risultato per questi filtri.'}
-   resultLabel={n=>`${n} di ${filtered.length} risultati`} renderRow={i=><IndexResultRow title={i.title} eyebrow={i.organization+' · '+(i.kind==='gym'?'PALESTRA':'CAI')}
+   resultLabel={n=>`${n} di ${filtered.length} risultati`} renderRow={i=><IndexResultRow href={i.source==='published'?i.href:undefined} title={i.title} eyebrow={i.organization+' · '+(i.kind==='gym'?'PALESTRA':'CAI')}
     summary={(i.start?'Inizio: '+date(i.start):i.announcement?'Annuncio: '+date(i.date)+' · inizio da verificare':'Pubblicato: '+date(i.date))+(i.source==='cai'&&kind==='course'?' · iscrizioni da verificare':'')}
-    highlighted={selected?.id===i.id} onActivate={()=>setSelected(i)} actionLabel={'Anteprima: '+i.title}/>}/>
+    highlighted={selected?.id===i.id} onActivate={i.source==='cai'?()=>setSelected(i):undefined} actionLabel={'Anteprima: '+i.title}/>}/>
   {status&&items.length>0&&<p role="status">{status}</p>}
   {filtered.length>limit&&<button className="cbv1-index__more" onClick={()=>setLimit(n=>n+24)}>Mostra altri risultati ({filtered.length-limit} rimanenti)</button>}
  </AtlasShell>;
