@@ -2004,7 +2004,7 @@ if(existsSync(climbingCuratedPath)){
 for (const [path,title,description] of [
   ['corsi','Corsi','Corsi pubblicati da sezioni CAI e palestre.'],
   ['news','News','Notizie pubblicate da sezioni CAI e palestre.'],
-]) page({path,title:title+' | Cima Becco',description,noindex:true,
+]) page({path,title:title+' | Cima Becco',description,
   jsonLd:{'@context':'https://schema.org','@type':'CollectionPage',name:title+' · Cima Becco',url:SITE+'/'+path+'/'},
   body:`<h1>${title}</h1><p>${description}</p><p>Apri la versione interattiva per consultare i contenuti disponibili.</p>`});
 

@@ -3,12 +3,10 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import './siteChrome.css';
 import './brandMark.css';
 import './fontAwesome.css';
-import { FaIcon } from './FaIcon';
 import { openImportHere } from '../lib/contribute';
 import { AccountMenu } from './AccountMenu';
 import {ContributionLauncher} from './CommunitySuggestion';
 import { COMMUNITY_ACCOUNTS_READY } from '../lib/communityAccess';
-import { HeaderControls } from './HeaderControls';
 import { ExternalLinkIcon, MenuIcon, CloseIcon } from './icons';
 import { exploreGroups } from '../lib/exploreNavigation';
 import { SiteSearch } from './SearchBar';
@@ -33,7 +31,6 @@ export function Wordmark({ size = 36, href = '/#', negative = false }: { size?: 
  * fixed size, so a sticky header never resizes on scroll.
  */
 export function SiteHeader({ center = <SiteSearch />, sticky = false, floating = false, compact = false, overlaySearch }: { center?: ReactNode; sticky?: boolean; floating?: boolean; compact?: boolean; overlaySearch?: ReactNode }) {
-  const minimal = floating || compact;
   const [exploreOpen, setExploreOpen] = useState(false);
   const headerRef=useRef<HTMLElement>(null);
   const triggerRef=useRef<HTMLButtonElement>(null);
@@ -60,21 +57,13 @@ export function SiteHeader({ center = <SiteSearch />, sticky = false, floating =
     <header ref={headerRef} className={`site-header${sticky ? ' sticky' : ''}${floating ? ' cbv1-header--floating' : ''}${compact ? ' cbv1-header--compact' : ''}`}>
       <div className="site-header-row">
         <div className={`site-header-left${floating ? ' cbv1-mobile-brand' : ''}`}><Wordmark /></div>
-        <div className="site-header-center">{floating?<nav className="cbv1-header-links" aria-label="Navigazione principale">
-          <a href="/#map">Mappa</a><a href="/itinerari/">Itinerari</a><a href="/falesie/">Falesie</a><a href="/#rifugi">Rifugi</a><a href="/#pianifica">Pianifica</a>
-        </nav>:center}</div>
+        <div className="site-header-center"><nav className="cbv1-header-links" aria-label="Navigazione principale">
+          <a href="/#map">Mappa</a><a href="/itinerari/">Itinerari</a><a href="/falesie/">Falesie</a><a href="/news/">News</a><a href="/#account/amici">Community</a>
+        </nav></div>
         <div className="site-header-right">
           {COMMUNITY_ACCOUNTS_READY&&<ContributionLauncher/>}
-          {minimal&&COMMUNITY_ACCOUNTS_READY&&<AccountMenu/>}
-          {minimal&&COMMUNITY_ACCOUNTS_READY&&<span className="cbv1-floating-divider" aria-hidden="true"/>}
           <button type="button" className="site-header-cta cb-explore-trigger" ref={triggerRef} aria-controls="cb-explore-menu" aria-expanded={exploreOpen} onClick={() => setExploreOpen(v => !v)}>Esplora <MenuIcon size={19}/></button>
-          {!minimal&&<><a className="site-header-cta cb-plan-link" href="/#pianifica" aria-label="Pianifica un percorso"><FaIcon name="route" size={14}/> Pianifica</a>
-          <a className="site-header-cta cb-header-import" href="/#import" onClick={openImportHere} aria-label="Carica GPX" data-tip="Carica GPX">
-            <FaIcon name="arrow-up-right-from-square" size={14}/>
-            <span className="site-header-cta-label" aria-hidden="true">Carica GPX</span>
-          </a>
-          <HeaderControls />
-          {COMMUNITY_ACCOUNTS_READY && <AccountMenu />}</>}
+          {COMMUNITY_ACCOUNTS_READY && <AccountMenu />}
         </div>
       </div>
       {exploreOpen && (
@@ -86,7 +75,7 @@ export function SiteHeader({ center = <SiteSearch />, sticky = false, floating =
                 onClick={()=>{setExploreOpen(false);triggerRef.current?.focus();}}>Chiudi <CloseIcon size={16}/></button>
             </div>
             <h2>Esplora.</h2>
-            <div className="cbv1-global-search">{overlaySearch??<SiteSearch />}</div>
+            <div className="cbv1-global-search">{overlaySearch??center??<SiteSearch />}</div>
             <div className="megaGroups">
               {exploreGroups.map((group)=><section key={group.title}>
                 <span className="megaHeading">{group.title}</span>

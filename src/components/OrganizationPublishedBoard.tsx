@@ -135,7 +135,7 @@ export function OrganizationPublishedBoard({ kind, atlasId, renderHero }: Publis
     <div className="cbv1-dossier__section-body cbv1-feed">
       {items.map(item => <article id={'bacheca-'+item.id} className="cbv1-feed__item" key={item.id}>
         <p className="cbv1-dossier__eyebrow">{item.post_type === 'course' ? 'Corso' : 'Notizia'}</p>
-        <h3>{item.title}</h3>
+        <h3><a href={import.meta.env.BASE_URL+(item.post_type==='course'?'corsi/':'news/')+'?contenuto='+encodeURIComponent(item.id)}>{item.title}</a></h3>
         <p className="cbv1-feed__date">Pubblicato il <time dateTime={item.published_at}>{dayFormat.format(new Date(item.published_at))}</time></p>
         {kind === 'gym' && item.hero_media_id && renderHero?.(item.hero_media_id)}
         <PublishedBody item={item}/>
