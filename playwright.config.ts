@@ -1,4 +1,5 @@
 import { defineConfig, devices } from '@playwright/test';
+const navbarPort = process.env.CB_NAV_TEST === '1';
 
 export default defineConfig({
   testDir: './tests',
@@ -11,7 +12,7 @@ export default defineConfig({
   workers: process.env.CI ? 2 : undefined,
   reporter: 'list',
   use: {
-    baseURL: 'http://localhost:5180',
+    baseURL: navbarPort ? 'http://localhost:5188' : 'http://localhost:5180',
     trace: 'on-first-retry',
     screenshot: 'only-on-failure',
   },
@@ -25,10 +26,10 @@ export default defineConfig({
   webServer: {
     // Only the dedicated published-home smoke test needs the built Vite assets.
     // Legacy responsive tests run against the dev server exactly as before.
-    command: process.env.CB_HOME_PREVIEW
+    command: navbarPort ? 'npm run dev -- --port 5188 --bypass-lock' : process.env.CB_HOME_PREVIEW
       ? 'npm run preview -- --host 127.0.0.1 --port 5180'
       : 'npm run dev',
-    url: 'http://localhost:5180',
+    url: navbarPort ? 'http://localhost:5188' : 'http://localhost:5180',
     reuseExistingServer: !process.env.CI,
     timeout: 30_000,
   },

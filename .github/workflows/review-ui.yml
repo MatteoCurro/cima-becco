@@ -372,6 +372,16 @@ jobs:
         run: npm ci
       - name: Verify the bundled Playwright version and browser executables
         run: node scripts/check_playwright_container.mjs
+      - name: Check compact mobile header with account controls
+        if: matrix.shard == 1
+        env:
+          VITE_SUPABASE_URL: https://unconfigured.invalid
+          VITE_SUPABASE_KEY: public-test-key
+          VITE_COMMUNITY_ACCOUNTS_ENABLED: 'true'
+          CB_NAV_TEST: '1'
+        run: |
+          npx playwright test tests/navbar-mobile.spec.ts --project=chromium --project=webkit
+          pkill -f '[v]ite.*5188' || true
       - name: Validate layout in real browser (desktop and mobile)
         env:
           CB_CAPTURE_CLIMBING_SCREENSHOTS: '1'
