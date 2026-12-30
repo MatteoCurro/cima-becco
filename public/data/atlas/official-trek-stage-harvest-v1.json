@@ -2,7 +2,7 @@
   "projects": {
     "alpiedi-ledro-alps-trek": [
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Storo",
         "number": 1,
@@ -11,7 +11,7 @@
         "reportedGainM": 2000,
         "reportedLossM": 700,
         "slug": "tappa-alpiedi-01",
-        "sourceFactsMethod": "timestamped_manually_audited_SAT_stage_panel",
+        "sourceFactsMethod": "sat_live_independent_stage_technical_panel",
         "sourceFetchDegraded": true,
         "sourceGpxOriginalBrokenHref": "https://www.sat.tn.it/wp-content/uploads/2020/08/wp-content/uploads/2020/08/tappa_1_Storo_Tremalzo_SRTM1.gpx",
         "sourceGpxReview": "L'href della prima tappa pubblicato dalla SAT contiene un segmento /wp-content/uploads/2020/08 duplicato e restituisce 404; non dichiarare una geometria scaricata",
@@ -20,7 +20,7 @@
         "sourceLicence": "ODbL-1.0",
         "sourceProvider": "Società degli Alpinisti Tridentini (SAT)",
         "sourceReview": "Percorso SAT O444; tratto con scala a pioli presso Cima Fratone; possibile pernottamento alternativo al bivacco Alpo di Storo",
-        "sourceStageFactCheckedOn": "2026-11-29",
+        "sourceStageFactCheckedOn": "2026-12-30",
         "sourceStageId": "ALP 01",
         "sourceTable": "official_single_page_tappa_panel",
         "sourceUrl": "https://www.sat.tn.it/alpiedi-ledro-alps-trek/",
@@ -28,7 +28,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Rifugio Garda",
         "gpxUrl": "https://www.sat.tn.it/wp-content/uploads/2020/08/tappa_2_Tremalzo_Arcioni_SRTM1.gpx",
@@ -38,13 +38,13 @@
         "reportedGainM": 600,
         "reportedLossM": 1400,
         "slug": "tappa-alpiedi-02",
-        "sourceFactsMethod": "timestamped_manually_audited_SAT_stage_panel",
+        "sourceFactsMethod": "sat_live_independent_stage_technical_panel",
         "sourceFetchDegraded": true,
         "sourceGpxUrl": "https://www.sat.tn.it/wp-content/uploads/2020/08/tappa_2_Tremalzo_Arcioni_SRTM1.gpx",
         "sourceLicence": "ODbL-1.0",
         "sourceProvider": "Società degli Alpinisti Tridentini (SAT)",
         "sourceReview": "Passaggi EE esposti attrezzati con cordino in variante; alla data della fonte il bivacco Arcioni ha restrizioni per i posti letto e non ha acqua potabile",
-        "sourceStageFactCheckedOn": "2026-11-29",
+        "sourceStageFactCheckedOn": "2026-12-30",
         "sourceStageId": "ALP 02",
         "sourceTable": "official_single_page_tappa_panel",
         "sourceUrl": "https://www.sat.tn.it/alpiedi-ledro-alps-trek/",
@@ -52,7 +52,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Bivacco Arcioni",
         "gpxUrl": "https://www.sat.tn.it/wp-content/uploads/2020/08/tappa_3_Arcioni_Pernici_SRTM1.gpx",
@@ -62,13 +62,13 @@
         "reportedGainM": 1200,
         "reportedLossM": 500,
         "slug": "tappa-alpiedi-03",
-        "sourceFactsMethod": "timestamped_manually_audited_SAT_stage_panel",
+        "sourceFactsMethod": "sat_live_independent_stage_technical_panel",
         "sourceFetchDegraded": true,
         "sourceGpxUrl": "https://www.sat.tn.it/wp-content/uploads/2020/08/tappa_3_Arcioni_Pernici_SRTM1.gpx",
         "sourceLicence": "ODbL-1.0",
         "sourceProvider": "Società degli Alpinisti Tridentini (SAT)",
         "sourceReview": "Passo Concolì e zona di bocca Giumella, SAT O417 e O413",
-        "sourceStageFactCheckedOn": "2026-11-29",
+        "sourceStageFactCheckedOn": "2026-12-30",
         "sourceStageId": "ALP 03",
         "sourceTable": "official_single_page_tappa_panel",
         "sourceUrl": "https://www.sat.tn.it/alpiedi-ledro-alps-trek/",
@@ -76,7 +76,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Rifugio Pernici",
         "gpxUrl": "https://www.sat.tn.it/wp-content/uploads/2020/08/tappa_4_Pernici_Campei_SRTM1.gpx",
@@ -86,13 +86,13 @@
         "reportedGainM": 1300,
         "reportedLossM": 1200,
         "slug": "tappa-alpiedi-04",
-        "sourceFactsMethod": "timestamped_manually_audited_SAT_stage_panel",
+        "sourceFactsMethod": "sat_live_independent_stage_technical_panel",
         "sourceFetchDegraded": true,
         "sourceGpxUrl": "https://www.sat.tn.it/wp-content/uploads/2020/08/tappa_4_Pernici_Campei_SRTM1.gpx",
         "sourceLicence": "ODbL-1.0",
         "sourceProvider": "Società degli Alpinisti Tridentini (SAT)",
         "sourceReview": "Tratto di alta quota EE nei pressi di Cima Cadria; nessun punto di rifornimento acqua lungo il percorso",
-        "sourceStageFactCheckedOn": "2026-11-29",
+        "sourceStageFactCheckedOn": "2026-12-30",
         "sourceStageId": "ALP 04",
         "sourceTable": "official_single_page_tappa_panel",
         "sourceUrl": "https://www.sat.tn.it/alpiedi-ledro-alps-trek/",
@@ -100,7 +100,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Bivacco Campel",
         "gpxUrl": "https://www.sat.tn.it/wp-content/uploads/2020/08/tappa_5_Storo_Campei_SRTM1.gpx",
@@ -110,14 +110,14 @@
         "reportedGainM": 500,
         "reportedLossM": 1800,
         "slug": "tappa-alpiedi-05",
-        "sourceFactsMethod": "timestamped_manually_audited_SAT_stage_panel",
+        "sourceFactsMethod": "sat_live_independent_stage_technical_panel",
         "sourceFetchDegraded": true,
         "sourceGpxFileNameDirectionReview": "Il nome originale del file SAT 'Storo_Campei' appare invertito rispetto alla direzione tappa 5; non dedurre la direzione dalla sola denominazione",
         "sourceGpxUrl": "https://www.sat.tn.it/wp-content/uploads/2020/08/tappa_5_Storo_Campei_SRTM1.gpx",
         "sourceLicence": "ODbL-1.0",
         "sourceProvider": "Società degli Alpinisti Tridentini (SAT)",
         "sourceReview": "Pernottamento intermedio possibile presso bivacco Monsur, verificare agibilità e lavori",
-        "sourceStageFactCheckedOn": "2026-11-29",
+        "sourceStageFactCheckedOn": "2026-12-30",
         "sourceStageId": "ALP 05",
         "sourceTable": "official_single_page_tappa_panel",
         "sourceUrl": "https://www.sat.tn.it/alpiedi-ledro-alps-trek/",
@@ -495,7 +495,7 @@
     ],
     "alta-via-del-porfido": [
       {
-        "detailCheckedOn": "2026-12-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Palù del Fersina",
         "gpxUrl": "https://sentieri.sat.tn.it/download/lp/avp/avp01.gpx",
@@ -505,7 +505,7 @@
         "reportedGainM": 800,
         "reportedLossM": 250,
         "slug": "tappa-avp-01",
-        "sourceCheckedOn": "2026-12-29",
+        "sourceCheckedOn": "2026-12-30",
         "sourceFactsMethod": "verified_live_sat_official_stage_table",
         "sourceFetchDegraded": true,
         "sourceFetchDegradedOn": "2026-11-28",
@@ -517,7 +517,7 @@
         "sourceLicense": "ODbL-1.0",
         "sourceProvider": "SAT — Società degli Alpinisti Tridentini",
         "sourceReview": "SAT indica che il Rifugio Tonini è attualmente chiuso; verificare sempre accesso, stagione e alternative sulla fonte.",
-        "sourceReviewCheckedOn": "2026-12-29",
+        "sourceReviewCheckedOn": "2026-12-30",
         "sourceReviewUrl": "https://www.sat.tn.it/alta-via-del-porfido/",
         "sourceStageId": "AVP 01",
         "sourceTable": "official_stage_summary",
@@ -526,7 +526,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-12-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Rifugio Sprugio Giovanni Tonini",
         "gpxUrl": "https://sentieri.sat.tn.it/download/lp/avp/avp02.gpx",
@@ -536,7 +536,7 @@
         "reportedGainM": 650,
         "reportedLossM": 600,
         "slug": "tappa-avp-02",
-        "sourceCheckedOn": "2026-12-29",
+        "sourceCheckedOn": "2026-12-30",
         "sourceFactsMethod": "verified_live_sat_official_stage_table",
         "sourceFetchDegraded": true,
         "sourceFetchDegradedOn": "2026-11-28",
@@ -548,7 +548,7 @@
         "sourceLicense": "ODbL-1.0",
         "sourceProvider": "SAT — Società degli Alpinisti Tridentini",
         "sourceReview": "SAT indica che il Rifugio Tonini è attualmente chiuso; verificare sempre accesso, stagione e alternative sulla fonte.",
-        "sourceReviewCheckedOn": "2026-12-29",
+        "sourceReviewCheckedOn": "2026-12-30",
         "sourceReviewUrl": "https://www.sat.tn.it/alta-via-del-porfido/",
         "sourceStageId": "AVP 02",
         "sourceTable": "official_stage_summary",
@@ -557,7 +557,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-12-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Rifugio Sette Selle",
         "gpxUrl": "https://sentieri.sat.tn.it/download/lp/avp/avp03.gpx",
@@ -567,7 +567,7 @@
         "reportedGainM": 750,
         "reportedLossM": 1300,
         "slug": "tappa-avp-03",
-        "sourceCheckedOn": "2026-12-29",
+        "sourceCheckedOn": "2026-12-30",
         "sourceFactsMethod": "verified_live_sat_official_stage_table",
         "sourceFetchDegraded": true,
         "sourceFetchDegradedOn": "2026-11-28",
@@ -579,7 +579,7 @@
         "sourceLicense": "ODbL-1.0",
         "sourceProvider": "SAT — Società degli Alpinisti Tridentini",
         "sourceReview": "SAT indica che il Rifugio Tonini è attualmente chiuso; verificare sempre accesso, stagione e alternative sulla fonte.",
-        "sourceReviewCheckedOn": "2026-12-29",
+        "sourceReviewCheckedOn": "2026-12-30",
         "sourceReviewUrl": "https://www.sat.tn.it/alta-via-del-porfido/",
         "sourceStageId": "AVP 03",
         "sourceTable": "official_stage_summary",
@@ -588,7 +588,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-12-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Rifugio Erterle",
         "gpxUrl": "https://sentieri.sat.tn.it/download/lp/avp/avp04.gpx",
@@ -598,7 +598,7 @@
         "reportedGainM": 1300,
         "reportedLossM": 1350,
         "slug": "tappa-avp-04",
-        "sourceCheckedOn": "2026-12-29",
+        "sourceCheckedOn": "2026-12-30",
         "sourceFactsMethod": "verified_live_sat_official_stage_table",
         "sourceFetchDegraded": true,
         "sourceFetchDegradedOn": "2026-11-28",
@@ -610,7 +610,7 @@
         "sourceLicense": "ODbL-1.0",
         "sourceProvider": "SAT — Società degli Alpinisti Tridentini",
         "sourceReview": "SAT indica che il Rifugio Tonini è attualmente chiuso; verificare sempre accesso, stagione e alternative sulla fonte.",
-        "sourceReviewCheckedOn": "2026-12-29",
+        "sourceReviewCheckedOn": "2026-12-30",
         "sourceReviewUrl": "https://www.sat.tn.it/alta-via-del-porfido/",
         "sourceStageId": "AVP 04",
         "sourceTable": "official_stage_summary",
@@ -5903,7 +5903,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-12-29",
+        "detailCheckedOn": "2026-12-30",
         "from": "Rifugio Rivetti",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_tappa_27_2.gpx",
         "number": 27,
@@ -5916,12 +5916,12 @@
         "sourceIndex": "https://www.piemonteoutdoor.it/it/attivita/escursionismo/gta-grande-traversata-delle-alpi-tratto-centro-piemonte",
         "sourceProvider": "PiemonteOutdoor",
         "sourceStageId": "GTA 27",
-        "sourceUrl": "https://www.piemonteoutdoor.it/it/attivita/escursionismo/gta-tappa-27-rifugio-rivetti-santuario-di-san-giovanni-dandorno",
+        "sourceUrl": "https://www.piemonteoutdoor.it/index%2Ephp/it/attivita/escursionismo/gta-tappa-27-rifugio-rivetti-santuario-di-san-giovanni-dandorno",
         "to": "Santuario di San Giovanni d'Andorno",
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-12-29",
+        "detailCheckedOn": "2026-12-30",
         "from": "Santuario di San Giovanni d'Andorno",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_tappa_28_0.gpx",
         "number": 28,
@@ -5934,12 +5934,12 @@
         "sourceIndex": "https://www.piemonteoutdoor.it/it/attivita/escursionismo/gta-grande-traversata-delle-alpi-tratto-centro-piemonte",
         "sourceProvider": "PiemonteOutdoor",
         "sourceStageId": "GTA 28",
-        "sourceUrl": "https://www.piemonteoutdoor.it/it/attivita/escursionismo/gta-tappa-28-santuario-di-san-giovanni-dandorno-santuario-di-oropa",
+        "sourceUrl": "https://www.piemonteoutdoor.it/index%2Ephp/it/attivita/escursionismo/gta-tappa-28-santuario-di-san-giovanni-dandorno-santuario-di-oropa",
         "to": "Santuario di Oropa",
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-12-29",
+        "detailCheckedOn": "2026-12-30",
         "from": "Santuario di Oropa",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_tappa29_0.gpx",
         "number": 29,
@@ -5952,12 +5952,12 @@
         "sourceIndex": "https://www.piemonteoutdoor.it/it/attivita/escursionismo/gta-grande-traversata-delle-alpi-tratto-centro-piemonte",
         "sourceProvider": "PiemonteOutdoor",
         "sourceStageId": "GTA 29",
-        "sourceUrl": "https://www.piemonteoutdoor.it/it/attivita/escursionismo/gta-tappa-29-santuario-di-oropa-rifugio-coda",
+        "sourceUrl": "https://www.piemonteoutdoor.it/index%2Ephp/it/attivita/escursionismo/gta-tappa-29-santuario-di-oropa-rifugio-coda",
         "to": "Rifugio Coda",
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-12-29",
+        "detailCheckedOn": "2026-12-30",
         "from": "Rifugio Coda",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa_30.gpx",
         "number": 30,
@@ -5970,12 +5970,12 @@
         "sourceIndex": "https://www.piemonteoutdoor.it/it/attivita/escursionismo/gta-grande-traversata-delle-alpi-tratto-centro-piemonte",
         "sourceProvider": "PiemonteOutdoor",
         "sourceStageId": "GTA 30",
-        "sourceUrl": "https://www.piemonteoutdoor.it/it/attivita/escursionismo/gta-tappa-30-rifugio-coda-quincinetto",
+        "sourceUrl": "https://www.piemonteoutdoor.it/index%2Ephp/it/attivita/escursionismo/gta-tappa-30-rifugio-coda-quincinetto",
         "to": "Quincinetto",
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-12-29",
+        "detailCheckedOn": "2026-12-30",
         "from": "Quincinetto centro",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa_31.gpx",
         "number": 31,
@@ -5988,12 +5988,12 @@
         "sourceIndex": "https://www.piemonteoutdoor.it/it/attivita/escursionismo/gta-grande-traversata-delle-alpi-tratto-centro-piemonte",
         "sourceProvider": "PiemonteOutdoor",
         "sourceStageId": "GTA 31",
-        "sourceUrl": "https://www.piemonteoutdoor.it/it/attivita/escursionismo/gta-tappa-31-quincinetto-centro-fraz-capanne-quincinetto",
+        "sourceUrl": "https://www.piemonteoutdoor.it/index%2Ephp/it/attivita/escursionismo/gta-tappa-31-quincinetto-centro-fraz-capanne-quincinetto",
         "to": "Fraz. Capanne (Quincinetto)",
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-12-29",
+        "detailCheckedOn": "2026-12-30",
         "from": "Le Capanne di Quincinetto",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_tappa_32.gpx",
         "number": 32,
@@ -6006,12 +6006,12 @@
         "sourceIndex": "https://www.piemonteoutdoor.it/it/attivita/escursionismo/gta-grande-traversata-delle-alpi-tratto-centro-piemonte",
         "sourceProvider": "PiemonteOutdoor",
         "sourceStageId": "GTA 32",
-        "sourceUrl": "https://www.piemonteoutdoor.it/it/attivita/escursionismo/gta-tappa-32-le-capanne-di-quincinetto-frazione-fondo-di-traversella",
+        "sourceUrl": "https://www.piemonteoutdoor.it/index%2Ephp/it/attivita/escursionismo/gta-tappa-32-le-capanne-di-quincinetto-frazione-fondo-di-traversella",
         "to": "Frazione Fondo di Traversella",
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-12-29",
+        "detailCheckedOn": "2026-12-30",
         "from": "Frazione Fondo di Traversella",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_tappa_33_1.gpx",
         "number": 33,
@@ -6024,12 +6024,12 @@
         "sourceIndex": "https://www.piemonteoutdoor.it/it/attivita/escursionismo/gta-grande-traversata-delle-alpi-tratto-centro-piemonte",
         "sourceProvider": "PiemonteOutdoor",
         "sourceStageId": "GTA 33",
-        "sourceUrl": "https://www.piemonteoutdoor.it/it/attivita/escursionismo/gta-tappa-33-frazione-fondo-di-traversella-frazione-piamprato-di-valprato",
+        "sourceUrl": "https://www.piemonteoutdoor.it/index%2Ephp/it/attivita/escursionismo/gta-tappa-33-frazione-fondo-di-traversella-frazione-piamprato-di-valprato",
         "to": "Frazione Piamprato di Valprato Soana",
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-12-29",
+        "detailCheckedOn": "2026-12-30",
         "from": "Piamprato",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_tappa_34.gpx",
         "number": 34,
@@ -6042,12 +6042,12 @@
         "sourceIndex": "https://www.piemonteoutdoor.it/it/attivita/escursionismo/gta-grande-traversata-delle-alpi-tratto-centro-piemonte",
         "sourceProvider": "PiemonteOutdoor",
         "sourceStageId": "GTA 34",
-        "sourceUrl": "https://www.piemonteoutdoor.it/it/attivita/escursionismo/gta-tappa-34-piamprato-ronco-canavese",
+        "sourceUrl": "https://www.piemonteoutdoor.it/index%2Ephp/it/attivita/escursionismo/gta-tappa-34-piamprato-ronco-canavese",
         "to": "Ronco Canavese",
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-12-29",
+        "detailCheckedOn": "2026-12-30",
         "from": "Ronco Canavese",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_tappa_35_0.gpx",
         "number": 35,
@@ -6060,12 +6060,12 @@
         "sourceIndex": "https://www.piemonteoutdoor.it/it/attivita/escursionismo/gta-grande-traversata-delle-alpi-tratto-centro-piemonte",
         "sourceProvider": "PiemonteOutdoor",
         "sourceStageId": "GTA 35",
-        "sourceUrl": "https://www.piemonteoutdoor.it/it/attivita/escursionismo/gta-tappa-35-ronco-canavese-talosio",
+        "sourceUrl": "https://www.piemonteoutdoor.it/index%2Ephp/it/attivita/escursionismo/gta-tappa-35-ronco-canavese-talosio",
         "to": "Talosio",
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-12-29",
+        "detailCheckedOn": "2026-12-30",
         "from": "Frazione Talosio di Ribordone",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_tappa_36_0.gpx",
         "number": 36,
@@ -6078,12 +6078,12 @@
         "sourceIndex": "https://www.piemonteoutdoor.it/it/attivita/escursionismo/gta-grande-traversata-delle-alpi-tratto-centro-piemonte",
         "sourceProvider": "PiemonteOutdoor",
         "sourceStageId": "GTA 36",
-        "sourceUrl": "https://www.piemonteoutdoor.it/it/attivita/escursionismo/gta-tappa-36-frazione-talosio-di-ribordone-frazione-san-lorenzo-di-locana",
+        "sourceUrl": "https://www.piemonteoutdoor.it/index%2Ephp/it/attivita/escursionismo/gta-tappa-36-frazione-talosio-di-ribordone-frazione-san-lorenzo-di-locana",
         "to": "Frazione San Lorenzo di Locana",
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-12-29",
+        "detailCheckedOn": "2026-12-30",
         "from": "Frazione San Lorenzo di Locana",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_tappa_37_0.gpx",
         "number": 37,
@@ -6096,12 +6096,12 @@
         "sourceIndex": "https://www.piemonteoutdoor.it/it/attivita/escursionismo/gta-grande-traversata-delle-alpi-tratto-centro-piemonte",
         "sourceProvider": "PiemonteOutdoor",
         "sourceStageId": "GTA 37",
-        "sourceUrl": "https://www.piemonteoutdoor.it/it/attivita/escursionismo/gta-tappa-37-frazione-san-lorenzo-di-locana-noasca",
+        "sourceUrl": "https://www.piemonteoutdoor.it/index%2Ephp/it/attivita/escursionismo/gta-tappa-37-frazione-san-lorenzo-di-locana-noasca",
         "to": "Noasca",
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-12-29",
+        "detailCheckedOn": "2026-12-30",
         "from": "Noasca",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_tappa_38_0.gpx",
         "number": 38,
@@ -6114,12 +6114,12 @@
         "sourceIndex": "https://www.piemonteoutdoor.it/it/attivita/escursionismo/gta-grande-traversata-delle-alpi-tratto-centro-piemonte",
         "sourceProvider": "PiemonteOutdoor",
         "sourceStageId": "GTA 38",
-        "sourceUrl": "https://www.piemonteoutdoor.it/it/attivita/escursionismo/gta-tappa-38-noasca-borgata-brengi-di-ceresole-reale",
+        "sourceUrl": "https://www.piemonteoutdoor.it/index%2Ephp/it/attivita/escursionismo/gta-tappa-38-noasca-borgata-brengi-di-ceresole-reale",
         "to": "Borgata Brengi di Ceresole Reale",
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-12-29",
+        "detailCheckedOn": "2026-12-30",
         "from": "Borgata Brengi di Ceresole Reale",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_tappa_39_0.gpx",
         "number": 39,
@@ -6132,12 +6132,12 @@
         "sourceIndex": "https://www.piemonteoutdoor.it/it/attivita/escursionismo/gta-grande-traversata-delle-alpi-tratto-centro-piemonte",
         "sourceProvider": "PiemonteOutdoor",
         "sourceStageId": "GTA 39",
-        "sourceUrl": "https://www.piemonteoutdoor.it/it/attivita/escursionismo/gta-tappa-39-borgata-brengi-di-ceresole-reale-frazione-pialpetta-di",
+        "sourceUrl": "https://www.piemonteoutdoor.it/index%2Ephp/it/attivita/escursionismo/gta-tappa-39-borgata-brengi-di-ceresole-reale-frazione-pialpetta-di",
         "to": "Frazione Pialpetta di Groscavallo",
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-12-29",
+        "detailCheckedOn": "2026-12-30",
         "from": "Frazione Pialpetta di Groscavallo",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_tappa_40_0.gpx",
         "number": 40,
@@ -6150,12 +6150,12 @@
         "sourceIndex": "https://www.piemonteoutdoor.it/it/attivita/escursionismo/gta-grande-traversata-delle-alpi-tratto-centro-piemonte",
         "sourceProvider": "PiemonteOutdoor",
         "sourceStageId": "GTA 40",
-        "sourceUrl": "https://www.piemonteoutdoor.it/it/attivita/escursionismo/gta-tappa-40-frazione-pialpetta-di-groscavallo-balme",
+        "sourceUrl": "https://www.piemonteoutdoor.it/index%2Ephp/it/attivita/escursionismo/gta-tappa-40-frazione-pialpetta-di-groscavallo-balme",
         "to": "Balme",
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-12-29",
+        "detailCheckedOn": "2026-12-30",
         "from": "Balme",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_tappa_41_0.gpx",
         "number": 41,
@@ -6168,12 +6168,12 @@
         "sourceIndex": "https://www.piemonteoutdoor.it/it/attivita/escursionismo/gta-grande-traversata-delle-alpi-tratto-centro-piemonte",
         "sourceProvider": "PiemonteOutdoor",
         "sourceStageId": "GTA 41",
-        "sourceUrl": "https://www.piemonteoutdoor.it/it/attivita/escursionismo/gta-tappa-41-balme-frazione-villaretto-di-usseglio",
+        "sourceUrl": "https://www.piemonteoutdoor.it/index%2Ephp/it/attivita/escursionismo/gta-tappa-41-balme-frazione-villaretto-di-usseglio",
         "to": "Frazione Villaretto di Usseglio",
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-12-29",
+        "detailCheckedOn": "2026-12-30",
         "from": "Frazione Villaretto di Usseglio",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_tappa_42_0.gpx",
         "number": 42,
@@ -6186,12 +6186,12 @@
         "sourceIndex": "https://www.piemonteoutdoor.it/it/attivita/escursionismo/gta-grande-traversata-delle-alpi-tratto-centro-piemonte",
         "sourceProvider": "PiemonteOutdoor",
         "sourceStageId": "GTA 42",
-        "sourceUrl": "https://www.piemonteoutdoor.it/it/attivita/escursionismo/gta-tappa-42-frazione-villaretto-di-usseglio-localita-malciaussia-di",
+        "sourceUrl": "https://www.piemonteoutdoor.it/index%2Ephp/it/attivita/escursionismo/gta-tappa-42-frazione-villaretto-di-usseglio-localita-malciaussia-di",
         "to": "Località Malciaussia di Usseglio",
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-12-29",
+        "detailCheckedOn": "2026-12-30",
         "from": "Località Malciaussia di Usseglio",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_tappa_43_0.gpx",
         "number": 43,
@@ -6204,12 +6204,12 @@
         "sourceIndex": "https://www.piemonteoutdoor.it/it/attivita/escursionismo/gta-grande-traversata-delle-alpi-tratto-centro-piemonte",
         "sourceProvider": "PiemonteOutdoor",
         "sourceStageId": "GTA 43",
-        "sourceUrl": "https://www.piemonteoutdoor.it/it/attivita/escursionismo/gta-tappa-43-localita-malciaussia-di-usseglio-borgata-trucco-di-mompantero",
+        "sourceUrl": "https://www.piemonteoutdoor.it/index%2Ephp/it/attivita/escursionismo/gta-tappa-43-localita-malciaussia-di-usseglio-borgata-trucco-di-mompantero",
         "to": "Borgata Trucco di Mompantero",
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-12-29",
+        "detailCheckedOn": "2026-12-30",
         "from": "Borgata Trucco di Mompantero",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_tappa_44_0.gpx",
         "number": 44,
@@ -6222,12 +6222,12 @@
         "sourceIndex": "https://www.piemonteoutdoor.it/it/attivita/escursionismo/gta-grande-traversata-delle-alpi-tratto-centro-piemonte",
         "sourceProvider": "PiemonteOutdoor",
         "sourceStageId": "GTA 44",
-        "sourceUrl": "https://www.piemonteoutdoor.it/it/attivita/escursionismo/gta-tappa-44-borgata-trucco-di-mompantero-susa",
+        "sourceUrl": "https://www.piemonteoutdoor.it/index%2Ephp/it/attivita/escursionismo/gta-tappa-44-borgata-trucco-di-mompantero-susa",
         "to": "Susa",
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-12-29",
+        "detailCheckedOn": "2026-12-30",
         "from": "Susa stazione",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_tappa_44A_0.gpx",
         "mainStageSlug": "tappa-gta-44",
@@ -6241,13 +6241,13 @@
         "sourceIndex": "https://www.piemonteoutdoor.it/it/attivita/escursionismo/gta-grande-traversata-delle-alpi-tratto-centro-piemonte",
         "sourceProvider": "PiemonteOutdoor",
         "sourceStageId": "GTA 44A",
-        "sourceUrl": "https://www.piemonteoutdoor.it/it/attivita/escursionismo/gta-tappa-44a-susa-stazione-alpe-toglie-mattie",
+        "sourceUrl": "https://www.piemonteoutdoor.it/index%2Ephp/it/attivita/escursionismo/gta-tappa-44a-susa-stazione-alpe-toglie-mattie",
         "to": "Alpe Toglie (Mattie)",
         "type": "documented_variant",
         "variantLabel": "GTA 44A"
       },
       {
-        "detailCheckedOn": "2026-12-29",
+        "detailCheckedOn": "2026-12-30",
         "from": "Alpe Toglie (Mattie)",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_tappa_44B_0.gpx",
         "mainStageSlug": "tappa-gta-44",
@@ -6261,13 +6261,13 @@
         "sourceIndex": "https://www.piemonteoutdoor.it/it/attivita/escursionismo/gta-grande-traversata-delle-alpi-tratto-centro-piemonte",
         "sourceProvider": "PiemonteOutdoor",
         "sourceStageId": "GTA 44B",
-        "sourceUrl": "https://www.piemonteoutdoor.it/it/attivita/escursionismo/gta-tappa-44b-alpe-toglie-mattie-usseaux",
+        "sourceUrl": "https://www.piemonteoutdoor.it/index%2Ephp/it/attivita/escursionismo/gta-tappa-44b-alpe-toglie-mattie-usseaux",
         "to": "Usseaux",
         "type": "documented_variant",
         "variantLabel": "GTA 44B"
       },
       {
-        "detailCheckedOn": "2026-12-29",
+        "detailCheckedOn": "2026-12-30",
         "from": "Susa stazione",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_tappa_45_1.gpx",
         "number": 45,
@@ -6280,12 +6280,12 @@
         "sourceIndex": "https://www.piemonteoutdoor.it/it/attivita/escursionismo/gta-grande-traversata-delle-alpi-tratto-centro-piemonte",
         "sourceProvider": "PiemonteOutdoor",
         "sourceStageId": "GTA 45",
-        "sourceUrl": "https://www.piemonteoutdoor.it/it/attivita/escursionismo/gta-tappa-45-susa-stazione-rifugio-arlaud",
+        "sourceUrl": "https://www.piemonteoutdoor.it/index%2Ephp/it/attivita/escursionismo/gta-tappa-45-susa-stazione-rifugio-arlaud",
         "to": "Rifugio Arlaud",
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-12-29",
+        "detailCheckedOn": "2026-12-30",
         "from": "Rifugio Arlaud",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_tappa_46.gpx",
         "number": 46,
@@ -6298,12 +6298,12 @@
         "sourceIndex": "https://www.piemonteoutdoor.it/it/attivita/escursionismo/gta-grande-traversata-delle-alpi-tratto-centro-piemonte",
         "sourceProvider": "PiemonteOutdoor",
         "sourceStageId": "GTA 46",
-        "sourceUrl": "https://www.piemonteoutdoor.it/it/attivita/escursionismo/gta-tappa-46-rifugio-arlaud-usseaux",
+        "sourceUrl": "https://www.piemonteoutdoor.it/index%2Ephp/it/attivita/escursionismo/gta-tappa-46-rifugio-arlaud-usseaux",
         "to": "Usseaux",
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-12-29",
+        "detailCheckedOn": "2026-12-30",
         "from": "Usseaux",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_tappa_47_0.gpx",
         "number": 47,
@@ -6316,12 +6316,12 @@
         "sourceIndex": "https://www.piemonteoutdoor.it/it/attivita/escursionismo/gta-grande-traversata-delle-alpi-tratto-centro-piemonte",
         "sourceProvider": "PiemonteOutdoor",
         "sourceStageId": "GTA 47",
-        "sourceUrl": "https://www.piemonteoutdoor.it/it/attivita/escursionismo/gta-tappa-47-usseaux-massello",
+        "sourceUrl": "https://www.piemonteoutdoor.it/index%2Ephp/it/attivita/escursionismo/gta-tappa-47-usseaux-massello",
         "to": "Massello",
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-12-29",
+        "detailCheckedOn": "2026-12-30",
         "from": "Massello",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_tappa_48_0.gpx",
         "number": 48,
@@ -6334,12 +6334,12 @@
         "sourceIndex": "https://www.piemonteoutdoor.it/it/attivita/escursionismo/gta-grande-traversata-delle-alpi-tratto-centro-piemonte",
         "sourceProvider": "PiemonteOutdoor",
         "sourceStageId": "GTA 48",
-        "sourceUrl": "https://www.piemonteoutdoor.it/it/attivita/escursionismo/gta-tappa-48-massello-ghigo-di-prali",
+        "sourceUrl": "https://www.piemonteoutdoor.it/index%2Ephp/it/attivita/escursionismo/gta-tappa-48-massello-ghigo-di-prali",
         "to": "Ghigo di Prali",
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-12-29",
+        "detailCheckedOn": "2026-12-30",
         "from": "Ghigo di Prali",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_tappa_49_0.gpx",
         "number": 49,
@@ -6352,12 +6352,12 @@
         "sourceIndex": "https://www.piemonteoutdoor.it/it/attivita/escursionismo/gta-grande-traversata-delle-alpi-tratto-centro-piemonte",
         "sourceProvider": "PiemonteOutdoor",
         "sourceStageId": "GTA 49",
-        "sourceUrl": "https://www.piemonteoutdoor.it/it/attivita/escursionismo/gta-tappa-49-ghigo-di-prali-villanova-pellice",
+        "sourceUrl": "https://www.piemonteoutdoor.it/index%2Ephp/it/attivita/escursionismo/gta-tappa-49-ghigo-di-prali-villanova-pellice",
         "to": "Villanova Pellice",
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-12-29",
+        "detailCheckedOn": "2026-12-30",
         "from": "Villanova Pellice",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_tappa_50_0.gpx",
         "number": 50,
@@ -6370,7 +6370,7 @@
         "sourceIndex": "https://www.piemonteoutdoor.it/it/attivita/escursionismo/gta-grande-traversata-delle-alpi-tratto-centro-piemonte",
         "sourceProvider": "PiemonteOutdoor",
         "sourceStageId": "GTA 50",
-        "sourceUrl": "https://www.piemonteoutdoor.it/it/attivita/escursionismo/gta-tappa-50-villanova-pellice-rifugio-barbara-lowrie",
+        "sourceUrl": "https://www.piemonteoutdoor.it/index%2Ephp/it/attivita/escursionismo/gta-tappa-50-villanova-pellice-rifugio-barbara-lowrie",
         "to": "Rifugio Barbara Lowrie",
         "type": "source_published_stage"
       },
@@ -9866,7 +9866,7 @@
     ],
     "sentiero-frassati-trentino": [
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Arco Madonna delle Grazie",
         "gpxUrl": "https://sentieri.sat.tn.it/download/lp/sf/sf01.gpx",
@@ -9877,7 +9877,7 @@
         "reportedLossM": 0,
         "slug": "tappa-frassati-01",
         "sourceFactCheckedOn": "2026-11-29",
-        "sourceFactsMethod": "timestamped_independently_audited_source_dossier",
+        "sourceFactsMethod": "verified_SAT_separate_technical_summary",
         "sourceFetchDegraded": true,
         "sourceGpxUrl": "https://sentieri.sat.tn.it/download/lp/sf/sf01.gpx",
         "sourceIndex": "https://www.sat.tn.it/sentiero-frassati-lunga-percorrenza-sat/",
@@ -9901,7 +9901,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Rifugio San Pietro",
         "gpxUrl": "https://sentieri.sat.tn.it/download/lp/sf/sf02.gpx",
@@ -9912,7 +9912,7 @@
         "reportedLossM": 1188,
         "slug": "tappa-frassati-02",
         "sourceFactCheckedOn": "2026-11-29",
-        "sourceFactsMethod": "timestamped_independently_audited_source_dossier",
+        "sourceFactsMethod": "verified_SAT_separate_technical_summary",
         "sourceFetchDegraded": true,
         "sourceGpxUrl": "https://sentieri.sat.tn.it/download/lp/sf/sf02.gpx",
         "sourceIndex": "https://www.sat.tn.it/sentiero-frassati-lunga-percorrenza-sat/",
@@ -9937,7 +9937,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Villa Banale",
         "gpxUrl": "https://sentieri.sat.tn.it/download/lp/sf/sf03.gpx",
@@ -9948,7 +9948,7 @@
         "reportedLossM": 402,
         "slug": "tappa-frassati-03",
         "sourceFactCheckedOn": "2026-11-29",
-        "sourceFactsMethod": "timestamped_independently_audited_source_dossier",
+        "sourceFactsMethod": "verified_SAT_separate_technical_summary",
         "sourceFetchDegraded": true,
         "sourceGpxUrl": "https://sentieri.sat.tn.it/download/lp/sf/sf03.gpx",
         "sourceIndex": "https://www.sat.tn.it/sentiero-frassati-lunga-percorrenza-sat/",
@@ -9973,7 +9973,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Molveno",
         "gpxUrl": "https://sentieri.sat.tn.it/download/lp/sf/sf04.gpx",
@@ -9984,7 +9984,7 @@
         "reportedLossM": 1233,
         "slug": "tappa-frassati-04",
         "sourceFactCheckedOn": "2026-11-29",
-        "sourceFactsMethod": "timestamped_independently_audited_source_dossier",
+        "sourceFactsMethod": "verified_SAT_separate_technical_summary",
         "sourceFetchDegraded": true,
         "sourceGpxUrl": "https://sentieri.sat.tn.it/download/lp/sf/sf04.gpx",
         "sourceIndex": "https://www.sat.tn.it/sentiero-frassati-lunga-percorrenza-sat/",
@@ -10010,7 +10010,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Mezzolombardo",
         "gpxUrl": "https://sentieri.sat.tn.it/download/lp/sf/sf05.gpx",
@@ -10021,7 +10021,7 @@
         "reportedLossM": 307,
         "slug": "tappa-frassati-05",
         "sourceFactCheckedOn": "2026-11-29",
-        "sourceFactsMethod": "timestamped_independently_audited_source_dossier",
+        "sourceFactsMethod": "verified_SAT_separate_technical_summary",
         "sourceFetchDegraded": true,
         "sourceGpxUrl": "https://sentieri.sat.tn.it/download/lp/sf/sf05.gpx",
         "sourceIndex": "https://www.sat.tn.it/sentiero-frassati-lunga-percorrenza-sat/",
@@ -10045,7 +10045,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Vigo di Ton",
         "gpxUrl": "https://sentieri.sat.tn.it/download/lp/sf/sf06.gpx",
@@ -10056,7 +10056,7 @@
         "reportedLossM": 456,
         "slug": "tappa-frassati-06",
         "sourceFactCheckedOn": "2026-11-29",
-        "sourceFactsMethod": "timestamped_independently_audited_source_dossier",
+        "sourceFactsMethod": "verified_SAT_separate_technical_summary",
         "sourceFetchDegraded": true,
         "sourceGpxUrl": "https://sentieri.sat.tn.it/download/lp/sf/sf06.gpx",
         "sourceIndex": "https://www.sat.tn.it/sentiero-frassati-lunga-percorrenza-sat/",
@@ -10080,7 +10080,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Tres",
         "gpxUrl": "https://sentieri.sat.tn.it/download/lp/sf/sf07.gpx",
@@ -10091,7 +10091,7 @@
         "reportedLossM": 421,
         "slug": "tappa-frassati-07",
         "sourceFactCheckedOn": "2026-11-29",
-        "sourceFactsMethod": "timestamped_independently_audited_source_dossier",
+        "sourceFactsMethod": "verified_SAT_separate_technical_summary",
         "sourceFetchDegraded": true,
         "sourceGpxUrl": "https://sentieri.sat.tn.it/download/lp/sf/sf07.gpx",
         "sourceIndex": "https://www.sat.tn.it/sentiero-frassati-lunga-percorrenza-sat/",
@@ -10115,7 +10115,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Tres",
         "gpxUrl": "https://sentieri.sat.tn.it/download/lp/sf/sf07a.gpx",
@@ -10126,7 +10126,7 @@
         "reportedGainM": null,
         "reportedLossM": 341,
         "slug": "variante-frassati-07-smarano",
-        "sourceFactsMethod": "timestamped_independently_audited_source_dossier",
+        "sourceFactsMethod": "verified_SAT_separate_technical_summary",
         "sourceFetchDegraded": true,
         "sourceGainConflicting": [
           250,
@@ -20953,7 +20953,7 @@
     ],
     "sentiero-san-vili": [
       {
-        "detailCheckedOn": "2026-12-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Trento/Cattedrale S. Vigilio",
         "gpxUrl": "https://sentieri.sat.tn.it/download/lp/sv/sva01.gpx",
@@ -20964,7 +20964,7 @@
         "reportedGainM": 1060,
         "reportedLossM": 543,
         "slug": "variante-sva-01",
-        "sourceCheckedOn": "2026-12-29",
+        "sourceCheckedOn": "2026-12-30",
         "sourceFactsMethod": "verified_live_sat_official_stage_table",
         "sourceFetchDegraded": true,
         "sourceFetchDegradedOn": "2026-11-28",
@@ -20983,7 +20983,7 @@
         "type": "documented_variant"
       },
       {
-        "detailCheckedOn": "2026-12-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Trento/Cattedrale S. Vigilio",
         "gpxUrl": "https://sentieri.sat.tn.it/download/lp/sv/svb01.gpx",
@@ -20993,7 +20993,7 @@
         "reportedGainM": 668,
         "reportedLossM": 236,
         "slug": "tappa-svb-01",
-        "sourceCheckedOn": "2026-12-29",
+        "sourceCheckedOn": "2026-12-30",
         "sourceFactsMethod": "verified_live_sat_official_stage_table",
         "sourceFetchDegraded": true,
         "sourceFetchDegradedOn": "2026-11-28",
@@ -21012,7 +21012,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-12-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Monte Terlago",
         "gpxUrl": "https://sentieri.sat.tn.it/download/lp/sv/sva02.gpx",
@@ -21023,7 +21023,7 @@
         "reportedGainM": 928,
         "reportedLossM": 909,
         "slug": "variante-sva-02",
-        "sourceCheckedOn": "2026-12-29",
+        "sourceCheckedOn": "2026-12-30",
         "sourceFactsMethod": "verified_live_sat_official_stage_table",
         "sourceFetchDegraded": true,
         "sourceFetchDegradedOn": "2026-11-28",
@@ -21042,7 +21042,7 @@
         "type": "documented_variant"
       },
       {
-        "detailCheckedOn": "2026-12-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Sopramonte",
         "gpxUrl": "https://sentieri.sat.tn.it/download/lp/sv/svb02.gpx",
@@ -21052,7 +21052,7 @@
         "reportedGainM": 252,
         "reportedLossM": 630,
         "slug": "tappa-svb-02",
-        "sourceCheckedOn": "2026-12-29",
+        "sourceCheckedOn": "2026-12-30",
         "sourceFactsMethod": "verified_live_sat_official_stage_table",
         "sourceFetchDegraded": true,
         "sourceFetchDegradedOn": "2026-11-28",
@@ -21071,7 +21071,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-12-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "San Lorenzo in Banale",
         "gpxUrl": "https://sentieri.sat.tn.it/download/lp/sv/sva03.gpx",
@@ -21082,7 +21082,7 @@
         "reportedGainM": 1078,
         "reportedLossM": 863,
         "slug": "variante-sva-03",
-        "sourceCheckedOn": "2026-12-29",
+        "sourceCheckedOn": "2026-12-30",
         "sourceFactsMethod": "verified_live_sat_official_stage_table",
         "sourceFetchDegraded": true,
         "sourceFetchDegradedOn": "2026-11-28",
@@ -21101,7 +21101,7 @@
         "type": "documented_variant"
       },
       {
-        "detailCheckedOn": "2026-12-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Due Laghi/Toblino",
         "gpxUrl": "https://sentieri.sat.tn.it/download/lp/sv/svb03.gpx",
@@ -21111,7 +21111,7 @@
         "reportedGainM": 764,
         "reportedLossM": 282,
         "slug": "tappa-svb-03",
-        "sourceCheckedOn": "2026-12-29",
+        "sourceCheckedOn": "2026-12-30",
         "sourceFactsMethod": "verified_live_sat_official_stage_table",
         "sourceFetchDegraded": true,
         "sourceFetchDegradedOn": "2026-11-28",
@@ -21141,7 +21141,7 @@
         "reportedLossM": 968,
         "reviewRequired": true,
         "slug": "variante-sva-04",
-        "sourceCheckedOn": "2026-12-29",
+        "sourceCheckedOn": "2026-12-30",
         "sourceConflict": "Nella sintesi Alto la tappa 4 è San Lorenzo in Banale–Saone, mentre l'elenco Alto descrittivo indica Larzana di Montagne–Caderzone Terme. Identità non conciliata.",
         "sourceFactsMethod": "manual_official_SAT_source_row_review",
         "sourceGpxEvidenceMethod": "exact_link_published_on_official_SAT_page",
@@ -21160,7 +21160,7 @@
         "type": "documented_variant"
       },
       {
-        "detailCheckedOn": "2026-12-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "San Lorenzo in Banale",
         "gpxUrl": "https://sentieri.sat.tn.it/download/lp/sv/svb04.gpx",
@@ -21170,7 +21170,7 @@
         "reportedGainM": 681,
         "reportedLossM": 915,
         "slug": "tappa-svb-04",
-        "sourceCheckedOn": "2026-12-29",
+        "sourceCheckedOn": "2026-12-30",
         "sourceFactsMethod": "verified_live_sat_official_stage_table",
         "sourceFetchDegraded": true,
         "sourceFetchDegradedOn": "2026-11-28",
@@ -21189,7 +21189,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-12-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Caderzone",
         "gpxUrl": "https://sentieri.sat.tn.it/download/lp/sv/sva05.gpx",
@@ -21200,7 +21200,7 @@
         "reportedGainM": 909,
         "reportedLossM": 128,
         "slug": "variante-sva-05",
-        "sourceCheckedOn": "2026-12-29",
+        "sourceCheckedOn": "2026-12-30",
         "sourceFactsMethod": "verified_live_sat_official_stage_table",
         "sourceFetchDegraded": true,
         "sourceFetchDegradedOn": "2026-11-28",
@@ -21219,7 +21219,7 @@
         "type": "documented_variant"
       },
       {
-        "detailCheckedOn": "2026-12-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Saone",
         "gpxUrl": "https://sentieri.sat.tn.it/download/lp/sv/svb05.gpx",
@@ -21229,7 +21229,7 @@
         "reportedGainM": 498,
         "reportedLossM": 263,
         "slug": "tappa-svb-05",
-        "sourceCheckedOn": "2026-12-29",
+        "sourceCheckedOn": "2026-12-30",
         "sourceFactsMethod": "verified_live_sat_official_stage_table",
         "sourceFetchDegraded": true,
         "sourceFetchDegradedOn": "2026-11-28",
@@ -21248,7 +21248,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-12-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Caderzone",
         "gpxUrl": "https://sentieri.sat.tn.it/download/lp/sv/svb06.gpx",
@@ -21258,7 +21258,7 @@
         "reportedGainM": 909,
         "reportedLossM": 128,
         "slug": "tappa-svb-06",
-        "sourceCheckedOn": "2026-12-29",
+        "sourceCheckedOn": "2026-12-30",
         "sourceFactsMethod": "verified_live_sat_official_stage_table",
         "sourceFetchDegraded": true,
         "sourceFetchDegradedOn": "2026-11-28",
@@ -21580,10 +21580,10 @@
         "number": 12,
         "reportedDurationMinutes": 350,
         "slug": "tappa-tmb-12",
-        "sourceFactsMethod": "verified_regional_index_row",
+        "sourceFactsMethod": "independently_audited_regional_stage_index_snapshot",
         "sourceFetchDegraded": true,
         "sourceIndex": "https://www.lovevda.it/en/sport/trekking/international-tours/tour-du-mont-blanc",
-        "sourceIndexVerifiedOn": "2026-12-30",
+        "sourceIndexVerifiedOn": "2026-11-29",
         "sourceLicence": "metadata-only",
         "sourcePageFrom": "Elisabetta Soldini Refuge",
         "sourcePageTitle": "Elisabetta Soldini Refuge - Courmayeur",
@@ -21599,7 +21599,7 @@
     ],
     "via-alpina": [
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Muggia",
         "number": 1,
@@ -21612,7 +21612,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -21626,7 +21626,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Refugio Premuda",
         "number": 2,
@@ -21639,7 +21639,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -21653,7 +21653,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Matavun (Divača)",
         "number": 3,
@@ -21666,7 +21666,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -21680,7 +21680,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Razdrto",
         "number": 4,
@@ -21693,7 +21693,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -21707,7 +21707,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Predjama",
         "number": 5,
@@ -21720,7 +21720,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -21734,7 +21734,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Črni vrh",
         "number": 6,
@@ -21747,7 +21747,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -21761,7 +21761,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Idrija",
         "number": 7,
@@ -21774,7 +21774,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -21788,7 +21788,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Planinska koča na Ermanovcu",
         "number": 8,
@@ -21801,7 +21801,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -21815,7 +21815,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Porezen",
         "number": 9,
@@ -21828,7 +21828,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -21842,7 +21842,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Črna prst",
         "number": 10,
@@ -21855,7 +21855,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -21869,7 +21869,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Dom na Komni",
         "number": 11,
@@ -21882,7 +21882,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -21896,7 +21896,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Koča pri Triglavskih jezerih",
         "number": 12,
@@ -21909,7 +21909,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -21923,7 +21923,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Tržaška koča na Doliču",
         "number": 13,
@@ -21936,7 +21936,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -21950,7 +21950,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Trenta",
         "number": 14,
@@ -21963,7 +21963,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -21977,7 +21977,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Dom v Tamarju",
         "number": 15,
@@ -21990,7 +21990,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -22004,7 +22004,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Thörl Maglern",
         "number": 16,
@@ -22017,7 +22017,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -22031,7 +22031,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Feistrizer Alm",
         "number": 17,
@@ -22044,7 +22044,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -22058,7 +22058,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Egger Alm",
         "number": 18,
@@ -22071,7 +22071,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -22085,7 +22085,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Nassfeld",
         "number": 19,
@@ -22098,7 +22098,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -22112,7 +22112,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Zollnersee Hütte",
         "number": 20,
@@ -22125,7 +22125,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -22139,7 +22139,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Untere Valentinalm",
         "number": 21,
@@ -22152,7 +22152,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -22166,7 +22166,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Wolayerseehütte",
         "number": 22,
@@ -22179,7 +22179,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -22193,7 +22193,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Hochweisssteinhaus",
         "number": 23,
@@ -22206,7 +22206,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -22220,7 +22220,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Porzehütte",
         "number": 24,
@@ -22233,7 +22233,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -22247,7 +22247,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Obstanerseehütte",
         "number": 25,
@@ -22260,7 +22260,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -22274,7 +22274,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Silianer Hütte",
         "number": 26,
@@ -22287,7 +22287,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -22301,7 +22301,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Drei-Zinnen-Hütte",
         "number": 27,
@@ -22314,7 +22314,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -22328,7 +22328,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Dürrensteinhütte",
         "number": 28,
@@ -22341,7 +22341,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -22355,7 +22355,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Seekofelhütte (Rifugio Biella)",
         "number": 29,
@@ -22368,7 +22368,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -22382,7 +22382,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "St. Martin in Gsies (S. Martino in Casies)",
         "number": 30,
@@ -22395,7 +22395,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -22409,7 +22409,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Antholz-Mittertal (Anterselva di Mezzo)",
         "number": 31,
@@ -22422,7 +22422,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -22436,7 +22436,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Riesenfernerhütte (Rifugio Vedrette di Ries)",
         "number": 32,
@@ -22449,7 +22449,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -22463,7 +22463,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Ahornach (Acereto)",
         "number": 33,
@@ -22476,7 +22476,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -22490,7 +22490,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Chemnitzer Hütte (Rifugio G. Porro)",
         "number": 34,
@@ -22503,7 +22503,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -22517,7 +22517,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Dun/Pfunders (Fundres)",
         "number": 35,
@@ -22530,7 +22530,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -22544,7 +22544,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Pfitscherjoch (Passo Vizze)",
         "number": 36,
@@ -22557,7 +22557,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -22571,7 +22571,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Ginzling",
         "number": 37,
@@ -22584,7 +22584,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -22598,7 +22598,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Finkenberg",
         "number": 38,
@@ -22611,7 +22611,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -22625,7 +22625,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Rastkogelhütte",
         "number": 39,
@@ -22638,7 +22638,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -22652,7 +22652,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Kellerjochhütte",
         "number": 40,
@@ -22665,7 +22665,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -22679,7 +22679,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Schwaz",
         "number": 41,
@@ -22692,7 +22692,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -22706,7 +22706,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Lamsenjochhütte",
         "number": 42,
@@ -22719,7 +22719,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -22733,7 +22733,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Falkenhütte",
         "number": 43,
@@ -22746,7 +22746,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -22760,7 +22760,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Scharnitz",
         "number": 44,
@@ -22773,7 +22773,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -22787,7 +22787,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Meilerhütte",
         "number": 45,
@@ -22800,7 +22800,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -22814,7 +22814,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Reintalangerhütte",
         "number": 46,
@@ -22827,7 +22827,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -22841,7 +22841,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Coburger Hütte",
         "number": 47,
@@ -22854,7 +22854,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -22868,7 +22868,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Wolfratshauser Hütte",
         "number": 48,
@@ -22881,7 +22881,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -22895,7 +22895,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Weißenbach am Lech",
         "number": 49,
@@ -22908,7 +22908,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -22922,7 +22922,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Prinz-Luitpold-Haus",
         "number": 50,
@@ -22935,7 +22935,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -22949,7 +22949,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Oberstdorf",
         "number": 51,
@@ -22962,7 +22962,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -22976,7 +22976,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Mindelheimer Hütte",
         "number": 52,
@@ -22989,7 +22989,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -23003,7 +23003,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Schröcken",
         "number": 53,
@@ -23016,7 +23016,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -23030,7 +23030,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Buchboden",
         "number": 54,
@@ -23043,7 +23043,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -23057,7 +23057,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "St. Gerold",
         "number": 55,
@@ -23070,7 +23070,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -23084,7 +23084,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Feldkirch",
         "number": 56,
@@ -23097,7 +23097,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -23111,7 +23111,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Gafadurahütte",
         "number": 57,
@@ -23124,7 +23124,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -23138,7 +23138,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Sücka",
         "number": 58,
@@ -23151,7 +23151,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -23165,7 +23165,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Sargans",
         "number": 59,
@@ -23178,7 +23178,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -23192,7 +23192,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Weisstannen",
         "number": 60,
@@ -23205,7 +23205,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -23219,7 +23219,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Elm",
         "number": 61,
@@ -23232,7 +23232,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -23246,7 +23246,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Linthal",
         "number": 62,
@@ -23259,7 +23259,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -23273,7 +23273,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Urner Boden",
         "number": 63,
@@ -23286,7 +23286,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -23300,7 +23300,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Altdorf",
         "number": 64,
@@ -23313,7 +23313,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -23327,7 +23327,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Engelberg",
         "number": 65,
@@ -23340,7 +23340,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -23354,7 +23354,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Engstlenalp",
         "number": 66,
@@ -23367,7 +23367,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -23381,7 +23381,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Meiringen",
         "number": 67,
@@ -23394,7 +23394,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -23408,7 +23408,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Grindelwald",
         "number": 68,
@@ -23421,7 +23421,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -23435,7 +23435,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Lauterbrunnen",
         "number": 69,
@@ -23448,7 +23448,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -23462,7 +23462,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Griesalp",
         "number": 70,
@@ -23475,7 +23475,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -23489,7 +23489,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Kandersteg",
         "number": 71,
@@ -23502,7 +23502,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -23516,7 +23516,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Adelboden",
         "number": 72,
@@ -23529,7 +23529,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -23543,7 +23543,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Lenk",
         "number": 73,
@@ -23556,7 +23556,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -23570,7 +23570,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Lauenen",
         "number": 74,
@@ -23583,7 +23583,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -23597,7 +23597,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Gsteig b. Gstaad",
         "number": 75,
@@ -23610,7 +23610,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -23624,7 +23624,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Auberge du Godey",
         "number": 76,
@@ -23637,7 +23637,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -23651,7 +23651,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Anzeinde",
         "number": 77,
@@ -23664,7 +23664,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -23678,7 +23678,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Col du Demecre",
         "number": 78,
@@ -23691,7 +23691,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -23705,7 +23705,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Vernayaz",
         "number": 79,
@@ -23718,7 +23718,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -23732,7 +23732,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Trient",
         "number": 80,
@@ -23745,7 +23745,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -23759,7 +23759,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Champex Lac",
         "number": 81,
@@ -23772,7 +23772,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -23786,7 +23786,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Bourg St. Pierre",
         "number": 82,
@@ -23799,7 +23799,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -23813,7 +23813,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Col du Grand St. Bernard",
         "number": 83,
@@ -23826,7 +23826,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -23840,7 +23840,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Cerellaz",
         "number": 84,
@@ -23853,7 +23853,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -23867,7 +23867,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Valgrisenche",
         "number": 85,
@@ -23880,7 +23880,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -23894,7 +23894,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Refuge de L'Archeboc",
         "number": 86,
@@ -23907,7 +23907,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -23921,7 +23921,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Le Monal",
         "number": 87,
@@ -23934,7 +23934,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -23948,7 +23948,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Le Lac de Tignes",
         "number": 88,
@@ -23961,7 +23961,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -23975,7 +23975,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Refuge de la Leisse",
         "number": 89,
@@ -23988,7 +23988,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -24002,7 +24002,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Termignon",
         "number": 90,
@@ -24015,7 +24015,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -24029,7 +24029,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Modane",
         "number": 91,
@@ -24042,7 +24042,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -24056,7 +24056,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Refuge du Mont Thabor",
         "number": 92,
@@ -24069,7 +24069,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -24083,7 +24083,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Névache",
         "number": 93,
@@ -24096,7 +24096,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -24110,7 +24110,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Le Monêtier-les-Bains",
         "number": 94,
@@ -24123,7 +24123,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -24137,7 +24137,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "St. Antoine",
         "number": 95,
@@ -24150,7 +24150,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -24164,7 +24164,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Freissinières",
         "number": 96,
@@ -24177,7 +24177,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -24191,7 +24191,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Mont Dauphin",
         "number": 97,
@@ -24204,7 +24204,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -24218,7 +24218,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Refuge de Furfande",
         "number": 98,
@@ -24231,7 +24231,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -24245,7 +24245,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Ceillac",
         "number": 99,
@@ -24258,7 +24258,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -24272,7 +24272,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Maljasset",
         "number": 100,
@@ -24285,7 +24285,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -24299,7 +24299,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Chiappera",
         "number": 101,
@@ -24312,7 +24312,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -24326,7 +24326,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Chialvetta",
         "number": 102,
@@ -24339,7 +24339,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -24353,7 +24353,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Pontebernardo",
         "number": 103,
@@ -24366,7 +24366,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -24380,7 +24380,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Rifugio Zanotti",
         "number": 104,
@@ -24393,7 +24393,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -24407,7 +24407,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Strepeis",
         "number": 105,
@@ -24420,7 +24420,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -24434,7 +24434,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Sant'Anna di Vinadio",
         "number": 106,
@@ -24447,7 +24447,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -24461,7 +24461,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Rifugio Malinvern",
         "number": 107,
@@ -24474,7 +24474,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -24488,7 +24488,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Rifugio Emilio Questa",
         "number": 108,
@@ -24501,7 +24501,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -24515,7 +24515,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Rifugio Morelli-Buzzi",
         "number": 109,
@@ -24528,7 +24528,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -24542,7 +24542,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Rifugio Ellena-Soria",
         "number": 110,
@@ -24555,7 +24555,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -24569,7 +24569,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Refuge de la Madone de Fenestre",
         "number": 111,
@@ -24582,7 +24582,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -24596,7 +24596,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Refuge de Nice ou Victor de Cessole",
         "number": 112,
@@ -24609,7 +24609,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -24623,7 +24623,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Refuge des Merveilles",
         "number": 113,
@@ -24636,7 +24636,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -24650,7 +24650,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Camp D'argent",
         "number": 114,
@@ -24663,7 +24663,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -24677,7 +24677,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Sospel",
         "number": 115,
@@ -24690,7 +24690,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
@@ -24704,7 +24704,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-11-29",
+        "detailCheckedOn": "2026-12-30",
         "detailVerified": true,
         "from": "Peillon",
         "number": 116,
@@ -24717,7 +24717,7 @@
         "sourceEditionSectionMethod": "publisher_prior_2026_edition_ranges",
         "sourceFactsMethod": "third_party_116_independent_html_stage_card_facts",
         "sourceIndex": "https://traillegs.app/trails/via-alpina.html",
-        "sourceLastVerifiedOn": "2026-11-29",
+        "sourceLastVerifiedOn": "2026-12-30",
         "sourceLicence": "metadata-only",
         "sourceOfficialOverviewUrl": "https://www.via-alpina.org/it/la-via-alpina/",
         "sourceProvider": "TrailLegs — edizione indipendente della Via Alpina attuale",
