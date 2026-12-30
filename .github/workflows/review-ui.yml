@@ -383,6 +383,7 @@ jobs:
           VITE_SUPABASE_URL: https://unconfigured.invalid
           VITE_SUPABASE_KEY: public-test-key
           VITE_COMMUNITY_ACCOUNTS_ENABLED: 'true'
+          CB_NAV_TEST: '1'
         run: npx playwright test tests/navbar-mobile.spec.ts --project=chromium --project=webkit
       - name: Keep editorial page audit screenshots
         if: always()
