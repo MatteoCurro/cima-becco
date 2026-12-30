@@ -62,7 +62,7 @@ export function SiteHeader({ center = <SiteSearch />, sticky = false, floating =
         </nav></div>
         <div className="site-header-right">
           {COMMUNITY_ACCOUNTS_READY&&<ContributionLauncher/>}
-          <button type="button" className="site-header-cta cb-explore-trigger" ref={triggerRef} aria-controls="cb-explore-menu" aria-expanded={exploreOpen} onClick={() => setExploreOpen(v => !v)}>Esplora <MenuIcon size={19}/></button>
+          <button type="button" className="site-header-cta cb-explore-trigger" ref={triggerRef} aria-label="Esplora" aria-controls="cb-explore-menu" aria-expanded={exploreOpen} onClick={() => setExploreOpen(v => !v)}><span>Esplora</span><MenuIcon size={19}/></button>
           {COMMUNITY_ACCOUNTS_READY && <AccountMenu />}
         </div>
       </div>

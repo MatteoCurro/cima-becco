@@ -22,7 +22,7 @@ export function ContributionLauncher(){
   if(error||typeof data!=='string')throw error;setSent(true);
  }catch{setError('Invio non riuscito. Verifica di aver confermato la tua email e riprova.');}finally{setBusy(false);}}
  const close=useCallback(()=>{setOpen(false);setSent(false);setName('');setNote('');setPoint(null);setError('');},[]);
- return <><button type="button" className="site-header-cta cb-contribution-launch" onClick={()=>setOpen(true)} aria-label="Aggiungi un luogo o una traccia">＋ <span>Aggiungi</span></button>
+ return <><button type="button" className="site-header-cta cb-contribution-launch" onClick={()=>setOpen(true)} aria-label="Aggiungi un luogo o una traccia"><svg className="cb-contribution-plus" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 3v14M3 10h14" stroke="currentColor" strokeWidth="2"/></svg><span className="cb-contribution-label">Aggiungi</span></button>
  {open&&<Modal title="Aggiungi a Cima Becco" onClose={close}>
   <div className="cb-community-add">
    <div className="cb-community-add__links"><a href="/falesie/?contribuisci=site" onClick={close}>Aggiungi una falesia <span>→</span></a><a href="/falesie/" onClick={close}>Aggiungi un settore o una via <span>→</span></a><a href="/#account/tracce" onClick={close}>Condividi un itinerario GPX <span>→</span></a></div>
