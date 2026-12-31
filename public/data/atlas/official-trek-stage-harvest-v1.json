@@ -495,7 +495,7 @@
     ],
     "alta-via-del-porfido": [
       {
-        "detailCheckedOn": "2026-12-30",
+        "detailCheckedOn": "2026-12-31",
         "detailVerified": true,
         "from": "Palù del Fersina",
         "gpxUrl": "https://sentieri.sat.tn.it/download/lp/avp/avp01.gpx",
@@ -505,7 +505,7 @@
         "reportedGainM": 800,
         "reportedLossM": 250,
         "slug": "tappa-avp-01",
-        "sourceCheckedOn": "2026-12-30",
+        "sourceCheckedOn": "2026-12-31",
         "sourceFactsMethod": "verified_live_sat_official_stage_table",
         "sourceFetchDegraded": true,
         "sourceFetchDegradedOn": "2026-11-28",
@@ -517,7 +517,7 @@
         "sourceLicense": "ODbL-1.0",
         "sourceProvider": "SAT — Società degli Alpinisti Tridentini",
         "sourceReview": "SAT indica che il Rifugio Tonini è attualmente chiuso; verificare sempre accesso, stagione e alternative sulla fonte.",
-        "sourceReviewCheckedOn": "2026-12-30",
+        "sourceReviewCheckedOn": "2026-12-31",
         "sourceReviewUrl": "https://www.sat.tn.it/alta-via-del-porfido/",
         "sourceStageId": "AVP 01",
         "sourceTable": "official_stage_summary",
@@ -526,7 +526,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-12-30",
+        "detailCheckedOn": "2026-12-31",
         "detailVerified": true,
         "from": "Rifugio Sprugio Giovanni Tonini",
         "gpxUrl": "https://sentieri.sat.tn.it/download/lp/avp/avp02.gpx",
@@ -536,7 +536,7 @@
         "reportedGainM": 650,
         "reportedLossM": 600,
         "slug": "tappa-avp-02",
-        "sourceCheckedOn": "2026-12-30",
+        "sourceCheckedOn": "2026-12-31",
         "sourceFactsMethod": "verified_live_sat_official_stage_table",
         "sourceFetchDegraded": true,
         "sourceFetchDegradedOn": "2026-11-28",
@@ -548,7 +548,7 @@
         "sourceLicense": "ODbL-1.0",
         "sourceProvider": "SAT — Società degli Alpinisti Tridentini",
         "sourceReview": "SAT indica che il Rifugio Tonini è attualmente chiuso; verificare sempre accesso, stagione e alternative sulla fonte.",
-        "sourceReviewCheckedOn": "2026-12-30",
+        "sourceReviewCheckedOn": "2026-12-31",
         "sourceReviewUrl": "https://www.sat.tn.it/alta-via-del-porfido/",
         "sourceStageId": "AVP 02",
         "sourceTable": "official_stage_summary",
@@ -557,7 +557,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-12-30",
+        "detailCheckedOn": "2026-12-31",
         "detailVerified": true,
         "from": "Rifugio Sette Selle",
         "gpxUrl": "https://sentieri.sat.tn.it/download/lp/avp/avp03.gpx",
@@ -567,7 +567,7 @@
         "reportedGainM": 750,
         "reportedLossM": 1300,
         "slug": "tappa-avp-03",
-        "sourceCheckedOn": "2026-12-30",
+        "sourceCheckedOn": "2026-12-31",
         "sourceFactsMethod": "verified_live_sat_official_stage_table",
         "sourceFetchDegraded": true,
         "sourceFetchDegradedOn": "2026-11-28",
@@ -579,7 +579,7 @@
         "sourceLicense": "ODbL-1.0",
         "sourceProvider": "SAT — Società degli Alpinisti Tridentini",
         "sourceReview": "SAT indica che il Rifugio Tonini è attualmente chiuso; verificare sempre accesso, stagione e alternative sulla fonte.",
-        "sourceReviewCheckedOn": "2026-12-30",
+        "sourceReviewCheckedOn": "2026-12-31",
         "sourceReviewUrl": "https://www.sat.tn.it/alta-via-del-porfido/",
         "sourceStageId": "AVP 03",
         "sourceTable": "official_stage_summary",
@@ -588,7 +588,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-12-30",
+        "detailCheckedOn": "2026-12-31",
         "detailVerified": true,
         "from": "Rifugio Erterle",
         "gpxUrl": "https://sentieri.sat.tn.it/download/lp/avp/avp04.gpx",
@@ -598,7 +598,7 @@
         "reportedGainM": 1300,
         "reportedLossM": 1350,
         "slug": "tappa-avp-04",
-        "sourceCheckedOn": "2026-12-30",
+        "sourceCheckedOn": "2026-12-31",
         "sourceFactsMethod": "verified_live_sat_official_stage_table",
         "sourceFetchDegraded": true,
         "sourceFetchDegradedOn": "2026-11-28",
@@ -610,7 +610,7 @@
         "sourceLicense": "ODbL-1.0",
         "sourceProvider": "SAT — Società degli Alpinisti Tridentini",
         "sourceReview": "SAT indica che il Rifugio Tonini è attualmente chiuso; verificare sempre accesso, stagione e alternative sulla fonte.",
-        "sourceReviewCheckedOn": "2026-12-30",
+        "sourceReviewCheckedOn": "2026-12-31",
         "sourceReviewUrl": "https://www.sat.tn.it/alta-via-del-porfido/",
         "sourceStageId": "AVP 04",
         "sourceTable": "official_stage_summary",
@@ -5903,7 +5903,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-12-30",
+        "detailCheckedOn": "2026-12-31",
         "from": "Rifugio Rivetti",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_tappa_27_2.gpx",
         "number": 27,
@@ -5916,12 +5916,12 @@
         "sourceIndex": "https://www.piemonteoutdoor.it/it/attivita/escursionismo/gta-grande-traversata-delle-alpi-tratto-centro-piemonte",
         "sourceProvider": "PiemonteOutdoor",
         "sourceStageId": "GTA 27",
-        "sourceUrl": "https://www.piemonteoutdoor.it/index%2Ephp/it/attivita/escursionismo/gta-tappa-27-rifugio-rivetti-santuario-di-san-giovanni-dandorno",
+        "sourceUrl": "https://www.piemonteoutdoor.it/it/attivita/escursionismo/gta-tappa-27-rifugio-rivetti-santuario-di-san-giovanni-dandorno",
         "to": "Santuario di San Giovanni d'Andorno",
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-12-30",
+        "detailCheckedOn": "2026-12-31",
         "from": "Santuario di San Giovanni d'Andorno",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_tappa_28_0.gpx",
         "number": 28,
@@ -5934,12 +5934,12 @@
         "sourceIndex": "https://www.piemonteoutdoor.it/it/attivita/escursionismo/gta-grande-traversata-delle-alpi-tratto-centro-piemonte",
         "sourceProvider": "PiemonteOutdoor",
         "sourceStageId": "GTA 28",
-        "sourceUrl": "https://www.piemonteoutdoor.it/index%2Ephp/it/attivita/escursionismo/gta-tappa-28-santuario-di-san-giovanni-dandorno-santuario-di-oropa",
+        "sourceUrl": "https://www.piemonteoutdoor.it/it/attivita/escursionismo/gta-tappa-28-santuario-di-san-giovanni-dandorno-santuario-di-oropa",
         "to": "Santuario di Oropa",
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-12-30",
+        "detailCheckedOn": "2026-12-31",
         "from": "Santuario di Oropa",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_tappa29_0.gpx",
         "number": 29,
@@ -5952,12 +5952,12 @@
         "sourceIndex": "https://www.piemonteoutdoor.it/it/attivita/escursionismo/gta-grande-traversata-delle-alpi-tratto-centro-piemonte",
         "sourceProvider": "PiemonteOutdoor",
         "sourceStageId": "GTA 29",
-        "sourceUrl": "https://www.piemonteoutdoor.it/index%2Ephp/it/attivita/escursionismo/gta-tappa-29-santuario-di-oropa-rifugio-coda",
+        "sourceUrl": "https://www.piemonteoutdoor.it/it/attivita/escursionismo/gta-tappa-29-santuario-di-oropa-rifugio-coda",
         "to": "Rifugio Coda",
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-12-30",
+        "detailCheckedOn": "2026-12-31",
         "from": "Rifugio Coda",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa_30.gpx",
         "number": 30,
@@ -5970,12 +5970,12 @@
         "sourceIndex": "https://www.piemonteoutdoor.it/it/attivita/escursionismo/gta-grande-traversata-delle-alpi-tratto-centro-piemonte",
         "sourceProvider": "PiemonteOutdoor",
         "sourceStageId": "GTA 30",
-        "sourceUrl": "https://www.piemonteoutdoor.it/index%2Ephp/it/attivita/escursionismo/gta-tappa-30-rifugio-coda-quincinetto",
+        "sourceUrl": "https://www.piemonteoutdoor.it/it/attivita/escursionismo/gta-tappa-30-rifugio-coda-quincinetto",
         "to": "Quincinetto",
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-12-30",
+        "detailCheckedOn": "2026-12-31",
         "from": "Quincinetto centro",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_Tappa_31.gpx",
         "number": 31,
@@ -5988,12 +5988,12 @@
         "sourceIndex": "https://www.piemonteoutdoor.it/it/attivita/escursionismo/gta-grande-traversata-delle-alpi-tratto-centro-piemonte",
         "sourceProvider": "PiemonteOutdoor",
         "sourceStageId": "GTA 31",
-        "sourceUrl": "https://www.piemonteoutdoor.it/index%2Ephp/it/attivita/escursionismo/gta-tappa-31-quincinetto-centro-fraz-capanne-quincinetto",
+        "sourceUrl": "https://www.piemonteoutdoor.it/it/attivita/escursionismo/gta-tappa-31-quincinetto-centro-fraz-capanne-quincinetto",
         "to": "Fraz. Capanne (Quincinetto)",
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-12-30",
+        "detailCheckedOn": "2026-12-31",
         "from": "Le Capanne di Quincinetto",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_tappa_32.gpx",
         "number": 32,
@@ -6006,12 +6006,12 @@
         "sourceIndex": "https://www.piemonteoutdoor.it/it/attivita/escursionismo/gta-grande-traversata-delle-alpi-tratto-centro-piemonte",
         "sourceProvider": "PiemonteOutdoor",
         "sourceStageId": "GTA 32",
-        "sourceUrl": "https://www.piemonteoutdoor.it/index%2Ephp/it/attivita/escursionismo/gta-tappa-32-le-capanne-di-quincinetto-frazione-fondo-di-traversella",
+        "sourceUrl": "https://www.piemonteoutdoor.it/it/attivita/escursionismo/gta-tappa-32-le-capanne-di-quincinetto-frazione-fondo-di-traversella",
         "to": "Frazione Fondo di Traversella",
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-12-30",
+        "detailCheckedOn": "2026-12-31",
         "from": "Frazione Fondo di Traversella",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_tappa_33_1.gpx",
         "number": 33,
@@ -6024,12 +6024,12 @@
         "sourceIndex": "https://www.piemonteoutdoor.it/it/attivita/escursionismo/gta-grande-traversata-delle-alpi-tratto-centro-piemonte",
         "sourceProvider": "PiemonteOutdoor",
         "sourceStageId": "GTA 33",
-        "sourceUrl": "https://www.piemonteoutdoor.it/index%2Ephp/it/attivita/escursionismo/gta-tappa-33-frazione-fondo-di-traversella-frazione-piamprato-di-valprato",
+        "sourceUrl": "https://www.piemonteoutdoor.it/it/attivita/escursionismo/gta-tappa-33-frazione-fondo-di-traversella-frazione-piamprato-di-valprato",
         "to": "Frazione Piamprato di Valprato Soana",
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-12-30",
+        "detailCheckedOn": "2026-12-31",
         "from": "Piamprato",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_tappa_34.gpx",
         "number": 34,
@@ -6042,12 +6042,12 @@
         "sourceIndex": "https://www.piemonteoutdoor.it/it/attivita/escursionismo/gta-grande-traversata-delle-alpi-tratto-centro-piemonte",
         "sourceProvider": "PiemonteOutdoor",
         "sourceStageId": "GTA 34",
-        "sourceUrl": "https://www.piemonteoutdoor.it/index%2Ephp/it/attivita/escursionismo/gta-tappa-34-piamprato-ronco-canavese",
+        "sourceUrl": "https://www.piemonteoutdoor.it/it/attivita/escursionismo/gta-tappa-34-piamprato-ronco-canavese",
         "to": "Ronco Canavese",
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-12-30",
+        "detailCheckedOn": "2026-12-31",
         "from": "Ronco Canavese",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_tappa_35_0.gpx",
         "number": 35,
@@ -6060,12 +6060,12 @@
         "sourceIndex": "https://www.piemonteoutdoor.it/it/attivita/escursionismo/gta-grande-traversata-delle-alpi-tratto-centro-piemonte",
         "sourceProvider": "PiemonteOutdoor",
         "sourceStageId": "GTA 35",
-        "sourceUrl": "https://www.piemonteoutdoor.it/index%2Ephp/it/attivita/escursionismo/gta-tappa-35-ronco-canavese-talosio",
+        "sourceUrl": "https://www.piemonteoutdoor.it/it/attivita/escursionismo/gta-tappa-35-ronco-canavese-talosio",
         "to": "Talosio",
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-12-30",
+        "detailCheckedOn": "2026-12-31",
         "from": "Frazione Talosio di Ribordone",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_tappa_36_0.gpx",
         "number": 36,
@@ -6078,12 +6078,12 @@
         "sourceIndex": "https://www.piemonteoutdoor.it/it/attivita/escursionismo/gta-grande-traversata-delle-alpi-tratto-centro-piemonte",
         "sourceProvider": "PiemonteOutdoor",
         "sourceStageId": "GTA 36",
-        "sourceUrl": "https://www.piemonteoutdoor.it/index%2Ephp/it/attivita/escursionismo/gta-tappa-36-frazione-talosio-di-ribordone-frazione-san-lorenzo-di-locana",
+        "sourceUrl": "https://www.piemonteoutdoor.it/it/attivita/escursionismo/gta-tappa-36-frazione-talosio-di-ribordone-frazione-san-lorenzo-di-locana",
         "to": "Frazione San Lorenzo di Locana",
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-12-30",
+        "detailCheckedOn": "2026-12-31",
         "from": "Frazione San Lorenzo di Locana",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_tappa_37_0.gpx",
         "number": 37,
@@ -6096,12 +6096,12 @@
         "sourceIndex": "https://www.piemonteoutdoor.it/it/attivita/escursionismo/gta-grande-traversata-delle-alpi-tratto-centro-piemonte",
         "sourceProvider": "PiemonteOutdoor",
         "sourceStageId": "GTA 37",
-        "sourceUrl": "https://www.piemonteoutdoor.it/index%2Ephp/it/attivita/escursionismo/gta-tappa-37-frazione-san-lorenzo-di-locana-noasca",
+        "sourceUrl": "https://www.piemonteoutdoor.it/it/attivita/escursionismo/gta-tappa-37-frazione-san-lorenzo-di-locana-noasca",
         "to": "Noasca",
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-12-30",
+        "detailCheckedOn": "2026-12-31",
         "from": "Noasca",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_tappa_38_0.gpx",
         "number": 38,
@@ -6114,12 +6114,12 @@
         "sourceIndex": "https://www.piemonteoutdoor.it/it/attivita/escursionismo/gta-grande-traversata-delle-alpi-tratto-centro-piemonte",
         "sourceProvider": "PiemonteOutdoor",
         "sourceStageId": "GTA 38",
-        "sourceUrl": "https://www.piemonteoutdoor.it/index%2Ephp/it/attivita/escursionismo/gta-tappa-38-noasca-borgata-brengi-di-ceresole-reale",
+        "sourceUrl": "https://www.piemonteoutdoor.it/it/attivita/escursionismo/gta-tappa-38-noasca-borgata-brengi-di-ceresole-reale",
         "to": "Borgata Brengi di Ceresole Reale",
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-12-30",
+        "detailCheckedOn": "2026-12-31",
         "from": "Borgata Brengi di Ceresole Reale",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_tappa_39_0.gpx",
         "number": 39,
@@ -6132,12 +6132,12 @@
         "sourceIndex": "https://www.piemonteoutdoor.it/it/attivita/escursionismo/gta-grande-traversata-delle-alpi-tratto-centro-piemonte",
         "sourceProvider": "PiemonteOutdoor",
         "sourceStageId": "GTA 39",
-        "sourceUrl": "https://www.piemonteoutdoor.it/index%2Ephp/it/attivita/escursionismo/gta-tappa-39-borgata-brengi-di-ceresole-reale-frazione-pialpetta-di",
+        "sourceUrl": "https://www.piemonteoutdoor.it/it/attivita/escursionismo/gta-tappa-39-borgata-brengi-di-ceresole-reale-frazione-pialpetta-di",
         "to": "Frazione Pialpetta di Groscavallo",
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-12-30",
+        "detailCheckedOn": "2026-12-31",
         "from": "Frazione Pialpetta di Groscavallo",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_tappa_40_0.gpx",
         "number": 40,
@@ -6150,12 +6150,12 @@
         "sourceIndex": "https://www.piemonteoutdoor.it/it/attivita/escursionismo/gta-grande-traversata-delle-alpi-tratto-centro-piemonte",
         "sourceProvider": "PiemonteOutdoor",
         "sourceStageId": "GTA 40",
-        "sourceUrl": "https://www.piemonteoutdoor.it/index%2Ephp/it/attivita/escursionismo/gta-tappa-40-frazione-pialpetta-di-groscavallo-balme",
+        "sourceUrl": "https://www.piemonteoutdoor.it/it/attivita/escursionismo/gta-tappa-40-frazione-pialpetta-di-groscavallo-balme",
         "to": "Balme",
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-12-30",
+        "detailCheckedOn": "2026-12-31",
         "from": "Balme",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_tappa_41_0.gpx",
         "number": 41,
@@ -6168,12 +6168,12 @@
         "sourceIndex": "https://www.piemonteoutdoor.it/it/attivita/escursionismo/gta-grande-traversata-delle-alpi-tratto-centro-piemonte",
         "sourceProvider": "PiemonteOutdoor",
         "sourceStageId": "GTA 41",
-        "sourceUrl": "https://www.piemonteoutdoor.it/index%2Ephp/it/attivita/escursionismo/gta-tappa-41-balme-frazione-villaretto-di-usseglio",
+        "sourceUrl": "https://www.piemonteoutdoor.it/it/attivita/escursionismo/gta-tappa-41-balme-frazione-villaretto-di-usseglio",
         "to": "Frazione Villaretto di Usseglio",
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-12-30",
+        "detailCheckedOn": "2026-12-31",
         "from": "Frazione Villaretto di Usseglio",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_tappa_42_0.gpx",
         "number": 42,
@@ -6186,12 +6186,12 @@
         "sourceIndex": "https://www.piemonteoutdoor.it/it/attivita/escursionismo/gta-grande-traversata-delle-alpi-tratto-centro-piemonte",
         "sourceProvider": "PiemonteOutdoor",
         "sourceStageId": "GTA 42",
-        "sourceUrl": "https://www.piemonteoutdoor.it/index%2Ephp/it/attivita/escursionismo/gta-tappa-42-frazione-villaretto-di-usseglio-localita-malciaussia-di",
+        "sourceUrl": "https://www.piemonteoutdoor.it/it/attivita/escursionismo/gta-tappa-42-frazione-villaretto-di-usseglio-localita-malciaussia-di",
         "to": "Località Malciaussia di Usseglio",
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-12-30",
+        "detailCheckedOn": "2026-12-31",
         "from": "Località Malciaussia di Usseglio",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_tappa_43_0.gpx",
         "number": 43,
@@ -6204,12 +6204,12 @@
         "sourceIndex": "https://www.piemonteoutdoor.it/it/attivita/escursionismo/gta-grande-traversata-delle-alpi-tratto-centro-piemonte",
         "sourceProvider": "PiemonteOutdoor",
         "sourceStageId": "GTA 43",
-        "sourceUrl": "https://www.piemonteoutdoor.it/index%2Ephp/it/attivita/escursionismo/gta-tappa-43-localita-malciaussia-di-usseglio-borgata-trucco-di-mompantero",
+        "sourceUrl": "https://www.piemonteoutdoor.it/it/attivita/escursionismo/gta-tappa-43-localita-malciaussia-di-usseglio-borgata-trucco-di-mompantero",
         "to": "Borgata Trucco di Mompantero",
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-12-30",
+        "detailCheckedOn": "2026-12-31",
         "from": "Borgata Trucco di Mompantero",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_tappa_44_0.gpx",
         "number": 44,
@@ -6222,12 +6222,12 @@
         "sourceIndex": "https://www.piemonteoutdoor.it/it/attivita/escursionismo/gta-grande-traversata-delle-alpi-tratto-centro-piemonte",
         "sourceProvider": "PiemonteOutdoor",
         "sourceStageId": "GTA 44",
-        "sourceUrl": "https://www.piemonteoutdoor.it/index%2Ephp/it/attivita/escursionismo/gta-tappa-44-borgata-trucco-di-mompantero-susa",
+        "sourceUrl": "https://www.piemonteoutdoor.it/it/attivita/escursionismo/gta-tappa-44-borgata-trucco-di-mompantero-susa",
         "to": "Susa",
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-12-30",
+        "detailCheckedOn": "2026-12-31",
         "from": "Susa stazione",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_tappa_44A_0.gpx",
         "mainStageSlug": "tappa-gta-44",
@@ -6241,13 +6241,13 @@
         "sourceIndex": "https://www.piemonteoutdoor.it/it/attivita/escursionismo/gta-grande-traversata-delle-alpi-tratto-centro-piemonte",
         "sourceProvider": "PiemonteOutdoor",
         "sourceStageId": "GTA 44A",
-        "sourceUrl": "https://www.piemonteoutdoor.it/index%2Ephp/it/attivita/escursionismo/gta-tappa-44a-susa-stazione-alpe-toglie-mattie",
+        "sourceUrl": "https://www.piemonteoutdoor.it/it/attivita/escursionismo/gta-tappa-44a-susa-stazione-alpe-toglie-mattie",
         "to": "Alpe Toglie (Mattie)",
         "type": "documented_variant",
         "variantLabel": "GTA 44A"
       },
       {
-        "detailCheckedOn": "2026-12-30",
+        "detailCheckedOn": "2026-12-31",
         "from": "Alpe Toglie (Mattie)",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_tappa_44B_0.gpx",
         "mainStageSlug": "tappa-gta-44",
@@ -6261,13 +6261,13 @@
         "sourceIndex": "https://www.piemonteoutdoor.it/it/attivita/escursionismo/gta-grande-traversata-delle-alpi-tratto-centro-piemonte",
         "sourceProvider": "PiemonteOutdoor",
         "sourceStageId": "GTA 44B",
-        "sourceUrl": "https://www.piemonteoutdoor.it/index%2Ephp/it/attivita/escursionismo/gta-tappa-44b-alpe-toglie-mattie-usseaux",
+        "sourceUrl": "https://www.piemonteoutdoor.it/it/attivita/escursionismo/gta-tappa-44b-alpe-toglie-mattie-usseaux",
         "to": "Usseaux",
         "type": "documented_variant",
         "variantLabel": "GTA 44B"
       },
       {
-        "detailCheckedOn": "2026-12-30",
+        "detailCheckedOn": "2026-12-31",
         "from": "Susa stazione",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_tappa_45_1.gpx",
         "number": 45,
@@ -6280,12 +6280,12 @@
         "sourceIndex": "https://www.piemonteoutdoor.it/it/attivita/escursionismo/gta-grande-traversata-delle-alpi-tratto-centro-piemonte",
         "sourceProvider": "PiemonteOutdoor",
         "sourceStageId": "GTA 45",
-        "sourceUrl": "https://www.piemonteoutdoor.it/index%2Ephp/it/attivita/escursionismo/gta-tappa-45-susa-stazione-rifugio-arlaud",
+        "sourceUrl": "https://www.piemonteoutdoor.it/it/attivita/escursionismo/gta-tappa-45-susa-stazione-rifugio-arlaud",
         "to": "Rifugio Arlaud",
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-12-30",
+        "detailCheckedOn": "2026-12-31",
         "from": "Rifugio Arlaud",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_tappa_46.gpx",
         "number": 46,
@@ -6298,12 +6298,12 @@
         "sourceIndex": "https://www.piemonteoutdoor.it/it/attivita/escursionismo/gta-grande-traversata-delle-alpi-tratto-centro-piemonte",
         "sourceProvider": "PiemonteOutdoor",
         "sourceStageId": "GTA 46",
-        "sourceUrl": "https://www.piemonteoutdoor.it/index%2Ephp/it/attivita/escursionismo/gta-tappa-46-rifugio-arlaud-usseaux",
+        "sourceUrl": "https://www.piemonteoutdoor.it/it/attivita/escursionismo/gta-tappa-46-rifugio-arlaud-usseaux",
         "to": "Usseaux",
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-12-30",
+        "detailCheckedOn": "2026-12-31",
         "from": "Usseaux",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_tappa_47_0.gpx",
         "number": 47,
@@ -6316,12 +6316,12 @@
         "sourceIndex": "https://www.piemonteoutdoor.it/it/attivita/escursionismo/gta-grande-traversata-delle-alpi-tratto-centro-piemonte",
         "sourceProvider": "PiemonteOutdoor",
         "sourceStageId": "GTA 47",
-        "sourceUrl": "https://www.piemonteoutdoor.it/index%2Ephp/it/attivita/escursionismo/gta-tappa-47-usseaux-massello",
+        "sourceUrl": "https://www.piemonteoutdoor.it/it/attivita/escursionismo/gta-tappa-47-usseaux-massello",
         "to": "Massello",
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-12-30",
+        "detailCheckedOn": "2026-12-31",
         "from": "Massello",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_tappa_48_0.gpx",
         "number": 48,
@@ -6334,12 +6334,12 @@
         "sourceIndex": "https://www.piemonteoutdoor.it/it/attivita/escursionismo/gta-grande-traversata-delle-alpi-tratto-centro-piemonte",
         "sourceProvider": "PiemonteOutdoor",
         "sourceStageId": "GTA 48",
-        "sourceUrl": "https://www.piemonteoutdoor.it/index%2Ephp/it/attivita/escursionismo/gta-tappa-48-massello-ghigo-di-prali",
+        "sourceUrl": "https://www.piemonteoutdoor.it/it/attivita/escursionismo/gta-tappa-48-massello-ghigo-di-prali",
         "to": "Ghigo di Prali",
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-12-30",
+        "detailCheckedOn": "2026-12-31",
         "from": "Ghigo di Prali",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_tappa_49_0.gpx",
         "number": 49,
@@ -6352,12 +6352,12 @@
         "sourceIndex": "https://www.piemonteoutdoor.it/it/attivita/escursionismo/gta-grande-traversata-delle-alpi-tratto-centro-piemonte",
         "sourceProvider": "PiemonteOutdoor",
         "sourceStageId": "GTA 49",
-        "sourceUrl": "https://www.piemonteoutdoor.it/index%2Ephp/it/attivita/escursionismo/gta-tappa-49-ghigo-di-prali-villanova-pellice",
+        "sourceUrl": "https://www.piemonteoutdoor.it/it/attivita/escursionismo/gta-tappa-49-ghigo-di-prali-villanova-pellice",
         "to": "Villanova Pellice",
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-12-30",
+        "detailCheckedOn": "2026-12-31",
         "from": "Villanova Pellice",
         "gpxUrl": "https://www.piemonteoutdoor.it/sites/default/files/attivita/gpx/GTA_tappa_50_0.gpx",
         "number": 50,
@@ -6370,7 +6370,7 @@
         "sourceIndex": "https://www.piemonteoutdoor.it/it/attivita/escursionismo/gta-grande-traversata-delle-alpi-tratto-centro-piemonte",
         "sourceProvider": "PiemonteOutdoor",
         "sourceStageId": "GTA 50",
-        "sourceUrl": "https://www.piemonteoutdoor.it/index%2Ephp/it/attivita/escursionismo/gta-tappa-50-villanova-pellice-rifugio-barbara-lowrie",
+        "sourceUrl": "https://www.piemonteoutdoor.it/it/attivita/escursionismo/gta-tappa-50-villanova-pellice-rifugio-barbara-lowrie",
         "to": "Rifugio Barbara Lowrie",
         "type": "source_published_stage"
       },
@@ -20953,7 +20953,7 @@
     ],
     "sentiero-san-vili": [
       {
-        "detailCheckedOn": "2026-12-30",
+        "detailCheckedOn": "2026-12-31",
         "detailVerified": true,
         "from": "Trento/Cattedrale S. Vigilio",
         "gpxUrl": "https://sentieri.sat.tn.it/download/lp/sv/sva01.gpx",
@@ -20964,7 +20964,7 @@
         "reportedGainM": 1060,
         "reportedLossM": 543,
         "slug": "variante-sva-01",
-        "sourceCheckedOn": "2026-12-30",
+        "sourceCheckedOn": "2026-12-31",
         "sourceFactsMethod": "verified_live_sat_official_stage_table",
         "sourceFetchDegraded": true,
         "sourceFetchDegradedOn": "2026-11-28",
@@ -20983,7 +20983,7 @@
         "type": "documented_variant"
       },
       {
-        "detailCheckedOn": "2026-12-30",
+        "detailCheckedOn": "2026-12-31",
         "detailVerified": true,
         "from": "Trento/Cattedrale S. Vigilio",
         "gpxUrl": "https://sentieri.sat.tn.it/download/lp/sv/svb01.gpx",
@@ -20993,7 +20993,7 @@
         "reportedGainM": 668,
         "reportedLossM": 236,
         "slug": "tappa-svb-01",
-        "sourceCheckedOn": "2026-12-30",
+        "sourceCheckedOn": "2026-12-31",
         "sourceFactsMethod": "verified_live_sat_official_stage_table",
         "sourceFetchDegraded": true,
         "sourceFetchDegradedOn": "2026-11-28",
@@ -21012,7 +21012,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-12-30",
+        "detailCheckedOn": "2026-12-31",
         "detailVerified": true,
         "from": "Monte Terlago",
         "gpxUrl": "https://sentieri.sat.tn.it/download/lp/sv/sva02.gpx",
@@ -21023,7 +21023,7 @@
         "reportedGainM": 928,
         "reportedLossM": 909,
         "slug": "variante-sva-02",
-        "sourceCheckedOn": "2026-12-30",
+        "sourceCheckedOn": "2026-12-31",
         "sourceFactsMethod": "verified_live_sat_official_stage_table",
         "sourceFetchDegraded": true,
         "sourceFetchDegradedOn": "2026-11-28",
@@ -21042,7 +21042,7 @@
         "type": "documented_variant"
       },
       {
-        "detailCheckedOn": "2026-12-30",
+        "detailCheckedOn": "2026-12-31",
         "detailVerified": true,
         "from": "Sopramonte",
         "gpxUrl": "https://sentieri.sat.tn.it/download/lp/sv/svb02.gpx",
@@ -21052,7 +21052,7 @@
         "reportedGainM": 252,
         "reportedLossM": 630,
         "slug": "tappa-svb-02",
-        "sourceCheckedOn": "2026-12-30",
+        "sourceCheckedOn": "2026-12-31",
         "sourceFactsMethod": "verified_live_sat_official_stage_table",
         "sourceFetchDegraded": true,
         "sourceFetchDegradedOn": "2026-11-28",
@@ -21071,7 +21071,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-12-30",
+        "detailCheckedOn": "2026-12-31",
         "detailVerified": true,
         "from": "San Lorenzo in Banale",
         "gpxUrl": "https://sentieri.sat.tn.it/download/lp/sv/sva03.gpx",
@@ -21082,7 +21082,7 @@
         "reportedGainM": 1078,
         "reportedLossM": 863,
         "slug": "variante-sva-03",
-        "sourceCheckedOn": "2026-12-30",
+        "sourceCheckedOn": "2026-12-31",
         "sourceFactsMethod": "verified_live_sat_official_stage_table",
         "sourceFetchDegraded": true,
         "sourceFetchDegradedOn": "2026-11-28",
@@ -21101,7 +21101,7 @@
         "type": "documented_variant"
       },
       {
-        "detailCheckedOn": "2026-12-30",
+        "detailCheckedOn": "2026-12-31",
         "detailVerified": true,
         "from": "Due Laghi/Toblino",
         "gpxUrl": "https://sentieri.sat.tn.it/download/lp/sv/svb03.gpx",
@@ -21111,7 +21111,7 @@
         "reportedGainM": 764,
         "reportedLossM": 282,
         "slug": "tappa-svb-03",
-        "sourceCheckedOn": "2026-12-30",
+        "sourceCheckedOn": "2026-12-31",
         "sourceFactsMethod": "verified_live_sat_official_stage_table",
         "sourceFetchDegraded": true,
         "sourceFetchDegradedOn": "2026-11-28",
@@ -21141,7 +21141,7 @@
         "reportedLossM": 968,
         "reviewRequired": true,
         "slug": "variante-sva-04",
-        "sourceCheckedOn": "2026-12-30",
+        "sourceCheckedOn": "2026-12-31",
         "sourceConflict": "Nella sintesi Alto la tappa 4 è San Lorenzo in Banale–Saone, mentre l'elenco Alto descrittivo indica Larzana di Montagne–Caderzone Terme. Identità non conciliata.",
         "sourceFactsMethod": "manual_official_SAT_source_row_review",
         "sourceGpxEvidenceMethod": "exact_link_published_on_official_SAT_page",
@@ -21160,7 +21160,7 @@
         "type": "documented_variant"
       },
       {
-        "detailCheckedOn": "2026-12-30",
+        "detailCheckedOn": "2026-12-31",
         "detailVerified": true,
         "from": "San Lorenzo in Banale",
         "gpxUrl": "https://sentieri.sat.tn.it/download/lp/sv/svb04.gpx",
@@ -21170,7 +21170,7 @@
         "reportedGainM": 681,
         "reportedLossM": 915,
         "slug": "tappa-svb-04",
-        "sourceCheckedOn": "2026-12-30",
+        "sourceCheckedOn": "2026-12-31",
         "sourceFactsMethod": "verified_live_sat_official_stage_table",
         "sourceFetchDegraded": true,
         "sourceFetchDegradedOn": "2026-11-28",
@@ -21189,7 +21189,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-12-30",
+        "detailCheckedOn": "2026-12-31",
         "detailVerified": true,
         "from": "Caderzone",
         "gpxUrl": "https://sentieri.sat.tn.it/download/lp/sv/sva05.gpx",
@@ -21200,7 +21200,7 @@
         "reportedGainM": 909,
         "reportedLossM": 128,
         "slug": "variante-sva-05",
-        "sourceCheckedOn": "2026-12-30",
+        "sourceCheckedOn": "2026-12-31",
         "sourceFactsMethod": "verified_live_sat_official_stage_table",
         "sourceFetchDegraded": true,
         "sourceFetchDegradedOn": "2026-11-28",
@@ -21219,7 +21219,7 @@
         "type": "documented_variant"
       },
       {
-        "detailCheckedOn": "2026-12-30",
+        "detailCheckedOn": "2026-12-31",
         "detailVerified": true,
         "from": "Saone",
         "gpxUrl": "https://sentieri.sat.tn.it/download/lp/sv/svb05.gpx",
@@ -21229,7 +21229,7 @@
         "reportedGainM": 498,
         "reportedLossM": 263,
         "slug": "tappa-svb-05",
-        "sourceCheckedOn": "2026-12-30",
+        "sourceCheckedOn": "2026-12-31",
         "sourceFactsMethod": "verified_live_sat_official_stage_table",
         "sourceFetchDegraded": true,
         "sourceFetchDegradedOn": "2026-11-28",
@@ -21248,7 +21248,7 @@
         "type": "source_published_stage"
       },
       {
-        "detailCheckedOn": "2026-12-30",
+        "detailCheckedOn": "2026-12-31",
         "detailVerified": true,
         "from": "Caderzone",
         "gpxUrl": "https://sentieri.sat.tn.it/download/lp/sv/svb06.gpx",
@@ -21258,7 +21258,7 @@
         "reportedGainM": 909,
         "reportedLossM": 128,
         "slug": "tappa-svb-06",
-        "sourceCheckedOn": "2026-12-30",
+        "sourceCheckedOn": "2026-12-31",
         "sourceFactsMethod": "verified_live_sat_official_stage_table",
         "sourceFetchDegraded": true,
         "sourceFetchDegradedOn": "2026-11-28",
@@ -21580,10 +21580,10 @@
         "number": 12,
         "reportedDurationMinutes": 350,
         "slug": "tappa-tmb-12",
-        "sourceFactsMethod": "independently_audited_regional_stage_index_snapshot",
+        "sourceFactsMethod": "verified_regional_index_row",
         "sourceFetchDegraded": true,
         "sourceIndex": "https://www.lovevda.it/en/sport/trekking/international-tours/tour-du-mont-blanc",
-        "sourceIndexVerifiedOn": "2026-11-29",
+        "sourceIndexVerifiedOn": "2026-12-31",
         "sourceLicence": "metadata-only",
         "sourcePageFrom": "Elisabetta Soldini Refuge",
         "sourcePageTitle": "Elisabetta Soldini Refuge - Courmayeur",
