@@ -52,6 +52,11 @@ export function makeReleaseDelta(pack){
   if(!isPublisherDataset(f?.path)||entries.has(f.path)||!(/^[a-f0-9]{64}$/.test(f.base_sha256??''))||f.data===null||typeof f.data!=='object')throw Error('Unmapped or invalid publisher file');
   entries.set(f.path,f);
  }
+ // The approved CMS description is also the public SEO text. It is not
+ // a mutation of the imported source record or a second editable field.
+ const editorialDescriptions=new Map((pack.plan.requests??[]).filter(q=>
+  typeof q.legacy_content?.description==='string'&&q.legacy_content.description.trim()&&q.legacy_content.description.length<=2000
+ ).map(q=>[q.kind+':'+q.atlas_id,q.legacy_content.description.trim()]));
  const applied=new Set();
  function apply(path,before){
   const next=entries.get(path);if(!next)return before;
@@ -59,6 +64,7 @@ export function makeReleaseDelta(pack){
   applied.add(path);return upgradeShelterFactProvenance(path,before,next.data,pack.plan.requests);
  }
  return {
+  editorialDescription(kind,atlasId){return editorialDescriptions.get(kind+':'+atlasId)??null;},
   applyDirect(dataDir){
    // Verify every direct file before writing any; runner is disposable.
    const edits=[];

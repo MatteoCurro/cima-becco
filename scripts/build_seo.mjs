@@ -1348,7 +1348,12 @@ function writePlaceAlias(place){
 // Pagine SEO locali per rifugi, bivacchi e borghi OSM con coordinate e percorsi verificati vicini.
 // Evita pagine seriali prive di contenuto: i borghi senza sentieri o fonte propria
 // restano consultabili nell'app ma non vengono generati come pagine indicizzabili.
-for (const place of alpinePlaces) {
+for (const originalPlace of alpinePlaces) {
+  // Same approved description as the CMS dossier, rendered in the initial
+  // HTML as well as the client-side overlay; the source dataset stays intact.
+  const editorialIdentity=shelterEditorialIdentity(originalPlace);
+  const approvedDescription=editorialIdentity&&atlasReleaseDelta?.editorialDescription(editorialIdentity.kind,editorialIdentity.atlasId);
+  const place=approvedDescription?{...originalPlace,description:approvedDescription,shortSummary:approvedDescription}:originalPlace;
   const isVerifiedSettlement=place.kind==='borgo'&&
     (place.subtype==='centro_abitato'||place.subtype==='nucleo_abitato'||
      place.subtype==='abitato_osm_non_classificato') &&
@@ -1422,7 +1427,7 @@ for (const place of alpinePlaces) {
     path:canonicalPath.replace(/^\//,''),
     noindex:Boolean(place.subtype==='rural_type_unverified' || (place.sourceIds?.official && place.quality?.gate!=='G2')) ||
       (place.kind==='borgo' && !related.length && !place.website && !place.description && !place.photo) ||
-      (isCaiOnly && knownCaiFacts<5 && (!place.description || place.description.length < 100) && !photo),
+      (isCaiOnly && knownCaiFacts<5 && (!originalPlace.description || originalPlace.description.length < 100) && !photo),
     title:`${place.name} · ${place.subtype==='rural_type_unverified'?'Malga o casera':place.subtype==='support_point'?'Malga e ristoro':place.kind==='rifugio'?'Rifugio':place.kind==='bivacco'?'Bivacco':'Paese'}, altitudine, sentieri e meteo | Cima Becco`,
     description:(isHut?description:place.description||place.name+' è una località nell’Atlante Cima Becco. Consulta la posizione e le informazioni documentate.').slice(0,285),
     seo:{kind:isHut?'hut':'settlement',name:place.name,displayName:isHut?aliases.find(a=>!a.historical&&/^(?:rifugio|bivacco)\b/i.test(a.value))?.value:undefined,label:place.subtype==='rural_type_unverified'?'Malga o casera':place.subtype==='support_point'?'Malga e ristoro':place.kind==='rifugio'?'Rifugio':place.kind==='bivacco'?'Bivacco':'Località',territory:place.administrativeHierarchy?.municipalityName||territory.find(t=>t.key==='municipalityNameReported')?.name||place.administrativeHierarchy?.province||place.administrativeHierarchy?.region,elevation:place.elevationM,estimated:place.elevationSource==='dem',beds:refugeBeds,services:refugeServices.filter(s=>s.value===true).map(s=>s.label),relatedCount:related.length,nearbyName:nearbyVillage?.place.name,specificDescription:place.description,point:{lat:place.lat,lng:place.lng}},
