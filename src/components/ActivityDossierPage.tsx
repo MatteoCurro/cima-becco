@@ -1,3 +1,4 @@
+import {useExactEditorialDescription, ExactEditorialDescription} from './ExactEditorialDescription';
 import {AtlasEditorialIntro} from './AtlasEditorialPublished';
 import {SolarExposure} from './SolarExposure';
 import {useEffect,useState} from 'react';
@@ -41,6 +42,7 @@ function PersonDossier({person}:{person:PersonIndexEntry}){
 
 function RouteDossierContents({entry,kind}:{entry:RouteDossier;kind:ActivityDirectoryKind}){
  usePageTitle(entry.name);
+ const approved=useExactEditorialDescription(kind==='itinerari'?'itinerary':kind==='sci-alpinismo'?'ski':'alpine',entry.path);
  const [tracks,setTracks]=useState<Route[]>(NO_TRACKS);
  const [status,setStatus]=useState<'loading'|'ready'|'missing'>('loading');
  const [cursor,setCursor]=useState<[number,number]|null>(null);
@@ -65,13 +67,13 @@ function RouteDossierContents({entry,kind}:{entry:RouteDossier;kind:ActivityDire
  const profile=tracks.filter(t=>t.elevationAvailable);
  if(profile.length)sections.unshift({id:'altimetria',title:'Profilo altimetrico',content:<>{tracks.length>1&&<p>Segmenti separati: nessun collegamento artificiale tra le parti.</p>}{tracks.map((track,i)=>track.elevationAvailable?<section key={track.slug}>{tracks.length>1&&<h3>Segmento {i+1}</h3>}<ElevationProfile points={track.coordinates} onHoverIndex={index=>{const p=index===null?null:track.coordinates[index];setCursor(p?[p[0],p[1]]:null);}}/></section>:null)}</>});
  if(status==='loading'||status==='missing')sections.push({id:'tracciato',title:'Tracciato GPX',content:<p>{status==='loading'?'Caricamento della traccia…':'Anteprima cartografica non disponibile.'}</p>});
- return <DossierPageShell category={kind} backHref={directoryHref('/'+kind+'/')} backLabel={'Tutti i percorsi · '+sectionTitle(kind)} stageLabel="Traccia cartografica" railLabel="Dossier del percorso"
+ return <DossierPageShell category={kind} editorialDescriptionInBody={Boolean(approved)} backHref={directoryHref('/'+kind+'/')} backLabel={'Tutti i percorsi · '+sectionTitle(kind)} stageLabel="Traccia cartografica" railLabel="Dossier del percorso"
   stage={<div className="cbv1-detail-map"><MapContextLabel kicker="MAPPA DEL PERCORSO" title={entry.name}/>
    <AlpineAtlasMap places={NO_PLACES} kind="borgo" presentation="detail" pitch={0} initialBasemap="topo"
     routes={tracks} height="100%" caption={entry.name} hoverPoint={cursor}
     selectedPoint={status==='ready'?null:{lat:entry.coordinate[1],lng:entry.coordinate[0],name:'Inizio traccia'}}/>
   </div>}>
-  <DossierTemplate eyebrow={sectionTitle(kind).toLocaleUpperCase('it-IT')} title={entry.name}
+  <DossierTemplate eyebrow={sectionTitle(kind).toLocaleUpperCase('it-IT')} title={entry.name} summary={approved?<ExactEditorialDescription data={approved}/>:undefined}
    metrics={<DetailMetrics items={metrics} label="Metriche geometriche"/>}
    actions={entry.gpxPath&&<a className="cbv1-action-primary" href={directoryHref('/'+entry.gpxPath)} download><AtlasIcon name="route"/> Scarica GPX</a>}
    sections={sections}/>
