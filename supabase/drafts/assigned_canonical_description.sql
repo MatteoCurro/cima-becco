@@ -53,7 +53,7 @@ begin
   end if;
  elsif v_stage is not null then v_state:='busy';
  elsif v_head is distinct from v_active.revision_id and not (
-  v_active.revision_id is null and v_head is not null and v_head=v_legacy.published_revision_id
+  v_active.revision_id is null and v_head is not null and v_head is not distinct from v_legacy.published_revision_id
   and v_fields='{}'::jsonb and coalesce(v_current,'{}'::jsonb)-'description'-'description_v1'='{}'::jsonb
  ) then v_state:='blocked';
  elsif v_active.base_content_md5 is not null and v_active.base_content_md5<>v_base then v_state:='blocked';
