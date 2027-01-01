@@ -1,0 +1,22 @@
+import {afterEach,expect,it,vi} from 'vitest';
+import {cleanup,render,screen,act} from '@testing-library/react';
+import {AtlasEditorialPublished} from './AtlasEditorialPublished';
+import {editorialSeedTag} from '../lib/atlasEditorialSeed.mjs';
+vi.mock('./AtlasRelated',()=>({AtlasRelated:()=>null}));
+afterEach(()=>{cleanup();document.getElementById('cb-atlas-editorial-seed')?.remove();vi.unstubAllGlobals();window.history.replaceState(null,'','/');});
+it('does not duplicate the promoted cover, but still renders additional gallery photos',async()=>{
+ const path='/borghi/osm-n-1385127392/';
+ window.history.replaceState(null,'',path);
+ const cover={url:'/media/atlas-editorial/'+'a'.repeat(64)+'.jpg',role:'cover',author:'Autore',license:'CC-BY-SA-4.0',caption:'Gares cover',routes:[]};
+ const gallery={...cover,url:'/media/atlas-editorial/'+'b'.repeat(64)+'.jpg',role:'gallery',caption:'Altra foto Gares'};
+ document.head.insertAdjacentHTML('beforeend',editorialSeedTag(path,{description:null,photos:[cover]}));
+ let complete!:(r:Response)=>void;
+ vi.stubGlobal('fetch',vi.fn(()=>new Promise<Response>(resolve=>{complete=resolve;})));
+ const view=render(<AtlasEditorialPublished coverInHero={cover.url}/>);
+ expect(screen.queryByRole('img',{name:'Gares cover'})).toBeNull();
+ await act(async()=>complete(new Response(JSON.stringify({schema:'cimabecco.editorial-public.v2',rows:{[path]:{description:null,contacts:{},relations:[],photos:[cover,gallery]}}}))));
+ expect(screen.queryByRole('img',{name:'Gares cover'})).toBeNull();
+ expect(screen.getByRole('img',{name:'Altra foto Gares'})).toBeDefined();
+ view.rerender(<AtlasEditorialPublished/>);
+ expect(screen.getByRole('img',{name:'Gares cover'})).toBeDefined();
+});
