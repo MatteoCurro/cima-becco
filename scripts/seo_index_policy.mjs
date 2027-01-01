@@ -3,6 +3,7 @@
  * Only existing public, canonical dossiers may enter the search inventory.
  */
 import {personPermalink} from '../src/lib/personPermalink.mjs';
+import {isApprovedCaiContact} from '../src/lib/caiContactProjection.mjs';
 const nonempty=v=>typeof v==='string'&&v.trim().length>0;
 const https=v=>{try{return new URL(v).protocol==='https:';}catch{return false;}};
 const slug=v=>typeof v==='string'&&/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(v);
@@ -26,7 +27,8 @@ export function caiSearchEligible(e){
   if(e.source.sourceId!==sourceId||!official(e.source.url)||e.headOffice?.sourceId!==sourceId||!official(e.headOffice?.sourceUrl))return false;
   const lines=e.headOffice.addressLines;
   if(!Array.isArray(lines)||lines.length<2||!lines.every(nonempty))return false;
-  const contacts=(e.contacts??[]).filter(c=>c.sourceId===sourceId&&official(c.sourceUrl));
+  // Approved, scoped manager revisions are an effective contact, not a CAI assertion.
+  const contacts=(e.contacts??[]).filter(c=>(c.sourceId===sourceId&&official(c.sourceUrl))||isApprovedCaiContact(c,e.organizationId));
   return contacts.some(c=>c.type==='telefono'&&typeof c.value==='string'&&c.value.replace(/\D/g,'').length>=6)&&
     contacts.some(c=>c.type==='email'&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c.value??''));
 }
