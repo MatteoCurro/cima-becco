@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import {readPrivateReleaseDelta} from './atlas_v2_release_delta.mjs';
+import {readPrivateReleaseDelta,climbingEditorialKind} from './atlas_v2_release_delta.mjs';
 import {semanticPage,sourceLicense} from './seo_semantics.mjs';
 import {geographicContext} from './seo_geographic_context.mjs';
 import {personPermalink} from '../src/lib/personPermalink.mjs';
@@ -1997,13 +1997,14 @@ if(existsSync(climbingCuratedPath)){
       routeCount:routeDescendantCounts.get(record.id)||0,
       sectorCount:sectorDescendantCounts.get(record.id)||0,
     });
-    const editorialDescription=record.kind==='site'?atlasReleaseDelta?.editorialDescription('climbing_crag',record.id):null;
+    const atlasKind=climbingEditorialKind(record.kind);
+    const editorialDescription=atlasReleaseDelta?.editorialDescription(atlasKind,record.id);
     const publicNarrative=editorialDescription||narrative;
     const summary=mountainSeoDescription(publicNarrative);
     const parent=record.parentId?linkRegistry.byRecord.get(record.parentId):null;
     const back=parent?.path||'/falesie/';
     page({
-      atlas:{kind:record.kind==='site'?'climbing_crag':record.kind==='route'?'climbing_route':'climbing_sector',id:record.id,name:record.name,territory:site?.name},
+      atlas:{kind:atlasKind,id:record.id,name:record.name,territory:site?.name},
       path:entry.path.replace(/^\//,''),
       title:record.name+' · '+lead+' | Cima Becco',
       description:summary,
