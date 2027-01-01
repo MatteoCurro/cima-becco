@@ -55,7 +55,7 @@ export function staticEditorialCredits(html,manifest){
   (p.licenceUrl?'<a href="'+escape(p.licenceUrl)+'">'+escape(p.licence)+'</a>':escape(p.licence))+
   (p.changes?' · '+escape(p.changes):'')+' · <a href="'+escape(p.mediaUrl)+'">Foto pubblicata</a>'+
   (p.sourceUrl?' · <a href="'+escape(p.sourceUrl)+'">Originale</a>':' · Fonte originale non registrata')+'</li>').join('')+'</ul></section>':'';
- return html.replace(pattern,'<span data-editorial-credit-total>'+manifest.counts.total.toLocaleString('it-IT')+'</span>').replace(marker,block);
+ return html.replace(pattern,'<span data-editorial-credit-total>'+manifest.counts.total.toLocaleString('it-IT')+'</span>').replace(marker,()=>block);
 }
 export function writeEditorialPhotoCredits(output,entries){
  const manifestPath=join(output,'data/atlas/credits-v1.json'),pagePath=join(output,'fonti-e-crediti/index.html');
