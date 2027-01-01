@@ -19,6 +19,7 @@ import {applyRuralStructureEvidence} from '../src/lib/ruralStructureEvidence.js'
 import {execFileSync} from 'node:child_process';
 import {projectTrack,extendTrackTile} from './atlas_v2_track_projection.mjs';
 import {applyRevisionFields} from '../src/lib/atlasV2Projection.mjs';
+import {projectCaiContacts} from '../src/lib/caiContactProjection.mjs';
 import {pointerPath,valueAt} from './atlas_v2_record_projection.mjs';
 import {routeDataset,projectC2cRoutes,isC2cRouteRequest} from '../supabase/functions/atlas-v2-private-queue-worker/route_catalog.mjs';
 import {isLegacyPersonRequest,legacyPersonIdentity} from '../supabase/functions/atlas-v2-private-queue-worker/legacy_person_catalog.mjs';
@@ -167,7 +168,10 @@ function projectDirect(row){
   if(!Object.hasOwn(original,'classificationEvidence')&&restored.classificationEvidence?.sourceUrl===restored.classificationSource)delete restored.classificationEvidence;
  }
  assertSame(restored,original);
- claim(row,loc,row.kind.startsWith('climbing_')?projectClimbingRevision(restored,row.specs??[],row.approved_fields??{}):overlay(row,restored));
+ const projected=row.kind.startsWith('climbing_')?projectClimbingRevision(restored,row.specs??[],row.approved_fields??{}):overlay(row,restored);
+ const final=row.kind==='cai'&&row.approved_cai_contact_content!==undefined?
+  projectCaiContacts(projected,row.atlas_id,row.approved_cai_contact_content,row.approved_cai_contact_evidence):projected;
+ claim(row,loc,final);
 }
 function projectTrekChild(row){
  const loc=sourceLocation(row),f=file(loc.path),original=getAt(f.original,loc.pointer);
