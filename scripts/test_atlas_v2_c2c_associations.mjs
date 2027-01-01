@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {mkdtempSync,mkdirSync,writeFileSync,readFileSync,rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
+import {fetchApprovedRouteSource} from './atlas_v2_route_source_retry.mjs';
 import {resolveVerifiedRouteAssociations,appendAssociationSections} from './atlas_v2_c2c_associations.mjs';
 test('identity-only source links resolve both directions and never resurrect missing pages',()=>{
  const dist=mkdtempSync(join(tmpdir(),'cb-c2c-association-'));
@@ -36,3 +37,25 @@ test('import projection contains only unique public identities and verified asso
  for(const e of snapshot.edges)assert.deepEqual(Object.keys(e).sort(),['route_id','route_kind','target_id','target_kind','type']);
 });
 
+
+// 502/504 must not throw away a successful, authorized cumulative route export.
+test('route-source retries only bounded transient HTTP responses and refreshes OIDC on 401',async()=>{
+ const statuses=[504,502,429,503,200],sleeps=[];let calls=0,refreshes=0;
+ const result=await fetchApprovedRouteSource(async()=>{const status=statuses[calls++];return {status,ok:status===200};},()=>refreshes++,{sleep:async ms=>sleeps.push(ms),random:()=>0.5});
+ assert.equal(result.status,200);assert.equal(calls,5);assert.equal(refreshes,0);assert.deepEqual(sleeps,[2250,4250,8250,8250]);
+ const auth=[401,504,200];calls=0;refreshes=0;sleeps.length=0;
+ await fetchApprovedRouteSource(async()=>{const status=auth[calls++];return {status,ok:status===200};},()=>refreshes++,{sleep:async ms=>sleeps.push(ms),random:()=>0});
+ assert.equal(calls,3);assert.equal(refreshes,1);assert.deepEqual(sleeps,[4000]);
+});
+test('route-source persistent 504 fails after five attempts; other 4xx/5xx fail closed immediately',async()=>{
+ let calls=0,sleeps=0;
+ await assert.rejects(fetchApprovedRouteSource(async()=>{calls++;return {status:504,ok:false};},()=>assert.fail('unexpected refresh'),{sleep:async()=>sleeps++,random:()=>0}),/504/);
+ assert.equal(calls,5);assert.equal(sleeps,4);
+ for(const status of [400,403,404,409,422,500]){
+  calls=0;await assert.rejects(fetchApprovedRouteSource(async()=>{calls++;return {status,ok:false};},()=>assert.fail('unexpected refresh'),{sleep:async()=>assert.fail('unexpected retry')}),new RegExp(String(status)));
+  assert.equal(calls,1);
+ }
+ calls=0;let refreshes=0;
+ await assert.rejects(fetchApprovedRouteSource(async()=>{calls++;return {status:401,ok:false};},()=>refreshes++,{sleep:async()=>assert.fail('unexpected delay')}),/401/);
+ assert.equal(calls,5);assert.equal(refreshes,5);
+});
