@@ -1261,7 +1261,6 @@ for (const route of routes) {
   const title = routeTitles.get(route.slug);
   const [level, quip] = trailMood(route);
   const area = trailArea(route);
-  const description = trailText(route);
   const passes = (route.venueSlugs ?? []).map((slug) => venues.find((venue) => venue.slug === slug)).filter(Boolean);
   const image = route.photos?.[0] || null;
   const original = route.sourceUrl?.startsWith('https://') ? route.sourceUrl : null;
@@ -1277,13 +1276,16 @@ for (const route of routes) {
   // Existing published route pages only: recover the source ID, never promote a new route.
   const legacyFerrata=route.activity==='ferrata'&&/^osm-ferrata-[1-9]\d*$/.test(route.slug)&&route.sourceUrl==='https://www.openstreetmap.org/relation/'+route.slug.slice(12);
   const existingExternalHike=route.activity==='hike'&&((/^memo-anpi-[1-9]\d*$/.test(route.slug)&&route.sourceUrl?.startsWith('https://memo.anpi.it/percorsi/'+route.slug.slice(10)+'/')&&route.licence==='MEMO – ANPI · CC BY 4.0')||(/^rpe-piemonte-[a-z0-9]{2,13}$/.test(route.slug)&&route.sourceUrl==='https://www.geoportale.piemonte.it/geonetwork/geonetwork/api/records/r_piemon:5202db04-0c5f-4417-b9af-de3949066860'&&route.licence==='Regione Piemonte · CC BY 4.0')||(route.slug==='anello-baccu-e-praidas-monte-ferru'&&route.proposalKind==='closed-loop'&&route.seoIndexable===false));
+  const editorialTrailId=route.activity!=='ferrata'&&(/^osm-hiking-[1-9]\d*$/.test(route.slug)||existingExternalHike)?route.slug:null;
+  const approvedDescription=editorialTrailId?atlasReleaseDelta?.editorialDescription('trail',editorialTrailId):null;
+  const description=approvedDescription||trailText(route);
   page({
-    atlas:{kind:'trail',id:route.activity!=='ferrata'&&(/^osm-hiking-[1-9]\d*$/.test(route.slug)||existingExternalHike)?route.slug:null,name:title,...(legacyFerrata?{archiveReason:'legacy_ferrata_geometry',legacySourceId:route.slug}:{})},
+    atlas:{kind:'trail',id:editorialTrailId,name:title,...(legacyFerrata?{archiveReason:'legacy_ferrata_geometry',legacySourceId:route.slug}:{})},
     path: `route/${route.slug}/`,
     noindex: route.seoIndexable===false || !(route.coordinates?.length>=2 && Number.isFinite(route.distanceM) && route.distanceM>0),
     title: `${title} · GPX e informazioni | Cima Becco`,
     description: mountainSeoDescription(description),
-    seo:{kind:'route',name:title,ferrata:route.activity==='ferrata',hasGeometry:route.coordinates?.length>=2,licence:route.licence,point:route.coordinates?.[0]?{lat:route.coordinates[0][1],lng:route.coordinates[0][0]}:undefined,
+    seo:{kind:'route',name:title,approvedDescription,ferrata:route.activity==='ferrata',hasGeometry:route.coordinates?.length>=2,licence:route.licence,point:route.coordinates?.[0]?{lat:route.coordinates[0][1],lng:route.coordinates[0][0]}:undefined,
       distanceM:route.distanceM,gainM:route.elevationAvailable!==false?route.gainM:null,
       duplicateName:routeTitleFrequency.get(title)>1,loop:route.loop===true},
     image: image?.url || null,
@@ -1298,12 +1300,12 @@ for (const route of routes) {
 <article class="cima-seo-trail">
   <div class="cima-seo-eyebrow">${route.activity === 'ferrata' ? 'VIA FERRATA' : route.proposalKind === 'closed-loop' ? 'ANELLO PROPOSTO' : 'ESCURSIONE'} · ${escape(area)}</div>
   <h1>${escape(title)}</h1>
-  <p class="cima-seo-lead">${escape(description)}</p>
+  ${approvedDescription?approvedDescription.split(/\n\s*\n/).map(x=>'<p class="cima-seo-lead">'+escape(x)+'</p>').join(''):`<p class="cima-seo-lead">${escape(description)}</p>`}
   <div class="cima-seo-tags"><span class="fun" title="Soprannome editoriale, non scala tecnica">${escape(quip)}</span><span>${escape(level)}</span>${route.trailRef ? `<span>Segnavia ${escape(route.trailRef)}</span>` : ''}</div>
   ${image ? `<figure class="cima-seo-photo"><img src="${escape(image.url)}" alt="${escape(image.caption || title)}" loading="lazy"><figcaption>Fotografia dell’itinerario</figcaption></figure>` : routeSketch(route)}
   <ul class="facts cima-seo-facts">${stats.map(([label,value]) => `<li><strong>${escape(value)}</strong>${escape(label)}</li>`).join('')}</ul>
   <div class="cima-seo-actions"><a class="cta" href="${appLink(`#route/${route.slug}`)}">Apri sulla mappa · Scarica GPX</a>${original ? `<a class="cima-seo-secondary" href="${escape(original)}" target="_blank" rel="noopener noreferrer">Vedi tracciato OSM ${SEO_ARROW}</a>` : ''}</div>
-  <section class="cima-seo-body"><h2>Il percorso</h2><p>${escape(description)}</p>
+  <section class="cima-seo-body">${approvedDescription?'':`<h2>Il percorso</h2><p>${escape(description)}</p>`}
     <h2>Segnaletica e informazioni</h2><dl class="cima-seo-details">
       ${route.caiDifficulty ? `<div><dt>Classificazione CAI</dt><dd>${escape(route.caiDifficulty)}</dd></div>` : ''}
       ${route.viaFerrataScale ? `<div><dt>Scala ferrata</dt><dd>${escape(route.viaFerrataScale)}</dd></div>` : ''}

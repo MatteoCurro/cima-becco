@@ -1,4 +1,5 @@
 import {SolarExposure} from './SolarExposure';
+import {ExactEditorialDescription, type useExactEditorialDescription} from './ExactEditorialDescription';
 import { AtlasIcon } from './AtlasIcon';
 import { routeDetailHref } from '../lib/navigation';
 import { alpinePlaceLink } from '../lib/alpinePlaces';
@@ -87,6 +88,7 @@ interface RoutePanelProps {
   onHoverIndex: (index: number | null) => void;
   onClose: () => void;
   fullDetail?: boolean;
+  approvedDescription?:ReturnType<typeof useExactEditorialDescription>;
   /**
    * `map`: a card over the map (the expanded map, or a narrow screen).
    * `sidebar`: the left column of a split page, in place of the list, with every
@@ -424,7 +426,7 @@ function RouteEditForm({ route, venues, username, trim, onTrimChange, hoverIndex
  * rests. Its size changes never re-frame the map: framing reads the panel
  * only when the app itself moves the camera.
  */
-export function RoutePanel({ placement = 'map', onToggleDock, fullDetail = false, route, venuesBySlug, allRoutes, hoverIndex, onHoverIndex, onClose, folded = false, onUnfold, spotlightSlug, onShowVenue, onShowRoute, routePhotos, onFocusPhoto, onPhotoAdded, editing = false, editTrim = null, onEditTrimChange, onEditStart, onEditEnd }: RoutePanelProps) {
+export function RoutePanel({ placement = 'map', onToggleDock, fullDetail = false, approvedDescription=null, route, venuesBySlug, allRoutes, hoverIndex, onHoverIndex, onClose, folded = false, onUnfold, spotlightSlug, onShowVenue, onShowRoute, routePhotos, onFocusPhoto, onPhotoAdded, editing = false, editTrim = null, onEditTrimChange, onEditStart, onEditEnd }: RoutePanelProps) {
   const [adding, setAdding] = useState(false);
   const [reporting, setReporting] = useState(false);
   const sidebar = placement === 'sidebar';
@@ -598,7 +600,7 @@ export function RoutePanel({ placement = 'map', onToggleDock, fullDetail = false
         <span className="cima-mood-technical">{mood.label}</span>
         <span className="cima-trail-area">{region}{route.loop ? ' · Anello' : ''}</span>
       </div>
-      <p className="cima-route-description">{trailDescription(route)}</p>
+      <ExactEditorialDescription data={fullDetail?approvedDescription:null} fallback={<p className="cima-route-description">{trailDescription(route)}</p>} className="cima-route-description"/>
       {route.source==='curated'&&<AtlasCompletionButton kind={
         routeKind.kind==='ferrata'&&routeKind.evidence==='catalogued'?'ferrata':'trail'
       } entityId={route.slug} name={route.name}/>}
