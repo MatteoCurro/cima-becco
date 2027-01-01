@@ -5,6 +5,7 @@ import {isDeepStrictEqual as equal} from 'node:util';
 import {gzipSync,gunzipSync} from 'node:zlib';
 import {createHash} from 'node:crypto';
 import {routeSourceKinds,assertRouteSourceResponse} from '../supabase/functions/atlas-v2-private-queue-worker/route_source_contract.mjs';
+import {fetchApprovedRouteSource} from './atlas_v2_route_source_retry.mjs';
 import {semanticSha256} from './atlas_v2_release_delta.mjs';
 import {createAlpinePlacePatches} from './atlas_v2_alpine_places_reconcile.mjs';
 const rootPathForFixture=()=> 'build/atlas-v2-shadow';
@@ -80,16 +81,11 @@ if(mode==='main'){
  const sourceDigest=b=>createHash('sha256').update(b).digest('hex');
  async function hydrateRoute(){
   while(cursor<routes.length){
-   const q=routes[cursor++];let response;
-   for(let retry=0;retry<5;retry++){
+   const q=routes[cursor++];
+   const response=await fetchApprovedRouteSource(async()=>{
     if(!token)await getToken();
-    response=await fetch(endpoint+'?action=route-source',{method:'POST',headers:{authorization:'Bearer '+token,'content-type':'application/json'},body:JSON.stringify({request_id:q.request_id})});
-    if(response.ok)break;
-    if(response.status===401){token='';continue;}
-    if(![429,503].includes(response.status))throw Error('Approved route source unavailable: '+response.status);
-    await new Promise(r=>setTimeout(r,2000));
-   }
-   if(!response?.ok)throw Error('Approved route source unavailable');
+    return fetch(endpoint+'?action=route-source',{method:'POST',headers:{authorization:'Bearer '+token,'content-type':'application/json'},body:JSON.stringify({request_id:q.request_id})});
+   },()=>{token='';});
    const p=assertRouteSourceResponse(q,JSON.parse(response.headers.get('X-Atlas-Route-Source')??'null'));
    const compressed=Buffer.from(await response.arrayBuffer());
    if(compressed.length!==p.stored_bytes||sourceDigest(compressed)!==p.stored_sha256)throw Error('Route compressed checksum mismatch');
