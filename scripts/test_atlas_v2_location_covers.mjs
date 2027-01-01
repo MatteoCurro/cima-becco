@@ -63,3 +63,21 @@ test('exact summit cover uses same schema hero projection with central attributi
   assert.deepEqual(JSON.parse(readFileSync(summitFile,'utf8')),source);
  }finally{rmSync(root,{recursive:true,force:true});}
 });
+
+test('refuge and bivouac exact missing-only covers project static hero and index metadata without replacing native images',()=>{
+ const root=mkdtempSync(join(tmpdir(),'shelter-cover-'));
+ try{
+  mkdirSync(join(root,'data/atlas'),{recursive:true});
+  const items=new Map(),byPath=new Map();const native='https://example.test/native.jpg';
+  for(const [kind,path,hasNative] of [['refuge','/rifugi/a-osm-w-1/',false],['bivouac','/bivacchi/b-osm-n-2/',false],['refuge','/rifugi/c-osm-w-3/',true]]){
+   mkdirSync(join(root,path.slice(1)),{recursive:true});
+   const graph={'@graph':[{'@type':'WebPage',mainEntity:{'@id':'place'}},{'@id':'place','@type':'Place',name:'Shelter',...(hasNative?{image:[native]}:{})}]};
+   const html='<head><link rel="canonical" href="'+origin+path+'"><meta property="og:image" content="'+(hasNative?native:origin+'/og-image.png')+'"><meta name="twitter:image" content="'+origin+'/og-image.png"><script type="application/ld+json">'+JSON.stringify(graph)+'</script></head><body><h1>Shelter</h1></body>';
+   writeFileSync(join(root,path.slice(1),'index.html'),html);items.set(path,{photos:[{...cover,caption:'',credit:{sourceUrl:'https://commons.wikimedia.org/wiki/File:Foo.jpg'}}]});byPath.set(path,{category:kind,name:'Shelter',path,identity:{kind,id:'fixture'},...(hasNative?{previewImage:native}:{})});
+  }
+  assert.equal(projectLocationCovers(root,items,byPath),2);
+  const out=JSON.parse(readFileSync(join(root,'data/atlas/editorial-location-covers-v1.json'))).covers;
+  assert.equal(Object.keys(out).length,2);
+  for(const [path,row] of byPath){const html=readFileSync(join(root,path.slice(1),'index.html'),'utf8');if(path.includes('/c-')){assert(!out[path]);assert(html.includes(native));assert.equal(row.previewImage,native);}else{assert.equal(out[path].url,url);assert(html.includes('"image":["'+origin+url+'"]'));assert.equal(row.previewImage,origin+url);}}
+ }finally{rmSync(root,{recursive:true,force:true});}
+});
