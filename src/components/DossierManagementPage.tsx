@@ -10,6 +10,7 @@ import {EditorialWorkspacePanels} from './EditorialWorkspacePanels';
 import {SiteHeader} from './SiteChrome';
 import {OrganizationBoardWorkspaceSlot} from './OrganizationBoardWorkspaceSlot';
 import {OrganizationDescriptionProposal} from './OrganizationDescriptionProposal';
+import {OrganizationCanonicalDescription} from './OrganizationCanonicalDescription';
 import {OrganizationGalleryPanel} from './OrganizationGalleryPanel';
 import './organizationClaimRequest.css';
 import {RefugeManagerServices} from './RefugeManagerServices';
@@ -87,12 +88,13 @@ export function DossierForAccount({kind,atlasId,accountId,embedded=false}:ClaimS
         managerAssignment={context.managerAssignment} venueName={context.name} publicHref={context.href}/>,
     }]:[]),
     ...(kind==='gym'&&context.role==='manager'?[{id:'foto',label:'Foto',content:<OrganizationGalleryPanel atlasId={atlasId}/>}]:[]),
-    ...(kind!=='refuge'?[{id:'descrizione',label:'Descrizione',content:<OrganizationDescriptionProposal kind={kind}
+    ...(context.role==='manager'?[{id:'descrizione',label:'Descrizione',content:<OrganizationCanonicalDescription kind={kind}
+      atlasId={atlasId} accountId={accountId}/>}]:kind!=='refuge'?[{id:'descrizione',label:'Descrizione',content:<OrganizationDescriptionProposal kind={kind}
       atlasId={atlasId} accountId={accountId} view="workspace"/>}]:[]),
   ];
   return <DossierFrame embedded={embedded} title={context.name} href={context.href} label="Visualizza scheda"
     description="Gestisci i contenuti della tua scheda.">
     <EditorialWorkspacePanels label="Contenuti della scheda" panels={panels}
-      initial={kind==='refuge'?'informazioni':window.location.hash==='#descrizione'?'descrizione':'bacheca'}/>
+      initial={window.location.hash==='#descrizione'&&(context.role==='manager'||kind!=='refuge')?'descrizione':kind==='refuge'?'informazioni':'bacheca'}/>
   </DossierFrame>;
 }
