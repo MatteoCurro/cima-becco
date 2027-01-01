@@ -11,6 +11,8 @@ import {ClimbingVectorCover} from './ClimbingVectorCover';
 import {NearbyClimbingTrails} from './NearbyClimbingTrails';
 import {climbingNarrative} from '../lib/mountainEditorial.js';
 import {AtlasEditorialIntro} from './AtlasEditorialPublished';
+import {useAtlasEditorialPublished} from '../lib/atlasEditorialPublished';
+import {selectMissingClimbingCover} from '../lib/atlasEditorialSeed.mjs';
 import {ClimbingContributionPanel} from './ClimbingContributionPanel';
 import {ClimbingCommunityGallery} from './ClimbingCommunityGallery';
 import {ClimbingPublicPeople} from './ClimbingPublicPeople';
@@ -301,7 +303,10 @@ export function ClimbingCuratedDossier({catalog,selected:baseSelected,links,topo
   const showPhotoTopos = canShowPhotoTopos && stageMode==='topo' && !coordinatePicking;
   const topoRouteIds=useMemo(()=>new Set(photoTopos.flatMap(photo=>photo.routes.map(route=>route.curatedRouteId))),[photoTopos]);
   const heroPhoto=photoTopos[0]?.commonsFile;
-  useEffect(()=>setHeroImageBroken(false),[heroPhoto,cover?.commonsFile]);
+  const {data:publishedEditorial}=useAtlasEditorialPublished('climbing');
+  const editorialCover=selectMissingClimbingCover(publishedEditorial?.photos,selected.kind,Boolean(cover),Boolean(heroPhoto));
+  const editorialCoverSrc=editorialCover?import.meta.env.BASE_URL+editorialCover.url.slice(1):undefined;
+  useEffect(()=>setHeroImageBroken(false),[heroPhoto,cover?.commonsFile,editorialCover?.url]);
   const filtered=useMemo(()=>routes.filter(r=>{
     if(grade!=='all'&&climbingGradeBucketKey(r.gradeReported,r.gradeSystemReported)!==grade)return false;
     if(rangeScale!=='all'){
@@ -475,8 +480,8 @@ export function ClimbingCuratedDossier({catalog,selected:baseSelected,links,topo
         actions={dossierActions} sections={[]}/>
       <div className="cb-climb-dossier-cover" aria-label={'Copertina di '+selected.name}>
         <ClimbingVectorCover/>
-        {!heroImageBroken&&(cover||heroPhoto)&&<img
-          src={cover?coverSrc(cover,1200):commonsPhotoSrc(heroPhoto!,1200)}
+        {!heroImageBroken&&(cover||heroPhoto||editorialCoverSrc)&&<img
+          src={cover?coverSrc(cover,1200):heroPhoto?commonsPhotoSrc(heroPhoto,1200):editorialCoverSrc}
           alt={cover?.role==='local-rock-context'
             ?'Pareti vicine documentate: '+cover.depicted
             :'Fotografia della parete di '+(site?.name||selected.name)}
@@ -573,7 +578,7 @@ export function ClimbingCuratedDossier({catalog,selected:baseSelected,links,topo
         quickCreate={quickCreate} mapPicked={proposedPoint} onPickModeChange={setCoordinatePicking}
         onSignIn={()=>setAuthOpen(true)}/>
       {selected.kind!=='route'&&<ClimbingCommunityChildren parentId={selected.id} onSignIn={()=>setAuthOpen(true)}/>}
-      {selected.kind!=='route'&&<><ClimbingCommunityGallery siteId={site?.id??selected.id} routes={routes} existingPhotos={[...(cover?[{url:coverSrc(cover,700),label:cover.role==='exact-site'?'Fotografia verificata della falesia':'Pareti vicine · foto di contesto'}]:[]),...photoTopos.filter(p=>p.commonsFile!==cover?.commonsFile).map(p=>({url:commonsPhotoSrc(p.commonsFile,700),label:'Foto topo verificata'}))]} onSignIn={()=>setAuthOpen(true)}/><ClimbingPublicPeople routeIds={routes.map(route=>route.id)}/></>}
+      {selected.kind!=='route'&&<><ClimbingCommunityGallery siteId={site?.id??selected.id} routes={routes} existingPhotos={[...(cover?[{url:coverSrc(cover,700),label:cover.role==='exact-site'?'Fotografia verificata della falesia':'Pareti vicine · foto di contesto'}]:[]),...photoTopos.filter(p=>p.commonsFile!==cover?.commonsFile).map(p=>({url:commonsPhotoSrc(p.commonsFile,700),label:'Foto topo verificata'})),...(editorialCoverSrc?[{url:editorialCoverSrc,label:'Fotografia verificata della falesia'}]:[])]} onSignIn={()=>setAuthOpen(true)}/><ClimbingPublicPeople routeIds={routes.map(route=>route.id)}/></>}
       {selected.kind!=='route'&&routes.length>1&&<section className="cb-climb-detail-section" id="cb-climb-distribution">
         <DetailSectionHeading kicker="ANALISI DELLA FALESIA" title="La distribuzione dei gradi"/>
         <Histogram routes={routes}/>
@@ -666,7 +671,8 @@ export function ClimbingCuratedDossier({catalog,selected:baseSelected,links,topo
   return <div className="cb-climb-dossier-g1">
     <DossierPageShell category="falesie" scrollStage={showPhotoTopos} backHref="/falesie/" backLabel="Tutte le falesie"
         stage={dossierStage} stageLabel={(showPhotoTopos?'Foto delle vie di ':'Mappa della falesia ')+selected.name}
-        railLabel={'Dossier e vie di '+selected.name}>
+        railLabel={'Dossier e vie di '+selected.name}
+        editorialCoverUrl={editorialCover&&!heroImageBroken?editorialCover.url:undefined}>
         {dossierContent}
       </DossierPageShell>
     {authOpen&&<AuthModal onClose={()=>setAuthOpen(false)}/>}
