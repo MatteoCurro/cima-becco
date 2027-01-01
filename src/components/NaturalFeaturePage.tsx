@@ -1,3 +1,4 @@
+import {useExactEditorialDescription, ExactEditorialDescription} from './ExactEditorialDescription';
 import { AtlasIcon } from './AtlasIcon';
 import { DossierHero } from '../cimabecco-v1/DossierTemplate';
 import { useEffect, useMemo, useState } from 'react';
@@ -54,6 +55,7 @@ function PassDetail({feature}: {feature:NaturalPass}){
   const [routesPending,setRoutesPending]=useState(true);
   const [water,setWater]=useState<AlpineWaterPoint[]>([]);
   const [waterSlug,setWaterSlug]=useState<string|null>(null);
+  const approved=useExactEditorialDescription('pass','/passi/'+feature.slug+'/');
   const point=feature.geo.point;
   useEffect(()=>{
     let active=true;setRoutes([]);setRoutesPending(true);
@@ -96,7 +98,7 @@ function PassDetail({feature}: {feature:NaturalPass}){
     ...(feature.localNames?.length?[{label:'Altri toponimi documentati',
        value:feature.localNames.slice(0,8).map(a=>a.value).join(' · ')}]:[]),
   ];
-  return <ThemedDetailLayout category="passi"
+  return <ThemedDetailLayout category="passi" editorialDescriptionInBody={Boolean(approved)}
     backHref={import.meta.env.BASE_URL+'passi/'}
     backLabel="Tutti i passi"
     sidebarLabel={'Mappa del valico '+feature.name}
@@ -118,7 +120,7 @@ function PassDetail({feature}: {feature:NaturalPass}){
         {Boolean(feature.localNames?.length)&&<p className="cb-location-muted-note">
           Noto anche come {feature.localNames?.slice(0,4).map(a=>a.value).join(' · ')}
         </p>}
-        <p className="cbv1-dossier__lead">{feature.shortSummary||lead.slice(0,200)}</p>
+        {!approved&&<p className="cbv1-dossier__lead">{feature.shortSummary||lead.slice(0,200)}</p>}
         <DetailMetrics label="Dati essenziali del valico" items={metrics}/>
         <div className="cb-location-actions">
           <button type="button" className="cb-location-action-primary"
@@ -141,7 +143,7 @@ function PassDetail({feature}: {feature:NaturalPass}){
     </section>
     <section id="cb-pass-about" className="cb-detail-group cb-location-section">
       <DetailSectionHeading kicker="02 / TERRITORIO" title="FRA DUE VERSANTI."/>
-      <p className="cb-location-story">{lead}</p>
+      <ExactEditorialDescription data={approved} fallback={<p className="cb-location-story">{lead}</p>} className="cb-location-story"/>
     </section>
     {linked.length>0&&<section id="cb-pass-nearby" className="cb-detail-group cb-location-section">
       <DetailSectionHeading kicker="03 / LUOGHI COLLEGATI" title="NEI DINTORNI."/>

@@ -1,3 +1,4 @@
+import {useExactEditorialDescription, ExactEditorialDescription} from './ExactEditorialDescription';
 import { AtlasIcon } from './AtlasIcon';
 import { DossierHero } from '../cimabecco-v1/DossierTemplate';
 import {useEffect,useMemo,useState} from 'react';
@@ -54,6 +55,7 @@ function LakeDetail({feature}:{feature:NaturalLake}){
   const [loadingRoutes,setLoadingRoutes]=useState(true);
   const [water,setWater]=useState<AlpineWaterPoint[]>([]);
   const [waterSlug,setWaterSlug]=useState<string|null>(null);
+  const approved=useExactEditorialDescription('lake','/laghi/'+feature.slug+'/');
   const point=feature.geo.point;
   const mapped=feature.facts.osmMappedWaterSurfaceKm2;
   const reported=feature.facts.elevationM;
@@ -82,7 +84,7 @@ function LakeDetail({feature}:{feature:NaturalLake}){
   const alternativeElevation=feature.facts.wikidataElevationReportedM;
   const wikiAlt=feature.factsAlternatives?.find(x=>x.key==='elevationM'&&
     typeof x.fact.value==='number'&&x.fact.value!==reported.value);
-  return <ThemedDetailLayout category="laghi"
+  return <ThemedDetailLayout category="laghi" editorialDescriptionInBody={Boolean(approved)}
     backHref={import.meta.env.BASE_URL+'laghi/'}
     backLabel="Tutti i laghi"
     sidebarLabel={'Perimetro e mappa del '+feature.name}
@@ -105,7 +107,7 @@ function LakeDetail({feature}:{feature:NaturalLake}){
         {Boolean(feature.localNames?.length)&&<p className="cb-location-muted-note">
           Noto anche come {feature.localNames!.slice(0,4).map(x=>x.value).join(' · ')}
         </p>}
-        <p className="cbv1-dossier__lead">{feature.shortSummary||wikipedia.slice(0,180)}</p>
+        {!approved&&<p className="cbv1-dossier__lead">{feature.shortSummary||wikipedia.slice(0,180)}</p>}
         <DetailMetrics label="Dati essenziali dello specchio d'acqua" items={[
           {label:reported.method==='estimated'?'Quota · stima DEM GeoNames':'Quota · GeoNames',
             value:meters(Number(reported.value))},
@@ -143,7 +145,7 @@ function LakeDetail({feature}:{feature:NaturalLake}){
     </section>
     <section id="cb-lake-about" className="cb-detail-group cb-location-section">
       <DetailSectionHeading kicker="02 / PAESAGGIO" title="DENTRO IL PAESAGGIO."/>
-      <p className="cb-location-story">{wikipedia}</p>
+      <ExactEditorialDescription data={approved} fallback={<p className="cb-location-story">{wikipedia}</p>} className="cb-location-story"/>
     </section>
     {linked.length>0&&<section id="cb-lake-nearby" className="cb-detail-group cb-location-section">
       <DetailSectionHeading kicker="03 / RELAZIONI TERRITORIALI" title="LUOGHI NEI DINTORNI."

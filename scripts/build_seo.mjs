@@ -907,6 +907,7 @@ for (const e of naturalPasses) {
   if(!photo || !narrative || !Number.isFinite(altitude))continue;
   const href=SITE+'/passi/'+encodeURIComponent(e.slug)+'/';
   const typeName=e.subtype==='saddle'?'Sella o forcella':'Passo alpino';
+  const approvedDescription=atlasReleaseDelta?.editorialDescription('pass',e.id);
   const summary=e.name+', '+metres(altitude)+'. '+narrative.slice(0,210);
   const wikiAlt=e.facts?.wikidataElevationReportedM?.value;
   const alternatives=(e.factsAlternatives||[]).filter(x=>x.key==='elevationM'&&
@@ -924,10 +925,11 @@ for (const e of naturalPasses) {
     path:'passi/'+e.slug+'/',
     title:e.name+' ('+metres(altitude)+') · '+typeName+' | Cima Becco',
     description:summary.slice(0,295),
+    seo:{approvedDescription},
     image:photo.url,
     jsonLd:{'@context':'https://schema.org','@graph':[
       {'@type':'Place','@id':href+'#passo',name:e.name,url:href,
-       description:narrative,
+       description:approvedDescription||narrative,
        geo:{'@type':'GeoCoordinates',latitude:geo.lat,longitude:geo.lng,elevation:altitude},
        image:photo.url,
        identifier:[{'@type':'PropertyValue',propertyID:'GeoNames',value:e.sourceIds.geonames},
@@ -943,8 +945,8 @@ for (const e of naturalPasses) {
       '<ul class="facts cima-seo-facts">'+facts.map(([key,value])=>
       '<li><strong>'+escape(value)+'</strong>'+escape(key)+'</li>').join('')+'</ul>'+
       other+
-      '<section class="cima-seo-body"><h2>Territorio e caratteristiche</h2><p>'+
-      escape(narrative)+'</p></section>'+
+      '<section class="cima-seo-body"><h2>Territorio e caratteristiche</h2>'+
+      (approvedDescription||narrative).split(/\n\s*\n/).map(x=>'<p>'+escape(x)+'</p>').join('')+'</section>'+
       '<p class="cima-seo-warning">I sentieri cartografati e i rifugi vicini non certificano un accesso diretto, l’apertura stradale né condizioni di sicurezza.</p>'+
       '<p><a class="cta" href="'+href+'">ESPLORA IL PASSO NELL’ATLANTE</a></p>'
   });
@@ -979,13 +981,14 @@ for(const e of naturalLakes){
     Number((surface*100).toFixed(1)).toLocaleString('it-IT')+' ha':
     Number(surface.toFixed(2)).toLocaleString('it-IT')+' km²';
   const title=e.name+' ('+metres(altitude)+') · '+kindName+' | Cima Becco';
+  const approvedDescription=atlasReleaseDelta?.editorialDescription('lake',e.id);
   const intro=e.name+', quota '+metres(altitude)+'. '+narrative.slice(0,210);
   page({
     atlas:{kind:'lake',id:e.id,name:e.name,aliases:sourceIdentityAliases(e.sourceIds),territory:catalogTerritory(e.administrativeHierarchy?.province,e.administrativeHierarchy?.region)},
-    path:'laghi/'+e.slug+'/',title,description:intro.slice(0,295),image:photo.url,
+    path:'laghi/'+e.slug+'/',title,description:intro.slice(0,295),image:photo.url,seo:{approvedDescription},
     jsonLd:{'@context':'https://schema.org','@graph':[
       {'@type':e.subtype==='lake'?'LakeBodyOfWater':'BodyOfWater',
-       '@id':href+'#lago',name:e.name,url:href,description:narrative,
+       '@id':href+'#lago',name:e.name,url:href,description:approvedDescription||narrative,
        geo:{'@type':'GeoCoordinates',latitude:p.lat,longitude:p.lng,elevation:altitude},
        image:photo.url,
        additionalProperty:[{
@@ -1011,8 +1014,8 @@ for(const e of naturalLakes){
       '<li><strong>'+escape(areaText)+'</strong>Superficie mappata OSM · non ufficiale</li>'+
       '<li><strong>'+escape(p.lat.toFixed(4)+', '+p.lng.toFixed(4))+'</strong>Coordinate GeoNames</li>'+
       '</ul>'+
-      '<section class="cima-seo-body"><h2>Paesaggio e territorio</h2><p>'+
-      escape(narrative)+'</p></section>'+
+      '<section class="cima-seo-body"><h2>Paesaggio e territorio</h2>'+
+      (approvedDescription||narrative).split(/\n\s*\n/).map(x=>'<p>'+escape(x)+'</p>').join('')+'</section>'+
       '<p class="cima-seo-warning">Il perimetro deriva dalla cartografia OSM; la superficie non è una misura ufficiale. '+
       'Riva, balneabilità, potabilità e accessibilità non sono verificate dalla sola mappa.</p>'+
       '<p><a class="cta" href="'+href+'">ESPLORA IL LAGO NELL’ATLANTE</a></p>',
@@ -1784,6 +1787,7 @@ for (const trek of trekProjects) {
   const matched=(trek.routeSlugs||[]).map(slug=>routeIndex.get(slug)).filter(Boolean);
   const parentUrl=SITE+'/trekking/'+trek.slug+'/';
   const parentEditor=trek.editorial||{};
+  const approvedDescription=atlasReleaseDelta?.editorialDescription('trekking','trekking:'+trek.slug);
   const source=trek.source||{};
   const list=main.length?main.map((stage,i)=>({
     '@type':'ListItem',position:i+1,url:trekStageUrl(trek,stage),name:stage.title
@@ -1800,17 +1804,18 @@ for (const trek of trekProjects) {
     atlas:{kind:'trekking',id:'trekking:'+trek.slug,name:trek.title,territory:trek.region},
     path:'trekking/'+trek.slug+'/',
     title:trek.title+' · Tappe, rifugi e guida al trekking | Cima Becco',
-    description:(trek.description+' '+(parentEditor.planning||'')).slice(0,275),
+    description:(trek.description+' '+(parentEditor.planning||'')).slice(0,275),seo:{approvedDescription},
     jsonLd:{'@context':'https://schema.org','@graph':[
       {'@type':'CollectionPage',name:trek.title,url:parentUrl,
-       description:trek.description,inLanguage:'it',
+       description:approvedDescription||trek.description,inLanguage:'it',
+       ...(approvedDescription?{abstract:approvedDescription}:{}),
        mainEntity:{'@type':'ItemList',name:'Tappe documentate',
          numberOfItems:list.length,itemListElement:list}},
       breadcrumbLd([['Trekking',appLink('#atlante/trekking')],[trek.title,null]])]},
     body:crumbs([['Trekking',appLink('#atlante/trekking')],[trek.title]])+
       '<div class="cima-seo-eyebrow">CIMA BECCO · ALTE VIE E TREKKING · '+escape(trek.region||'ALPI')+'</div>'+
       '<h1>'+escape(trek.title)+'</h1>'+
-      '<p class="cima-seo-lead">'+escape(trek.description)+'</p>'+
+      (approvedDescription||trek.description).split(/\n\s*\n/).map(x=>'<p class="cima-seo-lead">'+escape(x)+'</p>').join('')+
       '<section class="cima-seo-body"><h2>Come organizzare il trekking</h2>'+
       '<p>'+escape(parentEditor.planning||'Consulta le fonti del trekking per il piano delle tappe.')+'</p></section>'+
       (trek.metrics?.publishedStages?'<p><strong>Tappe nella fonte:</strong> '+trek.metrics.publishedStages+'</p>':'')+
@@ -1832,6 +1837,7 @@ for (const trek of trekProjects) {
   });
   for(const stage of [...main,...variants]){
     const editorial=stage.editorial||{};
+    const stageDescription=atlasReleaseDelta?.editorialDescription('trekking','trekking:'+trek.slug+':'+stage.slug);
     const currentPath=trekStagePath(trek,stage), stageUrl=SITE+'/'+currentPath;
     const prev=main.find(v=>v.slug===stage.previousStageSlug);
     const next=main.find(v=>v.slug===stage.nextStageSlug);
@@ -1859,12 +1865,12 @@ for (const trek of trekProjects) {
       atlas:{kind:'trekking',id:'trekking:'+trek.slug+':'+stage.slug,name:stage.title,territory:trek.region,geometryPath:stage.geometryPath},
       path:currentPath,
       title:stage.title+' · '+trek.title+' | Cima Becco',
-      description:(editorial.description||'').slice(0,275),
+      description:(editorial.description||'').slice(0,275),seo:{approvedDescription:stageDescription},
       jsonLd:{'@context':'https://schema.org','@graph':[
         {'@type':'WebPage',url:stageUrl,name:stage.title,
          inLanguage:'it',isPartOf:{'@type':'CollectionPage',url:parentUrl,name:trek.title},
          mainEntity:{'@type':'Article',headline:stage.title,
-           description:editorial.description,
+           description:stageDescription||editorial.description,
            about:{'@type':'TouristTrip',name:trek.title},
            inLanguage:'it',isBasedOn:sourceUrl,mainEntityOfPage:stageUrl}},
         breadcrumbLd([['Trekking',appLink('#atlante/trekking')],
@@ -1875,7 +1881,7 @@ for (const trek of trekProjects) {
         ' '+stage.number+' · '+escape(stage.sourceStageId)+'</div>'+
         '<h1>'+escape(stage.title)+'</h1>'+
         (stage.from&&stage.to?'<p class="cima-seo-lead">'+'da '+escape(stage.from)+' a '+escape(stage.to)+'</p>':'')+
-        '<p class="cima-seo-lead">'+escape(editorial.description||'')+'</p>'+
+        (stageDescription||editorial.description||'').split(/\n\s*\n/).map(x=>'<p class="cima-seo-lead">'+escape(x)+'</p>').join('')+
         (metrics?'<dl class="cima-seo-details">'+metrics+'</dl>':'')+
         '<section class="cima-seo-body"><h2>Luoghi attraversati</h2>'+
         '<p>Passaggi riportati dalla fonte. Una geometria disponibile proviene dal GPX specifico della tappa, senza attestare la percorribilità attuale.</p>'+
@@ -2097,7 +2103,7 @@ writeFileSync(
 );
 
 // New typed dossiers do not displace any existing legacy path in the file-budget calculation.
-console.log('Verified C2C route dossiers:',renderC2cRoutePages({catalog:c2cRouteCatalog,dist:DIST,site:SITE,page,crumbs,legacy:routes}));
+console.log('Verified C2C route dossiers:',renderC2cRoutePages({catalog:c2cRouteCatalog,dist:DIST,site:SITE,page,crumbs,legacy:routes,editorialDescription:(kind,id)=>atlasReleaseDelta?.editorialDescription(kind,id)}));
 console.log('OSM ferrata source routes:',writeOsmFerrataProjection(routes,DIST));
 const mountaineerCount=renderMountaineerDirectory({people,municipalities,site:SITE,page,crumbs,dist:DIST,editorialDescription:id=>atlasReleaseDelta?.editorialDescription('person',id)});
 console.log('Published legacy mountaineer directory:',mountaineerCount);
