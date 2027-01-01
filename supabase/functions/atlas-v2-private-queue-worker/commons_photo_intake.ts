@@ -63,7 +63,7 @@ export async function commonsPhotoIntake(req:Request,sql:any,storage:any){
   const [fresh]=await tx.unsafe(approvedSql+' and source_id=$1::uuid for share',[id]);
   if(JSON.stringify(approvedSource(fresh))!==JSON.stringify(r))return {state:'skipped',reason:'approval changed'};
   const [e]=await tx.unsafe("select e.entity_id,e.kind,e.atlas_id,e.path,e.publication_state,d.content_md5,d.payload,md5(d.content_md5||':'||d.external_fields::text) as base_md5,h.revision_id as head_revision from public.cima_atlas_entities e join cima_atlas_v2_private.entity_data d using(entity_id) left join cima_cms_private.entries h on h.kind=e.kind and h.atlas_id=e.atlas_id where e.entity_id=$1::uuid for update of e,d",[r.entity_id]);
-  if(!e||e.kind!==r.kind||e.atlas_id!==r.atlas_id||e.path!==r.path||e.publication_state!=='published'||e.content_md5!==r.content_md5||e.payload.wikidata!==r.wikidata||e.payload.photo||!e.base_md5)return {state:'skipped',reason:'target changed'};
+  if(!e||e.kind!==r.kind||e.atlas_id!==r.atlas_id||e.path!==r.path||e.publication_state!=='published'||e.content_md5!==r.content_md5||e.payload.wikidata!==r.wikidata||e.payload.photo||e.base_md5!==r.base_content_md5)return {state:'skipped',reason:'target changed'};
   const [head]=await tx.unsafe("select active_sha,stage_id from cima_atlas_v2_private.release_head where singleton for share");
   if(!head||head.stage_id)return {state:'skipped',reason:'release staged'};
   const [pending]=await tx.unsafe("select 1 from cima_atlas_v2_private.publication_queue where entity_id=$1::uuid and state='ready_for_shadow' limit 1",[r.entity_id]);
