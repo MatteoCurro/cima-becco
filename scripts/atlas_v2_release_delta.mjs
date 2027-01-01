@@ -46,6 +46,13 @@ function upgradeShelterFactProvenance(path,before,next,requests){
   return changed?{...e,facts}:e;
  })};
 }
+// Match the exact public dossier identity; subsectors share the CMS sector kind.
+export function climbingEditorialKind(recordKind){
+ if(recordKind==='site')return 'climbing_crag';
+ if(recordKind==='route')return 'climbing_route';
+ if(recordKind==='sector'||recordKind==='subsector')return 'climbing_sector';
+ throw Error('Unsupported climbing dossier kind: '+recordKind);
+}
 export function makeReleaseDelta(pack){
  if(pack?.schema!=='cimabecco.atlas-private-shadow-delta.v1'||pack.baseline!==pinned||pack.plan?.complete!==true||pack.plan?.published!==false||!Array.isArray(pack.files))throw Error('Invalid approved publisher input');
  const entries=new Map();
