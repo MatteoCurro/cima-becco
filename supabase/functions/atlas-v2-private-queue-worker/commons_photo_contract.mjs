@@ -42,7 +42,16 @@ export function commonsBytesUrl(value){
     &&[...u.searchParams.keys()].every(k=>['utm_source','utm_campaign','utm_content'].includes(k));
  }catch{return false;}
 }
-const licenses={'CC0-1.0':'https://creativecommons.org/publicdomain/zero/1.0','CC-BY-4.0':'https://creativecommons.org/licenses/by/4.0','CC-BY-SA-4.0':'https://creativecommons.org/licenses/by-sa/4.0'};
+const licenses={'CC0-1.0':'https://creativecommons.org/publicdomain/zero/1.0','CC-BY-4.0':'https://creativecommons.org/licenses/by/4.0','CC-BY-SA-4.0':'https://creativecommons.org/licenses/by-sa/4.0','CC-BY-2.5':'https://creativecommons.org/licenses/by/2.5','CC-BY-3.0':'https://creativecommons.org/licenses/by/3.0','CC-BY-SA-2.0':'https://creativecommons.org/licenses/by-sa/2.0','CC-BY-SA-3.0':'https://creativecommons.org/licenses/by-sa/3.0'};
+// Exact author dedications are not a CC0 deed. Preserve the actual file declaration.
+const publicDomainAuthor={"https://commons.wikimedia.org/wiki/File:Blick_%C3%BCber_Meran_nach_Nordwesten.jpg":{"author":"Noclador","sha256":"1a2204fcc84fc4d8c8ae2bbd4cbac0e6a31e53d17e310721d5fbf8b96b92f67c"},"https://commons.wikimedia.org/wiki/File:Ruffr%C3%A8-Mendola1.jpg":{"author":"Gio 2000","sha256":"2065b73e04758bad06cc02ac090489ce1c3e03c1cf4d953cd7644e685f7ab80a"}};
+function approvedLicense(source,r){
+ if(r.license==='PD-AUTHOR'){
+  const exact=Object.hasOwn(publicDomainAuthor,source)&&publicDomainAuthor[source];
+  return Boolean(exact&&r.author===exact.author&&r.sha256===exact.sha256&&r.license_url===source);
+ }
+ return Object.hasOwn(licenses,r.license)&&typeof r.license_url==='string'&&r.license_url.replace(/\/$/,'')===licenses[r.license];
+}
 const text=(x,max)=>typeof x==='string'&&x.trim().length>0&&x.length<=max&&!/[\x00-\x1f\x7f]/.test(x);
 export function approvedSource(s){
  const r=s?.rights;
@@ -57,7 +66,7 @@ export function approvedSource(s){
   ||!/^([a-f0-9]{32})$/.test(r.base_content_md5??'')
   ||!sha.test(r.sha256??'')||r.sha256!==s.content_sha256||!commonsBytesUrl(r.image_url)
   ||r.mime!=='image/jpeg'||!Number.isInteger(r.bytes)||r.bytes<4||r.bytes>maxBytes
-  ||!Object.hasOwn(licenses,r.license)||typeof r.license_url!=='string'||r.license_url.replace(/\/$/,'')!==licenses[r.license]
+  ||!approvedLicense(s.source_url,r)
   ||!['cover','gallery'].includes(r.role)||!text(r.filename,255)||!text(r.author,200)
   ||!text(r.caption,600)||!r.caption.includes(s.source_url)||!r.caption.includes(r.license_url)
   ||!text(r.subject_evidence,600)||!text(r.checked_at,40))return null;
