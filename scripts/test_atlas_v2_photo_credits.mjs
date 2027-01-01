@@ -71,3 +71,10 @@ test('not-yet-materialized media must never receive central photo attribution',(
   assert.deepEqual(JSON.parse(readFileSync(join(root,'data/atlas/credits-v1.json'),'utf8')),base);
  }finally{rmSync(root,{recursive:true,force:true});}
 });
+
+test('C2C credit stays in central register with exact history link and unchanged photo licence',()=>{
+ const s={...entity,kind:'summit',path:'/cime/fixture/',id:'c2c:waypoint:11'};
+ const p=photo();p.license='CC-BY-SA-3.0';p.credit={source_url:'https://www.camptocamp.org/images/123/fr/',license_url:'https://creativecommons.org/licenses/by-sa/3.0/',original_name:'Peak view',changes:null};
+ const c=editorialPhotoCredit(s,p,media);assert.equal(c.attributionUrl,'https://www.camptocamp.org/images/history/123/fr');assert.equal(c.photoTitle,'Peak view');assert.equal(c.licence,'CC-BY-SA-3.0');
+ assert.throws(()=>editorialPhotoCredit(entity,p,media));assert.throws(()=>editorialPhotoCredit(s,{...p,credit:{...p.credit,source_url:'https://evil.test/image.jpg'}},media));
+});

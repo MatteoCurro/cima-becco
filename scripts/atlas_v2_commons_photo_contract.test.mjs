@@ -6,7 +6,7 @@ import {join} from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {editorialPhotoCredit} from './atlas_v2_photo_credits.mjs';
-import {approvedSource,isIntakeIdentity,mediaWorkflow,commonsBytesUrl,intakeKey,jpegMagic,scheduledBatchLimit,mediaAudience,markerAudience,validIntakeBatch,decodeMarker,intakeAttemptId} from '../supabase/functions/atlas-v2-private-queue-worker/commons_photo_contract.mjs';
+import {approvedSource,isIntakeIdentity,mediaWorkflow,commonsBytesUrl,approvedBytesUrl,targetIdentityMatches,intakeKey,jpegMagic,scheduledBatchLimit,mediaAudience,markerAudience,validIntakeBatch,decodeMarker,intakeAttemptId} from '../supabase/functions/atlas-v2-private-queue-worker/commons_photo_contract.mjs';
 const hash='a'.repeat(64),id='00000000-0000-4000-8000-000000000001',photo='https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Foo.jpg/1280px-Foo.jpg',source='https://commons.wikimedia.org/wiki/File:Foo.jpg',license='https://creativecommons.org/licenses/by/4.0';
 const fixture=()=>({source_id:id,provider:'wikimedia_commons',document_kind:'editorial_photo_intake',rights_status:'permitted',reconciliation_status:'matched',source_url:source,content_sha256:hash,rights:{schema:'cimabecco.commons-photo-intake.v1',batch:'batch-test',entity_id:id,atlas_id:'osm:node:1',kind:'settlement',path:'/borghi/osm-n-1/',wikidata:'Q1',content_md5:'a'.repeat(32),base_content_md5:'b'.repeat(32),sha256:hash,image_url:photo,mime:'image/jpeg',bytes:100,license:'CC-BY-4.0',license_url:license,role:'cover',filename:'Foo.jpg',author:'Example author',caption:'Example author. '+source+' '+license,subject_checked:true,live_photo_missing:true,subject_evidence:'Exact verified identity',checked_at:'2027-01-01T00:00:00Z'}});
 test('only exact main scheduled/manual or dedicated marker identity',()=>{
@@ -60,7 +60,7 @@ test('actual marker runner sends only approved manifest bytes; malformed input s
   const shim=join(root,'mock-fetch.mjs');
   writeFileSync(shim,`import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
-const bytes=Buffer.from([255,216,255,255,217]),id='00000000-0000-4000-8000-000000000001',url='https://upload.wikimedia.org/wikipedia/commons/a/ab/Foo.jpg';
+const bytes=Buffer.from([255,216,255,255,217]),id='00000000-0000-4000-8000-000000000001',url=process.env.MOCK_INTAKE_MODE==='c2c'?'https://media.camptocamp.org/c2corg-active/123_456.jpg':'https://upload.wikimedia.org/wikipedia/commons/a/ab/Foo.jpg';
 let downloads=0,ingests=0;const mode=process.env.MOCK_INTAKE_MODE??'';
 process.on('exit',()=>console.log(JSON.stringify({downloads,ingests})));
 globalThis.fetch=async (raw,opts)=>{
@@ -91,6 +91,7 @@ globalThis.fetch=async (raw,opts)=>{
   const run=(env={})=>spawnSync(process.execPath,['--import',shim,join(root,'scripts/atlas_v2_commons_photo_intake.mjs')],{cwd:root,env:{...process.env,GITHUB_REF:'refs/heads/main',GITHUB_EVENT_NAME:'push',PHOTO_INTAKE_BATCH:'',ACTIONS_ID_TOKEN_REQUEST_URL:'https://oidc.invalid/token',ACTIONS_ID_TOKEN_REQUEST_TOKEN:'mock-only',MOCK_INTAKE_MODE:'',...env},encoding:'utf8'});
   writeFileSync(marker,JSON.stringify(valid));
   const ok=run();assert.equal(ok.status,0,ok.stderr);assert.match(ok.stdout,/"queued":1/);
+  const c2c=run({MOCK_INTAKE_MODE:'c2c'});assert.equal(c2c.status,0,c2c.stderr);assert.match(c2c.stdout,/"downloads":1,"ingests":1/);
   const transient=run({MOCK_INTAKE_MODE:'transient'});assert.equal(transient.status,0,transient.stderr);assert.match(transient.stdout,/"outcome":"retry-download"/);assert.match(transient.stdout,/"downloads":2,"ingests":1/);
   const mismatch=run({MOCK_INTAKE_MODE:'integrity'});assert.notEqual(mismatch.status,0);assert.match(mismatch.stdout,/"code":"integrity"/);assert.match(mismatch.stdout,/"downloads":1,"ingests":0/);
   const uncertain=run({MOCK_INTAKE_MODE:'worker-transport'});assert.notEqual(uncertain.status,0);assert.match(uncertain.stdout,/"stage":"worker","code":"transport"/);assert.match(uncertain.stdout,/"downloads":1,"ingests":1/);
@@ -122,4 +123,16 @@ test('legacy exact CC and specified author dedications retain original structure
   assert.equal(editorialPhotoCredit(entity,x,media).licenceUrl,file);
   assert.throws(()=>editorialPhotoCredit(entity,{...x,author:'another author'},media));
  }
+});
+
+test('C2C summit cover accepts only exact first-party originals and matched identity',()=>{
+ const f=fixture(),page='https://www.camptocamp.org/images/1001/fr/',history='https://www.camptocamp.org/images/history/1001/fr',image='https://media.camptocamp.org/c2corg-active/123_456.jpg',lic='https://creativecommons.org/licenses/by-sa/3.0/';
+ const r={...f.rights,kind:'summit',atlas_id:'c2c:waypoint:99',waypoint_id:'99',path:'/cime/fixture/',image_id:'1001',history_url:history,photo_title:'Exact summit',image_url:image,filename:'123_456.jpg',license:'CC-BY-SA-3.0',license_url:lic,caption:page+' '+history+' '+lic};
+ const source={...f,provider:'camptocamp',source_url:page,rights:r};
+ assert.ok(approvedSource(source));assert.ok(approvedBytesUrl(image));assert.ok(!commonsBytesUrl(image));
+ for(const patch of [{waypoint_id:'98'},{image_id:'1002'},{history_url:history+'/evil'},{role:'gallery'},{kind:'settlement'},{path:'/cime/../../'},{photo_title:''},{license:'CC-BY-4.0'},{image_url:image+'?x=1'},{image_url:image.replace('media.camptocamp.org','media.camptocamp.org.evil')},{image_url:image.replace('.jpg','BI.jpg')},{filename:'wrong.jpg'}])assert.equal(approvedSource({...source,rights:{...r,...patch}}),null);
+ assert.equal(approvedSource({...source,provider:'wikimedia_commons'}),null);
+ const payload={id:r.atlas_id,kind:'summit',source:'camptocamp',sourceUrl:'https://api.camptocamp.org/waypoints/99',media:[]};
+ assert.ok(targetIdentityMatches(r,payload));
+ for(const patch of [{id:'c2c:waypoint:98'},{source:'other'},{kind:'refuge'},{sourceUrl:'https://api.camptocamp.org/waypoints/98'},{media:[{}]},{photo:'existing'}])assert.ok(!targetIdentityMatches(r,{...payload,...patch}));
 });

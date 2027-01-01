@@ -852,6 +852,7 @@ function VenueDetailInner({
   return createPortal(
     <div className="venue-detail cbv1-venue-overlay" ref={pageRef}>
       <DossierPageShell category="peaks" backHref="/#map" backLabel="Tutte le cime"
+        editorialCoverUrl={venue.photo?.source==='Camptocamp editorial'?'/'+venue.photo.file:undefined}
         stageLabel={'Mappa di '+venue.name} railLabel={'Dossier di '+venue.name}
         search={headerCenter??<SearchBar venues={allVenues} {...SEARCH_OPENS_MAP}/>}
         stage={<aside id="cb-venue-map" tabIndex={-1} className="venue-detail-side" aria-label={'Mappa di '+venue.name}>

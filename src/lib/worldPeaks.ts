@@ -2,7 +2,7 @@ import type { Venue } from '../types';
 import { DATA_BASE, loadDataset, type Bounds } from './venues';
 import { regionOf } from './regions';
 import { c2cSummitRows } from './c2cSummitRelease.mjs';
-import { summitByGeonames, withVerifiedSummit, type PublishedSummit } from './summitRelease';
+import { summitByGeonames, withVerifiedSummit, summitEditorialCover, type PublishedSummit } from './summitRelease';
 
 /**
  * Worldwide summits (GeoNames, CC BY 4.0), built by scripts/fetch_world_peaks.py
@@ -47,7 +47,7 @@ function verifiedSummits(): Promise<Map<string, PublishedSummit>> {
       try{
         const rows=c2cSummitRows(release);
         for(const peak of rows)if(peak.sourceIds.geonames&&verified.has(peak.sourceIds.geonames))throw Error('Duplicate GeoNames profile');
-        for(const peak of rows)verified.set(peak.sourceIds.geonames||peak.id,peak);
+        for(const peak of rows)verified.set(peak.sourceIds.geonames||peak.id,summitEditorialCover(peak,release?.editorialCovers));
       }catch{/* invalid C2C channel is withheld */}
       return verified;
     })
@@ -108,10 +108,12 @@ function toVenue(row: PeakRow, size: number, photos?: Map<string, PeakPhoto>, su
 }
 
 function c2cVenue(p:PublishedSummit):Venue {
+  const media=p.media?.find(m=>m.kind==='photo'&&m.subjectVerified&&m.reuseAllowed&&m.subjectMethod==='editorial-c2c-exact');
+  const cover=media?{file:media.url.slice(1),credit:media.author,license:media.licence,sourceUrl:media.sourceUrl,source:'Camptocamp editorial'}:undefined;
   return {id:p.id,slug:p.slugAliases[0],name:p.name,type:'hill',lat:p.geo.point.lat,lng:p.geo.point.lng,
     summitM:typeof p.facts?.elevationM?.value==='number'?p.facts.elevationM.value:null,
     gainM:null,elevationSource:'community',routeSlugs:[],subtype:p.subtype,
-    sourceIds:p.sourceIds,shortSummary:p.shortSummary,facts:p.facts,geo:{point:p.geo.point,method:'reported',sourceUrl:p.geo.sourceUrl}};
+    sourceIds:p.sourceIds,shortSummary:p.shortSummary,facts:p.facts,...(cover?{photo:cover}:{}),geo:{point:p.geo.point,method:'reported',sourceUrl:p.geo.sourceUrl}};
 }
 const c2cVenues=(summits:Map<string,PublishedSummit>)=>[...summits.values()].filter(p=>p.quality.gate==='G1'&&p.sourceIds.camptocamp&&!p.sourceIds.geonames).map(c2cVenue);
 export function isWorldPeakSlug(slug: string): boolean {
