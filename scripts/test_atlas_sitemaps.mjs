@@ -27,7 +27,7 @@ test('only final indexable canonical documents, paginated catalogue and sitemap 
  }finally{rmSync(dist,{recursive:true,force:true});}
 });
 
-import {atlasSearchPolicy,gymSearchEligible,caiSearchEligible,summitSearchEligible,c2cRouteSearchEligible} from './seo_index_policy.mjs';
+import {atlasSearchPolicy,gymSearchEligible,caiSearchEligible,summitSearchEligible,c2cRouteSearchEligible,personSearchEligible,approvedPersonSearchEligible} from './seo_index_policy.mjs';
 test('final search policy excludes network, promotes useful public dossiers, preserves every visible body and canonical',()=>{
  const dist=mkdtempSync(join(tmpdir(),'cb-seo-policy-')),site='https://www.example.org/sub';
  try{
@@ -68,5 +68,43 @@ test('final search policy excludes network, promotes useful public dossiers, pre
   assert(caiSearchEligible(cai));assert(!caiSearchEligible({...cai,contacts:cai.contacts.slice(0,1)}));assert(!caiSearchEligible({...cai,quality:{...cai.quality,reviewRequired:true}}));
   assert(!summitSearchEligible({slug:'minima',shortSummary:'Solo coordinate'}));
   assert(c2cRouteSearchEligible(ski));assert(!c2cRouteSearchEligible({...ski,reported:{}}));
+ }finally{rmSync(dist,{recursive:true,force:true});}
+});
+
+test('approved public mountaineer description promotes exact canonical person only',()=>{
+ const dist=mkdtempSync(join(tmpdir(),'cb-seo-person-')),site='https://www.example.org';
+ try{
+  const relation={type:'born_in',target:{id:'municipality:12345678-0000-4000-8000-000000000001',name:'Paese',href:'/comuni/paese/'}};
+  const person=(id,name,fields={})=>({id,name,wikidataUrl:'https://www.wikidata.org/wiki/'+id,roles:['guida alpina'],relations:[relation],...fields});
+  const narrative=name=>name+' lavorò come guida alpina nelle Dolomiti e partecipò a diverse esplorazioni documentate nel gruppo montuoso, tra le valli e i rifugi storici del territorio.';
+  const approved=person('Q1','Anna Rossi',{editorialDescription:narrative('Anna Rossi')});
+  const legacy=person('Q2','Bruno Verdi',{bio:{text:narrative('Bruno Verdi'),author:'Autore',licence:'CC BY-SA 3.0',sourceUrl:'https://example.net/person'}});
+  const raw=person('Q3','Carla Bianchi',{description:narrative('Carla Bianchi')});
+  const draft=person('Q4','Dario Neri',{publication_state:'draft',editorialDescription:narrative('Dario Neri')});
+  const wrongQid=person('Q5','Elena Viola',{wikidataUrl:'https://www.wikidata.org/wiki/Q555',editorialDescription:narrative('Elena Viola')});
+  const placeholder=person('Q6','Franca Blu',{editorialDescription:narrative('Franca Blu')+' Biografia in aggiornamento.'});
+  const noRelation=person('Q7','Gina Marrone',{relations:[],editorialDescription:narrative('Gina Marrone')});
+  const wrongName=person('Q8','Irene Rosa',{editorialDescription:narrative('Altro soggetto')});
+  const noRole=person('Q9','Luca Nero',{roles:['persona'],editorialDescription:narrative('Luca Nero')});
+  const short=person('Q10','Maria Rossa',{editorialDescription:'Maria Rossa, guida.'});
+  const pending=person('Q11','Nora Bianca',{quality:{gate:'G0',reviewRequired:true},editorialDescription:narrative('Nora Bianca')});
+  const all=[approved,legacy,raw,draft,wrongQid,placeholder,noRelation,wrongName,noRole,short,pending];
+  assert(approvedPersonSearchEligible(approved));assert(!approvedPersonSearchEligible(legacy));assert(personSearchEligible(legacy));
+  for(const p of all.slice(2))assert(!personSearchEligible(p),p.name);
+  const originals=new Map(),path=p=>'/alpinisti/'+p.name.toLowerCase().replaceAll(' ','-')+'-'+p.id.toLowerCase()+'/';
+  const file=p=>join(dist,p.slice(1),'index.html');
+  const put=(p,noindex)=>{const html='<html><head><title>Test</title><link rel="canonical" href="'+site+p+'">'+(noindex?'<meta name="robots" content="noindex,follow">':'')+'</head><body><main>Corpo invariato.</main></body></html>';mkdirSync(dirname(file(p)),{recursive:true});writeFileSync(file(p),html);originals.set(p,html);};
+  put('/',false);for(const p of all)put(path(p),true);
+  put('/alpinisti/wikidata-q1/',true);
+  const policy=atlasSearchPolicy({people:all});
+  assert.equal(policy.decisions.get(path(approved)).reason,'cms_approved_biography');
+  assert.equal(policy.decisions.get(path(legacy)).reason,'documented_biography');
+  const report=buildAtlasSitemaps({dist,site,candidates:[],searchPolicy:policy});
+  const flat=readFileSync(join(dist,'sitemap.xml'),'utf8');
+  for(const p of all.slice(0,2)){assert(flat.includes(site+path(p)+'</loc>'));assert.equal(readFileSync(file(path(p)),'utf8'),originals.get(path(p)).replace('<meta name="robots" content="noindex,follow">',''));}
+  for(const p of all.slice(2)){assert(!flat.includes(site+path(p)+'</loc>'));assert.equal(readFileSync(file(path(p)),'utf8'),originals.get(path(p)));}
+  assert(!flat.includes('/alpinisti/wikidata-q1/'));
+  assert.equal(report.searchPolicy.reasons.cms_approved_biography,1);
+  assert.equal(report.searchPolicy.reasons.documented_biography,1);
  }finally{rmSync(dist,{recursive:true,force:true});}
 });
