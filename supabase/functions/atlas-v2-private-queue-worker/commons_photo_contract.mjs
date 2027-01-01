@@ -42,6 +42,21 @@ export function commonsBytesUrl(value){
     &&[...u.searchParams.keys()].every(k=>['utm_source','utm_campaign','utm_content'].includes(k));
  }catch{return false;}
 }
+export function c2cBytesUrl(value){
+ return typeof value==='string'&&/^https:\/\/media\.camptocamp\.org\/c2corg-active\/[1-9]\d*_[1-9]\d*\.jpg$/.test(value);
+}
+export function approvedBytesUrl(value){return commonsBytesUrl(value)||c2cBytesUrl(value);}
+export function c2cSourceInfo(source){
+ const m=typeof source==='string'&&/^https:\/\/www\.camptocamp\.org\/images\/([1-9]\d*)\/([a-z]{2})\/$/.exec(source);
+ return m?{imageId:m[1],historyUrl:'https://www.camptocamp.org/images/history/'+m[1]+'/'+m[2]}:null;
+}
+export function targetIdentityMatches(r,p){
+ if(!p||p.photo!=null)return false;
+ return r.kind==='summit'?
+  p.id===r.atlas_id&&p.kind==='summit'&&p.source==='camptocamp'&&p.sourceUrl==='https://api.camptocamp.org/waypoints/'+r.waypoint_id
+  &&(p.media===undefined||p.media===null||Array.isArray(p.media)&&p.media.length===0):
+  r.kind==='settlement'&&p.wikidata===r.wikidata;
+}
 const licenses={'CC0-1.0':'https://creativecommons.org/publicdomain/zero/1.0','CC-BY-4.0':'https://creativecommons.org/licenses/by/4.0','CC-BY-SA-4.0':'https://creativecommons.org/licenses/by-sa/4.0','CC-BY-2.5':'https://creativecommons.org/licenses/by/2.5','CC-BY-3.0':'https://creativecommons.org/licenses/by/3.0','CC-BY-SA-2.0':'https://creativecommons.org/licenses/by-sa/2.0','CC-BY-SA-3.0':'https://creativecommons.org/licenses/by-sa/3.0'};
 // Exact author dedications are not a CC0 deed. Preserve the actual file declaration.
 const publicDomainAuthor={"https://commons.wikimedia.org/wiki/File:Blick_%C3%BCber_Meran_nach_Nordwesten.jpg":{"author":"Noclador","sha256":"1a2204fcc84fc4d8c8ae2bbd4cbac0e6a31e53d17e310721d5fbf8b96b92f67c"},"https://commons.wikimedia.org/wiki/File:Ruffr%C3%A8-Mendola1.jpg":{"author":"Gio 2000","sha256":"2065b73e04758bad06cc02ac090489ce1c3e03c1cf4d953cd7644e685f7ab80a"}};
@@ -55,22 +70,27 @@ function approvedLicense(source,r){
 const text=(x,max)=>typeof x==='string'&&x.trim().length>0&&x.length<=max&&!/[\x00-\x1f\x7f]/.test(x);
 export function approvedSource(s){
  const r=s?.rights;
- if(!r||s.provider!=='wikimedia_commons'||s.document_kind!=='editorial_photo_intake'
+ const c2c=s?.provider==='camptocamp',info=c2c?c2cSourceInfo(s.source_url):null;
+ if(!r||(!c2c&&s.provider!=='wikimedia_commons')||s.document_kind!=='editorial_photo_intake'
   ||s.rights_status!=='permitted'||s.reconciliation_status!=='matched'
   ||!uuid.test(s.source_id??'')||!sha.test(s.content_sha256??'')
-  ||typeof s.source_url!=='string'||!/^https:\/\/commons\.wikimedia\.org\/wiki\/File:[^\s]+$/.test(s.source_url)
+  ||typeof s.source_url!=='string'||(!c2c&&!/^https:\/\/commons\.wikimedia\.org\/wiki\/File:[^\s]+$/.test(s.source_url))
+  ||(c2c&&(!info||r.kind!=='summit'||r.role!=='cover'||r.license!=='CC-BY-SA-3.0'||r.image_id!==info.imageId||r.history_url!==info.historyUrl
+   ||!text(r.photo_title,255)||!/^c2c:waypoint:[1-9]\d*$/.test(r.atlas_id??'')||r.waypoint_id!==r.atlas_id.split(':').at(-1)
+   ||!/^\/cime\/[a-z0-9]+(?:-[a-z0-9]+)*\/$/.test(r.path??'')||!c2cBytesUrl(r.image_url)
+   ||r.filename!==r.image_url.split('/').at(-1)||!text(r.caption,600)||!r.caption.includes(r.history_url)))
   ||r.schema!=='cimabecco.commons-photo-intake.v1'||!batchPattern.test(r.batch??'')
-  ||r.subject_checked!==true||r.live_photo_missing!==true||r.kind!=='settlement'
-  ||!uuid.test(r.entity_id??'')||!text(r.atlas_id,200)||!/^\/borghi\/[^/?#]+\/$/.test(r.path??'')
-  ||!/^Q[1-9][0-9]*$/.test(r.wikidata??'')||!/^([a-f0-9]{32})$/.test(r.content_md5??'')
+  ||r.subject_checked!==true||r.live_photo_missing!==true||(!c2c&&r.kind!=='settlement')
+  ||!uuid.test(r.entity_id??'')||!text(r.atlas_id,200)||(!c2c&&!/^\/borghi\/[^/?#]+\/$/.test(r.path??''))
+  ||(!c2c&&!/^Q[1-9][0-9]*$/.test(r.wikidata??''))||!/^([a-f0-9]{32})$/.test(r.content_md5??'')
   ||!/^([a-f0-9]{32})$/.test(r.base_content_md5??'')
-  ||!sha.test(r.sha256??'')||r.sha256!==s.content_sha256||!commonsBytesUrl(r.image_url)
+  ||!sha.test(r.sha256??'')||r.sha256!==s.content_sha256||(!c2c&&!commonsBytesUrl(r.image_url))
   ||r.mime!=='image/jpeg'||!Number.isInteger(r.bytes)||r.bytes<4||r.bytes>maxBytes
   ||!approvedLicense(s.source_url,r)
   ||!['cover','gallery'].includes(r.role)||!text(r.filename,255)||!text(r.author,200)
   ||!text(r.caption,600)||!r.caption.includes(s.source_url)||!r.caption.includes(r.license_url)
   ||!text(r.subject_evidence,600)||!text(r.checked_at,40))return null;
- return {...r,source_id:s.source_id,source_url:s.source_url};
+ return {...r,source_id:s.source_id,source_url:s.source_url,provider:s.provider};
 }
 export function jpegMagic(bytes){return bytes.length>=4&&bytes[0]===255&&bytes[1]===216&&bytes[2]===255&&bytes.at(-2)===255&&bytes.at(-1)===217;}
 export function intakeKey(hash){if(!sha.test(hash))throw Error('invalid hash');return 'photos/sha256/'+hash+'.jpg';}

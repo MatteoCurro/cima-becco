@@ -2,7 +2,7 @@ import {selectEditorialCover} from '../src/lib/atlasEditorialSeed.mjs';
 import {readFileSync,writeFileSync,existsSync} from 'node:fs';
 import {join} from 'node:path';
 const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const kinds=new Set(['village','refuge','bivouac']);
+const kinds=new Set(['village','refuge','bivouac','summit']);
 
 /** The same published cover may fill a missing photo in the static dossier and
  * the location index. Preserve native image metadata and gallery if present. */
@@ -30,7 +30,29 @@ export function projectLocationCovers(output,items,byPath){
    .replace('</h1>',()=>'</h1><figure class="cima-seo-photo"><img src="'+escape(url)+'" alt="'+escape(row.name)+'" loading="eager"></figure>');
   writeFileSync(file,html);
   row.previewImage=url;
-  covers[path]={url:cover.url,author:cover.author,license:cover.license,sourceUrl:cover.credit?.sourceUrl||origin+'/fonti-e-crediti/'};
+  covers[path]={...(row.category==='summit'?{atlasId:row.identity.id}:{}),url:cover.url,author:cover.author,license:cover.license,sourceUrl:cover.credit?.sourceUrl||origin+'/fonti-e-crediti/'};
+ }
+ const summitCovers=Object.fromEntries(Object.entries(covers).filter(([path,row])=>path.startsWith('/cime/')&&typeof row.atlasId==='string'&&row.license==='CC-BY-SA-3.0'&&/^https:\/\/www\.camptocamp\.org\/images\/[1-9]\d*\/[a-z]{2}\/$/.test(row.sourceUrl)));
+ // Embed the tiny exact summit-only lookup in the already-fetched public
+ // summit catalogue, AFTER the private delta has been built and verified.
+ // The source records, G1/G2 status and baseline data remain untouched.
+ const summitFile=join(output,'data/atlas/summits-v1.json');
+ if(Object.keys(summitCovers).length&&!existsSync(summitFile))throw Error('Missing public summit catalogue');
+ if(existsSync(summitFile)){
+  const summitCatalogue=JSON.parse(readFileSync(summitFile,'utf8'));
+  const bySummitPath=new Map((summitCatalogue.c2cEntities??[]).map(row=>['/cime/'+row.slug+'/',row]));
+  for(const [path,cover] of Object.entries(summitCovers)){
+   const row=bySummitPath.get(path);
+   if(row?.id!==cover.atlasId||row?.quality?.gate!=='G1'||row.id!=='c2c:waypoint:'+row.sourceIds?.camptocamp||row.media?.length)
+    throw Error('Editorial summit cover catalogue identity mismatch');
+  }
+  if(Object.keys(summitCovers).length){
+   summitCatalogue.editorialCovers={version:1,covers:summitCovers};
+   writeFileSync(summitFile,JSON.stringify(summitCatalogue)+'\n');
+  }else if(Object.hasOwn(summitCatalogue,'editorialCovers')){
+   delete summitCatalogue.editorialCovers;
+   writeFileSync(summitFile,JSON.stringify(summitCatalogue)+'\n');
+  }
  }
  writeFileSync(join(output,'data/atlas/editorial-location-covers-v1.json'),JSON.stringify({version:1,covers})+'\n');
  return Object.keys(covers).length;

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { summitByGeonames, withVerifiedSummit } from './summitRelease';
+import { summitByGeonames, withVerifiedSummit, summitEditorialCover, type PublishedSummit } from './summitRelease';
 import type { Venue } from '../types';
 
 const legacy:Venue={
@@ -62,4 +62,19 @@ it('overlays a verified G1 C2C dossier on a legacy GeoNames venue without changi
  expect(v.lat).toBe(legacy.lat);
  expect(v.lng).toBe(legacy.lng);
  expect(v.sourceIds?.camptocamp).toBe('123');
+});
+
+it('adds an exact editorial summit image to the index and map without promoting G1 or overwriting native media',()=>{
+ const peak:PublishedSummit={id:'c2c:waypoint:99',kind:'summit',subtype:'mountain',slug:'fixture',slugAliases:['gn100-45x10','c2c-99'],name:'Fixture',sourceIds:{camptocamp:'99',geonames:'100'},geo:{point:{lat:legacy.lat,lng:legacy.lng}},quality:{gate:'G1',seoIndexable:false},media:[]};
+ const url='/media/atlas-editorial/'+'a'.repeat(64)+'.jpg';
+ const doc={version:1,covers:{'/cime/fixture/':{atlasId:peak.id,url,author:'Example',license:'CC-BY-SA-3.0',sourceUrl:'https://www.camptocamp.org/images/1/fr/'}}};
+ const published=summitEditorialCover(peak,doc);
+ expect(published.media?.[0].url).toBe(url);expect(published.quality).toEqual(peak.quality);
+ expect(summitEditorialCover({...peak,id:'c2c:waypoint:98'},doc).media).toEqual([]);
+ expect(summitEditorialCover(peak,{version:1,covers:{'/cime/other/':doc.covers['/cime/fixture/']}})).toBe(peak);
+ expect(summitEditorialCover(published,doc)).toBe(published);
+ const venues=new Map([['100',published]]);
+ expect(withVerifiedSummit(legacy,venues).photo?.file).toBe(url.slice(1));
+ const native={...legacy,photo:{file:'existing.jpg'}};
+ expect(withVerifiedSummit(native,venues).photo?.file).toBe('existing.jpg');
 });

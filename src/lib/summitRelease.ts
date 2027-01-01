@@ -22,6 +22,20 @@ export interface PublishedSummit {
   quality: { gate: string; seoIndexable: boolean; reviewRequired?: boolean; slugRequiresReview?: boolean };
 }
 
+/** Overlay only a separately approved, exact published summit cover. Never
+ * promote G1 or replace an existing native media record. */
+export function summitEditorialCover(p:PublishedSummit,document:unknown):PublishedSummit {
+  const source=p.sourceIds?.camptocamp;
+  if(p.kind!=='summit'||p.quality?.gate!=='G1'||!source||p.id!=='c2c:waypoint:'+source||
+    !/^[1-9]\d*$/.test(source)||!Array.isArray(p.media)||p.media.length)return p;
+  const doc=document as {version?:number;covers?:Record<string,{atlasId?:string;url?:string;author?:string;license?:string;sourceUrl?:string}>}|null;
+  const row=doc?.version===1?doc.covers?.['/cime/'+p.slug+'/']:undefined;
+  if(!row||row.atlasId!==p.id||typeof row.url!=='string'||!/^\/media\/atlas-editorial\/[a-f0-9]{64}\.jpg$/.test(row.url)||
+    row.license!=='CC-BY-SA-3.0'||typeof row.author!=='string'||!row.author.trim()||row.author.length>200||
+    typeof row.sourceUrl!=='string'||!/^https:\/\/www\.camptocamp\.org\/images\/[1-9]\d*\/[a-z]{2}\/$/.test(row.sourceUrl))return p;
+  return {...p,media:[{kind:'photo',id:row.url,url:row.url,sourceUrl:row.sourceUrl,author:row.author,licence:row.license,
+    subjectVerified:true,reuseAllowed:true,subjectMethod:'editorial-c2c-exact'}]};
+}
 function validSummit(e: PublishedSummit): boolean {
   const ids=e?.sourceIds;
   if(e?.kind!=='summit'||e?.quality?.gate!=='G2'||e.quality?.seoIndexable!==true||
@@ -66,10 +80,11 @@ export function withVerifiedSummit(venue:Venue, summits:Map<string,PublishedSumm
   if(!verified||!verified.slugAliases.includes(venue.slug)||
      distKm(verified.geo.point,{lat:venue.lat,lng:venue.lng})>2)return venue;
   const media=verified.media?.find(m=>m.kind==='photo'&&m.subjectVerified&&m.reuseAllowed);
-  const curatedPhoto:VenuePhoto|undefined=media?.url?{
-    file:media.url,credit:media.author||null,
+  const editorial=media?.subjectMethod==='editorial-c2c-exact';
+  const curatedPhoto:VenuePhoto|undefined=media?.url&&(!editorial||!venue.photo&&!venue.photos?.length)?{
+    file:editorial?media.url.slice(1):media.url,credit:media.author||null,
     license:media.licence,sourceUrl:media.sourceUrl,
-    source:'Wikimedia Commons'
+    source:editorial?'Camptocamp editorial':'Wikimedia Commons'
   }:undefined;
   return {...venue,
     id:verified.id, subtype:verified.subtype,
@@ -78,7 +93,7 @@ export function withVerifiedSummit(venue:Venue, summits:Map<string,PublishedSumm
     aliases:verified.aliases,
     localNames:verified.localNames,
     textSources:verified.textSources,
-    media:verified.media,
+    media:editorial?venue.media:verified.media,
     facts:verified.facts,
     relations:verified.relations,
     administrativeHierarchy:verified.administrativeHierarchy,

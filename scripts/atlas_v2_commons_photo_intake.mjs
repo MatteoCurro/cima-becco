@@ -1,7 +1,7 @@
 import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 import {setTimeout as delay} from 'node:timers/promises';
-import {commonsBytesUrl,maxBytes,scheduledBatchLimit,mediaAudience,markerAudience,markerPath,validIntakeBatch,decodeMarker,jpegMagic,uuid} from '../supabase/functions/atlas-v2-private-queue-worker/commons_photo_contract.mjs';
+import {approvedBytesUrl,maxBytes,scheduledBatchLimit,mediaAudience,markerAudience,markerPath,validIntakeBatch,decodeMarker,jpegMagic,uuid} from '../supabase/functions/atlas-v2-private-queue-worker/commons_photo_contract.mjs';
 const endpoint='https://xdzqxliaodmpwnbyjntd.supabase.co/functions/v1/atlas-v2-private-queue-worker';
 const event=process.env.GITHUB_EVENT_NAME??'',scheduled=event==='schedule',push=event==='push';
 if(process.env.GITHUB_REF!=='refs/heads/main'||!['workflow_dispatch','schedule','push'].includes(event))throw Error('main intake event required');
@@ -40,7 +40,7 @@ async function call(action,params,bytes){
  catch{throw new IntakeFailure('worker','transport');}
 }
 async function downloadPhoto(row){
- // Do NOT send OIDC token or any credential to Wikimedia; reject redirects.
+ // Do NOT send OIDC token or any credential to a photo host; reject redirects.
  let res;
  try{res=await fetch(row.url,{redirect:'error',signal:AbortSignal.timeout(60000),headers:{'user-agent':'CimaBeccoEditorialPhotoIntake/1.0 (+https://www.cimabecco.it/fonti-e-crediti/)'}});}
  catch(e){throw new IntakeFailure('download','transport',null,temporaryTransport(e));}
@@ -61,7 +61,7 @@ async function downloadPhoto(row){
  return out;
 }
 async function readPhoto(row){
- if(!uuid.test(row.id??'')||!commonsBytesUrl(row.url)||!Number.isInteger(row.bytes)||row.bytes<4||row.bytes>maxBytes||row.mime!=='image/jpeg'||!/^[a-f0-9]{64}$/.test(row.sha256))throw new IntakeFailure('manifest','invalid-row');
+ if(!uuid.test(row.id??'')||!approvedBytesUrl(row.url)||!Number.isInteger(row.bytes)||row.bytes<4||row.bytes>maxBytes||row.mime!=='image/jpeg'||!/^[a-f0-9]{64}$/.test(row.sha256))throw new IntakeFailure('manifest','invalid-row');
  for(let attempt=1;attempt<=3;attempt++){
   try{return await downloadPhoto(row);}
   catch(e){
