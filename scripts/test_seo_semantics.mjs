@@ -32,3 +32,15 @@ test('public parent and biographies only',()=>{
  assert.equal(personPermalink('René Test','Q123'),'/alpinisti/rene-test-q123/');
  assert(!personSearchEligible({id:'Q123',name:'René Test',roles:['alpinista']}));
 });
+test('CMS-only snippets prioritize published narrative and retain full crag schema description',()=>{
+ const approvedDescription='Alla base della parete, la parte bassa è riparata dal vento. I settori centrali ospitano prevalentemente placche verticali, con alcune linee più inclinate verso il margine orientale.';
+ for(const [kind,path] of [['hut','rifugi/prova/'],['settlement','borghi/prova/'],['municipality','comuni/prova/'],['cai','sezioni-cai/prova/'],['gym','palestre/prova/'],['climbing','falesie/prova/']]){
+  const options={...base,path,jsonLd:{'@type':kind==='climbing'?'WebPage':'Place',name:'Prova'},seo:{kind,name:'Prova',recordKind:'site',address:'Via originale',elevation:2000,approvedDescription}};
+  const out=semanticPage(options);
+  assert.match(out.description,/riparata dal vento/);
+  assert(out.description.length>=145&&out.description.length<=160);
+  if(kind==='climbing')assert.equal(out.jsonLd['@graph'].find(n=>n['@type']==='Landform').description,approvedDescription);
+  const old=semanticPage({...options,seo:{...options.seo,approvedDescription:null}});
+  assert.doesNotMatch(old.description,/riparata dal vento/);
+ }
+});

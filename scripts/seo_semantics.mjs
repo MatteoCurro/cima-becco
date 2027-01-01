@@ -81,9 +81,17 @@ export function semanticPage({path,title,description,jsonLd,seo,atlas,site}){
  }else if(section==='ferrate'&&parts.length>1&&subject&&s.grade){
   m.description=snippet(end([subject,'grado '+s.grade,n(s.distance)?fmt(s.distance/1000)+' km':'',n(s.gain)?fmt(s.gain)+' m di dislivello':''].filter(Boolean).join(' · '))+' '+clean(description));
  }
+ if(clean(s.approvedDescription)){
+  const excerpt=clean(s.approvedDescription);
+  const prefix=subject&&!has(excerpt.slice(0,95),subject)?subject+'. ':'';
+  const value=prefix+excerpt;
+  const words=value.slice(0,160).match(/^.*\s(?=\S+$)/u)?.[0].trimEnd();
+  m.description=value.length<=160?value:
+   ((words||value.slice(0,159)).replace(/[\s,;:]+$/u,'')+'…');
+ }
  // Never leave a generic duplicate WebPage where a real entity can be typed.
  if(s.kind==='climbing'&&parts.length>1){
-  entity={'@type':s.recordKind==='site'?'Landform':'Place',name:subject,description:m.description,
+  entity={'@type':s.recordKind==='site'?'Landform':'Place',name:subject,description:s.approvedDescription||m.description,
     ...(s.parentPath?{containedInPlace:{'@id':site+s.parentPath+'#entity'}}:{}),
     ...(s.recordKind==='site'&&geo(p)?{geo:geo(p)}:{}),
     additionalProperty:facts([['Vie censite',s.routeCount],['Settori censiti',s.sectorCount],['Vie con grado documentato',s.gradedCount],['Grado dichiarato',s.grade],['Scala dichiarata',s.gradeSystem],['Lunghezza dichiarata',s.length,'m'],['Protezioni indicate',s.bolts],['Tipo di roccia',s.rock]])};
