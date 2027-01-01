@@ -15,6 +15,9 @@ async function auth(req:Request){
  }catch{return false;}
 }
 const hash=async(bytes:Uint8Array)=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
+// postgres.js infers parameter serializers from PostgreSQL parameter types.
+// Bind pre-serialized JSON strings as text before casting to jsonb; otherwise
+// a jsonb binding can serialize the string again as a JSON string scalar.
 const approvedSql="select source_id,provider,document_kind,content_sha256,source_url,rights_status,reconciliation_status,rights from cima_atlas_v2_private.source_documents where provider='wikimedia_commons' and document_kind='editorial_photo_intake' and rights_status='permitted' and reconciliation_status='matched'";
 async function readBounded(req:Request,n:number){
  if(!req.body)throw Error('missing body');
@@ -56,7 +59,7 @@ export async function commonsPhotoIntake(req:Request,sql:any,storage:any){
    if(!claimRequired)return checked;
    const claimed=[];
    for(const r of checked){
-    const [a]=await tx.unsafe("insert into cima_atlas_v2_private.source_documents(provider,document_kind,external_id,content_sha256,source_url,archive_locator,retrieved_at,territorial_scope,rights_status,rights,reconciliation_status) values('wikimedia_commons','editorial_photo_intake_attempt',$1,$2,$3,$4,clock_timestamp(),'IT','restricted',$5::jsonb,'held') on conflict(provider,document_kind,external_id,content_sha256) do nothing returning source_id",[intakeAttemptId(r.source_id,event,runId),r.sha256,r.source_url,'intake-attempt:'+r.source_id,JSON.stringify({schema:'cimabecco.commons-photo-intake-attempt.v1',source_id:r.source_id,event,batch:r.batch,run_id:runId})]);
+    const [a]=await tx.unsafe("insert into cima_atlas_v2_private.source_documents(provider,document_kind,external_id,content_sha256,source_url,archive_locator,retrieved_at,territorial_scope,rights_status,rights,reconciliation_status) values('wikimedia_commons','editorial_photo_intake_attempt',$1,$2,$3,$4,clock_timestamp(),'IT','restricted',$5::text::jsonb,'held') on conflict(provider,document_kind,external_id,content_sha256) do nothing returning source_id",[intakeAttemptId(r.source_id,event,runId),r.sha256,r.source_url,'intake-attempt:'+r.source_id,JSON.stringify({schema:'cimabecco.commons-photo-intake-attempt.v1',source_id:r.source_id,event,batch:r.batch,run_id:runId})]);
     if(a)claimed.push(r);
    }
    return claimed;
@@ -105,18 +108,18 @@ export async function commonsPhotoIntake(req:Request,sql:any,storage:any){
   if(active&&(!active.request_id||(active.public_path!==null&&active.public_path!==e.path)))return {state:'skipped',reason:'invalid active membership'};
   // An unsubmitted CMS text edit or another editorial change must NEVER be published with this photo.
   if((e.head_revision??null)!==(active?.revision_id??null)||(active&&active.base_content_md5!==e.base_md5))return {state:'skipped',reason:'unpublished CMS revision or changed base'};
-  const [same]=await tx.unsafe("select cima_atlas_v2_private.editorial_snapshot($1::uuid)=$2::jsonb as same",[r.entity_id,JSON.stringify(active?.editorial_snapshot??{track:null,photos:[],relations:[]})]);
+  const [same]=await tx.unsafe("select cima_atlas_v2_private.editorial_snapshot($1::uuid)=$2::text::jsonb as same",[r.entity_id,JSON.stringify(active?.editorial_snapshot??{track:null,photos:[],relations:[]})]);
   if(!same?.same)return {state:'skipped',reason:'other pending editorial changes'};
   const [obj]=await tx.unsafe("select 1 from storage.objects where bucket_id='atlas-media-private' and name=$1 and metadata->>'mimetype'=$2 and (metadata->>'size')::bigint=$3",[key,r.mime,r.bytes]);
   if(!obj)throw Error('missing storage object');
   const metadata={bucket,stored_bytes:r.bytes,mime:r.mime,hash_status:'server_verified',source_id:r.source_id};
-  await tx.unsafe("insert into cima_atlas_v2_private.assets(storage_key,asset_kind,sha256,metadata) values($1,'photo',$2,$3::jsonb) on conflict(storage_key) do nothing",[key,r.sha256,JSON.stringify(metadata)]);
+  await tx.unsafe("insert into cima_atlas_v2_private.assets(storage_key,asset_kind,sha256,metadata) values($1,'photo',$2,$3::text::jsonb) on conflict(storage_key) do nothing",[key,r.sha256,JSON.stringify(metadata)]);
   const [a]=await tx.unsafe("select asset_id from cima_atlas_v2_private.assets where storage_key=$1 and sha256=$2 and asset_kind='photo' and metadata->>'bucket'=$3 and metadata->>'mime'=$4 and (metadata->>'stored_bytes')::bigint=$5",[key,r.sha256,bucket,r.mime,r.bytes]);
   if(!a)throw Error('asset mismatch');
   const resized=new URL(r.image_url).pathname.includes('/thumb/');
   // Approval caption is private evidence, not the public photographic caption.
   const editorial={original_name:r.filename,author:r.author,license:r.license,caption:'',attribution_evidence:r.caption,source_id:r.source_id,source_url:r.source_url,license_url:r.license_url,changes:resized?'Immagine ridimensionata (anteprima Wikimedia).':null,created_at:new Date().toISOString(),intake:'verified_commons_oidc',publication_state:'candidate'};
-  await tx.unsafe("insert into cima_atlas_v2_private.entity_assets(entity_id,asset_id,role,position,editorial_metadata) values($1::uuid,$2::uuid,$3,0,$4::jsonb)",[r.entity_id,a.asset_id,r.role,JSON.stringify(editorial)]);
+  await tx.unsafe("insert into cima_atlas_v2_private.entity_assets(entity_id,asset_id,role,position,editorial_metadata) values($1::uuid,$2::uuid,$3,0,$4::text::jsonb)",[r.entity_id,a.asset_id,r.role,JSON.stringify(editorial)]);
   // Existing triggers freeze projection specs and editorial snapshot. No fabricated user identity.
   const [q]=await tx.unsafe("insert into cima_atlas_v2_private.publication_queue(entity_id,revision_id,base_content_md5,state,requested_by) values($1::uuid,$2::uuid,$3,'ready_for_shadow',null) returning request_id",[r.entity_id,e.head_revision,e.base_md5]);
   return {state:'queued',request_id:q.request_id};
