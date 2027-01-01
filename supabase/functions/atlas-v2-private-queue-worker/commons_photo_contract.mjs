@@ -33,6 +33,7 @@ export function approvedSource(s){
   ||r.subject_checked!==true||r.live_photo_missing!==true||r.kind!=='settlement'
   ||!uuid.test(r.entity_id??'')||!text(r.atlas_id,200)||!/^\/borghi\/[^/?#]+\/$/.test(r.path??'')
   ||!/^Q[1-9][0-9]*$/.test(r.wikidata??'')||!/^([a-f0-9]{32})$/.test(r.content_md5??'')
+  ||!/^([a-f0-9]{32})$/.test(r.base_content_md5??'')
   ||!sha.test(r.sha256??'')||r.sha256!==s.content_sha256||!commonsBytesUrl(r.image_url)
   ||r.mime!=='image/jpeg'||!Number.isInteger(r.bytes)||r.bytes<4||r.bytes>maxBytes
   ||!Object.hasOwn(licenses,r.license)||typeof r.license_url!=='string'||r.license_url.replace(/\/$/,'')!==licenses[r.license]
