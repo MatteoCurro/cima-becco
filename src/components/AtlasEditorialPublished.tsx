@@ -7,7 +7,7 @@ import {AtlasRelated} from './AtlasRelated';
 const safePath=(p:string)=>/^\/[A-Za-z0-9_-]+(?:\/[A-Za-z0-9_-]+)+\/$/.test(p);
 /** Canonical published description rendered in the dossier's introductory slot.
  * Existing rich documents are rendered only if their plain projection agrees. */
-export function AtlasEditorialIntro({category,fallback,className}:{category:'village'|'climbing';fallback:ReactNode;className?:string}){
+export function AtlasEditorialIntro({category,fallback,className}:{category:'village'|'climbing'|'person';fallback:ReactNode;className?:string}){
  const {data}=useAtlasEditorialPublished(category);
  if(!data?.description?.trim())return <>{fallback}</>;
  if(data.document)try{
@@ -24,7 +24,7 @@ export function AtlasEditorialPublished(){
  const links=(d.relations??[]).filter(r=>safePath(r.path)).map(r=>({p:r.path,n:r.name,t:r.type,d:r.direction,k:r.kind??'',i:r.image,a:r.territory,g:r.geometryPath}));
  // Organization and shelter summaries already render the approved description.
  // Keep other V2 sections here, without duplicating that text.
- const descriptionInSummary=['gym','cai','refuge','bivouac','village','climbing'].includes(category??'');
+ const descriptionInSummary=['gym','cai','refuge','bivouac','village','climbing','person'].includes(category??'');
  let rich:unknown=null;
  if(d.description&&d.document)try{const doc=normalizeDescriptionDocument(d.document);if(doc.description===d.description.trim())rich=doc.document;}catch{ /* Keep the approved plain-text description. */ }
  return <>
