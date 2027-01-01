@@ -7,6 +7,11 @@ export function selectEditorialCover(photos){
   /^\/media\/atlas-editorial\/[a-f0-9]{64}\.(jpg|png|webp)$/.test(p.url)&&
   typeof p.author==='string'&&typeof p.license==='string'&&Array.isArray(p.routes)&&p.routes.length===0):undefined;
 }
+/** Approved crag cover fills an empty site hero only; native covers and
+ * actual route photo-topos always win. Never apply a crag photo to a route. */
+export function selectMissingClimbingCover(photos,selectedKind,hasNativeCover,hasTopo){
+ return selectedKind==='site'&&!hasNativeCover&&!hasTopo?selectEditorialCover(photos):undefined;
+}
 export function readEditorialSeed(node,path){
  if(!node||!isEditorialPath(path)||node.getAttribute('type')!=='application/json')return null;
  try{
