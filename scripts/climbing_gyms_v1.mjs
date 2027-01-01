@@ -118,7 +118,7 @@ export function verifyClimbingGyms(value) {
   return value.gyms;
 }
 
-export function writeClimbingGymPages({file,site,page,escape,crumbs,dynamicGallery=false}) {
+export function writeClimbingGymPages({file,site,page,escape,crumbs,dynamicGallery=false,editorialDescription=()=>null}) {
   const gyms = verifyClimbingGyms(JSON.parse(readFileSync(file,'utf8'))).sort((a,b) => a.name.localeCompare(b.name,'it'));
   const index = site + '/palestre/';
   page({
@@ -129,6 +129,7 @@ export function writeClimbingGymPages({file,site,page,escape,crumbs,dynamicGalle
       '<ul class="list">'+gyms.map(e=>'<li><a href="'+index+e.slug+'/">'+escape(e.name)+'</a> · '+escape(e.city)+'</li>').join('')+'</ul>',
   });
   for (const e of gyms) {
+    const description=editorialDescription(e.id)||e.description;
     const [photo,...gallery] = dynamicGallery ? [] : selectGymMedia(e.media, e.slug, 'photo');
     const [logo] = selectGymMedia(e.media, e.slug, 'logo');
     const galleryHtml=gallery.length ? '<h2>Galleria fotografica</h2>' + gallery.map((item, index)=>
@@ -146,8 +147,8 @@ export function writeClimbingGymPages({file,site,page,escape,crumbs,dynamicGalle
     page({
       atlas:{kind:'gym',id:e.id,name:e.name,territory:[e.city,e.region]},
       path:'palestre/'+e.slug+'/', title:e.name+' · '+e.city+' · Cima Becco',
-      description:e.description, seo:{kind:'gym',name:e.name,city:e.city,disciplines:e.disciplines,hours,prices,email:e.email}, noindex:true, image:photo ? new URL(photo.url,site).href : null, // On promotion only, OG is neutral and gallery is runtime-controlled.
-      jsonLd:{'@context':'https://schema.org','@type':'SportsActivityLocation',name:e.name,
+      description:description.slice(0,285), seo:{kind:'gym',name:e.name,city:e.city,disciplines:e.disciplines,hours,prices,email:e.email,specificDescription:description}, noindex:true, image:photo ? new URL(photo.url,site).href : null, // On promotion only, OG is neutral and gallery is runtime-controlled.
+      jsonLd:{'@context':'https://schema.org','@type':'SportsActivityLocation',name:e.name,description,
         url:index+e.slug+'/',sameAs:e.sources[0],
         address:{'@type':'PostalAddress',streetAddress:e.address,addressLocality:e.city,addressRegion:e.region,addressCountry:'IT'},
         ...(e.phone?{telephone:e.phone}:{}),
@@ -155,7 +156,7 @@ export function writeClimbingGymPages({file,site,page,escape,crumbs,dynamicGalle
       body:crumbs([['Palestre',index],[e.name,null]])+'<h1>'+escape(e.name)+'</h1>'+
         gymMediaHtml(logo,'Logo di '+e.name,'Logo',escape)+
         gymMediaHtml(photo,e.name,'',escape)+
-        '<p>'+escape(e.description)+'</p><p>'+escape(e.address)+'</p><p>'+
+        '<p class="cima-seo-lead">'+escape(description)+'</p><p>'+escape(e.address)+'</p><p>'+
         escape(e.disciplines.map(k => LABELS[k]).join(' · '))+'</p>'+
         '<p><a href="'+escape(e.sources[0])+'" rel="noopener noreferrer">Sito ufficiale</a></p>'+
         openingHtml+priceHtml+galleryHtml+
