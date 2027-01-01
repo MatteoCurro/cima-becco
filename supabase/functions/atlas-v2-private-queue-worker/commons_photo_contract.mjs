@@ -1,0 +1,47 @@
+// Shared narrow intake contract; no credential or network access in this module.
+export const mediaAudience='cimabecco-atlas-commons-photo-intake-v1';
+export const mediaWorkflow='MatteoCurro/cima-becco/.github/workflows/atlas-v2-commons-photo-intake.yml@refs/heads/main';
+export const uuid=/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i;
+export const batchPattern=/^[a-z0-9][a-z0-9_-]{1,63}$/;
+export const maxBytes=8388608;
+export const scheduledBatchLimit=50;
+const sha=/^[a-f0-9]{64}$/;
+export function isIntakeIdentity(p){
+ return p.repository==='MatteoCurro/cima-becco'&&p.repository_id==='1474210281'
+ &&p.ref==='refs/heads/main'&&['workflow_dispatch','schedule'].includes(p.event_name)&&p.workflow_ref===mediaWorkflow
+ &&/^[a-f0-9]{40}$/.test(p.sha??'')&&p.workflow_sha===p.sha&&/^\d+$/.test(String(p.run_id??''))
+ &&['repo:MatteoCurro/cima-becco:ref:refs/heads/main','repo:MatteoCurro@2512798/cima-becco@1474210281:ref:refs/heads/main'].includes(p.sub);
+}
+export function commonsBytesUrl(value){
+ if(typeof value!=='string'||value.length>2000)return false;
+ try{
+  const u=new URL(value);
+  return u.protocol==='https:'&&!u.username&&!u.password&&!u.port&&!u.hash
+    &&['upload.wikimedia.org','thumb.wikimedia.org'].includes(u.hostname)
+    &&u.pathname.startsWith('/wikipedia/commons/')&&!u.pathname.includes('/../')
+    &&[...u.searchParams.keys()].every(k=>['utm_source','utm_campaign','utm_content'].includes(k));
+ }catch{return false;}
+}
+const licenses={'CC0-1.0':'https://creativecommons.org/publicdomain/zero/1.0','CC-BY-4.0':'https://creativecommons.org/licenses/by/4.0','CC-BY-SA-4.0':'https://creativecommons.org/licenses/by-sa/4.0'};
+const text=(x,max)=>typeof x==='string'&&x.trim().length>0&&x.length<=max&&!/[\x00-\x1f\x7f]/.test(x);
+export function approvedSource(s){
+ const r=s?.rights;
+ if(!r||s.provider!=='wikimedia_commons'||s.document_kind!=='editorial_photo_intake'
+  ||s.rights_status!=='permitted'||s.reconciliation_status!=='matched'
+  ||!uuid.test(s.source_id??'')||!sha.test(s.content_sha256??'')
+  ||typeof s.source_url!=='string'||!/^https:\/\/commons\.wikimedia\.org\/wiki\/File:[^\s]+$/.test(s.source_url)
+  ||r.schema!=='cimabecco.commons-photo-intake.v1'||!batchPattern.test(r.batch??'')
+  ||r.subject_checked!==true||r.live_photo_missing!==true||r.kind!=='settlement'
+  ||!uuid.test(r.entity_id??'')||!text(r.atlas_id,200)||!/^\/borghi\/[^/?#]+\/$/.test(r.path??'')
+  ||!/^Q[1-9][0-9]*$/.test(r.wikidata??'')||!/^([a-f0-9]{32})$/.test(r.content_md5??'')
+  ||!/^([a-f0-9]{32})$/.test(r.base_content_md5??'')
+  ||!sha.test(r.sha256??'')||r.sha256!==s.content_sha256||!commonsBytesUrl(r.image_url)
+  ||r.mime!=='image/jpeg'||!Number.isInteger(r.bytes)||r.bytes<4||r.bytes>maxBytes
+  ||!Object.hasOwn(licenses,r.license)||typeof r.license_url!=='string'||r.license_url.replace(/\/$/,'')!==licenses[r.license]
+  ||!['cover','gallery'].includes(r.role)||!text(r.filename,255)||!text(r.author,200)
+  ||!text(r.caption,600)||!r.caption.includes(s.source_url)||!r.caption.includes(r.license_url)
+  ||!text(r.subject_evidence,600)||!text(r.checked_at,40))return null;
+ return {...r,source_id:s.source_id,source_url:s.source_url};
+}
+export function jpegMagic(bytes){return bytes.length>=4&&bytes[0]===255&&bytes[1]===216&&bytes[2]===255&&bytes.at(-2)===255&&bytes.at(-1)===217;}
+export function intakeKey(hash){if(!sha.test(hash))throw Error('invalid hash');return 'photos/sha256/'+hash+'.jpg';}

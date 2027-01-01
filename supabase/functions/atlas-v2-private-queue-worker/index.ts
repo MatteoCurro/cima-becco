@@ -1,6 +1,7 @@
 // Private shadow worker. No public deploy, no unrestricted database API.
 // Candidate acceptance uses an exact expiring commit; after integration only
 // owner-controlled main/manual workflow can export queued private revisions.
+import {commonsPhotoIntake} from './commons_photo_intake.ts';
 import {buildStageMembers,jsonArrayParameter} from './stage_members.ts';
 import {resolveRouteSource} from './route_source.ts';
 import {routeSourceHeader} from './route_source_contract.mjs';
@@ -42,6 +43,10 @@ const selectRequests="select jsonb_build_object('schema','cimabecco.atlas-public
 const selectIdentities="select request_id,entity_id,revision_id,base_content_md5,queue_state,kind,atlas_id,path,publication_state from cima_atlas_v2_private.publication_queue_effective_v1 order by request_id";
 Deno.serve(async req=>{
  if(req.method!=='POST')return json({error:'method'},405);
+ const intakeAction=new URL(req.url).searchParams.get('action');
+ if(intakeAction==='commons-photo-list'||intakeAction==='commons-photo-ingest'){
+  try{return await commonsPhotoIntake(req,sql,storage);}catch{console.error('Commons photo intake failed');return json({error:'intake failed'},500);}
+ }
  const mode=await authorize(req);if(!mode)return json({error:'unauthorized'},401);
  try{
  const action=new URL(req.url).searchParams.get('action')??'';
