@@ -42,6 +42,8 @@ export function ClimbingCuratedPage(){
   const [siteLimit,setSiteLimit]=useState(16);
   const [topos,setTopos]=useState<ApprovedTopoCatalog|null>(null);
   const [covers,setCovers]=useState<ApprovedClimbingCovers|null>(null);
+  const [editorialCoverLookup,setEditorialCoverLookup]=useState<Record<string,{url:string}>>({});
+  const base=import.meta.env.BASE_URL;
   const [routeGeo,setRouteGeo]=useState<VerifiedClimbingRouteGeoCatalog|null>(null);
   const [approaches,setApproaches]=useState<ClimbingApproachesCatalog|null>(null);
   const [communitySites,setCommunitySites]=useState<ClimbingState[]>([]);
@@ -61,6 +63,13 @@ export function ClimbingCuratedPage(){
     void loadApprovedClimbingCovers().then(data=>{if(active)setCovers(data);}).catch(()=>{});
     return()=>{active=false;};
   },[]);
+  useEffect(()=>{
+    let active=true;
+    void fetch(base+'data/atlas/editorial-location-covers-v1.json').then(r=>r.ok?r.json():null).then(doc=>{
+      if(active&&doc?.version===1&&doc.covers&&typeof doc.covers==='object'&&!Array.isArray(doc.covers))setEditorialCoverLookup(doc.covers);
+    }).catch(()=>{});
+    return()=>{active=false;};
+  },[base]);
   useEffect(()=>{
     let active=true;
     void loadAlpinePlaces().then(dataset=>{
@@ -189,6 +198,17 @@ export function ClimbingCuratedPage(){
     }
     return map;
   },[covers,topos,sites,links,descendants]);
+  // Reuse the published exact-cover lookup. Native covers/topos always win.
+  const editorialCoverBySite=useMemo(()=>{
+    const map=new Map<string,string>();
+    for(const site of sites){
+      if(coverBySite.has(site.id)||photoBySite.has(site.id))continue;
+      const path=links.byRecord.get(site.id)?.path;
+      const url=path&&editorialCoverLookup[path]?.url;
+      if(typeof url==='string'&&/^\/media\/atlas-editorial\/[a-f0-9]{64}\.(jpg|png|webp)$/.test(url))map.set(site.id,base+url.slice(1));
+    }
+    return map;
+  },[sites,links,coverBySite,photoBySite,editorialCoverLookup,base]);
   const nearbyTown=useMemo(()=>{
     const result=new Map<string,AlpinePlace>();
     for(const site of sites){
@@ -213,7 +233,7 @@ export function ClimbingCuratedPage(){
       (nearbyTown.get(site.id)?.name.toLocaleLowerCase('it-IT').includes(needle)??false);
     if(!matched)return false;
     if(gradeScope!=='all'&&!gradeSiteIds.has(site.id))return false;
-    if(facet==='photo')return photoBySite.has(site.id)||coverBySite.has(site.id);
+    if(facet==='photo')return photoBySite.has(site.id)||coverBySite.has(site.id)||editorialCoverBySite.has(site.id);
     if(facet==='grade')return routeGroup.some(r=>Boolean(r.gradeReported));
     if(facet==='rock')return Boolean(site.rockTypeReported);
     return true;
@@ -221,7 +241,7 @@ export function ClimbingCuratedPage(){
       ?(routesBySite.get(b.id)?.length??0)-(routesBySite.get(a.id)?.length??0)||
          a.name.localeCompare(b.name,'it-IT')
       :a.name.localeCompare(b.name,'it-IT')),[sites,needle,filteredBySite,
-        sectorsBySite,nearbyTown,facet,photoBySite,coverBySite,routesBySite,order,
+        sectorsBySite,nearbyTown,facet,photoBySite,coverBySite,editorialCoverBySite,routesBySite,order,
         gradeScope,gradeSiteIds]);
   const visibleSites=filteredSites.slice(0,siteLimit);
   const path=window.location.pathname.replace(/\/{2,}/g,'/');
@@ -295,7 +315,7 @@ export function ClimbingCuratedPage(){
     ...visibleSites.map(site => {
       const topo = photoBySite.get(site.id);
       const cover = coverBySite.get(site.id);
-      const src = cover ? coverSrc(cover, 480) : topo ? commonsPhotoSrc(topo.commonsFile, 480) : null;
+      const src = cover ? coverSrc(cover, 480) : topo ? commonsPhotoSrc(topo.commonsFile, 480) : editorialCoverBySite.get(site.id)??null;
       const town = nearbyTown.get(site.id);
       return {
         id: site.id, href: href(site.id), title: site.name, eyebrow: 'FALESIA VERIFICATA',
@@ -407,7 +427,7 @@ export function ClimbingCuratedPage(){
             {visibleSites.map(site=>{
               const sitePhoto=photoBySite.get(site.id);
               const cover=coverBySite.get(site.id);
-              const coverUrl=cover?coverSrc(cover,480):sitePhoto?commonsPhotoSrc(sitePhoto.commonsFile,480):null;
+              const coverUrl=cover?coverSrc(cover,480):sitePhoto?commonsPhotoSrc(sitePhoto.commonsFile,480):editorialCoverBySite.get(site.id)??null;
               const town=nearbyTown.get(site.id);
               const sectors=sectorsBySite.get(site.id)??[];
               const routeCount=(routesBySite.get(site.id)??[]).length;
@@ -429,7 +449,7 @@ export function ClimbingCuratedPage(){
                     {site.rockTypeReported&&<p className="cb-curated-rock">{site.rockTypeReported}</p>}
                   </div>
                   <div className={'cb-curated-site-photo'+(!coverUrl?' is-placeholder':'')}>
-                    <CommunityCragThumbnail siteId={site.id} fallback={coverUrl?<><img src={coverUrl} loading="lazy" decoding="async" alt={cover?.role==='local-rock-context'?'Pareti nei dintorni: '+cover.depicted:'Fotografia della parete di '+site.name} onError={e=>{e.currentTarget.style.display='none';}}/><span className="cb-curated-photo-badge">{cover?.role==='local-rock-context'?'Parete nei dintorni':cover?'Foto della falesia':'Foto vie'}</span></>:<ClimbingVectorCover/>}/>
+                    <CommunityCragThumbnail siteId={site.id} fallback={coverUrl?<><img src={coverUrl} loading="lazy" decoding="async" alt={cover?.role==='local-rock-context'?'Pareti nei dintorni: '+cover.depicted:'Fotografia della parete di '+site.name} onError={e=>{e.currentTarget.style.display='none';}}/><span className="cb-curated-photo-badge">{cover?.role==='local-rock-context'?'Parete nei dintorni':(cover||editorialCoverBySite.has(site.id))?'Foto della falesia':'Foto vie'}</span></>:<ClimbingVectorCover/>}/>
                   </div>
                 </a>
               </article>;
