@@ -17,8 +17,9 @@ const TABS: { id: InfoPageId; label: string }[] = [
 ];
 
 type CreditPhoto = {
-  kind:string; slug:string; name:string; entityUrl:string; sourceUrl:string;
-  author:string; licence:string; mediaUrl:string|null; licenceUrl?:string; changes?:string; caption?:string;
+  kind:string; slug:string; name:string; entityUrl:string; sourceUrl:string|null;
+  author:string; licence:string; mediaUrl:string|null; licenceUrl?:string|null; changes?:string|null; caption?:string;
+  photoTitle?:string; editorialPhoto?:boolean;
 };
 type TextCredit = {kind:string;slug:string;name:string;entityUrl:string;sourceUrl:string;
   author:string;licence:string;sourceId:string;sourceUpdatedAt:string|null};
@@ -41,7 +42,7 @@ function PhotoCredits() {
   const matches=useMemo(()=>{
     const value=query.trim().toLocaleLowerCase('it');
     return (data?.photoCredits||[]).filter(p=>!value||
-      [p.name,p.author,p.licence,p.kind].some(f=>f.toLocaleLowerCase('it').includes(value)));
+      [p.name,p.author,p.licence,p.kind,p.photoTitle??''].some(f=>f.toLocaleLowerCase('it').includes(value)));
   },[data,query]);
   const texts=(data?.textCredits||[]).filter(t=>!query.trim()||
     [t.name,t.author,t.licence].some(v=>v.toLocaleLowerCase('it').includes(query.trim().toLocaleLowerCase('it'))));
@@ -55,8 +56,9 @@ function PhotoCredits() {
         onChange={event=>{setQuery(event.target.value);setVisible(36);}}
         placeholder="Nome, autore, CC BY…" className="cbv1-info__search"/>
       <ul>{matches.slice(0,visible).map((p,i)=><li key={p.kind+p.slug+p.sourceUrl+i}>
-        <a href={p.entityUrl}>{p.name}</a> · {p.author} · {p.licenceUrl?<a href={p.licenceUrl} target="_blank" rel="noopener noreferrer">{p.licence}</a>:p.licence}{p.caption&&" · "+p.caption}{p.changes&&" · "+p.changes}
-        {' '}<a href={p.sourceUrl} target="_blank" rel="noopener noreferrer">Originale</a>
+        <a href={p.entityUrl}>{p.name}</a>{p.photoTitle&&' · '+p.photoTitle} · {p.author} · {p.licenceUrl?<a href={p.licenceUrl} target="_blank" rel="noopener noreferrer">{p.licence}</a>:p.licence}{p.caption&&" · "+p.caption}{p.changes&&" · "+p.changes}
+        {p.editorialPhoto&&p.mediaUrl&&<> {' '}<a href={p.mediaUrl}>Foto pubblicata</a></>}
+        {p.sourceUrl?<> {' '}<a href={p.sourceUrl} target="_blank" rel="noopener noreferrer">Originale</a></>:p.editorialPhoto?' · Fonte originale non registrata':null}
       </li>)}</ul>
       {!matches.length&&!texts.length&&<p>Nessuna attribuzione corrisponde alla ricerca.</p>}
       {texts.length>0&&<><h3>Testi e approfondimenti</h3>
