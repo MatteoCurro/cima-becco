@@ -232,7 +232,7 @@ export function RefugeProfile({place:basePlace,routes,loadingRoutes,nearbyPlaces
           <button type="button" onClick={()=>scrollToDetailSection('cb-place-map')}><FaIcon name="map" size={15}/> Mappa</button>
         </div>
       </DossierHero>
-    {!isShelter&&shelterEditorialIdentity(place)?.atlasId&&<RefugePublicInformation atlasId={shelterEditorialIdentity(place)!.atlasId}/>}
+    {!isShelter&&shelterEditorialIdentity(place)?.atlasId&&<RefugePublicInformation atlasId={shelterEditorialIdentity(place)!.atlasId} canonicalDescription={fullDescription}/>}
     <AtlasDossierBlocks record={place} placement="alerts"/>
     <DetailJumpNav items={items}/>
     {hasPractical&&<RefugeBlock id="cb-refuge-stay" kicker="OSPITALITÀ"
