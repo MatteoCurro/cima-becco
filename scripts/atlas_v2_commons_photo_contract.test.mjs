@@ -136,3 +136,18 @@ test('C2C summit cover accepts only exact first-party originals and matched iden
  assert.ok(targetIdentityMatches(r,payload));
  for(const patch of [{id:'c2c:waypoint:98'},{source:'other'},{kind:'refuge'},{sourceUrl:'https://api.camptocamp.org/waypoints/98'},{media:[{}]},{photo:'existing'}])assert.ok(!targetIdentityMatches(r,{...payload,...patch}));
 });
+
+test('Commons shelter covers require exact native CAI or OSM source, original file and empty media',()=>{
+ const original='https://upload.wikimedia.org/wikipedia/commons/a/ab/Foo.jpg';
+ for(const [kind,path,atlasId,nativeId,nativeUrl] of [
+  ['refuge','/rifugi/fixture-osm-w-1/','osm:way:1','cb-00000000-0000-4000-8000-000000000001','https://www.openstreetmap.org/way/1'],
+  ['bivouac','/bivacchi/fixture-osm-n-2/','osm:node:2','osm:node:2','https://www.openstreetmap.org/node/2'],
+  ['refuge','/rifugi/fixture-cai-3/','cai:3','cai:3','https://rifugi.cai.it/shelters/3']]){
+  const f=fixture();f.rights={...f.rights,kind,path,atlas_id:atlasId,native_id:nativeId,native_source_url:nativeUrl,image_url:original};
+  assert.ok(approvedSource(f));assert.ok(approvedSource({...f,rights:{...f.rights,image_url:original+'?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original'}}));
+  for(const patch of [{path:'/borghi/fixture/'},{path:path.replace(/-\d+\/$/,'-8/')},{role:'gallery'},{native_id:'arbitrary'},{native_source_url:'https://example.test/1'},{native_source_url:nativeUrl+'?id=2'},{image_url:photo},{image_url:original.replace('Foo.jpg','Bar.jpg')},{image_url:original+'?utm_source=evil'},{filename:'Bar.jpg'},{license:'CC-BY-NC-4.0'},{live_photo_missing:false}])assert.equal(approvedSource({...f,rights:{...f.rights,...patch}}),null);
+  assert.equal(approvedSource({...f,source_url:'https://commons.wikimedia.org/wiki/File:Bar.jpg'}),null);
+  const payload={id:nativeId,kind,geo:{sourceUrl:nativeUrl},media:[]};assert.ok(targetIdentityMatches(f.rights,payload));
+  for(const patch of [{kind:'settlement'},{id:'different'},{geo:{sourceUrl:nativeUrl+'/wrong'}},{photo:{url:'https://native.test/cover.jpg'}},{media:[{url:'https://native.test/photo.jpg'}]}])assert.ok(!targetIdentityMatches(f.rights,{...payload,...patch}));
+ }
+});

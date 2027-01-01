@@ -50,8 +50,39 @@ export function c2cSourceInfo(source){
  const m=typeof source==='string'&&/^https:\/\/www\.camptocamp\.org\/images\/([1-9]\d*)\/([a-z]{2})\/$/.exec(source);
  return m?{imageId:m[1],historyUrl:'https://www.camptocamp.org/images/history/'+m[1]+'/'+m[2]}:null;
 }
+// Shelters have no universal Wikidata field in legacy records. Bind to the
+// exact native CAI/OSM identity, canonical path suffix and authoritative source URL.
+function shelterIdentity(r){
+ if(!['refuge','bivouac'].includes(r.kind)||r.role!=='cover')return false;
+ const folder=r.kind==='refuge'?'rifugi':'bivacchi';
+ const cai=/^cai:([1-9]\d*)$/.exec(r.atlas_id??'');
+ const osm=/^osm:(node|way|relation):([1-9]\d*)$/.exec(r.atlas_id??'');
+ if(!cai&&!osm)return false;
+ const suffix=cai?'cai-'+cai[1]:'osm-'+osm[1][0]+'-'+osm[2];
+ const nativeUrl=cai?'https://rifugi.cai.it/shelters/'+cai[1]:'https://www.openstreetmap.org/'+osm[1]+'/'+osm[2];
+ return new RegExp('^/'+folder+'/[a-z0-9]+(?:-[a-z0-9]+)*-'+suffix+'/$').test(r.path??'')
+   &&r.native_source_url===nativeUrl
+   &&(r.native_id===r.atlas_id||Boolean(osm&&typeof r.native_id==='string'&&r.native_id.startsWith('cb-')&&uuid.test(r.native_id.slice(3))))
+   &&(r.wikidata===undefined||/^Q[1-9][0-9]*$/.test(r.wikidata));
+}
+function shelterOriginal(source,r){
+ if(!shelterIdentity(r)||!commonsBytesUrl(r.image_url))return false;
+ try{
+  const u=new URL(r.image_url),page=new URL(source);
+  const m=/^\/wikipedia\/commons\/[a-f0-9]\/[a-f0-9]{2}\/([^/]+)$/.exec(u.pathname);
+  if(u.hostname!=='upload.wikimedia.org'||!m||u.pathname.includes('/thumb/'))return false;
+  const query=[...u.searchParams.entries()];
+  if(query.length&&!(query.length===3&&u.searchParams.get('utm_source')==='commons.wikimedia.org'
+    &&u.searchParams.get('utm_campaign')==='imageinfo'&&u.searchParams.get('utm_content')==='original'))return false;
+  const normal=x=>decodeURIComponent(x).replaceAll('_',' ');
+  return normal(m[1])===normal(r.filename)&&normal(page.pathname.slice('/wiki/File:'.length))===normal(r.filename)
+    &&/\.jpe?g$/i.test(r.filename);
+ }catch{return false;}
+}
 export function targetIdentityMatches(r,p){
  if(!p||p.photo!=null)return false;
+ if(['refuge','bivouac'].includes(r.kind))return shelterIdentity(r)&&p.id===r.native_id&&p.kind===r.kind&&p.geo?.sourceUrl===r.native_source_url
+  &&(p.media===undefined||p.media===null||Array.isArray(p.media)&&p.media.length===0);
  return r.kind==='summit'?
   p.id===r.atlas_id&&p.kind==='summit'&&p.source==='camptocamp'&&p.sourceUrl==='https://api.camptocamp.org/waypoints/'+r.waypoint_id
   &&(p.media===undefined||p.media===null||Array.isArray(p.media)&&p.media.length===0):
@@ -71,6 +102,7 @@ const text=(x,max)=>typeof x==='string'&&x.trim().length>0&&x.length<=max&&!/[\x
 export function approvedSource(s){
  const r=s?.rights;
  const c2c=s?.provider==='camptocamp',info=c2c?c2cSourceInfo(s.source_url):null;
+ const shelter=!c2c&&['refuge','bivouac'].includes(r?.kind);
  if(!r||(!c2c&&s.provider!=='wikimedia_commons')||s.document_kind!=='editorial_photo_intake'
   ||s.rights_status!=='permitted'||s.reconciliation_status!=='matched'
   ||!uuid.test(s.source_id??'')||!sha.test(s.content_sha256??'')
@@ -80,9 +112,9 @@ export function approvedSource(s){
    ||!/^\/cime\/[a-z0-9]+(?:-[a-z0-9]+)*\/$/.test(r.path??'')||!c2cBytesUrl(r.image_url)
    ||r.filename!==r.image_url.split('/').at(-1)||!text(r.caption,600)||!r.caption.includes(r.history_url)))
   ||r.schema!=='cimabecco.commons-photo-intake.v1'||!batchPattern.test(r.batch??'')
-  ||r.subject_checked!==true||r.live_photo_missing!==true||(!c2c&&r.kind!=='settlement')
-  ||!uuid.test(r.entity_id??'')||!text(r.atlas_id,200)||(!c2c&&!/^\/borghi\/[^/?#]+\/$/.test(r.path??''))
-  ||(!c2c&&!/^Q[1-9][0-9]*$/.test(r.wikidata??''))||!/^([a-f0-9]{32})$/.test(r.content_md5??'')
+  ||r.subject_checked!==true||r.live_photo_missing!==true||(!c2c&&!shelter&&r.kind!=='settlement')|| (shelter&&!shelterOriginal(s.source_url,r))
+  ||!uuid.test(r.entity_id??'')||!text(r.atlas_id,200)||(!c2c&&!shelter&&!/^\/borghi\/[^/?#]+\/$/.test(r.path??''))
+  ||(!c2c&&!shelter&&!/^Q[1-9][0-9]*$/.test(r.wikidata??''))||!/^([a-f0-9]{32})$/.test(r.content_md5??'')
   ||!/^([a-f0-9]{32})$/.test(r.base_content_md5??'')
   ||!sha.test(r.sha256??'')||r.sha256!==s.content_sha256||(!c2c&&!commonsBytesUrl(r.image_url))
   ||r.mime!=='image/jpeg'||!Number.isInteger(r.bytes)||r.bytes<4||r.bytes>maxBytes
