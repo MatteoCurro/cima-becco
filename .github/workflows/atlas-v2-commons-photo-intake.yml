@@ -1,5 +1,9 @@
 name: Atlas V2 approved Commons photo intake
 on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/atlas-v2-commons-photo-intake-trigger.json'
   schedule:
     - cron: '20 * * * *'
   workflow_dispatch:
@@ -16,7 +20,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   intake:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && (github.event_name != 'push' || !github.event.deleted)
     runs-on: ubuntu-latest
     timeout-minutes: 18
     steps:
