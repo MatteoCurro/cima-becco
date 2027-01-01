@@ -12,8 +12,15 @@ const handler=withSupabase({auth:'user'},async(req,ctx)=>{
  let body;try{body=await bounded(req);}catch{return answer(req,{error:'Invalid request'},400);}
  if(!body||body.rights_confirmed!==true||typeof body.site_id!=='string'||body.site_id.length<4||body.site_id.length>200||typeof body.caption!=='string'||body.caption.length>300)return answer(req,{error:'Invalid request'},400);
  let bytes:Uint8Array;try{bytes=normalizeImage(body.image);}catch{return answer(req,{error:'Invalid image'},400);}
- const id=crypto.randomUUID(),admin=ctx.supabaseAdmin;
- const reserved=await admin.rpc('cima_climbing_photo_reserve',{p_user:owner,p_site:body.site_id,p_id:id,p_caption:body.caption});
+ const clientId=body.photo_id;
+ if(clientId!=null&&(typeof clientId!=='string'||!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(clientId)))return answer(req,{error:'Invalid photo ID'},400);
+ const id=clientId??crypto.randomUUID(),admin=ctx.supabaseAdmin;
+ if(clientId){
+   const {data:existing}=await admin.from('cima_climbing_photos').select('status').eq('id',id).eq('owner_id',owner).eq('site_id',body.site_id).maybeSingle();
+   if(existing?.status==='approved')return answer(req,{id,status:'approved'},200);
+   if(existing)return answer(req,{error:'Publication in progress'},409);
+ }
+ const reserved=await admin.rpc('cima_wall_photo_reserve',{p_user:owner,p_site:body.site_id,p_id:id,p_caption:body.caption,p_sector:body.sector_id??null});
  if(reserved.error||reserved.data!==true)return answer(req,{error:'Not available or quota reached'},429);
  const path=owner+'/'+id+'.jpg';const upload=await admin.storage.from('community-climbing-photos').upload(path,bytes,{contentType:'image/jpeg',cacheControl:'0',upsert:false});
  if(upload.error){await admin.from('cima_climbing_photos').delete().eq('id',id);return answer(req,{error:'Upload unavailable'},503);}

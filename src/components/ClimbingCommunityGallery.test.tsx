@@ -1,23 +1,36 @@
-import {cleanup,fireEvent,render,screen,waitFor} from '@testing-library/react';
-import {afterEach,describe,expect,it,vi} from 'vitest';
-const mock=vi.hoisted(()=>({created:false,submit:vi.fn(async()=>{mock.created=true;return 'contribution';})}));
+import {cleanup,fireEvent,render,screen} from '@testing-library/react';
+import {afterEach,expect,it,vi} from 'vitest';
+import {ClimbingCommunityGallery} from './ClimbingCommunityGallery';
+
+const save=vi.hoisted(()=>vi.fn());
 vi.mock('../lib/auth',()=>({useAuthUser:()=>({id:'owner'})}));
-vi.mock('../lib/climbingContributions',()=>({submitClimbingContribution:mock.submit}));
-vi.mock('./ClimbingTopoEditorV2',()=>({ClimbingTopoEditorV2:({initialRouteId,routes}:{initialRouteId:string;routes:{id:string;name:string}[]})=><div>Editor pronto: {routes.find(route=>route.id===initialRouteId)?.name}</div>}));
-vi.mock('../lib/api',()=>({supabase:{from:(table:string)=>{
- const result=()=>table==='cima_climbing_photos'?[{id:'11111111-1111-4111-8111-111111111111',site_id:'site',owner_id:'owner',storage_path:'photo.jpg',caption:'',status:'approved'}]:table==='climbing_entity_state'&&mock.created?[{entity_id:'community:route:22222222-2222-4222-8222-222222222222',entity_kind:'route',facts:{name:'Spigolo del sole',gradeReported:'6a'},version:1}]:[];
- const chain:Record<string,unknown>={select:()=>chain,eq:()=>chain,or:()=>chain,order:()=>chain,in:()=>chain,contains:()=>chain,limit:()=>chain,single:async()=>({data:{entity_id:'community:route:22222222-2222-4222-8222-222222222222'},error:null}),then:(resolve:(value:unknown)=>void)=>Promise.resolve({data:result(),error:null}).then(resolve)};return chain;
- },storage:{from:()=>({download:async()=>({data:new Blob(['photo']),error:null})})}}}));
-describe('foto e vie della community',()=>{
- afterEach(()=>{cleanup();vi.restoreAllMocks();vi.unstubAllGlobals();mock.created=false;mock.submit.mockClear();});
- it('consente di nominare e graduare una via prima di aprire il disegno',async()=>{
-  vi.stubGlobal('IntersectionObserver',undefined);vi.spyOn(URL,'createObjectURL').mockReturnValue('blob:foto');vi.spyOn(URL,'revokeObjectURL').mockImplementation(()=>{});
-  const {ClimbingCommunityGallery}=await import('./ClimbingCommunityGallery');render(<ClimbingCommunityGallery siteId="site" routes={[]} onSignIn={()=>{}}/>);
-  fireEvent.click(await screen.findByRole('button',{name:'＋ Disegna una nuova via'}));
-  fireEvent.change(screen.getByLabelText('Nome'),{target:{value:'Spigolo del sole'}});fireEvent.change(screen.getByLabelText(/Grado/),{target:{value:'6a'}});
-  fireEvent.click(screen.getByRole('button',{name:'Continua e disegna →'}));
-  await waitFor(()=>expect(mock.submit).toHaveBeenCalledWith(expect.objectContaining({kind:'route',patch:{name:'Spigolo del sole',gradeReported:'6a',gradeSystemReported:'Francese',parentId:'site'}})));
-  expect(await screen.findByText('Editor pronto: Spigolo del sole')).toBeTruthy();
-  expect(screen.queryByRole('img',{name:'Fotografia della falesia'})).toBeNull();
- });
+vi.mock('./ClimbingTopoCanvas',()=>({ClimbingTopoCanvas:({onAdd,points}:{onAdd:(p:{x:number;y:number})=>void;points:unknown[]})=>
+  <button onClick={()=>onAdd({x:.2,y:.8-points.length*.2})}>Parete · {points.length} punti</button>}));
+vi.mock('../lib/api',()=>({supabase:{
+  rpc:(name:string,args:unknown)=>name==='cima_wall_save'?save(args):Promise.resolve({data:[],error:null}),
+  from:(table:string)=>{
+    const data=table==='cima_climbing_photos'?[{id:'p',site_id:'site',sector_id:'sector',owner_id:'owner',storage_path:'p.jpg',status:'approved',caption:''}]:[];
+    const chain={select:()=>chain,eq:()=>chain,in:()=>chain,or:()=>chain,order:()=>chain,limit:()=>chain,
+      then:(resolve:(result:unknown)=>void)=>Promise.resolve({data,error:null}).then(resolve)};
+    return chain;
+  },storage:{from:()=>({download:async()=>({data:new Blob(['foto']),error:null})})}
+}}));
+afterEach(()=>{cleanup();vi.restoreAllMocks();save.mockReset();});
+it('mantiene punti, settore e richiesta dopo un errore e apre la seconda via sulla stessa foto',async()=>{
+  // jsdom does not implement the native dialog lifecycle.
+  HTMLDialogElement.prototype.showModal=function(){this.setAttribute('open','');};
+  HTMLDialogElement.prototype.close=function(){this.removeAttribute('open');};
+  vi.spyOn(URL,'createObjectURL').mockReturnValue('blob:foto');vi.spyOn(URL,'revokeObjectURL').mockImplementation(()=>{});
+  save.mockResolvedValueOnce({error:{message:'unavailable'}}).mockResolvedValueOnce({data:{route_id:'cragguide:nuova',revision:1}});
+  render(<ClimbingCommunityGallery siteId="site" parentId="sector" routes={[]} onSignIn={()=>{}}/>);
+  fireEvent.click(await screen.findByRole('button',{name:'Disegna via'}));
+  fireEvent.click(await screen.findByText('Parete · 0 punti'));fireEvent.click(screen.getByText('Parete · 1 punti'));
+  expect(save).not.toHaveBeenCalled();
+  fireEvent.click(screen.getByText('Fine linea'));fireEvent.change(screen.getByLabelText('Nome della via'),{target:{value:'Spigolo del sole'}});
+  const publish=screen.getByRole('button',{name:'Crea via e pubblica'});fireEvent.click(publish);
+  await screen.findByRole('alert');fireEvent.click(publish);
+  await screen.findByText('Spigolo del sole — linea pubblicata');
+  expect(save.mock.calls[0][0]).toMatchObject({p_parent:'sector',p_photo:'p',p_route:null,p_name:'Spigolo del sole'});
+  expect(save.mock.calls[1][0]).toEqual(save.mock.calls[0][0]);
+  fireEvent.click(screen.getByText('Disegna un’altra via'));expect(screen.getByText('Parete · 0 punti')).toBeTruthy();
 });

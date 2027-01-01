@@ -12,7 +12,7 @@ import {NearbyClimbingTrails} from './NearbyClimbingTrails';
 import {climbingNarrative} from '../lib/mountainEditorial.js';
 import {AtlasEditorialIntro} from './AtlasEditorialPublished';
 import {ClimbingContributionPanel} from './ClimbingContributionPanel';
-import {ClimbingCommunityGallery} from './ClimbingCommunityGallery';
+import {ClimbingCommunityGallery,type WallIntent} from './ClimbingCommunityGallery';
 import {ClimbingPublicPeople} from './ClimbingPublicPeople';
 import {ClimbingCommunityChildren} from './ClimbingCommunityChildren';
 import type {ClimbingDuplicateSubject} from '../lib/climbingDuplicateCheck';
@@ -216,6 +216,10 @@ export function ClimbingCuratedDossier({catalog,selected:baseSelected,links,topo
   const [heroImageBroken,setHeroImageBroken]=useState(false);
   // Reviewed photo-topos are the primary visual for a mapped climbing route.
   const [authOpen,setAuthOpen]=useState(false);
+  const [sourceDraw,setSourceDraw]=useState(0);
+  const [wallIntent,setWallIntent]=useState<WallIntent|null>(null);
+  const [wallVersion,setWallVersion]=useState(0);
+  const openWall=(action:WallIntent['action'])=>setWallIntent(previous=>({action,key:(previous?.key??0)+1}));
   const [quickCreate,setQuickCreate]=useState<{kind:'sector'|'route';nonce:number}|null>(null);
   const sidebarRef=useRef<HTMLDivElement>(null);
   // Direction-aware sticky navigation (like a tall social sidebar).
@@ -288,6 +292,9 @@ export function ClimbingCuratedDossier({catalog,selected:baseSelected,links,topo
     [catalog.records,selected.id]);
   const routes=useMemo(()=>selected.kind==='route'?[selected]:children.filter(r=>r.kind==='route'),
     [selected,children]);
+  const wallRoutes=useMemo(()=>site&&site.id!==selected.id
+    ?climbingChildren(site.id,catalog.records).filter(row=>row.kind==='route'):routes,
+    [site,selected.id,catalog.records,routes]);
   const ticks=useClimbingTicks(routes.map(route=>route.id));
   const publicCounts=usePublicCompletionCounts('climbing_route',routes.map(route=>route.id));
   const sectors=useMemo(()=>children.filter(r=>r.kind==='sector'||r.kind==='subsector'),[children]);
@@ -301,7 +308,7 @@ export function ClimbingCuratedDossier({catalog,selected:baseSelected,links,topo
   const showPhotoTopos = canShowPhotoTopos && stageMode==='topo' && !coordinatePicking;
   const topoRouteIds=useMemo(()=>new Set(photoTopos.flatMap(photo=>photo.routes.map(route=>route.curatedRouteId))),[photoTopos]);
   const heroPhoto=photoTopos[0]?.commonsFile;
-  useEffect(()=>setHeroImageBroken(false),[heroPhoto,cover?.commonsFile]);
+  useEffect(()=>{setHeroImageBroken(false);setWallIntent(null);setSourceDraw(0);},[selected.id,heroPhoto,cover?.commonsFile]);
   const filtered=useMemo(()=>routes.filter(r=>{
     if(grade!=='all'&&climbingGradeBucketKey(r.gradeReported,r.gradeSystemReported)!==grade)return false;
     if(rangeScale!=='all'){
@@ -410,6 +417,7 @@ export function ClimbingCuratedDossier({catalog,selected:baseSelected,links,topo
   // Domain actions and metrics have one canonical presentation.
   const dossierActions=selected.kind==='route'?<>
     <ClimbingSetterAttribution routeId={selected.id}/>
+    <div className="cb-crag-quick-actions"><button onClick={()=>openWall('draw')}>Disegna questa via</button><button onClick={()=>openWall('photo')}>Aggiungi foto</button></div>
     <div className="cb-climb-route-actions">
       <ClimbingTickButton routeName={selected.name} done={ticks.completed.has(selected.id)}
         busy={ticks.busy.has(selected.id)} signedIn={ticks.isSignedIn}
@@ -417,7 +425,13 @@ export function ClimbingCuratedDossier({catalog,selected:baseSelected,links,topo
       <small>La spunta viene salvata privatamente sul tuo account.</small>
       <CompletionPeople count={publicCounts.get(selected.id)}/>
     </div>
-  </>:<div className="cb-crag-quick-actions"><button type="button" onClick={()=>setQuickCreate({kind:'route',nonce:Date.now()})}>＋ Aggiungi una via</button>{selected.kind==='site'&&<button type="button" onClick={()=>setQuickCreate({kind:'sector',nonce:Date.now()})}>＋ Aggiungi un settore</button>}<button type="button" onClick={()=>{const section=document.getElementById('cb-climb-community-photos');section?.scrollIntoView({behavior:'smooth',block:'start'});const trigger=section?.querySelector<HTMLButtonElement>('header button');if(trigger?.getAttribute('aria-expanded')!=='true')trigger?.click();}}>＋ Foto</button><button type="button" onClick={()=>document.getElementById('cb-climb-community-photos')?.scrollIntoView({behavior:'smooth',block:'start'})}>Disegna una via</button></div>;
+  </>:<div className="cb-crag-quick-actions">
+    <button type="button" onClick={()=>openWall('draw')}>Disegna via</button>
+    <button type="button" onClick={()=>openWall('photo')}>Aggiungi foto</button>
+    <details><summary>Altri contributi</summary>
+      <button type="button" onClick={()=>setQuickCreate({kind:'route',nonce:Date.now()})}>Aggiungi via senza foto</button>
+      {selected.kind==='site'&&<button type="button" onClick={()=>setQuickCreate({kind:'sector',nonce:Date.now()})}>Aggiungi settore</button>}
+    </details></div>;
   const dossierMetrics=selected.kind!=='route'?<DetailMetrics
     label="Numeri della falesia" items={[
       {label:'Vie censite',value:fmt(routes.length)},
@@ -430,9 +444,9 @@ export function ClimbingCuratedDossier({catalog,selected:baseSelected,links,topo
         {canShowPhotoTopos&&!coordinatePicking&&<div className="cb-climb-stage-switch" role="group" aria-label="Vista della falesia"><button type="button" aria-pressed={!showPhotoTopos} onClick={()=>setStageMode('map')}>Posizione</button><button type="button" aria-pressed={showPhotoTopos} onClick={()=>setStageMode('topo')}>Foto e vie</button></div>}
         {showPhotoTopos?
           <div id="cb-climb-topo-panel" role="tabpanel" aria-label="Vie tracciate sulla fotografia">
-            <ClimbingPhotoTopos catalog={topos} routeIds={routes.map(r=>r.id)}
+            <ClimbingPhotoTopos drawRequest={sourceDraw} onDrawStarted={()=>setSourceDraw(0)} catalog={topos} routeIds={routes.map(r=>r.id)}
               extraCover={cover}
-              focusedRouteId={hovered} availableRoutes={routes} userId={ticks.userId}
+              focusedRouteId={selected.kind==='route'?selected.id:hovered} availableRoutes={routes} userId={ticks.userId}
               onSignIn={()=>setAuthOpen(true)}
               openRoute={id=>window.location.assign(links.byRecord.get(id)?.path||'/falesie/')}/>
           </div>:
@@ -482,6 +496,12 @@ export function ClimbingCuratedDossier({catalog,selected:baseSelected,links,topo
             :'Fotografia della parete di '+(site?.name||selected.name)}
           onError={()=>setHeroImageBroken(true)} loading="eager"/>}
       </div>
+      <ClimbingCommunityGallery key={selected.id} siteId={site?.id??selected.id}
+        parentId={selected.kind==='route'?(selected.parentId??site?.id):selected.id}
+        places={[...(site?[{id:site.id,name:site.name}]:[]),...(parent?[parent]:[]),...sectors,...(selected.kind==='sector'||selected.kind==='subsector'?[selected]:[])]}
+        routeId={selected.kind==='route'?selected.id:undefined} routes={wallRoutes} intent={wallIntent}
+        onSourceDraw={canShowPhotoTopos?()=>{setStageMode('topo');setSourceDraw(n=>n+1);}:undefined}
+        onPublished={()=>setWallVersion(v=>v+1)} onSignIn={()=>setAuthOpen(true)}/>
       <DetailJumpNav items={[
         {id:'cb-climb-facts',label:'Dati'},
         ...(selected.kind!=='route'&&routes.length?[{id:'cb-climb-distribution',label:'Difficoltà'},
@@ -572,8 +592,8 @@ export function ClimbingCuratedDossier({catalog,selected:baseSelected,links,topo
         duplicateSubjects={duplicateSubjects}
         quickCreate={quickCreate} mapPicked={proposedPoint} onPickModeChange={setCoordinatePicking}
         onSignIn={()=>setAuthOpen(true)}/>
-      {selected.kind!=='route'&&<ClimbingCommunityChildren parentId={selected.id} onSignIn={()=>setAuthOpen(true)}/>}
-      {selected.kind!=='route'&&<><ClimbingCommunityGallery siteId={site?.id??selected.id} routes={routes} existingPhotos={[...(cover?[{url:coverSrc(cover,700),label:cover.role==='exact-site'?'Fotografia verificata della falesia':'Pareti vicine · foto di contesto'}]:[]),...photoTopos.filter(p=>p.commonsFile!==cover?.commonsFile).map(p=>({url:commonsPhotoSrc(p.commonsFile,700),label:'Foto topo verificata'}))]} onSignIn={()=>setAuthOpen(true)}/><ClimbingPublicPeople routeIds={routes.map(route=>route.id)}/></>}
+      {selected.kind!=='route'&&<ClimbingCommunityChildren key={selected.id+wallVersion} parentId={selected.id} onSignIn={()=>setAuthOpen(true)}/>}
+      {selected.kind!=='route'&&<ClimbingPublicPeople routeIds={routes.map(route=>route.id)}/>}
       {selected.kind!=='route'&&routes.length>1&&<section className="cb-climb-detail-section" id="cb-climb-distribution">
         <DetailSectionHeading kicker="ANALISI DELLA FALESIA" title="La distribuzione dei gradi"/>
         <Histogram routes={routes}/>

@@ -11,6 +11,7 @@ import {ClimbingCommunityChildren} from './ClimbingCommunityChildren';
 import {CLIMBING_FIELDS,type ClimbingState} from '../lib/climbingContributions';
 
 export function ClimbingCommunityDossier({state}:{state:ClimbingState}){
+ const [wallVersion,setWallVersion]=useState(0);
  const [picking,setPicking]=useState(false);
  const [point,setPoint]=useState<{lat:number;lng:number}|null>(null);
  const [authOpen,setAuthOpen]=useState(false);
@@ -43,6 +44,7 @@ export function ClimbingCommunityDossier({state}:{state:ClimbingState}){
    <DossierHero eyebrow={'FALESIA / COMMUNITY · V'+state.version}
      title={selected.name}
      summary={<>Questa falesia è stata condivisa da un utente: i dati non sono verificati automaticamente. Le modifiche restano tracciate e possono essere revocate.{sitePoint&&<div><a className="cb-climb-location-link" href="#cb-community-map">⌖ Vedi la posizione sulla mappa →</a></div>}</>}/>
+   <ClimbingCommunityGallery key={selected.id} siteId={selected.id} routes={[]} onPublished={()=>setWallVersion(v=>v+1)} onSignIn={()=>setAuthOpen(true)}/>
    <div className="cb-climb-dossier-cover"><ClimbingVectorCover/>
      <small>ILLUSTRAZIONE VETTORIALE · SCHEDA COMMUNITY</small></div>
    <section className="cb-climb-detail-section">
@@ -50,8 +52,7 @@ export function ClimbingCommunityDossier({state}:{state:ClimbingState}){
     <DetailFacts rows={rows}/>
     <p className="cb-climb-detail-footnote">I valori mancanti non sono stati stimati.</p>
    </section>
-   <ClimbingCommunityChildren parentId={selected.id} onSignIn={()=>setAuthOpen(true)}/>
-   <ClimbingCommunityGallery siteId={selected.id} routes={[]} onSignIn={()=>setAuthOpen(true)}/>
+   <ClimbingCommunityChildren key={wallVersion} parentId={selected.id} onSignIn={()=>setAuthOpen(true)}/>
    <ClimbingContributionPanel selected={selected} sitePoint={sitePoint}
      mapPicked={point} onPickModeChange={setPicking} onSignIn={()=>setAuthOpen(true)}/>
   </DossierPageShell>

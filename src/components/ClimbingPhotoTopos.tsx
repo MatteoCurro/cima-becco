@@ -2,11 +2,14 @@ import {useEffect,useMemo,useState} from 'react';
 import {approvedToposForRoutes,commonsPhotoSrc,type ApprovedTopoCatalog,
   type ApprovedTopoPhoto,type ApprovedTopoRoute} from '../lib/climbingPhotoTopos';
 import type {CuratedClimbingRow} from '../lib/climbingCurated';
+import {ClimbingWallEditor} from './ClimbingWallEditor';
+import {encodeTopoPath} from '../lib/climbingTopoPath';
+import './climbingWall.css';
 import {ClimbingTopoEditorV2} from './ClimbingTopoEditorV2';
 import {coverSrc,type ApprovedClimbingCover} from '../lib/climbingCoverPhotos';
 import './climbingPhotoTopos.css';
 
-type Props={catalog:ApprovedTopoCatalog|null;routeIds:readonly string[];
+type Props={drawRequest?:number;onDrawStarted?:()=>void;catalog:ApprovedTopoCatalog|null;routeIds:readonly string[];
   openRoute?:(id:string)=>void;focusedRouteId?:string|null;
   availableRoutes?:readonly CuratedClimbingRow[];
   userId?:string|null;onSignIn?:()=>void;extraCover?:ApprovedClimbingCover;};
@@ -16,8 +19,8 @@ const markerTitle:Record<string,string>={
   P:'Chiodo segnalato nella fonte',S:'Cordino segnalato nella fonte',
   U:'Linea incompleta nella fonte'
 };
-function PhotoTopo({photo,openRoute,focusedRouteId,availableRoutes,userId,onSignIn}:{
-  photo:ApprovedTopoPhoto;openRoute?:(id:string)=>void;focusedRouteId?:string|null;
+function PhotoTopo({drawRequest,onDrawStarted,photo,openRoute,focusedRouteId,availableRoutes,userId,onSignIn}:{
+  drawRequest?:number;onDrawStarted?:()=>void;photo:ApprovedTopoPhoto;openRoute?:(id:string)=>void;focusedRouteId?:string|null;
   availableRoutes?:readonly CuratedClimbingRow[];
   userId?:string|null;onSignIn?:()=>void;
 }){
@@ -25,6 +28,10 @@ function PhotoTopo({photo,openRoute,focusedRouteId,availableRoutes,userId,onSign
   const [hovered,setHovered]=useState<string|null>(null);
   const [broken,setBroken]=useState(false);
   const [imageReady,setImageReady]=useState(false);
+  const [advanced,setAdvanced]=useState(false);
+  const [resume,setResume]=useState(false);
+  useEffect(()=>{if(drawRequest){setEditing(true);onDrawStarted?.();}},[drawRequest]);
+  useEffect(()=>{if(resume&&userId){setEditing(true);setResume(false);}},[userId,resume]);
   const [editing,setEditing]=useState(false);
   const active=photo.routes.find(r=>r.curatedRouteId===selected)??photo.routes[0];
   const displayRoute=photo.routes.find(r=>r.curatedRouteId===hovered)??active;
@@ -47,7 +54,7 @@ function PhotoTopo({photo,openRoute,focusedRouteId,availableRoutes,userId,onSign
   useEffect(()=>setSelected(photo.routes[0]?.curatedRouteId??''),
     [photo.commonsFile,photo.routes[0]?.curatedRouteId]);
   const toggleEditing=()=>{
-    if(!userId){onSignIn?.();return;}
+    if(!userId){setResume(true);onSignIn?.();return;}
     setHovered(null);setEditing(true);
   };
   const originX=displayRoute?.points[0]?.x??0.2;
@@ -58,9 +65,15 @@ function PhotoTopo({photo,openRoute,focusedRouteId,availableRoutes,userId,onSign
     top:originY<0.23?'8px':Math.min(78,originY*100)+'%',
     transform:originY<0.23?'none':'translateY(-105%)',
   };
-  if(editing&&userId)return <div className="cb-photo-topo">
+  if(editing&&userId&&!advanced)return <ClimbingWallEditor source={photo}
+    photo={{id:photo.commonsFile,caption:'Foto topo',site_id:'',owner_id:'',storage_path:'',status:'approved'}}
+    url={commonsPhotoSrc(photo.commonsFile,1440)} userId={userId} routes={choices.map(r=>({id:r.id,name:r.name,grade:r.gradeReported}))}
+    lines={photo.routes.filter(r=>r.points.length>=2).map(r=>({photo_id:photo.commonsFile,route_id:r.curatedRouteId,path:encodeTopoPath(r.points)}))}
+    parents={[]} parentId="" routeId={focusedRouteId??(choices.length===1?choices[0].id:undefined)} generic={false}
+    upload={async()=>{}} onClose={()=>setEditing(false)} onSaved={()=>{}} pendingCount={0} onPhotosOnly={async()=>{}} caption="" setCaption={()=>{}} onDirty={()=>{}}/>;
+  if(advanced&&userId)return <div className="cb-photo-topo">
     <ClimbingTopoEditorV2 photo={photo} routes={choices}
-      userId={userId} onDone={()=>setEditing(false)}/>
+      userId={userId} initialRouteId={selected} onDone={()=>{setAdvanced(false);setEditing(false);}}/>
   </div>;
   return <div className="cb-photo-topo">
     <div className={'cb-photo-topo-stage'+(!imageReady&&!broken?' is-loading':'')}>
@@ -138,6 +151,7 @@ function PhotoTopo({photo,openRoute,focusedRouteId,availableRoutes,userId,onSign
           Disegna una via
         </button>}
       </div>
+      {userId&&availableRoutes&&<details><summary>Strumenti avanzati</summary><button onClick={()=>setAdvanced(true)}>Apri editor con marker e revisioni</button></details>}
       {!userId&&availableRoutes&&onSignIn&&<small>Registrati o accedi per proporre una nuova linea sulla fotografia.</small>}
       <small>Topo illustrativo: posizione e chiodatura non rilevate.
         </small>
@@ -148,7 +162,7 @@ function PhotoTopo({photo,openRoute,focusedRouteId,availableRoutes,userId,onSign
   </div>;
 }
 /** Show only G1 manually verified OSM<->curated route associations. */
-export function ClimbingPhotoTopos({catalog,routeIds,openRoute,focusedRouteId,
+export function ClimbingPhotoTopos({drawRequest,onDrawStarted,catalog,routeIds,openRoute,focusedRouteId,
   availableRoutes,userId,onSignIn,extraCover}:Props){
   const verified=approvedToposForRoutes(catalog,routeIds);
   const photos=[...verified];
@@ -174,8 +188,8 @@ export function ClimbingPhotoTopos({catalog,routeIds,openRoute,focusedRouteId,
       </button>)}
     </nav>}
     <div className="cb-photo-topo-gallery">
-      {photos.map(p=><div key={p.commonsFile} hidden={p.commonsFile!==activeFile}>
-        <PhotoTopo photo={p} openRoute={openRoute}
+      {photos.filter(p=>p.commonsFile===activeFile).map(p=><div key={p.commonsFile}>
+        <PhotoTopo drawRequest={drawRequest} onDrawStarted={onDrawStarted} photo={p} openRoute={openRoute}
           focusedRouteId={focusedRouteId} availableRoutes={availableRoutes}
           userId={userId} onSignIn={onSignIn}/>
       </div>)}

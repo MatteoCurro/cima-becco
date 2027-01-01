@@ -15,13 +15,13 @@ type ActivePointer={x:number;y:number};
 const clamp=(n:number,min:number,max:number)=>Math.max(min,Math.min(max,n));
 const palette=['#e9f4dc','#9bd7fe','#ffd18a','#c7b9f4','#85e2c6'];
 export function ClimbingTopoCanvas({imageUrl,commonsFile,points,overlays=[],crop,
-  mode,selectedIndex,onSelect,onAdd,onMove,onRemove,disabled=false}:{
+  mode,selectedIndex,onSelect,onAdd,onMove,onRemove,disabled=false,wall=false}:{
   imageUrl:string;commonsFile:string;points:readonly TopoPointV2[];
   overlays?:readonly TopoCanvasOverlay[];crop:TopoCrop;mode:TopoCanvasMode;
   selectedIndex:number|null;onSelect:(index:number|null)=>void;
   onAdd:(p:{x:number;y:number})=>void;
   onMove:(index:number,p:{x:number;y:number})=>void;
-  onRemove:(index:number)=>void;disabled?:boolean;
+  onRemove:(index:number)=>void;disabled?:boolean;wall?:boolean;
 }){
   const [zoom,setZoom]=useState(1);
   const [pan,setPan]=useState({x:0,y:0});
@@ -62,7 +62,7 @@ export function ClimbingTopoCanvas({imageUrl,commonsFile,points,overlays=[],crop
     event.currentTarget.setPointerCapture(event.pointerId);
     if(before>0){
       const ps=[...pointers.current.values()];
-      gesture.current={kind:'pinch',startX:0,startY:0,lastX:0,lastY:0,
+      gesture.current={kind:'pinch',startX:(ps[0].x+ps[1].x)/2,startY:(ps[0].y+ps[1].y)/2,lastX:0,lastY:0,
         index:null,moved:true,
         distance:Math.hypot(ps[0].x-ps[1].x,ps[0].y-ps[1].y)||1,
         startZoom:zoom,startPan:pan};
@@ -72,7 +72,7 @@ export function ClimbingTopoCanvas({imageUrl,commonsFile,points,overlays=[],crop
     const markerIndex=node.getAttribute('data-point-index');
     const index=markerIndex!==null?Number(markerIndex):null;
     const kind=mode==='pan'||event.button===1?'pan':
-      mode==='move'&&index!==null?'move':'tap';
+      (mode==='move'||wall)&&index!==null?'move':'tap';
     gesture.current={kind,startX:event.clientX,startY:event.clientY,
       lastX:event.clientX,lastY:event.clientY,index,moved:false,startPan:pan};
     if(index!==null)onSelect(index);
@@ -84,6 +84,7 @@ export function ClimbingTopoCanvas({imageUrl,commonsFile,points,overlays=[],crop
     if(g.kind==='pinch'&&pointers.current.size>=2){
       const ps=[...pointers.current.values()];
       const distance=Math.hypot(ps[0].x-ps[1].x,ps[0].y-ps[1].y);
+      if(wall)setPan({x:(g.startPan?.x??0)+(ps[0].x+ps[1].x)/2-g.startX,y:(g.startPan?.y??0)+(ps[0].y+ps[1].y)/2-g.startY});
       setZoom(clamp((g.startZoom??1)*distance/(g.distance??1),1,5));
       return;
     }
@@ -121,7 +122,7 @@ export function ClimbingTopoCanvas({imageUrl,commonsFile,points,overlays=[],crop
     gesture.current=null;setDragPreview(null);
   };
   const keys=(event:KeyboardEvent<SVGSVGElement>)=>{
-    if(disabled||selectedIndex===null||mode!=='move')return;
+    if(disabled||selectedIndex===null||(!wall&&mode!=='move'))return;
     const p=points[selectedIndex];if(!p)return;
     const step=event.shiftKey?.025:.005;
     const delta=event.key==='ArrowLeft'?[-step,0]:
@@ -156,6 +157,7 @@ export function ClimbingTopoCanvas({imageUrl,commonsFile,points,overlays=[],crop
       {broken?<div role="alert"><p>Non riusciamo ad aprire la fotografia.</p><button type="button" onClick={()=>{setImageState(null);setAttempt(n=>n+1);}}>Riprova</button></div>:
       <div className="cb-topo-v2-surface" style={{
         transform:`translate(${pan.x}px, ${pan.y}px) scale(${zoom})`,
+        width:wall&&naturalSize?`min(100cqw, calc(100cqh * ${naturalSize.width/naturalSize.height}))`:undefined,
         aspectRatio:naturalSize
           ?(naturalSize.width*crop.width)+' / '+(naturalSize.height*crop.height)
           :undefined,
@@ -191,6 +193,7 @@ export function ClimbingTopoCanvas({imageUrl,commonsFile,points,overlays=[],crop
               strokeLinecap="round" strokeDasharray={segment.dotted?'12 9':undefined}/>
           </g>)}
           {rendered.map((p,i)=><g key={i}>
+            {wall&&<circle data-point-index={i} cx={p.x*1000} cy={p.y*1000} r={22} fill="transparent"/>}
             <circle data-point-index={i} cx={p.x*1000} cy={p.y*1000}
               r={i===selectedIndex?15:11} fill={p.anchorId?'#16573f':'#e45c44'}
               stroke="#fff" strokeWidth={i===selectedIndex?4:3}
@@ -203,12 +206,12 @@ export function ClimbingTopoCanvas({imageUrl,commonsFile,points,overlays=[],crop
           </g>)}
         </svg>}
       </div>}
-      {loaded&&mode==='draw'&&points.length===0&&<p className="cb-topo-v2-draw-tip">👆 Tocca la foto dalla base alla cima per disegnare la via</p>}
+      {!wall&&loaded&&mode==='draw'&&points.length===0&&<p className="cb-topo-v2-draw-tip">👆 Tocca la foto dalla base alla cima per disegnare la via</p>}
       {!loaded&&!broken&&<p className="cb-topo-v2-loading" role="status">Caricamento fotografia…</p>}
     </div>
-    <small className="cb-topo-v2-help">{actualImageSize&&actualImageSize+' · '}
+    {!wall&&<small className="cb-topo-v2-help">{actualImageSize&&actualImageSize+' · '}
       Tocca per aggiungere punti. Usa «Sposta» per trascinarli, «Pan» per muovere
       la foto, due dita per ingrandire o ridurre. Ctrl+rotella per lo zoom.
-      In modalità Sposta: frecce per regolazioni precise, Canc per eliminare.</small>
+      In modalità Sposta: frecce per regolazioni precise, Canc per eliminare.</small>}
   </section>;
 }

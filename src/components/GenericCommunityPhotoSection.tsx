@@ -20,5 +20,5 @@ export function GenericCommunityPhotoSection(){
   return()=>{active=false;};
  },[hash]);
  if(!target)return null;
- return <><ClimbingCommunityGallery siteId={target} routes={[]} generic onSignIn={()=>setAuthOpen(true)}/>{authOpen&&<AuthModal onClose={()=>setAuthOpen(false)}/>}</>;
+ return <><ClimbingCommunityGallery key={target} siteId={target} routes={[]} generic onSignIn={()=>setAuthOpen(true)}/>{authOpen&&<AuthModal onClose={()=>setAuthOpen(false)}/>}</>;
 }
