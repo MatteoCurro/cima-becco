@@ -32,8 +32,8 @@ afterEach(()=>{
 });
 
 const narrative='La montagna descritta nel CMS, con contesto specifico.\n\nSecondo paragrafo della cima.';
-const base={id:'exact',slug:'gn7627727-45x10',name:'Achternock',type:'hill',lat:46.90926,lng:12.03084,summitM:2667,gainM:null,elevationSource:'community',routeSlugs:[],
- sourceIds:{wikidataVerifiedBy:'P1566+P625',geonames:'7627727'},textSources:[{sourceId:'wikipedia:it:example',text:'Vecchia descrizione geografica'}],shortSummary:'Vecchio riepilogo'} as Venue;
+const base:Venue={id:'exact',slug:'gn7627727-45x10',name:'Achternock',type:'hill',lat:46.90926,lng:12.03084,summitM:2667,gainM:null,elevationSource:'community',routeSlugs:[],
+ sourceIds:{wikidataVerifiedBy:'P1566+P625',geonames:'7627727'},textSources:[{sourceId:'wikipedia:it:example',text:'Vecchia descrizione geografica',sourceUrl:'https://it.wikipedia.org/wiki/Cima_delle_Otto',licence:'CC BY-SA 3.0'}],shortSummary:'Vecchio riepilogo'};
 function mount(venue:Venue){
  vi.stubGlobal('matchMedia',vi.fn(()=>({matches:false,addEventListener:()=>{},removeEventListener:()=>{}})));
  vi.stubGlobal('fetch',vi.fn(()=>new Promise<Response>(()=>{})));
