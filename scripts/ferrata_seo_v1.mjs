@@ -137,8 +137,7 @@ export function renderFerrataSeo({release,page,escape,crumbs,breadcrumbLd,site,e
                 '<li><a href="'+escape(t.sourceUrl)+'" target="_blank" rel="noopener noreferrer">'+
                 'Fonte del giro alternativo '+escape(t.sourceTourId)+'</a></li>').join('')+'</ul>'+
             '</section>':'')+
-          '<div class="cima-seo-actions"><a class="cta" href="'+site+'/fonti-e-crediti/">Fonti e crediti</a>'+
-            '<a class="cima-seo-secondary" href="'+listUrl+'">Altre ferrate</a></div>'+
+          '<div class="cima-seo-actions"><a class="cima-seo-secondary" href="'+listUrl+'">Altre ferrate</a></div>'+
         '</article>',
     });
   }
