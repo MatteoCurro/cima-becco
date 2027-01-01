@@ -160,7 +160,10 @@ Deno.serve(async req=>{
   if(!preliminary)return json({error:'stale queue'},409);
   const sha=await digest(raw),key='atlas/publisher/sha256/'+sha.slice(0,2)+'/'+sha+'.json.gz';
   if(!await archiveStagePack(key,raw,sha))return json({error:'private archive integrity'},500);
-  raw=new Uint8Array(0);
+  const {files,snapshot}=pack;
+  // The byte-verified private pack already contains media/identity records.
+  // Stage proof needs only the validated plan, files and frozen fingerprint.
+  pack=null;raw=new Uint8Array(0);
   const result=await sql.begin(async(tx:any)=>{
    await tx.unsafe('select pg_advisory_xact_lock(45320261211)');
    const [head]=await tx.unsafe('select stage_id from cima_atlas_v2_private.release_head where singleton for update');if(head.stage_id)throw Error('another release staged');
@@ -171,20 +174,20 @@ Deno.serve(async req=>{
    // the same SQL view evaluation, after global + exact per-entity locks.
    const current=await fingerprint(tx,true);
    const effective=current.identities;
-   if(!Array.isArray(effective)||!matchesStageFingerprint(current,pack.snapshot,plan.requests))throw Error('stale');
+   if(!Array.isArray(effective)||!matchesStageFingerprint(current,snapshot,plan.requests))throw Error('stale');
    const byId=exactStageIdentityMap(plan.requests,effective);
    if(!byId||!matchesLockedIdentityKeys(preliminary,byId))throw Error('stale identity');
    const ready=effective.filter((r:any)=>r.queue_state==='ready_for_shadow');
    if(ready.length!==current.queued)throw Error('stale ready count');
-   await tx.unsafe("insert into cima_atlas_v2_private.publication_exports(sha256,storage_key,baseline_commit,snapshot_digest,request_count,changed_files,stored_bytes) values($1,$2,$3,$4,$5,$6,$7) on conflict(sha256) do nothing",[sha,key,baseline,current.digest,effective.length,pack.files.length,n]);
-   const members=await buildStageMembers(tx,plan.requests,byId,pack.files);
+   await tx.unsafe("insert into cima_atlas_v2_private.publication_exports(sha256,storage_key,baseline_commit,snapshot_digest,request_count,changed_files,stored_bytes) values($1,$2,$3,$4,$5,$6,$7) on conflict(sha256) do nothing",[sha,key,baseline,current.digest,effective.length,files.length,n]);
+   const members=await buildStageMembers(tx,plan.requests,byId,files);
    const inserted=await tx.unsafe("insert into cima_atlas_v2_private.release_members(export_sha256,request_id,entity_id,public_path,draft_path) select $1,m.request_id,m.entity_id,m.public_path,m.draft_path from jsonb_to_recordset($2::jsonb) as m(request_id uuid,entity_id uuid,public_path text,draft_path text) returning request_id",[sha,jsonArrayParameter(tx,members)]);
    if(inserted.length!==members.length)throw Error('incomplete release members');
    const ids=ready.map((q:any)=>q.request_id);
    const updated=await tx.unsafe("update cima_atlas_v2_private.publication_queue set state='exported',finished_at=now(),export_sha256=$1 where request_id=any($2::uuid[]) and state='ready_for_shadow' returning request_id",[sha,ids]);
    if(updated.length!==ids.length)throw Error('stale');
    const [stage]=await tx.unsafe("update cima_atlas_v2_private.release_head set staged_sha=$1,stage_id=gen_random_uuid(),stage_kind='publish',staged_at=clock_timestamp() where singleton returning stage_id",[sha]);
-   return {exported:updated.length,changedFiles:pack.files.length,sha256:sha,stage_id:stage.stage_id,published:false};
+   return {exported:updated.length,changedFiles:files.length,sha256:sha,stage_id:stage.stage_id,published:false};
   });return json(result);
  }
  return json({error:'action unavailable'},400);
