@@ -1980,7 +1980,9 @@ if(existsSync(climbingCuratedPath)){
       routeCount:routeDescendantCounts.get(record.id)||0,
       sectorCount:sectorDescendantCounts.get(record.id)||0,
     });
-    const summary=mountainSeoDescription(narrative);
+    const editorialDescription=record.kind==='site'?atlasReleaseDelta?.editorialDescription('climbing_crag',record.id):null;
+    const publicNarrative=editorialDescription||narrative;
+    const summary=mountainSeoDescription(publicNarrative);
     const parent=record.parentId?linkRegistry.byRecord.get(record.parentId):null;
     const back=parent?.path||'/falesie/';
     page({
@@ -1988,7 +1990,7 @@ if(existsSync(climbingCuratedPath)){
       path:entry.path.replace(/^\//,''),
       title:record.name+' · '+lead+' | Cima Becco',
       description:summary,
-      seo:{kind:'climbing',name:record.name,recordKind:record.kind,site:site?.name,
+      seo:{kind:'climbing',name:record.name,recordKind:record.kind,site:site?.name,specificDescription:editorialDescription,
         parent:parentRecord&&parentRecord.kind!=='site'?parentRecord.name:undefined,parentPath:parent?.path,
         point:record.kind==='site'&&record.point?{lat:record.point.lat,lng:record.point.lon}:undefined,
         routeCount:routeDescendantCounts.get(record.id)||0,sectorCount:sectorDescendantCounts.get(record.id)||0,
@@ -2000,7 +2002,7 @@ if(existsSync(climbingCuratedPath)){
         url:SITE+entry.path,isAccessibleForFree:true},
       body:'<p><a href="'+SITE+back+'">Torna alla falesia</a></p>'+
         '<h1>'+escape(record.name)+'</h1>'+
-        '<p class="cima-seo-lead">'+escape(narrative)+'</p>'+
+        '<p class="cima-seo-lead">'+escape(publicNarrative)+'</p>'+
         (record.kind==='site'?'<h2>Settori e vie documentate</h2><ul class="list">'+
           (childrenBySite.get(record.id)||[]).map(child=>{const r=dossierById.get(child.id);return '<li><a href="'+SITE+child.path+'">'+escape(r.name)+'</a>'+
             (r.gradeReported?' · '+escape(r.gradeReported):'')+(Number.isFinite(r.lengthReportedM)?' · '+escape(String(r.lengthReportedM))+' m':'')+'</li>';}).join('')+'</ul>':'')+

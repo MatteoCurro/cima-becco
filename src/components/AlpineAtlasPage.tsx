@@ -12,6 +12,7 @@ import { loadTrekkingStageTrack } from '../lib/trekkingStageGeometry';
 import { routesNear } from '../lib/routes';
 import { AtlasRouteGroup as RouteGroup } from './AtlasRouteGroup';
 import { MunicipalityProfile } from './MunicipalityProfile';
+import {AtlasEditorialIntro} from './AtlasEditorialPublished';
 import { usePageTitle } from '../lib/pageTitle';
 import { AlpinePlaceIcon } from './AlpinePlaceIcon';
 import { AlpinePlaceVisual } from './AlpinePlaceVisual';
@@ -293,8 +294,10 @@ export function PlaceDetail({ place, onBack }: { place: AlpinePlace; onBack: str
         <figcaption>{place.photo?'Fotografia del luogo':'Rappresentazione topografica: fotografia del luogo non disponibile'}</figcaption>
       </figure></>}>
         {municipality&&Boolean(place.aliases?.length)&&<p className="cb-location-muted-note">Noto anche come {(place.aliases||[]).map(a=>a.value).join(' · ')}</p>}
-        <p className="cbv1-dossier__lead">{place.shortSummary || placeLine}</p>
-        {place.kind==='borgo'&&place.description&&<p className="cb-location-story">{place.description}</p>}
+        <AtlasEditorialIntro category="village" className="cbv1-dossier__lead" fallback={<>
+          <p className="cbv1-dossier__lead">{place.shortSummary || placeLine}</p>
+          {place.kind==='borgo'&&place.description&&<p className="cb-location-story">{place.description}</p>}
+        </>}/>
         {isCensusSettlement&&verifiedParent&&<p className="cb-location-muted-note">Località del <a href={`${import.meta.env.BASE_URL}comuni/${encodeURIComponent(verifiedParent.target.slug||'')}/`}>Comune di {verifiedParent.target.name}</a> · classificazione ISTAT 2021</p>}
 
         <AtlasDossierBlocks record={place} placement="alerts"/>

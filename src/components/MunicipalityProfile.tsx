@@ -8,6 +8,7 @@ import type { NearbyAtlasPlace } from '../lib/nearbyAtlas';
 import type { AlpineWaterPoint } from '../lib/alpineWater';
 import type { AtlasPersonConnection } from '../lib/atlasDossier';
 import { AtlasDossierBlocks } from './AtlasDossierBlocks';
+import {AtlasEditorialIntro} from './AtlasEditorialPublished';
 import { AlpinePlaceIcon } from './AlpinePlaceIcon';
 import { AlpinePlaceVisual } from './AlpinePlaceVisual';
 import { AlpineWeatherPanel } from './AlpineWeatherPanel';
@@ -137,7 +138,7 @@ export function MunicipalityProfile({place,routeGroups,loadingRoutes,nearbyPlace
         {aliases.length>0&&<p className="cb-municipality-aliases">
           Anche <strong>{aliases.map(a=>a.value).join(' · ')}</strong>
         </p>}
-        <p className="cbv1-dossier__lead">{synopsis}</p>
+        <AtlasEditorialIntro category="village" className="cbv1-dossier__lead" fallback={<p className="cbv1-dossier__lead">{synopsis}</p>}/>
         <AtlasDossierBlocks record={place} placement="alerts"/>
         <DetailMetrics label="Il comune in sintesi" items={[
           ...(centre!==null?[{label:'Altitudine del centro',value:centre.toLocaleString('it-IT')+' m'}]:

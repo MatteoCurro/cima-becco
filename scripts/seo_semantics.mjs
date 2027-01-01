@@ -74,7 +74,7 @@ export function semanticPage({path,title,description,jsonLd,seo,atlas,site}){
  }else if(s.kind==='climbing'&&subject){
    if(s.recordKind==='site'){
     m.title=brandedTitle([has(subject,'falesia')?subject:'Falesia '+subject,s.routeCount?s.routeCount+' vie':''].filter(Boolean).join(' · '));
-    m.description=snippet(end([subject+' · falesia di arrampicata',s.routeCount?s.routeCount+' vie censite':'',s.sectorCount?s.sectorCount+' settori':'',s.gradedCount?s.gradedCount+' vie con grado documentato':'',s.lengthCount?s.lengthCount+' con lunghezza':''].filter(Boolean).join(' · ')));
+    m.description=snippet(s.specificDescription?clean(s.specificDescription):end([subject+' · falesia di arrampicata',s.routeCount?s.routeCount+' vie censite':'',s.sectorCount?s.sectorCount+' settori':'',s.gradedCount?s.gradedCount+' vie con grado documentato':'',s.lengthCount?s.lengthCount+' con lunghezza':''].filter(Boolean).join(' · ')));
    }else if(s.recordKind==='route'){
     m.description=snippet(end([subject,s.site?'falesia '+s.site:'',s.parent?'settore '+s.parent:'',s.grade?'grado '+s.grade:'',n(s.length)?fmt(s.length)+' m':'',n(s.bolts)?s.bolts+' protezioni indicate':''].filter(Boolean).join(' · ')));
    }

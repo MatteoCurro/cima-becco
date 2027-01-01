@@ -10,6 +10,7 @@ import {ClimbingPhotoTopos} from './ClimbingPhotoTopos';
 import {ClimbingVectorCover} from './ClimbingVectorCover';
 import {NearbyClimbingTrails} from './NearbyClimbingTrails';
 import {climbingNarrative} from '../lib/mountainEditorial.js';
+import {AtlasEditorialIntro} from './AtlasEditorialPublished';
 import {ClimbingContributionPanel} from './ClimbingContributionPanel';
 import {ClimbingCommunityGallery} from './ClimbingCommunityGallery';
 import {ClimbingPublicPeople} from './ClimbingPublicPeople';
@@ -470,7 +471,7 @@ export function ClimbingCuratedDossier({catalog,selected:baseSelected,links,topo
           {parent&&parent.id!==site?.id&&<a href={links.byRecord.get(parent.id)?.path}>{parent.name}</a>}
         </nav>}
       <DossierTemplate eyebrow={dossierEyebrow} title={selected.name}
-        summary={<>{editorial}{mapSelection&&<div><button type="button" className="cb-climb-location-link" onClick={()=>{setStageMode('map');requestAnimationFrame(()=>document.getElementById('cb-climb-map')?.scrollIntoView({behavior:'smooth',block:'start'}));}}>⌖ {selected.kind==='site'?'Vedi la posizione sulla mappa':'Vedi la posizione della falesia'} →</button></div>}</>} metrics={dossierMetrics}
+        summary={<><AtlasEditorialIntro category="climbing" fallback={editorial}/>{mapSelection&&<div><button type="button" className="cb-climb-location-link" onClick={()=>{setStageMode('map');requestAnimationFrame(()=>document.getElementById('cb-climb-map')?.scrollIntoView({behavior:'smooth',block:'start'}));}}>⌖ {selected.kind==='site'?'Vedi la posizione sulla mappa':'Vedi la posizione della falesia'} →</button></div>}</>} metrics={dossierMetrics}
         actions={dossierActions} sections={[]}/>
       <div className="cb-climb-dossier-cover" aria-label={'Copertina di '+selected.name}>
         <ClimbingVectorCover/>
