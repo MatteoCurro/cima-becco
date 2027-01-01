@@ -1,3 +1,4 @@
+import {editorialPhotoCredit} from './atlas_v2_photo_credits.mjs';
 import {relationImage} from '../src/lib/atlasRelations.mjs';
 import {createHash} from 'node:crypto';
 import {mkdirSync,writeFileSync,readFileSync,existsSync} from 'node:fs';
@@ -28,7 +29,7 @@ export function projectEditorialSupplements(plan,records,media,output){
   const entry=actual.get(r.kind+':'+r.atlas_id);
   return entry&&validPath(entry.path)?{path:entry.path,name:entry.name,kind:r.kind,id:r.atlas_id}:null;
  };
- const items=new Map(),edges=new Map(),used=new Map();
+ const items=new Map(),edges=new Map(),used=new Map(),photoCredits=[];
  function item(x){if(!items.has(x.path))items.set(x.path,{description:null,contacts:{},photos:[],relations:[]});return items.get(x.path);}
  for(const q of plan.requests){
   const entity=get(q.entity_id);if(!entity)throw Error('Editorial target is not a public dossier: '+q.kind);
@@ -57,7 +58,9 @@ export function projectEditorialSupplements(plan,records,media,output){
     if(doc.routeId!==target.id||doc.assetVersion!==photo.sha256||doc.commonsFile!=='atlas-'+photo.asset_id||doc.points.length<2)throw Error('Topo snapshot mismatch');
     routes.push({name:target.name,path:target.path,points:doc.points.map(({x,y,marker,dottedNext,curveNext})=>({x,y,marker,dottedNext,...(curveNext===true?{curveNext:true}:{})})),displayOrder:doc.displayOrder});
    }
-   dest.photos.push({url:'/media/atlas-editorial/'+file,author:photo.author,license:photo.license,caption:text(photo.caption,600)??'',role:photo.role,routes});
+   const url='/media/atlas-editorial/'+file,credit=editorialPhotoCredit(entity,photo,url);
+   photoCredits.push(credit);
+   dest.photos.push({url,author:photo.author,license:photo.license,caption:text(photo.caption,600)??'',role:photo.role,routes,...(photo.credit?{credit:{title:credit.photoTitle,sourceUrl:credit.sourceUrl,licenseUrl:credit.licenceUrl,changes:credit.changes}}:{})});
   }
  }
  for(const r of edges.values()){
@@ -108,5 +111,5 @@ export function projectEditorialSupplements(plan,records,media,output){
   writeFileSync(join(root,key+'.json'),JSON.stringify({schema:'cimabecco.editorial-public.v2',rows})+'\n');
  }
  for(const [file,bytes] of used){const root=join(output,'media/atlas-editorial');mkdirSync(root,{recursive:true});writeFileSync(join(root,file),bytes);}
- return {dossiers:items.size,shards:shards.size,photos:used.size,relations:[...edges.values()].filter(r=>r.active&&r.type!=='part_of').length,sourceAssociations:sourcePublished,sourceAssociationsNotRendered:sourceAssociations.missing};
+ return {dossiers:items.size,shards:shards.size,photos:used.size,photoCredits,relations:[...edges.values()].filter(r=>r.active&&r.type!=='part_of').length,sourceAssociations:sourcePublished,sourceAssociationsNotRendered:sourceAssociations.missing};
 }

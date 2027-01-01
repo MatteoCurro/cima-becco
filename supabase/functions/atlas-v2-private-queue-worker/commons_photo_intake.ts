@@ -101,7 +101,9 @@ export async function commonsPhotoIntake(req:Request,sql:any,storage:any){
   await tx.unsafe("insert into cima_atlas_v2_private.assets(storage_key,asset_kind,sha256,metadata) values($1,'photo',$2,$3::jsonb) on conflict(storage_key) do nothing",[key,r.sha256,JSON.stringify(metadata)]);
   const [a]=await tx.unsafe("select asset_id from cima_atlas_v2_private.assets where storage_key=$1 and sha256=$2 and asset_kind='photo' and metadata->>'bucket'=$3 and metadata->>'mime'=$4 and (metadata->>'stored_bytes')::bigint=$5",[key,r.sha256,bucket,r.mime,r.bytes]);
   if(!a)throw Error('asset mismatch');
-  const editorial={original_name:r.filename,author:r.author,license:r.license,caption:r.caption,source_id:r.source_id,source_url:r.source_url,license_url:r.license_url,created_at:new Date().toISOString(),intake:'verified_commons_oidc',publication_state:'candidate'};
+  const resized=new URL(r.image_url).pathname.includes('/thumb/');
+  // Approval caption is private evidence, not the public photographic caption.
+  const editorial={original_name:r.filename,author:r.author,license:r.license,caption:'',attribution_evidence:r.caption,source_id:r.source_id,source_url:r.source_url,license_url:r.license_url,changes:resized?'Immagine ridimensionata (anteprima Wikimedia).':null,created_at:new Date().toISOString(),intake:'verified_commons_oidc',publication_state:'candidate'};
   await tx.unsafe("insert into cima_atlas_v2_private.entity_assets(entity_id,asset_id,role,position,editorial_metadata) values($1::uuid,$2::uuid,$3,0,$4::jsonb)",[r.entity_id,a.asset_id,r.role,JSON.stringify(editorial)]);
   // Existing triggers freeze projection specs and editorial snapshot. No fabricated user identity.
   const [q]=await tx.unsafe("insert into cima_atlas_v2_private.publication_queue(entity_id,revision_id,base_content_md5,state,requested_by) values($1::uuid,$2::uuid,$3,'ready_for_shadow',null) returning request_id",[r.entity_id,e.head_revision,e.base_md5]);
