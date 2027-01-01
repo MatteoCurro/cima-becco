@@ -47,6 +47,17 @@ function PhotoTopo({drawRequest,onDrawStarted,photo,openRoute,focusedRouteId,ava
     const candidates=rows.filter(r=>pictured.has(r.id)||(r.parentId&&sectors.has(r.parentId)));
     return candidates.length?candidates:photo.routes.length?rows.filter(r=>pictured.has(r.id)):rows;
   },[availableRoutes,photo.routes]);
+  // The dossier can contain only the current route. Verified lines on the
+  // photograph still carry their own canonical route IDs.
+  const editorRoutes=useMemo(()=>{
+    const list=new Map(choices.map(r=>[r.id,{id:r.id,name:r.name,grade:r.gradeReported}]));
+    photo.routes.forEach((r,index)=>{
+      if(!list.has(r.curatedRouteId))list.set(r.curatedRouteId,{
+        id:r.curatedRouteId,name:r.name||('Via '+(index+1)+' sulla foto'),grade:r.gradeReported,
+      });
+    });
+    return [...list.values()].sort((a,b)=>a.name.localeCompare(b.name,'it',{numeric:true}));
+  },[choices,photo.routes]);
   useEffect(()=>{
     if(focusedRouteId&&photo.routes.some(r=>r.curatedRouteId===focusedRouteId))
       setSelected(focusedRouteId);
@@ -67,9 +78,9 @@ function PhotoTopo({drawRequest,onDrawStarted,photo,openRoute,focusedRouteId,ava
   };
   if(editing&&userId&&!advanced)return <ClimbingWallEditor source={photo}
     photo={{id:photo.commonsFile,caption:'Foto topo',site_id:'',owner_id:'',storage_path:'',status:'approved'}}
-    url={commonsPhotoSrc(photo.commonsFile,1440)} userId={userId} routes={choices.map(r=>({id:r.id,name:r.name,grade:r.gradeReported}))}
+    url={commonsPhotoSrc(photo.commonsFile,1440)} userId={userId} routes={editorRoutes}
     lines={photo.routes.filter(r=>r.points.length>=2).map(r=>({photo_id:photo.commonsFile,route_id:r.curatedRouteId,path:encodeTopoPath(r.points)}))}
-    parents={[]} parentId="" routeId={focusedRouteId??(choices.length===1?choices[0].id:undefined)} generic={false}
+    parents={[]} parentId="" routeId={editorRoutes.find(r=>r.id===focusedRouteId)?.id??(editorRoutes.length===1?editorRoutes[0].id:undefined)} generic={false}
     upload={async()=>{}} onClose={()=>setEditing(false)} onSaved={()=>{}} pendingCount={0} onPhotosOnly={async()=>{}} caption="" setCaption={()=>{}} onDirty={()=>{}}/>;
   if(advanced&&userId)return <div className="cb-photo-topo">
     <ClimbingTopoEditorV2 photo={photo} routes={choices}
