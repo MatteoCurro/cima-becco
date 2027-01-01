@@ -16,6 +16,7 @@ import { DossierPageShell } from './cimabecco-v1/DossierPageShell';
 import { VenueDetail, VenueDetailSkeleton, VenueNotFound } from './components/VenueDetail';
 import { RoutesList } from './components/RoutesList';
 import { RoutePanel } from './components/RoutePanel';
+import {useExactEditorialDescription} from './components/ExactEditorialDescription';
 import { useMediaQuery } from './lib/useMediaQuery';
 import { RunNeedsBar } from './components/RunNeedsBar';
 import { useRouteBookmarks } from './lib/useRouteBookmarks';
@@ -1288,6 +1289,7 @@ function MapApp() {
     return ()=>{mounted=false;};
   },[isRouteDetail,selectedRoute]);
   const detailRouteMap=useMemo(()=>selectedRoute?[selectedRoute]:[],[selectedRoute]);
+  const approvedRouteDescription=useExactEditorialDescription('trail',isRouteDetail&&selectedRoute?.source==='curated'?'/route/'+selectedRoute.slug+'/':'');
 
 
   const routePanel =
@@ -1296,6 +1298,7 @@ function MapApp() {
                     placement={sidebarRoute ? 'sidebar' : 'map'}
                 onToggleDock={canDock && !isRouteDetail ? () => setDockedSlug(sidebarRoute ? null : selectedRouteSlug) : undefined}
                     fullDetail={isRouteDetail}
+                    approvedDescription={approvedRouteDescription}
                     route={selectedRoute}
                     venuesBySlug={venueBySlug}
                     allRoutes={allRoutes}
@@ -1510,7 +1513,7 @@ function MapApp() {
   // Import/edit overlays keep their existing controllers.
   if(isRouteDetail&&!gpxOpen&&!droppedGpx&&!detailSlug){
     return <div className="cbv1-route-document" ref={pageRef}>
-      <DossierPageShell category="routes" backHref={homeHref('routes')} backLabel="Tutti i percorsi"
+      <DossierPageShell category="routes" backHref={homeHref('routes')} backLabel="Tutti i percorsi" editorialDescriptionInBody={Boolean(approvedRouteDescription)}
         stageLabel="Traccia e punti acqua" railLabel="Dossier del percorso"
         search={<SearchBar venues={allVenues} routes={allRoutes} onPick={pickFromSearch}
           onPickRoute={pickRouteFromSearch} onFitBounds={searchArea} onLocate={handleLocate}/>}

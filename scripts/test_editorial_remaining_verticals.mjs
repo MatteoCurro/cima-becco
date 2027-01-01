@@ -3,7 +3,7 @@ import {readFileSync,mkdtempSync,rmSync,mkdirSync,writeFileSync} from 'node:fs';
 import {join,dirname} from 'node:path';
 import {tmpdir} from 'node:os';
 import {runInNewContext} from 'node:vm';
-import {semanticPage} from './seo_semantics.mjs';
+import {semanticPage,sourceLicense} from './seo_semantics.mjs';
 const source=readFileSync(new URL('./build_seo.mjs',import.meta.url),'utf8');
 const routeSource=readFileSync(new URL('./c2c_route_pages.mjs',import.meta.url),'utf8');
 const site='https://www.cimabecco.it',pages=[],lookups=[];
@@ -41,3 +41,25 @@ try{
  assert(expected.size===lookups.filter(x=>expected.has(x)).length);
  console.log('7 exact approved static dossiers, original fallback, schema, meta, GPX and initial noindex verified');
 }finally{rmSync(dist,{recursive:true,force:true});}
+
+// Legacy trail publication uses the same canonical approved-description contract.
+{
+const source=readFileSync(new URL('./build_seo.mjs',import.meta.url),'utf8');
+const begin=source.indexOf('const routeTitles=new Map(routes.map'),end=source.indexOf('// Preserve old direct links',begin);
+assert.ok(begin>=0&&end>begin);
+const approved='Sentiero chiuso: ordinanza e condizioni documentate. Non proseguire.\n\nSecondo paragrafo con <rilievo> & indicazione verificata.';
+const old='Vecchia introduzione del percorso documentato.';
+const site='https://www.cimabecco.it',pages=[],lookups=[];
+const escape=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const make=(slug,overrides={})=>({slug,name:'Sentiero '+slug,description:old,activity:'hike',coordinates:[[12,46,1000],[12.1,46.1,1100]],distanceM:2000,gainM:100,elevationAvailable:true,trailRef:'401',sourceUrl:'https://www.openstreetmap.org/relation/'+slug.split('-').at(-1),licence:'ODbL 1.0',seoIndexable:false,...overrides});
+const routes=[make('osm-hiking-13956723'),make('osm-hiking-8447234'),make('osm-hiking-1640942'),make('osm-hiking-8504199'),make('osm-hiking-99',{seoIndexable:true}),make('osm-ferrata-123',{activity:'ferrata'}),make('unidentified'),make('memo-anpi-123',{sourceUrl:'https://memo.anpi.it/percorsi/123/nome/',licence:'MEMO – ANPI · CC BY 4.0'})];
+const ids=new Set(routes.slice(0,4).map(r=>r.slug));ids.add('memo-anpi-123');
+runInNewContext(source.slice(begin,end),{routes,trailName:r=>r.name,trailMood:()=>['Difficoltà documentata','TAG'],trailArea:()=> 'Dolomiti',trailText:r=>r.description,routeSketch:()=>'<div>Traccia invariata</div>',atlasReleaseDelta:{editorialDescription:(kind,id)=>{lookups.push([kind,id]);return ids.has(id)?approved:null;}},venues:[],km:x=>x/1000+' km',metres:x=>x+' m',escape,sourceLicense,SITE:site,appLink:x=>site+'/'+x,crumbs:()=>'',breadcrumbLd:()=>({'@type':'BreadcrumbList'}),mountainSeoDescription:x=>x,SEO_ARROW:'',alpinePlaceBySlug:new Map(),page:p=>pages.push({...p,...semanticPage({...p,site})})});
+assert.equal(pages.length,routes.length);
+for(const r of routes){const p=pages.find(x=>x.path==='route/'+r.slug+'/');assert.ok(p,p?.path);assert.equal(p.noindex,r.seoIndexable===false);assert.ok(p.body.includes('Traccia invariata')&&p.body.includes('Distanza')&&p.body.includes('Segnavia 401')&&p.body.includes('Scarica GPX'));assert.equal(p.jsonLd['@graph'].find(n=>n['@type']==='CreativeWork').url,site+'/route/'+r.slug+'/');
+ if(ids.has(r.slug)){assert.equal(p.atlas.id,r.slug);assert.equal(p.seo.approvedDescription,approved);for(const para of approved.split('\n\n'))assert.equal(p.body.split(escape(para)).length,2,p.path);assert.ok(!p.body.includes(old));assert.ok(p.description.includes('Sentiero chiuso')&&p.description.length<=160);assert.equal(p.jsonLd['@graph'].find(n=>n['@type']==='CreativeWork').description,approved);assert.equal(p.jsonLd['@graph'].find(n=>n['@type']==='CreativeWork').license,sourceLicense(r.licence));}
+ else {assert.ok(p.body.includes(old));assert.ok(!p.body.includes(escape(approved.split('\n\n')[0])));assert.equal(p.seo.approvedDescription,null);}}
+assert.deepEqual(lookups.map(x=>x.join(':')),['trail:osm-hiking-13956723','trail:osm-hiking-8447234','trail:osm-hiking-1640942','trail:osm-hiking-8504199','trail:osm-hiking-99','trail:memo-anpi-123']);
+assert.equal(pages.find(x=>x.path==='route/osm-ferrata-123/').atlas.archiveReason,'legacy_ferrata_geometry');
+console.log('Exact legacy trails: visible approved paragraphs once, escaped, canonical route identity, meta/schema, source licence, fallback and noindex unchanged.');
+}
