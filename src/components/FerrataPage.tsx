@@ -122,10 +122,7 @@ function FerrataDetail({entry}:{entry:FerrataDossier}){
               <strong>{mood.label}</strong><p>{mood.reason}</p>
             </div>
             <AtlasCompletionButton kind="ferrata" entityId={entry.slug} name={entry.name}/>
-            <div className="cb-location-actions">
-              <FerrataGpxAction track={track}/>
-              <a className="cb-location-action-primary" href={import.meta.env.BASE_URL+'fonti-e-crediti/'}>FONTI E CREDITI</a>
-            </div>
+            {track&&<div className="cb-location-actions"><FerrataGpxAction track={track}/></div>}
       </DossierHero>
         <section className="cb-location-section">
           <DetailSectionHeading kicker="01 / LA FERRATA" title="Caratteristiche e contesto"/>
@@ -211,10 +208,7 @@ function ReviewedFerrataDetail({entry}:{entry:ReviewedVieferrate}){
         <DossierHero eyebrow={<><span className="cb-atlas-kind">{entry.kind==='equipped_trail'?'SENTIERO ATTREZZATO':'VIA FERRATA'}</span></>} title={entry.name}>
         <p className="cbv1-dossier__lead">{paragraphs[0]||entry.editorial.summary}</p>
           <AtlasCompletionButton kind="ferrata" entityId={entry.slug} name={entry.name}/>
-          <div className="cb-location-actions">
-            <FerrataGpxAction track={track}/>
-            <a className="cb-location-action-primary" href={import.meta.env.BASE_URL+'fonti-e-crediti/'}>FONTI E CREDITI</a>
-          </div>
+          {track&&<div className="cb-location-actions"><FerrataGpxAction track={track}/></div>}
       </DossierHero>
         <section className="cb-location-section">
           <DetailSectionHeading kicker="01 / PERCORSO" title="Caratteristiche della ferrata"/>
