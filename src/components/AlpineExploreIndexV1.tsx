@@ -1,5 +1,5 @@
 import { AtlasIcon } from './AtlasIcon';
-import { useState, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { AtlasShell, IndexResultRow, IndexTemplate, V1Brand, V1FloatingNavigation } from '../cimabecco-v1';
 import { AlpineAtlasMap } from './AlpineAtlasMap';
 import { AlpinePlaceVisual } from './AlpinePlaceVisual';
@@ -47,6 +47,22 @@ export function AlpineExploreIndexV1({
   selectedPlace, onSelect, onClearSelected, onLoadMore, remaining,
 }: AlpineExploreIndexV1Props) {
   const [hoveredSlug, setHoveredSlug] = useState<string | null>(null);
+  const [covers,setCovers]=useState<Record<string,NonNullable<AlpinePlace['photo']>>>({});
+  const base=import.meta.env.BASE_URL;
+  useEffect(()=>{
+    let active=true;
+    void fetch(base+'data/atlas/editorial-location-covers-v1.json').then(r=>r.ok?r.json():null).then(doc=>{
+      if(active&&doc?.version===1&&doc.covers&&typeof doc.covers==='object')setCovers(doc.covers);
+    }).catch(()=>{});
+    return()=>{active=false;};
+  },[base]);
+  function visual(place:AlpinePlace){
+    if(place.photo)return place;
+    const href=alpinePlaceLink(place);
+    const cover=covers['/'+href.slice(base.length)];
+    return cover&&/^\/media\/atlas-editorial\/[a-f0-9]{64}\.(jpg|png|webp)$/.test(cover.url)?
+      {...place,photo:{...cover,url:base+cover.url.slice(1)}}:place;
+  }
   return <AtlasShell
     layout="index"
     brand={<V1Brand />}
@@ -84,7 +100,7 @@ export function AlpineExploreIndexV1({
         eyebrow={categoryLabel(place)}
         summary={place.operator || place.address || undefined}
         facts={facts(place)}
-        media={place.photo?<AlpinePlaceVisual place={place} compact />:undefined}
+        media={visual(place).photo?<AlpinePlaceVisual place={visual(place)} compact />:undefined}
         highlighted={selectedPlace?.slug === place.slug || hoveredSlug === place.slug}
         onHighlight={active => setHoveredSlug(active ? place.slug : null)}
       />}
