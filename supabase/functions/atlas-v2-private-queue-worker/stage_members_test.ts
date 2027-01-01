@@ -63,6 +63,7 @@ Deno.test('legacy public person is description-only, with exact identity and fro
  await rejects(()=>buildStageMembers(fake([],[],[],[]),[q],map),'Invalid existing public person membership');
  await rejects(()=>buildStageMembers(fake([],[],[],[p]),[{...q,public_path:'/alpinisti/altro-q130281908/'}],map),'Invalid existing public person membership');
  await rejects(()=>buildStageMembers(fake([],[],[],[p]),[{...q,legacy_content:{description:'Non approvato'}}],map),'Invalid existing public person membership');
+ await rejects(()=>buildStageMembers(fake([],[],[],[{...p,payload:{...p.payload,description:q.legacy_content.description}}]),[q],map),'Invalid existing public person membership');
  await rejects(()=>buildStageMembers(fake([],[],[],[{...p,queued_fields:{'section:biography':'Non consentito'}}]),[q],map),'Invalid existing public person membership');
  await rejects(()=>buildStageMembers(fake([],[],[],[{...p,editorial_snapshot:{...snapshot,relations:[{active:true}]}}]),[q],map),'Invalid existing public person membership');
  await rejects(()=>buildStageMembers(fake([],[],[{entity_id:r.entity_id}],[p]),[q],map),'Invalid existing public person membership');

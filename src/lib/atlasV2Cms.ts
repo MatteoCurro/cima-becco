@@ -41,6 +41,9 @@ export function mergeLegacy(base:EditorialContent,overlay?:EditorialContent|null
 }
 export function candidateBase(candidate:Candidate|null,target:RevisionTarget):EditorialContent{
   if(!candidate)return {};
+  // Person source documents can be private even when the legacy dossier exists.
+  // Never prefill a new editorial revision from that private payload.
+  if(target.kind==='person')return mergeLegacy({},candidate.published_revision?.content);
   const p=candidate.payload;
   const desc=typeof p.description==='string'?p.description:target.kind==='ferrata'?record(p.editorial).ferrata:undefined;
   const base:EditorialContent={};

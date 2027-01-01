@@ -1,4 +1,4 @@
-import {legacyPersonIdentity,isPersonDescriptionOnly} from './legacy_person_catalog.mjs';
+import {legacyPersonIdentity,isPersonDescriptionOnly,isIndependentPersonDescription} from './legacy_person_catalog.mjs';
 import {routeSourceKinds} from './route_source_contract.mjs';
 import {routeDataset,publicRouteRows,routePublicPath} from './route_catalog.mjs';
 import {resolveRouteSources} from './route_source.ts';
@@ -66,7 +66,7 @@ export async function buildStageMembers(tx:any,requests:any[],byId:Map<any,any>,
       if(clashing.has(row.entity_id))throw Error('summit path already used');
      }else if(row.kind==='person'){
       const proof:any=peopleByEntity.get(row.entity_id),expected=legacyPersonIdentity(row.atlas_id);
-      if(!proof||!expected||proof.request_id!==q.request_id||!isPersonDescriptionOnly(proof.queued_content,proof.queued_fields,proof.editorial_snapshot)||JSON.stringify(proof.queued_content)!==JSON.stringify(q.legacy_content)||JSON.stringify(proof.editorial_snapshot)!==JSON.stringify(q.editorial_snapshot)||proof.display_name!==expected.name||proof.payload.name!==expected.name||proof.payload.id!=='person:'+row.atlas_id.split(':')[1]||q.public_path!==expected.path||clashing.has(row.entity_id)||(previous&&previous.public_path!==q.public_path))throw Error('Invalid existing public person membership');
+      if(!proof||!expected||proof.request_id!==q.request_id||!isPersonDescriptionOnly(proof.queued_content,proof.queued_fields,proof.editorial_snapshot)||!isIndependentPersonDescription(proof.queued_content,proof.payload)||JSON.stringify(proof.queued_content)!==JSON.stringify(q.legacy_content)||JSON.stringify(proof.editorial_snapshot)!==JSON.stringify(q.editorial_snapshot)||proof.display_name!==expected.name||proof.payload.name!==expected.name||proof.payload.id!=='person:'+row.atlas_id.split(':')[1]||q.public_path!==expected.path||clashing.has(row.entity_id)||(previous&&previous.public_path!==q.public_path))throw Error('Invalid existing public person membership');
      }else if(routeSourceKinds.has(row.kind)){
       const p:any=routeProofByEntity.get(row.entity_id),r:any=routeRowsById.get(row.atlas_id);
       if(!p||!r||r.name!==p.title||r.kind!==row.kind||r.source.sourceSha256!==p.sha256||r.geometryFacts.pointCount!==p.points||r.geometryFacts.segmentCount!==p.parts||q.public_path!==routePublicPath(row.kind,row.atlas_id,p.title)||clashing.has(row.entity_id)||(previous&&previous.public_path!==q.public_path))throw Error('Invalid approved route membership');

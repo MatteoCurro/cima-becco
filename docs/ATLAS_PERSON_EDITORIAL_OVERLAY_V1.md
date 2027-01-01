@@ -5,7 +5,7 @@ Questa corsia riguarda **solo** schede pubbliche preesistenti, con identità Wik
 ## Contratto di pubblicazione
 - L'allowlist `legacy_person_catalog.mjs` associa QID esatto a nome e URL già pubblici. Lo shadow publisher verifica di nuovo l'identità rispetto a `people-v1.json` fissato alla release di riferimento.
 - L'Edge worker verifica il documento di provenienza (provider ammesso, tipo person e identificativo esatto), la revisione congelata, il percorso pubblico, storico e assenza di collisioni. La richiesta è descrittiva: niente campi strutturati, track, foto o relazioni.
-- Non vengono inclusi `payload`, `source_documents`, asset, campi originali o documenti esterni nell'output pubblico. Solo la descrizione della revisione approvata e la sua eventuale formattazione.
+- Il nuovo editor non precompila descrizioni dal payload privato e il worker rifiuta il riutilizzo identico di un testo della fonte privata come se fosse una revisione editoriale. Non vengono inclusi `payload`, `source_documents`, asset, campi originali o documenti esterni nell'output pubblico. Solo la descrizione della revisione approvata e la sua eventuale formattazione.
 - L'attivazione registra il percorso canonico nel normale ledger. Pubblicazioni successive sono cumulative, rollback rimuove l'overlay ma non la pagina legacy.
 - La visibilità del record canonico indica che esiste una scheda pubblica; non annulla il flag `rights.publicationAllowed` della fonte privata. Le tabelle raw restano nello schema privato senza grant anon/authenticated, i RPC di consultazione raw sono riservati ad admin e il worker usa OIDC di GitHub.
 

@@ -155,9 +155,18 @@ export function isPersonDescriptionOnly(content,fields,snapshot){
  fields&&typeof fields==='object'&&!Array.isArray(fields)&&Object.keys(fields).length===0&&
  (!snapshot||((snapshot.track??null)===null&&Array.isArray(snapshot.photos)&&snapshot.photos.length===0&&Array.isArray(snapshot.relations)&&snapshot.relations.length===0));
 }
+export function isIndependentPersonDescription(content,payload){
+ // Accidentally resaving a source document is not a new editorial text.
+ // The published legacy biography remains in its existing licensed slot.
+ const desc=typeof content?.description==='string'?content.description.trim():'';
+ if(!desc)return true;
+ const originals=[payload?.description,payload?.biography,payload?.facts?.biography?.value,
+ ...(Array.isArray(payload?.textSources)?payload.textSources.map(t=>t?.text):[])];
+ return !originals.some(text=>typeof text==='string'&&text.trim()===desc);
+}
 export function isLegacyPersonRequest(q){
  const p=q?.kind==='person'?legacyPersonIdentity(q.atlas_id):null;
  if(!p||q.payload?.id!=='person:'+q.atlas_id.split(':')[1]||q.payload.name!==p.name)return false;
  return (!q.historical_public_path||q.historical_public_path===p.path)&&Object.keys(q.external_fields??{}).length===0&&
- isPersonDescriptionOnly(q.queued_content,q.queued_fields,q.editorial_snapshot);
+ isPersonDescriptionOnly(q.queued_content,q.queued_fields,q.editorial_snapshot)&&isIndependentPersonDescription(q.queued_content,q.payload);
 }

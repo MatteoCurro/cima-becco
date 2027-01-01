@@ -22,6 +22,7 @@ test('exact existing public identity, minimal external payload, no structural so
   assert(isLegacyPersonRequest(q));
   assert(!isLegacyPersonRequest({...q,atlas_id:'wikidata:Q1'}));
   assert(!isLegacyPersonRequest({...q,payload:{...q.payload,name:'Identità diversa'}}));
+  assert(!isLegacyPersonRequest({...q,payload:{...q.payload,description:q.queued_content.description}}));
   assert(!isLegacyPersonRequest({...q,queued_fields:{'section:biography':'Non consentito'}}));
   assert(!isLegacyPersonRequest({...q,editorial_snapshot:{track:null,photos:[],relations:[{active:true}]}}));
   assert(!isLegacyPersonRequest({...q,editorial_snapshot:{track:null,photos:[{sha256:'private'}],relations:[]}}));
