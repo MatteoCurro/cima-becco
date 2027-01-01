@@ -20,12 +20,13 @@ export function AtlasEditorialIntro({category,fallback,className}:{category:'vil
 }
 export function AtlasEditorialPublished({coverInHero}:{coverInHero?:string}={}){
  const base=import.meta.env.BASE_URL;
- const {category,data:d}=useAtlasEditorialPublished();
+ const {category,path,data:d}=useAtlasEditorialPublished();
  if(!d)return <AtlasRelated/>;
  const links=(d.relations??[]).filter(r=>safePath(r.path)).map(r=>({p:r.path,n:r.name,t:r.type,d:r.direction,k:r.kind??'',i:r.image,a:r.territory,g:r.geometryPath}));
  // Organization and shelter summaries already render the approved description.
  // Keep other V2 sections here, without duplicating that text.
- const descriptionInSummary=['gym','cai','refuge','bivouac','village','climbing','person','summit'].includes(category??'');
+ const descriptionInSummary=['gym','cai','refuge','bivouac','village','climbing','person','summit'].includes(category??'')||
+  (category==='ferrata'&&/^\/ferrate\/[a-z0-9-]+\/$/.test(path));
  let rich:unknown=null;
  if(d.description&&d.document)try{const doc=normalizeDescriptionDocument(d.document);if(doc.description===d.description.trim())rich=doc.document;}catch{ /* Keep the approved plain-text description. */ }
  return <>
