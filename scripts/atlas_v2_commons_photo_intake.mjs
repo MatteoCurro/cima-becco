@@ -1,8 +1,9 @@
 import {createHash} from 'node:crypto';
-import {batchPattern,commonsBytesUrl,maxBytes,mediaAudience,jpegMagic,uuid} from '../supabase/functions/atlas-v2-private-queue-worker/commons_photo_contract.mjs';
+import {batchPattern,commonsBytesUrl,maxBytes,scheduledBatchLimit,mediaAudience,jpegMagic,uuid} from '../supabase/functions/atlas-v2-private-queue-worker/commons_photo_contract.mjs';
 const endpoint='https://xdzqxliaodmpwnbyjntd.supabase.co/functions/v1/atlas-v2-private-queue-worker';
 const batch=process.env.PHOTO_INTAKE_BATCH??'';
-if(!batchPattern.test(batch)||process.env.GITHUB_REF!=='refs/heads/main'||process.env.GITHUB_EVENT_NAME!=='workflow_dispatch')throw Error('main manual batch required');
+const scheduled=process.env.GITHUB_EVENT_NAME==='schedule';
+if(process.env.GITHUB_REF!=='refs/heads/main'||(scheduled?batch!=='' : process.env.GITHUB_EVENT_NAME!=='workflow_dispatch'||!batchPattern.test(batch)))throw Error('main scheduled or explicit manual batch required');
 async function token(){
  const u=new URL(process.env.ACTIONS_ID_TOKEN_REQUEST_URL);
  u.searchParams.set('audience',mediaAudience);
@@ -30,7 +31,7 @@ async function readPhoto(row){
 }
 const response=await call('commons-photo-list',{batch});
 if(!response.ok)throw Error('Approved manifest unavailable: '+response.status);
-const {rows}=await response.json();if(!Array.isArray(rows)||rows.length>100)throw Error('Invalid batch');
+const {rows}=await response.json();if(!Array.isArray(rows)||rows.length>(scheduled?scheduledBatchLimit:100))throw Error('Invalid batch');
 let queued=0,skipped=0,failed=0;
 for(const row of rows){
  try{
