@@ -1,3 +1,4 @@
+import {useExactEditorialDescription, ExactEditorialDescription} from './ExactEditorialDescription';
 import {AtlasRelationTrackAction} from './AtlasRelated';
 import { AtlasIcon } from './AtlasIcon';
 import { DossierHero } from '../cimabecco-v1/DossierTemplate';
@@ -432,6 +433,7 @@ function TrekStageDetail({trek,stage}:{trek:TrekProject;stage:TrekSourceStage}) 
   const main=trek.documentedStages?.find(item=>item.slug===stage.mainStageSlug);
   const variants=!isVariant?(trek.documentedVariants??[]).filter(item=>item.number===stage.number):[];
   const ordinal=stage.number;
+  const approved=useExactEditorialDescription('trek','/trekking/'+trek.slug+'/'+stage.slug+'/');
 
   const [stageRoutes,setStageRoutes]=useState<Route[]>([]);
   useEffect(()=>{
@@ -441,7 +443,7 @@ function TrekStageDetail({trek,stage}:{trek:TrekProject;stage:TrekSourceStage}) 
       .then(routes=>{if(alive)setStageRoutes(routes);});
     return ()=>{alive=false;};
   },[stage.geometryPath,stage.title,stage.gpxUrl,stage.sourceUrl]);
-  return <ThemedDetailLayout category="trekking"
+  return <ThemedDetailLayout category="trekking" editorialDescriptionInBody={Boolean(approved)}
     backHref={parentHref}
     backLabel={"Torna a "+trek.title}
     className="cb-trek-profile"
@@ -471,7 +473,7 @@ function TrekStageDetail({trek,stage}:{trek:TrekProject;stage:TrekSourceStage}) 
     <DossierHero eyebrow={<><span className="cb-atlas-kind cb-atlas-kind--trek">{isVariant?'VARIANTE DOCUMENTATA':'TAPPA DOCUMENTATA'} · {stage.sourceStageId}</span></>} title={stage.title}
         media={<><figure className="cb-trek-hero-art" aria-label="Illustrazione topografica, non fotografia della tappa"><span>{isVariant?'VARIANTE':'TAPPA'} {ordinal}</span></figure></>}>
         <p className="cbv1-dossier__lead">{stage.from&&stage.to?'Da '+stage.from+' a '+stage.to:trek.title}</p>
-        <p className="cb-location-story">{stage.editorial?.description??'Dati in aggiornamento: consulta la fonte originale.'}</p>
+        <ExactEditorialDescription data={approved} fallback={<p className="cb-location-story">{stage.editorial?.description??'Dati in aggiornamento: consulta la fonte originale.'}</p>} className="cb-location-story"/>
         <DetailMetrics label="Dati della tappa" items={[
           ...(typeof stage.reportedDistanceKm==='number'?[{label:'Distanza riportata dalla fonte',value:stage.reportedDistanceKm+' km'}]:[]),
           ...(typeof stage.distanceKmDerived==='number'?[{label:'Lunghezza calcolata dalla traccia',value:stage.distanceKmDerived+' km'}]:[]),
@@ -492,7 +494,6 @@ function TrekStageDetail({trek,stage}:{trek:TrekProject;stage:TrekSourceStage}) 
     ]}/>
     <section id="cb-trek-stage-passages" className="cb-detail-group cb-location-section cb-location-dossier">
       <DetailSectionHeading kicker="01 / SVILUPPO" title="DAL PUNTO DI PARTENZA ALL’ARRIVO."/>
-      <p>{stage.editorial?.description}</p>
       <h3>Luoghi e passaggi documentati dalla fonte</h3>
       <ol>{(stage.editorial?.passages??[]).map((name,i)=><li key={name+'-'+i}>{name}</li>)}</ol>
     </section>
@@ -525,6 +526,7 @@ function TrekStageDetail({trek,stage}:{trek:TrekProject;stage:TrekSourceStage}) 
 }
 
 function TrekDetail({ trek, onBack }: { trek: TrekProject; onBack: string }) {
+  const approved=useExactEditorialDescription('trek','/trekking/'+trek.slug+'/');
   const [previewRoutes, setPreviewRoutes] = useState<Route[]>([]);
   const [loading, setLoading] = useState(true);
   useEffect(() => {
@@ -548,7 +550,7 @@ function TrekDetail({ trek, onBack }: { trek: TrekProject; onBack: string }) {
     return () => { active = false; };
   }, [trek]);
 
-  return <ThemedDetailLayout category="trekking"
+  return <ThemedDetailLayout category="trekking" editorialDescriptionInBody={Boolean(approved)}
     backHref={onBack}
     backLabel="Tutti i trekking"
     sidebarLabel="Cartografia del trekking"
@@ -563,7 +565,7 @@ function TrekDetail({ trek, onBack }: { trek: TrekProject; onBack: string }) {
         <DossierHero eyebrow={<><span className="cb-atlas-kind cb-atlas-kind--trek">TREKKING A TAPPE</span></>} title={trek.title}
         media={<><figure className="cb-trek-hero-art" aria-label="Illustrazione topografica; fotografia del trekking non disponibile"><span>ALTE VIE / TREKKING</span></figure></>}>
         <p className="cbv1-dossier__lead">{trek.slogan}</p>
-            <p className="cb-location-story">{trek.description}</p>
+            <ExactEditorialDescription data={approved} fallback={<p className="cb-location-story">{trek.description}</p>} className="cb-location-story"/>
             {trek.editorial?.planning&&<p className="cb-location-story">{trek.editorial.planning}</p>}
             <AtlasDossierBlocks record={trek.atlas ?? {}} placement="alerts"/>
             <DetailMetrics label="Dati del trekking" items={[
