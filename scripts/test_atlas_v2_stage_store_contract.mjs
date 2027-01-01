@@ -46,7 +46,7 @@ test('worker locks, authoritative fingerprint/identities and original membership
  const source=readFileSync(new URL('../supabase/functions/atlas-v2-private-queue-worker/index.ts',import.meta.url),'utf8');
  const block=source.slice(source.indexOf("if(action==='store'&&mode==='main')"));
  assert.equal((block.match(/await fingerprint\(/g)||[]).length,1);
- const order=['selectRawIdentities','archiveStagePack','pg_advisory_xact_lock(45320261211)','pg_advisory_xact_lock(hashtextextended','fingerprint(tx,true)','matchesStageFingerprint','exactStageIdentityMap(plan.requests,effective)','matchesLockedIdentityKeys','buildStageMembers(tx,plan.requests,byId,pack.files)','insert into cima_atlas_v2_private.release_members','update cima_atlas_v2_private.publication_queue','update cima_atlas_v2_private.release_head'];
+ const order=['selectRawIdentities','archiveStagePack','pack=null;raw=new Uint8Array(0)','pg_advisory_xact_lock(45320261211)','pg_advisory_xact_lock(hashtextextended','fingerprint(tx,true)','matchesStageFingerprint','exactStageIdentityMap(plan.requests,effective)','matchesLockedIdentityKeys','buildStageMembers(tx,plan.requests,byId,files)','insert into cima_atlas_v2_private.release_members','update cima_atlas_v2_private.publication_queue','update cima_atlas_v2_private.release_head'];
  let prev=-1;for(const needle of order){const i=block.indexOf(needle);assert.ok(i>prev,needle);prev=i;}
  assert.match(source,/case when q.kind='person' and exists\(select 1 from cima_atlas_v2_private.release_members m where m.entity_id=q.entity_id and m.public_path is not null\) then 'draft' else q.publication_state end/);
 });
