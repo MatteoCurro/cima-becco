@@ -4,11 +4,12 @@ export const mediaWorkflow='MatteoCurro/cima-becco/.github/workflows/atlas-v2-co
 export const uuid=/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i;
 export const batchPattern=/^[a-z0-9][a-z0-9_-]{1,63}$/;
 export const maxBytes=8388608;
+export const scheduledBatchLimit=50;
 const sha=/^[a-f0-9]{64}$/;
 export function isIntakeIdentity(p){
  return p.repository==='MatteoCurro/cima-becco'&&p.repository_id==='1474210281'
- &&p.ref==='refs/heads/main'&&p.event_name==='workflow_dispatch'&&p.workflow_ref===mediaWorkflow
- &&/^[a-f0-9]{40}$/.test(p.sha??'')&&p.workflow_sha===p.sha
+ &&p.ref==='refs/heads/main'&&['workflow_dispatch','schedule'].includes(p.event_name)&&p.workflow_ref===mediaWorkflow
+ &&/^[a-f0-9]{40}$/.test(p.sha??'')&&p.workflow_sha===p.sha&&/^\d+$/.test(String(p.run_id??''))
  &&['repo:MatteoCurro/cima-becco:ref:refs/heads/main','repo:MatteoCurro@2512798/cima-becco@1474210281:ref:refs/heads/main'].includes(p.sub);
 }
 export function commonsBytesUrl(value){
