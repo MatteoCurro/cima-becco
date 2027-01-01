@@ -34,3 +34,19 @@ test('existing static location receives missing hero and social/schema image; ge
   assert.equal(projectLocationCovers(root,items,byPath),0);assert.equal(readFileSync(file,'utf8'),html);
  }finally{rmSync(root,{recursive:true,force:true});}
 });
+
+test('only exact crag dossier gets missing static cover and same index lookup; sectors/native photos are untouched',()=>{
+ const root=mkdtempSync(join(tmpdir(),'crag-cover-fixture-'));
+ try{
+  mkdirSync(join(root,'data/atlas'),{recursive:true});
+  const paths=['/falesie/anduins/','/falesie/native/','/falesie/anduins/settore-a/'];
+  const rows=paths.map((path,i)=>({category:'climbing',identity:{kind:i===2?'climbing_sector':'climbing_crag'},name:'Exact crag',path,...(i===1?{previewImage:'https://example.test/native.jpg'}:{})}));
+  const htmlFor=path=>'<head><link rel="canonical" href="'+origin+path+'"><meta property="og:image" content="'+origin+'/og-image.png"><meta name="twitter:image" content="'+origin+'/og-image.png"><script type="application/ld+json">'+JSON.stringify({'@graph':[{'@type':'WebPage',mainEntity:{'@id':'place'}},{'@id':'place','@type':'Place',name:'Exact crag'}]})+'</script></head><body><h1>Exact crag</h1></body>';
+  for(const path of paths){mkdirSync(join(root,path.slice(1)),{recursive:true});writeFileSync(join(root,path.slice(1),'index.html'),htmlFor(path));}
+  assert.equal(projectLocationCovers(root,new Map(paths.map(path=>[path,{photos:[cover]}])),new Map(rows.map(row=>[row.path,row]))),1);
+  const lookup=JSON.parse(readFileSync(join(root,'data/atlas/editorial-location-covers-v1.json'))).covers;
+  assert.deepEqual(Object.keys(lookup),[paths[0]]);assert.equal(lookup[paths[0]].url,url);
+  assert.match(readFileSync(join(root,paths[0].slice(1),'index.html'),'utf8'),/cima-seo-photo/);
+  for(const path of paths.slice(1))assert.equal(readFileSync(join(root,path.slice(1),'index.html'),'utf8'),htmlFor(path));
+ }finally{rmSync(root,{recursive:true,force:true});}
+});

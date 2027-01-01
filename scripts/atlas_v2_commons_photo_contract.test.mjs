@@ -6,7 +6,8 @@ import {join} from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {editorialPhotoCredit} from './atlas_v2_photo_credits.mjs';
-import {approvedSource,isIntakeIdentity,mediaWorkflow,commonsBytesUrl,intakeKey,jpegMagic,scheduledBatchLimit,mediaAudience,markerAudience,validIntakeBatch,decodeMarker,intakeAttemptId} from '../supabase/functions/atlas-v2-private-queue-worker/commons_photo_contract.mjs';
+import {selectMissingClimbingCover} from '../src/lib/atlasEditorialSeed.mjs';
+import {approvedSource,emptyCragBaseMedia,isIntakeIdentity,mediaWorkflow,commonsBytesUrl,intakeKey,jpegMagic,scheduledBatchLimit,mediaAudience,markerAudience,validIntakeBatch,decodeMarker,intakeAttemptId} from '../supabase/functions/atlas-v2-private-queue-worker/commons_photo_contract.mjs';
 const hash='a'.repeat(64),id='00000000-0000-4000-8000-000000000001',photo='https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Foo.jpg/1280px-Foo.jpg',source='https://commons.wikimedia.org/wiki/File:Foo.jpg',license='https://creativecommons.org/licenses/by/4.0';
 const fixture=()=>({source_id:id,provider:'wikimedia_commons',document_kind:'editorial_photo_intake',rights_status:'permitted',reconciliation_status:'matched',source_url:source,content_sha256:hash,rights:{schema:'cimabecco.commons-photo-intake.v1',batch:'batch-test',entity_id:id,atlas_id:'osm:node:1',kind:'settlement',path:'/borghi/osm-n-1/',wikidata:'Q1',content_md5:'a'.repeat(32),base_content_md5:'b'.repeat(32),sha256:hash,image_url:photo,mime:'image/jpeg',bytes:100,license:'CC-BY-4.0',license_url:license,role:'cover',filename:'Foo.jpg',author:'Example author',caption:'Example author. '+source+' '+license,subject_checked:true,live_photo_missing:true,subject_evidence:'Exact verified identity',checked_at:'2027-01-01T00:00:00Z'}});
 test('only exact main scheduled/manual or dedicated marker identity',()=>{
@@ -122,4 +123,23 @@ test('legacy exact CC and specified author dedications retain original structure
   assert.equal(editorialPhotoCredit(entity,x,media).licenceUrl,file);
   assert.throws(()=>editorialPhotoCredit(entity,{...x,author:'another author'},media));
  }
+});
+
+test('only an explicitly checked first crag cover has missing-QID scope',()=>{
+ const f=fixture();Object.assign(f.rights,{kind:'climbing_crag',atlas_id:'cragguide:/crags/exact-crag',path:'/falesie/exact-crag/',wikidata:null,role:'cover',static_media_checked:true,static_media_evidence:'Checked native cover and native topo inventory; no existing image'});
+ assert.ok(approvedSource(f));
+ for(const patch of [{kind:'climbing_route'},{role:'gallery'},{role:'topo'},{static_media_checked:false},{static_media_evidence:''},{wikidata:'Q1'},{path:'/falesie/other/'},{path:'/falesie/exact-crag/settore/'},{atlas_id:'cragguide:/crags/other'}])assert.equal(approvedSource({...f,rights:{...f.rights,...patch}}),null);
+ assert.equal(approvedSource({...fixture(),rights:{...fixture().rights,wikidata:null}}),null);
+ assert.ok(emptyCragBaseMedia({}));assert.ok(emptyCragBaseMedia({photos:[],media:null}));assert.ok(!emptyCragBaseMedia({photos:[{}]}));assert.ok(!emptyCragBaseMedia({media:{url:'x'}}));
+ const credit=editorialPhotoCredit({kind:'climbing_crag',path:f.rights.path,name:'Exact crag'},{sha256:hash,author:f.rights.author,license:f.rights.license,credit:{source_url:source,license_url:license,original_name:'Foo.jpg'}},'/media/atlas-editorial/'+hash+'.jpg');assert.equal(credit.kind,'falesia');
+});
+test('editorial crag hero only fills first empty site cover; native topo/cover and gallery remain intact',()=>{
+ const cover={url:'/media/atlas-editorial/'+hash+'.jpg',role:'cover',author:'Example',license:'CC-BY-4.0',routes:[]};
+ const topo={...cover,role:'topo',routes:[{}]},gallery={...cover,role:'gallery'};
+ assert.equal(selectMissingClimbingCover([gallery,topo,cover],'site',false,false),cover);
+ assert.equal(selectMissingClimbingCover([cover],'site',true,false),undefined);
+ assert.equal(selectMissingClimbingCover([cover],'site',false,true),undefined);
+ for(const kind of ['route','sector','subsector'])assert.equal(selectMissingClimbingCover([cover],kind,false,false),undefined);
+ assert.equal(selectMissingClimbingCover([topo,gallery],'site',false,false),undefined);
+ assert.equal(selectMissingClimbingCover([{...cover,url:'https://evil.example/x.jpg'}],'site',false,false),undefined);
 });
