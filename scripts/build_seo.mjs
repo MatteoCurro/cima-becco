@@ -800,6 +800,8 @@ for (const e of summits) {
   const p=e.geo.point;
   const height=e.facts?.elevationM?.value??e.facts?.wikidataElevationReportedM?.value;
   const wikipedia=e.textSources.find(t=>t.text&&t.sourceUrl)?.text||'';
+  const approvedDescription=atlasReleaseDelta?.editorialDescription('summit',e.id)?.trim()||null;
+  const narrative=approvedDescription||wikipedia;
   const near=(e.relations||[]).filter(rel=>rel.type==='near'&&rel.target?.slug&&
     ['refuge','bivouac','shelter'].includes(rel.target.kind)&&
     Number.isFinite(rel.straightLineKm)).slice(0,6);
@@ -822,10 +824,11 @@ for (const e of summits) {
     atlas:{kind:'summit',id:e.id,name:e.name,aliases:sourceIdentityAliases(e.sourceIds),territory:catalogTerritory(e.administrativeHierarchy?.province,e.administrativeHierarchy?.region)},
     path:'cime/'+e.slug+'/',
     title:e.name+(Number.isFinite(height)?' ('+metres(height)+')':'')+' · Storia e territorio | Cima Becco',
-    description:summary.slice(0,295),
+    description:approvedDescription||summary.slice(0,295),
+    seo:{kind:'summit',name:e.name,approvedDescription},
     image:photo?.url,
     jsonLd:{'@context':'https://schema.org','@graph':[
-      {'@type':'Place','@id':href+'#cima',name:e.name,url:href,description:wikipedia,
+      {'@type':'Place','@id':href+'#cima',name:e.name,url:href,description:narrative,
        geo:{'@type':'GeoCoordinates',latitude:p.lat,longitude:p.lng,
          ...(Number.isFinite(height)?{elevation:height}: {})},
        ...(photo?.url?{image:photo.url}:{}),
@@ -839,8 +842,8 @@ for (const e of summits) {
       '<h1>'+escape(e.name)+'</h1>'+
       (photo?.url?'<figure class="cima-seo-photo"><img src="'+escape(photo.url)+
         '" alt="'+escape('Fotografia documentata di '+e.name)+'" loading="lazy"></figure>':'')+
-      metrics+'<section class="cima-seo-body"><h2>Territorio e caratteristiche</h2><p>'+
-      escape(wikipedia)+'</p></section>'+nearHtml+
+      metrics+'<section class="cima-seo-body"><h2>Territorio e caratteristiche</h2>'+
+      narrative.split(/\r?\n\s*\r?\n/).map(text=>'<p>'+escape(text)+'</p>').join('')+'</section>'+nearHtml+
       '<p class="sub">Le quote delle diverse fonti non vanno confuse con misure certificate. '+
       'La vicinanza dei sentieri e dei rifugi non garantisce accessibilità o condizioni di sicurezza.</p>'+
       '<p><a class="cta" href="'+appLink('#venue/'+encodeURIComponent(legacy))+
@@ -859,16 +862,20 @@ for (const e of summits) {
 }
 for(const e of c2cSummits){
   const p=e.geo.point,h=e.facts.elevationM.value;
+  const approvedDescription=atlasReleaseDelta?.editorialDescription('summit',e.id)?.trim()||null;
+  const narrative=approvedDescription||e.shortSummary;
   const href=SITE+'/cime/'+e.slug+'/';
   page({path:'cime/'+e.slug+'/',noindex:true,
     atlas:{kind:'summit',id:e.id,name:e.name,aliases:e.sourceIds.geonames?[e.id,'geonames:'+e.sourceIds.geonames]:[e.id]},
     title:e.name+' ('+metres(h)+') | Cima Becco',
-    description:e.shortSummary.slice(0,295),
+    description:approvedDescription||e.shortSummary.slice(0,295),
+    seo:{kind:'summit',name:e.name,approvedDescription},
     jsonLd:{'@context':'https://schema.org','@type':'Place',name:e.name,url:href,
+      ...(approvedDescription?{description:approvedDescription}:{}),
       geo:{'@type':'GeoCoordinates',latitude:p.lat,longitude:p.lng,elevation:h}},
     body:crumbs([['Cime',SITE+'/cime/'],[e.name]])+
       '<h1>'+escape(e.name)+'</h1><ul class="facts"><li><strong>'+escape(metres(h))+'</strong>Quota</li><li><strong>'+escape(p.lat.toFixed(5)+', '+p.lng.toFixed(5))+'</strong>Coordinate</li></ul>'+
-      '<section class="cima-seo-body"><h2>Territorio e caratteristiche</h2><p>'+escape(e.shortSummary)+'</p></section>'+
+      '<section class="cima-seo-body"><h2>Territorio e caratteristiche</h2>'+narrative.split(/\r?\n\s*\r?\n/).map(text=>'<p>'+escape(text)+'</p>').join('')+'</section>'+
       '<p><a class="cta" href="'+appLink('#venue/'+encodeURIComponent(e.slugAliases[0]))+'">Esplora la cima sulla mappa</a></p>'
   });
   placeUrlBySlug.set(e.slugAliases[0],href);

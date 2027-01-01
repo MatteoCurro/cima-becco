@@ -7,7 +7,7 @@ import {AtlasRelated} from './AtlasRelated';
 const safePath=(p:string)=>/^\/[A-Za-z0-9_-]+(?:\/[A-Za-z0-9_-]+)+\/$/.test(p);
 /** Canonical published description rendered in the dossier's introductory slot.
  * Existing rich documents are rendered only if their plain projection agrees. */
-export function AtlasEditorialIntro({category,fallback,className}:{category:'village'|'climbing'|'person';fallback:ReactNode;className?:string}){
+export function AtlasEditorialIntro({category,fallback,className}:{category:'village'|'climbing'|'person'|'summit';fallback:ReactNode;className?:string}){
  const {data}=useAtlasEditorialPublished(category);
  if(!data?.description?.trim())return <>{fallback}</>;
  if(data.document)try{
@@ -15,16 +15,18 @@ export function AtlasEditorialIntro({category,fallback,className}:{category:'vil
   if(doc.description===data.description.trim()&&doc.document)
    return <div className={['cb-news-rich-body',className].filter(Boolean).join(' ')}><EditorContentView value={doc.document}/></div>;
  }catch{/* Plain projection is authoritative. */}
+ if(category==='summit')return <>{data.description.split(/\r?\n\s*\r?\n/).map((text,index)=><p key={index} className={className}>{text}</p>)}</>;
  return <p className={className}>{data.description}</p>;
 }
 export function AtlasEditorialPublished({coverInHero}:{coverInHero?:string}={}){
  const base=import.meta.env.BASE_URL;
- const {category,data:d}=useAtlasEditorialPublished();
+ const {category,path,data:d}=useAtlasEditorialPublished();
  if(!d)return <AtlasRelated/>;
  const links=(d.relations??[]).filter(r=>safePath(r.path)).map(r=>({p:r.path,n:r.name,t:r.type,d:r.direction,k:r.kind??'',i:r.image,a:r.territory,g:r.geometryPath}));
  // Organization and shelter summaries already render the approved description.
  // Keep other V2 sections here, without duplicating that text.
- const descriptionInSummary=['gym','cai','refuge','bivouac','village','climbing','person'].includes(category??'');
+ const descriptionInSummary=['gym','cai','refuge','bivouac','village','climbing','person','summit'].includes(category??'')||
+  (category==='ferrata'&&/^\/ferrate\/[a-z0-9-]+\/$/.test(path));
  let rich:unknown=null;
  if(d.description&&d.document)try{const doc=normalizeDescriptionDocument(d.document);if(doc.description===d.description.trim())rich=doc.document;}catch{ /* Keep the approved plain-text description. */ }
  return <>

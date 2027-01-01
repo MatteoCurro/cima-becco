@@ -3,6 +3,7 @@ import {cleanup,render,screen} from '@testing-library/react';
 import {editorialSeedTag} from '../lib/atlasEditorialSeed.mjs';
 import {FerrataPage} from './FerrataPage';
 import {InfoPage} from './InfoPage';
+import {AtlasEditorialPublished} from './AtlasEditorialPublished';
 import {loadFerrataDossiers} from '../lib/ferrataRelease';
 import {loadReviewedVieferrate} from '../lib/ferrataVieferrateReviewed';
 import {useFerrataMappedGpx} from './FerrataMappedGpx';
@@ -22,7 +23,11 @@ vi.mock('../cimabecco-v1/V1Navigation',()=>({V1Brand:()=>null,V1FloatingNavigati
 vi.mock('./StatisticsConsent',()=>({StatisticsPreferencesButton:()=>null}));
 vi.mock('./ContactForm',()=>({ContactForm:()=>null}));
 vi.mock('./SiteChrome',()=>({SiteHeader:()=>null,SiteFooter:()=>null}));
-vi.mock('../cimabecco-v1/ThemedDetailLayout',()=>({ThemedDetailLayout:({children}:any)=><>{children}</>}));
+vi.mock('./AtlasRelated',()=>({AtlasRelated:()=>null}));
+vi.mock('../cimabecco-v1/ThemedDetailLayout',async()=>{
+ const {AtlasEditorialPublished}=await import('./AtlasEditorialPublished');
+ return {ThemedDetailLayout:({children}:any)=><>{children}<AtlasEditorialPublished/></>};
+});
 vi.mock('../cimabecco-v1/DossierTemplate',()=>({DossierHero:({children,title}:any)=><><h1>{title}</h1>{children}</>}));
 
 afterEach(()=>{
@@ -52,6 +57,7 @@ for(const {entry,legacy} of entries)it('renders approved narrative on the actual
   }
   expect(screen.getAllByText(/Grado tecnico ferrata|Difficoltà · valore originale/).length).toBeGreaterThan(0);
   expect(screen.queryByText('FONTI E CREDITI')).toBeNull();
+  expect(screen.queryByRole('heading',{name:'Descrizione'})).toBeNull();
   if(legacy)expect(screen.getByRole('link',{name:'Scarica GPX'}).getAttribute('href')).toBe('/data/verified.gpx');
   else expect(screen.queryByRole('link',{name:'Scarica GPX'})).toBeNull();
 });
@@ -64,4 +70,14 @@ it('renders ferrata attribution and GPX licence on the central credits page',()=
   expect(screen.getByRole('link',{name:'VieFerrate.it'}).getAttribute('href')).toBe('https://www.vieferrate.it/');
   expect(screen.getByRole('link',{name:'Provincia autonoma di Trento · Tracciati alpini'})).toBeDefined();
   expect(screen.getByRole('link',{name:'CC0 1.0'}).getAttribute('href')).toBe('https://creativecommons.org/publicdomain/zero/1.0/');
+});
+
+it('retains the generic description fallback for a source-only Cortina page',()=>{
+ const path='/ferrate/fonti/cortina/archivio-prova/';
+ window.history.replaceState(null,'',path);
+ document.head.insertAdjacentHTML('beforeend',editorialSeedTag(path,{description:'Nota documentale pubblicata.'}));
+ vi.stubGlobal('fetch',vi.fn(()=>new Promise<Response>(()=>{})));
+ render(<AtlasEditorialPublished/>);
+ expect(screen.getByRole('heading',{name:'Descrizione'})).toBeDefined();
+ expect(screen.getByText('Nota documentale pubblicata.')).toBeDefined();
 });

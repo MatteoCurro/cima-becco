@@ -24,6 +24,7 @@ import { SiteFooter, SiteHeader } from './SiteChrome';
 import { DossierPageShell } from '../cimabecco-v1/DossierPageShell';
 import { DossierHero } from '../cimabecco-v1/DossierTemplate';
 import { AtlasDossierBlocks } from './AtlasDossierBlocks';
+import { AtlasEditorialIntro } from './AtlasEditorialPublished';
 import { SummitConnections } from './SummitConnections';
 import { SummitGeography } from './SummitGeography';
 import { DetailJumpNav } from './DetailJumpNav';
@@ -944,7 +945,7 @@ function VenueDetailInner({
                 className={`venue-about-copy${aboutExpanded||isSummit ? '' : ' clamp3'}`}
                 onDoubleClick={() => setAboutExpanded((value) => !value)}
               >
-                <p>{about}</p>
+                {isSummit?<AtlasEditorialIntro category="summit" fallback={<p>{about}</p>}/>:<p>{about}</p>}
                 {venue.notes && !venue.notes.startsWith('Summit elevation from') && <p>{venue.notes}</p>}
               </div>
               {!isSummit&&(aboutOverflows || aboutExpanded) && (
