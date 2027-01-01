@@ -1,5 +1,7 @@
 name: Atlas V2 approved Commons photo intake
 on:
+  schedule:
+    - cron: '20 * * * *'
   workflow_dispatch:
     inputs:
       batch:
