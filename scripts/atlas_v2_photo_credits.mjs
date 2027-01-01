@@ -9,7 +9,7 @@ const safePath=p=>typeof p==='string'&&/^\/[A-Za-z0-9_-]+(?:\/[A-Za-z0-9_-]+)+\/
 const photoUrl=p=>typeof p==='string'&&/^\/media\/atlas-editorial\/[a-f0-9]{64}\.(jpg|png|webp)$/.test(p);
 const commonsSource=p=>typeof p==='string'&&/^https:\/\/commons\.wikimedia\.org\/wiki\/File:[^\s@<>]+$/.test(p);
 const string=(s,n)=>typeof s==='string'&&s.trim()&&s.length<=n?s.trim():null;
-const kinds={settlement:'borgo',refuge:'rifugio',bivouac:'bivacco',cai:'cai_organization',gym:'gym',lake:'natural_lake',pass:'natural_pass'};
+const kinds={settlement:'borgo',refuge:'rifugio',bivouac:'bivacco',cai:'cai_organization',gym:'gym',lake:'natural_lake',pass:'natural_pass',climbing_crag:'falesia'};
 export function editorialPhotoCredit(entity,photo,mediaUrl){
  if(!safePath(entity.path)||!photoUrl(mediaUrl)||!string(photo.author,200)||!['own-authorized','PD-AUTHOR',...Object.keys(licenseUrls)].includes(photo.license))throw Error('Invalid public photo attribution');
  const structured=photo.credit;
