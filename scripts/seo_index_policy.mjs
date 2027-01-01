@@ -78,7 +78,8 @@ export function atlasSearchPolicy({gyms=[],cai=[],summits=[],c2cRoutes=[],direct
       allow('/'+group+'/',group,'public_directory');
   }
   if(mountaineers>0)allow('/alpinisti/','alpinisti','public_directory');
-  for(const p of people)if(personSearchEligible(p)&&personPermalink(p.name,p.id))allow(personPermalink(p.name,p.id),'alpinisti','documented_biography');
+  for(const p of people)if(personSearchEligible(p)&&personPermalink(p.name,p.id))
+    allow(personPermalink(p.name,p.id),'alpinisti',approvedPersonSearchEligible(p)?'cms_approved_biography':'documented_biography');
   for(const path of climbingSites)if(/^\/falesie\/[a-z0-9-]+\/$/.test(path))allow(path,'falesie','documented_climbing_site');
   if(climbingSites.length)allow('/falesie/','falesie','public_directory');
 
@@ -115,7 +116,32 @@ export function climbingSearchSites(records,registry){
    Math.abs(p.lat)<=90&&Math.abs(p.lon)<=180&&https(r.sourceUrl)&&graded.has(row.id);
  }).map(row=>row.path);
 }
+const projectedMountaineerRoles=new Set(['alpinista','scialpinista','arrampicatore','guida alpina']);
+const projectedRelationTypes=new Set(['born_in','resided_in','worked_in']);
+const personTokens=value=>String(value??'').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().match(/[\p{L}\p{N}]+/gu)??[];
+const notPublic=p=>p?.archive===true||
+ (p?.publication_state!=null&&p.publication_state!=='published')||
+ (p?.editorialStatus!=null&&p.editorialStatus!=='linked')||p?.quality?.reviewRequired===true||
+ (p?.quality?.gate!=null&&p.quality.gate!=='G1');
+/** Only the public mountaineer projection produced by renderMountaineerDirectory
+ * carries editorialDescription from the exact published CMS delta; raw biography,
+ * description, draft text or guessed names are not substitutes for that field. */
+export function approvedPersonSearchEligible(p){
+ if(!p||notPublic(p)||!personPermalink(p.name,p.id)||
+   p.wikidataUrl!=='https://www.wikidata.org/wiki/'+p.id||
+   !Array.isArray(p.roles)||!p.roles.some(r=>projectedMountaineerRoles.has(r))||
+   !Array.isArray(p.relations)||!p.relations.some(r=>projectedRelationTypes.has(r?.type)&&
+     /^municipality:[a-f0-9-]+$/i.test(r.target?.id??'')&&nonempty(r.target?.name)&&
+     /^\/comuni\/[a-z0-9]+(?:-[a-z0-9]+)*\/$/.test(r.target?.href??'')))return false;
+ const text=typeof p.editorialDescription==='string'?p.editorialDescription.trim():'';
+ if(text.length<100||text.length>2000||
+   /<[^>]+>|lorem ipsum|placeholder|(?:descrizione|biografia|scheda|testo|contenuto)\s+(?:non disponibile|in aggiornamento|in lavorazione|provvisori[oa]|da completare|da inserire)/i.test(text))return false;
+ const tokens=new Set(personTokens(text)),nameTokens=personTokens(p.name);
+ return tokens.size>=12&&nameTokens.length>0&&nameTokens.every(token=>tokens.has(token));
+}
 export function personSearchEligible(p){
+ if(!p||notPublic(p))return false;
+ if(approvedPersonSearchEligible(p))return true;
  return /^Q[1-9]\d*$/.test(p.id??'')&&nonempty(p.name)&&Array.isArray(p.roles)&&p.roles.length>0&&
    nonempty(p.bio?.text)&&p.bio.text.trim().length>=100&&https(p.bio.sourceUrl)&&nonempty(p.bio.author)&&
    /^CC BY(?:-SA)? [34]\.0$/.test(p.bio.licence??'')&&p.relations?.length>0;
