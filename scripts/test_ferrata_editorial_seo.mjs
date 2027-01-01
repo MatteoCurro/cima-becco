@@ -26,7 +26,7 @@ for(const [e,legacy] of [[ordinary,[ordinary.shortSummary,ordinary.description,o
     assert.equal(page.body.split(escape(paragraph)).length,2,'each approved paragraph appears in visible HTML exactly once');
   }
   for(const text of legacy)assert.ok(!page.body.includes(escape(text)),'old descriptions do not appear in parallel');
-  assert.ok(page.body.includes('fonti-e-crediti/'));
+  assert.ok(!page.body.includes('fonti-e-crediti/'),'credits link lives only in the global footer, not dossier body');
   assert.ok(!page.body.includes('<script>'));
   const metadata=semanticPage({...page,site});
   assert.ok(metadata.description.length<=160&&metadata.description.includes('Nuovo contesto pubblico'));
