@@ -5,6 +5,7 @@ import {FerrataPage} from './FerrataPage';
 import {InfoPage} from './InfoPage';
 import {loadFerrataDossiers} from '../lib/ferrataRelease';
 import {loadReviewedVieferrate} from '../lib/ferrataVieferrateReviewed';
+import {useFerrataMappedGpx} from './FerrataMappedGpx';
 import official from '../../public/data/atlas/ferrata-dossiers-v1.json';
 import reviewed from '../../public/data/atlas/ferrata-vieferrate-reviewed-v1.json';
 
@@ -14,7 +15,7 @@ vi.mock('../lib/ferrataCortinaSources',()=>({cortinaSourceDocuments:[],cortinaSo
 vi.mock('./SolarExposure',()=>({SolarExposure:()=>null}));
 vi.mock('./AlpineAtlasMap',()=>({AlpineAtlasMap:()=>null}));
 vi.mock('./FerrataIndexV1',()=>({FerrataIndexV1:()=>null}));
-vi.mock('./FerrataMappedGpx',()=>({useFerrataMappedGpx:()=>null,FerrataGpxAction:()=>null}));
+vi.mock('./FerrataMappedGpx',()=>({useFerrataMappedGpx:vi.fn(()=>null),FerrataGpxAction:({track}:any)=>track?<a href={track.href} download={track.filename}>Scarica GPX</a>:null}));
 vi.mock('./AtlasCompletion',()=>({AtlasCompletionButton:()=>null,usePublicCompletionCounts:()=>new Map(),CompletionPeople:()=>null}));
 vi.mock('../cimabecco-v1/AtlasShell',()=>({AtlasShell:({children}:any)=><>{children}</>}));
 vi.mock('../cimabecco-v1/V1Navigation',()=>({V1Brand:()=>null,V1FloatingNavigation:()=>null}));
@@ -35,6 +36,7 @@ const narrative='Relazione CMS già pubblicata, con contesto preciso.\n\nAvvicin
 const entries=[{entry:official.entities[0],legacy:[official.entities[0].shortSummary,official.entities[0].description,official.entities[0].approachDescription,official.entities[0].returnDescription]},
   {entry:reviewed.entities.find(e=>/astaldi/i.test(e.slug))!,legacy:null}];
 for(const {entry,legacy} of entries)it('renders approved narrative on the actual dossier route '+entry.slug+' before the shard returns',async()=>{
+  vi.mocked(useFerrataMappedGpx).mockReturnValue(legacy?{filename:'verified.gpx',href:'/data/verified.gpx',routes:[]}:null);
   vi.mocked(loadFerrataDossiers).mockResolvedValue(official.entities as any);
   vi.mocked(loadReviewedVieferrate).mockResolvedValue(reviewed.entities as any);
   const path='/ferrate/'+entry.slug+'/';
@@ -49,7 +51,9 @@ for(const {entry,legacy} of entries)it('renders approved narrative on the actual
     expect(screen.queryByText(text)).toBeNull();
   }
   expect(screen.getAllByText(/Grado tecnico ferrata|Difficoltà · valore originale/).length).toBeGreaterThan(0);
-  expect(screen.getByText('FONTI E CREDITI')).toBeDefined();
+  expect(screen.queryByText('FONTI E CREDITI')).toBeNull();
+  if(legacy)expect(screen.getByRole('link',{name:'Scarica GPX'}).getAttribute('href')).toBe('/data/verified.gpx');
+  else expect(screen.queryByRole('link',{name:'Scarica GPX'})).toBeNull();
 });
 
 it('renders ferrata attribution and GPX licence on the central credits page',()=>{
