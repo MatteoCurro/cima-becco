@@ -5,6 +5,7 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
+import {editorialPhotoCredit} from './atlas_v2_photo_credits.mjs';
 import {approvedSource,isIntakeIdentity,mediaWorkflow,commonsBytesUrl,intakeKey,jpegMagic,scheduledBatchLimit,mediaAudience,markerAudience,validIntakeBatch,decodeMarker,intakeAttemptId} from '../supabase/functions/atlas-v2-private-queue-worker/commons_photo_contract.mjs';
 const hash='a'.repeat(64),id='00000000-0000-4000-8000-000000000001',photo='https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Foo.jpg/1280px-Foo.jpg',source='https://commons.wikimedia.org/wiki/File:Foo.jpg',license='https://creativecommons.org/licenses/by/4.0';
 const fixture=()=>({source_id:id,provider:'wikimedia_commons',document_kind:'editorial_photo_intake',rights_status:'permitted',reconciliation_status:'matched',source_url:source,content_sha256:hash,rights:{schema:'cimabecco.commons-photo-intake.v1',batch:'batch-test',entity_id:id,atlas_id:'osm:node:1',kind:'settlement',path:'/borghi/osm-n-1/',wikidata:'Q1',content_md5:'a'.repeat(32),base_content_md5:'b'.repeat(32),sha256:hash,image_url:photo,mime:'image/jpeg',bytes:100,license:'CC-BY-4.0',license_url:license,role:'cover',filename:'Foo.jpg',author:'Example author',caption:'Example author. '+source+' '+license,subject_checked:true,live_photo_missing:true,subject_evidence:'Exact verified identity',checked_at:'2027-01-01T00:00:00Z'}});
@@ -24,7 +25,7 @@ test('only exact Wikimedia download location',()=>{
 });
 test('private approval requires identity, license, proof and exact bytes',()=>{
  assert.ok(approvedSource(fixture()));
- for(const patch of [{base_content_md5:null},{subject_checked:false},{live_photo_missing:false},{license:'CC-BY-SA-3.0'},{license:'own-authorized'},{sha256:'b'.repeat(64)},{bytes:99e9},{role:'topo'},{mime:'image/svg+xml'},{path:'/rifugi/foo/'},{caption:'no source'},{image_url:'https://evil.test/image.jpg'}]){
+ for(const patch of [{base_content_md5:null},{subject_checked:false},{live_photo_missing:false},{license:'CC-BY-NC-4.0'},{license:'own-authorized'},{sha256:'b'.repeat(64)},{bytes:99e9},{role:'topo'},{mime:'image/svg+xml'},{path:'/rifugi/foo/'},{caption:'no source'},{image_url:'https://evil.test/image.jpg'}]){
  const s=fixture();Object.assign(s.rights,patch);assert.equal(approvedSource(s),null);
  }
  const s=fixture();s.rights_status='unknown';assert.equal(approvedSource(s),null);
@@ -60,6 +61,8 @@ test('actual marker runner sends only approved manifest bytes; malformed input s
   writeFileSync(shim,`import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 const bytes=Buffer.from([255,216,255,255,217]),id='00000000-0000-4000-8000-000000000001',url='https://upload.wikimedia.org/wikipedia/commons/a/ab/Foo.jpg';
+let downloads=0,ingests=0;const mode=process.env.MOCK_INTAKE_MODE??'';
+process.on('exit',()=>console.log(JSON.stringify({downloads,ingests})));
 globalThis.fetch=async (raw,opts)=>{
  const u=new URL(raw);
  if(u.hostname==='oidc.invalid'){
@@ -73,20 +76,50 @@ globalThis.fetch=async (raw,opts)=>{
    return Response.json({rows:[{id,url,sha256:createHash('sha256').update(bytes).digest('hex'),bytes:bytes.length,mime:'image/jpeg'}]});
   }
   assert.equal(u.searchParams.get('action'),'commons-photo-ingest');assert.equal(u.searchParams.get('id'),id);
-  assert.deepEqual(opts.body,bytes);return Response.json({state:'queued'});
+  assert.deepEqual(opts.body,bytes);ingests++;if(mode==='worker-transport')throw Error('test transport error');return Response.json({state:'queued'});
  }
  assert.equal(u.href,url);
  assert.equal(opts.redirect,'error');assert.equal(opts.headers.authorization,undefined);
+ downloads++;
+ if(mode==='transient'&&downloads===1)return new Response('temporary',{status:503});
+ if(mode==='longwait')return new Response('later',{status:429,headers:{'retry-after':'120'}});
+ if(mode==='integrity')return new Response(Buffer.from([255,216,255,0,217]),{headers:{'content-type':'image/jpeg'}});
  return new Response(bytes,{headers:{'content-type':'image/jpeg'}});
 };`);
   const marker=join(root,'.github','atlas-v2-commons-photo-intake-trigger.json');
   const valid={schema:'cimabecco.commons-photo-intake-trigger.v1',batch:'batch-test',nonce:'20270101-1700'};
-  const run=(env={})=>spawnSync(process.execPath,['--import',shim,join(root,'scripts/atlas_v2_commons_photo_intake.mjs')],{cwd:root,env:{...process.env,GITHUB_REF:'refs/heads/main',GITHUB_EVENT_NAME:'push',PHOTO_INTAKE_BATCH:'',ACTIONS_ID_TOKEN_REQUEST_URL:'https://oidc.invalid/token',ACTIONS_ID_TOKEN_REQUEST_TOKEN:'mock-only',...env},encoding:'utf8'});
+  const run=(env={})=>spawnSync(process.execPath,['--import',shim,join(root,'scripts/atlas_v2_commons_photo_intake.mjs')],{cwd:root,env:{...process.env,GITHUB_REF:'refs/heads/main',GITHUB_EVENT_NAME:'push',PHOTO_INTAKE_BATCH:'',ACTIONS_ID_TOKEN_REQUEST_URL:'https://oidc.invalid/token',ACTIONS_ID_TOKEN_REQUEST_TOKEN:'mock-only',MOCK_INTAKE_MODE:'',...env},encoding:'utf8'});
   writeFileSync(marker,JSON.stringify(valid));
   const ok=run();assert.equal(ok.status,0,ok.stderr);assert.match(ok.stdout,/"queued":1/);
+  const transient=run({MOCK_INTAKE_MODE:'transient'});assert.equal(transient.status,0,transient.stderr);assert.match(transient.stdout,/"outcome":"retry-download"/);assert.match(transient.stdout,/"downloads":2,"ingests":1/);
+  const mismatch=run({MOCK_INTAKE_MODE:'integrity'});assert.notEqual(mismatch.status,0);assert.match(mismatch.stdout,/"code":"integrity"/);assert.match(mismatch.stdout,/"downloads":1,"ingests":0/);
+  const uncertain=run({MOCK_INTAKE_MODE:'worker-transport'});assert.notEqual(uncertain.status,0);assert.match(uncertain.stdout,/"stage":"worker","code":"transport"/);assert.match(uncertain.stdout,/"downloads":1,"ingests":1/);
+  const later=run({MOCK_INTAKE_MODE:'longwait'});assert.notEqual(later.status,0);assert.match(later.stdout,/"httpStatus":429/);assert.match(later.stdout,/"downloads":1,"ingests":0/);
   const external=run({PHOTO_INTAKE_BATCH:'other-batch'});assert.notEqual(external.status,0);assert.doesNotMatch(external.stdout,/add-mask/);
   const branch=run({GITHUB_REF:'refs/heads/untrusted'});assert.notEqual(branch.status,0);assert.doesNotMatch(branch.stdout,/add-mask/);
   writeFileSync(marker,JSON.stringify({...valid,url:'https://evil.test/image.jpg'}));
   const forbidden=run();assert.notEqual(forbidden.status,0);assert.doesNotMatch(forbidden.stdout,/add-mask/);
  }finally{rmSync(root,{recursive:true,force:true});}
+});
+
+test('legacy exact CC and specified author dedications retain original structured rights',()=>{
+ const entity={path:'/borghi/osm-n-1/',kind:'settlement',name:'Test'};
+ for(const [name,url] of Object.entries({"CC-BY-2.5":"https://creativecommons.org/licenses/by/2.5/","CC-BY-3.0":"https://creativecommons.org/licenses/by/3.0/","CC-BY-SA-2.0":"https://creativecommons.org/licenses/by-sa/2.0/","CC-BY-SA-3.0":"https://creativecommons.org/licenses/by-sa/3.0/"})){
+  const f=fixture();Object.assign(f.rights,{license:name,license_url:url,caption:'Source '+source+' license '+url});assert.ok(approvedSource(f));assert.equal(approvedSource({...f,rights:{...f.rights,license_url:license}}),null);
+  const x={sha256:hash,author:f.rights.author,license:name,credit:{source_url:source,license_url:url,original_name:'Foo.jpg',changes:'Immagine ridimensionata'}};
+  const media='/media/atlas-editorial/'+hash+'.jpg';
+  assert.equal(editorialPhotoCredit(entity,x,media).licenceUrl,url);
+  assert.throws(()=>editorialPhotoCredit(entity,{...x,credit:undefined},media));
+  assert.throws(()=>editorialPhotoCredit(entity,{...x,credit:{...x.credit,license_url:license}},media));
+ }
+ for(const [file,exact] of Object.entries({"https://commons.wikimedia.org/wiki/File:Blick_%C3%BCber_Meran_nach_Nordwesten.jpg":{"author":"Noclador","sha256":"1a2204fcc84fc4d8c8ae2bbd4cbac0e6a31e53d17e310721d5fbf8b96b92f67c"},"https://commons.wikimedia.org/wiki/File:Ruffr%C3%A8-Mendola1.jpg":{"author":"Gio 2000","sha256":"2065b73e04758bad06cc02ac090489ce1c3e03c1cf4d953cd7644e685f7ab80a"}})){
+  const f=fixture();f.source_url=file;f.content_sha256=exact.sha256;
+  Object.assign(f.rights,{license:'PD-AUTHOR',author:exact.author,sha256:exact.sha256,license_url:file,caption:'Copyright holder declaration '+file});
+  assert.ok(approvedSource(f));
+  for(const patch of [{license_url:'https://creativecommons.org/publicdomain/zero/1.0/'},{author:'another author'},{sha256:hash}])assert.equal(approvedSource({...f,rights:{...f.rights,...patch}}),null);
+  const x={sha256:exact.sha256,author:exact.author,license:'PD-AUTHOR',credit:{source_url:file,license_url:file,original_name:'Declared file.jpg',changes:null}};
+  const media='/media/atlas-editorial/'+exact.sha256+'.jpg';
+  assert.equal(editorialPhotoCredit(entity,x,media).licenceUrl,file);
+  assert.throws(()=>editorialPhotoCredit(entity,{...x,author:'another author'},media));
+ }
 });

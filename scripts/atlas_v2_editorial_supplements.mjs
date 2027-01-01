@@ -10,7 +10,7 @@ const types=new Set(['related_to','access_via','located_in','serves','part_of','
 const sha=b=>createHash('sha256').update(b).digest('hex');
 const validPath=p=>typeof p==='string'&&/^\/[A-Za-z0-9_-]+(?:\/[A-Za-z0-9_-]+)+\/$/.test(p);
 const ext={'image/jpeg':'jpg','image/png':'png','image/webp':'webp'};
-const license=new Set(['own-authorized','CC0-1.0','CC-BY-4.0','CC-BY-SA-4.0']);
+const license=new Set(['own-authorized','CC0-1.0','CC-BY-4.0','CC-BY-SA-4.0','CC-BY-2.5','CC-BY-3.0','CC-BY-SA-2.0','CC-BY-SA-3.0','PD-AUTHOR']);
 const object=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
 const text=(v,n)=>typeof v==='string'&&v.length<=n?v:null;
 function validateBytes(bytes,mime){
