@@ -626,7 +626,7 @@ ${routesHere.length ? `<h2>Rete sentieristica circostante</h2><p>Contesto cartog
 }
 
 // Gym pilots have working direct Pages routes, but stay out of sitemaps until editorial review.
-writeClimbingGymPages({file:join(DATA,'atlas','climbing-gyms-v1.json'),site:SITE,page,escape,crumbs,dynamicGallery:editorialAdminEnabled});
+writeClimbingGymPages({file:join(DATA,'atlas','climbing-gyms-v1.json'),site:SITE,page,escape,crumbs,dynamicGallery:editorialAdminEnabled,editorialDescription:id=>atlasReleaseDelta?.editorialDescription('gym',id)});
 
 // Render CAI organizations after page() is defined.
 const caiG2=e=>e.quality?.gate==='G2'&&e.quality.seoIndexable===true&&
