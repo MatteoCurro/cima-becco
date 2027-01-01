@@ -1,7 +1,7 @@
 // Existing worker extension. No arbitrary remote fetch, no approval creation.
 import {createRemoteJWKSet,jwtVerify} from 'npm:jose@5.9.6';
 import jpeg from 'npm:jpeg-js@0.4.4';
-import {approvedSource,batchPattern,uuid,maxBytes,mediaAudience,isIntakeIdentity,jpegMagic,intakeKey} from './commons_photo_contract.mjs';
+import {approvedSource,batchPattern,uuid,maxBytes,scheduledBatchLimit,mediaAudience,isIntakeIdentity,jpegMagic,intakeKey} from './commons_photo_contract.mjs';
 const issuer='https://token.actions.githubusercontent.com';
 const jwks=createRemoteJWKSet(new URL(issuer+'/.well-known/jwks'));
 const bucket='atlas-media-private';
@@ -11,7 +11,7 @@ async function auth(req:Request){
  if(!header.startsWith('Bearer ')||header.length>16000)return false;
  try{
   const {payload}=await jwtVerify(header.slice(7),jwks,{issuer,audience:mediaAudience,algorithms:['RS256'],requiredClaims:['exp','iat','sub','repository_id','ref','sha','workflow_ref','workflow_sha','event_name']});
-  return isIntakeIdentity(payload);
+  return isIntakeIdentity(payload)?payload:null;
  }catch{return false;}
 }
 const hash=async(bytes:Uint8Array)=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
@@ -25,15 +25,34 @@ async function readBounded(req:Request,n:number){
 // Exact source/body binding and image decoding happen BEFORE touching storage.
 // Main mode of the publisher is not accepted here; this token cannot call its actions.
 export async function commonsPhotoIntake(req:Request,sql:any,storage:any){
- if(!await auth(req))return result({error:'unauthorized'},401);
+ const identity=await auth(req);if(!identity)return result({error:'unauthorized'},401);
+ const scheduled=identity.event_name==='schedule',runId=String(identity.run_id);
  const url=new URL(req.url),action=url.searchParams.get('action');
  if(action==='commons-photo-list'){
   const batch=url.searchParams.get('batch')??'';
-  if(!batchPattern.test(batch))return result({error:'invalid batch'},400);
-  const rows=await sql.unsafe(approvedSql+" and rights->>'batch'=$1 and not exists(select 1 from cima_atlas_v2_private.entity_assets l where l.entity_id::text=rights->>'entity_id') order by source_id limit 101",[batch]);
-  if(rows.length>100)return result({error:'batch exceeds 100'},409);
-  const approved=rows.map(approvedSource);
-  if(approved.some((r:any)=>!r))return result({error:'invalid approved source'},409);
+  if(scheduled?batch!=='':!batchPattern.test(batch))return result({error:'invalid batch'},400);
+  const approved=await sql.begin(async(tx:any)=>{
+   // The existing private approval record is never modified. Scheduled dispatch reserves
+   // each exact source once by writing a distinct, non-authorizing attempt evidence row.
+   // Manual dispatch of a named batch is the explicit retry path.
+   const [release]=await tx.unsafe("select stage_id from cima_atlas_v2_private.release_head where singleton");
+   if(!release||release.stage_id)return [];
+   const q=approvedSql+" and ($1::text='' or rights->>'batch'=$1)"+
+    " and exists(select 1 from public.cima_atlas_entities e join cima_atlas_v2_private.entity_data d using(entity_id) left join cima_cms_private.entries h on h.kind=e.kind and h.atlas_id=e.atlas_id left join cima_atlas_v2_private.release_head rh on rh.singleton left join cima_atlas_v2_private.release_members m on m.export_sha256=rh.active_sha and m.entity_id=e.entity_id and m.public_path is not null left join cima_atlas_v2_private.publication_queue aq on aq.request_id=m.request_id where e.entity_id::text=rights->>'entity_id' and e.kind=rights->>'kind' and e.atlas_id=rights->>'atlas_id' and e.path=rights->>'path' and e.publication_state='published' and d.content_md5=rights->>'content_md5' and md5(d.content_md5||':'||d.external_fields::text)=rights->>'base_content_md5' and d.payload->>'wikidata'=rights->>'wikidata' and d.payload->>'photo' is null and h.revision_id is not distinct from aq.revision_id and (aq.request_id is null or aq.base_content_md5=md5(d.content_md5||':'||d.external_fields::text)) and cima_atlas_v2_private.editorial_snapshot(e.entity_id)=coalesce(aq.editorial_snapshot,'{\\\"track\\\":null,\\\"photos\\\":[],\\\"relations\\\":[]}'::jsonb) and not exists(select 1 from cima_atlas_v2_private.entity_assets l where l.entity_id=e.entity_id) and not exists(select 1 from cima_atlas_v2_private.publication_queue pq where pq.entity_id=e.entity_id and pq.state='ready_for_shadow'))"+
+    (scheduled?" and not exists(select 1 from cima_atlas_v2_private.source_documents tries where tries.provider='wikimedia_commons' and tries.document_kind='editorial_photo_intake_attempt' and tries.external_id=cima_atlas_v2_private.source_documents.source_id::text)":"")+
+    " order by retrieved_at,source_id limit "+(scheduled?scheduledBatchLimit:101)+" for update skip locked";
+   const rows=await tx.unsafe(q,[batch]);
+   if(rows.length>100)throw Error('batch exceeds 100');
+   const checked=rows.map(approvedSource);
+   if(checked.some((r:any)=>!r))throw Error('invalid approved source');
+   if(!scheduled)return checked;
+   const claimed=[];
+   for(const r of checked){
+    const [a]=await tx.unsafe("insert into cima_atlas_v2_private.source_documents(provider,document_kind,external_id,content_sha256,source_url,archive_locator,retrieved_at,territorial_scope,rights_status,rights,reconciliation_status) values('wikimedia_commons','editorial_photo_intake_attempt',$1,$2,$3,$4,clock_timestamp(),'IT','restricted',$5::jsonb,'held') on conflict(provider,document_kind,external_id,content_sha256) do nothing returning source_id",[r.source_id,r.sha256,r.source_url,'intake-attempt:'+r.source_id,JSON.stringify({schema:'cimabecco.commons-photo-intake-attempt.v1',run_id:runId})]);
+    if(a)claimed.push(r);
+   }
+   return claimed;
+  });
   return result({rows:approved.map((r:any)=>({id:r.source_id,url:r.image_url,sha256:r.sha256,bytes:r.bytes,mime:r.mime}))});
  }
  if(action!=='commons-photo-ingest')return result({error:'action unavailable'},400);
@@ -42,6 +61,7 @@ export async function commonsPhotoIntake(req:Request,sql:any,storage:any){
  const [source]=await sql.unsafe(approvedSql+' and source_id=$1::uuid',[id]);
  const r=approvedSource(source);
  if(!r)return result({error:'not approved'},404);
+ if(scheduled){const [claim]=await sql.unsafe("select 1 from cima_atlas_v2_private.source_documents where provider='wikimedia_commons' and document_kind='editorial_photo_intake_attempt' and external_id=$1 and content_sha256=$2 and rights->>'run_id'=$3",[r.source_id,r.sha256,runId]);if(!claim)return result({error:'unclaimed scheduled source'},403);}
  if(req.headers.get('content-type')!=='image/jpeg'||Number(req.headers.get('content-length'))!==r.bytes||r.bytes>maxBytes)return result({error:'mime/size'},400);
  let bytes:Uint8Array;
  try{bytes=await readBounded(req,r.bytes);if(!jpegMagic(bytes)||await hash(bytes)!==r.sha256)throw Error('checksum');jpeg.decode(bytes,{useTArray:true,maxResolutionInMP:16,maxMemoryUsageInMB:96});}
