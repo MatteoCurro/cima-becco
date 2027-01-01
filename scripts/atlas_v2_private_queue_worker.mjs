@@ -6,6 +6,7 @@ import {gzipSync,gunzipSync} from 'node:zlib';
 import {createHash} from 'node:crypto';
 import {routeSourceKinds,assertRouteSourceResponse} from '../supabase/functions/atlas-v2-private-queue-worker/route_source_contract.mjs';
 import {semanticSha256} from './atlas_v2_release_delta.mjs';
+import {createAlpinePlacePatches} from './atlas_v2_alpine_places_reconcile.mjs';
 const rootPathForFixture=()=> 'build/atlas-v2-shadow';
 const root='build/atlas-v2-shadow',baseline=join(root,'baseline'),input=join(root,'published.ndjson'),output=join(root,'output');
 const mode=process.env.GITHUB_REF==='refs/heads/feat/atlas-v2-coverage-history'?'acceptance':'main';
@@ -124,7 +125,7 @@ const paths=[];function scan(dir,prefix=''){for(const entry of fs.readdirSync(di
 scan(join(output,'data'));
 const files=[];for(const path of paths){
  const a=fs.readFileSync(join(baseline,path),'utf8'),b=fs.readFileSync(join(output,'data',path),'utf8');
- if(a===b)continue;const data=JSON.parse(b);if(!equal(JSON.parse(a),data))files.push({path,data,base_sha256:semanticSha256(JSON.parse(a))});
+ if(a===b)continue;const base=JSON.parse(a),data=JSON.parse(b);if(!equal(base,data))files.push({path,data,base_sha256:semanticSha256(base),...(path==='alpine-places.json'?{legacy_place_field_patches:createAlpinePlacePatches(base,data,requests)}:{})});
 }
 if(files.length!==report.semanticChanges)throw Error('Delta mismatch');
 const media=mode==='acceptance'?JSON.parse(fs.readFileSync(join(root,'fixture-photo.json'),'utf8')):undefined;

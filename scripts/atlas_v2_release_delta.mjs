@@ -4,6 +4,7 @@
  * revision metadata, private source documents or arbitrary assets into dist.
  */
 import {createHash} from 'node:crypto';
+import {reconcileAuditedAlpinePlaces} from './atlas_v2_alpine_places_reconcile.mjs';
 import {readFileSync,writeFileSync} from 'node:fs';
 import {resolve,relative,join} from 'node:path';
 import {editorialFact,EDITORIAL_FACT_SOURCE} from '../src/lib/atlasV2Projection.mjs';
@@ -60,8 +61,13 @@ export function makeReleaseDelta(pack){
  const applied=new Set();
  function apply(path,before){
   const next=entries.get(path);if(!next)return before;
-  if(applied.has(path)||semanticSha256(before)!==next.base_sha256)throw Error('Publisher baseline differs: '+path);
-  applied.add(path);return upgradeShelterFactProvenance(path,before,next.data,pack.plan.requests);
+  if(applied.has(path))throw Error('Publisher baseline differs: '+path);
+  let data=next.data;
+  if(semanticSha256(before)!==next.base_sha256){
+   if(path!=='alpine-places.json')throw Error('Publisher baseline differs: '+path);
+   data=reconcileAuditedAlpinePlaces(before,next,pack.plan.requests??[],semanticSha256);
+  }
+  applied.add(path);return upgradeShelterFactProvenance(path,before,data,pack.plan.requests);
  }
  return {
   editorialDescription(kind,atlasId){return editorialDescriptions.get(kind+':'+atlasId)??null;},
