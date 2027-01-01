@@ -38,3 +38,25 @@ test('successive publications retain earlier exports on other records',()=>{
  assert.equal(b.rows[1].approved_fields['fact:operator'],'other');
  assert.deepEqual(queueReleasePlan(b,[]).requests.map(q=>q.queue_state),['exported','ready_for_shadow']);
 });
+
+test('C2C cumulative publication keeps existing route description without admitting an edited new draft',()=>{
+ const path='/itinerari/almerhorn-dal-lago-di-anterselva-c2c-664398/';
+ const route={...bundle,kind:'itinerary',atlas_id:'c2c:route:664398',path,publication_state:'draft',
+ payload:{id:'c2c:route:664398',kind:'itinerary',source:'camptocamp',sourceUrl:'https://api.camptocamp.org/routes/664398',name:'Almerhorn dal Lago di Anterselva',facts:{activities:['hiking']}},
+ external_fields:{'/geometry':{source_id:'source',content_sha256:'a'.repeat(64),source_pointer:'/geometry/geom_detail',crs:'EPSG:3857'}},
+ historical_public_path:path,active_route_public_path:path,queued_content:{description:'Testo descrittivo approvato'},queued_fields:{},specs:[],editorial_snapshot:{photos:[],relations:[]}};
+ const old={...route,entity_id:'12345678-0000-4000-8000-000000000004',request_id:'12345678-0000-4000-8000-000000000005',atlas_id:'c2c:route:123',path:'/itinerari/giro-c2c-123/',payload:{...route.payload,id:'c2c:route:123',name:'Giro',sourceUrl:'https://api.camptocamp.org/routes/123'},historical_public_path:'/itinerari/giro-c2c-123/',active_route_public_path:null,revision_id:null,queued_content:{},queue_state:'exported'};
+ const batch=attachQueuedRequests([],[old,route]);
+ assert.equal(batch.blocked.length,0);
+ assert.equal(batch.drafts.length,2);
+ assert.equal(queueReleasePlan(batch,[]).requests[1].legacy_content.description,route.queued_content.description);
+ for(const altered of [
+  {...route,active_route_public_path:null},
+  {...route,active_route_public_path:'/itinerari/regression/'},
+  {...route,historical_public_path:null},
+  {...route,path:'/itinerari/c2c-664398/'},
+  {...route,queued_fields:{grade:'bad'}},
+  {...route,queued_content:{description:'Testo',name:'Altro'}},
+  {...route,editorial_snapshot:{track:{sha256:'a'.repeat(64)}}}
+ ])assert.equal(attachQueuedRequests([],altered).blocked.length,1);
+});

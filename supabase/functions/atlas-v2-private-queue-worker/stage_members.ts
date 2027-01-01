@@ -1,6 +1,6 @@
 import {legacyPersonIdentity,isPersonDescriptionOnly,isIndependentPersonDescription} from './legacy_person_catalog.mjs';
 import {routeSourceKinds} from './route_source_contract.mjs';
-import {routeDataset,publicRouteRows,routePublicPath} from './route_catalog.mjs';
+import {routeDataset,publicRouteRows,routePublicPath,isRouteDescriptionOnly} from './route_catalog.mjs';
 import {resolveRouteSources} from './route_source.ts';
 /** Pass a typed JSONB parameter, not a pre-serialized JSON string. postgres.js
  * serializes typed parameters itself, including with prepare:false. */
@@ -26,6 +26,15 @@ export async function buildStageMembers(tx:any,requests:any[],byId:Map<any,any>,
    const routeRequests=requests.filter((q:any)=>routeSourceKinds.has(byId.get(q.request_id)?.kind));
    if(routeRequests.length!==routeAdditions.length)throw Error('Route cumulative identity projection required');
    const routeProof=await resolveRouteSources(tx,routeRequests.map((q:any)=>q.request_id));
+   const revisedRoutes=routeRequests.filter((q:any)=>q.revision_id!==null);
+   const editorialProof=revisedRoutes.length?await tx.unsafe(
+    "select q.request_id,q.queued_content,q.queued_fields,q.editorial_snapshot,m.public_path from cima_atlas_v2_private.publication_queue_effective_v1 q join cima_atlas_v2_private.release_members m on m.entity_id=q.entity_id join cima_atlas_v2_private.release_head h on h.active_sha=m.export_sha256 and h.singleton where q.request_id=any($1::uuid[]) and q.snapshot_valid and m.public_path is not null",
+    [revisedRoutes.map((q:any)=>q.request_id)]):[];
+   const editorialByRequest=new Map(editorialProof.map((p:any)=>[p.request_id,p]));
+   for(const q of revisedRoutes){
+    const p:any=editorialByRequest.get(q.request_id);
+    if(!p||p.public_path!==q.public_path||!isRouteDescriptionOnly(p.queued_content,p.queued_fields,p.editorial_snapshot)||JSON.stringify(p.queued_content)!==JSON.stringify(q.legacy_content)||JSON.stringify(p.editorial_snapshot)!==JSON.stringify(q.editorial_snapshot))throw Error('Invalid active route editorial membership');
+   }
    const routeFile=files.filter((f:any)=>f.path===routeDataset);
    if(routeFile.length!==(routeRequests.length?1:0))throw Error('Invalid route dataset membership');
    const routeRows=routeFile.length?publicRouteRows(routeFile[0].data):[];

@@ -14,14 +14,21 @@ export function routeSlug(kind,id,name){
 }
 export function routePublicPath(kind,id,name){return '/'+routeSections[kind]+'/'+routeSlug(kind,id,name)+'/';}
 export const emptyRouteCatalog=()=>({schema:'cimabecco.c2c-verified-routes.v1',rows:[]});
+export function isRouteDescriptionOnly(content,fields,snapshot){
+ return object(content)&&Object.keys(content).length===1&&typeof content.description==='string'&&content.description.trim().length>0&&content.description.length<=2000&&object(fields)&&Object.keys(fields).length===0&&!snapshot?.track&&!snapshot?.photos?.length&&!snapshot?.relations?.length;
+}
 export function isC2cRouteRequest(q){
  const p=q?.payload,ref=q?.external_fields?.['/geometry'];
  if(!routeDossierKinds.has(q?.kind)||q.publication_state!=='draft'||!routeSourceId.test(q.atlas_id??'')||p?.id!==q.atlas_id||p?.kind!==q.kind||(p?.source!=='camptocamp'&&!isPilotHikingPayload(p))||p?.sourceUrl!=='https://api.camptocamp.org/routes/'+q.atlas_id.split(':').at(-1)||
  typeof p.name!=='string'||!p.name.trim()||p.name.length>280||!object(p.facts)||Object.keys(q.external_fields??{}).length!==1||!sourceHash.test(ref?.content_sha256??'')||ref?.source_pointer!=='/geometry/geom_detail'||ref?.crs!=='EPSG:3857'||!ref?.source_id||
- [q.source_path,q.source_pointer,q.source_blob_sha].some(v=>v!=null)||q.revision_id!==null||Object.keys(q.queued_content??{}).length||Object.keys(q.queued_fields??{}).length||
+ [q.source_path,q.source_pointer,q.source_blob_sha].some(v=>v!=null)||Object.keys(q.queued_fields??{}).length||
  q.editorial_snapshot?.track||q.editorial_snapshot?.photos?.length||q.editorial_snapshot?.relations?.length)return false;
  const draft='/'+routeSections[q.kind]+'/c2c-'+q.atlas_id.split(':').at(-1)+'/';
- return q.path===draft||q.path===routePublicPath(q.kind,q.atlas_id,p.name);
+ const path=routePublicPath(q.kind,q.atlas_id,p.name);
+ // Only a previously active exact route may carry an editorial revision. A
+ // historical but removed route or an unapproved new draft cannot use this lane.
+ if(q.revision_id!==null)return /^[a-f0-9-]{36}$/i.test(q.revision_id??'')&&q.active_route_public_path===path&&q.historical_public_path===path&&q.path===path&&isRouteDescriptionOnly(q.queued_content,q.queued_fields,q.editorial_snapshot);
+ return !Object.keys(q.queued_content??{}).length&&(q.path===draft||q.path===path);
 }
 const finite=(x,min,max)=>typeof x==='number'&&Number.isFinite(x)&&x>=min&&x<=max;
 const activitiesOK=(kind,a)=>Array.isArray(a)&&a.every(x=>typeof x==='string'&&/^[a-z_]+$/.test(x))&&new Set(a).size===a.length&&!a.includes('mountain_biking')&&(kind==='itinerary'?a.length===1&&a[0]==='hiking':kind==='ski_tour'?a.includes('skitouring')&&!a.some(x=>['via_ferrata','rock_climbing','mountain_climbing','ice_climbing','snow_ice_mixed'].includes(x)):a.some(x=>['mountain_climbing','ice_climbing','snow_ice_mixed'].includes(x))&&!a.some(x=>['skitouring','via_ferrata'].includes(x)));
