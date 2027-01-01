@@ -3,6 +3,7 @@ import {relationImage} from '../src/lib/atlasRelations.mjs';
 import {createHash} from 'node:crypto';
 import {mkdirSync,writeFileSync,readFileSync,existsSync} from 'node:fs';
 import {join} from 'node:path';
+import {projectLocationCovers} from './atlas_v2_location_covers.mjs';
 import {editorialSeedTag} from '../src/lib/atlasEditorialSeed.mjs';
 import {editorialShard} from '../src/lib/atlasEditorialShard.mjs';
 import {resolveVerifiedRouteAssociations,appendAssociationSections} from './atlas_v2_c2c_associations.mjs';
@@ -97,6 +98,7 @@ export function projectEditorialSupplements(plan,records,media,output){
  // Enrich relation presentation only with the media and territory already
  // supplied by the canonical public dossier. No new media or evidence export.
  const byPath=new Map(catalog.rows.filter(r=>r.identity&&!r.archive).map(r=>[r.path,r]));
+ const locationCovers=projectLocationCovers(output,items,byPath);
  for(const value of items.values())value.relations=value.relations.map(r=>{
   const target=byPath.get(r.path);if(!target)return r;
   const image=relationImage(target.previewImage);
@@ -121,5 +123,5 @@ export function projectEditorialSupplements(plan,records,media,output){
   writeFileSync(join(root,key+'.json'),JSON.stringify({schema:'cimabecco.editorial-public.v2',rows})+'\n');
  }
  for(const [file,bytes] of used){const root=join(output,'media/atlas-editorial');mkdirSync(root,{recursive:true});writeFileSync(join(root,file),bytes);}
- return {dossiers:items.size,shards:shards.size,photos:used.size,photoCredits,relations:[...edges.values()].filter(r=>r.active&&r.type!=='part_of').length,sourceAssociations:sourcePublished,sourceAssociationsNotRendered:sourceAssociations.missing};
+ return {locationCovers,dossiers:items.size,shards:shards.size,photos:used.size,photoCredits,relations:[...edges.values()].filter(r=>r.active&&r.type!=='part_of').length,sourceAssociations:sourcePublished,sourceAssociationsNotRendered:sourceAssociations.missing};
 }

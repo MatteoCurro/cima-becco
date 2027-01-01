@@ -12,6 +12,9 @@ import { loadTrekkingStageTrack } from '../lib/trekkingStageGeometry';
 import { routesNear } from '../lib/routes';
 import { AtlasRouteGroup as RouteGroup } from './AtlasRouteGroup';
 import { MunicipalityProfile } from './MunicipalityProfile';
+import {useAtlasEditorialPublished} from '../lib/atlasEditorialPublished';
+import {selectEditorialCover} from '../lib/atlasEditorialSeed.mjs';
+import {refugeGalleryItems} from './RefugeGallery';
 import {AtlasEditorialIntro} from './AtlasEditorialPublished';
 import { usePageTitle } from '../lib/pageTitle';
 import { AlpinePlaceIcon } from './AlpinePlaceIcon';
@@ -180,6 +183,13 @@ function PlaceBadge({ place }: { place: AlpinePlace }) {
 }
 
 export function PlaceDetail({ place, onBack }: { place: AlpinePlace; onBack: string }) {
+  const {data:editorial}=useAtlasEditorialPublished(place.kind==='borgo'?'village':place.kind==='rifugio'?'refuge':'bivouac');
+  const cover=selectEditorialCover(editorial?.photos);
+  const usesCover=Boolean(cover&&!place.photo&&(place.kind==='borgo'||refugeGalleryItems(place).length===0));
+  const visualPlace:AlpinePlace=usesCover&&cover?{...place,photo:{
+    url:import.meta.env.BASE_URL+cover.url.slice(1),author:cover.author,license:cover.license,
+    sourceUrl:cover.credit?.sourceUrl||window.location.origin+import.meta.env.BASE_URL+'fonti-e-crediti/',
+  }}:place;
   const [nearby,setNearby]=useState<Route[]>([]);
   const [loading,setLoading]=useState(true);
   const [water,setWater]=useState<AlpineWaterPoint[]>([]);
@@ -267,6 +277,7 @@ export function PlaceDetail({ place, onBack }: { place: AlpinePlace; onBack: str
   return <ThemedDetailLayout category={place.kind==='rifugio'?'rifugi':place.kind==='bivacco'?'bivacchi':'paesi'}
     backHref={onBack}
     backLabel={`Esplora ${place.kind==='rifugio'?'i rifugi':place.kind==='bivacco'?'i bivacchi':'i paesi'}`}
+    editorialCoverUrl={usesCover?cover?.url:undefined}
     sidebarLabel="Posizione e contatti"
     sidebar={<section id="cb-place-map" tabIndex={-1} className="cb-location-side-map">
       <MapContextLabel kicker="CARTOGRAFIA DEL LUOGO" title={place.name}/>
@@ -280,18 +291,18 @@ export function PlaceDetail({ place, onBack }: { place: AlpinePlace; onBack: str
         height="100%" caption={place.name}/>
     </section>}
   >
-    {(place.kind==='rifugio'||place.kind==='bivacco') ? <RefugeProfile place={place} routes={nearby} loadingRoutes={loading} nearbyPlaces={nearbyPlaces} allPlaces={localAtlas} water={water} onWaterSelect={slug=>{
+    {(place.kind==='rifugio'||place.kind==='bivacco') ? <RefugeProfile place={visualPlace} routes={nearby} loadingRoutes={loading} nearbyPlaces={nearbyPlaces} allPlaces={localAtlas} water={water} onWaterSelect={slug=>{
         setSelectedWaterSlug(slug);scrollToDetailSection('cb-place-map');
       }}/> : municipality ? <MunicipalityProfile
-        place={place} routeGroups={{departures,arrivals,passes,around}}
+        place={visualPlace} routeGroups={{departures,arrivals,passes,around}}
         loadingRoutes={loading} nearbyPlaces={nearbyPlaces} water={water}
         selectedWaterSlug={selectedWaterSlug}
         onWaterSelect={slug=>{setSelectedWaterSlug(slug);scrollToDetailSection('cb-place-map');}}/> : <>
     <DossierHero eyebrow={<><PlaceBadge place={place}/></>} title={place.name}
         media={<><figure className="cb-location-hero-media">
-        <AlpinePlaceVisual key={place.slug} place={place}/>
+        <AlpinePlaceVisual key={place.slug} place={visualPlace}/>
         <div className="cb-location-avatar">{place.logo?<img src={place.logo.url} alt={'Logo ufficiale di '+place.name}/>:<AlpinePlaceIcon kind={place.kind} size={39}/>}</div>
-        <figcaption>{place.photo?'Fotografia del luogo':'Rappresentazione topografica: fotografia del luogo non disponibile'}</figcaption>
+        <figcaption>{visualPlace.photo?'Fotografia del luogo':'Rappresentazione topografica: fotografia del luogo non disponibile'}</figcaption>
       </figure></>}>
         {municipality&&Boolean(place.aliases?.length)&&<p className="cb-location-muted-note">Noto anche come {(place.aliases||[]).map(a=>a.value).join(' · ')}</p>}
         <AtlasEditorialIntro category="village" className="cbv1-dossier__lead" fallback={<>

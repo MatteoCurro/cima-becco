@@ -17,7 +17,7 @@ import { V1Brand, V1FloatingNavigation } from './V1Navigation';
  * indipendente sul desktop, ma non viene tagliato sul telefono.
  */
 export function DossierPageShell({
-  category, stage, children, backHref, backLabel, stageLabel, railLabel, scrollStage = false, search,
+  category, stage, children, backHref, backLabel, stageLabel, railLabel, scrollStage = false, search, editorialCoverUrl,
 }: {
   category: ExploreKind;
   stage: ReactNode;
@@ -28,6 +28,7 @@ export function DossierPageShell({
   railLabel?: string;
   scrollStage?: boolean;
   search?: ReactNode;
+  editorialCoverUrl?: string;
 }) {
   return <AtlasRelationPreviewProvider><AtlasShell
     layout="balanced"
@@ -41,5 +42,5 @@ export function DossierPageShell({
     stage={stage}
     stageLabel={stageLabel ?? 'Foto, topo o posizione verificata'}
     railLabel={railLabel ?? 'Dossier e informazioni'}
-  >{canonicalFavoritesEnabled()&&<CanonicalFavoriteButton/>}{children}{category!=='falesie'&&<GenericCommunityPhotoSection/>}<CanonicalPublishedNote/><AtlasEditorialPublished/></AtlasShell></AtlasRelationPreviewProvider>;
+  >{canonicalFavoritesEnabled()&&<CanonicalFavoriteButton/>}{children}{category!=='falesie'&&<GenericCommunityPhotoSection/>}<CanonicalPublishedNote/><AtlasEditorialPublished coverInHero={editorialCoverUrl}/></AtlasShell></AtlasRelationPreviewProvider>;
 }
