@@ -104,7 +104,7 @@ export function semanticPage({path,title,description,jsonLd,seo,atlas,site}){
   nodes.push(entity);
  }else if(section==='cime'&&entity?.['@type']==='Place')entity['@type']='Landform';
  else if(section==='ferrate'&&parts.length>1&&!entity&&s.kind==='ferrata'){
-  entity={'@type':'Place',name:subject,description:m.description,...(geo(p)?{geo:geo(p)}:{}),
+  entity={'@type':'Place',name:subject,description:s.approvedDescription||m.description,...(geo(p)?{geo:geo(p)}:{}),
     additionalProperty:facts([['Grado originale',s.grade],['Ruolo del punto cartografico',s.pointRole]])};nodes.push(entity);
  }
  if(entity&&parts.length>1){
