@@ -1,5 +1,6 @@
 import {useEffect,useState,type FormEvent} from 'react';
 import {supabase} from '../lib/api';
+import {useAtlasEditorialPublished} from '../lib/atlasEditorialPublished';
 import './refugeManagerServices.css';
 
 type Information={description:string|null;opening:string|null;phone:string|null;email:string|null;website:string|null;booking_url:string|null;updated_at:string};
@@ -18,13 +19,16 @@ function useInformation(atlasId:string){
  return {row,loading,error,reload:()=>setRevision(value=>value+1)};
 }
 const safeHttps=(value:string|null)=>{if(!value)return null;try{const url=new URL(value);return url.protocol==='https:'?url.href:null;}catch{return null;}};
-export function RefugePublicInformation({atlasId}:{atlasId:string}){
+export function RefugePublicInformation({atlasId,canonicalDescription}:{atlasId:string;canonicalDescription?:string}){
  const {row}=useInformation(atlasId);
- if(!row||!fields.some(field=>row[field]))return null;
+ const {data:published}=useAtlasEditorialPublished('refuge');
+ const normalize=(text:string|null|undefined)=>(text??'').trim().replace(/\s+/g,' ');
+ const note=row?.description&&normalize(row.description)!==normalize(published?.description??canonicalDescription)?row.description:null;
+ if(!row||!(note||fields.some(field=>field!=='description'&&row[field])))return null;
  const website=safeHttps(row.website),booking=safeHttps(row.booking_url);
  return <section className="cb-refuge-manager-services cb-refuge-manager-information" aria-label="Informazioni aggiornate dal gestore">
   <h2>Dal gestore</h2><p>Informazioni aggiornate il {new Date(row.updated_at).toLocaleDateString('it-IT')}.</p>
-  {row.description&&<p className="cb-refuge-manager-information__text">{row.description}</p>}
+  {note&&<p className="cb-refuge-manager-information__text">{note}</p>}
   {row.opening&&<p><strong>Apertura: </strong>{row.opening}</p>}
   <div className="cb-refuge-manager-information__links">
    {row.phone&&<a href={'tel:'+row.phone.replace(/[^+\d]/g,'')}>Chiama {row.phone}</a>}
@@ -52,8 +56,8 @@ export function RefugeManagerInformation({atlasId}:{atlasId:string}){
  if(loading)return <p role="status">Caricamento informazioni…</p>;
  if(error)return <p role="alert">Informazioni non disponibili. <button type="button" onClick={reload}>Riprova</button></p>;
  return <form className="cb-refuge-manager-information__form" onSubmit={save}>
-  <p>Racconta il rifugio e aggiorna i riferimenti utili. Le informazioni compaiono subito sulla scheda come dichiarate dal gestore.</p>
-  <label>Presentazione<textarea rows={5} maxLength={4000} value={form.description} onChange={event=>set('description',event.target.value)}/></label>
+  <p>Aggiorna i riferimenti utili e, se serve, una nota distinta dalla descrizione principale. Le informazioni compaiono subito nella sezione Dal gestore.</p>
+  <label>Nota del gestore (facoltativa)<textarea rows={5} maxLength={4000} value={form.description} onChange={event=>set('description',event.target.value)}/></label>
   <label>Periodo e orari di apertura<textarea rows={2} maxLength={500} value={form.opening} onChange={event=>set('opening',event.target.value)} placeholder="Per esempio: aperto da giugno a settembre"/></label>
   <label>Telefono<input type="tel" maxLength={40} value={form.phone} onChange={event=>set('phone',event.target.value)}/></label>
   <label>Email<input type="email" maxLength={254} value={form.email} onChange={event=>set('email',event.target.value)}/></label>
