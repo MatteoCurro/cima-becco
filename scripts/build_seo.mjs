@@ -1352,17 +1352,22 @@ for (const originalPlace of alpinePlaces) {
   // Same approved description as the CMS dossier, rendered in the initial
   // HTML as well as the client-side overlay; the source dataset stays intact.
   const editorialIdentity=shelterEditorialIdentity(originalPlace);
-  const approvedDescription=editorialIdentity&&atlasReleaseDelta?.editorialDescription(editorialIdentity.kind,editorialIdentity.atlasId);
+  const isHut=originalPlace.kind==='rifugio'||originalPlace.kind==='bivacco';
+  const isVerifiedSettlement=originalPlace.kind==='borgo'&&
+    (originalPlace.subtype==='centro_abitato'||originalPlace.subtype==='nucleo_abitato'||
+     originalPlace.subtype==='abitato_osm_non_classificato') &&
+    originalPlace.sourceIds?.wikidata && originalPlace.media?.some(m=>m.kind==='photo'&&m.subjectVerified&&m.reuseAllowed) &&
+    typeof originalPlace.description==='string' && originalPlace.description.length>=120;
+  const osmDirect=/^https:\/\/www\.openstreetmap\.org\/((?:node|way|relation)\/[1-9]\d*)$/.exec(originalPlace.osmUrl??'')?.[1];
+  const releasedSettlement=!isHut&&isVerifiedSettlement&&typeof originalPlace.id==='string'&&settlementRelease?.entities?.some(e=>e.id===originalPlace.id&&e.slug===originalPlace.slug&&e.kind==='settlement'&&e.quality?.gate==='G2'&&e.quality?.seoIndexable===true);
+  const settlementId=!isHut?(releasedSettlement?originalPlace.id:osmDirect?'osm:'+osmDirect.replace('/',':'):null):null;
+  const approvedDescription=editorialIdentity
+    ? atlasReleaseDelta?.editorialDescription(editorialIdentity.kind,editorialIdentity.atlasId)
+    : settlementId?atlasReleaseDelta?.editorialDescription('settlement',settlementId):null;
   const place=approvedDescription?{...originalPlace,description:approvedDescription,shortSummary:approvedDescription}:originalPlace;
-  const isVerifiedSettlement=place.kind==='borgo'&&
-    (place.subtype==='centro_abitato'||place.subtype==='nucleo_abitato'||
-     place.subtype==='abitato_osm_non_classificato') &&
-    place.sourceIds?.wikidata && place.media?.some(m=>m.kind==='photo'&&m.subjectVerified&&m.reuseAllowed) &&
-    typeof place.description==='string' && place.description.length>=120;
   if (!isVerifiedSettlement && !/^(?:osm-[nwr]-\d+|cai-\d+)$/.test(place.slug) && !place.sourceIds?.official) continue;
   const related=(byStop.get(place.slug)||[]).slice(0,24);
   const canonicalPath=atlasCanonicalPath(place);
-  const isHut=place.kind==='rifugio'||place.kind==='bivacco';
   const territory=isHut ? resolveRefugeTerritory(place,alpinePlaces) : [];
   const nearbyEntities=relatedAtlasPlaces(place,alpinePlaces,8,5);
   const nearbyVillage=nearbyEntities.find(x=>x.place.kind==='borgo'&&x.distanceKm<=5&&x.place.name!==place.name);
@@ -1415,10 +1420,7 @@ for (const originalPlace of alpinePlaces) {
   const photo=place.photo?.url?.startsWith('https://') && place.photo?.license && place.photo?.sourceUrl ? place.photo : null;
   // Preserve the exact source identities recovered into the canonical DB. No identity by name or proximity.
   const hutIdentity=isHut?shelterEditorialIdentity(place):null;
-  const osmDirect=/^https:\/\/www\.openstreetmap\.org\/((?:node|way|relation)\/[1-9]\d*)$/.exec(place.osmUrl??'')?.[1];
-  const releasedSettlement=!isHut&&isVerifiedSettlement&&typeof place.id==='string'&&settlementRelease?.entities?.some(e=>e.id===place.id&&e.slug===place.slug&&e.kind==='settlement'&&e.quality?.gate==='G2'&&e.quality?.seoIndexable===true);
-  const settlementId=!isHut?(releasedSettlement?place.id:osmDirect?'osm:'+osmDirect.replace('/',':'):null):null;
-  const officialHut=isHut&&!hutIdentity&&place.kind==='bivacco'&&place.sourceIds?.official&&typeof place.id==='string'&&/^official:[a-z0-9:-]+$/.test(place.id)&&place.classificationEvidence?.sourceUrl&&place.officialUrl;
+const officialHut=isHut&&!hutIdentity&&place.kind==='bivacco'&&place.sourceIds?.official&&typeof place.id==='string'&&/^official:[a-z0-9:-]+$/.test(place.id)&&place.classificationEvidence?.sourceUrl&&place.officialUrl;
   const identityAliases=isHut?(hutIdentity?[...(hutIdentity.osm?['osm:'+hutIdentity.osm]:[]),...(hutIdentity.cai?['cai-shelter:'+hutIdentity.cai]:[])]:officialHut?['official:'+place.sourceIds.official]:[]):releasedSettlement?[...(place.sourceIds?.osm?['osm:'+place.sourceIds.osm]:[]),...(place.sourceIds?.wikidataVerifiedBy&&place.sourceIds?.wikidata?['wikidata:'+place.sourceIds.wikidata]:[])]:osmDirect?['osm:'+osmDirect]:[];
   page({
     atlas:{kind:isHut?(hutIdentity?.kind??(officialHut?'bivouac':null)):'settlement',id:isHut?(hutIdentity?.atlasId??(officialHut?place.id:null)):settlementId,name:place.name,
@@ -1426,7 +1428,7 @@ for (const originalPlace of alpinePlaces) {
       territory:catalogTerritory(place.administrativeHierarchy?.province,place.administrativeHierarchy?.region)},
     path:canonicalPath.replace(/^\//,''),
     noindex:Boolean(place.subtype==='rural_type_unverified' || (place.sourceIds?.official && place.quality?.gate!=='G2')) ||
-      (place.kind==='borgo' && !related.length && !place.website && !place.description && !place.photo) ||
+      (place.kind==='borgo' && !related.length && !place.website && !originalPlace.description && !place.photo) ||
       (isCaiOnly && knownCaiFacts<5 && (!originalPlace.description || originalPlace.description.length < 100) && !photo),
     title:`${place.name} · ${place.subtype==='rural_type_unverified'?'Malga o casera':place.subtype==='support_point'?'Malga e ristoro':place.kind==='rifugio'?'Rifugio':place.kind==='bivacco'?'Bivacco':'Paese'}, altitudine, sentieri e meteo | Cima Becco`,
     description:(isHut?description:place.description||place.name+' è una località nell’Atlante Cima Becco. Consulta la posizione e le informazioni documentate.').slice(0,285),
@@ -1439,7 +1441,7 @@ for (const originalPlace of alpinePlaces) {
       {'@type':place.kind==='rifugio'&&hasDocumentedStay?'LodgingBusiness':'Place',
         '@id':SITE+canonicalPath+'#luogo',name:place.name,
         mainEntityOfPage:{'@id':SITE+canonicalPath+'#webpage'},
-        description:(isHut&&place.description)||description,
+        description:approvedDescription||(isHut&&place.description)||description,
         ...(aliases.length?{alternateName:aliases.map(item=>item.value)}:{}),
         url:SITE+canonicalPath,
         geo:{'@type':'GeoCoordinates',latitude:place.lat,longitude:place.lng,
@@ -1454,7 +1456,7 @@ for (const originalPlace of alpinePlaces) {
       <div class="cima-seo-eyebrow">CIMA BECCO · ${place.kind==='rifugio'?'RIFUGIO':place.kind==='bivacco'?'BIVACCO':'PAESE'} · ${isCaiOnly?'ITALIA':'DOLOMITI'}</div>
       <h1>${escape(place.name)}</h1>
       ${aliases.length?`<p class="cima-hut-aliases">Conosciuto anche come: ${aliases.map(item=>`<strong>${escape(item.value)}</strong>${item.historical?' (nome storico)':''}`).join(' · ')}</p>`:''}
-      <p class="cima-seo-lead">${escape((isHut&&place.description)||description)}</p>
+      <p class="cima-seo-lead">${escape(approvedDescription||(isHut&&place.description)||description)}</p>
       ${photo?`<figure class="cima-seo-photo"><img src="${escape(photo.url)}" alt="${escape(place.name)}" loading="lazy"></figure>`:''}
       ${isHut&&additionalPhotos.length?`<section aria-label="Archivio fotografico della struttura"><h2>Fotografie del luogo</h2>
         <div class="cima-seo-photo-grid">${additionalPhotos.slice(0,12).map(m=>`<figure><img src="${escape(m.url)}" alt="${escape((m.kind==='historical_photo'?'Fotografia storica di ':'Fotografia di ')+place.name+(m.caption?' – '+m.caption:''))}" loading="lazy">
