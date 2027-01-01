@@ -3,6 +3,7 @@ import {readFileSync,writeFileSync,existsSync} from 'node:fs';
 import {join} from 'node:path';
 const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const kinds=new Set(['village','refuge','bivouac']);
+const supported=(row,path)=>kinds.has(row.category)||(row.category==='climbing'&&row.identity?.kind==='climbing_crag'&&/^\/falesie\/[a-z0-9_-]+\/$/.test(path));
 
 /** The same published cover may fill a missing photo in the static dossier and
  * the location index. Preserve native image metadata and gallery if present. */
@@ -10,7 +11,7 @@ export function projectLocationCovers(output,items,byPath){
  const covers={};
  for(const [path,data] of items){
   const row=byPath.get(path),cover=selectEditorialCover(data.photos);
-  if(!row||!kinds.has(row.category)||row.previewImage||!cover)continue;
+  if(!row||!supported(row,path)||row.previewImage||!cover)continue;
   const file=join(output,path.slice(1),'index.html');
   if(!existsSync(file))continue;
   let html=readFileSync(file,'utf8');
