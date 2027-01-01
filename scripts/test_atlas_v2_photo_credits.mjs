@@ -78,3 +78,29 @@ test('C2C credit stays in central register with exact history link and unchanged
  const c=editorialPhotoCredit(s,p,media);assert.equal(c.attributionUrl,'https://www.camptocamp.org/images/history/123/fr');assert.equal(c.photoTitle,'Peak view');assert.equal(c.licence,'CC-BY-SA-3.0');
  assert.throws(()=>editorialPhotoCredit(entity,p,media));assert.throws(()=>editorialPhotoCredit(s,{...p,credit:{...p.credit,source_url:'https://evil.test/image.jpg'}},media));
 });
+
+test('C2C frozen snapshot without structured credit fails closed; complete snapshot materializes with central attribution',()=>{
+ const root=mkdtempSync(join(tmpdir(),'editorial-c2c-snapshot-'));
+ try{
+  const path='/cime/fixture/',id='c2c:waypoint:11',sourceUrl='https://www.camptocamp.org/images/123/fr/';
+  const p={...photo(),license:'CC-BY-SA-3.0',caption:''};
+  p.credit={source_url:sourceUrl,license_url:'https://creativecommons.org/licenses/by-sa/3.0/',original_name:'Peak view',changes:null};
+  mkdirSync(join(root,'data/atlas'),{recursive:true});mkdirSync(join(root,'fonti-e-crediti'),{recursive:true});mkdirSync(join(root,path.slice(1)),{recursive:true});
+  writeFileSync(join(root,'data/atlas/editorial-catalog-v1.json'),JSON.stringify({rows:[{identity:{kind:'summit',id},path,name:'Fixture peak'}]}));
+  writeFileSync(join(root,'data/atlas/credits-v1.json'),JSON.stringify(base));
+  writeFileSync(join(root,'fonti-e-crediti/index.html'),'<span data-editorial-credit-total>1</span><!-- cb-editorial-photo-credits -->');
+  const dossier=join(root,path.slice(1),'index.html');
+  writeFileSync(dossier,'<head><title>Fixture peak</title></head><body><main>Prerender</main></body>');
+  const request={entity_id:'fixture',kind:'summit',atlas_id:id,legacy_content:{description:'Public peak'},editorial_snapshot:{track:null,relations:[],photos:[p]}};
+  const incomplete={...p};delete incomplete.credit;
+  assert.throws(()=>projectEditorialSupplements({requests:[{...request,editorial_snapshot:{...request.editorial_snapshot,photos:[incomplete]}}]},[request],{[sha]:raw},root),/Missing original licence evidence/);
+  const projected=projectEditorialSupplements({requests:[request]},[request],{[sha]:raw},root);
+  assert.deepEqual(readFileSync(join(root,media.slice(1))),bytes);
+  assert.equal(writeEditorialPhotoCredits(root,projected.photoCredits),1);
+  const credit=JSON.parse(readFileSync(join(root,'data/atlas/credits-v1.json'),'utf8')).photoCredits.find(c=>c.editorialPhoto);
+  assert.equal(credit.sourceUrl,sourceUrl);assert.equal(credit.attributionUrl,'https://www.camptocamp.org/images/history/123/fr');assert.equal(credit.photoTitle,'Peak view');assert.equal(credit.licence,'CC-BY-SA-3.0');assert.equal(credit.author,p.author);
+  const seed=readFileSync(dossier,'utf8').match(new RegExp('<script id="'+editorialSeedId+'" type="application/json">([^<]+)</script>'))[1];
+  const published=readEditorialSeed({getAttribute:()=> 'application/json',textContent:seed},path).photos[0];
+  assert.equal(published.caption,'');assert.equal(published.credit.sourceUrl,sourceUrl);
+ }finally{rmSync(root,{recursive:true,force:true});}
+});
