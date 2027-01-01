@@ -657,6 +657,8 @@ if(caiOrganizations.length>0){
       m.sourceUrl?.startsWith('https://')&&m.url?.startsWith('https://'));
     const mark=imgs.find(m=>m.kind==='institutional_logo'||m.kind==='coat_of_arms');
     const name=e.displayName||'CAI '+e.name;
+    const editorialDescription=atlasReleaseDelta?.editorialDescription('cai',e.id);
+    const description=editorialDescription||(indexable?e.description:'');
     const address=(e.headOffice?.addressLines||[]).join(', ');
     const year=e.facts?.foundationYearReported?.value;
     const official=e.verifiedHomepage?.url?.startsWith('https://')?e.verifiedHomepage.url:null;
@@ -682,16 +684,16 @@ if(caiOrganizations.length>0){
       atlas:{kind:'cai',id:e.id,name,territory:e.headOffice?.addressLines?.slice(1)},
       path:'sezioni-cai/'+e.slug+'/',
       title:name+' · Sede, corsi e notizie · Cima Becco',
-      description:(indexable?e.description:
-        name+' · anagrafica e contatti istituzionali in verifica').slice(0,300),
+      description:(description||name+' · anagrafica e contatti istituzionali in verifica').slice(0,300),
       image:mark?.url||imgs.find(m=>m.kind==='photo')?.url||null,
-      seo:{kind:'cai',name,city:e.headOffice?.addressLines?.[1],address:e.headOffice?.addressLines?.[0],phone:e.contacts?.find(c=>c.type==='telefono')?.value,email:e.contacts?.find(c=>c.type==='email')?.value,board:verifiedLinks.length>0,specificDescription:indexable?e.description:''},
+      seo:{kind:'cai',name,city:e.headOffice?.addressLines?.[1],address:e.headOffice?.addressLines?.[0],phone:e.contacts?.find(c=>c.type==='telefono')?.value,email:e.contacts?.find(c=>c.type==='email')?.value,board:verifiedLinks.length>0,specificDescription:description},
       noindex:!indexable,
       jsonLd:{'@context':'https://schema.org','@graph':[
         {'@type':'Organization',name,url:SITE+'/sezioni-cai/'+e.slug+'/',
          ...(official?{sameAs:official}:{}),
          ...(address?{address:{'@type':'PostalAddress',streetAddress:address}}:{}),
          ...(year?{foundingDate:String(year)}:{}),
+         ...(description?{description}:{}),
          ...(mark?{logo:mark.url}:{})},
         breadcrumbLd([['Sezioni CAI',SITE+'/sezioni-cai/'],[name,null]])]},
       body:crumbs([['Sezioni CAI',SITE+'/sezioni-cai/'],[name]])+
@@ -700,7 +702,7 @@ if(caiOrganizations.length>0){
        (mark?'<figure><img src="'+escape(mark.url)+'" alt="'+escape(name)+'"></figure>':'')+
        (address?'<p><strong>Sede legale dichiarata:</strong> '+escape(address)+'</p>':'')+
        (year?'<p><strong>Fondata nel:</strong> '+escape(year)+'</p>':'')+
-       (indexable?'<p>'+escape(e.description)+'</p>':'<p>Dati istituzionali in aggiornamento. Le informazioni non corroborate non sono pubblicate.</p>')+
+       (description?'<p class="cima-seo-lead">'+escape(description)+'</p>':'<p>Dati istituzionali in aggiornamento. Le informazioni non corroborate non sono pubblicate.</p>')+
        (official?'<p><a href="'+escape(official)+'" rel="noopener noreferrer">Sito ufficiale della sezione</a></p>':'')+
        (sourceLink?'<p><a href="'+escape(sourceLink)+'" rel="noopener noreferrer">Anagrafica ufficiale CAI</a></p>':'')+
        boardHtml+coursesHtml+newsHtml+
