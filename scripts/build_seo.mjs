@@ -686,7 +686,7 @@ if(caiOrganizations.length>0){
       title:name+' · Sede, corsi e notizie · Cima Becco',
       description:(description||name+' · anagrafica e contatti istituzionali in verifica').slice(0,300),
       image:mark?.url||imgs.find(m=>m.kind==='photo')?.url||null,
-      seo:{kind:'cai',name,city:e.headOffice?.addressLines?.[1],address:e.headOffice?.addressLines?.[0],phone:e.contacts?.find(c=>c.type==='telefono')?.value,email:e.contacts?.find(c=>c.type==='email')?.value,board:verifiedLinks.length>0,specificDescription:description},
+      seo:{kind:'cai',name,city:e.headOffice?.addressLines?.[1],address:e.headOffice?.addressLines?.[0],phone:e.contacts?.find(c=>c.type==='telefono')?.value,email:e.contacts?.find(c=>c.type==='email')?.value,board:verifiedLinks.length>0,approvedDescription:editorialDescription,specificDescription:description},
       noindex:!indexable,
       jsonLd:{'@context':'https://schema.org','@graph':[
         {'@type':'Organization',name,url:SITE+'/sezioni-cai/'+e.slug+'/',
@@ -1434,7 +1434,7 @@ const officialHut=isHut&&!hutIdentity&&place.kind==='bivacco'&&place.sourceIds?.
       (isCaiOnly && knownCaiFacts<5 && (!originalPlace.description || originalPlace.description.length < 100) && !photo),
     title:`${place.name} · ${place.subtype==='rural_type_unverified'?'Malga o casera':place.subtype==='support_point'?'Malga e ristoro':place.kind==='rifugio'?'Rifugio':place.kind==='bivacco'?'Bivacco':'Paese'}, altitudine, sentieri e meteo | Cima Becco`,
     description:(isHut?description:place.description||place.name+' è una località nell’Atlante Cima Becco. Consulta la posizione e le informazioni documentate.').slice(0,285),
-    seo:{kind:isHut?'hut':'settlement',name:place.name,displayName:isHut?aliases.find(a=>!a.historical&&/^(?:rifugio|bivacco)\b/i.test(a.value))?.value:undefined,label:place.subtype==='rural_type_unverified'?'Malga o casera':place.subtype==='support_point'?'Malga e ristoro':place.kind==='rifugio'?'Rifugio':place.kind==='bivacco'?'Bivacco':'Località',territory:place.administrativeHierarchy?.municipalityName||territory.find(t=>t.key==='municipalityNameReported')?.name||place.administrativeHierarchy?.province||place.administrativeHierarchy?.region,elevation:place.elevationM,estimated:place.elevationSource==='dem',beds:refugeBeds,services:refugeServices.filter(s=>s.value===true).map(s=>s.label),relatedCount:related.length,nearbyName:nearbyVillage?.place.name,specificDescription:place.description,point:{lat:place.lat,lng:place.lng}},
+    seo:{kind:isHut?'hut':'settlement',name:place.name,displayName:isHut?aliases.find(a=>!a.historical&&/^(?:rifugio|bivacco)\b/i.test(a.value))?.value:undefined,label:place.subtype==='rural_type_unverified'?'Malga o casera':place.subtype==='support_point'?'Malga e ristoro':place.kind==='rifugio'?'Rifugio':place.kind==='bivacco'?'Bivacco':'Località',territory:place.administrativeHierarchy?.municipalityName||territory.find(t=>t.key==='municipalityNameReported')?.name||place.administrativeHierarchy?.province||place.administrativeHierarchy?.region,elevation:place.elevationM,estimated:place.elevationSource==='dem',beds:refugeBeds,services:refugeServices.filter(s=>s.value===true).map(s=>s.label),relatedCount:related.length,nearbyName:nearbyVillage?.place.name,approvedDescription,specificDescription:place.description,point:{lat:place.lat,lng:place.lng}},
     image:photo?.url||null,
     jsonLd:{'@context':'https://schema.org','@graph':[
       {'@type':'WebPage','@id':SITE+canonicalPath+'#webpage',
@@ -1658,7 +1658,7 @@ for(const e of municipalities) {
     path:'comuni/'+slug+'/',
     title:e.name+' ('+province+') · Storia, foto e luoghi nei dintorni | Cima Becco',
     description:(editorialDescription||lead+' '+wikiText).slice(0,275),
-    seo:{kind:'municipality',name:e.name,province,region,elevation:e.facts?.quotaCentroM?.value,specificDescription:wikiText,nearbyCount:linked.length,website:e.facts?.sitoUfficiale?.value,mayor:e.facts?.sindacoNome?.value?{name:e.facts.sindacoNome.value,source:e.facts.sindacoNome.sourceUrl,start:e.facts?.mandatoInizio?.value}:undefined,point:p},
+    seo:{kind:'municipality',name:e.name,province,region,elevation:e.facts?.quotaCentroM?.value,approvedDescription:editorialDescription,specificDescription:wikiText,nearbyCount:linked.length,website:e.facts?.sitoUfficiale?.value,mayor:e.facts?.sindacoNome?.value?{name:e.facts.sindacoNome.value,source:e.facts.sindacoNome.sourceUrl,start:e.facts?.mandatoInizio?.value}:undefined,point:p},
     image:photo.url,
     jsonLd:{'@context':'https://schema.org','@graph':[
       {'@type':'WebPage','@id':url+'#webpage',url,name:e.name+' | Cima Becco',
@@ -1990,7 +1990,7 @@ if(existsSync(climbingCuratedPath)){
       path:entry.path.replace(/^\//,''),
       title:record.name+' · '+lead+' | Cima Becco',
       description:summary,
-      seo:{kind:'climbing',name:record.name,recordKind:record.kind,site:site?.name,specificDescription:editorialDescription,
+      seo:{kind:'climbing',name:record.name,recordKind:record.kind,site:site?.name,approvedDescription:editorialDescription,specificDescription:editorialDescription,
         parent:parentRecord&&parentRecord.kind!=='site'?parentRecord.name:undefined,parentPath:parent?.path,
         point:record.kind==='site'&&record.point?{lat:record.point.lat,lng:record.point.lon}:undefined,
         routeCount:routeDescendantCounts.get(record.id)||0,sectorCount:sectorDescendantCounts.get(record.id)||0,

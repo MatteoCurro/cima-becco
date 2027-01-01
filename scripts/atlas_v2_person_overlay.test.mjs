@@ -4,6 +4,8 @@ import {mkdtempSync,readFileSync,rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {legacyPersonIdentity,legacyPersonIdentities,isLegacyPersonRequest} from '../supabase/functions/atlas-v2-private-queue-worker/legacy_person_catalog.mjs';
+import {semanticPage} from './seo_semantics.mjs';
+import {editorialSeedTag,readEditorialSeed} from '../src/lib/atlasEditorialSeed.mjs';
 import {personPermalink} from '../src/lib/personPermalink.mjs';
 import {catalogIdentity,editorialCatalogCategory} from '../src/lib/editorialCatalogRegistry.mjs';
 import {selectPublicMountaineers,mountaineerRows,renderMountaineerDirectory} from './public_activity_directory.mjs';
@@ -43,7 +45,17 @@ test('approved description reaches static intro, metadata and public projection;
    assert.equal(p.description,old.description);
    const html=pages.find(x=>x.atlas?.id==='wikidata:'+p.id),text=approved.get('wikidata:'+p.id);
    assert.equal(html.noindex,true);
-   if(text){assert.equal(html.description,text);assert(html.body.includes(text));}
+   if(text){
+    assert.equal(html.description,text);assert(html.body.includes(text));assert.equal(html.seo.approvedDescription,text);
+    const metadata=semanticPage({...html,site:'https://example.test'});
+    assert(metadata.description.includes(text));
+    assert(metadata.description.length<=160);
+    assert(metadata.jsonLd['@graph'].some(n=>n['@type']==='Person'&&n.name===p.name&&n.description===metadata.description));
+    const path='/'+html.path,tag=editorialSeedTag(path,{description:text});
+    const node={getAttribute:k=>k==='type'?'application/json':null,textContent:tag.match(/>(.*)<\/script>/s)?.[1]};
+    assert.equal(readEditorialSeed(node,path)?.description,text);
+    assert.equal(readEditorialSeed(node,'/alpinisti/wrong-q1/'),null);
+   }
   }
  }finally{rmSync(dist,{recursive:true,force:true});}
 });

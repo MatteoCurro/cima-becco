@@ -3,6 +3,7 @@ import {relationImage} from '../src/lib/atlasRelations.mjs';
 import {createHash} from 'node:crypto';
 import {mkdirSync,writeFileSync,readFileSync,existsSync} from 'node:fs';
 import {join} from 'node:path';
+import {editorialSeedTag} from '../src/lib/atlasEditorialSeed.mjs';
 import {editorialShard} from '../src/lib/atlasEditorialShard.mjs';
 import {resolveVerifiedRouteAssociations,appendAssociationSections} from './atlas_v2_c2c_associations.mjs';
 const types=new Set(['related_to','access_via','located_in','serves','part_of','born_in','ascension_of','participant_in','ascension_via','first_ascended_by','opened_by']);
@@ -103,6 +104,15 @@ export function projectEditorialSupplements(plan,records,media,output){
  });
  const shards=new Map();
  for(const [path,data] of items){
+  const tag=editorialSeedTag(path,data);
+  if(tag){
+   const file=join(output,path.slice(1),'index.html');
+   if(existsSync(file)){
+    const html=readFileSync(file,'utf8');
+    // Outside React root; it remains available during the first SPA render.
+    writeFileSync(file,html.replace('</head>',()=>tag+'\n</head>'));
+   }
+  }
   const shard=editorialShard(path);if(!shards.has(shard))shards.set(shard,{});
   shards.get(shard)[path]=data;
  }

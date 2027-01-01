@@ -1,12 +1,16 @@
 import {createHash} from 'node:crypto';
-import {batchPattern,commonsBytesUrl,maxBytes,scheduledBatchLimit,mediaAudience,jpegMagic,uuid} from '../supabase/functions/atlas-v2-private-queue-worker/commons_photo_contract.mjs';
+import {readFileSync} from 'node:fs';
+import {commonsBytesUrl,maxBytes,scheduledBatchLimit,mediaAudience,markerAudience,markerPath,validIntakeBatch,decodeMarker,jpegMagic,uuid} from '../supabase/functions/atlas-v2-private-queue-worker/commons_photo_contract.mjs';
 const endpoint='https://xdzqxliaodmpwnbyjntd.supabase.co/functions/v1/atlas-v2-private-queue-worker';
-const batch=process.env.PHOTO_INTAKE_BATCH??'';
-const scheduled=process.env.GITHUB_EVENT_NAME==='schedule';
-if(process.env.GITHUB_REF!=='refs/heads/main'||(scheduled?batch!=='' : process.env.GITHUB_EVENT_NAME!=='workflow_dispatch'||!batchPattern.test(batch)))throw Error('main scheduled or explicit manual batch required');
+const event=process.env.GITHUB_EVENT_NAME??'',scheduled=event==='schedule',push=event==='push';
+if(process.env.GITHUB_REF!=='refs/heads/main'||!['workflow_dispatch','schedule','push'].includes(event))throw Error('main intake event required');
+const configuredBatch=process.env.PHOTO_INTAKE_BATCH??'';
+if(push&&configuredBatch!=='')throw Error('push must use explicit marker only');
+const batch=push?decodeMarker(readFileSync(new URL('../'+markerPath,import.meta.url),'utf8')):configuredBatch;
+if(!validIntakeBatch(event,batch))throw Error('invalid intake batch');
 async function token(){
  const u=new URL(process.env.ACTIONS_ID_TOKEN_REQUEST_URL);
- u.searchParams.set('audience',mediaAudience);
+ u.searchParams.set('audience',push?markerAudience:mediaAudience);
  const res=await fetch(u,{headers:{authorization:'Bearer '+process.env.ACTIONS_ID_TOKEN_REQUEST_TOKEN},redirect:'error',signal:AbortSignal.timeout(15000)});
  if(!res.ok)throw Error('OIDC unavailable');
  const {value}=await res.json();if(typeof value!=='string')throw Error('OIDC token missing');
@@ -31,7 +35,7 @@ async function readPhoto(row){
 }
 const response=await call('commons-photo-list',{batch});
 if(!response.ok)throw Error('Approved manifest unavailable: '+response.status);
-const {rows}=await response.json();if(!Array.isArray(rows)||rows.length>(scheduled?scheduledBatchLimit:100))throw Error('Invalid batch');
+const {rows}=await response.json();if(!Array.isArray(rows)||rows.length>(scheduled||push?scheduledBatchLimit:100))throw Error('Invalid batch');
 let queued=0,skipped=0,failed=0;
 for(const row of rows){
  try{

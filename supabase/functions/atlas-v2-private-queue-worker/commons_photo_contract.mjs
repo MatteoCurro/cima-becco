@@ -1,5 +1,7 @@
 // Shared narrow intake contract; no credential or network access in this module.
 export const mediaAudience='cimabecco-atlas-commons-photo-intake-v1';
+export const markerAudience='cimabecco-atlas-commons-photo-marker-v1';
+export const markerPath='.github/atlas-v2-commons-photo-intake-trigger.json';
 export const mediaWorkflow='MatteoCurro/cima-becco/.github/workflows/atlas-v2-commons-photo-intake.yml@refs/heads/main';
 export const uuid=/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i;
 export const batchPattern=/^[a-z0-9][a-z0-9_-]{1,63}$/;
@@ -8,9 +10,27 @@ export const scheduledBatchLimit=50;
 const sha=/^[a-f0-9]{64}$/;
 export function isIntakeIdentity(p){
  return p.repository==='MatteoCurro/cima-becco'&&p.repository_id==='1474210281'
- &&p.ref==='refs/heads/main'&&['workflow_dispatch','schedule'].includes(p.event_name)&&p.workflow_ref===mediaWorkflow
+ &&p.ref==='refs/heads/main'&&['workflow_dispatch','schedule','push'].includes(p.event_name)
+ &&p.aud===(p.event_name==='push'?markerAudience:mediaAudience)&&p.workflow_ref===mediaWorkflow
  &&/^[a-f0-9]{40}$/.test(p.sha??'')&&p.workflow_sha===p.sha&&/^\d+$/.test(String(p.run_id??''))
  &&['repo:MatteoCurro/cima-becco:ref:refs/heads/main','repo:MatteoCurro@2512798/cima-becco@1474210281:ref:refs/heads/main'].includes(p.sub);
+}
+export function validIntakeBatch(event,batch){
+ return event==='schedule'?batch==='':(['workflow_dispatch','push'].includes(event)&&typeof batch==='string'&&batchPattern.test(batch));
+}
+export function decodeMarker(raw){
+ if(typeof raw!=='string'||raw.length>256)throw Error('invalid photo intake marker');
+ const p=JSON.parse(raw);
+ if(!p||Array.isArray(p)||typeof p!=='object'||Object.keys(p).sort().join(',')!=='batch,nonce,schema'
+ ||p.schema!=='cimabecco.commons-photo-intake-trigger.v1'||!validIntakeBatch('push',p.batch)
+ ||typeof p.nonce!=='string'||!/^[a-z0-9][a-z0-9_-]{7,63}$/.test(p.nonce))throw Error('invalid photo intake marker');
+ return p.batch;
+}
+export function intakeAttemptId(sourceId,event,runId){
+ if(!uuid.test(sourceId)||!/^\d+$/.test(String(runId)))throw Error('invalid intake claim');
+ if(event==='push')return sourceId+':push:'+runId;
+ if(event==='schedule')return sourceId;
+ throw Error('claim event');
 }
 export function commonsBytesUrl(value){
  if(typeof value!=='string'||value.length>2000)return false;

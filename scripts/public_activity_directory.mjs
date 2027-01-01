@@ -145,7 +145,7 @@ export function renderMountaineerDirectory({people,municipalities=[],site,page,c
   const relationLabel={born_in:'Paese natale documentato',resided_in:'Residenza storica documentata',worked_in:'Luogo di attività documentato'};
   page({path:href.slice(1),title:p.name+' · '+p.roles.join(', ')+' | Cima Becco',description:summary,
     atlas:{kind:'person',id:'wikidata:'+p.id,name:p.name,territory:p.places},
-    noindex:true,seo:{kind:'person',name:p.name,roles:p.roles,birthPlace:born,image:p.portrait?.url,sameAs:[p.wikidataUrl,p.wikipediaUrl].filter(Boolean)},
+    noindex:true,seo:{kind:'person',name:p.name,approvedDescription:approved,roles:p.roles,birthPlace:born,image:p.portrait?.url,sameAs:[p.wikidataUrl,p.wikipediaUrl].filter(Boolean)},
     image:p.portrait?.url,jsonLd:{'@context':'https://schema.org','@type':'WebPage',name:p.name,url:site+href},
     body:crumbs([['Alpinisti',site+'/alpinisti/'],[p.name]])+'<h1>'+esc(p.name)+'</h1><p>'+esc(p.roles.join(' · '))+'</p>'+
       ((approved||p.description)?'<p>'+esc(approved||p.description)+'</p>':'')+(p.portrait?'<figure><img src="'+esc(p.portrait.url)+'" alt="'+esc('Ritratto di '+p.name)+'" loading="lazy"></figure>':'')+
