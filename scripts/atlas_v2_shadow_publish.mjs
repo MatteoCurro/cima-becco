@@ -21,6 +21,9 @@ import {projectTrack,extendTrackTile} from './atlas_v2_track_projection.mjs';
 import {applyRevisionFields} from '../src/lib/atlasV2Projection.mjs';
 import {pointerPath,valueAt} from './atlas_v2_record_projection.mjs';
 import {routeDataset,projectC2cRoutes,isC2cRouteRequest} from '../supabase/functions/atlas-v2-private-queue-worker/route_catalog.mjs';
+import {isLegacyPersonRequest,legacyPersonIdentity} from '../supabase/functions/atlas-v2-private-queue-worker/legacy_person_catalog.mjs';
+import {selectPublicMountaineers} from './public_activity_directory.mjs';
+import {personPermalink} from '../src/lib/personPermalink.mjs';
 import {insertC2cSummits,isC2cSummitRequest} from './atlas_v2_new_summits.mjs';
 import {insertManualClimbing,projectClimbingRevision} from './atlas_v2_new_climbing.mjs';
 import {attachQueuedRequests,queueReleasePlan} from './atlas_v2_queue_projection.mjs';
@@ -211,8 +214,23 @@ for(const row of rows.filter(r=>r.kind==='trekking'&&r.payload.recordType!=='pro
 for(const row of rows.filter(r=>r.kind==='trekking'&&r.payload.recordType==='project'))run(row,projectTrekRoot);
 // Each typed family is projected independently, and all must pass.
 if(batch?.drafts.length){
+ // The private person payload is never exported. Verify the public legacy
+ // dossier and release only the approved editorial supplement to its exact URL.
+ const personRequests=batch.drafts.filter(isLegacyPersonRequest);
+ if(personRequests.length){
+  const legacy=data('atlas/people-v1.json');
+  const publicPeople=legacy.releaseChannel==='ALPINE_PEOPLE_LINKS'?selectPublicMountaineers(legacy.entities??[]):[];
+  for(const q of personRequests){
+   const expected=legacyPersonIdentity(q.atlas_id);
+   const p=publicPeople.find(p=>'wikidata:'+p.qid===q.atlas_id);
+   if(!p||p.name!==expected.name||personPermalink(p.name,p.qid)!==expected.path){
+    failures.push({kind:q.kind,atlas_id:q.atlas_id,reason:'Existing public person identity mismatch'});continue;
+   }
+   batch.accepted.find(a=>a.request_id===q.request_id).public_path=expected.path;
+  }
+ }
  const groups=[
-  {path:'atlas/climbing-curated-public-v1.json',rows:batch.drafts.filter(q=>!isC2cSummitRequest(q)&&!isC2cRouteRequest(q)),project:insertManualClimbing},
+  {path:'atlas/climbing-curated-public-v1.json',rows:batch.drafts.filter(q=>!isLegacyPersonRequest(q)&&!isC2cSummitRequest(q)&&!isC2cRouteRequest(q)),project:insertManualClimbing},
   {path:'atlas/summits-v1.json',rows:batch.drafts.filter(isC2cSummitRequest),project:(catalog,requests)=>insertC2cSummits(catalog,requests,legacyContext)},
   {path:routeDataset,rows:batch.drafts.filter(isC2cRouteRequest),project:projectC2cRoutes}
  ];

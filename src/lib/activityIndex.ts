@@ -15,7 +15,7 @@ export type PersonPlaceRelation={
  target:{id:string;name:string;href:string};
 };
 export type PersonIndexEntry={id:string;name:string;roles:string[];places:string[];
- relations?:PersonPlaceRelation[];description?:string;portrait?:Portrait;bio?:Biography;wikidataUrl?:string;wikipediaUrl?:string};
+ relations?:PersonPlaceRelation[];description?:string;editorialDescription?:string;portrait?:Portrait;bio?:Biography;wikidataUrl?:string;wikipediaUrl?:string};
 export type ActivityIndexEntry=RouteIndexEntry|PersonIndexEntry;
 export const isRouteEntry=(value:ActivityIndexEntry):value is RouteIndexEntry=>'path' in value;
 const safePoint=(p:unknown):p is [number,number] => Array.isArray(p)&&p.length===2&&Number.isFinite(p[0])&&Number.isFinite(p[1])&&Math.abs(p[0])<=180&&Math.abs(p[1])<=85;
@@ -42,7 +42,7 @@ export function readActivityProjection(value:unknown,kind:ActivityDirectoryKind)
     typeof r.target?.id==='string'&&r.target.id.startsWith('municipality:')&&
     typeof r.target.name==='string'&&r.target.name.trim()&&
     typeof r.target.href==='string'&&/^\/comuni\/[a-z0-9]+(?:-[a-z0-9]+)*\/$/.test(r.target.href)):[];
-   out.push({...p,relations,wikidataUrl:https(p.wikidataUrl)?p.wikidataUrl:undefined,wikipediaUrl:https(p.wikipediaUrl)?p.wikipediaUrl:undefined});
+   out.push({...p,relations,editorialDescription:typeof p.editorialDescription==='string'&&p.editorialDescription.length<=2000?p.editorialDescription:undefined,wikidataUrl:https(p.wikidataUrl)?p.wikidataUrl:undefined,wikipediaUrl:https(p.wikipediaUrl)?p.wikipediaUrl:undefined});
   }else{
    if(typeof r.path!=='string'||typeof r.source!=='string'||!safePoint(r.coordinate))continue;
    const parts=r.path.split('/');

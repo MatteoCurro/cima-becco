@@ -15,11 +15,12 @@ export const EDITORIAL_CATALOG_CATEGORIES = {
   trek:{label:'Trekking',icon:'route'},
   ski:{label:'Scialpinismo',icon:'snow'},
   alpine:{label:'Vie alpinistiche',icon:'mountain'},
-  itinerary:{label:'Itinerari',icon:'route'}
+  itinerary:{label:'Itinerari',icon:'route'},
+  person:{label:'Alpinisti',icon:'mountain'}
 };
 const segments={route:'trail',cime:'summit',ferrate:'ferrata',rifugi:'refuge',bivacchi:'bivouac',
   comuni:'village',borghi:'village',paesi:'village',falesie:'climbing',palestre:'gym',
-  'sezioni-cai':'cai',laghi:'lake',passi:'pass',trekking:'trek','sci-alpinismo':'ski','vie-alpinistiche':'alpine',itinerari:'itinerary'};
+  'sezioni-cai':'cai',laghi:'lake',passi:'pass',trekking:'trek','sci-alpinismo':'ski','vie-alpinistiche':'alpine',itinerari:'itinerary',alpinisti:'person'};
 export function editorialCatalogCategory(path) {
   if(typeof path!=='string'||!/^\/[A-Za-z0-9_-]+(?:\/[A-Za-z0-9_-]+)+\/$/.test(path))return null;
   const parts=path.slice(1,-1).split('/');
@@ -44,7 +45,7 @@ export function catalogName(title,seo,jsonLd) {
  * from a name or SEO path. Category is UI grouping, not entity kind. */
 const identityCategories={trail:'trail',summit:'summit',ferrata:'ferrata',refuge:'refuge',bivouac:'bivouac',
   settlement:'village',municipality:'village',climbing_crag:'climbing',climbing_sector:'climbing',
-  climbing_route:'climbing',gym:'gym',cai:'cai',lake:'lake',pass:'pass',trekking:'trek',ski_tour:'ski',alpine_route:'alpine',itinerary:'itinerary'};
+  climbing_route:'climbing',gym:'gym',cai:'cai',lake:'lake',pass:'pass',trekking:'trek',ski_tour:'ski',alpine_route:'alpine',itinerary:'itinerary',person:'person'};
 const idPattern=/^[A-Za-z0-9][A-Za-z0-9_.:/-]{1,199}$/;
 const aliasPattern=/^[a-z][a-z0-9_.-]{0,40}:[A-Za-z0-9][A-Za-z0-9_.:/-]{0,199}$/;
 export function catalogIdentity(category,kind,id,aliases=[]){

@@ -1,3 +1,4 @@
+import {AtlasEditorialIntro} from './AtlasEditorialPublished';
 import {SolarExposure} from './SolarExposure';
 import {useEffect,useState} from 'react';
 import {DossierPageShell} from '../cimabecco-v1/DossierPageShell';
@@ -32,7 +33,7 @@ function PersonDossier({person}:{person:PersonIndexEntry}){
   content:<ul>{otherPlaces.map(place=><li key={place}>{place}</li>)}</ul>});
  return <DossierPageShell category="alpinisti" backHref={directoryHref('/alpinisti/')} backLabel="Tutti gli alpinisti" stageLabel="Ritratto e identità documentata" scrollStage={false}
   stage={<div className="cbv1-profile__stage">{person.portrait&&<img className="cbv1-profile__cover" src={person.portrait.url} alt={'Ritratto di '+person.name}/>}<span className="cbv1-profile__stage-kicker">ATLANTE / PERSONE</span><strong>{person.name}</strong><p>{person.roles.join(' · ')}</p></div>}>
-  <DossierTemplate eyebrow="ALPINISTI" title={person.name} summary={person.description}
+  <DossierTemplate eyebrow="ALPINISTI" title={person.name} summary={<AtlasEditorialIntro category="person" fallback={person.editorialDescription||person.description}/>}
    metrics={<DetailFacts rows={[{label:'Ruoli',value:person.roles.join(' · ')}]}/>}
    sections={sections} related={links}/>
  </DossierPageShell>;

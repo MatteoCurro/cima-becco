@@ -2088,7 +2088,7 @@ writeFileSync(
 // New typed dossiers do not displace any existing legacy path in the file-budget calculation.
 console.log('Verified C2C route dossiers:',renderC2cRoutePages({catalog:c2cRouteCatalog,dist:DIST,site:SITE,page,crumbs,legacy:routes}));
 console.log('OSM ferrata source routes:',writeOsmFerrataProjection(routes,DIST));
-const mountaineerCount=renderMountaineerDirectory({people,municipalities,site:SITE,page,crumbs,dist:DIST});
+const mountaineerCount=renderMountaineerDirectory({people,municipalities,site:SITE,page,crumbs,dist:DIST,editorialDescription:id=>atlasReleaseDelta?.editorialDescription('person',id)});
 console.log('Published legacy mountaineer directory:',mountaineerCount);
 // These projections are generated from the same public source catalog and
 // deduplicated route identities; use them for search, never alter their data.
