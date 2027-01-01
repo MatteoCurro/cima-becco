@@ -1,5 +1,5 @@
 /** SSR-static G2 ferrata dossiers; the React page hydrates through the SAME SPA shell. */
-export function renderFerrataSeo({release,page,escape,crumbs,breadcrumbLd,site}) {
+export function renderFerrataSeo({release,page,escape,crumbs,breadcrumbLd,site,editorialDescription=()=>null}) {
   const list=release?.entities;
   if(!release || release.schemaVersion!=='1.0' ||
       release.releaseChannel!=='FERRATA_OFFICIAL_SOURCE_G2_DOSSIERS_V1' ||
@@ -90,15 +90,17 @@ export function renderFerrataSeo({release,page,escape,crumbs,breadcrumbLd,site})
   for(const e of valid){
     const url=site+'/ferrate/'+e.slug+'/';
     const official=sourceUrl(e);
+    const approvedDescription=editorialDescription(e.id)?.trim()||null;
+    const paragraphs=approvedDescription?.split(/\r?\n\s*\r?\n/).map(x=>x.trim()).filter(Boolean)??[];
     page({
       atlas:{kind:'ferrata',id:e.id,name:e.name,territory:e.locationLabel},
       path:'ferrate/'+e.slug+'/',
       title:e.name+' · Grado, accesso e rientro | Cima Becco',
-      description:safeStr(e.shortSummary).slice(0,230),
-      seo:{kind:'ferrata',name:e.name,grade:grade(e),distance:numeric(e,'distanceKm')*1000,gain:numeric(e,'gainM'),point:{lat:e.geo.point.lat,lng:e.geo.point.lng},pointRole:'riferimento del giro completo, non attacco della ferrata'},
+      description:approvedDescription||safeStr(e.shortSummary).slice(0,230),
+      seo:{kind:'ferrata',name:e.name,approvedDescription,grade:grade(e),distance:numeric(e,'distanceKm')*1000,gain:numeric(e,'gainM'),point:{lat:e.geo.point.lat,lng:e.geo.point.lng},pointRole:'riferimento del giro completo, non attacco della ferrata'},
       noindex:false,
       jsonLd:{'@context':'https://schema.org','@graph':[
-        {'@type':'WebPage',name:e.name,url,description:e.shortSummary,inLanguage:'it',
+        {'@type':'WebPage',name:e.name,url,description:approvedDescription||e.shortSummary,inLanguage:'it',
           isAccessibleForFree:true,dateModified:e.checkedAt,
           citation:official},
         breadcrumbLd([['Ferrate',listUrl],[e.name,url]]),
@@ -107,8 +109,8 @@ export function renderFerrataSeo({release,page,escape,crumbs,breadcrumbLd,site})
         '<article class="cima-seo-trail">'+
           '<div class="cima-seo-eyebrow">VIA FERRATA · DOSSIER INFORMATIVO G2 · '+escape(e.locationLabel)+'</div>'+
           '<h1>'+escape(e.name)+'</h1>'+
-          '<p class="cima-seo-lead">'+escape(e.shortSummary)+'</p>'+
-          '<p>'+escape(e.description)+'</p>'+
+          '<p class="cima-seo-lead">'+escape(paragraphs[0]||e.shortSummary)+'</p>'+
+          (approvedDescription?paragraphs.slice(1).map(text=>'<p>'+escape(text)+'</p>').join(''):'<p>'+escape(e.description)+'</p>')+
           '<div class="cima-seo-tags"><span>GRADO '+escape(grade(e))+'</span><span>'+escape(e.technicalDifficulty.originalScale)+'</span></div>'+
           '<dl class="cima-seo-details">'+[
             ['Difficoltà ferrata · grado originale',grade(e)+' · '+e.technicalDifficulty.sourceLabel],
@@ -123,8 +125,8 @@ export function renderFerrataSeo({release,page,escape,crumbs,breadcrumbLd,site})
             ['Punto geografico','Riferimento della scheda ufficiale, non attacco tecnico'],
           ].map(([label,val])=>'<div><dt>'+escape(label)+'</dt><dd>'+escape(val)+'</dd></div>').join('')+'</dl>'+
           '<section class="cima-seo-body">'+
-            '<h2>Avvicinamento documentato</h2><p>'+escape(e.approachDescription)+'</p>'+
-            '<h2>Discesa e rientro</h2><p>'+escape(e.returnDescription)+'</p>'+
+            (approvedDescription?'':'<h2>Avvicinamento documentato</h2><p>'+escape(e.approachDescription)+'</p>'+
+            '<h2>Discesa e rientro</h2><p>'+escape(e.returnDescription)+'</p>')+
             '<h2>Preparazione e condizioni</h2><p>'+escape(e.planning)+'</p>'+
             '<h2>Luoghi citati nella guida</h2><ul class="list">'+e.sourceNamedPlaces.map(p=>
               '<li>'+escape(p.name)+' · '+escape(p.role.replaceAll('_',' '))+'</li>').join('')+'</ul>'+
@@ -135,8 +137,7 @@ export function renderFerrataSeo({release,page,escape,crumbs,breadcrumbLd,site})
                 '<li><a href="'+escape(t.sourceUrl)+'" target="_blank" rel="noopener noreferrer">'+
                 'Fonte del giro alternativo '+escape(t.sourceTourId)+'</a></li>').join('')+'</ul>'+
             '</section>':'')+
-          '<div class="cima-seo-actions"><a class="cta" href="'+escape(official)+'" rel="noopener noreferrer" target="_blank">Vedi la scheda ufficiale</a>'+
-            '<a class="cima-seo-secondary" href="'+listUrl+'">Altre ferrate</a></div>'+
+          '<div class="cima-seo-actions"><a class="cima-seo-secondary" href="'+listUrl+'">Altre ferrate</a></div>'+
         '</article>',
     });
   }

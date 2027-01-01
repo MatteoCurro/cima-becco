@@ -15,7 +15,8 @@ import { ThemedDetailLayout } from '../cimabecco-v1/ThemedDetailLayout';
 import { AlpineAtlasMap } from './AlpineAtlasMap';
 import { FerrataIndexV1, type FerrataIndexV1Item } from './FerrataIndexV1';
 import { MapContextLabel } from './MapContextLabel';
-import { FerrataGpxAction, FerrataTrackCredit, useFerrataMappedGpx, type MappedFerrata } from './FerrataMappedGpx';
+import { FerrataGpxAction, useFerrataMappedGpx, type MappedFerrata } from './FerrataMappedGpx';
+import {useAtlasEditorialPublished} from '../lib/atlasEditorialPublished';
 import { AtlasCompletionButton,usePublicCompletionCounts,CompletionPeople } from './AtlasCompletion';
 import { usePageTitle } from '../lib/pageTitle';
 import '../alpineAtlas.css';
@@ -70,7 +71,11 @@ function ironico(f:FerrataDossier){
     reason:'Grado tecnico originale '+original+': valutare anche cammino, dislivello e rientro.',
   };
 }
-function ferrataSource(f:FerrataDossier){return f.sources[0];}
+function useFerrataNarrative(){
+  const {data}=useAtlasEditorialPublished('ferrata');
+  const description=data?.description?.trim()||null;
+  return description?.split(/\r?\n\s*\r?\n/).map(text=>text.trim()).filter(Boolean)??[];
+}
 function nameOfRole(role:string){
   return ({
     approach_area:'Area di avvicinamento',
@@ -97,7 +102,7 @@ function FerrataDetail({entry}:{entry:FerrataDossier}){
   const point=entry.geo.point;
   const track=useFerrataMappedGpx(entry);
   const mood=ironico(entry);
-  const source=ferrataSource(entry);
+  const paragraphs=useFerrataNarrative();
   const v1Design=typeof document!=='undefined'&&
     document.documentElement.classList.contains('cb-cimabecco-v1');
   return <div className="cb-explore-page">
@@ -110,22 +115,18 @@ function FerrataDetail({entry}:{entry:FerrataDossier}){
         sidebar={<FerrataDossierMap point={point} name={entry.name}
           caption="Punto di riferimento della guida, non attacco" track={track}/>}>
         <DossierHero eyebrow={<><span className="cb-atlas-kind">VIA FERRATA</span></>} title={entry.name}>
-        <p className="cbv1-dossier__lead">{entry.shortSummary}</p>
+        <p className="cbv1-dossier__lead">{paragraphs[0]||entry.shortSummary}</p>
             <p className="cb-location-muted-note">{entry.locationLabel}</p>
             <DetailMetrics items={tours(entry)} label="Metriche e grado riportati dall'ente"/>
             <div className="cb-ferrata-ironic" aria-label="Soprannome ironico, non difficoltà ufficiale">
               <strong>{mood.label}</strong><p>{mood.reason}</p>
             </div>
             <AtlasCompletionButton kind="ferrata" entityId={entry.slug} name={entry.name}/>
-            <div className="cb-location-actions">
-              <FerrataGpxAction track={track}/>
-              <a className="cb-location-action-primary" href={source.url} target="_blank"
-                rel="noopener noreferrer">CONSULTA LA SCHEDA UFFICIALE <AtlasIcon name="arrow-up-right" size={14}/></a>
-            </div>
+            {track&&<div className="cb-location-actions"><FerrataGpxAction track={track}/></div>}
       </DossierHero>
         <section className="cb-location-section">
           <DetailSectionHeading kicker="01 / LA FERRATA" title="Caratteristiche e contesto"/>
-          <p>{entry.description}</p>
+          {paragraphs.length?paragraphs.slice(1).map((text,index)=><p key={index}>{text}</p>):<p>{entry.description}</p>}
           <DetailFacts rows={[
             {label:'Grado tecnico ferrata · originale',value:entry.technicalDifficulty.originalValue+' · '+entry.technicalDifficulty.sourceLabel},
             ...(entry.technicalDifficulty.sourceGradeVerbatim!==entry.technicalDifficulty.originalValue
@@ -140,15 +141,17 @@ function FerrataDetail({entry}:{entry:FerrataDossier}){
           ]}/>
         </section>
         {track?track.routes.map(route=><SolarExposure key={route.slug} points={route.coordinates}/>):<SolarExposure point={point} context="Punto di riferimento, non l’intera ferrata."/>}
-        <FerrataTrackCredit track={track}/>
-        <section className="cb-location-section">
-          <DetailSectionHeading kicker="02 / AVVICINAMENTO" title="Come si raggiunge la zona della ferrata"/>
-          <p>{entry.approachDescription}</p>
-        </section>
-        <section className="cb-location-section">
-          <DetailSectionHeading kicker="03 / RIENTRO" title="Discesa e alternative documentate"/>
-          <p>{entry.returnDescription}</p>
-        </section>
+        {track&&<p className="cb-location-muted-note cb-ferrata-track-credit">Traccia cartografica · non comprende il giro completo.</p>}
+        {!paragraphs.length&&<>
+          <section className="cb-location-section">
+            <DetailSectionHeading kicker="02 / AVVICINAMENTO" title="Come si raggiunge la zona della ferrata"/>
+            <p>{entry.approachDescription}</p>
+          </section>
+          <section className="cb-location-section">
+            <DetailSectionHeading kicker="03 / RIENTRO" title="Discesa e alternative documentate"/>
+            <p>{entry.returnDescription}</p>
+          </section>
+        </>}
         <section className="cb-location-section">
           <DetailSectionHeading kicker="04 / TERRITORIO" title="Rifugi e luoghi citati nella guida"/>
           <ul className="cb-ferrata-places">{entry.sourceNamedPlaces.map(place=>
@@ -171,6 +174,7 @@ function FerrataDetail({entry}:{entry:FerrataDossier}){
 /** Reviewed VieFerrate dossier: original editorial narrative, exact geographic role. */
 function ReviewedFerrataDetail({entry}:{entry:ReviewedVieferrate}){
   const geo=entry.geo;
+  const paragraphs=useFerrataNarrative();
   const track=useFerrataMappedGpx({id:entry.canonicalId,slug:entry.slug,name:entry.name});
   const planning=entry.editorial.planning?.replace('Il punto cartografico è un riferimento della via, non una traccia GPS continua.','').trim();
   const positionDescription=geo.role==='ferrata_entry'?'Attacco della ferrata documentato dalla fonte':
@@ -202,33 +206,30 @@ function ReviewedFerrataDetail({entry}:{entry:ReviewedVieferrate}){
         sidebar={<FerrataDossierMap point={geo} name={entry.name}
           caption={positionDescription} track={track}/>}>
         <DossierHero eyebrow={<><span className="cb-atlas-kind">{entry.kind==='equipped_trail'?'SENTIERO ATTREZZATO':'VIA FERRATA'}</span></>} title={entry.name}>
-        <p className="cbv1-dossier__lead">{entry.editorial.summary}</p>
+        <p className="cbv1-dossier__lead">{paragraphs[0]||entry.editorial.summary}</p>
           <AtlasCompletionButton kind="ferrata" entityId={entry.slug} name={entry.name}/>
-          <div className="cb-location-actions">
-            <FerrataGpxAction track={track}/>
-            <a className="cb-location-action-primary" href={entry.sourceUrl}
-              target="_blank" rel="noopener noreferrer">CONSULTA LA RELAZIONE ORIGINALE <AtlasIcon name="arrow-up-right" size={14}/></a>
-          </div>
+          {track&&<div className="cb-location-actions"><FerrataGpxAction track={track}/></div>}
       </DossierHero>
         <section className="cb-location-section">
           <DetailSectionHeading kicker="01 / PERCORSO" title="Caratteristiche della ferrata"/>
-          <p>{entry.editorial.ferrata}</p><DetailFacts rows={facts}/>
+          {paragraphs.length?paragraphs.slice(1).map((text,index)=><p key={index}>{text}</p>):<p>{entry.editorial.ferrata}</p>}<DetailFacts rows={facts}/>
         </section>
         {track?track.routes.map(route=><SolarExposure key={route.slug} points={route.coordinates}/>):<SolarExposure point={geo} context="Punto di riferimento, non l’intera ferrata."/>}
-        <FerrataTrackCredit track={track}/>
-        <section className="cb-location-section">
-          <DetailSectionHeading kicker="02 / AVVICINAMENTO" title="Accesso e avvicinamento"/>
-          <p>{entry.editorial.approach}</p>
-        </section>
-        <section className="cb-location-section">
-          <DetailSectionHeading kicker="03 / RIENTRO" title="Discesa e rientro"/>
-          <p>{entry.editorial.return}</p>
-        </section>
+        {track&&<p className="cb-location-muted-note cb-ferrata-track-credit">Traccia cartografica · non comprende il giro completo.</p>}
+        {!paragraphs.length&&<>
+          <section className="cb-location-section">
+            <DetailSectionHeading kicker="02 / AVVICINAMENTO" title="Accesso e avvicinamento"/>
+            <p>{entry.editorial.approach}</p>
+          </section>
+          <section className="cb-location-section">
+            <DetailSectionHeading kicker="03 / RIENTRO" title="Discesa e rientro"/>
+            <p>{entry.editorial.return}</p>
+          </section>
+        </>}
         <section className="cb-location-section">
           <DetailSectionHeading kicker="04 / PREPARAZIONE" title="Informazioni per pianificare"/>
           {planning&&<p>{planning}</p>}
-          <p>Fonte storica: <a href={entry.sourceUrl} target="_blank" rel="noopener noreferrer">VieFerrate.it</a>.
-            </p>
+          
         </section>
       </ThemedDetailLayout>
     </main>
@@ -426,7 +427,7 @@ export function FerrataPage(){
       eyebrow:(e.kind==='equipped_trail'?'SENTIERO ATTREZZATO':'VIA FERRATA')+
         ' · '+(e.facts.originalGrade||'grado non pubblicato'),
       summary:e.editorial.summary,
-      facts:'Identità geografica verificata · VieFerrate.it',
+      facts:'Identità geografica verificata',
       gate:'G2' as const,mapSlug:e.slug,
     })),
     ...osmMatches.map(e=>({
@@ -501,7 +502,7 @@ export function FerrataPage(){
         </li>)}{reviewedMatches.filter(e=>!matches.some(m=>m.slug===e.slug)).map(item=><li key={item.sourceId}>
           <a href={ferrataHref(item.slug)}>
             <span className="cb-ferrata-grade">{item.facts.originalGrade||'N.D.'}</span>
-            <span><strong>{item.name}</strong><small>{item.kind==='equipped_trail'?'Sentiero attrezzato':'Via ferrata'} · VieFerrate.it · posizione verificata</small>
+            <span><strong>{item.name}</strong><small>{item.kind==='equipped_trail'?'Sentiero attrezzato':'Via ferrata'} · posizione verificata</small>
               <span>{item.editorial.summary}</span>
               <CompletionPeople count={people.get(item.slug)}/></span>
           </a>

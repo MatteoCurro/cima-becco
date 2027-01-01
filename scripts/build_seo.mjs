@@ -1909,6 +1909,7 @@ const ferrataDossiersFile = join(DATA, 'atlas', 'ferrata-dossiers-v1.json');
 if (existsSync(ferrataDossiersFile)) {
   const ferrataSeo = renderFerrataSeo({
     release:readJson(ferrataDossiersFile),page,escape,crumbs,breadcrumbLd,site:SITE,
+    editorialDescription:id=>atlasReleaseDelta?.editorialDescription('ferrata',id),
   });
   console.log('Ferrata G2 SEO:', ferrataSeo.count, 'schede informative verificate');
 }
@@ -1921,6 +1922,7 @@ if (existsSync(reviewedVieFerrateFile)) {
   const reviewedSeo=renderReviewedVieFerrateSeo({
     release:readJson(reviewedVieFerrateFile),knownSlugs,
     page,escape,crumbs,breadcrumbLd,site:SITE,
+    editorialDescription:id=>atlasReleaseDelta?.editorialDescription('ferrata',id),
   });
   console.log('VieFerrate reviewed G2 SEO:',reviewedSeo.count,'additional dossiers');
 }
@@ -2033,6 +2035,8 @@ page({
     <p class="cima-seo-lead">L’atlante conserva autore, licenza e fonte per ogni fatto o media documentato. Consulta qui le attribuzioni dei dati ISTAT, DAIT, CAI, OSM, Wikipedia, Commons, GeoNames e SAT.</p>
     ${caiPublic?'<p>Repertorio Sentieri: <a href="https://infomont.cai.it/">© Club Alpino Italiano / INFOMONT</a> e <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>, <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>. <a href="'+SITE+'/data/cai-trail-scope-v1.json">Elenco delle identità confrontate</a>.</p>':''}
     ${externalExcursionCount?'<p>Escursioni da fonti aperte: <a href="https://memo.anpi.it/documentazione/opendata/">MEMO – ANPI</a> e <a href="https://www.geoportale.piemonte.it/geonetwork/geonetwork/api/records/r_piemon:5202db04-0c5f-4417-b9af-de3949066860">Regione Piemonte · RPE</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Dati e geometrie adattati da Cima Becco.</p>':''}
+    <h2>Ferrate e sentieri attrezzati</h2>
+    <p>Le relazioni informative sono rielaborazioni di fatti documentati da <a href="https://www.vieferrate.it/">VieFerrate.it</a>, <a href="https://www.valgardena.it/">Val Gardena</a> e <a href="https://www.visittrentino.info/">VisitTrentino</a>. Le tracce cartografiche documentate provengono dalla <a href="https://geodati.gov.it/geoportale/visualizzazione-metadati/scheda-metadati?metadataid=p_TN%3Af3547bc8-bf1e-4731-85d2-2084d1f4ba07">Provincia autonoma di Trento · Tracciati alpini</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>. Non attestano l’apertura o la percorribilità attuale.</p>
     <h2>Fotografie, testi e archivio</h2>
     <p><span data-editorial-credit-total>${centralCredits.counts.total.toLocaleString('it-IT')}</span> attribuzioni fotografiche e ${centralCredits.counts.textTotal.toLocaleString('it-IT')} attribuzioni testuali registrate; la versione interattiva permette di cercare per luogo, autore e licenza.</p>
     <!-- cb-editorial-photo-credits -->
