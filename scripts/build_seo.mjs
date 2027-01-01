@@ -1624,7 +1624,8 @@ for(const e of municipalities) {
     ['Sito istituzionale indicato',e.facts?.sitoUfficiale?.value]].filter(([,v])=>v!=null&&v!=='');
   const lead=e.name+', comune '+(province?'della provincia di '+province:'italiano')+
     (region?' in '+region:'')+'.';
-  const wikiText=String(wiki.text||'').slice(0,1000);
+  const editorialDescription=atlasReleaseDelta?.editorialDescription('municipality',e.id);
+  const wikiText=editorialDescription||String(wiki.text||'').slice(0,1000);
   const metrics='<ul class="facts cima-seo-facts">'+
     [['Provincia',province],['Regione',region],['Coordinate',p.lat.toFixed(4)+', '+p.lng.toFixed(4)],
      ['Rifugi e bivacchi vicini',String(linked.length)]].map(([label,value])=>
@@ -1656,13 +1657,13 @@ for(const e of municipalities) {
     atlas:{kind:'municipality',id:e.id,name:e.name,aliases:sourceIdentityAliases(e.sourceIds),territory:catalogTerritory(province,region)},
     path:'comuni/'+slug+'/',
     title:e.name+' ('+province+') · Storia, foto e luoghi nei dintorni | Cima Becco',
-    description:(lead+' '+wikiText).slice(0,275),
+    description:(editorialDescription||lead+' '+wikiText).slice(0,275),
     seo:{kind:'municipality',name:e.name,province,region,elevation:e.facts?.quotaCentroM?.value,specificDescription:wikiText,nearbyCount:linked.length,website:e.facts?.sitoUfficiale?.value,mayor:e.facts?.sindacoNome?.value?{name:e.facts.sindacoNome.value,source:e.facts.sindacoNome.sourceUrl,start:e.facts?.mandatoInizio?.value}:undefined,point:p},
     image:photo.url,
     jsonLd:{'@context':'https://schema.org','@graph':[
       {'@type':'WebPage','@id':url+'#webpage',url,name:e.name+' | Cima Becco',
         inLanguage:'it',mainEntity:{'@id':url+'#comune'}},
-      {'@type':'AdministrativeArea','@id':url+'#comune',name:e.name,url,description:lead,
+      {'@type':'AdministrativeArea','@id':url+'#comune',name:e.name,url,description:editorialDescription||lead,
        mainEntityOfPage:{'@id':url+'#webpage'},
        ...(province?{containedInPlace:{'@type':'AdministrativeArea',name:province}}:{}),
        ...(e.aliases?.length?{alternateName:[...new Set(e.aliases.map(a=>a.name||a.value).filter(Boolean))]}:{}),
