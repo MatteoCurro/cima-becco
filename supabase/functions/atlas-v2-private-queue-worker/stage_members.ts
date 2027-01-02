@@ -1,6 +1,7 @@
 import {legacyPersonIdentity,isPersonDescriptionOnly,isIndependentPersonDescription} from './legacy_person_catalog.mjs';
 import {routeSourceKinds} from './route_source_contract.mjs';
-import {routeDataset,publicRouteRows,routePublicPath,isRouteDescriptionOnly} from './route_catalog.mjs';
+import {routePublicPath,isRouteDescriptionOnly} from './route_catalog.mjs';
+import {compactRouteProjection} from './stage_proof_contract.mjs';
 import {resolveRouteSources} from './route_source.ts';
 /** Pass a typed JSONB parameter, not a pre-serialized JSON string. postgres.js
  * serializes typed parameters itself, including with prepare:false. */
@@ -12,6 +13,9 @@ export function jsonArrayParameter(tx:any,rows:unknown[]){
  * Transaction and locks are owned by the caller. No writes or public activation here.
  */
 export async function buildStageMembers(tx:any,requests:any[],byId:Map<any,any>,files:any[]=[]){
+ return buildStageMembersFromProof(tx,requests,byId,compactRouteProjection(files));
+}
+export async function buildStageMembersFromProof(tx:any,requests:any[],byId:Map<any,any>,routeProjection:any){
    // Fetch proof and history for the entire candidate in fixed round trips.
    // Preserve the exact identity, rights, slug, clash and historical-path gates.
    const additions=requests.filter((q:any)=>{
@@ -35,9 +39,8 @@ export async function buildStageMembers(tx:any,requests:any[],byId:Map<any,any>,
     const p:any=editorialByRequest.get(q.request_id);
     if(!p||p.public_path!==q.public_path||!isRouteDescriptionOnly(p.queued_content,p.queued_fields,p.editorial_snapshot)||JSON.stringify(p.queued_content)!==JSON.stringify(q.legacy_content)||JSON.stringify(p.editorial_snapshot)!==JSON.stringify(q.editorial_snapshot))throw Error('Invalid active route editorial membership');
    }
-   const routeFile=files.filter((f:any)=>f.path===routeDataset);
-   if(routeFile.length!==(routeRequests.length?1:0))throw Error('Invalid route dataset membership');
-   const routeRows=routeFile.length?publicRouteRows(routeFile[0].data):[];
+   if(routeProjection.fileCount!==(routeRequests.length?1:0))throw Error('Invalid route dataset membership');
+   const routeRows=routeProjection.rows;
    if(routeRows.length!==routeRequests.length)throw Error('Incomplete route catalog membership');
    const routeProofByEntity=new Map(routeProof.map((p:any)=>[p.entity_id,p]));
    const routeRowsById=new Map(routeRows.map((r:any)=>[r.id,r]));

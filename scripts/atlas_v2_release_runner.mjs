@@ -104,7 +104,12 @@ if(action==='plan'){
 }else if(action==='stage'){
  const pack=JSON.parse(fs.readFileSync(file,'utf8')),data=gzipSync(JSON.stringify(pack));
  if(pack.media)throw Error('Private export cannot duplicate photo bytes');
- const s=await (await call('store',data,true)).json();
+ const rawSha=sha(data);
+ const archived=await (await call('store-archive',data,true)).json();
+ if(archived.sha256!==rawSha||archived.stored_bytes!==data.length||archived.archived!==true||archived.published!==false)throw Error('Archive not confirmed');
+ const proved=await (await call('store-proof',{sha256:rawSha})).json();
+ if(proved.sha256!==rawSha||!/^[a-f0-9]{64}$/.test(proved.proof_sha256??'')||proved.proved!==true||proved.published!==false)throw Error('Proof not confirmed');
+ const s=await (await call('store-finalize',{sha256:rawSha,proof_sha256:proved.proof_sha256})).json();
  if(s.sha256!==sha(data)||s.exported!==pack.snapshot.queued||s.published!==false||!s.stage_id)throw Error('Stage not confirmed');
  fs.writeFileSync(join(root,'stage.json'),JSON.stringify({stage_id:s.stage_id,sha256:s.sha256}),{flag:'wx',mode:0o600});
  console.log(JSON.stringify({staged:true,requests:s.exported}));

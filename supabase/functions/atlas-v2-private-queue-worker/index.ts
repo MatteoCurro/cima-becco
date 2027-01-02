@@ -2,9 +2,10 @@
 // Candidate acceptance uses an exact expiring commit; after integration only
 // owner-controlled main/manual workflow can export queued private revisions.
 import {commonsPhotoIntake} from './commons_photo_intake.ts';
-import {buildStageMembers,jsonArrayParameter} from './stage_members.ts';
-import {decodeStagePack,StagePackSizeError,MAX_STAGE_GZIP_BYTES,validStageSnapshot,matchesStageFingerprint,exactStageIdentityMap,matchesLockedIdentityKeys} from './stage_store_contract.mjs';
+import {buildStageMembersFromProof,jsonArrayParameter} from './stage_members.ts';
+import {decodeStagePack,StagePackSizeError,MAX_STAGE_GZIP_BYTES,matchesStageFingerprint,exactStageIdentityMap,matchesLockedIdentityKeys} from './stage_store_contract.mjs';
 import {resolveRouteSource} from './route_source.ts';
+import {archiveKey,proofKey,deriveStageProof,validStoredStageProof,MAX_STAGE_PROOF_BYTES,MAX_STAGE_PROOF_GZIP_BYTES} from './stage_proof_contract.mjs';
 import {routeSourceHeader} from './route_source_contract.mjs';
 import {createRemoteJWKSet,jwtVerify} from 'npm:jose@5.9.6';
 import postgres from 'npm:postgres@3.4.5';
@@ -47,6 +48,23 @@ async function archiveStagePack(key:string,raw:Uint8Array,sha:string){
  const store=storage.from(bucket);await store.upload(key,raw,{contentType:'application/gzip',upsert:false,cacheControl:'3600'});
  const check=await store.download(key);
  return !check.error&&Boolean(check.data)&&await digest(new Uint8Array(await check.data!.arrayBuffer()))===sha;
+}
+async function readPrivateStageObject(key:string,sha:string,limit:number){
+ const b=await storage.getBucket(bucket);if(b.error||b.data?.public!==false)return null;
+ const result=await storage.from(bucket).download(key);
+ if(result.error||!result.data||result.data.size<1||result.data.size>limit)return null;
+ const bytes=new Uint8Array(await result.data.arrayBuffer());
+ return await digest(bytes)===sha?bytes:null;
+}
+async function verifyPrivateStageArchive(key:string,sha:string,size:number){
+ const bytes=await readPrivateStageObject(key,sha,MAX_STAGE_GZIP_BYTES);
+ return bytes!==null&&bytes.length===size;
+}
+async function writePrivateStageProof(key:string,bytes:Uint8Array,sha:string){
+ const b=await storage.getBucket(bucket);if(b.error||b.data?.public!==false)return false;
+ await storage.from(bucket).upload(key,bytes,{contentType:'application/gzip',upsert:false,cacheControl:'3600'});
+ const saved=await readPrivateStageObject(key,sha,MAX_STAGE_PROOF_GZIP_BYTES);
+ return saved!==null&&saved.length===bytes.length;
 }
 Deno.serve(async req=>{
  if(req.method!=='POST')return json({error:'method'},405);
@@ -144,29 +162,69 @@ Deno.serve(async req=>{
   const bytes=new Uint8Array(await f.data.arrayBuffer());if(bytes.length!==p.bytes||await digest(bytes)!==sha256)return json({error:'photo integrity'},409);
   return new Response(bytes,{headers:{'Content-Type':p.mime,'Cache-Control':'no-store'}});
  }
- if(action==='store'&&mode==='main'){
+ // Trusted main OIDC only. The archive SHA remains the historic export
+ // identity. Archive/proof objects are private, immutable and do not stage
+ // anything; only the last action changes publication state under locks.
+ if(action==='store-archive'&&mode==='main'){
   const n=Number(req.headers.get('content-length'));if(!Number.isInteger(n)||n<1||n>MAX_STAGE_GZIP_BYTES)return json({error:'size'},413);
-  let raw=new Uint8Array(await req.arrayBuffer());if(raw.length!==n)return json({error:'size'},400);
-  let pack:any;
-  try{pack=await decodeStagePack(raw);}catch(e){return json({error:e instanceof StagePackSizeError?'size':'invalid candidate'},e instanceof StagePackSizeError?413:400);}
-  const plan=pack?.plan;
-  if(pack?.schema!=='cimabecco.atlas-private-shadow-delta.v1'||pack.baseline!==baseline||!plan||plan.complete!==true||plan.published!==false||!Array.isArray(plan.requests)||!plan.requests.length||plan.requests.length>50000||!Array.isArray(pack.files)||pack.files.some((f:any)=>typeof f.path!=='string'||f.path.includes('..')||f.path.startsWith('/')||!f.path.endsWith('.json')||!f.data)||!validStageSnapshot(pack.snapshot,plan.requests))return json({error:'invalid candidate'},400);
-  // A cheap indexed raw lookup provides lock keys and rejects stale request
-  // identities before the private immutable archive is written. It is not the
-  // authority for effective membership: that is recalculated under all locks.
-  if(plan.requests.some((q:any)=>!q||!uuid.test(q.request_id??'')))return json({error:'invalid candidate'},400);
-  const rawRows=await sql.unsafe(selectRawIdentities,[plan.requests.map((q:any)=>q.request_id)]);
-  const preliminary=exactStageIdentityMap(plan.requests,rawRows);
-  if(!preliminary)return json({error:'stale queue'},409);
-  const sha=await digest(raw),key='atlas/publisher/sha256/'+sha.slice(0,2)+'/'+sha+'.json.gz';
+  const raw=new Uint8Array(await req.arrayBuffer());if(raw.length!==n)return json({error:'size'},400);
+  const sha=await digest(raw),key=archiveKey(sha);
   if(!await archiveStagePack(key,raw,sha))return json({error:'private archive integrity'},500);
-  const {files,snapshot}=pack;
-  // The byte-verified private pack already contains media/identity records.
-  // Stage proof needs only the validated plan, files and frozen fingerprint.
-  pack=null;raw=new Uint8Array(0);
+  return json({sha256:sha,stored_bytes:n,archived:true,published:false});
+ }
+ if(action==='store-proof'&&mode==='main'){
+  const {sha256:sha}=await req.json();
+  if(typeof sha!=='string'||!/^[a-f0-9]{64}$/.test(sha))return json({error:'hash'},400);
+  const raw=await readPrivateStageObject(archiveKey(sha),sha,MAX_STAGE_GZIP_BYTES);
+  if(!raw)return json({error:'private archive integrity'},409);
+  let proof:any;
+  try{proof=deriveStageProof(await decodeStagePack(raw),sha,raw.length,baseline);}
+  catch(e){return json({error:e instanceof StagePackSizeError?'size':'invalid candidate'},e instanceof StagePackSizeError?413:400);}
+  const decoded=new TextEncoder().encode(JSON.stringify(proof));
+  if(decoded.length>MAX_STAGE_PROOF_BYTES)return json({error:'proof size'},413);
+  const bytes=new Uint8Array(await new Response(new Blob([decoded]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer());
+  if(bytes.length>MAX_STAGE_PROOF_GZIP_BYTES)return json({error:'proof size'},413);
+  const proofSha=await digest(bytes);
+  if(!await writePrivateStageProof(proofKey(sha),bytes,proofSha))return json({error:'private proof integrity'},409);
+  return json({sha256:sha,proof_sha256:proofSha,proved:true,published:false});
+ }
+ if(action==='store-finalize'&&mode==='main'){
+  const {sha256:sha,proof_sha256:proofSha}=await req.json();
+  if(typeof sha!=='string'||!/^[a-f0-9]{64}$/.test(sha)||typeof proofSha!=='string'||!/^[a-f0-9]{64}$/.test(proofSha))return json({error:'hash'},400);
+  const key=archiveKey(sha);
+  let proof:any;
+  try{
+   const proofBytes=await readPrivateStageObject(proofKey(sha),proofSha,MAX_STAGE_PROOF_GZIP_BYTES);
+   if(!proofBytes)return json({error:'private proof integrity'},409);
+   proof=await decodeStagePack(proofBytes,MAX_STAGE_PROOF_BYTES);
+  }catch{return json({error:'invalid proof'},409);}
+  if(!validStoredStageProof(proof,sha,baseline))return json({error:'invalid proof'},409);
+  // Reverify original archive bytes before finalization. Never parse full
+  // datasets in this action. Existing immutable restore/rollback stays raw.
+  if(!await verifyPrivateStageArchive(key,sha,proof.stored_bytes))return json({error:'private archive integrity'},409);
+  const {requests,snapshot}=proof;
   const result=await sql.begin(async(tx:any)=>{
    await tx.unsafe('select pg_advisory_xact_lock(45320261211)');
-   const [head]=await tx.unsafe('select stage_id from cima_atlas_v2_private.release_head where singleton for update');if(head.stage_id)throw Error('another release staged');
+   const [head]=await tx.unsafe('select stage_id,staged_sha,stage_kind from cima_atlas_v2_private.release_head where singleton for update');
+   const verifyExport=async()=>{
+    const [existing]=await tx.unsafe('select storage_key,baseline_commit,snapshot_digest,request_count,changed_files,stored_bytes from cima_atlas_v2_private.publication_exports where sha256=$1 for share',[sha]);
+    if(!existing||existing.storage_key!==key||existing.baseline_commit!==baseline||existing.snapshot_digest!==snapshot.digest||
+      Number(existing.request_count)!==proof.request_count||Number(existing.changed_files)!==proof.changed_file_count||Number(existing.stored_bytes)!==proof.stored_bytes)throw Error('Immutable export metadata differs');
+   };
+   if(head.stage_id){
+    if(head.staged_sha!==sha||head.stage_kind!=='publish')throw Error('another release staged');
+    // A previous response may have been lost after the atomic commit. Recover
+    // only this already-staged publication and exact immutable membership.
+    await verifyExport();
+    const [actual]=await tx.unsafe("with wanted as (select * from jsonb_to_recordset($2::jsonb) as w(request_id uuid,entity_id uuid,public_path text)) select (select count(*)::int from cima_atlas_v2_private.release_members where export_sha256=$1) as count,(select count(*)::int from wanted w join cima_atlas_v2_private.release_members m on m.export_sha256=$1 and m.request_id=w.request_id and m.entity_id=w.entity_id and m.public_path is not distinct from w.public_path) as matched",[sha,jsonArrayParameter(tx,requests.map((q:any)=>({request_id:q.request_id,entity_id:q.entity_id,public_path:q.new_identity?q.public_path:null})))]);
+    if(actual.count!==proof.request_count||actual.matched!==proof.request_count)throw Error('Staged membership differs');
+    const [done]=await tx.unsafe("select count(*)::int as count from cima_atlas_v2_private.publication_queue where request_id=any($1::uuid[]) and state='exported' and export_sha256=$2",[requests.filter((q:any)=>q.queue_state==='ready_for_shadow').map((q:any)=>q.request_id),sha]);
+    if(done.count!==snapshot.queued)throw Error('Staged queue differs');
+    return {exported:snapshot.queued,changedFiles:proof.changed_file_count,sha256:sha,stage_id:head.stage_id,published:false};
+   }
+   const rawRows=await tx.unsafe(selectRawIdentities,[requests.map((q:any)=>q.request_id)]);
+   const preliminary=exactStageIdentityMap(requests,rawRows);
+   if(!preliminary)throw Error('stale queue');
    // One round trip; preserve the pre-existing sorted advisory-lock order.
    const lockKeys=[...rawRows].sort((a:any,b:any)=>(a.kind+':'+a.atlas_id).localeCompare(b.kind+':'+b.atlas_id)).map((q:any)=>q.kind+':'+q.atlas_id);
    await tx.unsafe("select pg_advisory_xact_lock(hashtextextended(k,5491)) from unnest($1::text[]) with ordinality as locks(k,ord) order by ord",[lockKeys]);
@@ -174,22 +232,24 @@ Deno.serve(async req=>{
    // the same SQL view evaluation, after global + exact per-entity locks.
    const current=await fingerprint(tx,true);
    const effective=current.identities;
-   if(!Array.isArray(effective)||!matchesStageFingerprint(current,snapshot,plan.requests))throw Error('stale');
-   const byId=exactStageIdentityMap(plan.requests,effective);
+   if(!Array.isArray(effective)||!matchesStageFingerprint(current,snapshot,requests))throw Error('stale');
+   const byId=exactStageIdentityMap(requests,effective);
    if(!byId||!matchesLockedIdentityKeys(preliminary,byId))throw Error('stale identity');
    const ready=effective.filter((r:any)=>r.queue_state==='ready_for_shadow');
    if(ready.length!==current.queued)throw Error('stale ready count');
-   await tx.unsafe("insert into cima_atlas_v2_private.publication_exports(sha256,storage_key,baseline_commit,snapshot_digest,request_count,changed_files,stored_bytes) values($1,$2,$3,$4,$5,$6,$7) on conflict(sha256) do nothing",[sha,key,baseline,current.digest,effective.length,files.length,n]);
-   const members=await buildStageMembers(tx,plan.requests,byId,files);
+   await tx.unsafe("insert into cima_atlas_v2_private.publication_exports(sha256,storage_key,baseline_commit,snapshot_digest,request_count,changed_files,stored_bytes) values($1,$2,$3,$4,$5,$6,$7) on conflict(sha256) do nothing",[sha,key,baseline,current.digest,effective.length,proof.changed_file_count,proof.stored_bytes]);
+   await verifyExport();
+   const members=await buildStageMembersFromProof(tx,requests,byId,proof.route_projection);
    const inserted=await tx.unsafe("insert into cima_atlas_v2_private.release_members(export_sha256,request_id,entity_id,public_path,draft_path) select $1,m.request_id,m.entity_id,m.public_path,m.draft_path from jsonb_to_recordset($2::jsonb) as m(request_id uuid,entity_id uuid,public_path text,draft_path text) returning request_id",[sha,jsonArrayParameter(tx,members)]);
    if(inserted.length!==members.length)throw Error('incomplete release members');
    const ids=ready.map((q:any)=>q.request_id);
    const updated=await tx.unsafe("update cima_atlas_v2_private.publication_queue set state='exported',finished_at=now(),export_sha256=$1 where request_id=any($2::uuid[]) and state='ready_for_shadow' returning request_id",[sha,ids]);
    if(updated.length!==ids.length)throw Error('stale');
    const [stage]=await tx.unsafe("update cima_atlas_v2_private.release_head set staged_sha=$1,stage_id=gen_random_uuid(),stage_kind='publish',staged_at=clock_timestamp() where singleton returning stage_id",[sha]);
-   return {exported:updated.length,changedFiles:files.length,sha256:sha,stage_id:stage.stage_id,published:false};
+   return {exported:updated.length,changedFiles:proof.changed_file_count,sha256:sha,stage_id:stage.stage_id,published:false};
   });return json(result);
- }
+ 
+}
  return json({error:'action unavailable'},400);
  }catch(e){const code=(e as {code?:unknown})?.code;console.error('atlas private queue worker failed',typeof code==='string'&&/^[0-9A-Z]{5}$/.test(code)?code:'internal');return json({error:'worker failed'},500);}
 });

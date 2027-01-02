@@ -42,11 +42,18 @@ test('post-archive stale changes, identity/path changes, or changed effective wi
  assert.equal(matchesLockedIdentityKeys(preliminary,exactStageIdentityMap(requests,[locked[0],{...locked[1],queue_state:'exported'}])),false);
  assert.equal(matchesStageFingerprint({...snapshot,queueDigest:'f'.repeat(32)},snapshot,requests),false);
 });
-test('worker locks, authoritative fingerprint/identities and original membership proofs remain ahead of atomic writes',()=>{
+test('worker separates archive and proof from the authoritative atomic finalizer',()=>{
  const source=readFileSync(new URL('../supabase/functions/atlas-v2-private-queue-worker/index.ts',import.meta.url),'utf8');
- const block=source.slice(source.indexOf("if(action==='store'&&mode==='main')"));
+ const start=x=>source.indexOf("if(action==='store-"+x+"'&&mode==='main')");
+ assert.ok(start('archive')>=0&&start('proof')>start('archive')&&start('finalize')>start('proof'));
+ const archive=source.slice(start('archive'),start('proof')),proof=source.slice(start('proof'),start('finalize')),block=source.slice(start('finalize'));
+ const order=(text,needles)=>{let prev=-1;for(const needle of needles){const i=text.indexOf(needle,prev+1);assert.ok(i>prev,needle);prev=i;}};
+ order(archive,['await digest(raw)','archiveKey(sha)','archiveStagePack(key,raw,sha)','archived:true']);
+ order(proof,['readPrivateStageObject(archiveKey(sha),sha,MAX_STAGE_GZIP_BYTES)','deriveStageProof(await decodeStagePack(raw),sha,raw.length,baseline)','CompressionStream','await digest(bytes)','writePrivateStageProof(proofKey(sha),bytes,proofSha)']);
+ for(const section of [archive,proof])assert.doesNotMatch(section,/sql\.begin|tx\.unsafe|insert into cima_atlas|update cima_atlas|fingerprint\(/);
  assert.equal((block.match(/await fingerprint\(/g)||[]).length,1);
- const order=['selectRawIdentities','archiveStagePack','pack=null;raw=new Uint8Array(0)','pg_advisory_xact_lock(45320261211)','pg_advisory_xact_lock(hashtextextended','fingerprint(tx,true)','matchesStageFingerprint','exactStageIdentityMap(plan.requests,effective)','matchesLockedIdentityKeys','buildStageMembers(tx,plan.requests,byId,files)','insert into cima_atlas_v2_private.release_members','update cima_atlas_v2_private.publication_queue','update cima_atlas_v2_private.release_head'];
- let prev=-1;for(const needle of order){const i=block.indexOf(needle);assert.ok(i>prev,needle);prev=i;}
+ order(block,['readPrivateStageObject(proofKey(sha),proofSha','validStoredStageProof(proof,sha,baseline)','verifyPrivateStageArchive(key,sha,proof.stored_bytes)','pg_advisory_xact_lock(45320261211)','select stage_id,staged_sha,stage_kind','selectRawIdentities','exactStageIdentityMap(requests,rawRows)','pg_advisory_xact_lock(hashtextextended','fingerprint(tx,true)','matchesStageFingerprint','exactStageIdentityMap(requests,effective)','matchesLockedIdentityKeys','insert into cima_atlas_v2_private.publication_exports','await verifyExport()','buildStageMembersFromProof(tx,requests,byId,proof.route_projection)','insert into cima_atlas_v2_private.release_members','update cima_atlas_v2_private.publication_queue','update cima_atlas_v2_private.release_head']);
+ assert.match(block,/head.staged_sha!==sha\|\|head.stage_kind!=='publish'/);
+ assert.match(block,/Staged membership differs/);assert.match(block,/Staged queue differs/);
  assert.match(source,/case when q.kind='person' and exists\(select 1 from cima_atlas_v2_private.release_members m where m.entity_id=q.entity_id and m.public_path is not null\) then 'draft' else q.publication_state end/);
 });
