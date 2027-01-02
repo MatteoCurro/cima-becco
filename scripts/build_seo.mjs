@@ -23,6 +23,7 @@ import { writeClimbingGymPages } from './climbing_gyms_v1.mjs';
  */
 import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync, existsSync } from 'node:fs';
+import {SEO_BRAND_ASSET, SEO_BRAND_SVG, seoBrandMark, seoNavigationHref} from './seo_shared_chrome.mjs';
 import {editorialCatalogCategory,catalogName,catalogIdentity,catalogTerritory,sourceIdentityAliases,finalizeEditorialCatalog} from '../src/lib/editorialCatalogRegistry.mjs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -490,7 +491,9 @@ const APP_ASSETS=[
   ...(APP_SHELL.match(/<script\b[^>]*\btype=["']module["'][^>]*><\/script>/gi)||[]),
   ...(APP_SHELL.match(/<link\b[^>]*\brel=["']stylesheet["'][^>]*>/gi)||[])
 ].filter(tag=>/\b(?:src|href)=["']\/(?:[^"']*\/)?assets\//.test(tag)).join('\n');
-const MARK = '<svg viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="25" fill="#143d2f"/><path d="M18 18 Q18 54 42 57 L51 31 L68 55 Q96 50 99 19" fill="none" stroke="#ff2677" stroke-width="13" stroke-linecap="square"/><path d="M30 66 L54 42 L78 62 L69 90 L39 90Z" fill="#e4ffbe"/><path d="M77 63 L108 73 L74 79Z" fill="#ff2677"/><circle cx="57" cy="65" r="3.7" fill="#143d2f"/></svg>';const pages = [];
+const MARK=seoBrandMark(SEO_STATIC_CSS_BASE);
+const NAV_SITE=seoNavigationHref(SITE,SITE+'/').slice(0,-1);
+const pages = [];
 const editorialAdminEnabled=process.env.VITE_EDITORIAL_ADMIN_ENABLED==='true';
 const editorialCatalogEnabled=editorialAdminEnabled||process.env.CB_CANONICAL_REGISTRY_QA==='true';
 const editorialCatalog=new Map();
@@ -544,11 +547,11 @@ ${staticOnly?'':APP_ASSETS}
 </head>
 <body>
 <div id="root">
-<header><a class="brand" href="${SITE}/">${MARK}Cima Becco</a><a href="${SITE}/#map">Esplora la mappa</a></header>
+<header><a class="brand" href="${NAV_SITE}/">${MARK}Cima Becco</a><a href="${NAV_SITE}/#map">Esplora la mappa</a></header>
 <main>
 ${body}
 </main>
-<footer>Cima Becco · Ogni cima, un nuovo percorso. <a href="${SITE}/catalogo/">Catalogo completo</a> · <a href="${SITE}/fonti-e-crediti/">Fonti e crediti</a> · <a href="${SITE}/alpinisti/">Alpinisti</a>${c2cRoutes.some(r=>r.kind==='ski_tour')?' · <a href="'+SITE+'/sci-alpinismo/">Scialpinismo</a>':''}${c2cRoutes.some(r=>r.kind==='alpine_route')?' · <a href="'+SITE+'/vie-alpinistiche/">Vie alpinistiche</a>':''}${c2cRoutes.some(r=>r.kind==='itinerary')?' · <a href="'+SITE+'/itinerari/">Itinerari</a>':''} · <a href="${SITE}/#privacy">Privacy</a></footer>
+<footer>Cima Becco · Ogni cima, un nuovo percorso. <a href="${NAV_SITE}/catalogo/">Catalogo completo</a> · <a href="${SITE}/fonti-e-crediti/">Fonti e crediti</a> · <a href="${NAV_SITE}/alpinisti/">Alpinisti</a>${c2cRoutes.some(r=>r.kind==='ski_tour')?' · <a href="'+NAV_SITE+'/sci-alpinismo/">Scialpinismo</a>':''}${c2cRoutes.some(r=>r.kind==='alpine_route')?' · <a href="'+NAV_SITE+'/vie-alpinistiche/">Vie alpinistiche</a>':''}${c2cRoutes.some(r=>r.kind==='itinerary')?' · <a href="'+NAV_SITE+'/itinerari/">Itinerari</a>':''} · <a href="${NAV_SITE}/#privacy">Privacy</a></footer>
 </div>
 </body>
 </html>
@@ -560,7 +563,7 @@ ${body}
 }
 
 const crumbs = (items) =>
-  `<nav class="crumbs"><a href="${SITE}/">Cima Becco</a>${items.map(([label, href]) => ` <span aria-hidden="true">/</span> ${href ? `<a href="${href}">${escape(label)}</a>` : escape(label)}`).join('')}</nav>`;
+  `<nav class="crumbs"><a href="${NAV_SITE}/">Cima Becco</a>${items.map(([label, href]) => ` <span aria-hidden="true">/</span> ${href ? `<a href="${seoNavigationHref(SITE,href)}">${escape(label)}</a>` : escape(label)}`).join('')}</nav>`;
 const breadcrumbLd = (items) => ({
   '@type': 'BreadcrumbList',
   itemListElement: [['Cima Becco', `${SITE}/`], ...items].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, ...(item ? { item } : {}) })),
@@ -581,7 +584,7 @@ page({
     '<h1>Falesie, settori e vie</h1>'+
     '<p>Il catalogo mostra soltanto le schede con identità, relazioni e provenienza documentate. I dati non verificati sono esclusi dalla pubblicazione.</p>'+
     '<p>Le coordinate indicano il luogo censito dalla fonte, non l’accesso alla parete o la partenza di una via.</p>'+
-    '<p><a href="'+SITE+'/#falesie">Esplora il catalogo curato</a></p>'
+    '<p><a href="'+NAV_SITE+'/#falesie">Esplora il catalogo curato</a></p>'
 });
 
 function placePage({ slug, name, lat, lng, heightM, kind, country, countryCode, text, photo, routesHere }) {
@@ -647,7 +650,7 @@ if(caiOrganizations.length>0){
     body:crumbs([['Sezioni CAI']])+
       '<h1>Sezioni e sottosezioni CAI</h1>'+
       '<p>Organizzazioni territoriali identificate con fonte ufficiale. Le date dei corsi vanno sempre ricontrollate sul sito della sezione.</p>'+
-      '<ul class="list">'+items.map(e=>'<li><a href="'+SITE+'/sezioni-cai/'+escape(e.slug)+'/">'+
+      '<ul class="list">'+items.map(e=>'<li><a href="'+NAV_SITE+'/sezioni-cai/'+escape(e.slug)+'/">'+
         escape(e.displayName||e.name)+'</a> · '+(e.subtype==='cai_subsection'?'Sottosezione':'Sezione')+'</li>').join('')+'</ul>',
     noindex:!caiOrganizations.some(caiG2)
   });
@@ -810,7 +813,7 @@ for (const e of summits) {
     '. '+wikipedia.slice(0,200);
   const nearHtml=near.length?
     '<section class="cima-seo-related"><h2>Rifugi e bivacchi nei dintorni</h2>'+
-    near.map(rel=>'<a href="'+SITE+'/'+(rel.target.kind==='refuge'?'rifugi':'bivacchi')+'/'+
+    near.map(rel=>'<a href="'+NAV_SITE+'/'+(rel.target.kind==='refuge'?'rifugi':'bivacchi')+'/'+
       encodeURIComponent(rel.target.slug)+'/"><strong>'+escape(rel.target.name)+
       '</strong><small>'+escape(rel.straightLineKm)+' km in linea d’aria, non un accesso verificato</small></a>').join('')+
     '</section>':'';
@@ -890,7 +893,7 @@ if(summits.length||c2cSummits.length) {
     jsonLd:{'@context':'https://schema.org','@type':'CollectionPage',name:'Cime alpine',url:SITE+'/cime/'},
     body:crumbs([['Cime']])+'<h1>CIME DOCUMENTATE.</h1>'+
       '<p class="cima-seo-lead">Dossier documentati e schede geografiche delle cime, con quote e coordinate.</p>'+
-      '<ul class="list">'+[...summits,...c2cSummits].map(e=>'<li><a href="'+SITE+'/cime/'+
+      '<ul class="list">'+[...summits,...c2cSummits].map(e=>'<li><a href="'+NAV_SITE+'/cime/'+
          encodeURIComponent(e.slug)+'/">'+escape(e.name)+'</a></li>').join('')+'</ul>'});
 }
 
@@ -959,7 +962,7 @@ if(naturalPasses.length) {
     jsonLd:{'@context':'https://schema.org','@type':'CollectionPage',name:'Passi e forcelle delle Alpi',url:SITE+'/passi/'},
     body:crumbs([['Passi']])+'<h1>PASSI. NON SCORCIATOIE.</h1>'+
       '<p class="cima-seo-lead">Solo dossier territoriali verificati. Coordinate e tracce vicine non garantiscono percorribilità.</p>'+
-      '<ul class="list">'+naturalPasses.map(e=>'<li><a href="'+SITE+'/passi/'+
+      '<ul class="list">'+naturalPasses.map(e=>'<li><a href="'+NAV_SITE+'/passi/'+
         encodeURIComponent(e.slug)+'/">'+escape(e.name)+'</a></li>').join('')+'</ul>'
   });
 }
@@ -1129,7 +1132,7 @@ if(naturalLakes.length){
       name:'Laghi alpini documentati',url:SITE+'/laghi/'},
     body:crumbs([['Laghi']])+'<h1>LAGHI. SENZA SPONDE INVENTATE.</h1>'+
       '<p class="cima-seo-lead">Solo bacini con identità, perimetro e fonti documentate. Nessuna deduzione su accessi, potabilità e balneabilità.</p>'+
-      '<ul class="list">'+naturalLakes.map(e=>'<li><a href="'+SITE+'/laghi/'+
+      '<ul class="list">'+naturalLakes.map(e=>'<li><a href="'+NAV_SITE+'/laghi/'+
         encodeURIComponent(e.slug)+'/">'+escape(e.name)+'</a></li>').join('')+'</ul>',
   });
 }
@@ -1315,7 +1318,7 @@ for (const route of routes) {
       ${route.network ? `<div><dt>Rete</dt><dd>${escape(route.network)}</dd></div>` : ''}
     </dl>
     ${official ? `<p><a href="${escape(official)}" rel="noopener noreferrer" target="_blank">Consulta la scheda del gestore ${SEO_ARROW}</a></p>` : ''}
-    ${passes.length ? `<h2>Cime e luoghi vicini (contesto cartografico)</h2><ul class="list">${passes.map((v) => `<li><a href="${SITE}/place/${v.slug}/">${escape(v.name)}</a></li>`).join('')}</ul>` : ''}
+    ${passes.length ? `<h2>Cime e luoghi vicini (contesto cartografico)</h2><ul class="list">${passes.map((v) => `<li><a href="${NAV_SITE}/place/${v.slug}/">${escape(v.name)}</a></li>`).join('')}</ul>` : ''}
     ${route.stops?.length ? `<h2>Rifugi, bivacchi e paesi lungo il percorso</h2><p>Luoghi geograficamente vicini al GPX, non accessi garantiti.</p><ul class="list">${route.stops.slice(0,12).map(s=>{
       const current=alpinePlaceBySlug.get(s.slug);
       const currentKind=current?.kind||s.kind;
@@ -1340,7 +1343,7 @@ for(const route of caiPublic?.archive??[]) {
     description:'Questo tratto non compare nel catalogo escursionistico perché non ha ancora un riscontro nel catasto CAI.',
     jsonLd:{'@context':'https://schema.org','@type':'WebPage',name},
     body:'<article class="cima-seo-trail"><div class="cima-seo-eyebrow">TRATTO ARCHIVIATO</div><h1>'+escape(name)+
-      '</h1><p>Non compare nei Sentieri: il tratto non ha ancora un riscontro nel catasto CAI.</p><p><a class="cta" href="'+SITE+'/#routes">Esplora i Sentieri</a></p></article>'});
+      '</h1><p>Non compare nei Sentieri: il tratto non ha ancora un riscontro nel catasto CAI.</p><p><a class="cta" href="'+NAV_SITE+'/#routes">Esplora i Sentieri</a></p></article>'});
 }
 
 // I vecchi URL continuano a funzionare anche su hosting statico GitHub Pages.
@@ -1520,7 +1523,7 @@ const officialHut=isHut&&!hutIdentity&&place.kind==='bivacco'&&place.sourceIds?.
         <div class="cima-seo-related">${nearbyEntities.map(({place:p,distanceKm})=>`<a href="${SITE+atlasCanonicalPath(p)}">
         <small>${p.kind==='rifugio'?'RIFUGIO':p.kind==='bivacco'?'BIVACCO':'LOCALITÀ'} · ${distanceKm.toFixed(1)} km in linea d'aria</small>
         <strong>${escape(p.name)}</strong></a>`).join('')}</div></section>`:''}
-      ${related.length?`<h2>Sentieri e itinerari collegati</h2><ul class="list">${related.map(route=>`<li><a href="${SITE}/route/${route.slug}/">${escape(trailName(route))}</a> · ${km(route.distanceM)}</li>`).join('')}</ul>`:''}
+      ${related.length?`<h2>Sentieri e itinerari collegati</h2><ul class="list">${related.map(route=>`<li><a href="${NAV_SITE}/route/${route.slug}/">${escape(trailName(route))}</a> · ${km(route.distanceM)}</li>`).join('')}</ul>`:''}
       ${nearbyWater.length?`<h2>Acqua sulla cartografia del luogo</h2><p>${nearbyWater.length} fonti censite: posizione e indicazioni di potabilità sono visibili sulla mappa interattiva, non costituiscono una garanzia di sicurezza.</p><p><a class="cta" href="${escape(place.osmUrl)}" target="_blank" rel="noopener noreferrer">Posizione sulla cartografia</a></p>`:''}
       <h2>Previsioni meteo e condizioni in quota</h2><p>La scheda interattiva presenta previsioni e informazioni meteorologiche disponibili per le coordinate del luogo. Le condizioni possono cambiare rapidamente.</p>
       <p class="cima-seo-warning">Il dato geografico non prova accessibilità, stato della struttura, potabilità o percorribilità del sentiero. Verifica prima di partire.</p>
@@ -1654,14 +1657,14 @@ for(const e of municipalities) {
        (person.portrait?.url&&person.portrait.portraitCandidate&&person.portrait.subjectVerified&&person.portrait.reuseAllowed?
          '<img src="'+escape(person.portrait.url)+'" width="140" loading="lazy" alt="'+escape('Immagine di '+person.name)+'">':'')+
        '<strong>'+(person.qid&&publishedMountaineersByQid.get(person.qid)===person.name?
-         '<a href="'+SITE+personPermalink(person.name,person.qid)+'">'+escape(person.name)+'</a>':escape(person.name))+'</strong> · '+
+         '<a href="'+NAV_SITE+personPermalink(person.name,person.qid)+'">'+escape(person.name)+'</a>':escape(person.name))+'</strong> · '+
        escape(person.role||'')+' · '+escape(person.relationType==='birthplace_of'?'Nata/o qui':
        person.relationType==='historical_residence_of'?'Residenza storica':'Luogo di attività')+
        (person.birthDate?' · '+escape(person.birthDate):'')+
        (person.description?'<p>'+escape(person.description)+'</p>':'')+
        '</article>').join('')+'</section>':'';
   const linkedHtml=linked.length?'<section class="cima-seo-related"><h2>Rifugi e bivacchi nei dintorni</h2>'+
-    linked.map(r=>'<a href="'+SITE+'/'+(r.target.kind==='refuge'?'rifugi':'bivacchi')+'/'+
+    linked.map(r=>'<a href="'+NAV_SITE+'/'+(r.target.kind==='refuge'?'rifugi':'bivacchi')+'/'+
        encodeURIComponent(r.target.slug)+'/"><strong>'+escape(r.target.name)+'</strong><small>'+
        escape(String(r.straightLineKm))+' km in linea d’aria · non un accesso verificato</small></a>').join('')+
     '</section>':'';
@@ -1734,7 +1737,7 @@ if(municipalities.length){
     jsonLd:{'@context':'https://schema.org','@type':'CollectionPage',name:'Comuni',url:SITE+'/comuni/'},
     body:crumbs([['Comuni']])+'<h1>COMUNI DI MONTAGNA.</h1>'+
       '<p class="cima-seo-lead">Entità con identità ISTAT verificata, foto attribuite e approfondimenti documentati.</p>'+
-      '<ul class="list">'+municipalities.map(e=>'<li><a href="'+SITE+'/comuni/'+
+      '<ul class="list">'+municipalities.map(e=>'<li><a href="'+NAV_SITE+'/comuni/'+
       encodeURIComponent(e.slug)+'/">'+escape(e.name)+'</a> · '+
       escape(e.administrativeHierarchy?.province||'')+'</li>').join('')+'</ul>'});
 }
@@ -1832,7 +1835,7 @@ for (const trek of trekProjects) {
       '<p>I punti elencati sono citati dalla fonte del trekking. La presenza in elenco non certifica apertura, disponibilità di posti letto o prenotazione: verifica sempre direttamente con il gestore.</p>'+
       trekLodgingHtml(uniqueStays,true)+'</section>'+
       (matched.length?'<h2>Tracce OpenStreetMap candidate</h2><p class="sub">Queste relazioni OSM coincidono per nome e area ma non sono attribuite automaticamente a una tappa ufficiale.</p>'+
-        '<ul class="list">'+matched.slice(0,50).map(r=>'<li><a href="'+SITE+'/route/'+escape(r.slug)+'/">'+
+        '<ul class="list">'+matched.slice(0,50).map(r=>'<li><a href="'+NAV_SITE+'/route/'+escape(r.slug)+'/">'+
         escape(trailName(r))+'</a></li>').join('')+'</ul>':'')+
       (source.url?'<p>Fonte del progetto: <a href="'+escape(source.url)+'">'+escape(source.provider||'Sito ufficiale')+'</a></p>':'')+
       '<p class="cima-seo-warning">Il trekking non implica una traccia continua verificata. Tempi, segnaletica, strutture e condizioni meteorologiche possono cambiare; consultare le fonti prima della partenza.</p>',
@@ -1977,7 +1980,7 @@ if(existsSync(climbingCuratedPath)){
     noindex:true,
     jsonLd:{'@context':'https://schema.org','@type':'CollectionPage',
       name:'Falesie di Cima Becco',url:SITE+'/falesie/',mainEntity:{'@type':'ItemList',numberOfItems:linkRegistry.rows.filter(r=>r.kind==='site').length,itemListElement:linkRegistry.rows.filter(r=>r.kind==='site').map((r,i)=>({'@type':'ListItem',position:i+1,name:r.name,url:SITE+r.path}))}},
-    body:'<h1>Falesie e vie di arrampicata</h1><p class="cima-seo-lead">Esplora falesie, settori, vie e schede tecniche del catalogo verificato.</p><ul class="list">'+linkRegistry.rows.filter(r=>r.kind==='site').map(r=>'<li><a href="'+SITE+r.path+'">'+escape(r.name)+'</a></li>').join('')+'</ul>',
+    body:'<h1>Falesie e vie di arrampicata</h1><p class="cima-seo-lead">Esplora falesie, settori, vie e schede tecniche del catalogo verificato.</p><ul class="list">'+linkRegistry.rows.filter(r=>r.kind==='site').map(r=>'<li><a href="'+NAV_SITE+r.path+'">'+escape(r.name)+'</a></li>').join('')+'</ul>',
   });
   for(const entry of linkRegistry.rows){
     const record=dossierById.get(entry.id);
@@ -2018,11 +2021,11 @@ if(existsSync(climbingCuratedPath)){
       noindex:true,
       jsonLd:{'@context':'https://schema.org','@type':'WebPage',name:record.name,
         url:SITE+entry.path,isAccessibleForFree:true},
-      body:'<p><a href="'+SITE+back+'">Torna alla falesia</a></p>'+
+      body:'<p><a href="'+NAV_SITE+back+'">Torna alla falesia</a></p>'+
         '<h1>'+escape(record.name)+'</h1>'+
         '<p class="cima-seo-lead">'+escape(publicNarrative)+'</p>'+
         (record.kind==='site'?'<h2>Settori e vie documentate</h2><ul class="list">'+
-          (childrenBySite.get(record.id)||[]).map(child=>{const r=dossierById.get(child.id);return '<li><a href="'+SITE+child.path+'">'+escape(r.name)+'</a>'+
+          (childrenBySite.get(record.id)||[]).map(child=>{const r=dossierById.get(child.id);return '<li><a href="'+NAV_SITE+child.path+'">'+escape(r.name)+'</a>'+
             (r.gradeReported?' · '+escape(r.gradeReported):'')+(Number.isFinite(r.lengthReportedM)?' · '+escape(String(r.lengthReportedM))+' m':'')+'</li>';}).join('')+'</ul>':'')+
         '<p>La scheda interattiva mostra gradi, settori, dati tecnici documentati e cartografia: non è una relazione di sicurezza.</p>',
     });
@@ -2102,7 +2105,7 @@ ${routes.map((route) => `- [${route.name}](${SITE}/route/${route.slug}/): ${km(r
 // duplicate pages.
 writeFileSync(
   join(DIST, '404.html'),
-  `<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Pagina non trovata · Cima Becco</title><meta name="description" content="Questa pagina non è disponibile. Torna a Cima Becco per esplorare l’atlante della montagna."><meta name="robots" content="noindex">${SEO_STATIC_CSS_LINK}</head><body><header><a class="brand" href="${SITE}/">${MARK}Cima Becco</a></header><main><h1>Pagina non trovata</h1><p class="sub">L’indirizzo potrebbe essere cambiato o non essere corretto.</p><p><a class="cta" href="${SITE}/">Torna a Cima Becco</a></p></main></body></html>\n`,
+  `<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Pagina non trovata · Cima Becco</title><meta name="description" content="Questa pagina non è disponibile. Torna a Cima Becco per esplorare l’atlante della montagna."><meta name="robots" content="noindex">${SEO_STATIC_CSS_LINK}</head><body><header><a class="brand" href="${NAV_SITE}/">${MARK}Cima Becco</a></header><main><h1>Pagina non trovata</h1><p class="sub">L’indirizzo potrebbe essere cambiato o non essere corretto.</p><p><a class="cta" href="${NAV_SITE}/">Torna a Cima Becco</a></p></main></body></html>\n`,
 );
 
 // New typed dossiers do not displace any existing legacy path in the file-budget calculation.
@@ -2144,6 +2147,7 @@ if(editorialAdminEnabled){
 // not displace any public place or change the sitemap/permalink set.
 mkdirSync(join(DIST,'assets'),{recursive:true});
 writeFileSync(join(DIST,'assets',SEO_STATIC_CSS_NAME),STYLE);
+writeFileSync(join(DIST,'assets',SEO_BRAND_ASSET),SEO_BRAND_SVG);
 
 if(dossierManagementEnabled){
   if(!APP_ASSETS.includes('type="module"')) throw new Error('Missing built dossier workspace entry');
