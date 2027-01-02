@@ -13,7 +13,7 @@ const catalog=JSON.parse(readFileSync(new URL('../public/data/atlas/people-v1.js
 const verified=selectPublicMountaineers(catalog.entities).filter(p=>legacyPersonIdentity('wikidata:'+p.qid));
 test('exact existing public identity, minimal external payload, no structural source edits',()=>{
  assert.equal(verified.length,Object.keys(legacyPersonIdentities).length);
- assert(verified.length>=36);
+ assert.equal(verified.length,91);
  for(const p of verified){
   const id='wikidata:'+p.qid,identity=legacyPersonIdentity(id);
   assert.equal(identity.name,p.name);
@@ -58,4 +58,16 @@ test('approved description reaches static intro, metadata and public projection;
    }
   }
  }finally{rmSync(dist,{recursive:true,force:true});}
+});
+
+test('expanded member paths admit only the 91 reconciled identities, excluding role holds and absent drafts',()=>{
+ const sql=readFileSync(new URL('../supabase/migrations/20270102003000_atlas_v2_person_release_member_paths_91.sql',import.meta.url),'utf8');
+ const pairs=[...sql.matchAll(/\('([^']*\/alpinisti\/[^']+)', '([^']*\/alpinisti\/[^']+)'\)/g)].map(m=>[m[1],m[2]]);
+ const expected=Object.entries(legacyPersonIdentities).map(([id,p])=>[p.path,'/alpinisti/'+id.replace(':','-').toLowerCase()+'/']);
+ assert.equal(pairs.length,91);
+ assert.deepEqual(pairs.sort(),expected.sort());
+ for(const id of ["wikidata:Q2926611", "wikidata:Q3665594", "wikidata:Q867862", "wikidata:Q16073361", "wikidata:Q938295", "wikidata:Q3935958", "wikidata:Q100662", "wikidata:Q1"]){
+  assert.equal(legacyPersonIdentity(id),null);
+  assert.equal(isLegacyPersonRequest({kind:'person',atlas_id:id,payload:{id:'person:'+id.split(':')[1],name:'Not approved'},queued_content:{description:'Testo originale'},queued_fields:{},external_fields:{}}),false);
+ }
 });
