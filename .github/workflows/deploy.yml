@@ -35,6 +35,11 @@ concurrency:
 jobs:
   plan:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+      actions: read
     outputs:
       build: ${{ steps.plan.outputs.build }}
       mode: ${{ steps.plan.outputs.mode }}
@@ -44,6 +49,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      # A marker push starts both workflows independently. Before even planning
+      # the publisher, wait for that exact push's intake (also on scheduled /
+      # dispatched releases of the same marker SHA). Never accept another run.
+      - name: Wait for same-commit approved Commons photo intake
+        timeout-minutes: 25
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/wait_atlas_v2_commons_photo_intake.sh
       - name: Check approved CMS release
         id: plan
         env:
